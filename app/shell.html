@@ -397,7 +397,6 @@ html.calm *,html.calm *::before,html.calm *::after{animation:none !important;tra
 <div class="mx-screens" id="mxScreens" hidden>
   <section class="mx-scr" id="mxShop" hidden></section>
   <section class="mx-scr" id="mxHarbour" hidden>
-    <div class="mx-hb-logo" role="img" aria-label="Mathlantis"></div>
     <div class="mx-hb-head"><div class="mx-hb-gator" id="mxHbGator"></div><div><h2 class="mx-title">Harbour</h2><p class="mx-sub" id="mxHbHello">Choose a sea to explore.</p></div></div>
     <div class="mx-chips" id="mxHbLevels"></div>
     <div class="mx-seas" id="mxSeaList"></div>
@@ -994,6 +993,15 @@ window.MXS = (() => {
     list.forEach((r, k) => { if (r[key] !== prev) { rank = k + 1; prev = r[key]; } r.rk = rank; });
     return list;
   }
+  /* Show the chosen chip by scrolling only the chip row sideways.
+     (scrollIntoView also moves the page on iPad Safari, which pushed the bottom tab bar up.) */
+  function chipInView(sel) {
+    const row = $(sel), on = row && $('.mx-chip.on', row);
+    if (!on) return;
+    const rr = row.getBoundingClientRect(), cr = on.getBoundingClientRect();
+    if (cr.left < rr.left) row.scrollLeft += cr.left - rr.left - 8;
+    else if (cr.right > rr.right) row.scrollLeft += cr.right - rr.right + 8;
+  }
   function renderBoard() {
     const sl = boardSeas();
     if (lbScope !== 'ALL' && !sl.some(x => x.id === lbScope)) lbScope = 'ALL';
@@ -1019,7 +1027,7 @@ window.MXS = (() => {
     if (ME.teacher) levelRow('#mxLbLevels', lbLevel, l => { lbLevel = l; lbScope = 'ALL'; loadBoard(); });
     $$('#mxLbScope .mx-chip').forEach(b => b.addEventListener('click', () => { lbScope = b.dataset.s; loadBoard(); }));
     $$('#mxBoard .mx-btab').forEach(b => b.addEventListener('click', () => { lbTab = b.dataset.t; renderBoard(); }));
-    const on = $('#mxLbScope .mx-chip.on'); if (on && on.scrollIntoView) on.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    chipInView('#mxLbScope');
   }
 
    
