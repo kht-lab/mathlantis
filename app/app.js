@@ -4,14 +4,13 @@
  * This file does the same job in the browser:
  *   1. Sign in with Google once → the back end gives a 30-day pass (kept on this iPad).
  *   2. Pick the page: ?sea=S3-CH4 (a sea), ?page=harbour, or nothing (the sea played last, else the Harbour).
- *   3. Load the pictures, the Shell and the page, put them together, run them.
+ *   3. Load the Shell and the page, put them together, run them. Pictures are files in app/pics (list: app/pics/pics.js).
  * Every call to the back end goes through api() below (fetch → Apps Script doPost).
  */
 (() => {
   'use strict';
   const C = window.MX_CONFIG || {};
   const PASS_KEY = 'mathlantis-pass', LAST_KEY = 'mathlantis-last-sea', HINT_KEY = 'mathlantis-hint-home';
-  const PICS = ['app/pics/Assets.html', 'app/pics/Scenery.html', 'app/pics/Avatars.html', 'app/pics/Frames.html'];
   const qs = new URLSearchParams(location.search);
   const base = location.pathname.replace(/[^/]*$/, '');           // e.g. /mathlantis/
   const $ = s => document.querySelector(s);
@@ -119,9 +118,9 @@
   async function start() {
     const sea = pickSea();
     const pageFile = sea ? C.SEAS[sea] : 'seas/harbour.html';
-    let pics, shell, page;
+    let shell, page;
     try {
-      [pics, shell, page] = await Promise.all([Promise.all(PICS.map(u => getText(u).catch(() => ''))), getText('app/shell.html'), getText(pageFile)]);
+      [shell, page] = await Promise.all([getText('app/shell.html'), getText(pageFile)]);
     } catch (e) {
       $('#mxSplashMsg').textContent = 'Cannot load Mathlantis. Check the internet, then try again.';
       $('#mxSplashRetry').hidden = false;
@@ -131,13 +130,12 @@
     window.MX_BOOT = { url: '', email: p ? p.email : '', pass: '', sea, page: sea ? 'sea' : 'harbour', island };
     window.MX_APP = { api, seaUrl, harbourUrl, signIn, signOut, teacherUrl: C.TEACHER_URL || '' };
     if (sea) { try { localStorage.setItem(LAST_KEY, sea); } catch (e) { } }
-    mount(pics, shell, page);
+    mount(shell, page);
     if (!sea) homeHint();                           // only at the Harbour, never over a question
   }
-  function mount(pics, shellHtml, pageHtml) {
+  function mount(shellHtml, pageHtml) {
     const parse = h => new DOMParser().parseFromString(h, 'text/html');
     const head = document.head, body = document.body, added = [];
-    pics.forEach(h => { if (h) { const d = parse('<body>' + h + '</body>'); Array.from(d.body.childNodes).forEach(n => head.appendChild(document.importNode(n, true))); } });
     const pd = parse(pageHtml), sd = parse(shellHtml);
     // styles: the page's own first, then the Shell's (the same order as the old site)
     Array.from(pd.head.querySelectorAll('style,link[rel="stylesheet"]')).concat(Array.from(sd.head.querySelectorAll('style,link[rel="stylesheet"]')), Array.from(sd.body.querySelectorAll('style,link[rel="stylesheet"]')))

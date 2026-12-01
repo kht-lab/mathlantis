@@ -563,7 +563,15 @@ window.MXS = (() => {
     return out;
   })();
   const mime = k => (/^\/9j\//.test(B64[k] || '') ? 'image/jpeg' : 'image/png');   
+  const PICS = window.MX_PICS || null;              // new site: real picture files (no base64)
   function loadPics(keys, blobFirst, done) {
+    if (PICS) {
+      if (keys.some(k => !PICS[k])) return;
+      const urls = {};
+      let left = keys.length, bad = false;
+      keys.forEach(k => { const im = new Image(); im.onload = () => { urls[k] = im.src; if (!--left && !bad) done(urls); }; im.onerror = () => { bad = true; }; im.src = PICS[k]; });
+      return;
+    }
     if (keys.some(k => !B64[k])) return;
     const blobUrl = (s, type) => { try { const bin = atob(s), u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); return URL.createObjectURL(new Blob([u], { type })); } catch (e) { return ''; } };
     const urls = {};
