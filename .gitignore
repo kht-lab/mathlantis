@@ -1,0 +1,7 @@
+# Never commit these
+.clasprc.json
+*.csv
+*.xlsx
+exports/
+node_modules/
+.DS_Store
