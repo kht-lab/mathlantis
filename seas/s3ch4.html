@@ -1897,7 +1897,7 @@ html.mx-finn .pond{height:132px}
   /** { skill: [questions, right first time] } for one finished round */
   function roundSkills() {
     const o = {};
-    G.qs.forEach((q, i) => { const k = q && q.skill; if (!k) return; const a = o[k] || (o[k] = [0, 0]); a[0]++; if (G.res[i] === 'r') a[1]++; });
+    G.qs.forEach((q, i) => { const k = (q && q.skill) || SEA_ID + '.island-' + (G.level + 1); const a = o[k] || (o[k] = [0, 0]); a[0]++; if (G.res[i] === 'r') a[1]++; });
     return o;
   }
 

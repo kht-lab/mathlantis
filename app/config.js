@@ -8,7 +8,13 @@ window.MX_CONFIG = {
   SCHOOL_DOMAIN: 'frcss.edu.hk',
   // Seas already moved to this site: sea id → file in seas/. Other seas show "Coming soon".
   SEAS: {
-    'S3-CH4': 'seas/s3ch4.html'
+    'S3-CH4': 'seas/s3ch4.html',
+    'S4-CH2': 'seas/s4ch2.html',
+    'S4-CH3': 'seas/s4ch3.html',
+    'S4-CH4': 'seas/s4ch4.html',
+    'S4-CH5': 'seas/s4ch5.html',
+    'S5-CH2': 'seas/s5ch2.html',
+    'S5-CH6': 'seas/s5ch6.html'
   },
   // Teacher dashboard: the old Apps Script link + ?page=teacher (leave '' to hide the button)
   TEACHER_URL: ''
