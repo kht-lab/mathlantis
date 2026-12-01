@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mathlantis · Login Test</title>
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+<style>
+  :root { --navy:#1F2A44; --gold:#F2B33D; --cream:#FFF6E3; --green:#3FA34D; --red:#D9534F; }
+  * { box-sizing:border-box; }
+  body { margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center;
+         background:var(--cream); font-family:-apple-system,"Segoe UI",Roboto,sans-serif; color:var(--navy);
+         padding:24px; }
+  .card { width:100%; max-width:440px; background:#fff; border:4px solid var(--navy);
+          border-radius:24px; box-shadow:0 8px 0 var(--navy); padding:32px 24px; text-align:center; }
+  h1 { margin:0 0 8px; font-size:30px; }
+  p { margin:0 0 20px; font-size:18px; }
+  #btn { display:flex; justify-content:center; min-height:44px; }
+  #result { margin-top:24px; font-size:17px; text-align:left; display:none; }
+  .ok, .bad { border:3px solid var(--navy); border-radius:16px; padding:16px; }
+  .ok { background:#E6F5E8; } .bad { background:#FBE4E3; }
+  .big { font-size:24px; font-weight:800; text-align:center; margin-bottom:8px; }
+  .row { margin:4px 0; word-break:break-all; }
+  .small { margin-top:20px; font-size:13px; color:#6b7280; }
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>🔑 Login Test</h1>
+  <p>Tap the button. Use your <b>school</b> account.</p>
+  <div id="btn"></div>
+  <div id="result"></div>
+  <div class="small">Test page only. Nothing is saved.</div>
+</div>
+
+<script>
+const CLIENT_ID = '189239047693-k270len9a03k410aqseao19g48k5j0md.apps.googleusercontent.com';
+const SCHOOL_DOMAIN = 'frcss.edu.hk';
+
+function decodeJwt(token) {
+  const part = token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/');
+  const json = decodeURIComponent(atob(part).split('').map(c =>
+    '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2)).join(''));
+  return JSON.parse(json);
+}
+
+function esc(s) {
+  return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+function show(html, ok) {
+  const box = document.getElementById('result');
+  box.style.display = 'block';
+  box.innerHTML = '<div class="' + (ok ? 'ok' : 'bad') + '">' + html + '</div>';
+}
+
+function onSignIn(resp) {
+  try {
+    const t = decodeJwt(resp.credential);
+    const domainOk = t.hd === SCHOOL_DOMAIN;
+    const audOk = t.aud === CLIENT_ID;
+    const ok = domainOk && audOk && t.email_verified;
+    const standalone = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+    show(
+      '<div class="big">' + (ok ? '✅ It works!' : '❌ Not OK') + '</div>' +
+      '<div class="row"><b>Name:</b> ' + esc(t.name) + '</div>' +
+      '<div class="row"><b>Email:</b> ' + esc(t.email) + '</div>' +
+      '<div class="row"><b>School account:</b> ' + (domainOk ? 'Yes' : 'No') + '</div>' +
+      '<div class="row"><b>Client ID match:</b> ' + (audOk ? 'Yes' : 'No') + '</div>' +
+      '<div class="row"><b>Home-screen app:</b> ' + (standalone ? 'Yes' : 'No') + '</div>',
+      ok
+    );
+  } catch (e) {
+    show('<div class="big">❌ Error</div><div class="row">' + esc(e.message) + '</div>', false);
+  }
+}
+
+window.onload = function () {
+  if (!window.google || !google.accounts) {
+    show('<div class="big">❌ Google script did not load</div>', false);
+    return;
+  }
+  google.accounts.id.initialize({
+    client_id: CLIENT_ID,
+    callback: onSignIn,
+    ux_mode: 'popup',
+    auto_select: false
+  });
+  google.accounts.id.renderButton(document.getElementById('btn'),
+    { theme: 'filled_blue', size: 'large', shape: 'pill', text: 'signin_with', width: 280 });
+};
+</script>
+</body>
+</html>
