@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mathlantis</title>
+<style>
+ 
+:root{
+  --navy:#0F2438; --ink:#EEF3F8; --muted:rgba(238,243,248,.68); --gold:#F4B63F; --ol:#0A1726; --cream:#F6EBD0;
+  --round:"Arial Rounded MT Bold","Trebuchet MS","Segoe UI",system-ui,sans-serif;
+}
+html{
+  min-height:100%;
+  background-color:#0F2438;
+  background-image:
+    radial-gradient(ellipse at 50% 45%, rgba(142,197,255,.09), transparent 65%),
+    linear-gradient(rgba(142,197,255,.11) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(142,197,255,.11) 1px, transparent 1px),
+    linear-gradient(rgba(142,197,255,.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(142,197,255,.055) 1px, transparent 1px);
+  background-size:100% 100%,120px 120px,120px 120px,24px 24px,24px 24px;
+  background-position:center; background-attachment:fixed; -webkit-text-size-adjust:100%;
+}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none !important}
+body{margin:0;color:var(--ink);font-family:var(--round);line-height:1.35;-webkit-tap-highlight-color:transparent;overflow-x:hidden}
+button,input,select{font:inherit;color:inherit}
+@media (min-width:700px){ html{font-size:19px} }
+@media (prefers-reduced-motion: reduce){ *{animation:none !important;transition:none !important} }
+</style>
+</head>
+<body class="tabs">
+<script>
+(() => {
+  'use strict';
+  
+  MXS.start({ sea: '', onReady: () => MXS.show('harbour') });
+})();
+</script>
+</body>
+</html>
+ 

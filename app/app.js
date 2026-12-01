@@ -1,0 +1,202 @@
+/* Mathlantis 2.0 — page loader for the new site (GitHub Pages).
+ *
+ * The old site was built by Apps Script (Code.gs page_()): one sea file + pictures + Shell, joined into one page.
+ * This file does the same job in the browser:
+ *   1. Sign in with Google once → the back end gives a 30-day pass (kept on this iPad).
+ *   2. Pick the page: ?sea=S3-CH4 (a sea), ?page=harbour, or nothing (the sea played last, else the Harbour).
+ *   3. Load the pictures, the Shell and the page, put them together, run them.
+ * Every call to the back end goes through api() below (fetch → Apps Script doPost).
+ */
+(() => {
+  'use strict';
+  const C = window.MX_CONFIG || {};
+  const PASS_KEY = 'mathlantis-pass', LAST_KEY = 'mathlantis-last-sea', HINT_KEY = 'mathlantis-hint-home';
+  const PICS = ['app/pics/Assets.html', 'app/pics/Scenery.html', 'app/pics/Avatars.html', 'app/pics/Frames.html'];
+  const qs = new URLSearchParams(location.search);
+  const base = location.pathname.replace(/[^/]*$/, '');           // e.g. /mathlantis/
+  const $ = s => document.querySelector(s);
+  const standalone = () => window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+  let ready = false;                                               // true after the first getMe worked
+
+  /* ---------- the pass (30 days, from the back end) ---------- */
+  function getPass() {
+    try {
+      const o = JSON.parse(localStorage.getItem(PASS_KEY) || 'null');
+      if (o && o.pass && o.exp > Date.now() + 60000) return o;
+    } catch (e) { }
+    return null;
+  }
+  function setPass(pass, email) {
+    const exp = Number(String(pass).split('|')[1]) || 0;
+    try { localStorage.setItem(PASS_KEY, JSON.stringify({ pass, email, exp })); } catch (e) { }
+  }
+  const clearPass = () => { try { localStorage.removeItem(PASS_KEY); } catch (e) { } };
+
+  /* ---------- back end ---------- */
+  const pause = t => new Promise(r => setTimeout(r, 700 * Math.pow(2, t) + Math.random() * 1500));   // many iPads at once: spread the retries
+  async function post(body, tries) {
+    for (let t = 0; ; t++) {
+      let r;
+      try {
+        const res = await fetch(C.API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body), cache: 'no-store' });
+        r = await res.json();
+      } catch (e) {
+        if (t < tries) { await pause(t); continue; }
+        const err = new Error('Cannot connect. Check the internet.'); err.code = 'network'; throw err;
+      }
+      if (r && r.ok) return r.data;
+      if (r && r.error === 'busy' && t < tries) { await pause(t); continue; }
+      const err = new Error((r && r.message) || 'Something went wrong.'); err.code = (r && r.error) || 'error'; throw err;
+    }
+  }
+  function api(fn, args) {
+    const p = getPass();
+    if (!p) { signIn(); return Promise.reject(Object.assign(new Error('Please sign in again.'), { code: 'expired' })); }
+    return post({ fn, args: args || [], pass: p.pass }, 2).then(data => {
+      if (fn === 'getMe' && data && data.ok) ready = true;
+      return data;
+    }, err => {
+      if (err.code === 'expired') { clearPass(); signIn(); }
+      throw err;
+    });
+  }
+
+  /* ---------- links inside the app (stay in the same full-screen app) ---------- */
+  const seaUrl = (id, island) => (C.SEAS && C.SEAS[id] ? base + '?sea=' + encodeURIComponent(id) + (island ? '&island=' + island : '') : '');
+  const harbourUrl = () => base + '?page=harbour';
+
+  /* ---------- Sign in with Google ---------- */
+  let gisLoading = null;
+  function loadGis() {
+    if (window.google && google.accounts && google.accounts.id) return Promise.resolve();
+    if (!gisLoading) gisLoading = new Promise((res, rej) => {
+      const s = document.createElement('script');
+      s.src = 'https://accounts.google.com/gsi/client'; s.async = true;
+      s.onload = res; s.onerror = () => { gisLoading = null; rej(new Error('gis')); };
+      document.head.appendChild(s);
+    });
+    return gisLoading;
+  }
+  function signMsg(t, bad) { const m = $('#mxSignMsg'); m.textContent = t || ''; m.className = 'si-msg' + (bad ? ' bad' : ''); }
+  function signIn() {
+    const box = $('#mxSignin');
+    if (!box.hidden) return;
+    $('#mxSplash').hidden = true;
+    box.hidden = false;
+    signMsg(C.API_URL ? '' : 'Mathlantis is not ready yet. Please ask your teacher.', !C.API_URL);
+    if (!C.API_URL) return;
+    loadGis().then(() => {
+      google.accounts.id.initialize({ client_id: C.CLIENT_ID, callback: onCredential, ux_mode: 'popup', auto_select: false, hd: C.SCHOOL_DOMAIN });
+      google.accounts.id.renderButton($('#mxSignBtn'), { theme: 'filled_blue', size: 'large', shape: 'pill', text: 'signin_with', width: 280, locale: 'en' });
+    }, () => signMsg('Cannot load Google sign-in. Check the internet, then try again.', true));
+  }
+  function onCredential(resp) {
+    signMsg('Signing in…');
+    post({ fn: 'login', token: resp && resp.credential }, 2).then(d => {
+      setPass(d.pass, d.email);
+      if (!ready) { location.reload(); return; }   // first sign-in (or the pass ran out while opening): start again
+      $('#mxSignin').hidden = true;                 // ran out in the middle: just carry on, saving will try again
+      signMsg('');
+    }, err => signMsg(err.message || 'Sign-in failed. Please try again.', true));
+  }
+  function signOut() {
+    clearPass();
+    try { localStorage.removeItem(LAST_KEY); } catch (e) { }
+    try { if (window.google && google.accounts && google.accounts.id) google.accounts.id.disableAutoSelect(); } catch (e) { }
+    location.href = base;
+  }
+
+  /* ---------- put the page together (same as page_() in Code.gs) ---------- */
+  function pickSea() {
+    if (qs.get('page') === 'harbour') return '';
+    const s = qs.get('sea');
+    if (s) return C.SEAS[s] ? s : '';
+    let last = '';
+    try { last = localStorage.getItem(LAST_KEY) || ''; } catch (e) { }
+    return C.SEAS[last] ? last : '';
+  }
+  const getText = url => fetch(url).then(r => { if (!r.ok) throw new Error(url + ' ' + r.status); return r.text(); });
+  async function start() {
+    const sea = pickSea();
+    const pageFile = sea ? C.SEAS[sea] : 'seas/harbour.html';
+    let pics, shell, page;
+    try {
+      [pics, shell, page] = await Promise.all([Promise.all(PICS.map(u => getText(u).catch(() => ''))), getText('app/shell.html'), getText(pageFile)]);
+    } catch (e) {
+      $('#mxSplashMsg').textContent = 'Cannot load Mathlantis. Check the internet, then try again.';
+      $('#mxSplashRetry').hidden = false;
+      return;
+    }
+    const p = getPass(), island = sea && sea === qs.get('sea') && /^\d{1,2}$/.test(qs.get('island') || '') ? Number(qs.get('island')) : 0;
+    window.MX_BOOT = { url: '', email: p ? p.email : '', pass: '', sea, page: sea ? 'sea' : 'harbour', island };
+    window.MX_APP = { api, seaUrl, harbourUrl, signIn, signOut, teacherUrl: C.TEACHER_URL || '' };
+    if (sea) { try { localStorage.setItem(LAST_KEY, sea); } catch (e) { } }
+    mount(pics, shell, page);
+    if (!sea) homeHint();                           // only at the Harbour, never over a question
+  }
+  function mount(pics, shellHtml, pageHtml) {
+    const parse = h => new DOMParser().parseFromString(h, 'text/html');
+    const head = document.head, body = document.body, added = [];
+    pics.forEach(h => { if (h) { const d = parse('<body>' + h + '</body>'); Array.from(d.body.childNodes).forEach(n => head.appendChild(document.importNode(n, true))); } });
+    const pd = parse(pageHtml), sd = parse(shellHtml);
+    // styles: the page's own first, then the Shell's (the same order as the old site)
+    Array.from(pd.head.querySelectorAll('style,link[rel="stylesheet"]')).concat(Array.from(sd.head.querySelectorAll('style,link[rel="stylesheet"]')), Array.from(sd.body.querySelectorAll('style,link[rel="stylesheet"]')))
+      .forEach(n => head.appendChild(document.importNode(n, true)));
+    Array.from(sd.body.querySelectorAll('style,link[rel="stylesheet"]')).forEach(n => n.remove());
+    body.className = pd.body.className || '';
+    // markup: the Shell right after <body>, then the page
+    const at = $('#mxLoader');
+    Array.from(sd.body.childNodes).concat(Array.from(pd.body.childNodes)).forEach(n => { const c = document.importNode(n, true); body.insertBefore(c, at); added.push(c); });
+    const fix = document.createElement('style'); fix.textContent = FIX_CSS; head.appendChild(fix);
+    $('#mxSplash').hidden = true;
+    // scripts made by DOMParser do not run: make fresh ones, in page order (Shell first, then the page)
+    added.forEach(n => {
+      const list = n.nodeName === 'SCRIPT' ? [n] : n.querySelectorAll ? Array.from(n.querySelectorAll('script')) : [];
+      list.forEach(old => {
+        if (old.type && old.type !== 'text/javascript' && old.type !== 'module') return;   // picture data stays as data
+        const s = document.createElement('script');
+        s.textContent = old.textContent;
+        old.replaceWith(s);
+      });
+    });
+  }
+  /* full screen on iPad: keep the top bar below the clock / battery; slightly bigger text on touch screens */
+  const FIX_CSS = ':root{--safeT:env(safe-area-inset-top,0px)}' +
+    '.mx-top{height:calc(var(--tbh) + var(--safeT));padding-top:var(--safeT)}' +
+    'body.tabs{padding-top:calc(var(--tbh) + var(--safeT))}' +
+    'body.focus{padding-top:var(--safeT)}' +
+    'html,body{overscroll-behavior:none}button,a{touch-action:manipulation}' +
+    '@media (min-width:700px) and (pointer:coarse){html{font-size:20px}}';
+
+  /* ---------- "Add to Home Screen" card (Safari tab only, until closed) ---------- */
+  function homeHint() {
+    let seen = false;
+    try { seen = !!localStorage.getItem(HINT_KEY); } catch (e) { }
+    if (seen || standalone() || !window.matchMedia('(pointer: coarse)').matches) return;
+    const el = document.createElement('div');
+    el.className = 'mx-homehint';
+    el.innerHTML = '<b>Make it an app!</b><span>Tap <i class="shr"></i> Share, then <b>Add to Home Screen</b>.</span><button aria-label="Close">✕</button>';
+    el.querySelector('button').addEventListener('click', () => { el.remove(); try { localStorage.setItem(HINT_KEY, '1'); } catch (e) { } });
+    document.body.appendChild(el);
+  }
+
+  /* ---------- new version: use it the next time a page opens (never in the middle of a round) ---------- */
+  function swReady() {
+    if (!('serviceWorker' in navigator)) return Promise.resolve();
+    return navigator.serviceWorker.register('sw.js').then(reg => {
+      if (!reg.waiting || !navigator.serviceWorker.controller) return;
+      return new Promise(res => {
+        navigator.serviceWorker.addEventListener('controllerchange', () => location.reload());
+        reg.waiting.postMessage('skip');
+        setTimeout(res, 3000);                      // if it does not switch, just go on
+      });
+    }).catch(() => { });
+  }
+
+  /* ---------- go ---------- */
+  $('#mxSplashRetry').addEventListener('click', () => location.reload());
+  swReady().then(() => {
+    if (!C.API_URL || !getPass()) { signIn(); return; }
+    start();
+  });
+})();

@@ -1,0 +1,1190 @@
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&amp;family=Nunito:wght@700;800;900&amp;family=Bungee&amp;family=Silkscreen&amp;family=Pirata&#43;One&amp;family=Permanent&#43;Marker&amp;family=VT323&amp;family=Fredoka:wght@500;600&amp;family=Russo&#43;One&amp;display=swap">
+<style>
+ 
+:root{--tbh:60px;--nvh:68px;--safeB:env(safe-area-inset-bottom,0px);
+  --mx-font:"Nunito","Arial Rounded MT Bold","Trebuchet MS","Segoe UI",system-ui,sans-serif;    
+  --mx-title:"Cinzel",Georgia,"Times New Roman",serif;                                       
+  --mx-key-gold:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='12' viewBox='0 0 20 12'%3E%3Cpath d='M0 11H20M14 11V1.5H4V8H10V5' fill='none' stroke='%23F4B63F' stroke-width='1.7'/%3E%3C/svg%3E");
+  --mx-key-dark:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='12' viewBox='0 0 20 12'%3E%3Cpath d='M0 11H20M14 11V1.5H4V8H10V5' fill='none' stroke='%23A9782C' stroke-width='1.7'/%3E%3C/svg%3E")}
+body.tabs{padding-top:var(--tbh);padding-bottom:calc(var(--nvh) + var(--safeB) + 8px)}
+body.focus .mx-top,body.focus .mx-tabbar{display:none}
+.mx-top,.mx-tabbar,.mx-scr,.mx-boot,.mx-modal,.mx-toast{font-family:var(--mx-font)}
+:where(.mx-top,.mx-tabbar,.mx-scr,.mx-modal,.mx-boot) :where(button,select,input){font:inherit;color:inherit}
+:where(.mx-top,.mx-tabbar,.mx-scr,.mx-modal,.mx-boot) button{cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+
+ 
+.mx-top{position:fixed;top:0;left:0;right:0;z-index:30;height:var(--tbh);background:rgba(13,31,49,.94);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:3px solid #0A1726}
+.mx-tb-in{max-width:720px;height:100%;margin:0 auto;padding:0 12px;display:flex;align-items:center;gap:10px}
+.mx-logo{display:flex;align-items:center;gap:8px;background:none;border:0;padding:4px 0;min-width:0}
+.mx-logo-mark{flex:none;width:36px;height:36px;display:block}
+.mx-logo-mark svg,.mx-boot-logo svg{width:100%;height:100%;display:block}
+.mx-logo-word{font-weight:900;font-size:1.32rem;color:#F6EBD0;text-shadow:2px 2px 0 #0A1726;white-space:nowrap}
+.mx-logo-wm{display:none}
+.mx-stats{margin-left:auto;display:flex;align-items:center;gap:8px}
+.mx-stat{display:flex;align-items:center;gap:5px;font-weight:900;color:#F6EBD0;font-size:1.08rem;padding:3px 4px}
+.mx-stat .si{width:24px;height:24px;display:block;flex:none}
+.mx-stat .si svg{width:100%;height:100%;display:block}
+.mx-stat small{font-size:.75rem;color:rgba(238,243,248,.68);font-weight:800;margin-left:-2px}
+button.mx-stat{border:2px solid rgba(244,182,63,.6);background:rgba(244,182,63,.12);border-radius:12px;padding:3px 8px}
+button.mx-stat:active{transform:translateY(2px)}
+.mx-sync{flex:none;width:38px;height:34px;border-radius:10px;border:0;background:transparent;padding:0;display:grid;place-items:center}
+.mx-sync svg{width:30px;height:30px}
+.mx-sync.saving svg{animation:mxbob 1s ease-in-out infinite}
+@keyframes mxbob{50%{transform:translateY(-4px)}}
+
+ 
+.mx-tabbar{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;justify-content:center;gap:2px;padding:0 0 var(--safeB);background:#0A1726;border-top:3px solid #0A1726}
+.mx-tab{position:relative;flex:1 1 0;min-width:0;max-width:144px;height:var(--nvh);margin:0;padding:0;border:0;border-radius:0;
+  background:linear-gradient(#25496D,#183450);box-shadow:inset 0 2px 0 rgba(142,197,255,.22);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#F6EBD0}
+.mx-tab .ti{width:38px;height:38px;display:block;transition:transform .2s ease;filter:drop-shadow(2px 2px 0 #0A1726)}
+.mx-tab .ti svg{width:100%;height:100%;display:block}
+.mx-tab:not(.on) .ti{filter:drop-shadow(2px 2px 0 #0A1726) saturate(.8)}
+.mx-tab .tl{position:absolute;left:0;right:0;bottom:5px;text-align:center;font-weight:900;font-size:.8rem;letter-spacing:.02em;white-space:nowrap;
+  opacity:0;transform:translateY(4px);transition:opacity .2s,transform .2s;text-shadow:0 2px 0 #0A1726,1px 0 0 #0A1726,-1px 0 0 #0A1726,0 -1px 0 #0A1726}
+.mx-tab.on{background:linear-gradient(#4E8AC4,#2D6197);box-shadow:inset 0 3px 0 rgba(255,255,255,.35)}
+.mx-tab.on .ti{transform:translateY(-11px) scale(1.22)}
+.mx-tab.on .tl{opacity:1;transform:none}
+.mx-tab:active .ti{transform:translateY(-6px) scale(1.1)}
+
+ 
+.mx-screens{max-width:720px;margin:0 auto;padding:10px 14px 28px;color:#EEF3F8}
+.mx-scr{animation:mxrise .25s ease}
+@keyframes mxrise{from{opacity:0;transform:translateY(8px)}}
+.mx-title{margin:6px 0 0;font-size:1.7rem;font-weight:900;color:#F6EBD0;text-shadow:2px 2px 0 #0A1726}
+.mx-sub{margin:2px 0 12px;color:rgba(238,243,248,.68);font-weight:700}
+.mx-note{text-align:center;color:rgba(238,243,248,.68);font-size:.85rem;margin:10px 0 0}
+.mx-sect{margin:18px 0 8px;font-weight:900;color:#F4B63F;font-size:1rem;letter-spacing:.04em}
+.mx-av{flex:none;border-radius:50%;border:3px solid #0A1726;display:grid;place-items:center;font-weight:900;color:#0A1726;box-shadow:2px 2px 0 #0A1726}
+.mx-av.pic{overflow:hidden;padding:0}
+.mx-av.pic img{width:100%;height:100%;display:block;object-fit:cover}
+.mx-av.rare{outline:2.5px solid #F4B63F;outline-offset:1px;animation:mxrare 2.2s ease-in-out infinite}
+@keyframes mxrare{0%,100%{filter:drop-shadow(0 0 0 rgba(244,182,63,0))}50%{filter:drop-shadow(0 0 5px rgba(244,182,63,.95))}}
+.mx-chips{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 8px;margin:0 -2px 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.mx-chips::-webkit-scrollbar{display:none}
+.mx-chips:empty{display:none}
+.mx-chip{flex:none;display:flex;align-items:center;gap:6px;min-height:40px;padding:0 14px 0 6px;border-radius:999px;border:3px solid #0A1726;background:#F6EBD0;color:#0A1726;font-weight:900;white-space:nowrap}
+.mx-chip.txt{padding:0 14px}
+.mx-chip .em{width:28px;height:28px;flex:none}
+.mx-chip .em svg{width:100%;height:100%;display:block}
+.mx-chip.on{background:#F4B63F;box-shadow:2px 2px 0 #0A1726}
+.mx-btabs{display:flex;gap:6px;margin:4px 0 12px}
+.mx-btab{flex:1;min-width:0;min-height:42px;border-radius:12px;border:3px solid #0A1726;background:#F6EBD0;color:#0A1726;font-weight:900;display:flex;align-items:center;justify-content:center;gap:6px}
+.mx-btab svg{width:20px;height:20px}
+.mx-btab.on{background:#F4B63F;box-shadow:0 3px 0 #0A1726}
+
+ 
+.mx-hb-logo{display:none}
+html.mx-img .mx-hb-logo{display:block;width:104px;height:104px;margin:4px auto 8px;background:var(--mx-logo) center/contain no-repeat;animation:mxbob 2.6s ease-in-out infinite}
+.mx-hb-head{display:flex;align-items:center;gap:10px}
+.mx-hb-gator{width:92px;flex:none}
+.mx-hb-gator .gator{width:100%;height:auto;animation:mxbob 2.4s ease-in-out infinite}
+.mx-seas{display:grid;gap:14px}
+.mx-seacard{display:grid;grid-template-columns:auto 1fr;gap:12px 14px;align-items:center;padding:14px;border-radius:20px;background:#F6EBD0;color:#0A1726;border:3px solid #0A1726;box-shadow:5px 5px 0 #0A1726;position:relative}
+.mx-seacard.here{box-shadow:5px 5px 0 #0A1726,0 0 0 4px #F4B63F}
+.mx-seacard .emb{width:74px;height:74px;grid-row:span 2}
+.mx-seacard .emb svg{width:100%;height:100%;display:block}
+.mx-seacard h3{margin:0;font-size:1.25rem;font-weight:900}
+.mx-seacard .st{font-size:.85rem;font-weight:700;color:#4A5868}
+.mx-bar{height:14px;border-radius:8px;background:#E2D3AE;border:2px solid #0A1726;overflow:hidden;margin-top:6px}
+.mx-bar i{display:block;height:100%;background:linear-gradient(90deg,#F4B63F,#FFD27A)}
+.mx-seacard .meta{display:flex;justify-content:space-between;gap:8px;font-size:.8rem;font-weight:800;color:#4A5868;margin-top:4px}
+.mx-seacard .go{grid-column:1/-1;min-height:48px;border-radius:14px;border:3px solid #0A1726;background:#F4B63F;box-shadow:0 4px 0 #0A1726;font-weight:900;font-size:1.1rem;color:#0A1726;display:flex;align-items:center;justify-content:center;gap:6px;text-decoration:none}
+.mx-seacard .go:active{transform:translateY(3px);box-shadow:0 1px 0 #0A1726}
+.mx-seacard .tag{position:absolute;top:-12px;right:14px;background:#F4B63F;border:3px solid #0A1726;border-radius:999px;padding:1px 10px;font-weight:900;font-size:.75rem}
+.mx-seacard.soon{background:transparent;color:rgba(238,243,248,.68);border:3px dashed rgba(142,197,255,.45);box-shadow:none}
+.mx-seacard.soon .emb{grid-row:auto;width:56px;height:56px;opacity:.7}
+.mx-seacard.soon h3{color:#F6EBD0;font-size:1.05rem}
+
+ 
+.mx-lb{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;padding:8px 0 4px}
+.mx-lbrow{display:flex;align-items:center;gap:10px;padding:10px 12px;min-height:64px}
+.mx-rk{flex:none;width:34px;display:grid;place-items:center;font-weight:900;font-size:1.1rem;color:var(--np-rank)}
+.mx-rk svg{width:34px;height:38px;display:block}
+.mx-lbrow .mx-av{width:42px;height:42px;font-size:1rem;box-shadow:none;border-width:2px}
+.mx-who{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start}
+.mx-who b{display:flex;align-items:center;gap:6px;max-width:100%;min-width:0;font-weight:900;font-size:1.02rem}
+.mx-who b .nm{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mx-cls{flex:none;font-size:.72rem;font-weight:900;background:#0F2438;color:#F6EBD0;border-radius:6px;padding:1px 7px}
+.mx-you{flex:none;font-size:.68rem;font-weight:900;letter-spacing:.06em;background:#F4B63F;color:#0A1726;border:2px solid #0A1726;border-radius:999px;padding:0 6px}
+.mx-who .mx-ttl{margin-top:5px;max-width:100%}
+.mx-val{flex:none;font-weight:900;font-size:1.05rem;display:flex;align-items:center;gap:4px}
+.mx-val svg{width:20px;height:20px}
+.mx-gap{text-align:center;font-weight:900;color:rgba(238,243,248,.68);letter-spacing:.35em;padding:0}
+.mx-empty{padding:22px;text-align:center;font-weight:800;color:#4A5868;background:#F6EBD0;border:3px solid #0A1726;border-radius:18px;box-shadow:4px 4px 0 #0A1726}
+
+ 
+.np{--np-bg:#F6EBD0;--np-ink:#0A1726;--np-rank:#2E7D53;position:relative;background:var(--np-bg);color:var(--np-ink);border:2px solid #0A1726;border-radius:16px;box-shadow:3px 3px 0 #0A1726}
+.np.c-sky{--np-bg:#B5D4F4}
+.np.c-mint{--np-bg:#BDEBD3}
+.np.c-rose{--np-bg:#F4C0D1}
+.np.c-lilac{--np-bg:#CECBF6}
+.np.c-sand{--np-bg:#FAC775}
+.np.c-sunset{--np-bg:#F0997B}
+ 
+.np.f-rope::before{content:"";position:absolute;inset:3px;border:1.5px dashed rgba(138,90,50,.55);border-radius:12px;pointer-events:none}
+.np.f-shell{box-shadow:inset 0 0 0 2px #F4C0D1,3px 3px 0 #0A1726}
+.np.f-coral{border:3px solid #D85A30;box-shadow:0 0 0 1.5px #0A1726,3px 3px 0 1.5px #0A1726}
+.np.f-silver{border:3px solid #D3DAE2;box-shadow:0 0 0 1.5px #0A1726,inset 0 0 0 1px #7D8794,3px 3px 0 1.5px #0A1726}
+.np.f-gold{border:3px solid #F4B63F;box-shadow:0 0 0 1.5px #0A1726,inset 0 0 0 1px #B97C0A,3px 3px 0 1.5px #0A1726}
+.np.f-trident{border:3px solid #F4B63F;box-shadow:inset 0 0 0 1.5px #0A1726,inset 0 0 0 3.5px #3FC4A8,0 0 0 1.5px #0A1726,3px 3px 0 1.5px #0A1726}
+ 
+html.mx-frames .np{border:0;border-radius:0;background:none;box-shadow:none}
+html.mx-frames .np::before{content:"";position:absolute;inset:4px;border:0;border-radius:10px;background:var(--np-bg);pointer-events:none}
+html.mx-frames .np::after{content:"";position:absolute;inset:-4px;border-style:solid;border-width:35px;border-image-source:var(--fr);border-image-slice:64;border-image-repeat:stretch;pointer-events:none;z-index:2}
+html.mx-frames .np>*:not(.np-gem):not(.np-fx){position:relative;z-index:1}
+html.mx-frames .mx-lbrow.np{padding:12px 16px;min-height:68px}
+html.mx-frames .np.np-mini::before{inset:3px;border-radius:7px}
+html.mx-frames .np.np-mini::after{inset:-2px;border-width:19px}
+html.mx-frames .np.f-rope{--fr:var(--fr-f-rope)}
+html.mx-frames .np.f-shell{--fr:var(--fr-f-shell)}
+html.mx-frames .np.f-coral{--fr:var(--fr-f-coral)}
+html.mx-frames .np.f-silver{--fr:var(--fr-f-silver)}
+html.mx-frames .np.f-gold{--fr:var(--fr-f-gold)}
+html.mx-frames .np.f-trident{--fr:var(--fr-f-trident)}
+.np-fx{display:none}
+@supports (-webkit-mask-box-image: none){
+  html.mx-frames .np.f-silver>.np-fx,html.mx-frames .np.f-gold>.np-fx,html.mx-frames .np.f-trident>.np-fx{display:block;position:absolute;inset:-4px;z-index:3;pointer-events:none;overflow:hidden;
+    -webkit-mask-box-image:var(--fr) 64 / 35px stretch}
+  html.mx-frames .np.np-mini>.np-fx{inset:-2px;-webkit-mask-box-image:var(--fr) 64 / 19px stretch}
+  .np-fx::after{content:"";position:absolute;top:-10%;bottom:-10%;left:-30%;width:16%;transform:skewX(-20deg);opacity:0}
+  .np.f-silver>.np-fx::after{background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);animation:mxglint 7s ease-in-out infinite}
+  .np.f-gold>.np-fx::after{background:linear-gradient(90deg,transparent,rgba(255,250,225,.6),transparent);animation:mxglint 6s ease-in-out infinite 1s}
+  .np.f-trident>.np-fx::after{width:9%;background:linear-gradient(90deg,transparent 0 20%,#fff 20% 38%,transparent 38% 62%,#fff 62% 74%,transparent 74%);animation:mxglint2 4.5s cubic-bezier(.6,0,.4,1) infinite .5s}
+}
+@keyframes mxglint{0%{left:-30%;opacity:0}5%{opacity:1}35%{left:115%;opacity:1}36%,100%{left:115%;opacity:0}}
+@keyframes mxglint2{0%{left:-20%;opacity:0}2%{opacity:1}14%{left:115%;opacity:1}15%,100%{left:115%;opacity:0}}
+ 
+.np-gem{position:absolute;top:-12px;right:12px;width:28px;height:28px;z-index:2;pointer-events:none}
+.np-gem svg{width:100%;height:100%;display:block}
+
+ 
+.mx-ttl{position:relative;overflow:hidden;display:inline-flex;align-items:center;height:22px;box-sizing:border-box;padding:0 8px;border:2px solid #0A1726;border-radius:6px;
+  white-space:nowrap;line-height:1;font-family:var(--mx-font);font-weight:800;font-size:12px;background:#E6F1FB;color:#0C447C}
+.mx-ttl.t-beginner{font-family:"Fredoka",var(--mx-font);font-weight:600;font-size:13px;background:#E6F1FB;color:#0C447C}
+.mx-ttl.t-level1,.mx-ttl.t-level100,.mx-ttl.t-npc{font-family:"Silkscreen",monospace;font-weight:400;font-size:12px;background:#D3D1C7;color:#2C2C2A}
+.mx-ttl.t-404{font-family:"VT323",monospace;font-weight:400;font-size:18px;background:#D3D1C7;color:#2C2C2A}
+.mx-ttl.t-bigbrain{font-family:"Fredoka",var(--mx-font);font-weight:600;font-size:13px;background:#F4C0D1;color:#72243E}
+.mx-ttl.t-calc{font-family:"VT323",monospace;font-weight:400;font-size:17px;background:#C0DD97;color:#173404}
+.mx-ttl.t-boss{font-family:"Bungee",var(--mx-font);font-weight:400;font-size:11px;background:#791F1F;color:#FCEBEB}
+.mx-ttl.t-captain{font-family:"Pirata One",Georgia,serif;font-weight:400;font-size:16px;background:#0C447C;color:#FAC775}
+.mx-ttl.t-chill,.mx-ttl.t-aura,.mx-ttl.t-goat,.mx-ttl.t-legend{gap:4px}
+.mx-ttl.t-chill::before,.mx-ttl.t-aura::before,.mx-ttl.t-goat::before,.mx-ttl.t-legend::before{content:"";flex:none;width:14px;height:14px;background:center/contain no-repeat}
+ 
+.mx-ttl.t-chill{font-family:"Permanent Marker",var(--mx-font);font-weight:400;font-size:13px;background:#1D6B6B;color:#E9FFF6;animation:mxsway 3.4s ease-in-out infinite}
+.mx-ttl.t-chill::before{width:16px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 12'%3E%3Cpath d='M1 3.5H17' stroke='%23E9FFF6' stroke-width='1.6'/%3E%3Cpath d='M2 3h6v2.6a3 3 0 0 1-6 0zM10 3h6v2.6a3 3 0 0 1-6 0z' fill='%230A1726' stroke='%23E9FFF6' stroke-width='1'/%3E%3Cpath d='M3.4 4.6l1.6 1.4M11.4 4.6l1.6 1.4' stroke='%23E9FFF6' stroke-width='.9' stroke-linecap='round'/%3E%3C/svg%3E")}
+ 
+.mx-ttl.t-aura{font-family:"Bungee",var(--mx-font);font-weight:400;font-size:11px;background:#1B0F33;color:#D9C2FF}
+.mx-ttl.t-aura::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 16'%3E%3Cpath d='M8.5 1 L2.5 9 H6.5 L5.5 15 L11.5 6.5 H7.5Z' fill='%23FFE45C' stroke='%23FFF6C9' stroke-width='.8' stroke-linejoin='round'/%3E%3C/svg%3E")}
+@supports ((-webkit-background-clip:text) or (background-clip:text)){
+  .mx-ttl.t-aura{background:linear-gradient(90deg,#C9A7FF,#7FE3FF,#FF9DE2,#C9A7FF) 0 0/300% 100%,#1B0F33;-webkit-background-clip:text,padding-box;background-clip:text,padding-box;color:transparent;animation:mxflow 4s linear infinite}
+}
+@keyframes mxflow{to{background-position:-300% 0,0 0}}
+ 
+.mx-ttl.t-goat{font-family:"Russo One","Bungee",var(--mx-font);font-weight:400;font-size:12px;letter-spacing:.06em;background:#7A1420;color:#FFD66B}
+.mx-ttl.t-goat::before{width:15px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 14'%3E%3Cpath d='M1.5 12 L2.5 3.5 L5.8 7 L8 1.5 L10.2 7 L13.5 3.5 L14.5 12Z' fill='%23FFD66B' stroke='%23FFF1B8' stroke-width='.8' stroke-linejoin='round'/%3E%3Ccircle cx='8' cy='9' r='1.3' fill='%237A1420'/%3E%3C/svg%3E")}
+ 
+.mx-ttl.t-goat::before{transform-origin:50% 100%;animation:mxcrown 3.2s cubic-bezier(.3,0,.3,1) infinite}
+@keyframes mxcrown{0%,70%,100%{transform:none}76%{transform:translateY(-4px) rotate(-14deg)}82%{transform:translateY(-1px) rotate(10deg)}88%{transform:scale(1.15,.85)}94%{transform:none}}
+ 
+.mx-ttl.t-legend{font-family:"Cinzel",Georgia,serif;font-weight:900;font-size:12px;letter-spacing:.14em;text-transform:uppercase;background:#121214;color:#F4C65A;border-color:#E8B54A}
+.mx-ttl.t-legend::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cg fill='none' stroke='%23F4C65A' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 15V3.5M3.5 4v2.5a4.5 4.5 0 0 0 9 0V4'/%3E%3Cpath d='M2 5.5L3.5 3L5 5.5M6.5 4L8 1.5L9.5 4M11 5.5L12.5 3L14 5.5'/%3E%3C/g%3E%3C/svg%3E")}
+.mx-ttl.t-legend::after{content:"";position:absolute;top:-4px;bottom:-4px;left:-40%;width:22%;transform:skewX(-20deg);background:linear-gradient(90deg,transparent 0 20%,rgba(255,255,255,.9) 20% 40%,transparent 40% 62%,rgba(255,255,255,.9) 62% 76%,transparent 76%);animation:mxtglint 4.5s cubic-bezier(.6,0,.4,1) infinite}
+@keyframes mxsway{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
+@keyframes mxtglint{0%{left:-40%}14%,100%{left:130%}}
+
+ 
+.mx-shophead{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.mx-coinbig{display:inline-flex;align-items:center;gap:6px;height:42px;padding:0 14px 0 8px;margin-top:6px;border-radius:999px;background:#0A1A2A;border:3px solid #F4B63F;font-weight:900;font-size:1.3rem;color:#F6EBD0;box-shadow:3px 3px 0 #0A1726}
+.mx-coinbig svg{width:28px;height:28px}
+.mx-mycard{display:grid;grid-template-columns:minmax(0,1fr);margin:14px 0 10px}
+.mx-shopbar{position:sticky;top:calc(var(--tbh) + 2px);z-index:5;margin:0 -14px;padding:4px 14px 2px;background:linear-gradient(#0F2438 88%,rgba(15,36,56,0))}
+.mx-mycard .mx-lbrow{min-height:70px}
+.mx-buyrow{display:flex;justify-content:center;margin:2px 0 14px}
+.mx-buy{min-width:200px;gap:8px}
+.mx-buy svg{width:26px;height:26px}
+.mx-buy.using{background:#CFF5E3}
+.mx-buy.no{background:#C9CED6;color:#4A5868}
+.mx-shopgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:12px}
+.mx-item{position:relative;display:flex;flex-direction:column;align-items:center;gap:8px;padding:16px 8px 10px;border-radius:16px;border:3px solid #0A1726;background:#F6EBD0;color:#0A1726;box-shadow:3px 3px 0 #0A1726;min-height:128px}
+.mx-item.sel{box-shadow:0 0 0 4px #F4B63F,4px 4px 0 4px #0A1726;transform:translateY(-2px)}
+.mx-item{min-width:0}
+.mx-item .sw{flex:1;display:grid;place-items:center;min-height:52px;max-width:100%}
+.mx-item .mx-ttl{max-width:100%}
+.mx-item .mx-av{width:72px;height:72px}
+.mx-item .inm{font-weight:900;font-size:.95rem}
+.mx-item .ist{display:inline-flex;align-items:center;gap:4px;min-height:26px;padding:0 10px;border-radius:999px;font-weight:900;font-size:.9rem;background:#fff;border:2px solid #0A1726}
+.mx-item .ist svg{width:18px;height:18px}
+.mx-item .ist.poor{color:#8A93A0;border-color:#8A93A0}
+.mx-item .ist.own{background:#E6F1FB}
+.mx-item .ist.use{background:#56D9A4}
+.np.np-mini{width:110px;height:44px;border-radius:12px;display:flex;align-items:center;gap:6px;padding:0 10px}
+.np-mini .d{flex:none;width:22px;height:22px;border-radius:50%;background:#FFD27A;border:2px solid #0A1726}
+.np-mini .l{flex:1;height:8px;border-radius:4px;background:currentColor;opacity:.35}
+.np-mini .np-gem{top:-10px;right:8px;width:20px;height:20px}
+
+ 
+.mx-pcard{display:flex;align-items:center;gap:14px;padding:14px;border-radius:20px;background:#F6EBD0;color:#0A1726;border:3px solid #0A1726;box-shadow:5px 5px 0 #0A1726;margin:8px 0 14px}
+.mx-pcard .mx-av{width:64px;height:64px;font-size:1.4rem}
+.mx-pcard h3{margin:0;font-size:1.3rem;font-weight:900}
+.mx-pcard p{margin:2px 0 0;font-size:.85rem;font-weight:700;color:#4A5868;word-break:break-all}
+.mx-tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:6px}
+.mx-tile{background:rgba(246,235,208,.08);border:3px solid rgba(142,197,255,.45);border-radius:16px;padding:10px 8px;text-align:center}
+.mx-tile b{display:block;font-size:1.4rem;font-weight:900;color:#F6EBD0;line-height:1.15}
+.mx-tile b small{font-size:.6em;color:rgba(238,243,248,.68)}
+.mx-tile span{font-size:.75rem;font-weight:800;color:rgba(238,243,248,.68)}
+.mx-tile .ic{width:26px;height:26px;margin:0 auto 2px;display:block}
+.mx-tile .ic svg{width:100%;height:100%}
+.mx-seahead{display:flex;align-items:center;gap:10px;margin:20px 0 8px}
+.mx-seahead .emb{width:44px;height:44px;flex:none}
+.mx-seahead .emb svg{width:100%;height:100%;display:block}
+.mx-seahead div{flex:1;min-width:0}
+.mx-seahead b{display:block;font-weight:900;color:#F6EBD0;font-size:1.1rem}
+.mx-seahead span{font-size:.8rem;font-weight:800;color:rgba(238,243,248,.68)}
+.mx-seahead .mx-bar{margin-top:4px;height:10px}
+.mx-seahead .cnt{flex:none;font-weight:900;color:#F4B63F;display:flex;align-items:center;gap:3px}
+.mx-seahead .cnt svg{width:18px;height:18px}
+.mx-islist{display:grid;gap:8px}
+.mx-irow{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:14px;background:#F6EBD0;color:#0A1726;border:3px solid #0A1726;box-shadow:3px 3px 0 #0A1726;text-decoration:none;text-align:left;width:100%}
+.mx-irow.lock{background:rgba(246,235,208,.12);color:rgba(238,243,248,.68);border-color:rgba(142,197,255,.45);box-shadow:none}
+.mx-irow .no{flex:none;width:30px;height:30px;border-radius:50%;background:#0F2438;color:#F6EBD0;display:grid;place-items:center;font-weight:900;font-size:.9rem}
+.mx-irow.lock .no{background:transparent;border:2px dashed rgba(142,197,255,.45)}
+.mx-irow .nm{flex:1;min-width:0;font-weight:900}
+.mx-irow .nm small{display:block;font-weight:700;font-size:.75rem;color:#4A5868}
+.mx-irow.lock .nm small{color:rgba(238,243,248,.38)}
+.mx-irow .stz{flex:none;display:flex;gap:1px}
+.mx-irow .stz svg{width:20px;height:20px}
+.mx-irow .lk{width:22px;height:22px}
+.mx-irow .go{flex:none;font-weight:900;font-size:1.3rem;color:#B97C0A}
+
+ 
+.mx-setgroup{border-radius:18px;background:#F6EBD0;color:#0A1726;border:3px solid #0A1726;box-shadow:4px 4px 0 #0A1726;overflow:hidden;margin-bottom:14px}
+.mx-setgroup.teacher{background:#DDEBFA}
+.mx-setrow{display:flex;align-items:center;gap:12px;padding:12px 14px;border:0;border-bottom:2px solid rgba(10,23,38,.1);min-height:60px;text-decoration:none;color:inherit;background:none;width:100%;text-align:left}
+.mx-setrow:last-child{border-bottom:0}
+.mx-setrow .sic{flex:none;width:30px;height:30px}
+.mx-setrow .sic svg{width:100%;height:100%}
+.mx-setrow .sl{flex:1;font-weight:900}
+.mx-setrow .sl small{display:block;font-weight:700;font-size:.78rem;color:#4A5868}
+.mx-setrow .sv{font-weight:800;color:#4A5868;text-align:right;font-size:.9rem;max-width:55%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mx-setrow .chev{font-weight:900;font-size:1.3rem;color:#4A5868}
+.mx-switch{flex:none;width:56px;height:32px;border-radius:999px;border:3px solid #0A1726;background:#C9CED6;position:relative;padding:0;transition:background .2s}
+.mx-switch::after{content:'';position:absolute;top:2px;left:2px;width:22px;height:22px;border-radius:50%;background:#fff;border:2px solid #0A1726;transition:transform .2s}
+.mx-switch[aria-checked="true"]{background:#56D9A4}
+.mx-switch[aria-checked="true"]::after{transform:translateX(24px)}
+.mx-setnote{color:rgba(238,243,248,.68);font-size:.82rem;font-weight:700;margin:-6px 4px 14px}
+
+ 
+.mx-modal{position:fixed;inset:0;z-index:60;background:rgba(5,12,20,.72);display:grid;place-items:center;padding:16px;animation:mxfade .2s}
+@keyframes mxfade{from{opacity:0}}
+.mx-sheet{width:100%;max-width:420px;background:#F6EBD0;color:#0A1726;border:3px solid #0A1726;border-radius:22px;box-shadow:6px 6px 0 #0A1726;padding:18px;text-align:center;animation:mxpop .3s ease;max-height:88vh;overflow:auto}
+@keyframes mxpop{from{transform:scale(.85)}}
+.mx-sheet h2{margin:0 0 4px;font-size:1.45rem;font-weight:900}
+.mx-sheet p{margin:6px 0}
+.mx-sheet .mx-irow{background:#fff}
+.mx-sheet .mx-sea{margin:14px 0 6px;text-align:left;font-weight:900;color:#2A6FB8;display:flex;align-items:center;gap:6px}
+.mx-sheet .mx-sea .em{width:24px;height:24px}
+.mx-sheet .mx-sea .em svg{width:100%;height:100%;display:block}
+.mx-sheet .mx-mycard{text-align:left;margin:18px 4px 6px}
+.mx-small{font-size:.85rem;color:#4A5868}
+.mx-btn{min-height:52px;padding:0 24px;border-radius:14px;background:#F4B63F;color:#0A1726;border:3px solid #0A1726;box-shadow:3px 3px 0 #0A1726;font-weight:900;font-size:1.15rem;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.mx-btn.alt{background:#F6EBD0}
+.mx-btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 #0A1726}
+.mx-btn svg{width:24px;height:24px;margin-right:6px}
+.mx-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.mx-rlabel{margin:12px 0 6px;font-weight:900;text-align:left}
+.mx-clsrow{display:flex;gap:8px;flex-wrap:wrap}
+.mx-clsbtn{flex:1;min-width:64px;min-height:50px;border-radius:14px;border:3px solid #0A1726;background:#fff;color:#0A1726;font-weight:900;font-size:1.2rem}
+.mx-clsbtn.on{background:#F4B63F;box-shadow:3px 3px 0 #0A1726}
+.mx-field{width:100%;min-height:52px;border-radius:14px;border:3px solid #0A1726;background:#fff;color:#0A1726;font:inherit;font-size:1.1rem;font-weight:700;text-align:center;padding:0 10px}
+.mx-msg{min-height:1.4em;font-weight:800}
+.mx-msg.bad{color:#C0404A}
+.mx-toast{position:fixed;left:50%;bottom:calc(var(--nvh) + var(--safeB) + 14px);z-index:65;transform:translateX(-50%);background:#F6EBD0;color:#0A1726;border:3px solid #0A1726;box-shadow:4px 4px 0 #0A1726;border-radius:14px;padding:10px 18px;font-weight:900;animation:mxtoast 2.2s ease forwards;white-space:nowrap}
+body.focus .mx-toast{bottom:22px}
+@keyframes mxtoast{0%{opacity:0;transform:translate(-50%,20px)}12%,80%{opacity:1;transform:translate(-50%,0)}100%{opacity:0;transform:translate(-50%,10px)}}
+
+ 
+.mx-boot{position:fixed;inset:0;z-index:70;display:grid;place-items:center;padding:20px;background:#0F2438;-webkit-user-select:none;user-select:none;color:#F6EBD0}
+.mx-bootcard{text-align:center;max-width:360px;width:100%;margin-top:-8vh}
+.mx-boot-logo{width:84px;height:84px;margin:0 auto 4px}
+.mx-boot-word{display:none}
+.mx-boot-name{font-weight:900;font-size:2rem;color:#F6EBD0;text-shadow:3px 3px 0 #0A1726}
+.mx-boot-bar{width:min(220px,60vw);height:8px;margin:20px auto 0;border-radius:4px;background:rgba(142,197,255,.2);overflow:hidden}
+.mx-boot-bar i{display:block;width:0;height:100%;border-radius:4px;background:linear-gradient(90deg,#F4B63F,#FFD27A);transition:width .35s ease}
+.mx-boot-msg{margin:18px 0 14px;font-weight:900;font-size:1.15rem;color:#F6EBD0;text-shadow:2px 2px 0 #0A1726}
+.mx-boot-msg:empty{display:none}
+.mx-boot-foot{position:absolute;left:0;right:0;bottom:0;max-width:760px;margin:0 auto;display:flex;align-items:flex-end;gap:14px;padding:16px 16px calc(18px + env(safe-area-inset-bottom,0px))}
+.mx-boot-lore{flex:1;min-width:0;max-width:300px;margin:0;min-height:2.8em;font-family:Cambria,Georgia,"Times New Roman",serif;font-style:italic;font-size:.92rem;line-height:1.4;color:rgba(246,235,208,.78);text-align:left;transition:opacity .3s ease}
+.mx-boot-lore.out{opacity:0}
+.mx-boot-load{flex:none;margin-left:auto;display:flex;align-items:center;gap:4px}
+.mx-boot-finn{width:58px}
+.mx-boot-finn .gator{display:block;width:100%;height:auto;animation:mxbob 1.6s ease-in-out infinite}
+.mx-boot-ltxt{font-weight:900;font-size:.95rem;color:#F6EBD0;letter-spacing:.03em;white-space:nowrap}
+.mx-boot-ltxt i{display:inline-block;font-style:normal;animation:mxdot 1.2s steps(1) infinite}
+.mx-boot-ltxt i:nth-child(2){animation-delay:.2s}.mx-boot-ltxt i:nth-child(3){animation-delay:.4s}
+@keyframes mxdot{0%{opacity:.2}30%,100%{opacity:1}}
+.mx-boot[data-err] .mx-boot-bar,.mx-boot[data-err] .mx-boot-foot{display:none}
+.mx-acc{margin:4px auto 0;max-width:320px;padding:8px 12px;border-radius:14px;background:rgba(246,235,208,.1);border:2px solid rgba(142,197,255,.45);display:flex;flex-direction:column;gap:2px;font-size:.85rem;color:rgba(238,243,248,.75);overflow-wrap:anywhere}
+.mx-acc b{color:#F6EBD0;font-size:1rem}
+.mx-acc.warn{margin-top:8px;border-color:#FF8C91;background:rgba(255,140,145,.14)}
+.mx-acc.warn b{color:#FF8C91}
+
+ 
+html.mx-img .mx-logo-mark{width:40px;height:40px;background:var(--mx-logo-s) center/contain no-repeat}
+html.mx-img .mx-logo-word{display:none}
+html.mx-img .mx-logo-wm{display:block;flex:none;width:206px;height:24px;background:var(--mx-word-bar) left center/contain no-repeat}
+html.mx-img .mx-boot-logo{width:120px;height:120px;margin-bottom:10px;background:var(--mx-logo) center/contain no-repeat}
+html.mx-img .mx-boot-name{display:none}
+html.mx-img .mx-boot-word{display:block;max-width:300px;margin:0 auto 6px;padding:10px 14px;background:#F6EBD0;border:3px solid #0A1726;border-radius:16px;box-shadow:4px 4px 0 #0A1726}
+.mx-boot-word i{display:block;width:100%;aspect-ratio:1200/194;background:var(--mx-word) center/contain no-repeat}
+@media (max-width:479px){ html.mx-img .mx-logo-wm{display:none} }
+@media (max-width:370px){ .mx-logo-word{font-size:1.12rem} .mx-stat{font-size:.98rem} .mx-stat small{display:none} .mx-stats{gap:6px} }
+
+ 
+.gator .ju,.gator .jl,.gator .gm{transform-box:view-box;transform-origin:44px 49px;transition:transform .22s ease}
+.gator .ju{transform:rotate(-15deg)}
+.gator .jl{transform:rotate(13deg)}
+.gator.shut .ju,.gator.shut .jl{transform:rotate(0deg)}
+.gator.shut .gm{transform:scaleY(.05)}
+.gator .pupil{transition:transform .25s}
+.gator.look .pupil{transform:translateY(-3px)}
+.gator.finn image{opacity:0}
+.gator.finn .f-n{opacity:1}
+.gator.finn.no .f-n,.gator.finn.happy .f-n{opacity:0}
+.gator.finn.no .f-s{opacity:1}
+.gator.finn.happy .f-h{opacity:1}
+
+ 
+.mx-top{background:linear-gradient(#11283E,#0C1F31)}
+.mx-top::after{content:"";position:absolute;left:0;right:0;bottom:0;height:9px;background:var(--mx-key-gold) repeat-x left center/15px 9px;opacity:.5;pointer-events:none}
+.mx-tb-in{padding-bottom:6px}
+.mx-logo-word{font-family:var(--mx-title);font-size:1.12rem;letter-spacing:.06em}
+.mx-stat{height:34px;padding:0 10px 0 5px;border-radius:999px;background:#0A1A2A;border:2px solid #3B4F63}
+button.mx-stat{border-color:rgba(244,182,63,.55);background:#0A1A2A;border-radius:999px;padding:0 10px 0 5px}
+.mx-title,.mx-seacard h3,.mx-sheet h2,.mx-pcard h3,.mx-sect,.mx-boot-name{font-family:var(--mx-title);letter-spacing:.03em}
+.mx-title{font-size:1.6rem}
+.mx-seacard h3{font-size:1.12rem;line-height:1.15}
+.mx-seacard,.mx-sheet,.mx-pcard{position:relative}
+.mx-seacard::before,.mx-pcard::before,.mx-sheet::before{content:"";position:absolute;left:0;right:0;top:0;height:13px;border-radius:17px 17px 0 0;background:#EADFC4 var(--mx-key-dark) repeat-x left center/20px 12px;border-bottom:2px solid #0A1726}
+.mx-sheet::before{border-radius:19px 19px 0 0}
+.mx-seacard,.mx-pcard{padding-top:26px}
+.mx-sheet{padding-top:30px}
+.mx-seacard.soon{padding-top:14px}
+.mx-seacard.soon::before{display:none}
+.mx-seacard .go,.mx-btn{font-family:var(--mx-title);letter-spacing:.05em}
+.mx-seacard .go{box-shadow:0 5px 0 #0A1726}
+.mx-seacard .tag{background:#FF8C91}
+ 
+.mx-seacard .emb.pic{position:relative;border-radius:16px;border:3px solid #0A1726;overflow:hidden;background:var(--mx-sea,none) center/180px,#12355B}
+.mx-seacard .emb.pic img{position:absolute;left:7%;top:24%;width:86%;height:auto}
+.mx-seacard .emb.pic b{position:absolute;right:4px;top:4px;min-width:28px;height:28px;padding:0 5px;border-radius:999px;border:2px solid #0A1726;display:grid;place-items:center;font-family:Cambria,Georgia,serif;font-size:16px;font-weight:700;color:#F6EBD0;text-shadow:1px 1px 0 #0A1726}
+
+ 
+html.calm *,html.calm *::before,html.calm *::after{animation:none !important;transition:none !important}
+@media (min-width:700px){ .mx-screens{max-width:760px;padding-top:20px} }
+</style>
+
+<header class="mx-top" id="mxTop">
+  <div class="mx-tb-in">
+    <button class="mx-logo" id="mxLogo" aria-label="Mathlantis"><span class="mx-logo-mark" id="mxLogoMark"></span><span class="mx-logo-word">Mathlantis</span><span class="mx-logo-wm"></span></button>
+    <div class="mx-stats">
+      <span class="mx-stat" title="Coins"><span class="si" id="mxCoinIcon"></span><b id="mxCoinNum">0</b></span>
+      <button class="mx-stat" id="mxStarBtn" title="Stars" aria-label="Stars: islands to improve"><span class="si" id="mxStarIcon"></span><b id="mxStarNum">0</b><small id="mxStarMax"></small></button>
+      <button class="mx-sync" id="mxSync" hidden></button>
+    </div>
+  </div>
+</header>
+
+<div class="mx-screens" id="mxScreens" hidden>
+  <section class="mx-scr" id="mxShop" hidden></section>
+  <section class="mx-scr" id="mxHarbour" hidden>
+    <div class="mx-hb-logo" role="img" aria-label="Mathlantis"></div>
+    <div class="mx-hb-head"><div class="mx-hb-gator" id="mxHbGator"></div><div><h2 class="mx-title">Harbour</h2><p class="mx-sub" id="mxHbHello">Choose a sea to explore.</p></div></div>
+    <div class="mx-chips" id="mxHbLevels"></div>
+    <div class="mx-seas" id="mxSeaList"></div>
+  </section>
+  <section class="mx-scr" id="mxBoard" hidden></section>
+  <section class="mx-scr" id="mxMe" hidden></section>
+  <section class="mx-scr" id="mxSet" hidden></section>
+</div>
+
+<div id="mxModal"></div>
+
+<div class="mx-boot" id="mxBoot" hidden>
+  <div class="mx-bootcard"><div class="mx-boot-logo" id="mxBootLogo"></div><div class="mx-boot-word" role="img" aria-label="Mathlantis"><i></i></div><div class="mx-boot-name">Mathlantis</div>
+    <div class="mx-boot-bar" role="progressbar" aria-label="Loading"><i id="mxBootBar"></i></div><p class="mx-boot-msg" id="mxBootMsg"></p><div id="mxBootExtra"></div></div>
+  <div class="mx-boot-foot"><p class="mx-boot-lore" id="mxBootLore" aria-live="polite"></p>
+    <div class="mx-boot-load"><div class="mx-boot-finn" id="mxBootFinn"></div><span class="mx-boot-ltxt">Loading<i>.</i><i>.</i><i>.</i></span></div></div>
+</div>
+
+<nav class="mx-tabbar" id="mxTabbar" aria-label="Main">
+  <button class="mx-tab" data-tab="shop" aria-label="Shop"><span class="ti"></span><span class="tl">Shop</span></button>
+  <button class="mx-tab" data-tab="board" aria-label="Ranks"><span class="ti"></span><span class="tl">Ranks</span></button>
+  <button class="mx-tab" data-tab="map" aria-label="Map"><span class="ti"></span><span class="tl">Map</span></button>
+  <button class="mx-tab" data-tab="me" aria-label="Progress"><span class="ti"></span><span class="tl">Progress</span></button>
+  <button class="mx-tab" data-tab="set" aria-label="Settings"><span class="ti"></span><span class="tl">Settings</span></button>
+</nav>
+
+<script>
+
+
+window.MXS = (() => {
+  'use strict';
+  
+  const SECRET_TAPS = 7;                         
+  const BOOT_MIN = 2000, LORE_MS = 4500;         
+  const TOP_N = 10;                              
+  const PREVIEW_COINS = 5000;                    
+  
+  
+  const $ = (s, r) => (r || document).querySelector(s);
+  const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+  const esc = t => String(t == null ? '' : t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+  const MINUS = '−', OL = '#0A1726';
+  const APP = window.MX_APP || null;              // the new site (GitHub): sign-in, links and the server live here
+  const API = !!(APP && APP.api) || !!(window.google && google.script && google.script.run);
+  const BOOT = window.MX_BOOT || {};
+  let OPTS = {}, ME = null, FINN = null, finnWaiters = [], SCENE = null, sceneWaiters = [], screen = '';
+
+   
+  const SETKEY = 'mathlantis-settings';
+  const prefs = (() => { try { return JSON.parse(localStorage.getItem(SETKEY) || '{}') || {}; } catch (e) { return {}; } })();
+  const savePrefs = () => { try { localStorage.setItem(SETKEY, JSON.stringify(prefs)); } catch (e) { } };
+  const applyPrefs = () => document.documentElement.classList.toggle('calm', !!prefs.calm);
+  applyPrefs();
+
+   
+  function starPath(cx, cy, R, r) {
+    let d = '';
+    for (let i = 0; i < 10; i++) {
+      const a = -Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? r : R;
+      d += (i ? 'L' : 'M') + (cx + rr * Math.cos(a)).toFixed(1) + ',' + (cy + rr * Math.sin(a)).toFixed(1);
+    }
+    return d + 'Z';
+  }
+  const STAR = '<svg viewBox="0 0 40 40"><path d="' + starPath(20, 21, 17, 7.5) + '" fill="#F4B63F" stroke="#0A1726" stroke-width="3" stroke-linejoin="round"/></svg>';
+  const smallStar = on => '<svg viewBox="0 0 40 40"><path d="' + starPath(20, 21, 17, 7.5) + '" fill="' + (on ? '#F4B63F' : 'rgba(10,23,38,.15)') + '" stroke="#0A1726" stroke-width="3.5" stroke-linejoin="round"/></svg>';
+  
+  const COIN = '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#F4B63F" stroke="' + OL + '" stroke-width="2.2"/><circle cx="12" cy="12" r="7" fill="none" stroke="#C98F1C" stroke-width="1.3" stroke-dasharray="1.6 1.4"/>' +
+    '<path d="M8,10.2 L12,7.6 L16,10.2z M8.6,15.6 h6.8 M9.6,10.6 v4.6 M12,10.6 v4.6 M14.4,10.6 v4.6" fill="#C98F1C" stroke="#9A6A12" stroke-width="1.3" stroke-linejoin="round"/></svg>';
+  const LOGO = '<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#3E8EDE" stroke="#0A1726" stroke-width="3"/>' +
+    '<path d="M2.45,24 q4.4,-3 8.8,0 t8.8,0 t8.8,0 t8.7,0 A18,18 0 0 1 2.45,24Z" fill="#1C4469"/>' +
+    '<path d="M11,23 l9,-5 l9,5 l-9,5z" fill="#EED9A8" stroke="#0A1726" stroke-width="2" stroke-linejoin="round"/><path d="M14.5,23 l5.5,-3 l5.5,3 l-5.5,3z" fill="#5FBF86"/>' +
+    '<path d="M20,20.5 V8.5" stroke="#0A1726" stroke-width="2" stroke-linecap="round"/><path d="M20.6,8.6 l7,2.8 l-7,2.8z" fill="#F4B63F" stroke="#0A1726" stroke-width="1.8" stroke-linejoin="round"/>' +
+    '<circle cx="20" cy="20" r="18" fill="none" stroke="#0A1726" stroke-width="3"/></svg>';
+  const ICON = {
+    map: '<svg viewBox="0 0 24 24" fill="none" stroke="' + OL + '" stroke-width="2" stroke-linejoin="round"><path d="M2.5 6l6.5-2.5 6 2.5 6.5-2.5v14.5L15 20.5l-6-2.5-6.5 2.5z" fill="#8EC5FF"/><path d="M9 3.5v14.5M15 6v14.5"/><path d="M10.6 9.6l2.8 2.8m0-2.8l-2.8 2.8" stroke="#D9505A" stroke-width="2.4" stroke-linecap="round"/></svg>',
+    trophy: '<svg viewBox="0 0 24 24" fill="none" stroke="' + OL + '" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10v5a5 5 0 0 1-10 0z" fill="#F4B63F"/><path d="M7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3M12 14v4M8 21h8M9 18h6"/></svg>',
+    chart: '<svg viewBox="0 0 24 24" fill="none" stroke="' + OL + '" stroke-width="2" stroke-linejoin="round"><rect x="3.5" y="12" width="4.5" height="8.5" rx="1" fill="#F4B63F"/><rect x="9.75" y="7" width="4.5" height="13.5" rx="1" fill="#56D9A4"/><rect x="16" y="3.5" width="4.5" height="17" rx="1" fill="#8EC5FF"/></svg>',
+    gear: '<svg viewBox="0 0 24 24" fill="none" stroke="' + OL + '" stroke-width="2" stroke-linejoin="round"><path d="M10.3 2.5h3.4l.5 2.6 1.9.8 2.2-1.5 2.4 2.4-1.5 2.2.8 1.9 2.6.5v3.4l-2.6.5-.8 1.9 1.5 2.2-2.4 2.4-2.2-1.5-1.9.8-.5 2.6h-3.4l-.5-2.6-1.9-.8-2.2 1.5-2.4-2.4 1.5-2.2-.8-1.9-2.6-.5v-3.4l2.6-.5.8-1.9-1.5-2.2 2.4-2.4 2.2 1.5 1.9-.8z" fill="#C9A7FF"/><circle cx="12" cy="12" r="3.3" fill="#F6EBD0"/></svg>',
+    
+    chest: '<svg viewBox="0 0 24 24" fill="none" stroke="' + OL + '" stroke-width="1.9" stroke-linejoin="round"><circle cx="8" cy="5.2" r="2.1" fill="#FFE08A"/><circle cx="12.6" cy="3.9" r="2.1" fill="#F4B63F"/><circle cx="16.4" cy="5.6" r="1.9" fill="#FFE08A"/>' +
+      '<path d="M3 10.5a9 5 0 0 1 18 0z" fill="#B9824E"/><path d="M3 10.5h18v10H3z" fill="#A8743F"/><path d="M3 10.5h18M3 14h18" stroke-width="1.6"/><path d="M7 10.5v10M17 10.5v10" stroke="#F4B63F" stroke-width="2.4"/><path d="M7 10.5v10M17 10.5v10" stroke-width=".9" opacity=".6"/>' +
+      '<rect x="10" y="12" width="4" height="4.6" rx="1" fill="#F4B63F"/><circle cx="12" cy="14.1" r=".8" fill="' + OL + '" stroke="none"/></svg>',
+    lock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M8 11V8a4 4 0 0 1 8 0v3"/><rect x="5.5" y="11" width="13" height="9.5" rx="2.5"/></svg>',
+    sound: '<svg viewBox="0 0 24 24" fill="none" stroke="' + OL + '" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#F4B63F"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/></svg>',
+    motion: '<svg viewBox="0 0 24 24" fill="none" stroke="' + OL + '" stroke-width="2.2" stroke-linecap="round"><path d="M3 9q3-3 6 0t6 0 6 0M3 15q3-3 6 0t6 0 6 0" stroke="#3E8EDE"/></svg>',
+    user: '<svg viewBox="0 0 24 24" fill="none" stroke="' + OL + '" stroke-width="2" stroke-linejoin="round"><circle cx="12" cy="8.5" r="4" fill="#FFD27A"/><path d="M4 21a8 8 0 0 1 16 0z" fill="#8EC5FF"/></svg>',
+    board: '<svg viewBox="0 0 24 24" fill="none" stroke="' + OL + '" stroke-width="2" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2" fill="#8EC5FF"/><path d="M7 14l3-3 3 2 4-5M8 21h8M12 18v3"/></svg>',
+    key: '<svg viewBox="0 0 24 24" fill="none" stroke="' + OL + '" stroke-width="2" stroke-linejoin="round"><circle cx="8" cy="12" r="4.5" fill="#F4B63F"/><path d="M12.5 12H21v3M18 12v3"/></svg>',
+    fire: '<svg viewBox="0 0 24 24"><path d="M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-5 3-7 0 2 1 3 2 3 0-3 0-5 1-8z" fill="#FF8C91" stroke="#0A1726" stroke-width="2" stroke-linejoin="round"/></svg>',
+    clock: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="#8EC5FF" stroke="#0A1726" stroke-width="2"/><path d="M12 7v5l3 2" fill="none" stroke="#0A1726" stroke-width="2.2" stroke-linecap="round"/></svg>',
+    tick: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="#56D9A4" stroke="#0A1726" stroke-width="2"/><path d="M8 12.5l3 3 5-6" fill="none" stroke="#0A1726" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    qs: '<svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="3" fill="#F6EBD0" stroke="#0A1726" stroke-width="2"/><path d="M8 9h8M8 13h8M8 17h5" stroke="#0A1726" stroke-width="2" stroke-linecap="round"/></svg>'
+  };
+  const cloudSVG = k => '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M9 25h14a5.5 5.5 0 0 0 .7-10.95A7.5 7.5 0 0 0 9.2 12.6 6.2 6.2 0 0 0 9 25z" fill="' + (k === 'saved' ? '#CFF5E3' : k === 'offline' ? '#FFD9DB' : '#E9DBB8') + '" stroke="#0A1726" stroke-width="2.4" stroke-linejoin="round"/>' +
+    (k === 'saved' ? '<path d="M11.5 18.5l3 3 6-6" fill="none" stroke="#1E9E6A" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>'
+      : k === 'offline' ? '<path d="M16 13.5v5" stroke="#C0404A" stroke-width="3" stroke-linecap="round"/><circle cx="16" cy="22" r="1.7" fill="#C0404A"/>'
+        : '<path d="M16 22v-7m-3 3l3-3 3 3" fill="none" stroke="#0A1726" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>') + '</svg>';
+  function emblem(icon, color) {
+    return '<svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="36" fill="' + (color || '#3E8EDE') + '" stroke="#0A1726" stroke-width="4"/>' +
+      '<path d="M4.6,49 q8.9,-6 17.8,0 t17.8,0 t17.8,0 t17.4,0 A36,36 0 0 1 4.6,49Z" fill="#1C4469"/>' +
+      '<text x="40" y="45" text-anchor="middle" font-family="Cambria,Georgia,serif" font-weight="700" font-size="40" fill="#F6EBD0" stroke="#0A1726" stroke-width="2" paint-order="stroke">' + esc(icon) + '</text>' +
+      '<circle cx="40" cy="40" r="36" fill="none" stroke="#0A1726" stroke-width="4"/></svg>';
+  }
+  const ALLEMB = '<svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="36" fill="#F4B63F" stroke="#0A1726" stroke-width="4"/><path d="' + starPath(40, 42, 24, 10) + '" fill="#F6EBD0" stroke="#0A1726" stroke-width="4" stroke-linejoin="round"/></svg>';
+  const AVC = ['#FFD27A', '#8EC5FF', '#56D9A4', '#FF8C91', '#C9A7FF', '#F6B98A', '#9BE0F0'];
+  const nameHash = name => { let h = 0; for (const ch of String(name || '')) h = (h * 31 + ch.charCodeAt(0)) >>> 0; return h; };
+  
+  const AV_BG = { 'a-deckhand': '#B5D4F4', 'a-sailor': '#F4C0D1', 'a-lookout': '#FAC775', 'a-mapmaker': '#BDEBD3', 'a-cook': '#FFE08A', 'a-helmsman': '#F0997B',
+    'a-diver': '#9BE0F0', 'a-shipwright': '#E8CFA8', 'a-navigator': '#9FE1CB', 'a-captain': '#F7C1C1', 'a-scholar': '#CECBF6', 'a-storm': '#D3D1C7' };
+  let AVPIC = null;
+  
+  function autoAvatar() {
+    const free = shopData().items.find(i => i.type === 'avatar' && !i.price);
+    return free ? free.id : '';
+  }
+  function avatar(name, a) {
+    const id = safeId(a) || autoAvatar(name), it = shopItem(id);
+    if (AVPIC && AVPIC[id]) return '<span class="mx-av pic' + (it && it.price >= 1500 ? ' rare' : '') + '" style="background:' + (AV_BG[id] || '#F6EBD0') + '"><img src="' + AVPIC[id] + '" alt=""></span>';
+    const w = String(name || '?').trim().split(/\s+/).filter(Boolean);
+    const ini = ((w[0] || '?')[0] + (w[1] ? w[1][0] : '')).toUpperCase();
+    return '<span class="mx-av" style="background:' + AVC[nameHash(name) % AVC.length] + '">' + esc(ini) + '</span>';
+  }
+  
+  function medal(rk) {
+    const c = rk === 1 ? ['#F4B63F', '#FFE08A', '#B97C0A'] : rk === 2 ? ['#C9D3DE', '#F1F5F9', '#7D8794'] : ['#E2A779', '#F6CFA9', '#9A5A2E'];
+    return '<svg viewBox="0 0 34 38" aria-label="Rank ' + rk + '"><path d="M10,22 L6,36 L12,33 L15,37 L17,24Z M24,22 L28,36 L22,33 L19,37 L17,24Z" fill="#3E8EDE" stroke="' + OL + '" stroke-width="2" stroke-linejoin="round"/>' +
+      '<circle cx="17" cy="15" r="13" fill="' + c[0] + '" stroke="' + OL + '" stroke-width="2.5"/><circle cx="17" cy="15" r="9" fill="' + c[1] + '" stroke="' + c[2] + '" stroke-width="2"/>' +
+      '<text x="17" y="20" text-anchor="middle" font-family="Trebuchet MS,sans-serif" font-weight="900" font-size="13" fill="' + OL + '">' + rk + '</text></svg>';
+  }
+  
+  function gator(cls) {
+    if (FINN) return '<svg class="gator finn ' + (cls || '') + '" viewBox="0 0 100 100" aria-hidden="true"><g class="gb">' +
+      ['n', 'o', 'h', 's'].map(k => '<image class="f-' + k + '" href="' + FINN[k] + '" x="0" y="0" width="100" height="100"/>').join('') + '</g></svg>';
+    let teethL = '', teethU = '';
+    for (let x = 60; x <= 108; x += 12) {
+      teethL += '<path d="M' + x + ',48 l5,-8 l5,8 Z" fill="#fff" stroke="' + OL + '" stroke-width="2" stroke-linejoin="round"/>';
+      teethU += '<path d="M' + x + ',52 l5,8 l5,-8 Z" fill="#fff" stroke="' + OL + '" stroke-width="2" stroke-linejoin="round"/>';
+    }
+    return '<svg class="gator ' + (cls || '') + '" viewBox="0 0 134 94" aria-hidden="true"><g class="gb">' +
+      '<ellipse cx="30" cy="66" rx="28" ry="21" fill="#4FB37C" stroke="' + OL + '" stroke-width="3"/>' +
+      '<circle cx="14" cy="54" r="4.5" fill="#2E7D53"/><circle cx="24" cy="49" r="4.5" fill="#2E7D53"/><circle cx="35" cy="47" r="4" fill="#2E7D53"/>' +
+      '<g class="gm"><path d="M44,50 L127,22 L127,80 Z" fill="#B23A52" stroke="' + OL + '" stroke-width="3" stroke-linejoin="round"/><path d="M58,57 Q88,52 116,60" stroke="#FF8C91" stroke-width="6" fill="none" stroke-linecap="round"/></g>' +
+      '<g class="jl"><path d="M40,48 H116 Q126,48 126,56 Q126,64 116,64 H44 Z" fill="#4FB37C" stroke="' + OL + '" stroke-width="3" stroke-linejoin="round"/>' + teethL + '</g>' +
+      '<g class="ju"><path d="M40,33 H118 Q130,33 130,42.5 Q130,52 118,52 H42 Z" fill="#4FB37C" stroke="' + OL + '" stroke-width="3" stroke-linejoin="round"/>' + teethU + '<circle cx="121" cy="38" r="3" fill="#2E7D53"/></g>' +
+      '<circle cx="44" cy="49" r="20" fill="#4FB37C" stroke="' + OL + '" stroke-width="3"/>' +
+      '<circle cx="50" cy="28" r="12.5" fill="#4FB37C" stroke="' + OL + '" stroke-width="3"/>' +
+      '<circle cx="52" cy="27" r="8" fill="#fff" stroke="' + OL + '" stroke-width="2"/>' +
+      '<g class="pupil"><circle cx="55" cy="27" r="4" fill="' + OL + '"/><circle cx="56.6" cy="25.4" r="1.4" fill="#fff"/></g>' +
+      '<ellipse cx="51" cy="56" rx="6" ry="3.5" fill="#FF8C91" opacity=".75"/>' +
+      '</g></svg>';
+  }
+
+  
+
+  const B64 = (() => {
+    const out = {};
+    ['mxAssets', 'mxScenery', 'mxAvatars', 'mxFrames'].forEach(id => {
+      const box = document.getElementById(id);
+      if (!box) return;
+      const parts = box.textContent.split(/\[([a-z-]+)\]/);
+      for (let i = 1; i < parts.length; i += 2) out[parts[i]] = parts[i + 1].replace(/[^A-Za-z0-9+/=]/g, '');
+    });
+    return out;
+  })();
+  const mime = k => (/^\/9j\//.test(B64[k] || '') ? 'image/jpeg' : 'image/png');   
+  function loadPics(keys, blobFirst, done) {
+    if (keys.some(k => !B64[k])) return;
+    const blobUrl = (s, type) => { try { const bin = atob(s), u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); return URL.createObjectURL(new Blob([u], { type })); } catch (e) { return ''; } };
+    const urls = {};
+    let left = keys.length, bad = false;
+    keys.forEach(k => {
+      const t = mime(k), data = () => 'data:' + t + ';base64,' + B64[k], blob = () => blobUrl(B64[k], t);
+      const tries = blobFirst ? [blob, data] : [data, blob];
+      const im = new Image();
+      const next = () => { while (tries.length) { const u = tries.shift()(); if (u) { im.src = u; return; } } bad = true; };
+      im.onload = () => { urls[k] = im.src; if (!--left && !bad) done(urls); };
+      im.onerror = next;
+      next();
+    });
+  }
+  $('#mxLogoMark').innerHTML = LOGO; $('#mxBootLogo').innerHTML = LOGO;
+  loadPics(['logo', 'logo-s', 'word', 'word-bar'], false, urls => {
+    const r = document.documentElement;
+    Object.keys(urls).forEach(k => r.style.setProperty('--mx-' + k, 'url("' + urls[k] + '")'));
+    r.classList.add('mx-img');
+    $('#mxLogoMark').innerHTML = ''; $('#mxBootLogo').innerHTML = '';
+  });
+  loadPics(['finn', 'finn-o', 'finn-h', 'finn-s'], true, urls => {
+    FINN = { n: urls.finn, o: urls['finn-o'], h: urls['finn-h'], s: urls['finn-s'] };
+    document.documentElement.classList.add('mx-finn');
+    if (!$('#mxBoot').hidden) $('#mxBootFinn').innerHTML = gator('look');
+    if (screen === 'harbour') $('#mxHbGator').innerHTML = gator('look');
+    finnWaiters.forEach(f => { try { f(FINN); } catch (e) { } });
+  });
+  
+  function onFinn(f) { finnWaiters.push(f); if (FINN) f(FINN); }
+  
+  let CMB = null; const cmbWaiters = [];
+  loadPics(['cmb-a', 'cmb-b', 'cmb-c', 'cmb-d', 'cmb-e', 'cmb-f', 'cmb-g', 'cmb-h'], true, urls => {
+    CMB = 'abcdefgh'.split('').map(k => urls['cmb-' + k]);
+    cmbWaiters.forEach(f => { try { f(CMB); } catch (e) { } });
+  });
+  function onCombo(f) { cmbWaiters.push(f); if (CMB) f(CMB); }
+  
+  loadPics(['sea', 'isl-wide', 'isl-round', 'isl-long'], false, urls => {
+    SCENE = { sea: urls.sea, wide: urls['isl-wide'], round: urls['isl-round'], long: urls['isl-long'] };
+    document.documentElement.style.setProperty('--mx-sea', 'url("' + urls.sea + '")');
+    document.documentElement.classList.add('mx-scene');
+    if (screen === 'harbour') renderHarbour();
+    sceneWaiters.forEach(f => { try { f(SCENE); } catch (e) { } });
+  });
+  
+  
+  loadPics(['fr-rope', 'fr-shell', 'fr-coral', 'fr-silver', 'fr-gold', 'fr-trident'], false, urls => {
+    const r = document.documentElement;
+    Object.keys(urls).forEach(k => r.style.setProperty('--fr-f-' + k.slice(3), 'url("' + urls[k] + '")'));
+    r.classList.add('mx-frames');
+  });
+  loadPics(Object.keys(AV_BG), false, urls => {
+    AVPIC = urls;
+    if (screen === 'board') renderBoard(); else if (screen === 'shop') renderShop(); else if (screen === 'me') renderMe();
+  });
+  
+  function onScene(f) { sceneWaiters.push(f); if (SCENE) f(SCENE); }
+  
+  function seaPic(x, k) {
+    if (!SCENE) return '<span class="emb">' + emblem(x.icon || '?', x.color) + '</span>';
+    return '<span class="emb pic"><img src="' + [SCENE.wide, SCENE.round, SCENE.long][k % 3] + '" alt=""><b style="background:' + esc(x.color || '#3E8EDE') + '">' + esc(x.icon || '?') + '</b></span>';
+  }
+
+   
+  function call(fn) {
+    const args = [].slice.call(arguments, 1);
+    return new Promise((res, rej) => {
+      if (!API) { rej(new Error('offline')); return; }
+      if (APP && APP.api) { APP.api(fn, args).then(res, rej); return; }
+      const run = google.script.run.withSuccessHandler(res).withFailureHandler(rej);
+      if (BOOT.pass) run.api(BOOT.pass, fn, args);          
+      else run[fn].apply(null, args);
+    });
+  }
+  function toast(t) { const el = document.createElement('div'); el.className = 'mx-toast'; el.textContent = t; document.body.appendChild(el); setTimeout(() => el.remove(), 2300); }
+  function modal(html, onMount, sticky) {
+    const root = $('#mxModal');
+    root.innerHTML = '<div class="mx-modal" role="dialog" aria-modal="true"><div class="mx-sheet">' + html + '</div></div>';
+    const m = $('.mx-modal', root);
+    if (!sticky) m.addEventListener('click', e => { if (e.target === m) closeModal(); });
+    if (onMount) onMount($('.mx-sheet', root));
+  }
+  function closeModal() { $('#mxModal').innerHTML = ''; }
+  const levelOf = cls => { const m = String(cls || '').match(/^\s*(\d)/); return m ? 'S' + m[1] : ''; };
+  const pctOf = (f, q) => (q ? Math.round(f / q * 100) + '%' : MINUS);
+  function fmtTime(ms) { const s = Math.round(ms / 1000), m = Math.floor(s / 60), h = Math.floor(m / 60); return h ? h + 'h ' + (m % 60) + 'm' : m + ':' + String(s % 60).padStart(2, '0'); }
+  const sum = a => (a || []).reduce((x, y) => x + (Number(y) || 0), 0);
+  
+  const seaUrl = (id, island) => (APP ? APP.seaUrl(id, island) : ME && ME.url ? ME.url + '?sea=' + encodeURIComponent(id) + (island ? '&island=' + island : '') : '');
+  const appUrl = () => (ME && ME.url) || BOOT.url || '';
+  const harbourUrl = () => (APP ? APP.harbourUrl() : appUrl() ? appUrl() + '?page=harbour' : '');
+
+   
+  function seas() {
+    const list = ((ME && ME.seas) || []).map(x => Object.assign({}, x));
+    if (OPTS.sea && OPTS.info && !list.some(x => x.id === OPTS.sea)) list.unshift(Object.assign({ stars: [], unlocked: [], q: [], first: [] }, OPTS.info, { id: OPTS.sea }));
+    return list.map(x => {
+      if (x.id === OPTS.sea && OPTS.getLocal) Object.assign(x, OPTS.getLocal());      
+      const n = (x.islands || []).length, z = v => Array.from({ length: n }, (_, i) => Number((v || [])[i]) || 0);
+      x.stars = z(x.stars); x.q = z(x.q); x.first = z(x.first);
+      x.unlocked = Array.from({ length: n }, (_, i) => i === 0 || !!(x.unlocked || [])[i]);
+      x.total = sum(x.stars); x.max = n * 3; x.cleared = x.stars.filter(v => v > 0).length;
+      x.coins = Number(x.coins) || 0;
+      return x;
+    });
+  }
+  
+  function totals() {
+    const L = seas();
+    return { stars: sum(L.map(x => x.total)), max: sum(L.map(x => x.max)), coins: sum(L.map(x => x.coins)),
+      q: sum(L.map(x => sum(x.q) + (Number(x.extraQ) || 0))), first: sum(L.map(x => sum(x.first) + (Number(x.extraF) || 0))),
+      acc: sum(L.map(x => x.acc)), best: Math.max(0, ...L.map(x => Number(x.best) || 0)) };
+  }
+
+   
+  const SHOP_PREVIEW = [
+    ['a-deckhand', 'avatar', 'Deckhand', 0], ['a-sailor', 'avatar', 'Sailor', 0], ['a-lookout', 'avatar', 'Lookout', 300], ['a-mapmaker', 'avatar', 'Map-maker', 300],
+    ['a-cook', 'avatar', 'Cook', 300], ['a-helmsman', 'avatar', 'Helmsman', 700], ['a-diver', 'avatar', 'Diver', 700], ['a-shipwright', 'avatar', 'Shipwright', 300],
+    ['a-navigator', 'avatar', 'Navigator', 1500], ['a-captain', 'avatar', 'Captain', 1500], ['a-scholar', 'avatar', 'Sea Scholar', 1500], ['a-storm', 'avatar', 'Storm Rider', 1500],
+    ['f-rope', 'frame', 'Rope', 0], ['f-shell', 'frame', 'Shell', 300], ['f-coral', 'frame', 'Coral', 300], ['f-silver', 'frame', 'Silver', 700], ['f-gold', 'frame', 'Gold', 1000], ['f-trident', 'frame', 'Trident', 1500],
+    ['c-cream', 'color', 'Cream', 0], ['c-sky', 'color', 'Sky', 100], ['c-mint', 'color', 'Mint', 100], ['c-rose', 'color', 'Rose', 150], ['c-lilac', 'color', 'Lilac', 150], ['c-sand', 'color', 'Sand', 200], ['c-sunset', 'color', 'Sunset', 200],
+    ['t-beginner', 'title', 'Beginner', 0], ['t-level1', 'title', 'Level 1', 200], ['t-level100', 'title', 'Level 100', 200], ['t-npc', 'title', 'NPC', 200], ['t-404', 'title', 'Error 404', 200],
+    ['t-bigbrain', 'title', 'Big Brain', 600], ['t-calc', 'title', 'Human Calculator', 600], ['t-boss', 'title', 'Boss Slayer', 600], ['t-captain', 'title', 'Captain', 600],
+    ['t-chill', 'title', 'Chill Guy', 1500], ['t-aura', 'title', 'Aura +9999', 1500], ['t-goat', 'title', 'G.O.A.T.', 1500], ['t-legend', 'title', 'Legend', 1500]
+  ].map(a => ({ id: a[0], type: a[1], name: a[2], price: a[3] }));
+  
+  
+  const SHOP_LOOK = {};
+  const SHOP_TYPES = ['avatar', 'frame', 'color', 'title'];
+  const safeId = s => (/^[a-z0-9-]{1,40}$/.test(String(s || '')) ? String(s) : '');
+  function shopData() {
+    if (!ME) return { items: SHOP_PREVIEW, spent: 0, owned: [], using: {} };
+    if (!ME.shop || !Array.isArray(ME.shop.items)) {   
+      ME.shop = { items: SHOP_PREVIEW, spent: 0, owned: SHOP_PREVIEW.filter(i => !i.price).map(i => i.id), using: {} };
+    }
+    const sd = ME.shop;
+    sd.owned = sd.owned || []; sd.using = sd.using || {};
+    SHOP_TYPES.forEach(t => { if (!sd.using[t] && t !== 'avatar') {   
+      const f = sd.items.find(i => i.type === t && !i.price); sd.using[t] = f ? f.id : ''; } });
+    return sd;
+  }
+  const shopItem = id => shopData().items.find(i => i.id === id) || null;
+  
+  const usingId = t => (t === 'avatar' ? (safeId(shopData().using.avatar) || autoAvatar(ME && ME.profile && ME.profile.name)) : shopData().using[t]);
+  const owns = id => { const it = shopItem(id); return !!it && (!it.price || shopData().owned.indexOf(id) >= 0); };
+  const earned = () => totals().coins + (API ? 0 : PREVIEW_COINS);
+  const coinsLeft = () => Math.max(0, earned() - (Number(shopData().spent) || 0));
+
+   
+  $('#mxCoinIcon').innerHTML = COIN; $('#mxStarIcon').innerHTML = STAR;
+  function paint() {
+    const t = totals();
+    $('#mxCoinNum').textContent = ME ? coinsLeft() : t.coins;
+    $('#mxStarNum').textContent = t.stars;
+    $('#mxStarMax').textContent = t.max ? '/' + t.max : '';
+  }
+  function status(k) {
+    const el = $('#mxSync');
+    if (!API || k === 'local') { el.hidden = true; return; }
+    el.hidden = false; el.className = 'mx-sync ' + k; el.dataset.state = k;
+    el.innerHTML = cloudSVG(k);
+    const t = k === 'saving' ? 'Saving…' : k === 'offline' ? 'Not saved yet: no internet. Your progress is kept on this device and will be saved later.' : 'Saved to your school account';
+    el.setAttribute('aria-label', t); el.title = t;
+  }
+  $('#mxSync').addEventListener('click', () => { const s = $('#mxSync').dataset.state; toast(s === 'offline' ? 'No internet: will save later' : s === 'saving' ? 'Saving…' : 'All saved ✓'); });
+  
+  let tapN = 0, tapT = 0;
+  $('#mxLogo').addEventListener('click', () => {
+    if (!ME || !ME.teacher || !OPTS.unlockAll) return;
+    const now = Date.now(); tapN = now - tapT < 1500 ? tapN + 1 : 1; tapT = now;
+    if (tapN >= SECRET_TAPS) { tapN = 0; OPTS.unlockAll(); }
+  });
+
+   
+  function openStars() {
+    const L = seas();
+    let h = '<h2>' + STAR.replace('<svg ', '<svg width="26" height="26" style="vertical-align:-4px" ') + ' Get more stars!</h2><p class="mx-small">Islands with fewer than 3 stars</p>';
+    let any = false;
+    L.forEach(x => {
+      const rows = [];
+      x.islands.forEach((nm, i) => {
+        if (!x.unlocked[i] || x.stars[i] >= 3) return;
+        const inner = '<span class="no">' + (i + 1) + '</span><span class="nm">' + esc(nm) + '<small>' + (x.stars[i] ? x.stars[i] + ' / 3 stars' : 'No stars yet') + '</small></span>' +
+          '<span class="stz">' + [0, 1, 2].map(k => smallStar(k < x.stars[i])).join('') + '</span><span class="go">›</span>';
+        if (x.id === OPTS.sea) rows.push('<button class="mx-irow" data-i="' + i + '">' + inner + '</button>');
+        else { const u = seaUrl(x.id, i + 1); rows.push(u ? '<a class="mx-irow" href="' + esc(u) + '" target="_top">' + inner + '</a>' : '<div class="mx-irow">' + inner + '</div>'); }
+      });
+      if (!rows.length) return;
+      any = true;
+      h += '<div class="mx-sea"><span class="em">' + emblem(x.icon || '?', x.color) + '</span>' + esc(x.name) + '</div><div class="mx-islist">' + rows.join('') + '</div>';
+    });
+    if (!any) h += '<p style="font-weight:900;margin-top:16px">Every open island has 3 stars. Amazing!</p>';
+    h += '<div class="mx-row"><button class="mx-btn alt" id="mxStarsClose">Close</button></div>';
+    modal(h, sh => {
+      $('#mxStarsClose', sh).addEventListener('click', closeModal);
+      $$('button.mx-irow', sh).forEach(b => b.addEventListener('click', () => { closeModal(); close(); if (OPTS.startIsland) OPTS.startIsland(+b.dataset.i); }));
+    });
+  }
+  $('#mxStarBtn').addEventListener('click', openStars);
+
+  
+
+  function tabIcon(parts) {
+    const halo = parts.map(p => '<path d="' + p[0] + '" fill="' + (p[1] === 'none' ? 'none' : '#F6EBD0') + '" stroke="#F6EBD0" stroke-width="' + ((p[2] || 2) + 3.4) + '" stroke-linejoin="round" stroke-linecap="round"/>').join('');
+    const body = parts.map(p => '<path d="' + p[0] + '" fill="' + p[1] + '" stroke="' + (p[3] || OL) + '" stroke-width="' + (p[2] || 2) + '" stroke-linejoin="round" stroke-linecap="round"/>').join('');
+    return '<svg viewBox="-1 -1 34 34" aria-hidden="true">' + halo + body + '</svg>';
+  }
+  const TAB_ICON = {
+    shop: tabIcon([
+      ['M8 8.5a3 3 0 1 0 6 0a3 3 0 1 0 -6 0z', '#FFD34D'], ['M18 8.5a3 3 0 1 0 6 0a3 3 0 1 0 -6 0z', '#FFD34D'], ['M13 6a3 3 0 1 0 6 0a3 3 0 1 0 -6 0z', '#FFE58A'],
+      ['M4.5 15.5Q4.5 10 16 10Q27.5 10 27.5 15.5Z', '#D08A45'],
+      ['M4.5 15.5h23v10a2 2 0 0 1-2 2h-19a2 2 0 0 1-2-2z', '#A5622A'],
+      ['M9 10.6V27.5M23 10.6V27.5', 'none', 2.2],
+      ['M13.5 16.5h5v6h-5z', '#FFD34D']]),
+    board: tabIcon([
+      ['M9.5 7.5H5.5v2.5a5 5 0 0 0 5 5M22.5 7.5h4v2.5a5 5 0 0 1-5 5', 'none', 2.6],
+      ['M9 4.5h14v7a7 7 0 0 1-14 0z', '#FFC93C'],
+      ['M16.0,6.5 L17.1,9.0 L19.8,9.3 L17.7,11.1 L18.4,13.7 L16.0,12.3 L13.6,13.7 L14.3,11.1 L12.2,9.3 L14.9,9.0Z', '#FFF2B3', 1.4],
+      ['M14 18h4v4h-4z', '#E0A526'],
+      ['M9.5 22h13v3.5h-13z', '#9A6230'],
+      ['M7.5 25.5h17v3.5h-17z', '#6B4220']]),
+    map: tabIcon([
+      ['M3 8.5l8.5-3.5 9 3.5 8.5-3.5v19l-8.5 3.5-9-3.5-8.5 3.5z', '#F3E2B8'],
+      ['M11.5 5v19M20.5 8.5v19', 'none', 1.6],
+      ['M6.5 21.5q3.5-6 8-3.5t6-4.5', 'none', 2, '#3E8EDE'],
+      ['M20.5 8l5.5 5.5M26 8l-5.5 5.5', 'none', 3.2, '#E5484D']]),
+    me: tabIcon([
+      ['M4.5 27.5h23', 'none', 2.4],
+      ['M6 18h5.5v9.5H6z', '#FFC93C'], ['M13.25 11.5h5.5v16h-5.5z', '#4FD69C'], ['M20.5 5h5.5v22.5h-5.5z', '#6FB6FF']]),
+    set: tabIcon([
+      ['M28.7,13.2 L31.1,13.9 L31.1,18.1 L28.7,18.8 L26.7,20.4 L27.0,23.0 L28.1,25.1 L25.1,28.1 L23.0,27.0 L20.4,26.7 L18.8,28.7 L18.1,31.1 L13.9,31.1 L13.2,28.7 L11.6,26.7 L9.0,27.0 L6.9,28.1 L3.9,25.1 L5.0,23.0 L5.3,20.4 L3.3,18.8 L0.9,18.1 L0.9,13.9 L3.3,13.2 L5.3,11.6 L5.0,9.0 L3.9,6.9 L6.9,3.9 L9.0,5.0 L11.6,5.3 L13.2,3.3 L13.9,0.9 L18.1,0.9 L18.8,3.3 L20.4,5.3 L23.0,5.0 L25.1,3.9 L28.1,6.9 L27.0,9.0 L26.7,11.6Z', '#B892FF'],
+      ['M20.5 16a4.5 4.5 0 1 1-9 0a4.5 4.5 0 1 1 9 0z', '#F6EBD0']])
+  };
+   
+  const TABS = TAB_ICON;
+  const SCR = { shop: 'mxShop', harbour: 'mxHarbour', board: 'mxBoard', me: 'mxMe', set: 'mxSet' };
+  const TAB_OF = { shop: 'shop', harbour: 'map', board: 'board', me: 'me', set: 'set' };
+  function setTab(tab) {
+    $$('#mxTabbar .mx-tab').forEach(b => { b.classList.toggle('on', b.dataset.tab === tab); b.setAttribute('aria-current', b.dataset.tab === tab ? 'page' : 'false'); });
+  }
+  
+  function show(name) {
+    if (!ME) return;
+    const app = document.getElementById('app');
+    if (app) app.hidden = true;
+    $('#mxScreens').hidden = false;
+    Object.keys(SCR).forEach(k => { $('#' + SCR[k]).hidden = k !== name; });
+    if (name !== 'shop') shopSel = {};            
+    screen = name;
+    document.body.className = 'tabs';
+    setTab(TAB_OF[name]);
+    if (name === 'harbour') renderHarbour(); else if (name === 'board') openBoard(); else if (name === 'me') renderMe(); else if (name === 'shop') renderShop(); else renderSet();
+    window.scrollTo(0, 0);
+  }
+  
+  function close() {
+    screen = '';
+    shopSel = {};
+    $('#mxScreens').hidden = true;
+    const app = document.getElementById('app');
+    if (app) app.hidden = false;
+  }
+  $$('#mxTabbar .mx-tab').forEach(b => {
+    $('.ti', b).innerHTML = TABS[b.dataset.tab];
+    b.addEventListener('click', () => show({ shop: 'shop', map: 'harbour', board: 'board', me: 'me', set: 'set' }[b.dataset.tab]));
+  });
+
+   
+  
+  function plate(p, o) {
+    o = o || {};
+    const f = safeId(p.f) || 'f-rope', c = safeId(p.c) || 'c-cream', t = shopItem(safeId(p.t)) || shopItem('t-beginner');
+    return '<div class="mx-lbrow np ' + f + ' ' + c + (p.me ? ' me' : '') + '"><span class="np-fx"></span>' + (SHOP_LOOK[f] ? '<span class="np-gem">' + SHOP_LOOK[f] + '</span>' : '') +
+      (o.noRank ? '' : '<span class="mx-rk">' + (o.rank && o.rank <= 3 ? medal(o.rank) : (o.rank || MINUS)) + '</span>') + avatar(p.name, p.a) +
+      '<span class="mx-who"><b><span class="nm">' + esc(p.name) + '</span>' + (p.me ? '<span class="mx-you">YOU</span>' : '') + '</b>' +
+      (t ? '<span class="mx-ttl ' + safeId(t.id) + '">' + esc(t.name) + '</span>' : '') + '</span>' +
+      (o.val ? '<span class="mx-val">' + o.val + '</span>' : '') + '</div>';
+  }
+  const miniPlate = (f, c) => '<span class="np np-mini ' + safeId(f) + ' ' + safeId(c) + '"><span class="np-fx"></span>' + (SHOP_LOOK[f] ? '<span class="np-gem">' + SHOP_LOOK[f] + '</span>' : '') + '<i class="d"></i><i class="l"></i></span>';
+
+   
+  let shopCat = 'avatar', shopSel = {};
+  const CAT_NAME = { avatar: 'Avatars', frame: 'Frames', color: 'Colours', title: 'Titles' };
+  function renderShop() {
+    const sd = shopData(), left = coinsLeft(), pr = ME.profile || {};
+    const view = {}; SHOP_TYPES.forEach(t => { view[t] = shopSel[t] || usingId(t); });
+    const selId = view[shopCat], sel = shopItem(selId);
+    let h = '<div class="mx-shophead"><h2 class="mx-title">Shop</h2><span class="mx-coinbig" title="Coins">' + COIN + '<b id="mxShopCoins">' + left + '</b></span></div>' +
+      '<div class="mx-shopbar"><div class="mx-mycard" id="mxMyCard">' + plate({ name: pr.name || 'You', a: view.avatar, f: view.frame, c: view.color, t: view.title }, { noRank: true, val: STAR + totals().stars }) + '</div>';
+    
+    let btn;
+    if (!sel) btn = '';
+    else if (usingId(sel.type) === sel.id) btn = '<button class="mx-btn mx-buy using" id="mxBuy" data-act="none">' + ICON.tick + 'Using</button>';
+    else if (owns(sel.id)) btn = '<button class="mx-btn mx-buy" id="mxBuy" data-act="use">Use</button>';
+    else if (sel.price <= left) btn = '<button class="mx-btn mx-buy" id="mxBuy" data-act="buy">Buy ' + COIN + sel.price + '</button>';
+    else btn = '<button class="mx-btn mx-buy no" id="mxBuy" data-act="poor">Need ' + COIN + (sel.price - left) + ' more</button>';
+    h += '<div class="mx-buyrow">' + btn + '</div></div>';
+    h += '<div class="mx-btabs">' + SHOP_TYPES.map(t => '<button class="mx-btab' + (t === shopCat ? ' on' : '') + '" data-c="' + t + '">' + CAT_NAME[t] + '</button>').join('') + '</div>';
+    h += '<div class="mx-shopgrid">' + sd.items.filter(it => it.type === shopCat).sort((p, q) => p.price - q.price).map(it => {   
+      const sw = it.type === 'avatar' ? avatar(pr.name, it.id) : it.type === 'frame' ? miniPlate(it.id, view.color) : it.type === 'color' ? miniPlate(view.frame, it.id) : '<span class="mx-ttl ' + safeId(it.id) + '">' + esc(it.name) + '</span>';
+      const st = usingId(it.type) === it.id ? '<span class="ist use">' + ICON.tick + 'Using</span>'
+        : owns(it.id) ? '<span class="ist own">Owned</span>'
+          : '<span class="ist' + (it.price > left ? ' poor' : '') + '">' + COIN + it.price + '</span>';
+      return '<button class="mx-item' + (it.id === selId ? ' sel' : '') + '" data-id="' + esc(it.id) + '" aria-label="' + esc(it.name) + '"><span class="sw">' + sw + '</span>' +
+        (it.type === 'title' ? '' : '<span class="inm">' + esc(it.name) + '</span>') + st + '</button>';
+    }).join('') + '</div>';
+    if (!API) h += '<p class="mx-note">Preview: ' + PREVIEW_COINS + ' practice coins. Nothing is saved.</p>';
+    $('#mxShop').innerHTML = h;
+    $$('#mxShop .mx-btab').forEach(b => b.addEventListener('click', () => { shopCat = b.dataset.c; renderShop(); }));
+    $$('#mxShop .mx-item').forEach(b => b.addEventListener('click', () => { shopSel[shopCat] = b.dataset.id; renderShop(); }));
+    const bb = $('#mxBuy');
+    if (bb) bb.addEventListener('click', () => {
+      const act = bb.dataset.act;
+      if (act === 'use') useIt(sel);
+      else if (act === 'buy') confirmBuy(sel, view);
+      else if (act === 'poor') toast('Not enough coins. Play more!');
+    });
+  }
+  function confirmBuy(it, view) {
+    const pr = ME.profile || {}, v = Object.assign({}, view);
+    modal('<h2>Buy ' + esc(it.name) + '?</h2><div class="mx-mycard">' + plate({ name: pr.name || 'You', a: v.avatar, f: v.frame, c: v.color, t: v.title }, { noRank: true }) + '</div>' +
+      '<div class="mx-row"><button class="mx-btn alt" id="mxBuyNo">Cancel</button><button class="mx-btn" id="mxBuyYes">' + COIN + it.price + '</button></div>', sh => {
+      $('#mxBuyNo', sh).addEventListener('click', closeModal);
+      $('#mxBuyYes', sh).addEventListener('click', () => { closeModal(); buyIt(it); });
+    });
+  }
+  
+  const shopMerge = (base, s) => Object.assign({}, base, s, { items: (s.items && s.items.length ? s.items : base.items) });
+  function setShop(s) { if (s) ME.shop = shopMerge(ME.shop, s); }
+  function afterShop(msg) { shopSel = {}; paint(); if (screen === 'shop') renderShop(); if (msg) toast(msg); }
+  
+  
+  let shopQ = Promise.resolve(), shopPend = 0, shopGood = null;
+  const shopKey = s => JSON.stringify([s.spent, s.owned, s.using]);
+  function shopSend(fn, id, apply, msg) {
+    if (!shopPend) shopGood = JSON.parse(JSON.stringify(shopData()));     
+    apply(shopData());
+    afterShop(msg);
+    shopPend++; status('saving');
+    const done = () => {
+      if (--shopPend) return;
+      const before = shopKey(ME.shop);
+      ME.shop = shopGood; status('saved');
+      if (shopKey(ME.shop) !== before) afterShop();                
+    };
+    shopQ = shopQ.then(() => call(fn, id)).then(r => { if (r && r.shop) shopGood = shopMerge(shopGood, r.shop); done(); },
+      err => { toast(shopErr(err)); done(); });
+  }
+  function buyIt(it) {
+    if (it.price > coinsLeft() && !owns(it.id)) { toast('Not enough coins. Play more!'); return; }
+    const apply = sd => { if (sd.owned.indexOf(it.id) < 0) { sd.spent = (Number(sd.spent) || 0) + it.price; sd.owned = sd.owned.concat([it.id]); } sd.using = Object.assign({}, sd.using, { [it.type]: it.id }); };
+    if (!API) { apply(shopData()); afterShop('New ' + it.name + '!'); return; }   
+    shopSend('buyItem', it.id, apply, 'New ' + it.name + '!');
+  }
+  function useIt(it) {
+    const apply = sd => { sd.using = Object.assign({}, sd.using, { [it.type]: it.id }); };
+    if (!API) { apply(shopData()); afterShop('Using ' + it.name); return; }
+    shopSend('useItem', it.id, apply, 'Using ' + it.name);
+  }
+  const shopErr = err => { const m = String((err && err.message) || ''); return /coins|Buy it|Harbour|open Mathlantis/.test(m) ? m : 'No internet. Try again.'; };
+
+   
+  let hbLevel = '';
+  function levelRow(boxSel, cur, pick) {
+    const levels = [...new Set(seas().map(x => x.level))].sort();
+    const box = $(boxSel);
+    box.innerHTML = ME.teacher && levels.length > 1 ? levels.map(l => '<button class="mx-chip txt' + (l === cur ? ' on' : '') + '" data-l="' + esc(l) + '">' + esc(l) + '</button>').join('') : '';
+    $$('.mx-chip', box).forEach(b => b.addEventListener('click', () => pick(b.dataset.l)));
+    return levels;
+  }
+  function renderHarbour() {
+    const all = seas(), mine = levelOf(ME.profile && ME.profile.cls);
+    const levels = [...new Set(all.map(x => x.level))].sort();
+    if (!hbLevel || levels.indexOf(hbLevel) < 0) {
+      const here = all.find(x => x.id === OPTS.sea);
+      hbLevel = here ? here.level : levels.indexOf(mine) >= 0 ? mine : levels[0];
+    }
+    levelRow('#mxHbLevels', hbLevel, l => { hbLevel = l; renderHarbour(); });
+    const p = ME.profile || {};
+    $('#mxHbHello').textContent = (p.name ? 'Hi, ' + p.name + '! ' : '') + 'Choose a sea to explore.';
+    $('#mxHbGator').innerHTML = gator('look');
+    const list = all.filter(x => !ME.teacher || x.level === hbLevel);
+    $('#mxSeaList').innerHTML = list.map((x, k) => {
+      const here = x.id === OPTS.sea, pct = x.max ? Math.round(x.total / x.max * 100) : 0, href = here ? '' : seaUrl(x.id);
+      const btn = here ? '<button class="go" data-here="1">' + (x.total ? 'Continue' : 'Start') + ' ›</button>'
+        : href ? '<a class="go" href="' + esc(href) + '" target="_top">' + (x.total ? 'Continue' : 'Sail') + ' ›</a>' : '<span class="go">' + (APP ? 'Coming soon' : 'Open from Google to sail') + '</span>';
+      return '<div class="mx-seacard' + (here ? ' here' : '') + '">' + (here ? '<span class="tag">You are here</span>' : '') +
+        seaPic(x, k) +
+        '<div><h3>' + esc(x.name) + '</h3><div class="st">' + esc(x.title || '') + '</div></div>' +
+        '<div><div class="mx-bar"><i style="width:' + pct + '%"></i></div><div class="meta"><span>★ ' + x.total + ' / ' + x.max + '</span><span>' + x.cleared + ' / ' + x.islands.length + ' islands</span></div></div>' + btn + '</div>';
+    }).join('') + '<div class="mx-seacard soon"><span class="emb">' + emblem('?', '#55657F') + '</span><div><h3>More seas coming soon</h3><div class="st" style="color:rgba(238,243,248,.68)">New chapters will appear here.</div></div></div>';
+    $$('#mxSeaList .go[data-here]').forEach(b => b.addEventListener('click', () => { close(); if (OPTS.openMap) OPTS.openMap(); }));
+  }
+
+   
+  let lbScope = 'ALL', lbTab = 'stars', lbLevel = '', lbData = null, lbKey = '';
+  function boardSeas() {
+    const all = seas();
+    if (!lbLevel) { const here = all.find(x => x.id === OPTS.sea); lbLevel = here ? here.level : levelOf(ME.profile && ME.profile.cls) || (all[0] && all[0].level) || ''; }
+    return all.filter(x => x.level === lbLevel);
+  }
+  function openBoard() { renderBoard(); loadBoard(); }
+  function loadBoard() {
+    const key = lbScope + '|' + lbLevel;
+    lbKey = key; lbData = null; renderBoard();
+    if (!API) {   
+      const t = lbScope === 'ALL' ? totals() : (seas().find(x => x.id === lbScope) || { total: 0, coins: 0 }), u = shopData().using;
+      lbData = [{ cls: (ME.profile && ME.profile.cls) || 'You', no: 0, name: (ME.profile && ME.profile.name) || 'You', stars: lbScope === 'ALL' ? t.stars : t.total, coins: t.coins, sa: 0, ca: 0, a: u.avatar, f: u.frame, c: u.color, t: u.title, me: true }];
+      renderBoard(); return;
+    }
+    call('getLeaderboard', lbScope, lbLevel).then(r => { if (lbKey !== key) return; lbData = r.rows; if (screen === 'board') renderBoard(); },
+      () => { if (lbKey !== key) return; lbData = { error: 1 }; if (screen === 'board') renderBoard(); });
+  }
+  
+  function ranked(rows, key) {
+    const at = key === 'stars' ? 'sa' : 'ca';
+    const list = rows.filter(r => r[key] > 0).sort((a, b) => (b[key] - a[key]) || ((a[at] || 0) - (b[at] || 0)) || String(a.cls).localeCompare(String(b.cls)) || ((Number(a.no) || 0) - (Number(b.no) || 0)));
+    let rank = 0, prev = null;
+    list.forEach((r, k) => { if (r[key] !== prev) { rank = k + 1; prev = r[key]; } r.rk = rank; });
+    return list;
+  }
+  function renderBoard() {
+    const sl = boardSeas();
+    if (lbScope !== 'ALL' && !sl.some(x => x.id === lbScope)) lbScope = 'ALL';
+    let h = '<h2 class="mx-title">Leaderboard</h2><p class="mx-sub">' + (lbScope === 'ALL' ? 'All seas' + (ME.teacher ? ' · ' + esc(lbLevel) : '') : esc((sl.find(x => x.id === lbScope) || {}).name || '')) + '</p>';
+    if (ME.teacher) h += '<div class="mx-chips" id="mxLbLevels"></div>';
+    h += '<div class="mx-chips" id="mxLbScope">' + '<button class="mx-chip' + (lbScope === 'ALL' ? ' on' : '') + '" data-s="ALL"><span class="em">' + ALLEMB + '</span>All seas</button>' +
+      sl.map(x => '<button class="mx-chip' + (lbScope === x.id ? ' on' : '') + '" data-s="' + esc(x.id) + '"><span class="em">' + emblem(x.icon || '?', x.color) + '</span>' + esc(x.name) + '</button>').join('') + '</div>';
+    h += '<div class="mx-btabs"><button class="mx-btab' + (lbTab === 'stars' ? ' on' : '') + '" data-t="stars">' + STAR + 'Stars</button><button class="mx-btab' + (lbTab === 'coins' ? ' on' : '') + '" data-t="coins">' + COIN + 'Coins</button></div>';
+    h += '<div class="mx-lb" id="mxLb">';
+    if (!lbData) h += '<div class="mx-empty">Loading…</div>';
+    else if (lbData.error) h += '<div class="mx-empty">The leaderboard needs the internet. Try again later.</div>';
+    else {
+      const list = ranked(lbData, lbTab), ic = lbTab === 'stars' ? STAR : COIN;
+      const row = r => plate(r, { rank: r.rk, val: ic + (r[lbTab] || 0) });
+      
+      const top = list.filter(r => r.rk <= TOP_N), me = lbData.find(r => r.me);
+      h += top.length ? top.map(row).join('') : '<div class="mx-empty">No one has ' + (lbTab === 'stars' ? 'stars' : 'coins') + ' yet. Be the first!</div>';
+      if (me && !top.some(r => r.me)) h += (top.length ? '<div class="mx-gap">⋯</div>' : '') + row(list.find(r => r.me) || me);
+    }
+    h += '</div><p class="mx-note">' + (lbTab === 'stars' ? 'Same stars? The one who got them first is higher.' : 'Same coins? The one who got them first is higher.') + '</p>';
+    if (!API) h += '<p class="mx-note">Preview: the real leaderboard works once the game runs from Google.</p>';
+    $('#mxBoard').innerHTML = h;
+    if (ME.teacher) levelRow('#mxLbLevels', lbLevel, l => { lbLevel = l; lbScope = 'ALL'; loadBoard(); });
+    $$('#mxLbScope .mx-chip').forEach(b => b.addEventListener('click', () => { lbScope = b.dataset.s; loadBoard(); }));
+    $$('#mxBoard .mx-btab').forEach(b => b.addEventListener('click', () => { lbTab = b.dataset.t; renderBoard(); }));
+    const on = $('#mxLbScope .mx-chip.on'); if (on && on.scrollIntoView) on.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+  }
+
+   
+  function renderMe() {
+    const pr = ME.profile || {}, t = totals(), L = seas();
+    const tile = (ic, v, label) => '<div class="mx-tile"><span class="ic">' + ic + '</span><b>' + v + '</b><span>' + label + '</span></div>';
+    let h = '<h2 class="mx-title">My progress</h2>' +
+      '<div class="mx-pcard">' + avatar(pr.name || 'Me', usingId('avatar')) + '<div><h3>' + esc(pr.name || (API ? '' : 'Preview')) + '</h3><p>' + (pr.cls ? esc(pr.cls) + (pr.no ? ' · No. ' + esc(pr.no) : '') : '') +
+      (API && ME.email && ME.email !== 'local' ? '<br>' + esc(ME.email) : '') + '</p></div></div>' +
+      '<p class="mx-sect">All seas</p><div class="mx-tiles">' + tile(STAR, t.stars + '<small>/' + t.max + '</small>', 'Stars') + tile(COIN, coinsLeft(), 'Coins') + tile(ICON.tick, pctOf(t.first, t.q), '1st try') +
+      tile(ICON.qs, t.q, 'Questions') + tile(ICON.fire, t.best, 'Best combo') + tile(ICON.clock, fmtTime(t.acc), 'Active time') + '</div>';
+    L.forEach(x => {
+      const pct = x.max ? Math.round(x.total / x.max * 100) : 0;
+      h += '<div class="mx-seahead"><span class="emb">' + emblem(x.icon || '?', x.color) + '</span><div><b>' + esc(x.name) + '</b><span>' + esc(x.title || '') + '</span><div class="mx-bar"><i style="width:' + pct + '%"></i></div></div>' +
+        '<span class="cnt">' + STAR + x.total + '/' + x.max + '</span></div><div class="mx-islist">';
+      x.islands.forEach((nm, i) => {
+        const lk = !x.unlocked[i], sub = lk ? 'Locked' : x.q[i] ? x.q[i] + ' questions · ' + pctOf(x.first[i], x.q[i]) + ' 1st try' : 'Not played yet';
+        h += '<div class="mx-irow' + (lk ? ' lock' : '') + '"><span class="no">' + (i + 1) + '</span><span class="nm">' + esc(nm) + '<small>' + sub + '</small></span>' +
+          (lk ? '<span class="lk">' + ICON.lock + '</span>' : '<span class="stz">' + [0, 1, 2].map(k => smallStar(k < x.stars[i])).join('') + '</span>') + '</div>';
+      });
+      h += '</div>';
+    });
+    h += '<p class="mx-note">' + (API ? 'Your progress is saved to your school account. Your teacher can see it.' : 'Preview mode: progress is kept on this device only.') + '</p>';
+    $('#mxMe').innerHTML = h;
+  }
+
+   
+  const tUrl = () => (APP ? APP.teacherUrl || '' : ME.teacherUrl || '');   // new site: the teacher page stays on the old Apps Script link
+  function renderSet() {
+    const pr = ME.profile || {}, sw = (id, on) => '<button class="mx-switch" id="' + id + '" role="switch" aria-checked="' + !!on + '"></button>';
+    const row = (ic, label, right, sub) => '<div class="mx-setrow"><span class="sic">' + ic + '</span><span class="sl">' + label + (sub ? '<small>' + sub + '</small>' : '') + '</span>' + right + '</div>';
+    let h = '<h2 class="mx-title">Settings</h2><p class="mx-sub">Sound, animations and your account</p>' +
+      '<div class="mx-setgroup">' + row(ICON.sound, 'Sound effects', sw('mxSwSound', prefs.sound !== false)) + row(ICON.motion, 'Animations', sw('mxSwMotion', !prefs.calm), 'Turn off if the game feels slow') + '</div>' +
+      '<div class="mx-setgroup">' + row(ICON.user, 'Name', '<span class="sv">' + esc(pr.name || MINUS) + '</span>') + row(ICON.user, 'Class', '<span class="sv">' + esc(pr.cls ? pr.cls + (pr.no ? ' · No. ' + pr.no : '') : MINUS) + '</span>') +
+      (API && ME.email && ME.email !== 'local' ? row(ICON.user, 'Account', '<span class="sv">' + esc(ME.email) + '</span>') : '') + '</div>' +
+      '<p class="mx-setnote">Wrong name or class? Ask your teacher to change it.</p>' +
+      (APP && APP.signOut ? '<div class="mx-setgroup"><button class="mx-setrow" id="mxSignOut"><span class="sic">' + ICON.user + '</span><span class="sl">Sign out<small>Only if this is not your iPad</small></span><span class="chev">›</span></button></div>' : '');
+    if (ME.teacher) {
+      h += '<p class="mx-sect">Teacher</p><div class="mx-setgroup teacher">' +
+        (tUrl() ? '<a class="mx-setrow" href="' + esc(tUrl() + (OPTS.sea ? '&sea=' + encodeURIComponent(OPTS.sea) : '')) + '" target="_blank" rel="noopener"><span class="sic">' + ICON.board + '</span><span class="sl">Teacher dashboard<small>Students, islands and rounds</small></span><span class="chev">›</span></a>' : '') +
+        (OPTS.unlockAll ? '<button class="mx-setrow" id="mxUnlockAll"><span class="sic">' + ICON.key + '</span><span class="sl">Unlock all islands<small>This sea · for trying the game yourself</small></span><span class="chev">›</span></button>' : '') + '</div>';
+    }
+    $('#mxSet').innerHTML = h;
+    $('#mxSwSound').addEventListener('click', e => { prefs.sound = prefs.sound === false; e.currentTarget.setAttribute('aria-checked', prefs.sound); savePrefs(); });
+    $('#mxSwMotion').addEventListener('click', e => { prefs.calm = !prefs.calm; e.currentTarget.setAttribute('aria-checked', !prefs.calm); savePrefs(); applyPrefs(); });
+    const ub = $('#mxUnlockAll'); if (ub) ub.addEventListener('click', () => OPTS.unlockAll());
+    const so = $('#mxSignOut'); if (so) so.addEventListener('click', () => APP.signOut());
+  }
+
+   
+  const LORE = [
+    'Long ago, the city of Mathlantis sank into the sea.',
+    'Its wisdom still waits at the bottom of the ocean.',
+    'Finn is the last guardian of Mathlantis.',
+    'Finn is looking for brave Voyagers.',
+    'Clear every sea to find Mathlantis.',
+    'Every sea is guarded by a Sea Guardian.',
+    'Sailors find their way with the stars.',
+    'Old coins carry the mark of the temple.',
+    'Every Sea Key is carved on an ancient stone.'
+  ];
+  const BT = { t0: 0, p: 0, li: 0, iv: 0, bt: 0, ft: 0 };
+  const setBar = () => { $('#mxBootBar').style.width = BT.p.toFixed(1) + '%'; };
+  function loreNext(first) {
+    const el = $('#mxBootLore');
+    if (first) { el.textContent = LORE[BT.li]; el.classList.remove('out'); return; }
+    BT.li = (BT.li + 1) % LORE.length;
+    clearTimeout(BT.ft);
+    const put = () => { el.textContent = LORE[BT.li]; el.classList.remove('out'); };
+    if (prefs.calm) { put(); return; }
+    el.classList.add('out'); BT.ft = setTimeout(put, 300);
+  }
+  const loreTimer = () => { clearInterval(BT.iv); BT.iv = setInterval(() => loreNext(), LORE_MS); };
+  function bootStop() { clearInterval(BT.iv); clearInterval(BT.bt); clearTimeout(BT.ft); }
+  function bootLoading() {
+    const b = $('#mxBoot');
+    b.hidden = false; delete b.dataset.err;
+    $('#mxBootFinn').innerHTML = gator('look');
+    $('#mxBootMsg').textContent = ''; $('#mxBootExtra').innerHTML = '';
+    BT.t0 = Date.now(); BT.p = 6; setBar();
+    BT.li = Math.floor(Math.random() * LORE.length); loreNext(true); loreTimer();
+    clearInterval(BT.bt); BT.bt = setInterval(() => { BT.p += (92 - BT.p) * 0.07; setBar(); }, 150);   
+  }
+  
+  function bootFinish(then) {
+    const b = $('#mxBoot');
+    if (b.hidden || b.dataset.err) { bootStop(); then(); return; }
+    setTimeout(() => {
+      clearInterval(BT.bt); BT.p = 100; setBar();
+      setTimeout(() => { bootStop(); b.hidden = true; then(); }, 380);
+    }, Math.max(0, BOOT_MIN - (Date.now() - BT.t0)));
+  }
+  $('#mxBoot').addEventListener('click', e => {      
+    if ($('#mxBoot').dataset.err || e.target.closest('button,a')) return;
+    loreNext(); loreTimer();
+  });
+  function bootScreen(msg, extra) {                
+    bootStop();
+    const b = $('#mxBoot');
+    b.hidden = false; b.dataset.err = '1';
+    $('#mxBootMsg').textContent = msg;
+    $('#mxBootExtra').innerHTML = extra || '';
+  }
+  
+  function bootError(kind, email) {
+    if (APP && (kind === 'expired' || kind === 'signin')) { APP.signIn(); return; }
+    const hb = harbourUrl(), me = ME || {};
+    const t = {
+      level: 'This sea is not for your class.',
+      register: 'Welcome! Please start at the Harbour.',
+      expired: 'Please open Mathlantis again.',
+      signin: 'Please sign in with your school Google account.',
+      roster: 'Your account is not on the class list yet. Please ask your teacher.',
+      network: 'Cannot connect to Mathlantis. Check the internet and try again.'
+    }[kind] || 'Something went wrong. Please try again.';
+    const acc = email || me.email || '', page = BOOT.email || '';
+    let info = '<div class="mx-acc"><span>Signed in as</span><b>' + (acc ? esc(acc) : 'not signed in') + '</b>' + (me.cls ? '<span>Class ' + esc(me.cls) + '</span>' : '') + '</div>';
+    if (page && acc && page !== acc) info += '<div class="mx-acc warn"><b>2 Google accounts!</b><span>' + esc(page) + '</span><span>' + esc(acc) + '</span><span>Sign out the other account, or use an Incognito window.</span></div>';
+    bootScreen(t, info + '<div class="mx-row">' + (hb ? '<a class="mx-btn" href="' + esc(hb) + '" target="_top">Go to the Harbour</a>' : '') +
+      (kind === 'register' ? '' : '<button class="mx-btn alt" onclick="location.reload()">Try again</button>') + '</div>');
+  }
+
+   
+  function openRegister(done) {
+    let cls = '';
+    const nos = Array.from({ length: 40 }, (_, k) => '<option value="' + (k + 1) + '">' + (k + 1) + '</option>').join('');
+    modal('<h2>Welcome to Mathlantis!</h2><p class="mx-small">' + esc(ME.email) + '</p>' +
+      '<p class="mx-rlabel">Your class</p><div class="mx-clsrow">' + (ME.classes || []).map(c => '<button class="mx-clsbtn" data-c="' + esc(c) + '">' + esc(c) + '</button>').join('') + '</div>' +
+      '<p class="mx-rlabel">Class number</p><select class="mx-field" id="mxRegNo"><option value="">–</option>' + nos + '</select>' +
+      '<p class="mx-rlabel">Full name</p><input class="mx-field" id="mxRegName" maxlength="40" placeholder="e.g. Chan Tai Man" autocomplete="off">' +
+      '<p class="mx-msg" id="mxRegMsg"></p><div class="mx-row"><button class="mx-btn" id="mxRegGo">Start!</button></div>', sh => {
+      $$('.mx-clsbtn', sh).forEach(b => b.addEventListener('click', () => { cls = b.dataset.c; $$('.mx-clsbtn', sh).forEach(x => x.classList.toggle('on', x === b)); }));
+      $('#mxRegGo', sh).addEventListener('click', () => {
+        const no = $('#mxRegNo', sh).value, name = $('#mxRegName', sh).value.trim(), msg = $('#mxRegMsg', sh), go = $('#mxRegGo', sh);
+        if (!cls) { msg.className = 'mx-msg bad'; msg.textContent = 'Choose your class.'; return; }
+        if (!no) { msg.className = 'mx-msg bad'; msg.textContent = 'Choose your class number.'; return; }
+        if (name.length < 2) { msg.className = 'mx-msg bad'; msg.textContent = 'Type your full name.'; return; }
+        msg.className = 'mx-msg'; msg.textContent = 'Saving…'; go.disabled = true;
+        
+        call('register', { cls, no: +no, name }).then(() => call('getMe', OPTS.sea || '')).then(me => { ME = me; closeModal(); done(); },
+          err => { go.disabled = false; msg.className = 'mx-msg bad'; msg.textContent = (err && err.message) || 'Cannot save. Try again.'; });
+      });
+    }, true);
+  }
+
+   
+  function start(opts) {
+    OPTS = opts || {};
+    applyPrefs();
+    bootLoading();
+    const ready = () => { if (!ME.profile) ME.profile = { cls: '', no: '', name: ME.teacher ? 'Teacher' : '' }; paint(); if (OPTS.onReady) OPTS.onReady(ME); };
+    if (!API) {   
+      ME = { ok: true, email: 'local', teacher: true, profile: { cls: '', no: '', name: 'Preview' }, classes: [], seas: [], url: '', teacherUrl: '', state: null };
+      bootFinish(ready); return;
+    }
+    call('getMe', OPTS.sea || '').then(me => {
+      if (!me || !me.ok) { ME = me || null; bootError(me && me.error, me && me.email); return; }
+      ME = me;
+      if (!me.profile && !me.teacher) {
+        if (OPTS.sea) { bootError('register'); return; }      
+        bootFinish(() => openRegister(ready));
+        return;
+      }
+      bootFinish(ready);
+    }, () => bootError('network'));
+  }
+
+  return {
+    start, show, close, setTab, paint, status, toast, gator, onFinn, onCombo, onScene, call, seaUrl, harbourUrl, boot: BOOT, api: API,
+    soundOn: () => prefs.sound !== false,
+    me: () => ME, screen: () => screen,
+    
+    _t: { seas, totals, ranked, openStars, renderBoard: () => renderBoard(), setLb: (s, t) => { lbScope = s; lbTab = t; }, coinsLeft, shopData, renderShop: () => renderShop() }
+  };
+})();
+</script>
