@@ -379,6 +379,26 @@ button.mx-stat{border-color:rgba(244,182,63,.55);background:#0A1A2A;border-radiu
 .mx-seacard .emb.pic b{position:absolute;right:4px;top:4px;min-width:28px;height:28px;padding:0 5px;border-radius:999px;border:2px solid #0A1726;display:grid;place-items:center;font-family:Cambria,Georgia,serif;font-size:16px;font-weight:700;color:#F6EBD0;text-shadow:1px 1px 0 #0A1726}
 
  
+/* level (phase 2) */
+.mx-lv{position:relative;width:30px;height:30px;flex:none;display:block}
+.mx-lv svg{width:100%;height:100%;display:block;transform:rotate(-90deg)}
+.mx-lv b{position:absolute;inset:0;display:grid;place-items:center;font-size:.8rem;font-weight:900;color:#0A1726}
+.mx-lvcard{display:flex;align-items:center;gap:14px;margin:4px 0 10px;text-align:left}
+.mx-lvcard .mx-lv{width:72px;height:72px}.mx-lvcard .mx-lv b{font-size:1.6rem}
+.mx-lvcard h3{margin:0;font-size:1.3rem}.mx-lvcard p{margin:2px 0 0;font-weight:800;opacity:.8}
+.mx-xpbar{height:16px;border-radius:9px;border:3px solid #0A1726;background:#E9DBB8;overflow:hidden;margin-top:6px}
+.mx-xpbar i{display:block;height:100%;background:#8B6AD8;transition:width .9s cubic-bezier(0.23,1,0.32,1)}
+.mx-xpgain{width:100%;margin:6px 0 2px;font-weight:900;color:#0A1726;text-align:left}
+.mx-xpgain .r{display:flex;justify-content:space-between}.mx-xpgain .r span{color:#6A4BB5}
+.mx-lvup{position:fixed;inset:0;z-index:75;display:grid;place-items:center;background:rgba(5,12,20,.92);animation:mxfade .2s;cursor:pointer;color:#F6EBD0;text-align:center;font-family:var(--mx-font)}
+.mx-lvup .in{display:flex;flex-direction:column;align-items:center;gap:6px;animation:mxlvpop .5s cubic-bezier(0.23,1,0.32,1)}
+.mx-lvup .gator{width:150px;height:150px}
+.mx-lvup h2{margin:0;font-family:var(--mx-title);font-size:2.4rem;color:#F4B63F;text-shadow:3px 3px 0 #0A1726}
+.mx-lvup .n{font-size:5rem;font-weight:900;line-height:1;text-shadow:4px 4px 0 #0A1726}
+.mx-lvup .t{font-weight:900;font-size:1.2rem}.mx-lvup .c{font-weight:900;font-size:1.2rem;color:#F4B63F}
+.mx-lvup .k{margin-top:14px;font-weight:800;opacity:.75}
+@keyframes mxlvpop{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:none}}
+.mx-item .ist.lvl{background:#0A1726;color:#F6EBD0}
 html.calm *,html.calm *::before,html.calm *::after{animation:none !important;transition:none !important}
 @media (min-width:700px){ .mx-screens{max-width:760px;padding-top:20px} }
 </style>
@@ -388,7 +408,7 @@ html.calm *,html.calm *::before,html.calm *::after{animation:none !important;tra
     <button class="mx-logo" id="mxLogo" aria-label="Mathlantis"><span class="mx-logo-mark" id="mxLogoMark"></span><span class="mx-logo-word">Mathlantis</span><span class="mx-logo-wm"></span></button>
     <div class="mx-stats">
       <span class="mx-stat" title="Coins"><span class="si" id="mxCoinIcon"></span><b id="mxCoinNum">0</b></span>
-      <button class="mx-stat" id="mxStarBtn" title="Stars" aria-label="Stars: islands to improve"><span class="si" id="mxStarIcon"></span><b id="mxStarNum">0</b><small id="mxStarMax"></small></button>
+      <button class="mx-stat" id="mxStarBtn" title="Level" aria-label="Your level"><span class="mx-lv" id="mxLv"></span><b id="mxLvNum">Lv 1</b></button>
       <button class="mx-sync" id="mxSync" hidden></button>
     </div>
   </div>
@@ -640,8 +660,9 @@ window.MXS = (() => {
     const args = [].slice.call(arguments, 1);
     return new Promise((res, rej) => {
       if (!API) { rej(new Error('offline')); return; }
-      if (APP && APP.api) { APP.api(fn, args).then(res, rej); return; }
-      const run = google.script.run.withSuccessHandler(res).withFailureHandler(rej);
+      const ok = r => { if (fn === 'saveProgress') { try { onSaved(r); } catch (e) { } } res(r); };
+      if (APP && APP.api) { APP.api(fn, args).then(ok, rej); return; }
+      const run = google.script.run.withSuccessHandler(ok).withFailureHandler(rej);
       if (BOOT.pass) run.api(BOOT.pass, fn, args);          
       else run[fn].apply(null, args);
     });
@@ -721,12 +742,53 @@ window.MXS = (() => {
   const coinsLeft = () => Math.max(0, earned() - (Number(shopData().spent) || 0));
 
    
-  $('#mxCoinIcon').innerHTML = COIN; $('#mxStarIcon').innerHTML = STAR;
+  $('#mxCoinIcon').innerHTML = COIN;
+  /* Level: the same rule as levelInfo_ in Code.gs (the server decides; this only draws it) */
+  const LV = { base: 100, step: 50, titles: ['Deckhand', 'Sailor', 'Navigator', 'Captain', 'Sea Legend'] };
+  function levelOfXp(xp) {
+    xp = Math.max(0, Math.floor(Number(xp) || 0));
+    let lv = 1, into = xp, need = LV.base;
+    while (into >= need && lv < 999) { into -= need; lv++; need = LV.base + LV.step * (lv - 1); }
+    return { xp, level: lv, into, need, title: LV.titles[Math.min(LV.titles.length - 1, Math.floor((lv - 1) / 5))] };
+  }
+  const myLevel = () => (ME && ME.level && ME.level.level ? ME.level : levelOfXp(0));
+  function lvBadge(L) {
+    const r = 15, c = 2 * Math.PI * r, f = L.need ? Math.min(1, L.into / L.need) : 0;
+    return '<svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="16.5" fill="#F4B63F" stroke="#0A1726" stroke-width="2"/><circle cx="18" cy="18" r="' + r + '" fill="none" stroke="rgba(10,23,38,.18)" stroke-width="3.2"/>' +
+      '<circle cx="18" cy="18" r="' + r + '" fill="none" stroke="#6A4BB5" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="' + (c * f).toFixed(1) + ' ' + c.toFixed(1) + '"/></svg><b>' + L.level + '</b>';
+  }
   function paint() {
-    const t = totals();
+    const t = totals(), L = myLevel();
     $('#mxCoinNum').textContent = ME ? coinsLeft() : t.coins;
-    $('#mxStarNum').textContent = t.stars;
-    $('#mxStarMax').textContent = t.max ? '/' + t.max : '';
+    $('#mxLv').innerHTML = lvBadge(L);
+    $('#mxLvNum').textContent = 'Lv ' + L.level;
+    $('#mxStarBtn').setAttribute('aria-label', 'Level ' + L.level + ', ' + L.into + ' of ' + L.need + ' XP');
+  }
+  /* After a round is saved: show the XP in the round-end card, and the level-up moment */
+  function onSaved(r) {
+    if (!r || !r.level || !ME) return;
+    const before = myLevel();
+    ME.level = r.level; paint();
+    const a = r.award;
+    if (!a || !a.xp) return;
+    setTimeout(() => {
+      const w = document.getElementById('rAward');
+      if (w && !document.getElementById('mxXpGain')) {
+        const up = !!a.levelUp, from = up ? 0 : before.need ? before.into / before.need * 100 : 0, to = r.level.need ? r.level.into / r.level.need * 100 : 0;
+        w.insertAdjacentHTML('afterend', '<div class="mx-xpgain" id="mxXpGain"><div class="r"><b>Lv ' + r.level.level + '</b><span>+' + a.xp + ' XP</span></div><div class="mx-xpbar"><i style="width:' + from.toFixed(1) + '%"></i></div></div>');
+        requestAnimationFrame(() => requestAnimationFrame(() => { const i = document.querySelector('#mxXpGain i'); if (i) i.style.width = to.toFixed(1) + '%'; }));
+      } else if (!w) toast('+' + a.xp + ' XP');
+      if (a.levelUp) setTimeout(() => levelUp(r.level, a.levelCoins), w ? 1100 : 300);
+    }, 60);
+  }
+  function levelUp(L, coins) {
+    const el = document.createElement('div');
+    el.className = 'mx-lvup'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', 'Level up');
+    el.innerHTML = '<div class="in">' + gator('happy') + '<h2>Level up!</h2><div class="n">' + L.level + '</div><div class="t">' + esc(L.title) + '</div>' +
+      (coins ? '<div class="c">+' + coins + ' coins</div>' : '') + '<div class="k">Tap to continue</div></div>';
+    el.addEventListener('click', () => el.remove());
+    document.body.appendChild(el);
+    try { if (OPTS.onLevelUp) OPTS.onLevelUp(L); } catch (e) { }
   }
   function status(k) {
     const el = $('#mxSync');
@@ -748,7 +810,10 @@ window.MXS = (() => {
    
   function openStars() {
     const L = seas();
-    let h = '<h2>' + STAR.replace('<svg ', '<svg width="26" height="26" style="vertical-align:-4px" ') + ' Get more stars!</h2><p class="mx-small">Islands with fewer than 3 stars</p>';
+    const LL = myLevel(), T = totals();
+    let h = '<div class="mx-lvcard"><span class="mx-lv">' + lvBadge(LL) + '</span><div style="flex:1"><h3>Level ' + LL.level + ' · ' + esc(LL.title) + '</h3><p>' + LL.into + ' / ' + LL.need + ' XP · ' + T.stars + ' ★</p>' +
+      '<div class="mx-xpbar"><i style="width:' + (LL.need ? LL.into / LL.need * 100 : 0).toFixed(1) + '%"></i></div></div></div>' +
+      '<h2>' + STAR.replace('<svg ', '<svg width="26" height="26" style="vertical-align:-4px" ') + ' Get more stars!</h2><p class="mx-small">New stars give the most XP</p>';
     let any = false;
     L.forEach(x => {
       const rows = [];
@@ -855,6 +920,7 @@ window.MXS = (() => {
    
   let shopCat = 'avatar', shopSel = {};
   const CAT_NAME = { avatar: 'Avatars', frame: 'Frames', color: 'Colours', title: 'Titles' };
+  const lvLocked = it => !!(it && it.lv && !(ME && ME.teacher) && myLevel().level < it.lv);
   function renderShop() {
     const sd = shopData(), left = coinsLeft(), pr = ME.profile || {};
     const view = {}; SHOP_TYPES.forEach(t => { view[t] = shopSel[t] || usingId(t); });
@@ -866,6 +932,7 @@ window.MXS = (() => {
     if (!sel) btn = '';
     else if (usingId(sel.type) === sel.id) btn = '<button class="mx-btn mx-buy using" id="mxBuy" data-act="none">' + ICON.tick + 'Using</button>';
     else if (owns(sel.id)) btn = '<button class="mx-btn mx-buy" id="mxBuy" data-act="use">Use</button>';
+    else if (lvLocked(sel)) btn = '<button class="mx-btn mx-buy no" id="mxBuy" data-act="lv">' + ICON.lock + 'Reach Lv ' + sel.lv + '</button>';
     else if (sel.price <= left) btn = '<button class="mx-btn mx-buy" id="mxBuy" data-act="buy">Buy ' + COIN + sel.price + '</button>';
     else btn = '<button class="mx-btn mx-buy no" id="mxBuy" data-act="poor">Need ' + COIN + (sel.price - left) + ' more</button>';
     h += '<div class="mx-buyrow">' + btn + '</div></div>';
@@ -874,6 +941,7 @@ window.MXS = (() => {
       const sw = it.type === 'avatar' ? avatar(pr.name, it.id) : it.type === 'frame' ? miniPlate(it.id, view.color) : it.type === 'color' ? miniPlate(view.frame, it.id) : '<span class="mx-ttl ' + safeId(it.id) + '">' + esc(it.name) + '</span>';
       const st = usingId(it.type) === it.id ? '<span class="ist use">' + ICON.tick + 'Using</span>'
         : owns(it.id) ? '<span class="ist own">Owned</span>'
+        : lvLocked(it) ? '<span class="ist lvl">Lv ' + it.lv + '</span>'
           : '<span class="ist' + (it.price > left ? ' poor' : '') + '">' + COIN + it.price + '</span>';
       return '<button class="mx-item' + (it.id === selId ? ' sel' : '') + '" data-id="' + esc(it.id) + '" aria-label="' + esc(it.name) + '"><span class="sw">' + sw + '</span>' +
         (it.type === 'title' ? '' : '<span class="inm">' + esc(it.name) + '</span>') + st + '</button>';
@@ -888,6 +956,7 @@ window.MXS = (() => {
       if (act === 'use') useIt(sel);
       else if (act === 'buy') confirmBuy(sel, view);
       else if (act === 'poor') toast('Not enough coins. Play more!');
+      else if (act === 'lv') toast('Reach Lv ' + sel.lv + ' first!');
     });
   }
   function confirmBuy(it, view) {
@@ -921,6 +990,7 @@ window.MXS = (() => {
       err => { toast(shopErr(err)); done(); });
   }
   function buyIt(it) {
+    if (lvLocked(it) && !owns(it.id)) { toast('Reach Lv ' + it.lv + ' first!'); return; }
     if (it.price > coinsLeft() && !owns(it.id)) { toast('Not enough coins. Play more!'); return; }
     const apply = sd => { if (sd.owned.indexOf(it.id) < 0) { sd.spent = (Number(sd.spent) || 0) + it.price; sd.owned = sd.owned.concat([it.id]); } sd.using = Object.assign({}, sd.using, { [it.type]: it.id }); };
     if (!API) { apply(shopData()); afterShop('New ' + it.name + '!'); return; }   
@@ -987,7 +1057,7 @@ window.MXS = (() => {
   }
   
   function ranked(rows, key) {
-    const at = key === 'stars' ? 'sa' : 'ca';
+    const at = key === 'stars' ? 'sa' : key === 'coins' ? 'ca' : 'zz';
     const list = rows.filter(r => r[key] > 0).sort((a, b) => (b[key] - a[key]) || ((a[at] || 0) - (b[at] || 0)) || String(a.cls).localeCompare(String(b.cls)) || ((Number(a.no) || 0) - (Number(b.no) || 0)));
     let rank = 0, prev = null;
     list.forEach((r, k) => { if (r[key] !== prev) { rank = k + 1; prev = r[key]; } r.rk = rank; });
@@ -1005,26 +1075,28 @@ window.MXS = (() => {
   function renderBoard() {
     const sl = boardSeas();
     if (lbScope !== 'ALL' && !sl.some(x => x.id === lbScope)) lbScope = 'ALL';
-    let h = '<h2 class="mx-title">Leaderboard</h2><p class="mx-sub">' + (lbScope === 'ALL' ? 'All seas' + (ME.teacher ? ' · ' + esc(lbLevel) : '') : esc((sl.find(x => x.id === lbScope) || {}).name || '')) + '</p>';
+    const isLv = lbTab === 'xp';
+    let h = '<h2 class="mx-title">Leaderboard</h2><p class="mx-sub">' + (isLv ? 'Level · all seas' + (ME.teacher ? ' · ' + esc(lbLevel) : '') : lbScope === 'ALL' ? 'All seas' + (ME.teacher ? ' · ' + esc(lbLevel) : '') : esc((sl.find(x => x.id === lbScope) || {}).name || '')) + '</p>';
     if (ME.teacher) h += '<div class="mx-chips" id="mxLbLevels"></div>';
-    h += '<div class="mx-chips" id="mxLbScope">' + '<button class="mx-chip' + (lbScope === 'ALL' ? ' on' : '') + '" data-s="ALL"><span class="em">' + ALLEMB + '</span>All seas</button>' +
+    if (!isLv) h += '<div class="mx-chips" id="mxLbScope">' + '<button class="mx-chip' + (lbScope === 'ALL' ? ' on' : '') + '" data-s="ALL"><span class="em">' + ALLEMB + '</span>All seas</button>' +
       sl.map(x => '<button class="mx-chip' + (lbScope === x.id ? ' on' : '') + '" data-s="' + esc(x.id) + '"><span class="em">' + emblem(x.icon || '?', x.color) + '</span>' + esc(x.name) + '</button>').join('') + '</div>';
-    h += '<div class="mx-btabs"><button class="mx-btab' + (lbTab === 'stars' ? ' on' : '') + '" data-t="stars">' + STAR + 'Stars</button><button class="mx-btab' + (lbTab === 'coins' ? ' on' : '') + '" data-t="coins">' + COIN + 'Coins</button></div>';
+    h += '<div class="mx-btabs"><button class="mx-btab' + (lbTab === 'stars' ? ' on' : '') + '" data-t="stars">' + STAR + 'Stars</button><button class="mx-btab' + (lbTab === 'coins' ? ' on' : '') + '" data-t="coins">' + COIN + 'Coins</button><button class="mx-btab' + (isLv ? ' on' : '') + '" data-t="xp"><span class="mx-lv" style="width:22px;height:22px">' + lvBadge(myLevel()).replace(/<b>.*<\/b>/, '') + '</span>Level</button></div>';
     h += '<div class="mx-lb" id="mxLb">';
     if (!lbData) h += '<div class="mx-empty">Loading…</div>';
     else if (lbData.error) h += '<div class="mx-empty">The leaderboard needs the internet. Try again later.</div>';
     else {
-      const list = ranked(lbData, lbTab), ic = lbTab === 'stars' ? STAR : COIN;
-      const row = r => plate(r, { rank: r.rk, val: ic + (r[lbTab] || 0) });
+      const list = ranked(lbData, lbTab), ic = lbTab === 'stars' ? STAR : lbTab === 'coins' ? COIN : '';
+      const row = r => plate(r, { rank: r.rk, val: isLv ? 'Lv ' + (r.lv || 1) + ' <small>' + (r.xp || 0) + ' XP</small>' : ic + (r[lbTab] || 0) });
       
       const top = list.filter(r => r.rk <= TOP_N), me = lbData.find(r => r.me);
-      h += top.length ? top.map(row).join('') : '<div class="mx-empty">No one has ' + (lbTab === 'stars' ? 'stars' : 'coins') + ' yet. Be the first!</div>';
+      h += top.length ? top.map(row).join('') : '<div class="mx-empty">No one has ' + (lbTab === 'stars' ? 'stars' : lbTab === 'coins' ? 'coins' : 'XP') + ' yet. Be the first!</div>';
       if (me && !top.some(r => r.me)) h += (top.length ? '<div class="mx-gap">⋯</div>' : '') + row(list.find(r => r.me) || me);
     }
-    h += '</div><p class="mx-note">' + (lbTab === 'stars' ? 'Same stars? The one who got them first is higher.' : 'Same coins? The one who got them first is higher.') + '</p>';
+    h += '</div><p class="mx-note">' + (isLv ? 'XP from every sea. New stars give the most XP.' : lbTab === 'stars' ? 'Same stars? The one who got them first is higher.' : 'Same coins? The one who got them first is higher.') + '</p>';
     if (!API) h += '<p class="mx-note">Preview: the real leaderboard works once the game runs from Google.</p>';
     $('#mxBoard').innerHTML = h;
     if (ME.teacher) levelRow('#mxLbLevels', lbLevel, l => { lbLevel = l; lbScope = 'ALL'; loadBoard(); });
+    if (isLv && lbScope !== 'ALL') { lbScope = 'ALL'; loadBoard(); return; }
     $$('#mxLbScope .mx-chip').forEach(b => b.addEventListener('click', () => { lbScope = b.dataset.s; loadBoard(); }));
     $$('#mxBoard .mx-btab').forEach(b => b.addEventListener('click', () => { lbTab = b.dataset.t; renderBoard(); }));
     chipInView('#mxLbScope');
@@ -1037,6 +1109,7 @@ window.MXS = (() => {
     let h = '<h2 class="mx-title">My progress</h2>' +
       '<div class="mx-pcard">' + avatar(pr.name || 'Me', usingId('avatar')) + '<div><h3>' + esc(pr.name || (API ? '' : 'Preview')) + '</h3><p>' + (pr.cls ? esc(pr.cls) + (pr.no ? ' · No. ' + esc(pr.no) : '') : '') +
       (API && ME.email && ME.email !== 'local' ? '<br>' + esc(ME.email) : '') + '</p></div></div>' +
+      (function () { const LL = myLevel(); return '<div class="mx-pcard mx-lvcard"><span class="mx-lv">' + lvBadge(LL) + '</span><div style="flex:1"><h3>Level ' + LL.level + ' · ' + esc(LL.title) + '</h3><p>' + LL.into + ' / ' + LL.need + ' XP to Level ' + (LL.level + 1) + '</p><div class="mx-xpbar"><i style="width:' + (LL.need ? LL.into / LL.need * 100 : 0).toFixed(1) + '%"></i></div></div></div>'; })() +
       '<p class="mx-sect">All seas</p><div class="mx-tiles">' + tile(STAR, t.stars + '<small>/' + t.max + '</small>', 'Stars') + tile(COIN, coinsLeft(), 'Coins') + tile(ICON.tick, pctOf(t.first, t.q), '1st try') +
       tile(ICON.qs, t.q, 'Questions') + tile(ICON.fire, t.best, 'Best combo') + tile(ICON.clock, fmtTime(t.acc), 'Active time') + '</div>';
     L.forEach(x => {

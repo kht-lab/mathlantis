@@ -100,6 +100,7 @@ const SEAS = {                              // 每片海（課題）；以後加
  *   id    — 唔好改（Students 表記住嘅係 id；Shell.html 用 id 決定個樣）
  *   name  — 學生見到嘅名（可以改）
  *   price — 價錢（可以改；0 = 免費、人人一開始已經有）
+ *   lv    — （可以冇）要去到幾多級先買得，例如 lv: 10
  * 每一類第一件（價錢 0）係預設：頭像 Deckhand、框 Rope、顏色 Cream、稱號 Beginner。
  * 加新貨：先喺 Shell.html 加埋個樣（頭像就加圖入 Avatars.html），先好喺度加。 */
 const SHOP = [
@@ -109,20 +110,20 @@ const SHOP = [
   { id: 'a-lookout', type: 'avatar', name: 'Lookout', price: 300 },
   { id: 'a-mapmaker', type: 'avatar', name: 'Map-maker', price: 300 },
   { id: 'a-cook', type: 'avatar', name: 'Cook', price: 300 },
-  { id: 'a-helmsman', type: 'avatar', name: 'Helmsman', price: 700 },
-  { id: 'a-diver', type: 'avatar', name: 'Diver', price: 700 },
+  { id: 'a-helmsman', type: 'avatar', name: 'Helmsman', price: 700, lv: 5 },
+  { id: 'a-diver', type: 'avatar', name: 'Diver', price: 700, lv: 5 },
   { id: 'a-shipwright', type: 'avatar', name: 'Shipwright', price: 300 },
-  { id: 'a-navigator', type: 'avatar', name: 'Navigator', price: 1500 },
-  { id: 'a-captain', type: 'avatar', name: 'Captain', price: 1500 },
-  { id: 'a-scholar', type: 'avatar', name: 'Sea Scholar', price: 1500 },
-  { id: 'a-storm', type: 'avatar', name: 'Storm Rider', price: 1500 },
+  { id: 'a-navigator', type: 'avatar', name: 'Navigator', price: 1500, lv: 10 },
+  { id: 'a-captain', type: 'avatar', name: 'Captain', price: 1500, lv: 10 },
+  { id: 'a-scholar', type: 'avatar', name: 'Sea Scholar', price: 1500, lv: 10 },
+  { id: 'a-storm', type: 'avatar', name: 'Storm Rider', price: 1500, lv: 10 },
   // 框（圖喺 Frames.html，名叫 fr-rope … ）
   { id: 'f-rope', type: 'frame', name: 'Rope', price: 0 },
   { id: 'f-shell', type: 'frame', name: 'Shell', price: 300 },
   { id: 'f-coral', type: 'frame', name: 'Coral', price: 300 },
-  { id: 'f-silver', type: 'frame', name: 'Silver', price: 700 },
-  { id: 'f-gold', type: 'frame', name: 'Gold', price: 1000 },
-  { id: 'f-trident', type: 'frame', name: 'Trident', price: 1500 },
+  { id: 'f-silver', type: 'frame', name: 'Silver', price: 700, lv: 5 },
+  { id: 'f-gold', type: 'frame', name: 'Gold', price: 1000, lv: 5 },
+  { id: 'f-trident', type: 'frame', name: 'Trident', price: 1500, lv: 10 },
   // 名牌顏色
   { id: 'c-cream', type: 'color', name: 'Cream', price: 0 },
   { id: 'c-sky', type: 'color', name: 'Sky', price: 100 },
@@ -141,19 +142,26 @@ const SHOP = [
   { id: 't-calc', type: 'title', name: 'Human Calculator', price: 600 },
   { id: 't-boss', type: 'title', name: 'Boss Slayer', price: 600 },
   { id: 't-captain', type: 'title', name: 'Captain', price: 600 },
-  { id: 't-chill', type: 'title', name: 'Chill Guy', price: 1500 },
-  { id: 't-aura', type: 'title', name: 'Aura +9999', price: 1500 },
-  { id: 't-goat', type: 'title', name: 'G.O.A.T.', price: 1500 },
-  { id: 't-legend', type: 'title', name: 'Legend', price: 1500 }
+  { id: 't-chill', type: 'title', name: 'Chill Guy', price: 1500, lv: 10 },
+  { id: 't-aura', type: 'title', name: 'Aura +9999', price: 1500, lv: 10 },
+  { id: 't-goat', type: 'title', name: 'G.O.A.T.', price: 1500, lv: 10 },
+  { id: 't-legend', type: 'title', name: 'Legend', price: 1500, lv: 10 }
 ];
+/* 等級（Level）：一個學生一個總等級，XP 永遠唔會扣。
+ *   每完成一個回合 +XP.round；每題第一次答啱 +XP.answer；每粒新星 +XP.newStar；
+ *   嗰個島已經 3 粒星（溫習）→ 嗰回合 XP 乘 XP.mastered。答錯 0，唔扣。
+ *   Lv n → n+1 要 LEVEL.base + LEVEL.step × (n − 1) XP；每升一級送 LEVEL.coins 金幣。 */
+const XP = { round: 10, answer: 2, newStar: 20, mastered: 0.5 };
+const LEVEL = { base: 100, step: 50, coins: 50 };
+const LEVEL_TITLES = ['Deckhand', 'Sailor', 'Navigator', 'Captain', 'Sea Legend'];   // 每 5 級一個稱號
 // =====================================================
 
 const HEAD = {
-  Students: ['Email', 'Class', 'Class No', 'Name', 'Joined', 'Last seen', 'Coins spent', 'Owned (do not edit)', 'Using (do not edit)'],
+  Students: ['Email', 'Class', 'Class No', 'Name', 'Joined', 'Last seen', 'Coins spent', 'Owned (do not edit)', 'Using (do not edit)', 'XP'],
   Progress: ['Email', 'Sea', 'Total stars', 'Coins', 'Questions', '1st try', '1st try %', 'Rounds', 'Best combo',
     'Islands unlocked', 'Active minutes', 'Updated', 'State (do not edit)', 'Stars at', 'Coins at'],
   Log: ['Time', 'Email', 'Class', 'Class No', 'Name', 'Sea', 'Island', 'Island name', 'Stars', '1st try', 'Questions',
-    '1st try %', 'Coins earned', 'Best combo', 'Seconds', 'Round ID', 'Skills']
+    '1st try %', 'Coins earned', 'Best combo', 'Seconds', 'Round ID', 'Skills', 'XP earned']
 };
 const COL_UPDATED = 11; // 0-based column of "Updated" in Progress
 const COL_STATE = 12;   // 0-based column of "State" in Progress
@@ -163,6 +171,7 @@ const COL_ROUNDID = 16; // 1-based column of "Round ID" in Log
 const COL_SPENT = 6;    // 0-based columns of the shop in Students: coins spent, items owned, items in use
 const COL_OWNED = 7;
 const COL_USING = 8;
+const COL_XP = 9;       // 0-based column of "XP" in Students
 const PASS_HOURS = 12;  // 通行證有效幾多個鐘（過咗要重新開網頁）— 舊網址（Apps Script 網頁）用
 
 /* ---------- 新網址（GitHub：kht-lab.github.io/mathlantis）用 ----------
@@ -561,6 +570,21 @@ function roundCoins_(starsBefore, starsNow, first, n) {
   return a;
 }
 
+/* ---------- level ---------- */
+/** XP for one finished round. starsBefore = best stars of this island before the round. */
+function roundXp_(starsBefore, starsNow, first) {
+  const fresh = Math.max(0, starsNow - starsBefore);
+  const x = XP.round + XP.answer * Math.max(0, first) + XP.newStar * fresh;
+  return starsBefore >= 3 ? Math.floor(x * XP.mastered) : x;
+}
+/** Total XP → { xp, level, into (XP inside this level), need (XP for the next level), title } */
+function levelInfo_(xp) {
+  xp = Math.max(0, Math.floor(Number(xp) || 0));
+  let lv = 1, into = xp, need = LEVEL.base;
+  while (into >= need && lv < 999) { into -= need; lv++; need = LEVEL.base + LEVEL.step * (lv - 1); }
+  return { xp: xp, level: lv, into: into, need: need, title: LEVEL_TITLES[Math.min(LEVEL_TITLES.length - 1, Math.floor((lv - 1) / 5))] };
+}
+
 /* ---------- shop: what a player owns and uses ---------- */
 const SHOP_TYPES_ = ['avatar', 'frame', 'color', 'title'];
 function shopItem_(id) { for (let i = 0; i < SHOP.length; i++) if (SHOP[i].id === id) return SHOP[i]; return null; }
@@ -598,7 +622,7 @@ function earnedOf_(email, teacher, lv) {
 }
 /** What the page needs: the price list and this player's shop. */
 function shopOut_(s) {
-  return { items: SHOP.map(function (it) { return { id: it.id, type: it.type, name: it.name, price: Math.max(0, Math.round(Number(it.price) || 0)) }; }),
+  return { items: SHOP.map(function (it) { return { id: it.id, type: it.type, name: it.name, price: Math.max(0, Math.round(Number(it.price) || 0)), lv: Math.max(0, Math.round(Number(it.lv) || 0)) }; }),
     spent: s.spent, owned: s.owned, using: s.using };
 }
 function shopFor_(row) { return shopOut_(shopOf_(row)); }
@@ -642,7 +666,8 @@ function getMe(sea) {
     state: SEAS[sea] && mine[sea] ? mine[sea] : null,
     seas: seaList_(teacher, profile, mine), url: url,
     teacherUrl: teacher ? url + '?page=teacher' : '',
-    shop: shopFor_(i > 0 ? st.v[i] : null)
+    shop: shopFor_(i > 0 ? st.v[i] : null),
+    level: levelInfo_(i > 0 ? st.v[i][COL_XP] : 0)
   };
 }
 
@@ -686,16 +711,26 @@ function saveProgress(sea, state, round) {
     if (prev) { try { old = cleanState_(JSON.parse(prev[COL_STATE]), n); } catch (e) { old = null; } }
     const merged = merge_(old, cleanState_(state, n), n);
     merged.coins = old ? old.coins : 0;                     // the game's own coin number is never trusted
-    let logged = false, award = null;
+    let logged = false, award = null, level = null;
     if (round && round.id) {
       const id = String(round.id).slice(0, 40), cache = CacheService.getScriptCache();
       if (!cache.get('r_' + id) && !roundLogged_(id)) {
         const isl = Math.max(0, Math.min(n - 1, Math.round(Number(round.island) || 0)));
         const rn = Math.max(0, Math.round(Number(round.n) || 0)), rf = Math.max(0, Math.min(rn, Math.round(Number(round.first) || 0)));
         const rs = Math.max(0, Math.min(3, Math.round(Number(round.stars) || 0)));
-        award = roundCoins_(old ? old.stars[isl] : 0, rs, rf, rn);
-        merged.coins += award.coins;
-        appendLog_(email, sea, conf, round, id, award.coins);
+        const before = old ? old.stars[isl] : 0;
+        award = roundCoins_(before, rs, rf, rn);
+        award.xp = roundXp_(before, rs, rf);
+        award.levelCoins = 0;
+        const st = table_('Students'), si = findRow_(st.v, email);
+        if (si > 0) {                                        // XP lives in Students (one total per student)
+          const xp0 = Math.max(0, Number(st.v[si][COL_XP]) || 0), a = levelInfo_(xp0), b = levelInfo_(xp0 + award.xp);
+          st.sh.getRange(si + 1, COL_XP + 1).setValue(xp0 + award.xp);
+          if (b.level > a.level) { award.levelUp = b.level; award.levelCoins = (b.level - a.level) * LEVEL.coins; }
+          level = b;
+        }
+        merged.coins += award.coins + award.levelCoins;
+        appendLog_(email, sea, conf, round, id, award.coins + award.levelCoins, award.xp);
         cache.put('r_' + id, '1', 21600);
         logged = true;
       }
@@ -707,7 +742,7 @@ function saveProgress(sea, state, round) {
     const row = progressRow_(email, sea, merged, starsAt, coinsAt);
     if (j > 0) pr.sh.getRange(j + 1, 1, 1, row.length).setValues([row]); else pr.sh.appendRow(row);
     CacheService.getScriptCache().removeAll(['lb_' + sea + '_' + conf.level, 'lb_ALL_' + conf.level]);
-    return { ok: true, state: merged, logged: logged, award: award };
+    return { ok: true, state: merged, logged: logged, award: award, level: level };
   });
 }
 function roundLogged_(id) {
@@ -716,13 +751,13 @@ function roundLogged_(id) {
   const from = Math.max(2, last - 299), ids = sh.getRange(from, COL_ROUNDID, last - from + 1, 1).getValues();
   return ids.some(function (r) { return String(r[0]) === id; });
 }
-function appendLog_(email, sea, conf, r, id, coins) {
+function appendLog_(email, sea, conf, r, id, coins, xp) {
   const st = table_('Students'), i = findRow_(st.v, email), p = i > 0 ? profileFrom_(st.v[i]) || {} : {};
   const isl = Math.max(0, Math.min(conf.islands.length - 1, Math.round(Number(r.island) || 0)));
   const n = Math.max(0, Math.round(Number(r.n) || 0)), f = Math.max(0, Math.min(n, Math.round(Number(r.first) || 0)));
   sh_('Log').appendRow([new Date(), email, p.cls || '', p.no || '', p.name || '', sea, isl + 1, conf.islands[isl],
     Math.max(0, Math.min(3, Math.round(Number(r.stars) || 0))), f, n, n ? Math.round(f / n * 100) : '',
-    Math.max(0, Math.round(Number(coins) || 0)), Math.max(0, Math.round(Number(r.best) || 0)), Math.max(0, Math.round(Number(r.sec) || 0)), id, skillsCell_(r.skills)]);
+    Math.max(0, Math.round(Number(coins) || 0)), Math.max(0, Math.round(Number(r.best) || 0)), Math.max(0, Math.round(Number(r.sec) || 0)), id, skillsCell_(r.skills), Math.max(0, Math.round(Number(xp) || 0))]);
 }
 
 /**
@@ -738,6 +773,8 @@ function buyItem(id) {
     const st = table_('Students'), i = shopRow_(st, email), teacher = isTeacherEmail_(email);
     const lv = levelOf_(st.v[i][1]), s = shopOf_(st.v[i]), price = Math.max(0, Math.round(Number(it.price) || 0));
     if (s.owned.indexOf(it.id) < 0) {
+      const need = Math.max(0, Math.round(Number(it.lv) || 0));
+      if (need && !teacher && levelInfo_(st.v[i][COL_XP]).level < need) throw new Error('Reach Lv ' + need + ' first.');
       const left = earnedOf_(email, teacher, lv) - s.spent;
       if (price > left) throw new Error('Not enough coins.');
       s.spent += price;
@@ -784,7 +821,7 @@ function getLeaderboard(scope, level) {
   else { rows = buildBoard_(scope, lv); cache.put(key, JSON.stringify(rows), 60); }
   return {
     scope: scope, level: lv,
-    rows: rows.map(function (r) { return { cls: r.cls, no: r.no, name: r.name, stars: r.stars, coins: r.coins, sa: r.sa, ca: r.ca, a: r.a || '', f: r.f, c: r.c, t: r.t, me: r.e === me }; }),
+    rows: rows.map(function (r) { return { cls: r.cls, no: r.no, name: r.name, stars: r.stars, coins: r.coins, sa: r.sa, ca: r.ca, a: r.a || '', f: r.f, c: r.c, t: r.t, xp: r.xp || 0, lv: levelInfo_(r.xp).level, me: r.e === me }; }),
     at: Date.now()
   };
 }
@@ -794,7 +831,7 @@ function buildBoard_(scope, lv) {
     const e = String(st[i][0]).trim().toLowerCase(), p = profileFrom_(st[i]);
     if (e && p && !isTeacherEmail_(e) && levelOf_(p.cls) === lv) {
       const u = shopOf_(st[i]).using;
-      people[e] = { e: e, cls: p.cls, no: p.no, name: p.name, stars: 0, coins: 0, sa: 0, ca: 0, a: u.avatar, f: u.frame, c: u.color, t: u.title };
+      people[e] = { e: e, cls: p.cls, no: p.no, name: p.name, stars: 0, coins: 0, sa: 0, ca: 0, a: u.avatar, f: u.frame, c: u.color, t: u.title, xp: Math.max(0, Number(st[i][COL_XP]) || 0) };
     }
   }
   const seas = scope === 'ALL' ? Object.keys(SEAS).filter(function (id) { return SEAS[id].level === lv; }) : [scope];
@@ -824,7 +861,8 @@ function getTeacherData(sea) {
     const p = profileFrom_(st[i]) || { cls: '', no: '', name: '' };
     if (p.cls && levelOf_(p.cls) !== conf.level) continue;      // only students of this sea's level
     idx[e] = students.length;
-    students.push({ email: e, cls: p.cls, no: p.no, name: p.name, joined: ms_(st[i][4]), lastSeen: ms_(st[i][5]), state: null, updated: 0 });
+    const lvi = levelInfo_(st[i][COL_XP]);
+    students.push({ email: e, cls: p.cls, no: p.no, name: p.name, joined: ms_(st[i][4]), lastSeen: ms_(st[i][5]), state: null, updated: 0, xp: lvi.xp, level: lvi.level });
   }
   const pr = table_('Progress').v;
   for (let i = 1; i < pr.length; i++) {
@@ -949,4 +987,68 @@ function applyCoinFix() {
   Object.keys(levels).forEach(clearBoards_);
   Logger.log('✅ 改好 ' + changed + ' 行。' + (missing ? '⚠️ 有 ' + missing + ' 行搵唔到 Progress（可能已經刪咗），冇改。' : ''));
   Logger.log('   學生下次開網頁就會見到新金幣；排行榜即刻更新。');
+}
+
+/* ================= 第二期：由 Log 補回舊 XP ================= *
+ * 1. 執行 previewXpFix：由 Log 表重新計每個學生應有嘅 XP，寫入「XP Fix」表（未改任何嘢）。
+ * 2. 睇清楚，唔想改嘅行剔走「Apply?」，再執行 applyXpFix。
+ * 只會加，唔會減（New XP = 兩者較大）。補回嘅等級唔送金幣。 */
+const XPFIX_SHEET = 'XP Fix';
+const XPFIX_HEAD = ['Email', 'Class', 'Class No', 'Name', 'Rounds', 'XP now', 'XP from Log', 'New XP', 'New level', 'Apply?', 'Done at'];
+function xpFromLog_() {
+  const sh = sh_('Log'), last = sh.getLastRow(), out = {};
+  if (last < 2) return out;
+  const v = sh.getRange(2, 1, last - 1, 10).getValues();
+  v.sort(function (a, b) { return ms_(a[0]) - ms_(b[0]); });
+  const best = {};
+  v.forEach(function (r) {
+    const e = String(r[1]).trim().toLowerCase(), sea = String(r[5]), isl = Number(r[6]) || 0;
+    if (!e || !SEAS[sea] || !isl) return;
+    const k = e + '|' + sea + '|' + isl, b = best[k] || 0, stars = Math.max(0, Math.min(3, Number(r[8]) || 0)), first = Math.max(0, Number(r[9]) || 0);
+    const o = out[e] || (out[e] = { xp: 0, rounds: 0 });
+    o.xp += roundXp_(b, stars, first); o.rounds++;
+    best[k] = Math.max(b, stars);
+  });
+  return out;
+}
+function previewXpFix() {
+  ensureSheets_();
+  const should = xpFromLog_(), st = table_('Students').v, rows = [];
+  for (let i = 1; i < st.length; i++) {
+    const e = String(st[i][0]).trim().toLowerCase(), p = profileFrom_(st[i]);
+    if (!e || !p || isTeacherEmail_(e)) continue;
+    const now = Math.max(0, Number(st[i][COL_XP]) || 0), s = should[e] || { xp: 0, rounds: 0 }, nw = Math.max(now, s.xp);
+    rows.push([e, p.cls, p.no, p.name, s.rounds, now, s.xp, nw, levelInfo_(nw).level, nw > now, '']);
+  }
+  rows.sort(function (a, b) { return String(a[1]).localeCompare(String(b[1])) || (Number(a[2]) || 0) - (Number(b[2]) || 0); });
+  let sh = sh_(XPFIX_SHEET);
+  if (!sh) sh = ss_().insertSheet(XPFIX_SHEET); else sh.clear();
+  sh.getRange(1, 1, 1, XPFIX_HEAD.length).setValues([XPFIX_HEAD]).setFontWeight('bold').setBackground('#0F2438').setFontColor('#F6EBD0');
+  sh.setFrozenRows(1);
+  if (rows.length) {
+    sh.getRange(2, 1, rows.length, XPFIX_HEAD.length).setValues(rows);
+    try { sh.getRange(2, 10, rows.length, 1).insertCheckboxes(); } catch (err) { }
+  }
+  Logger.log('✅ 已經整好「' + XPFIX_SHEET + '」表：' + rows.length + ' 個學生，其中 ' + rows.filter(function (r) { return r[9]; }).length + ' 個會加 XP（未改任何嘢）。');
+  Logger.log('   睇清楚，唔想改嘅行剔走「Apply?」，再執行 applyXpFix。');
+}
+function applyXpFix() {
+  const fx = sh_(XPFIX_SHEET);
+  if (!fx || fx.getLastRow() < 2) { Logger.log('❌ 未有「' + XPFIX_SHEET + '」表。請先執行 previewXpFix。'); return; }
+  const fixes = fx.getRange(2, 1, fx.getLastRow() - 1, XPFIX_HEAD.length).getValues();
+  let changed = 0;
+  withLock_(function () {
+    const st = table_('Students');
+    fixes.forEach(function (f, k) {
+      if (f[9] !== true || f[10]) return;
+      const i = findRow_(st.v, String(f[0]).trim().toLowerCase());
+      if (i < 0) return;
+      const now = Math.max(0, Number(st.v[i][COL_XP]) || 0), nw = Math.max(now, Math.round(Number(f[7]) || 0));   // never lower
+      st.sh.getRange(i + 1, COL_XP + 1).setValue(nw);
+      fx.getRange(k + 2, 11).setValue(new Date());
+      changed++;
+    });
+  });
+  levels_().forEach(clearBoards_);
+  Logger.log('✅ 加好 ' + changed + ' 個學生嘅 XP。學生下次開網頁就見到新等級。');
 }
