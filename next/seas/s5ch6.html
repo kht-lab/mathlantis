@@ -711,6 +711,9 @@ html.calm .startb .bnc,html.calm .isl.cur .hop,html.calm .bob{animation:none !im
 @keyframes wvr{to{transform:translateX(9px)}}
 html.calm .vwater,html.calm .vamb{display:none}
 @media (prefers-reduced-motion:reduce){.vwater,.vamb{display:none}#mapSvg .isl,#mapSvg .pstars path{animation:none}}
+
+.pbar i.rv{box-shadow:inset 0 0 0 3px #B48CFF}
+.pbar i.rv.cur{box-shadow:inset 0 0 0 3px #B48CFF,0 0 0 2px #FFF3C4}
 </style>
 </head>
 <body class="tabs">
@@ -1223,7 +1226,7 @@ html.calm .vwater,html.calm .vamb{display:none}
       if (+el.dataset.i === freshIdx) el.classList.add('fresh');
     });
     renderBar(ci);
-    VM.foc = -1;
+    VM.foc = -1; VM.pin = -1;
     sizeWorld();
     setCam(VM.on ? clampCam(VM.cam) : camFor(reach));
     paintTop();
@@ -1245,7 +1248,7 @@ html.calm .vwater,html.calm .vamb{display:none}
     $('#vStars').innerHTML = STARICON + totalStars() + ' / ' + LEVELS.length * 3;
     $('#vSecs').innerHTML = SECTIONS.map((sec, k) => '<button class="vsec" data-k="' + k + '" style="--sc:' + sec.color + '"><i></i>' + esc(sec.id) + ' · ' +
       (sec.from === sec.to ? 'Island ' + (sec.from + 1) : 'Islands ' + (sec.from + 1) + '–' + (sec.to + 1)) + '</button>').join('');
-    $$('#vSecs .vsec').forEach(b => b.addEventListener('click', () => { const sec = SECTIONS[+b.dataset.k]; panTo(camFor(sec.from)); }));
+    $$('#vSecs .vsec').forEach(b => b.addEventListener('click', () => { const sec = SECTIONS[+b.dataset.k]; VM.pin = sec.from; panTo(camFor(sec.from)); paintBar(); }));
     let d = '<span class="vlbl" id="vLbl"></span>';
     LEVELS.forEach((L, i) => {
       if (i && SECTIONS.some(sec => sec.from === i)) d += '<span class="vsep"></span>';
@@ -1256,7 +1259,7 @@ html.calm .vwater,html.calm .vamb{display:none}
     d = d.replace('<span class="vlbl" id="vLbl"></span>', '<span class="vlbl" id="vLbl">Island ' + cn + ' of ' + LEVELS.length + '</span>');
     const dots = $('#vDots');
     dots.innerHTML = d; dots.classList.toggle('many', LEVELS.length > 9);
-    $$('#vDots .vdot').forEach(b => b.addEventListener('click', () => panTo(camFor(+b.dataset.i))));
+    $$('#vDots .vdot').forEach(b => b.addEventListener('click', () => { VM.pin = +b.dataset.i; panTo(camFor(VM.pin)); paintBar(); }));
   }
 
   /* ---- camera: the sea scrolls by itself (finger or mouse wheel) ---- */
@@ -1290,7 +1293,10 @@ html.calm .vwater,html.calm .vamb{display:none}
     return b;
   }
   function paintBar() {
-    const f = centreIsland();
+    // the first and last island can never sit in the middle, so the two ends of the sea count as them;
+    // an island picked from the bar stays picked while the sea rests where it took us
+    const max = worldLen() - axisLen(), last = LEVELS.length - 1;
+    const f = VM.pin >= 0 && Math.abs(VM.cam - camFor(VM.pin)) < 4 ? VM.pin : max > 0 && VM.cam <= 2 ? 0 : max > 0 && VM.cam >= max - 2 ? last : centreIsland();
     if (f === VM.foc) return;
     VM.foc = f;
     $$('#vDots .vdot').forEach(b => b.classList.toggle('foc', +b.dataset.i === f));
@@ -1340,7 +1346,7 @@ html.calm .vwater,html.calm .vamb{display:none}
     clearTimeout(vmResize);
     vmResize = setTimeout(() => {
       if ($('#mapScreen').hidden) return;
-      const f = VM.foc < 0 ? 0 : VM.foc; VM.on = false; renderMap(); VM.on = true; setCam(camFor(f));
+      const f = VM.foc < 0 ? 0 : VM.foc; VM.on = false; renderMap(); VM.on = true; VM.pin = f; setCam(camFor(f));
     }, 160);
   });
   function paintBanner() { if (!$('#mapScreen').hidden) paintBar(); }
@@ -2294,7 +2300,7 @@ html.calm .vwater,html.calm .vamb{display:none}
   /** { skill: [questions, right first time] } for one finished round */
   function roundSkills() {
     const o = {};
-    G.qs.forEach((q, i) => { const k = (q && q.skill) || SEA_ID + '.island-' + (G.level + 1); const a = o[k] || (o[k] = [0, 0]); a[0]++; if (G.res[i] === 'r') a[1]++; });
+    G.qs.slice(0, G.base).forEach((q, i) => { const k = (q && q.skill) || SEA_ID + '.island-' + (G.level + 1); const a = o[k] || (o[k] = [0, 0]); a[0]++; if (G.res[i] === 'r') a[1]++; });
     return o;
   }
 
@@ -2306,12 +2312,12 @@ html.calm .vwater,html.calm .vamb{display:none}
   function startLevel(i) {
     G.level = i;
     if (!S.seen[i]) { openLearn(i, true); return; }
-    G.qs = makeRound(i); G.qi = 0; G.combo = 0; G.first = 0; G.coins = 0; G.best = 0; G.res = []; G.start = Date.now(); const hcb = $('#hCoin b'); if (hcb) hcb.textContent = '+0';
+    G.qs = makeRound(i); G.base = G.qs.length; G.qi = 0; G.combo = 0; G.first = 0; G.coins = 0; G.best = 0; G.res = []; G.start = Date.now(); const hcb = $('#hCoin b'); if (hcb) hcb.textContent = '+0';
     $('#gameScreen').dataset.lv = i; G.hp = G.qs.length; $('#boss').classList.remove('down', 'hit'); renderBoss();
     show('gameScreen'); showQ();
   }
   function renderPips() {
-    $('#pips').innerHTML = G.qs.map((q, i) => '<i class="' + (G.res[i] || (i === G.qi ? 'cur' : '')) + '"></i>').join('');
+    $('#pips').innerHTML = G.qs.map((q, i) => '<i class="' + (G.res[i] || (i === G.qi ? 'cur' : '')) + (q.review ? ' rv' : '') + '"></i>').join('');
   }
   function setGator(cls) { $('#gGator').innerHTML = gator(cls); }
   
@@ -2408,7 +2414,7 @@ html.calm .vwater,html.calm .vamb{display:none}
     clearTimeout(G.timer); G.fxMs = 0; cmbEnd(false);
     const q = G.q = G.qs[G.qi];
     G.mistake = false; G.locked = false; G.wrongSi = undefined; G.t0 = Date.now(); G.si = 0;
-    renderPips();
+    renderPips(); if (q.review) bigWord('Try again!');
     const board = $('#board');
     board.classList.toggle('tf', !!q.tf);
     $$('#board .stampv').forEach(x => x.remove());
@@ -2500,15 +2506,15 @@ html.calm .vwater,html.calm .vamb{display:none}
         setTimeout(() => { G.locked = false; renderStep(); }, 420);
         return;
       }
-      rightFx(btn, !G.mistake);
+      rightFx(btn, !G.mistake && !G.q.review);
       $('#fuse').style.animationPlayState = 'paused';
       setGator(st.flip ? 'spin' : ''); await sleep(30);
       $('#gGator .gator').classList.add('chomp'); SFX.right(); setTimeout(SFX.chomp, 120);
       const wl = $('#work .wl:last-child'); if (wl) wl.classList.add('ok');
-      if (G.level === BOSS) zapBoss();
+      if (G.level === BOSS && !G.q.review) zapBoss();
       
       if (!G.mistake) {
-        G.first++; G.combo++; G.best = Math.max(G.best, G.combo); G.res[G.qi] = 'r';
+        if (!G.q.review) G.first++; G.combo++; G.best = Math.max(G.best, G.combo); G.res[G.qi] = 'r';
         if (FINN && G.combo >= 5 && G.combo % 5 === 0) comboFx();
         const fast = (Date.now() - G.t0) / 1000 <= FAST_SEC * G.q.steps.length;
         if (fast) setTimeout(() => floatAt('⚡ Fast!', fx, fy - 4, 'fast'), 250);
@@ -2528,7 +2534,7 @@ html.calm .vwater,html.calm .vamb{display:none}
       return;
     }
     
-    G.mistake = true; G.combo = 0; updateCombo(false); if (!st.tap) btn.disabled = true; wrongFx(btn);
+    G.mistake = true; G.combo = 0; updateCombo(false); if (!st.tap) btn.disabled = true; wrongFx(btn); if (!G.q.review && !G.q.queued) { G.q.queued = true; G.qs.push(Object.assign({}, G.q, { review: true })); renderPips(); }
     bounceAway(flyer); SFX.wrong();
     tEl.classList.remove('shake'); void tEl.offsetWidth; tEl.classList.add('shake');
     setGator('shut no');
@@ -2577,7 +2583,7 @@ html.calm .vwater,html.calm .vamb{display:none}
   }
   function finishRound() {
     G.locked = true;
-    const lv = G.level, n = G.qs.length, miss = n - G.first, ok3 = Math.max(1, Math.floor(n * 0.1)), ok2 = Math.ceil(n * 0.3);
+    const lv = G.level, n = G.base, miss = n - G.first, ok3 = Math.max(1, Math.floor(n * 0.1)), ok2 = Math.ceil(n * 0.3);
     const stars = miss <= ok3 ? 3 : miss <= ok2 ? 2 : 1, old = S.stars[lv];
     S.stars[lv] = Math.max(old, stars); S.rounds[lv]++; renderPips();
     const opened = stars >= PASS_STARS && lv + 1 < LEVELS.length && !S.unlocked[lv + 1];

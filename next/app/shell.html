@@ -1829,7 +1829,7 @@ window.MXS = (() => {
     if (goal) aside += '<div class="goalcard"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17" fill="#2E86AB" stroke="#0A1726" stroke-width="3"/><path d="M20 29V12M12.5 19l7.5-7.5 7.5 7.5" fill="none" stroke="#FFF8E7" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg>' + goal + '</div>';
     $('#mxBoard').innerHTML = '<div class="band"><h1>Ranks</h1><div class="end">' + seg + '</div></div>' +
       '<main class="page boardpage" style="grid-template-columns:300px minmax(0,1fr)"><aside class="boardaside" style="display:flex;flex-direction:column;gap:12px;min-width:0">' + aside + '</aside>' +
-      '<section style="display:flex;flex-direction:column;gap:12px;min-width:0;min-height:0;overflow-y:auto"><p class="label">Top ' + TOP_N + '</p>' + list + '</section></main>';
+      '<section style="display:flex;flex-direction:column;gap:12px;min-width:0;min-height:0;overflow-y:auto;overflow-x:hidden;padding-right:6px"><p class="label">Top ' + TOP_N + '</p>' + list + '</section></main>';
     if (ME.teacher) levelRow('#mxLbLevels', lbLevel, l => { lbLevel = l; lbScope = 'ALL'; loadBoard(); });
     $$('#mxLbScope .navbtn').forEach(b => b.addEventListener('click', () => { lbScope = b.dataset.s; loadBoard(); }));
     $$('#mxBoard .seg button').forEach(b => b.addEventListener('click', () => { lbTab = b.dataset.t; renderBoard(); }));
