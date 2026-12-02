@@ -506,19 +506,24 @@ html.calm .startb .bnc,html.calm .isl.cur .hop,html.calm .bob{animation:none !im
 #gameScreen .shell[disabled]{background:#F6C9BE;border-color:#C2502F;color:#7A2C18;opacity:1}
 #gameScreen .nextwrap{display:flex}
 #gameScreen .nextwrap .tbtn{width:100%;min-height:72px;font-size:24px}
-/* standing iPad: work area on top, options below */
-.mx-port #gameScreen:not([hidden]){grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto auto;grid-template-areas:"hud" "stage" "tip" "ammo";padding:18px 24px 28px}
-.mx-port #gameScreen .stage{margin-bottom:22px}
-.mx-port #gameScreen .tip{text-align:center;margin-bottom:14px}
-.mx-port #gameScreen .ammo:not(.three):not(.num3):not(.pic3){grid-template-columns:repeat(2,minmax(0,1fr))}
-.mx-port #gameScreen .ammo.four.wide{grid-template-columns:minmax(0,1fr)}
-.mx-port #gameScreen .ammo{min-height:200px;align-content:start}
-.mx-port #gameScreen .ammo .shell{min-height:120px}
-.mx-port #gameScreen .ammo .shell.sm{min-height:96px}
-.mx-port #gameScreen .ammo.four .shell{min-height:96px}
+/* standing iPad: work area on top, options below (only as tall as they need), one per row, full width */
+.mx-port #gameScreen:not([hidden]){grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto auto;grid-template-areas:"hud" "stage" "tip" "ammo";padding:18px 24px 24px}
+.mx-port #gameScreen .stage{margin-bottom:18px;padding-top:12px}
+.mx-port #gameScreen .tip{text-align:left;margin:0 0 14px;font-size:30px}
+.mx-port #gameScreen .ammo:not(.three):not(.num3):not(.pic3){grid-template-columns:minmax(0,1fr)}
+.mx-port #gameScreen .ammo{gap:14px;align-content:start}
+.mx-port #gameScreen .ammo .shell{min-height:100px;font-size:1.15em}
+.mx-port #gameScreen .ammo:not(.four):not(.three):not(.num3):not(.pic3) .shell:not(.sm){min-height:118px}
+.mx-port #gameScreen .ammo .shell.sm{min-height:86px}
+.mx-port #gameScreen .ammo.four .shell{min-height:88px}
+.mx-port #gameScreen .ammo.three .shell,.mx-port #gameScreen .ammo.num3 .shell,.mx-port #gameScreen .ammo.pic3 .shell{min-height:150px}
+.mx-port #gameScreen .raft{max-width:680px}
+.mx-port #gameScreen .expr{font-size:4.2rem}
+.mx-port #gameScreen .expr.sm{font-size:2.6rem}
+.mx-port #gameScreen .pond{height:160px}
+.mx-port #gameScreen .pond .gator,.mx-port #gameScreen .pond .gator.finn{width:180px}
 #gameScreen .checkrow{display:flex}
 #gameScreen .checkrow .tbtn{width:100%;min-height:72px;font-size:24px}
-.mx-port #gameScreen .raft{max-width:560px}
 /* ===== 2.0 round-end card: one fixed size, nothing moves ===== */
 .modal .sheet.rcsheet{width:880px;max-width:calc(var(--app-vw,1180px) - 40px);height:560px;max-height:none;padding:0;overflow:hidden;text-align:left;border-radius:22px;box-shadow:0 8px 0 var(--ol)}
 .modal .sheet.rcsheet::before{display:none}
@@ -673,14 +678,6 @@ html.calm .vwater,html.calm .vamb{display:none}
     { id: '5.2', name: 'Vertex & Max / Min', from: 3, to: 6, color: '#D96B43', dark: '#A64A27' }
   ];
   const SAVE_KEY = 'mathlantis-s4ch5-v1';
-  const UNLOCK_CODES = {
-    2: 'OPEN',
-    3: 'HALF',
-    4: 'FLIP',
-    5: 'AXIS',
-    6: 'APEX',
-    7: 'PEAK'
-  };
   const CLEAR_TEXT = 'CH5 CLEAR!';
   const PASS_STARS = 1;
   const FAST_SEC = 9;
@@ -885,7 +882,7 @@ html.calm .vwater,html.calm .vamb{display:none}
     const sea = $('#vSea');
     VM.land = !document.documentElement.classList.contains('mx-port');
     const w = (sea && sea.clientWidth) || innerWidth, h = (sea && sea.clientHeight) || innerHeight;
-    VM.K = VM.land ? 1.3 : 1.3;
+    VM.K = VM.land ? 1.3 : 1.2;
     VM.VW = w / VM.K; VM.VH = h / VM.K;
     const dotsH = 104 / VM.K;
     LEVELS.forEach((L, i) => { L.seed = 11 + i * 12; });
@@ -899,12 +896,16 @@ html.calm .vwater,html.calm .vamb{display:none}
       });
       VM.worldW = x + 240; VM.worldH = VM.VH;
     } else {
+      // zigzag: left, right, left... each island starts about half-way down the one before it, so about 3 fit on screen
       const cx = VM.VW / 2, A = Math.max(60, Math.min(150, cx - 130));
       let top = 30;
       LEVELS.forEach((L, i) => {
         L.x = Math.round(L.boss ? cx : cx + (i % 2 ? A : -A));
-        top += upOf(L); L.y = Math.round(top); top += downOf(L) + 34;
+        if (!i) top += upOf(L);
+        else { const gap = downOf(LEVELS[i - 1]) + 34 + upOf(L); top += L.boss || LEVELS[i - 1].boss ? gap : Math.round(gap * 0.58); }
+        L.y = Math.round(top);
       });
+      top += downOf(LEVELS[LEVELS.length - 1]) + 34;
       VM.worldW = VM.VW; VM.worldH = top + dotsH;
     }
   }
@@ -2487,6 +2488,7 @@ html.calm .vwater,html.calm .vamb{display:none}
       openMap: ready,
       startIsland: i => { if (S.unlocked[i]) startLevel(i); else { ready(); openUnlock(i); } },
       unlockAll,
+      onFresh: me => { if (!me.state) return; const was = JSON.stringify([S.unlocked, S.stars, S.coins]); mergeState(me.state); if (JSON.stringify([S.unlocked, S.stars, S.coins]) === was) return; save(); if (!$('#mapScreen').hidden) renderMap(); },
       onReady: me => {
         P.email = me.email; P.teacher = !!me.teacher; P.teacherUrl = me.teacherUrl || ''; P.profile = me.profile; P.url = me.url || '';
         load();                                       

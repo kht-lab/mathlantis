@@ -1,6 +1,6 @@
 /* Mathlantis service worker: keeps the app files on the iPad so it opens fast.
  * Every release: change VERSION (and add any new file to FILES). Calls to the back end are never cached. */
-const VERSION = 'mx-2.4.0';
+const VERSION = 'mx-2.5.0';
 const FILES = [
   './', 'index.html', 'manifest.webmanifest',
   'app/config.js', 'app/app.js', 'app/shell.html',
