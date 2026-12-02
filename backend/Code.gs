@@ -34,9 +34,9 @@ const TEACHER_EMAILS = [];                  // 其他可以睇老師版面嘅老
 const ONLY_ROSTER = false;                  // true = 只有 Students 表已經有 email 嘅學生先入到
 const COINS = { newStar: 50, practice: 10, perfect: 5, answer: 2 };   // 金幣（所有海、所有島一樣）：每粒新星 +50；冇新星嘅回合 +10，全對再 +5；
                                                                     // 另外每題第一次就答啱 +2（滿星都有）；全部喺完成回合時先發，中途離開 = 0
-const SEAS = {                              // 每片海（課題）；以後加課題就喺度加一段，再加一個 HTML 檔
+const SEAS = {                              // 每片海（課題）；以後加課題就喺度加一段，海嘅網頁放喺 GitHub 嘅 seas/
   'S3-CH4': {
-    file: 's3ch4',                          // 呢片海嘅 HTML 檔名（Apps Script 入面嘅名，唔使 .html）
+    file: 's3ch4',                          // 舊網址用嘅檔名（而家唔再用，留低做記錄）
     level: 'S3',                            // 邊級學生會見到（由學生班別第一個數字決定，例如 3C → S3）
     icon: '≤', color: '#3E8EDE',            // 海港頁面個徽章
     name: 'Inequality Sea',
@@ -183,7 +183,7 @@ const SCHOOL_DOMAIN = 'frcss.edu.hk';      // 只有呢個域名嘅帳戶（同�
 const APP_PASS_DAYS = 30;                  // 新網址通行證有效幾多日（學生一人一部 iPad）
 
 /* ---------- 通行證（pass）----------
- * 開網頁嗰下 Google 一定認得啱帳戶，所以 doGet 發一張通行證放入頁面：「email|到期時間|簽名」。
+ * 學生喺新網址用 Google 登入，login 檢查完就發一張通行證：「email|到期時間|簽名」。
  * 之後頁面所有請求都經 api() 送返嚟，伺服器用通行證上面嘅 email 認人，唔再靠 Chrome 嘅預設帳戶
  * （同時登入幾個 Google 帳戶時，預設帳戶可能係私人 Gmail 或者另一個同學）。
  * 簽名用一條只有伺服器知嘅密碼計（第一次自動整，放喺 Script Properties），改咗 email 簽名就唔啱。 */
@@ -311,158 +311,26 @@ function setupNewSite() {
   Logger.log('下一步：部署 → 新增部署 → 網頁應用程式（執行身分：我；誰可以存取：任何人）→ 複製網址俾 Claude。');
 }
 
-/* ---------- web app entry ---------- */
+/* ---------- the old link (the Apps Script web page) ----------
+ * Mathlantis now lives on GitHub (NEW_SITE). Everything the app needs comes through doPost below, so this project
+ * only needs Code.gs. Anyone who opens the old link gets a small page that sends them to the new site. */
+const NEW_SITE = 'https://kht-lab.github.io/mathlantis/';
 function doGet(e) {
-  PASS_EMAIL_ = '';                                   // opening a page: always the real Google account
-  ensureSheets_();
   const prm = (e && e.parameter) || {};
-  const email = email_(), teacher = isTeacherEmail_(email);
-  if (prm.page === 'teacher' && teacher) return output_(page_('teacher', { url: ScriptApp.getService().getUrl(), email: email, pass: makePass_(email) }, false), APP_NAME + ' · Teacher');
-  const sea = pageSea_(prm, email, teacher);
-  // ?island=3 opens island 3 straight away (only on the sea that was asked for)
-  // url + email: the error screen can always show a Harbour button and the account that opened the page
-  const boot = { url: ScriptApp.getService().getUrl(), email: email, pass: makePass_(email), sea: sea, page: sea ? 'sea' : 'harbour', island: sea && sea === prm.sea && /^\d{1,2}$/.test(String(prm.island || '')) ? Number(prm.island) : 0 };
-  return output_(page_(sea ? SEAS[sea].file : 'index', boot, true), APP_NAME);
-}
-function output_(html, title) {
-  return HtmlService.createHtmlOutput(html).setTitle(title)
+  const url = NEW_SITE + (SEAS[prm.sea] ? '?sea=' + encodeURIComponent(prm.sea) : '');
+  const html = '<!DOCTYPE html><html><head><meta charset="utf-8"><base target="_top"><style>' +
+    'html,body{margin:0;height:100%;background:#0F2438;font-family:"Nunito","Segoe UI",Arial,sans-serif;color:#0A1726}' +
+    'main{min-height:100%;display:flex;align-items:center;justify-content:center;padding:24px;box-sizing:border-box}' +
+    '.card{width:min(92vw,440px);background:#F6EBD0;border:3px solid #0A1726;border-radius:20px;box-shadow:0 6px 0 #0A1726;padding:28px 26px;text-align:center}' +
+    'h1{margin:0 0 8px;font:900 30px Georgia,serif;letter-spacing:.02em}p{margin:0 0 20px;font-size:19px;font-weight:700;color:#3A4656}' +
+    '.go{display:block;padding:18px;border:3px solid #0A1726;border-radius:16px;background:#F4B63F;color:#0A1726;font-size:24px;font-weight:900;text-decoration:none;box-shadow:0 5px 0 #0A1726}' +
+    '.t{margin:18px 0 0;font-size:15px}</style></head><body><main><div class="card"><h1>Mathlantis has moved!</h1><p>Tap to open the new Mathlantis.</p>' +
+    '<a class="go" href="' + url + '" target="_top">Open Mathlantis</a>' +
+    (prm.page === 'teacher' ? '<p class="t">Teachers: Settings &rarr; Teacher page</p>' : '') +
+    '</div></main><script>try { window.top.location.replace(' + JSON.stringify(url) + '); } catch (err) { }</script></body></html>';
+  return HtmlService.createHtmlOutput(html).setTitle(APP_NAME)
     .addMetaTag('viewport', 'width=device-width, initial-scale=1')
     .setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL);
-}
-
-/** Which page to open: a sea id, or '' for the Harbour. */
-function pageSea_(prm, email, teacher) {
-  const st = table_('Students'), i = email ? findRow_(st.v, email) : -1;
-  const profile = i > 0 ? profileFrom_(st.v[i]) : null;
-  if (!profile && !teacher) return '';                         // first visit: register at the Harbour
-  const lv = teacher ? '' : levelOf_(profile.cls);
-  const ok = function (id) { return !!SEAS[id] && (teacher || SEAS[id].level === lv); };
-  if (prm.page === 'harbour') return '';
-  if (ok(prm.sea)) return prm.sea;
-  return lastSea_(email, ok);                                  // no ?sea= (or not your level): the sea played last
-}
-/** The sea this player saved most recently ('' if none). */
-function lastSea_(email, ok) {
-  const pr = table_('Progress').v;
-  let best = '', t = -1;
-  for (let i = 1; i < pr.length; i++) {
-    if (String(pr[i][0]).trim().toLowerCase() !== email || !ok(String(pr[i][1]))) continue;
-    const u = ms_(pr[i][COL_UPDATED]);
-    if (u > t) { t = u; best = String(pr[i][1]); }
-  }
-  return best;
-}
-
-/* ---------- page HTML: brand pictures (Assets) and map pictures (Scenery) in <head>, the shared Shell right after <body> ---------- */
-function page_(file, boot, withShell) {
-  let html = HtmlService.createHtmlOutputFromFile(file).getContent();
-  let head = '';
-  const a = assetsHtml_();                            // 未有 Assets 檔都照開到，只係用返舊標誌
-  if (a) head += a.html;
-  if (withShell) {                                    // 地圖圖片（海水、石島）：只有海同港口要用；未有 Scenery 檔都照開到，只係用返畫出嚟嘅石島
-    const sc = sceneryHtml_();
-    if (sc) head += sc.html;
-    const av = avatarsHtml_();                        // 頭像圖片；未有 Avatars 檔都照開到，頭像會用返名嘅英文字母
-    if (av) head += av.html;
-    const fr = framesHtml_();                         // 名牌框圖片；未有 Frames 檔都照開到，框會用返簡單嘅線
-    if (fr) head += fr.html;
-  }
-  if (boot) head += '<script>window.MX_BOOT=' + JSON.stringify(boot).replace(/</g, '\\u003c') + ';</script>';
-  const i = html.search(/<\/head>/i);                 // Google 讀檔時會刪走註解，所以直接放喺 </head> 前面
-  html = i < 0 ? head + html : html.slice(0, i) + head + html.slice(i);
-  if (withShell) {
-    const shell = fileHtml_(['Shell', 'Shell.html', 'shell']);
-    if (!shell) return '<!DOCTYPE html><html><body style="font-family:sans-serif;padding:24px;background:#0F2438;color:#F6EBD0">' +
-      '<h2>Mathlantis</h2><p>The Shell file is missing. Teacher: in Apps Script, add an HTML file named <b>Shell</b> and paste Shell.html into it, then deploy a new version.</p></body></html>';
-    const h = html.search(/<\/head>/i), rest = html.slice(Math.max(0, h)), m = rest.match(/<body[^>]*>/i);   // the real <body> tag (after </head>)
-    const at = m ? Math.max(0, h) + m.index + m[0].length : -1;
-    html = at < 0 ? shell.html + html : html.slice(0, at) + shell.html + html.slice(at);
-  }
-  return html;
-}
-function fileHtml_(names) {                           // 改錯名都搵到
-  for (let i = 0; i < names.length; i++) {
-    try { return { name: names[i], html: HtmlService.createHtmlOutputFromFile(names[i]).getContent() }; } catch (err) { }
-  }
-  return null;
-}
-function assetsHtml_() { return fileHtml_(['Assets', 'Assets.html', 'assets']); }
-function sceneryHtml_() { return fileHtml_(['Scenery', 'Scenery.html', 'scenery']); }
-function avatarsHtml_() { return fileHtml_(['Avatars', 'Avatars.html', 'avatars']); }
-function framesHtml_() { return fileHtml_(['Frames', 'Frames.html', 'frames']); }
-
-/**
- * 檢查檔案：喺 Apps Script 編輯器上面揀「checkAssets」→ 執行，再睇「執行記錄」。
- * 佢會話你知搵唔搵到 Shell、Assets 同 Scenery 檔、每張圖係咪完整，同每個網頁檔開唔開到。
- */
-function checkAssets() {
-  const sh = fileHtml_(['Shell', 'Shell.html', 'shell']);
-  if (!sh) Logger.log('❌ 搵唔到 Shell 檔。請撳「＋」→ HTML，檔名只打 Shell（唔好打 .html），再貼入 Shell.html 嘅內容。');
-  else {
-    Logger.log((sh.html.indexOf('window.MXS') >= 0 ? '✅ 搵到 Shell 檔：' : '❌ Shell 檔內容唔完整，請重新貼上：') + sh.name);
-    if (sh.html.indexOf('SHOP_LOOK') < 0) Logger.log('❌ Shell 檔係舊版（冇商店）。請用新嘅 Shell.html 全部貼過。');
-  }
-  const a = assetsHtml_();
-  if (!a) { Logger.log('❌ 搵唔到 Assets 檔。請撳「＋」→ HTML，檔名只打 Assets（唔好打 .html），再貼入 Assets.html 嘅內容。'); }
-  else {
-    Logger.log('✅ 搵到檔案：' + a.name + '（' + a.html.length + ' 個字元）');
-    if (a.html.indexOf('id="mxAssets"') < 0) Logger.log('❌ 檔案入面冇圖片資料。請刪晒舊內容，再由 Assets.html 全部複製貼上。');
-    else {
-      const need = { 'logo': 'logo.png', 'logo-s': 'logo-small.png', 'word': 'wordmark.png', 'word-bar': 'wordmark-bar.png',
-        'finn': 'Finn（平常）', 'finn-o': 'Finn（開口）', 'finn-h': 'Finn（開心）', 'finn-s': 'Finn（答錯）',
-        'cmb-a': 'Combo 動畫 1', 'cmb-b': 'Combo 動畫 2', 'cmb-c': 'Combo 動畫 3', 'cmb-d': 'Combo 動畫 4',
-        'cmb-e': 'Combo 動畫 5', 'cmb-f': 'Combo 動畫 6', 'cmb-g': 'Combo 動畫 7', 'cmb-h': 'Combo 動畫 8' };
-      const parts = a.html.split(/\[([a-z-]+)\]/);
-      const got = {};
-      for (let i = 1; i < parts.length; i += 2) got[parts[i]] = parts[i + 1].replace(/<\/script>[\s\S]*$/, '').replace(/[^A-Za-z0-9+/=]/g, '');
-      Object.keys(need).forEach(function (k) {
-        if (!got[k]) { Logger.log('❌ 唔見咗 ' + need[k] + '（[' + k + ']）'); return; }
-        try {
-          const b = Utilities.base64Decode(got[k]);
-          const n = b.length, png = n > 20 && b[1] === 80 && b[2] === 78 && b[3] === 71 && b[n - 8] === 73 && b[n - 7] === 69 && b[n - 6] === 78 && b[n - 5] === 68;   // 頭 PNG、尾 IEND
-          Logger.log((png ? '✅ ' : '❌ ') + need[k] + '：' + Math.round(b.length / 1024) + ' KB' + (png ? '' : '（唔係完整 PNG，可能複製唔齊）'));
-        } catch (err) { Logger.log('❌ ' + need[k] + '：資料損壞（' + err.message + '）'); }
-      });
-    }
-  }
-  const sc = sceneryHtml_();
-  if (!sc) Logger.log('❌ 搵唔到 Scenery 檔（地圖會用返畫出嚟嘅石島）。請撳「＋」→ HTML，檔名只打 Scenery（唔好打 .html），再貼入 Scenery.html 嘅內容。');
-  else if (sc.html.indexOf('id="mxScenery"') < 0) Logger.log('❌ Scenery 檔入面冇圖片資料。請刪晒舊內容，再由 Scenery.html 全部複製貼上。');
-  else {
-    Logger.log('✅ 搵到檔案：' + sc.name + '（' + sc.html.length + ' 個字元）');
-    const needS = { 'sea': '海水', 'isl-wide': '石島（闊）', 'isl-round': '石島（圓）', 'isl-long': '石島（長）' };
-    const partsS = sc.html.split(/\[([a-z-]+)\]/), gotS = {};
-    for (let i = 1; i < partsS.length; i += 2) gotS[partsS[i]] = partsS[i + 1].replace(/<\/script>[\s\S]*$/, '').replace(/[^A-Za-z0-9+/=]/g, '');
-    Object.keys(needS).forEach(function (k) {
-      if (!gotS[k]) { Logger.log('❌ 唔見咗 ' + needS[k] + '（[' + k + ']）'); return; }
-      try {
-        const b = Utilities.base64Decode(gotS[k]), n = b.length;
-        const png = n > 20 && b[1] === 80 && b[2] === 78 && b[3] === 71 && b[n - 8] === 73 && b[n - 7] === 69 && b[n - 6] === 78 && b[n - 5] === 68;   // PNG：頭 PNG、尾 IEND
-        const jpg = n > 20 && (b[0] & 255) === 255 && (b[1] & 255) === 216 && (b[n - 2] & 255) === 255 && (b[n - 1] & 255) === 217;                // JPEG：頭 FFD8、尾 FFD9
-        Logger.log((png || jpg ? '✅ ' : '❌ ') + needS[k] + '：' + Math.round(n / 1024) + ' KB' + (png || jpg ? '' : '（圖片唔完整，可能複製唔齊）'));
-      } catch (err) { Logger.log('❌ ' + needS[k] + '：資料損壞（' + err.message + '）'); }
-    });
-  }
-  const av = avatarsHtml_();
-  if (!av) Logger.log('❌ 搵唔到 Avatars 檔（頭像會用返名嘅英文字母）。請撳「＋」→ HTML，檔名只打 Avatars（唔好打 .html），再貼入 Avatars.html 嘅內容。');
-  else {
-    const ids = SHOP.filter(function (it) { return it.type === 'avatar'; }).map(function (it) { return it.id; });
-    const miss = ids.filter(function (id) { return av.html.indexOf('[' + id + ']') < 0; });
-    Logger.log(miss.length ? '❌ Avatars 檔唔見咗呢啲頭像：' + miss.join(', ') + '（請全部重新貼上）' : '✅ 搵到 Avatars 檔：' + ids.length + ' 個頭像');
-  }
-  const fr = framesHtml_();
-  if (!fr) Logger.log('❌ 搵唔到 Frames 檔（名牌框會用返簡單嘅線）。請撳「＋」→ HTML，檔名只打 Frames（唔好打 .html），再貼入 Frames.html 嘅內容。');
-  else {
-    const fids = SHOP.filter(function (it) { return it.type === 'frame'; }).map(function (it) { return 'fr-' + it.id.replace(/^f-/, ''); });
-    const fmiss = fids.filter(function (id) { return fr.html.indexOf('[' + id + ']') < 0; });
-    Logger.log(fmiss.length ? '❌ Frames 檔唔見咗呢啲框：' + fmiss.join(', ') + '（請全部重新貼上）' : '✅ 搵到 Frames 檔：' + fids.length + ' 個框');
-  }
-  const files = ['index'].concat(Object.keys(SEAS).map(function (id) { return SEAS[id].file; }), ['teacher']);
-  files.forEach(function (f) {
-    try { HtmlService.createHtmlOutputFromFile(f); Logger.log('✅ 開到網頁檔 ' + f); }
-    catch (err) { Logger.log('❌ 開唔到網頁檔 ' + f + '：' + err.message + '（檔名要同 SEAS 入面嘅 file 一樣）'); }
-  });
-  Logger.log('✅ 檢查完成。改完檔案記得：部署 → 管理部署 → 編輯 → 版本揀「新版本」→ 部署。');
 }
 
 /* ---------- levels ---------- */

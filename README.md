@@ -17,17 +17,18 @@ This repository is public. It holds code, question generators and pictures only.
 | `index.html` | The address students open: sign-in screen, then loads the app |
 | `app/app.js` | Sign-in, canvas scaling, loads the Shell and one sea |
 | `app/config.js` | Public settings: back-end URL, Client ID, which seas are on the site |
-| `app/shell.html` | Top bar, Home, Ranks, Shop, Progress, Settings |
+| `app/shell.html` | Top bar, Home, Ranks, Shop, Progress, Settings, Teacher page (Unlock + Progress analysis) |
 | `app/pics/` | Pictures (logo, Finn, map, avatars, name-plate frames) |
 | `seas/` | One file per sea (`harbour.html` is the blank page used by Home) |
 | `next/` | Test version: new changes go here first (/mathlantis/next/), then are copied to the live site once approved |
-| `backend/` | Copies of the Apps Script back end (`Code.gs`) and the teacher page (`teacher.html`) |
+| `backend/` | Copy of the Apps Script back end (`Code.gs`, the only file in the Apps Script project) |
 | `sw.js`, `manifest.webmanifest`, `icons/` | iPad home-screen app; change `VERSION` in `sw.js` on every live release |
 
 ## Updating the back end (Apps Script)
 
-1. Open Apps Script and paste in the whole of `backend/Code.gs` (and `backend/teacher.html`).
+1. Open Apps Script and paste in the whole of `backend/Code.gs`. The project needs no other files.
 2. Deploy → Manage deployments → choose "New version" on both deployments. The web app URL does not change.
+3. The old web-app link (`/exec`) now only shows a "Mathlantis has moved" page that sends people to the new site.
 
 ## Old version
 
