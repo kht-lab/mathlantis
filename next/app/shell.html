@@ -766,6 +766,47 @@ html.mx-img .mxu .mx-logo-word,.mxu .mx-logo-word{display:block}
 @keyframes mxbreathe{to{transform:scale(1.015,1.03)}}
 html.calm .mx-amb{display:none}
 @media (prefers-reduced-motion:reduce){.mx-amb{display:none}.mxu .hello .gator{animation:none}}
+/* ===== Class (teachers only) ===== */
+.mxu #mxClass .band .cl-codes{margin-left:auto;height:52px;padding:0 20px;font-size:18px;display:inline-flex;align-items:center;gap:8px}
+.mxu #mxClass .band .cl-codes svg{width:22px;height:22px}
+.mxu .cl-page{overflow-y:auto;scrollbar-width:none;gap:14px}
+.mxu .cl-page::-webkit-scrollbar{display:none}
+.mxu .cl-seas{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;padding:2px 2px 6px}
+.mxu .cl-seas::-webkit-scrollbar{display:none}
+.mxu .cl-sea{flex:none;display:flex;align-items:center;gap:10px;min-height:56px;padding:6px 14px 6px 8px;border:3px solid var(--ink);border-radius:14px;background:#13304C;color:var(--cream);box-shadow:0 4px 0 var(--ink);font:800 16px "Nunito",sans-serif;white-space:nowrap}
+.mxu .cl-sea b{background:var(--bc);color:#fff;border:2px solid var(--ink);border-radius:9px;padding:4px 8px;font-size:15px}
+.mxu .cl-sea.on{background:var(--cream);color:var(--ink)}
+.mxu .cl-bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.mxu .cl-clss{display:flex;gap:8px;flex-wrap:wrap;flex:1}
+.mxu .cl-cls{min-width:70px;height:50px;padding:0 14px;border:3px solid var(--ink);border-radius:12px;background:#13304C;color:var(--cream);font:900 18px "Nunito",sans-serif;box-shadow:0 4px 0 var(--ink)}
+.mxu .cl-cls.on{background:var(--gold);color:var(--ink)}
+.mxu .cl-all{height:52px;padding:0 20px;font-size:18px}
+.mxu .cl-key{display:flex;align-items:center;gap:8px;flex-wrap:wrap;color:#C9D6E3;font:800 15px "Nunito",sans-serif}
+.mxu .cl-key .cl-c{width:36px;height:30px;margin-left:6px}
+.mxu .cl-table{background:var(--cream);border:3px solid var(--ink);border-radius:16px;box-shadow:0 5px 0 var(--ink);padding:4px 8px;overflow-x:auto;scrollbar-width:none}
+.mxu .cl-row{display:grid;grid-template-columns:44px minmax(150px,1fr) repeat(var(--n),50px);align-items:center;gap:6px;padding:6px 0;border-bottom:1px solid rgba(10,23,38,.12);color:var(--ink)}
+.mxu .cl-row:last-child{border-bottom:0}
+.mxu .cl-head{font:900 14px "Nunito",sans-serif;color:#4A5563}
+.mxu .cl-head .cl-ih{text-align:center}
+.mxu .cl-no{font:900 16px "Nunito",sans-serif;text-align:center}
+.mxu .cl-nm{font:800 17px "Nunito",sans-serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mxu .cl-c{width:50px;height:44px;box-sizing:border-box;border-radius:10px;border:2px solid var(--ink);display:inline-flex;align-items:center;justify-content:center;gap:2px;padding:0;font:900 17px "Nunito",sans-serif}
+.mxu .cl-c svg{width:17px;height:17px}
+.mxu .cl-c.done{background:#3FC37A;color:#fff}
+.mxu .cl-c.open{background:#FFF8E7}
+.mxu .cl-c.lock{background:#1A3550;color:#8FA8C0;border-color:#0A1726}
+.mxu .cl-c.lock svg{width:20px;height:20px}
+.mxu button.cl-c.lock:active{transform:scale(.94)}
+.mxu .cl-q{margin:0 0 6px;font:800 20px "Nunito",sans-serif;color:var(--ink)}
+.mxu .cl-note{margin:0;font:700 15px "Nunito",sans-serif;color:#4A5563}
+.mxu .cl-pick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}
+.mxu .cl-pk{min-height:68px;border:3px solid var(--ink);border-radius:12px;background:var(--cream);box-shadow:0 3px 0 var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--ink);font:800 13px "Nunito",sans-serif;padding:4px}
+.mxu .cl-pk b{font:900 22px "Nunito",sans-serif}
+.mxu .cl-pk span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
+.mxu .cl-codes-l{display:flex;flex-direction:column}
+.mxu .cl-code{display:grid;grid-template-columns:40px 1fr auto;align-items:center;gap:10px;padding:9px 4px;border-bottom:1px solid rgba(10,23,38,.12);color:var(--ink);font:800 17px "Nunito",sans-serif}
+.mxu .cl-code .no{width:32px;height:32px;border-radius:9px;background:var(--ink);color:var(--cream);display:grid;place-items:center;font-size:15px}
+.mxu .cl-code b{font:700 22px "Courier New",monospace;letter-spacing:3px}
 </style>
 
 <header class="mx-top mxu" id="mxTop">
@@ -777,6 +818,7 @@ html.calm .mx-amb{display:none}
       <button class="mxu-tab" data-tab="board"><span class="ti"></span><span class="tl">Ranks</span></button>
       <button class="mxu-tab" data-tab="shop"><span class="ti"></span><span class="tl">Shop</span></button>
       <button class="mxu-tab" data-tab="me"><span class="ti"></span><span class="tl">Progress</span></button>
+      <button class="mxu-tab" data-tab="class" hidden><span class="ti"></span><span class="tl">Class</span></button>
     </nav>
     <div class="mx-stats">
       <span class="mxu-pill" title="Coins"><span class="si" id="mxCoinIcon"></span><b id="mxCoinNum">0</b></span>
@@ -793,6 +835,7 @@ html.calm .mx-amb{display:none}
   <section class="mx-scr" id="mxBoard" hidden></section>
   <section class="mx-scr" id="mxMe" hidden></section>
   <section class="mx-scr" id="mxSet" hidden></section>
+  <section class="mx-scr" id="mxClass" hidden></section>
 </div>
 
 <div id="mxModal"></div>
@@ -1296,6 +1339,7 @@ window.MXS = (() => {
   }
   let paintCoins = null;
   function paint() {
+    const ctab = $('#mxTabbar .mxu-tab[data-tab="class"]'); if (ctab) ctab.hidden = !(ME && ME.teacher);
     const t = totals(), L = myLevel(), c = ME ? coinsLeft() : t.coins, el = $('#mxCoinNum');
     if (paintCoins != null && c !== paintCoins && el.offsetParent !== null) {
       fxRoll(el, paintCoins, c);
@@ -1413,9 +1457,10 @@ window.MXS = (() => {
     board: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v5a5 5 0 0 1-10 0zM12 14v4M8 21h8" fill="#F4B63F" stroke="#0A1726" stroke-width="2" stroke-linejoin="round"/></svg>',
     shop: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5a9 5 0 0 1 18 0v10H3z" fill="#B9824E" stroke="#0A1726" stroke-width="2" stroke-linejoin="round"/><path d="M3 14h18" stroke="#0A1726" stroke-width="2"/></svg>',
     me: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="12" width="4.5" height="8.5" fill="#F4B63F" stroke="#0A1726" stroke-width="2"/><rect x="9.75" y="7" width="4.5" height="13.5" fill="#56D9A4" stroke="#0A1726" stroke-width="2"/><rect x="16" y="3.5" width="4.5" height="17" fill="#8EC5FF" stroke="#0A1726" stroke-width="2"/></svg>',
+    class: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="8.5" r="3.5" fill="#8EC5FF" stroke="#0A1726" stroke-width="2"/><circle cx="16.5" cy="9.5" r="3" fill="#F4B63F" stroke="#0A1726" stroke-width="2"/><path d="M2.5 20c0-3.6 2.5-6 5.5-6s5.5 2.4 5.5 6zM12.5 20c.3-3 2-5 4-5s3.7 2 4 5z" fill="#F6EBD0" stroke="#0A1726" stroke-width="2" stroke-linejoin="round"/></svg>',
     gear: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="#C9A7FF" stroke="#0A1726" stroke-width="2" stroke-dasharray="4 2.3"/><circle cx="12" cy="12" r="3.2" fill="#F6EBD0" stroke="#0A1726" stroke-width="2"/></svg>'
   };
-  const SCR = { home: 'mxHome', shop: 'mxShop', board: 'mxBoard', me: 'mxMe', set: 'mxSet' };
+  const SCR = { home: 'mxHome', shop: 'mxShop', board: 'mxBoard', me: 'mxMe', set: 'mxSet', class: 'mxClass' };
   let tabInd = null, tabStop = null, tabX = null, tabW = null;
   function setTab(tab) {
     $$('#mxTabbar .mxu-tab').forEach(b => { b.classList.toggle('on', b.dataset.tab === tab); b.setAttribute('aria-current', b.dataset.tab === tab ? 'page' : 'false'); });
@@ -1438,7 +1483,7 @@ window.MXS = (() => {
     tabStop = fxSpring({ from: 0, to: 1, k: 300, c: 26, set: t => put(x0 + (x1 - x0) * t, w0 + (w1 - w0) * t) });
   }
   window.addEventListener('resize', () => { tabX = null; const on = $('#mxTabbar .mxu-tab.on'); setTimeout(() => moveTabInd(on && on.dataset.tab), 60); });
-  const TAB_ORDER = ['home', 'map', 'board', 'shop', 'me', 'set'];
+  const TAB_ORDER = ['home', 'map', 'board', 'shop', 'me', 'class', 'set'];
   function show(name) {
     if (!ME) return;
     if (name === 'harbour') name = 'home';
@@ -1451,7 +1496,7 @@ window.MXS = (() => {
     screen = name;
     document.body.className = 'tabs';
     setTab(name);
-    if (name === 'home') renderHome(); else if (name === 'board') openBoard(); else if (name === 'me') renderMe(); else if (name === 'shop') renderShop(); else renderSet();
+    if (name === 'home') renderHome(); else if (name === 'board') openBoard(); else if (name === 'me') renderMe(); else if (name === 'shop') renderShop(); else if (name === 'class') renderClass(); else renderSet();
     window.scrollTo(0, 0);
     if (prev && prev !== name) pageIn($('#' + SCR[name]), TAB_ORDER.indexOf(name) > TAB_ORDER.indexOf(prev) ? 1 : -1);
   }
@@ -1911,6 +1956,112 @@ window.MXS = (() => {
     const ub = $('#mxUnlockAll'); if (ub) ub.addEventListener('click', () => OPTS.unlockAll());
     const so = $('#mxSignOut'); if (so) so.addEventListener('click', () => pop({ title: 'Sign out?', finn: 'calm', body: '<p>Only sign out if this is not your iPad.</p>',
       acts: [{ t: 'Cancel', cls: 'cream', id: 'no' }, { t: 'Sign out', id: 'yes' }], on: { yes: () => APP.signOut() } }));
+  }
+  /* ===================== Class (teachers only): who is where, open islands, unlock codes ===================== */
+  let clsSea = '', clsName = '', clsData = {}, clsBusy = false;
+  const clsChap = t => { const m = String(t || '').match(/^(\d[A-Z])\s*Ch\s*(\d+)/i); return m ? m[1] + ' Ch' + m[2] : String(t || ''); };
+  function renderClass() {
+    if (!ME || !ME.teacher) { show('home'); return; }
+    const L = seas();
+    if (!clsSea || !L.some(x => x.id === clsSea)) clsSea = (L.find(x => APP && APP.lastSea && x.id === APP.lastSea()) || L[0] || {}).id || '';
+    const d = clsData[clsSea];
+    const seaChips = L.map(x => { const bc = bookColor(x.title); return '<button class="cl-sea' + (x.id === clsSea ? ' on' : '') + '" data-sea="' + esc(x.id) + '" style="--bc:' + (bc ? bc.p : '#3E8EDE') + '"><b>' + esc(clsChap(x.title)) + '</b><span>' + esc(x.name) + '</span></button>'; }).join('');
+    let body = '<div class="empty" style="min-height:200px">' + (API ? 'Loading…' : 'Needs the internet') + '</div>';
+    if (d && d.error) body = '<div class="empty" style="min-height:200px">' + esc(d.error) + '</div>';
+    else if (d) {
+      const classes = d.classes.slice();
+      if (d.students.some(s => !s.cls)) classes.push('');
+      if (!classes.includes(clsName)) clsName = classes[0] || '';
+      const list = d.students.filter(s => s.cls === clsName).sort((a, b) => (Number(a.no) || 99) - (Number(b.no) || 99) || String(a.name).localeCompare(b.name));
+      const n = d.islands.length;
+      const clsChips = classes.map(c => '<button class="cl-cls' + (c === clsName ? ' on' : '') + '" data-cls="' + esc(c) + '">' + (c ? esc(c) : 'No class') + '</button>').join('');
+      const head = '<div class="cl-row cl-head" style="--n:' + n + '"><span class="cl-no">No</span><span class="cl-nm">Name</span>' +
+        d.islands.map((nm, i) => '<span class="cl-ih" title="' + esc(nm) + '">' + (i + 1) + '</span>').join('') + '</div>';
+      const rows = list.map(s => {
+        const st = s.state || { unlocked: [true], stars: [] };
+        return '<div class="cl-row" style="--n:' + n + '"><span class="cl-no">' + esc(s.no === '' ? '–' : s.no) + '</span><span class="cl-nm">' + esc(s.name || s.email) + '</span>' +
+          d.islands.map((_, i) => {
+            const open = i === 0 || !!st.unlocked[i], stars = Number(st.stars[i]) || 0;
+            if (!open) return '<button class="cl-c lock" data-e="' + esc(s.email) + '" data-i="' + i + '" aria-label="Open island ' + (i + 1) + '">' + ICON.lock + '</button>';
+            return '<span class="cl-c ' + (stars ? 'done' : 'open') + '">' + (stars ? '<b>' + stars + '</b>' + smallStar(true) : '') + '</span>';
+          }).join('') + '</div>';
+      }).join('');
+      body = '<div class="cl-bar"><div class="cl-clss">' + clsChips + '</div>' +
+          '<button class="btn cl-all"' + (list.length ? '' : ' disabled') + '>Open for the whole class</button></div>' +
+        '<div class="cl-key"><span class="cl-c done"><b>3</b>' + smallStar(true) + '</span> stars <span class="cl-c open"></span> open <span class="cl-c lock">' + ICON.lock + '</span> locked · tap to open</div>' +
+        '<div class="cl-table">' + head + (rows || '<div class="empty" style="min-height:120px">No students in this class yet.</div>') + '</div>';
+    }
+    $('#mxClass').innerHTML = '<div class="band"><h1>Class</h1><button class="btn cl-codes">' + ICON.key + 'Codes</button></div>' +
+      '<main class="page cl-page" style="grid-template-columns:minmax(0,1fr);align-content:start">' +
+      '<div class="cl-seas">' + seaChips + '</div>' + body + '</main>';
+    const R = $('#mxClass');
+    $$('.cl-sea', R).forEach(b => b.addEventListener('click', () => { clsSea = b.dataset.sea; clsName = ''; renderClass(); }));
+    $$('.cl-cls', R).forEach(b => b.addEventListener('click', () => { clsName = b.dataset.cls; renderClass(); }));
+    $$('.cl-c.lock[data-e]', R).forEach(b => b.addEventListener('click', () => {
+      const s = d.students.find(x => x.email === b.dataset.e), k = +b.dataset.i + 1;
+      grantAsk([s.email], k, esc(s.name || s.email));
+    }));
+    const all = $('.cl-all', R);
+    if (all) all.addEventListener('click', () => {
+      const list = d.students.filter(s => s.cls === clsName);
+      pop({ title: 'Open for ' + (clsName || 'this group'), body: '<p class="cl-q">Open islands 1 to …</p><div class="cl-pick">' +
+          d.islands.map((nm, i) => '<button class="cl-pk" data-k="' + (i + 1) + '"><b>' + (i + 1) + '</b><span>' + esc(nm) + '</span></button>').join('') + '</div>' },
+        sh => $$('.cl-pk', sh).forEach(p => p.addEventListener('click', () => grantAsk(list.map(s => s.email), +p.dataset.k, 'all ' + list.length + ' students of ' + esc(clsName || 'this group')))));
+    });
+    $('.cl-codes', R).addEventListener('click', openCodes);
+    if (!d) loadClass(clsSea);
+  }
+  function loadClass(id) {
+    if (!id || !API) return;
+    call('getTeacherData', id).then(r => { clsData[id] = r; if (screen === 'class' && clsSea === id) renderClass(); },
+      e => { clsData[id] = { error: (e && e.message) || 'Could not load.' }; if (screen === 'class' && clsSea === id) renderClass(); });
+  }
+  function grantAsk(emails, k, who) {
+    const d = clsData[clsSea], nm = d.islands[k - 1];
+    pop({ title: 'Open islands?', mark: 'info', body: '<p class="cl-q">Open <b>' + (k > 1 ? 'Islands 1–' + k : 'Island 1') + '</b> (' + esc(nm) + ') for <b>' + who + '</b>?</p><p class="cl-note">Stars, coins and XP stay the same.</p>',
+      acts: [{ id: 'no', t: 'Cancel', cls: 'cream' }, { id: 'yes', t: 'Open' }],
+      on: { yes: () => {
+        if (clsBusy) return; clsBusy = true; closeModal();
+        call('grantIslands', clsSea, emails, k).then(r => {
+          clsBusy = false;
+          const got = (r.changed || []).filter(c => c.opened > 0).length;
+          toast(got ? 'Opened for ' + got + (got > 1 ? ' students' : ' student') : 'Already open', got ? 'ok' : 'info');
+          delete clsData[clsSea]; if (screen === 'class') renderClass();
+        }, e => { clsBusy = false; toast((e && e.message) || 'Could not open. Try again.', 'bad'); });
+      } } });
+  }
+  /* the fixed unlock codes live in each sea's own file (students never need them now) */
+  function codesOf(id) {
+    const f = window.MX_CONFIG && MX_CONFIG.SEAS && MX_CONFIG.SEAS[id];
+    if (!f || !APP || !APP.seaUrl) return Promise.resolve(null);
+    return fetch(new URL(f, new URL(APP.seaUrl(id), location.href)).href).then(r => r.text()).then(t => {
+      const m = t.match(/UNLOCK_CODES\s*=\s*\{([\s\S]*?)\}/), o = {};
+      if (m) m[1].replace(/(\d+)\s*:\s*'([^']*)'/g, (_, k, v) => { o[k] = v; });
+      return o;
+    }).catch(() => null);
+  }
+  function openCodes() {
+    const x = seas().find(s => s.id === clsSea);
+    if (!x) return;
+    const sh = pop({ title: 'Codes · ' + esc(clsChap(x.title)), body: '<div class="empty" style="min-height:120px">Loading…</div>' });
+    codesOf(clsSea).then(o => {
+      if (!sh.isConnected) return;
+      const rows = (x.islands || []).map((nm, i) => i && o && o[i + 1] ? '<div class="cl-code"><span class="no">' + (i + 1) + '</span><span class="nm">' + esc(nm) + '</span><b>' + esc(o[i + 1]) + '</b></div>' : '').join('');
+      $('.mbody', sh).innerHTML = (rows ? '<div class="cl-codes-l">' + rows + '</div>' : '<div class="empty" style="min-height:120px">No codes for this sea.</div>') +
+        (rows ? '<div class="macts one"><button class="btn" data-p="1">Print</button></div>' : '');
+      const pb = $('[data-p]', sh);
+      if (pb) pb.addEventListener('click', () => printCodes(x, o));
+    });
+  }
+  function printCodes(x, o) {
+    const rows = (x.islands || []).map((nm, i) => i && o[i + 1] ? '<tr><td>' + (i + 1) + '</td><td>' + esc(nm) + '</td><td class="c">' + esc(o[i + 1]) + '</td></tr>' : '').join('');
+    const html = '<!DOCTYPE html><html><head><meta charset="utf-8"><title>' + esc(x.name) + ' codes</title><style>body{font:16px/1.4 Arial,sans-serif;margin:32px;color:#0A1726}h1{font-size:22px;margin:0 0 4px}p{margin:0 0 18px;color:#555}' +
+      'table{border-collapse:collapse;width:100%}td,th{border:1px solid #999;padding:8px 12px;text-align:left}th{background:#eee}td.c{font:700 20px "Courier New",monospace;letter-spacing:3px}</style></head><body>' +
+      '<h1>' + esc(x.title) + ' · ' + esc(x.name) + '</h1><p>Unlock codes (teachers only)</p><table><tr><th>Island</th><th>Name</th><th>Code</th></tr>' + rows + '</table>' +
+      '<script>window.onload=function(){window.print()}<\/script></body></html>';
+    const w = window.open('', '_blank');
+    if (!w) { toast('Allow pop-ups to print', 'info'); return; }
+    w.document.open(); w.document.write(html); w.document.close();
   }
    
   const LORE = [

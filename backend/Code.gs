@@ -161,7 +161,8 @@ const HEAD = {
   Progress: ['Email', 'Sea', 'Total stars', 'Coins', 'Questions', '1st try', '1st try %', 'Rounds', 'Best combo',
     'Islands unlocked', 'Active minutes', 'Updated', 'State (do not edit)', 'Stars at', 'Coins at'],
   Log: ['Time', 'Email', 'Class', 'Class No', 'Name', 'Sea', 'Island', 'Island name', 'Stars', '1st try', 'Questions',
-    '1st try %', 'Coins earned', 'Best combo', 'Seconds', 'Round ID', 'Skills', 'XP earned']
+    '1st try %', 'Coins earned', 'Best combo', 'Seconds', 'Round ID', 'Skills', 'XP earned'],
+  Grants: ['Time', 'Teacher', 'Email', 'Class', 'Class No', 'Name', 'Sea', 'Opened up to island', 'Islands newly opened']
 };
 const COL_UPDATED = 11; // 0-based column of "Updated" in Progress
 const COL_STATE = 12;   // 0-based column of "State" in Progress
@@ -208,7 +209,7 @@ function passEmail_(pass) {
 /** Every call from the pages comes through here with the pass. */
 function api(pass, fn, args) {
   const fns = { getMe: getMe, register: register, saveProgress: saveProgress, getLeaderboard: getLeaderboard, getTeacherData: getTeacherData,
-    buyItem: buyItem, useItem: useItem };
+    buyItem: buyItem, useItem: useItem, grantIslands: grantIslands };
   if (!fns[fn]) throw new Error('Unknown call: ' + fn);
   PASS_EMAIL_ = '';
   if (pass) {
@@ -906,6 +907,55 @@ function getTeacherData(sea) {
     seas: Object.keys(SEAS).map(function (id) { return { id: id, name: SEAS[id].name, title: SEAS[id].title, level: SEAS[id].level }; }),
     students: students, log: log, sheetUrl: ss_().getUrl(), gameUrl: ScriptApp.getService().getUrl() + '?sea=' + encodeURIComponent(sea), now: Date.now()
   };
+}
+
+/**
+ * Teacher: open islands 1 … upTo of one sea for some students (one student or a whole class).
+ * Only opens (never locks); stars, coins and XP are not touched. Every change is written to the Grants sheet.
+ * Returns { ok, sea, upTo, changed: [{ email, opened }] }.
+ */
+function grantIslands(sea, emails, upTo) {
+  if (!isTeacher_()) throw new Error('Teachers only.');
+  ensureSheets_();
+  const conf = SEAS[sea];
+  if (!conf) throw new Error('Unknown sea: ' + sea);
+  const n = conf.islands.length;
+  upTo = Math.round(Number(upTo));
+  if (!(upTo >= 1 && upTo <= n)) throw new Error('Pick an island from 1 to ' + n + '.');
+  const list = (Array.isArray(emails) ? emails : [emails]).map(function (e) { return String(e || '').trim().toLowerCase(); })
+    .filter(function (e, k, a) { return e && a.indexOf(e) === k; });
+  if (!list.length) throw new Error('Pick at least one student.');
+  if (list.length > 200) throw new Error('Too many students at once.');
+  const teacher = email_();
+  return withLock_(function () {
+    const st = table_('Students').v, who = {};
+    for (let i = 1; i < st.length; i++) {
+      const e = String(st[i][0]).trim().toLowerCase();
+      if (list.indexOf(e) < 0 || who[e]) continue;
+      const p = profileFrom_(st[i]) || { cls: '', no: '', name: '' };
+      if (p.cls && levelOf_(p.cls) !== conf.level) continue;  // only students of this sea's level
+      who[e] = p;
+    }
+    const pr = table_('Progress'), changed = [], log = [], now = new Date();
+    list.forEach(function (e) {
+      if (!who[e]) return;
+      const j = findRow_(pr.v, e, sea), prev = j > 0 ? pr.v[j] : null;
+      let s = null;
+      if (prev) { try { s = cleanState_(JSON.parse(prev[COL_STATE]), n); } catch (err) { s = null; } }
+      if (!s) s = cleanState_({}, n);
+      let opened = 0;
+      for (let k = 0; k < upTo; k++) if (!s.unlocked[k]) { s.unlocked[k] = true; opened++; }
+      if (!opened) { changed.push({ email: e, opened: 0 }); return; }
+      const row = progressRow_(e, sea, s, prev ? prev[COL_SA] : '', prev ? prev[COL_CA] : '');
+      if (j > 0) { pr.sh.getRange(j + 1, 1, 1, row.length).setValues([row]); pr.v[j] = row; }
+      else { pr.sh.appendRow(row); pr.v.push(row); }
+      const p = who[e];
+      log.push([now, teacher, e, p.cls || '', p.no === undefined ? '' : p.no, p.name || '', sea, upTo, opened]);
+      changed.push({ email: e, opened: opened });
+    });
+    if (log.length) { const g = sh_('Grants'); g.getRange(g.getLastRow() + 1, 1, log.length, log[0].length).setValues(log); }
+    return { ok: true, sea: sea, upTo: upTo, changed: changed };
+  });
 }
 
 /* ================= 老師工具：由 Log 重新計返每個學生應得嘅金幣 =================
