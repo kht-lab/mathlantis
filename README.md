@@ -1,34 +1,34 @@
 # Mathlantis
 
-中學數學練習遊戲：學生喺海上島嶼之間航行，答選擇題，攞星、金幣同 Level。
+A maths practice game for secondary students: sail between islands, answer multiple-choice questions, and earn stars, coins and levels.
 
-- 前端：呢個 repo，用 GitHub Pages 放上網（https://kht-lab.github.io/mathlantis/）。
-- 後端：Google Apps Script + Google Sheet（學生資料只會喺 Sheet 入面）。
+- Front end: this repository, published with GitHub Pages (https://kht-lab.github.io/mathlantis/).
+- Back end: Google Apps Script + Google Sheet (student data lives only in the Sheet).
 
-## 私隱規則
+## Privacy rule
 
-呢個 repo 係公開嘅，只可以放程式、出題程式同圖片。
-**永遠唔好放學生資料**：名、email、班別、分數、Sheet 匯出檔，或者有呢啲資料嘅截圖，都唔可以。
+This repository is public. It holds code, question generators and pictures only.
+**Never commit student data**: no names, emails, classes, scores, Sheet exports, or screenshots showing any of these.
 
-## 資料夾
+## Folders
 
-| 位置 | 做咩 |
+| Path | What it does |
 |---|---|
-| `index.html` | 學生開嘅網址：登入畫面，之後載入 app |
-| `app/app.js` | 登入、畫布縮放、載入 Shell 同海 |
-| `app/config.js` | 公開設定：後端網址、Client ID、有邊幾個海 |
-| `app/shell.html` | 頂部 bar、Home、Ranks、Shop、Progress、Settings |
-| `app/pics/` | 圖片（logo、Finn、地圖、頭像、名牌框） |
-| `seas/` | 每個海一個檔案（`harbour.html` 係 Home 用嘅空白頁） |
-| `next/` | 測試版：新改動先放呢度（/mathlantis/next/），批咗先抄去正式版 |
-| `backend/` | Apps Script 後端（`Code.gs`）同老師版面（`teacher.html`）嘅副本 |
-| `sw.js`、`manifest.webmanifest`、`icons/` | iPad 主畫面 app 用；每次更新正式版要改 `sw.js` 入面嘅 `VERSION` |
+| `index.html` | The address students open: sign-in screen, then loads the app |
+| `app/app.js` | Sign-in, canvas scaling, loads the Shell and one sea |
+| `app/config.js` | Public settings: back-end URL, Client ID, which seas are on the site |
+| `app/shell.html` | Top bar, Home, Ranks, Shop, Progress, Settings |
+| `app/pics/` | Pictures (logo, Finn, map, avatars, name-plate frames) |
+| `seas/` | One file per sea (`harbour.html` is the blank page used by Home) |
+| `next/` | Test version: new changes go here first (/mathlantis/next/), then are copied to the live site once approved |
+| `backend/` | Copies of the Apps Script back end (`Code.gs`) and the teacher page (`teacher.html`) |
+| `sw.js`, `manifest.webmanifest`, `icons/` | iPad home-screen app; change `VERSION` in `sw.js` on every live release |
 
-## 更新後端（Apps Script）
+## Updating the back end (Apps Script)
 
-1. 打開 Apps Script，將 `backend/Code.gs`（同 `backend/teacher.html`）成份貼入去。
-2. 「部署 → 管理部署」，兩個部署都揀「新版本」。網址唔會變。
+1. Open Apps Script and paste in the whole of `backend/Code.gs` (and `backend/teacher.html`).
+2. Deploy → Manage deployments → choose "New version" on both deployments. The web app URL does not change.
 
-## 舊版
+## Old version
 
-舊 Apps Script 版嘅檔案已經由 repo 拎走，喺 git 歷史入面搵得返（2026-12-02 之前嘅 commit 有 `legacy/` 資料夾）。
+The files of the old Apps Script version were removed from the repository. They are still in the git history (commits before 2026-12-02 have a `legacy/` folder).
