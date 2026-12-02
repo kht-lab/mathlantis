@@ -860,7 +860,8 @@ html.calm .mxu .tp-dot{animation:none}
 .mxu .tp-at-r .tp-pill{grid-row:span 2;justify-self:start}
 .mxu .tp-at-r .nm{font:800 16px "Nunito",sans-serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .mxu .tp-at-r .why{font:700 14px "Nunito",sans-serif;color:#4A5563}
-.mxu .tp-today{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:8px}
+.mxu .tp-today{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-bottom:8px}
+.mxu .tp-today b small{font-size:15px;color:#5B6675}
 .mxu .tp-today span{display:flex;flex-direction:column;font:700 13px "Nunito",sans-serif;color:#5B6675;line-height:1.2}
 .mxu .tp-today b{font:900 24px "Nunito",sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
 .mxu .tp-lv-r,.mxu .tp-feed{width:100%;border:0;border-bottom:1px solid rgba(10,23,38,.1);background:none;color:var(--ink);text-align:left;display:grid;align-items:center;gap:8px;padding:6px 2px;font:700 15px "Nunito",sans-serif}
@@ -946,6 +947,38 @@ html:not(.mx-onhome) .mx-homehint{display:none !important}
 .mx-port .mxu .tp-chc{min-width:0}
 .mx-port .mxu .tp-mb{width:34px;margin-right:4px}
 .mx-port .mxu .tp-stab.all .tp-nmc{max-width:130px}
+.mxu .dly{padding:12px 14px 14px;display:flex;flex-direction:column;gap:10px;flex:none}
+.mxu .dly .dh{display:flex;align-items:center;gap:8px}
+.mxu .dly .dic{width:28px;height:28px;flex:none}
+.mxu .dly h2.cz{margin:0;font-size:17px;letter-spacing:2px}
+.mxu .dly .dch{display:flex;align-items:center;gap:12px;min-width:0}
+.mxu .dly .dnm{flex:1;min-width:0;font:900 18px/1.15 "Nunito",sans-serif;color:var(--ink);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.mxu .dly .dfoot{display:flex;align-items:center;gap:8px}
+.mxu .dly .dq{font:800 15px "Nunito",sans-serif;color:#4A5563;white-space:nowrap}
+.mxu .dly .drw{display:inline-flex;align-items:center;gap:3px;height:30px;padding:0 10px;border-radius:999px;border:2px solid var(--ink);background:#FFF3C4;color:var(--ink);font:900 14px "Nunito",sans-serif;white-space:nowrap}
+.mxu .dly .drw svg{width:16px;height:16px}
+.mxu .dly .dgo{margin-left:auto;flex:none;height:52px;padding:0 22px;font-size:20px}
+.mxu .dly .chap{width:58px;height:58px;border-radius:12px}
+.mxu .dly .chap small{font-size:12px}
+.mxu .dly .chap b{font-size:18px}
+.mxu .dly .dsub{margin:0;font:800 15px "Nunito",sans-serif;color:#4A5563}
+.mxu .dly .ddone{display:flex;align-items:center;gap:10px}
+.mxu .dly .dtk{width:36px;height:36px;border-radius:50%;background:#2E9B62;border:2px solid var(--ink);color:#fff;display:grid;place-items:center}
+.mxu .dly .dtk svg{width:20px;height:20px}
+.mxu .dly .ddone b{font:900 24px "Nunito",sans-serif;color:var(--ink)}
+.mxu .dly .dsc{font:800 18px "Nunito",sans-serif;color:#4A5563}
+.mxu .dly .dagain{margin-left:auto;height:44px;padding:0 16px;font-size:16px}
+.mx/* standing iPad Home with the daily review card: everything a little shorter so it all fits */
+.mx-port .mxu .home{gap:8px}
+.mx-port .mxu .hello{height:118px}
+.mx-port .mxu .hello .gator{width:118px !important;height:118px !important}
+.mx-port .mxu .carousel{height:246px}
+.mx-port .mxu #mxPlay{height:70px;font-size:30px}
+.mx-port .mxu .dly{padding:10px 14px 12px;gap:8px}
+.mx-port .mxu .voy{padding:10px 14px 12px;gap:8px}
+.mx-port .mxu .podium .mx-av{width:40px;height:40px}
+.mx-port .mxu .podium .p1 .mx-av{width:50px;height:50px}
+u .dly.done{background:#E6F4EA}
 </style>
 
 <header class="mx-top mxu" id="mxTop">
@@ -1202,7 +1235,7 @@ window.MXS = (() => {
     const args = [].slice.call(arguments, 1);
     return new Promise((res, rej) => {
       if (!API) { rej(new Error('offline')); return; }
-      const ok = r => { if (fn === 'saveProgress') { try { onSaved(r); } catch (e) { } } res(r); };
+      const ok = r => { if (fn === 'saveProgress' || fn === 'saveDaily') { try { onSaved(r); } catch (e) { } } res(r); };
       if (APP && APP.api) { APP.api(fn, args).then(ok, rej); return; }
       const run = google.script.run.withSuccessHandler(ok).withFailureHandler(rej);
       if (BOOT.pass) run.api(BOOT.pass, fn, args);          
@@ -1834,6 +1867,35 @@ window.MXS = (() => {
     call('getLeaderboard', 'ALL', lv).then(r => { lsSet(ck, r.rows || []); homeLv = ranked(r.rows || [], 'xp'); homeLv.all = r.rows || []; homeRefreshRight(); },
       () => { if (!homeLv) homeLv = { error: 1 }; homeRefreshRight(); });
   }
+  /* ---------- Daily review (Home, top of the right column) ---------- */
+  let homeDaily = null, homeDailyAsked = false;
+  const hkToday = () => new Date(Date.now() + 8 * 3600e3).toISOString().slice(0, 10);   // Hong Kong day (UTC+8)
+  const dailyKey = () => 'mx-daily:' + String(BOOT.email || '').toLowerCase();
+  function loadDaily() {
+    const c = lsGet(dailyKey());
+    homeDaily = c && c.day === hkToday() ? c : null;          // today's copy at once
+    dailyFlush();
+    if (!API || homeDailyAsked) return;
+    homeDailyAsked = true;
+    call('getDaily').then(d => {
+      const loc = lsGet(dailyKey());
+      if (!d.done && loc && loc.day === d.day && loc.done) d.done = loc.done;   // finished here, not saved yet
+      homeDaily = d; lsSet(dailyKey(), d); homeRefreshRight();
+    }, () => { if (!homeDaily) homeDaily = { error: 1 }; homeRefreshRight(); });
+  }
+  function dailyFlush() {                                    // a finished review that could not be sent before
+    const k = 'mx-daily-pend:' + String(BOOT.email || '').toLowerCase(), p = lsGet(k);
+    if (!p || !API) return;
+    call('saveDaily', p).then(() => { try { localStorage.removeItem(k); } catch (e) { } }, () => { });
+  }
+  function dailyGo() {
+    const d = homeDaily;
+    if (!d || !d.sea || !(d.items || []).length) return;
+    const u = seaUrl(d.sea);
+    if (!u) { toast('Coming soon', 'info'); return; }
+    location.href = u + '&daily=' + encodeURIComponent(d.day + ':' + d.items.map(x => x[0] + 'x' + x[1]).join(','));
+  }
+  const CAL = '<svg class="dic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3" fill="#F6EBD0" stroke="#0A1726" stroke-width="2"/><path d="M3 10h18" stroke="#0A1726" stroke-width="2"/><rect x="3" y="5" width="18" height="5" rx="2" fill="#E5533D" stroke="#0A1726" stroke-width="2"/><path d="M8 3v4M16 3v4" stroke="#0A1726" stroke-width="2.4" stroke-linecap="round"/><path d="M8.5 15.5l2.2 2.2 4.6-4.6" fill="none" stroke="#2E9B62" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   function renderHome() {
     const L = seas(), pr = ME.profile || {}, LL = myLevel(), T = totals();
     if (homeIdx < 0 || homeIdx >= L.length) { const last = APP && APP.lastSea ? APP.lastSea() : ''; homeIdx = Math.max(0, L.findIndex(x => x.id === (OPTS.sea || last))); }
@@ -1849,6 +1911,18 @@ window.MXS = (() => {
     const card = L.length ? '<div class="ctrack">' + L.map((_, k) => cardOf(k)).join('') + '</div>' : '<div class="empty">No seas yet.</div>';
     const nm = pr.name ? String(pr.name).trim().split(/\s+/).slice(-2).join(' ') : '';
     const hello = k => { const y = L[k], n = y ? nextIsland(y) : 0; return (nm ? 'Hi, ' + esc(nm) + '! ' : '') + 'Ready to sail?' + (y ? '<small>' + (chap(k).book ? chap(k).book + ' Ch ' + chap(k).ch + ' · ' : '') + '<span class="hl">Island ' + (n + 1) + '</span> is waiting for you.</small>' : ''); };
+    const dailyCard = () => {
+      const d = homeDaily, k = d && d.sea ? L.findIndex(y => y.id === d.sea) : -1;
+      let body;
+      if (!d) body = '<p class="dsub">' + (API ? 'Loading…' : 'Needs the internet') + '</p>';
+      else if (d.error) body = '<p class="dsub">Needs the internet</p>';
+      else if (d.done) body = '<div class="ddone"><span class="dtk">' + ICON.tick + '</span><b>Done!</b><span class="dsc">' + d.done.f + '/' + d.done.q + ' right</span></div>' +
+        '<div class="dfoot"><span class="dsub">New review tomorrow</span>' + (k >= 0 ? '<button class="btn cream dagain">Practice</button>' : '') + '</div>';
+      else if (d.none || k < 0) body = '<p class="dsub">Clear an island first.</p>';
+      else body = '<div class="dch">' + pic(k) + '<span class="dnm">' + esc(L[k].name) + '</span><button class="btn dgo">Start</button></div>' +
+        '<div class="dfoot"><span class="dq">' + d.n + ' questions</span><span class="drw">+' + d.reward.xp + ' XP</span><span class="drw">' + COIN + '+' + d.reward.coins + '</span></div>';
+      return '<div class="card dly' + (d && d.done ? ' done' : '') + '"><div class="dh">' + CAL + '<h2 class="cz">DAILY REVIEW</h2></div>' + body + '</div>';
+    };
     const stat = (ic, b, l) => '<div class="stat">' + ic + '<div><b>' + b + '</b><span class="l">' + l + '</span></div></div>';
     const amb = '<div class="mx-amb" aria-hidden="true">' + [8, 19, 31, 47, 62, 74, 88].map((x, i) => '<i class="bb" style="left:' + x + '%;animation-delay:' + (i * .9).toFixed(1) + 's;animation-duration:' + (5 + (i % 3) * 1.3).toFixed(1) + 's;width:' + (8 + (i % 3) * 4) + 'px;height:' + (8 + (i % 3) * 4) + 'px"></i>').join('') +
       [12, 28, 55, 70, 91].map((x, i) => '<i class="du" style="left:' + x + '%;top:' + (15 + (i * 17) % 60) + '%;animation-delay:' + (i * .7).toFixed(1) + 's"></i>').join('') + '</div>';
@@ -1875,7 +1949,7 @@ window.MXS = (() => {
           goal = me.rk === 1 ? 'You are #1!' : above ? ((above.xp || 0) - (me.xp || 0) + 1) + ' XP to pass #' + above.rk : '';
         }
       }
-      return '<div class="stats4">' + stat(lvRing(LL, 40), 'Lv ' + LL.level, 'Level') + stat(COIN, coinsLeft().toLocaleString('en'), 'Coins') +
+      return dailyCard() + '<div class="stats4">' + stat(lvRing(LL, 40), 'Lv ' + LL.level, 'Level') + stat(COIN, coinsLeft().toLocaleString('en'), 'Coins') +
           stat(STAR, T.stars + '<small>/' + T.max + '</small>', 'Stars') + stat(TROPHY, rk, 'in ' + esc(myLevelTag())) + '</div>' +
         '<div class="card voy"><h2 class="cz" style="margin:0;font-size:17px;letter-spacing:2px">TOP VOYAGERS</h2>' + voy + (goal ? '<span class="goal">' + goal + '</span>' : '') + '</div>';
     }
@@ -1888,6 +1962,9 @@ window.MXS = (() => {
       const u = seaUrl(x.id); if (u) location.href = u; else toast('Coming soon', 'info');
     });
     loadHomeRanks();
+    loadDaily();
+    const hr = $('#mxHomeR');
+    if (hr) hr.addEventListener('click', e => { if (e.target.closest('.dgo,.dagain')) dailyGo(); });
   }
   /* L6: a soft gold highlight sweeps under the key words (e.g. "Island 3") */
   function highlight(root) { $$('.hl', root).forEach(h => fxA(h, [{ backgroundSize: '0% 42%' }, { backgroundSize: '100% 42%' }], { d: 520, dl: 150, e: EZ.out, f: 'backwards' })); }
@@ -2118,6 +2195,9 @@ window.MXS = (() => {
   };
   const tpDay = t => new Date(t).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' });
   const tpStars = n => '<span class="tp-st">' + n + smallStar(true) + '</span>';
+  const tpHK = t => new Date(t + 8 * 3600e3).toISOString().slice(0, 10);     // Hong Kong day
+  const tpDaily7 = (s, now) => { const d = {}; (s.dailies || []).forEach(x => { if (now - x.t < 7 * TPD) d[tpHK(x.t)] = 1; }); return Object.keys(d).length; };
+  const tpDailyToday = (s, now) => (s.dailies || []).some(x => tpHK(x.t) === tpHK(now));
   const tpN = (n, w) => n + ' ' + w + (n === 1 ? '' : 's');
   const tpMed = a => { const b = a.filter(x => x != null).sort((x, y) => x - y); return b.length ? b[Math.floor(b.length / 2)] : null; };
 
@@ -2129,6 +2209,8 @@ window.MXS = (() => {
     D.prog.forEach(p => { if (S[p[0]]) S[p[0]].st[p[1]] = { u: String(p[2]).split('').map(c => c === '1'), s: String(p[3]).split('').map(Number), upd: p[4] }; });
     const R = D.log.map(r => ({ t: r[0], si: r[1], k: r[2], isl: r[3], stars: r[4], f: r[5], q: r[6], sec: r[7] })).filter(r => S[r.si] && D.seas[r.k]).sort((a, b) => a.t - b.t);
     R.forEach(r => S[r.si].rounds.push(r));
+    S.forEach(s => { s.dailies = []; });
+    (D.daily || []).forEach(r => { if (S[r[1]]) S[r[1]].dailies.push({ t: r[0], k: r[2], f: r[3], q: r[4], rw: r[5] }); });
     S.sort((a, b) => String(a.cls).localeCompare(String(b.cls)) || (Number(a.no) || 99) - (Number(b.no) || 99) || String(a.name).localeCompare(b.name));
     D.__m = { S, R };
     return D.__m;
@@ -2301,7 +2383,7 @@ window.MXS = (() => {
     const feed = rs.slice(-6).reverse().map(r => { const s = S.find(x => x.i === r.si); return '<button class="tp-feed" data-s="' + r.si + '"><span class="tp-ago">' + tpAgo(r.t, now, true) + '</span><span class="nm">' + esc(s.name) + '</span><span class="tp-mut">' +
       (multi ? esc(tpChap(D.seas[r.k].title)) + ' · ' : '') + 'Island ' + (r.isl + 1) + '</span>' + tpStars(r.stars) + '<b>' + tpPct(r.q ? r.f / r.q : null) + '</b></button>'; }).join('');
     const todayS = {}; today.forEach(r => { todayS[r.si] = 1; });
-    return '<section class="tp-card tp-live"><h2>' + TP_ICON.live + 'Live</h2><div class="tp-today"><span><b>' + ids.length + '</b> playing now</span><span><b>' + today.length + '</b> rounds today</span><span><b>' + Object.keys(todayS).length + '</b> students today</span><span><b>' + tpPct(tpAcc(today)) + '</b> first try today</span></div>' +
+    return '<section class="tp-card tp-live"><h2>' + TP_ICON.live + 'Live</h2><div class="tp-today"><span><b>' + ids.length + '</b> playing now</span><span><b>' + today.length + '</b> rounds today</span><span><b>' + Object.keys(todayS).length + '</b> students today</span><span><b>' + S.filter(s => tpDailyToday(s, now)).length + '<small>/' + S.length + '</small></b> daily review today</span><span><b>' + tpPct(tpAcc(today)) + '</b> first try today</span></div>' +
       '<div class="tp-lvl">' + nowList + '</div>' + (feed ? '<h3>Latest rounds</h3><div class="tp-feeds">' + feed + '</div>' : '') + '</section>';
   }
   function tpAttn(items, now) {
@@ -2345,7 +2427,7 @@ window.MXS = (() => {
   }
   /* sortable student table; tap a row for the report */
   function tpTable(D, X, k, now, med) {
-    const key = TP.sort, dir = TP.dir, val = x => key === 'name' ? String(x.s.name) : key === 'stars' ? x.stars : key === 'acc' ? (x.acc == null ? -1 : x.acc) : key === 'rounds' ? x.rk.length : key === 'time' ? x.time : key === 'last' ? x.last : null;
+    const key = TP.sort, dir = TP.dir, val = x => key === 'name' ? String(x.s.name) : key === 'stars' ? x.stars : key === 'acc' ? (x.acc == null ? -1 : x.acc) : key === 'rounds' ? x.rk.length : key === 'time' ? x.time : key === 'last' ? x.last : key === 'daily' ? tpDaily7(x.s, now) : null;
     const list = X.slice();
     if (key !== 'no') list.sort((a, b) => { const p = val(a), q = val(b); return (typeof p === 'string' ? p.localeCompare(q) : p - q) * dir; });
     else if (dir < 0) list.reverse();
@@ -2360,10 +2442,10 @@ window.MXS = (() => {
         return '<td class="tp-hc"><span class="tp-h ' + c + '" data-tip="' + esc('Island ' + (j + 1) + ' ' + D.seas[k].islands[j] + ' · ' + (!u ? 'locked' : sj + '★ · ' + tpN(rj.length, 'round') + (rj.length ? ' · ' + tpPct(tpAcc(rj)) + ' first try' : ''))) + '">' + (c === 'lk' ? '' : c === 'op' ? '' : sj) + '</span></td>'; }).join('');
       const old = x.last && now - x.last >= 7 * TPD;
       return '<tr class="tp-sr" data-s="' + x.s.i + '"><td class="tp-cn">' + esc(x.s.cls) + (x.s.no !== '' ? ' · ' + esc(x.s.no) : '') + '</td><td class="l tp-nmc">' + esc(x.s.name) + '</td>' + cells +
-        '<td><b>' + x.stars + '</b><small>/' + x.max + '</small></td><td>' + tpPct(x.acc) + '</td><td class="tp-rnd">' + x.rk.length + '</td><td class="tp-time">' + (x.time ? tpMins(x.time) : '–') + '</td><td class="' + (old ? 'tp-old' : '') + '">' + (old ? TP_ICON.warn : '') + tpAgo(x.last, now, true) + '</td></tr>';
+        '<td><b>' + x.stars + '</b><small>/' + x.max + '</small></td><td>' + tpPct(x.acc) + '</td><td class="tp-rnd">' + x.rk.length + '</td><td class="tp-time">' + (x.time ? tpMins(x.time) : '–') + '</td><td>' + (tpDaily7(x.s, now) ? tpDaily7(x.s, now) + '<small>/7</small>' : '<span class="tp-mut">–</span>') + '</td><td class="' + (old ? 'tp-old' : '') + '">' + (old ? TP_ICON.warn : '') + tpAgo(x.last, now, true) + '</td></tr>';
     }).join('');
     return '<section class="tp-card"><h2>Students<span class="tp-sub2">tap a student for the full report · tap a heading to sort</span></h2><div class="tp-tw"><table class="tp-t tp-stab' + (isAll ? ' all' : '') + '"><thead><tr>' + th('no', 'Class') + th('name', 'Name', 'l') + cols +
-      th('stars', 'Stars') + th('acc', 'First try') + th('rounds', 'Rounds', 'tp-rnd') + th('time', 'Time', 'tp-time') + th('last', 'Last active') + '</tr></thead><tbody>' + (rows || '<tr><td colspan="20" class="tp-none">No students yet.</td></tr>') + '</tbody></table></div>' +
+      th('stars', 'Stars') + th('acc', 'First try') + th('rounds', 'Rounds', 'tp-rnd') + th('time', 'Time', 'tp-time') + th('daily', 'Daily<br>7 days') + th('last', 'Last active') + '</tr></thead><tbody>' + (rows || '<tr><td colspan="20" class="tp-none">No students yet.</td></tr>') + '</tbody></table></div>' +
       (isAll ? '' : '<div class="tp-key"><i class="s1"></i>1★ <i class="s2"></i>2★ <i class="s3"></i>3★ <i class="s0"></i>played, no star <i class="op"></i>open <i class="lk"></i>locked</div>') + '</section>';
   }
   /* ---------- Progress: all chapters of the level ---------- */
@@ -2460,6 +2542,8 @@ window.MXS = (() => {
     }
     const l10 = rs.slice(-10);
     if (l10.length >= 6) { const a1 = tpAcc(l10.slice(0, Math.floor(l10.length / 2))), a2 = tpAcc(l10.slice(Math.floor(l10.length / 2))); if (Math.abs(a2 - a1) >= 0.1) finds.push({ sev: 0, tag: a2 > a1 ? 'Improving' : 'Dropping', cls: a2 > a1 ? 'good' : 'warn', why: 'First try ' + tpPct(a1) + ' → ' + tpPct(a2) + ' over the last ' + l10.length + ' rounds' }); }
+    const d7 = tpDaily7(s, now);
+    finds.push(d7 >= 4 ? { sev: 0, tag: 'Daily review', cls: 'good', why: 'Done on ' + d7 + ' of the last 7 days' } : d7 ? { sev: 0, tag: 'Daily review', cls: 'info', why: 'Done on ' + d7 + ' of the last 7 days' } : { sev: 1, tag: 'Daily review', cls: 'warn', why: 'Not done in the last 7 days' });
     if (!rs.length) finds.push({ sev: 1, tag: 'Not started', cls: 'info', why: k === 'all' ? 'No rounds yet' : 'No rounds in this chapter yet' });
     const good = '<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="currentColor"/><path d="M4.6 8.3l2.2 2.2 4.6-4.8" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>';
     const pill = f => '<span class="tp-pill ' + f.cls + '">' + (f.cls === 'good' ? good : TP_ICON[f.cls]) + f.tag + '</span>';

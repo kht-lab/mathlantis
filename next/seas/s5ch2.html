@@ -664,6 +664,14 @@ html.calm .vwater,html.calm .vamb{display:none}
 
 .pbar i.rv{box-shadow:inset 0 0 0 3px #B48CFF}
 .pbar i.rv.cur{box-shadow:inset 0 0 0 3px #B48CFF,0 0 0 2px #FFF3C4}
+
+/* daily review */
+#gameScreen.daily .hcoin{display:none}
+.rc.daily .dscore{flex:none;display:flex;align-items:baseline;justify-content:center;gap:8px;margin:6px 0 0;color:var(--cream)}
+.rc.daily .dscore b{font:900 64px/1 "Nunito",sans-serif;color:#F4B63F;text-shadow:0 4px 0 #0A1726}
+.rc.daily .dscore span{font:900 30px "Nunito",sans-serif;color:#BFD0E0}
+.rc.daily .rc-isl{flex:none;margin:6px 0 0;font-weight:800;font-size:14px;color:#8FA8C0}
+#gameScreen.daily .pbar::before{content:'DAILY';flex:none;align-self:center;margin-right:4px;padding:2px 8px;border-radius:999px;background:#F4B63F;color:#0A1726;border:2px solid #0A1726;font:900 12px/1.2 "Nunito",sans-serif;letter-spacing:.06em}
 </style>
 </head>
 <body class="tabs">
@@ -1378,6 +1386,91 @@ html.calm .vwater,html.calm .vamb{display:none}
     }
     if (sb) { sb.style.opacity = ''; FX.A(sb, [{ opacity: 0 }, { opacity: 1 }], { d: 300 }); const bp = FX.at(sb); FX.burst(bp.x, bp.y, { n: 8, r1: 20, r2: 50 }); }
     setTimeout(() => { ov.remove(); VM.half = false; VM.on = true; renderMap(); }, 900);
+  }
+
+  /* ===== Daily review: opened from Home with ?daily=2026-12-03:0x2,1x2,3x2,6x2 (island index × questions) ===== */
+  function startDaily(str) {
+    const m = String(str || '').split(':'), day = m[0];
+    const items = (m[1] || '').split(',').map(x => x.split('x').map(Number))
+      .filter(x => x.length === 2 && x[0] >= 0 && x[0] < LEVELS.length && !LEVELS[x[0]].boss && x[1] > 0 && x[1] <= 10);   // never a Boss island
+    if (!items.length) return false;
+    G.daily = { day, items, n: items.reduce((a, x) => a + x[1], 0) };
+    $('#gameScreen').classList.add('daily');
+    startLevel(items[0][0]);
+    return true;
+  }
+  /* a few questions from each chosen island, spread from the easy start of its round to the harder end */
+  function dailyQs() {
+    const out = [];
+    G.daily.items.forEach(it => {
+      const isl = it[0], n = it[1], r = makeRound(isl);
+      if (!r.length) return;
+      const used = {};
+      for (let k = 0; k < n; k++) {
+        let j = Math.round(n === 1 ? (r.length - 1) / 2 : k * (r.length - 1) / (n - 1));
+        while (used[j] && j < r.length - 1) j++;
+        used[j] = 1;
+        const q = r[Math.min(j, r.length - 1)];
+        q.__isl = isl; out.push(q);
+      }
+    });
+    return out;
+  }
+  const dailyEmail = () => String(P.email || (MXS.boot && MXS.boot.email) || '').toLowerCase();
+  function dailyPend(body) {
+    try { const k = 'mx-daily-pend:' + dailyEmail(); if (body) localStorage.setItem(k, JSON.stringify(body)); else localStorage.removeItem(k); } catch (e) { }
+  }
+  function dailyHome() {
+    const u = MXS.harbourUrl ? MXS.harbourUrl() : '';
+    if (u) { location.href = u; return; }
+    closeModal(); goMap();
+  }
+  function dailyDone() {
+    G.locked = true; clearTimeout(G.timer);
+    const D = G.daily, f = G.first, n = G.base, sec = Math.round((Date.now() - (G.start || Date.now())) / 1000);
+    const body = { day: D.day, sea: SEA_ID, items: D.items, first: f, n, sec, id: newId() };
+    G.roundId = body.id;
+    try {                                                    // Home shows "Done" at once, even before it is saved
+      const k = 'mx-daily:' + dailyEmail(), c = JSON.parse(localStorage.getItem(k) || 'null');
+      if (c && c.day === D.day && !c.done) { c.done = { f, q: n }; localStorage.setItem(k, JSON.stringify(c)); }
+    } catch (e) { }
+    const isl = D.items.map(x => x[0] + 1);
+    modal('<div class="rc daily' + (f === n ? ' gold' : '') + '">' +
+      '<div class="rc-l"><h2>' + 'Daily review done!'.split(' ').map(w => '<span class="w">' + w + '</span>').join(' ') + '</h2>' +
+        (FINN ? '<div class="rstage" id="rStage"><i class="rglow"></i>' + RAYS + '<div class="rf">' + gator('happy') + '</div></div>' : '<div class="rstage"></div>') +
+        '<div class="dscore"><b>' + f + '</b><span>/ ' + n + '</span></div>' +
+        '<p class="rc-sub">right the first time</p>' +
+        '<p class="rc-isl">Islands ' + isl.join(', ') + '</p>' +
+      '</div>' +
+      '<div class="rc-r"><p class="rc-lbl">Rewards</p>' +
+        '<div class="rc-coins">' + RI.coin + '<div class="t"><p class="big"><b id="rCoins">' + (P.api ? '+ …' : '–') + '</b> coins</p><p class="award" id="rAward">' + (P.api ? 'Counting…' : 'Rewards come when you sign in.') + '</p></div></div>' +
+        '<div class="rc-xp" id="rXp"><div class="r"><b class="lv">Level</b><span class="gain">' + (P.api ? '+ … XP' : '') + '</span></div><div class="rc-bar"><i></i><b class="shn"></b></div></div>' +
+        '<div class="rc-next"><div class="codebox open"><span class="cb-top">' + ICON.key + 'DAILY REVIEW</span><b class="done"><span class="hl">See you tomorrow!</span></b></div></div>' +
+        '<div class="rc-btns"><button class="tbtn alt" id="rMap">Map</button><button class="tbtn" id="rHome">Home ›</button></div>' +
+      '</div></div>',
+    (sh, m) => {
+      m.dataset.sticky = '1'; sh.classList.add('rcsheet'); roundEndFx(sh, f === n ? 3 : f >= n * 0.7 ? 2 : 1);
+      endFx($('#rStage', sh), f === n ? 3 : 2);
+      if (f === n) setTimeout(() => { confetti(); SFX.star(); }, 900);
+      $('#rHome', sh).addEventListener('click', dailyHome);
+      $('#rMap', sh).addEventListener('click', () => { closeModal(); goMap(); });
+    });
+    call('saveDaily', body).then(r => {
+      dailyPend(null);
+      if (r && r.state) { mergeState(r.state); save(); paintTop(); }
+      const a = r && r.award, c = $('#rCoins'), w = $('#rAward');
+      if (!c || !w) return;
+      if (a && a.rewarded) {
+        const all = a.coins + (a.levelCoins || 0);
+        if (FX) FX.count(c, 0, all, 900, k => '+' + k); else c.textContent = '+' + all;
+        w.textContent = 'Daily review +' + a.coins + (a.levelCoins ? ' · Level up +' + a.levelCoins : '');
+        w.classList.add('got');
+      } else { c.textContent = '+0'; w.textContent = 'Practice · reward is once a day'; }
+    }, () => {
+      dailyPend(body);
+      const w = $('#rAward'); if (w) w.textContent = 'No internet. Saved later.';
+      const g = $('#rXp .gain'); if (g) g.textContent = 'Saved later';
+    });
   }
 
    
@@ -2569,8 +2662,8 @@ html.calm .vwater,html.calm .vamb{display:none}
   const G = { level: 0, qs: [], qi: 0, si: 0, q: null, mistake: false, locked: true, combo: 0, first: 0, coins: 0, best: 0, t0: 0, res: [], timer: 0 };
   function startLevel(i) {
     G.level = i;
-    if (!S.seen[i]) { openLearn(i, true); return; }
-    G.qs = makeRound(i); G.base = G.qs.length; G.qi = 0; G.combo = 0; G.first = 0; G.coins = 0; G.best = 0; G.res = []; G.start = Date.now(); const hcb = $('#hCoin b'); if (hcb) hcb.textContent = '+0';
+    if (!S.seen[i] && !G.daily) { openLearn(i, true); return; }
+    G.qs = G.daily ? dailyQs() : makeRound(i); G.base = G.qs.length; G.qi = 0; G.combo = 0; G.first = 0; G.coins = 0; G.best = 0; G.res = []; G.start = Date.now(); const hcb = $('#hCoin b'); if (hcb) hcb.textContent = '+0';
     $('#gameScreen').dataset.lv = i; G.hp = G.qs.length; $('#boss').classList.remove('down', 'hit'); renderBoss();
     show('gameScreen'); showQ();
   }
@@ -2671,6 +2764,7 @@ html.calm .vwater,html.calm .vamb{display:none}
   function showQ() {
     clearTimeout(G.timer); G.fxMs = 0; cmbEnd(false);
     const q = G.q = G.qs[G.qi];
+    if (G.daily && q.__isl != null && q.__isl !== G.level) { G.level = q.__isl; $('#gameScreen').dataset.lv = q.__isl; }
     G.mistake = false; G.locked = false; G.wrongSi = undefined; G.t0 = Date.now(); G.si = 0;
     renderPips(); if (q.review) bigWord('Try again!');
     const board = $('#board');
@@ -2744,7 +2838,7 @@ html.calm .vwater,html.calm .vamb{display:none}
       setGator(st.flip ? 'spin' : ''); await sleep(30);
       $('#gGator .gator').classList.add('chomp'); SFX.right(); setTimeout(SFX.chomp, 120);
       const wl = $('#work .wl:last-child'); if (wl) wl.classList.add('ok');
-      if (G.level === BOSS && !G.q.review) zapBoss();
+      if (G.level === BOSS && !G.q.review && !G.daily) zapBoss();
       
       if (!G.mistake) {
         if (!G.q.review) G.first++; G.combo++; G.best = Math.max(G.best, G.combo); G.res[G.qi] = 'r';
@@ -2815,6 +2909,7 @@ html.calm .vwater,html.calm .vamb{display:none}
     finishRound();
   }
   function finishRound() {
+    if (G.daily) { dailyDone(); return; }
     G.locked = true;
     const lv = G.level, n = G.base, miss = n - G.first, ok3 = Math.max(1, Math.floor(n * 0.1)), ok2 = Math.ceil(n * 0.3);
     const stars = miss <= ok3 ? 3 : miss <= ok2 ? 2 : 1, old = S.stars[lv];
@@ -2871,7 +2966,7 @@ html.calm .vwater,html.calm .vamb{display:none}
     w.textContent = parts.join(' · ');
     w.classList.add('got');
   }
-  function goMap() { clearTimeout(G.timer); G.locked = true; lclear(); renderMap(); show('mapScreen'); requestAnimationFrame(scrollToCurrent); }
+  function goMap() { if (G.daily) { G.daily = null; $('#gameScreen').classList.remove('daily'); } clearTimeout(G.timer); G.locked = true; lclear(); renderMap(); show('mapScreen'); requestAnimationFrame(scrollToCurrent); }
 
   function openLearn(lv, thenPlay) { L.lv = lv; L.i = 0; L.play = thenPlay; show('learnScreen'); renderSlide(); }
   function renderSlide() {
@@ -2940,6 +3035,7 @@ html.calm .vwater,html.calm .vamb{display:none}
         const autoOpened = S.unlocked.join() !== before;
         ready();
         if (!P.api) setStatus('local'); else if (qGet().length || autoOpened) { if (autoOpened) sync(); else flush(); } else if (!me.state) sync(); else setStatus('saved');
+        if (MXS.boot.daily && startDaily(MXS.boot.daily)) return;
         const isl = Number(MXS.boot.island) - 1;      
         if (isl >= 0 && isl < LEVELS.length) { if (S.unlocked[isl]) startLevel(isl); else openUnlock(isl); }
       }

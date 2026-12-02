@@ -158,7 +158,8 @@
       return;
     }
     const p = getPass(), island = sea && sea === qs.get('sea') && /^\d{1,2}$/.test(qs.get('island') || '') ? Number(qs.get('island')) : 0;
-    window.MX_BOOT = { url: '', email: p ? p.email : '', pass: '', sea, page: sea ? 'sea' : 'harbour', island };
+    const daily = sea && /^\d{4}-\d\d-\d\d:\d{1,2}x\d{1,2}(,\d{1,2}x\d{1,2}){0,7}$/.test(qs.get('daily') || '') ? qs.get('daily') : '';   // today's review (from Home)
+    window.MX_BOOT = { url: '', email: p ? p.email : '', pass: '', sea, page: sea ? 'sea' : 'harbour', island, daily };
     window.MX_APP = { api, seaUrl, harbourUrl, signIn, signOut, lastSea, prefetch, googleName: () => (getPass() || {}).name || '', teacherUrl: C.TEACHER_URL || '' };
     if (sea) { try { localStorage.setItem(LAST_KEY, sea); } catch (e) { } }
     mount(shell, page);

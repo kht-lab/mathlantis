@@ -153,6 +153,7 @@ const SHOP = [
  *   Lv n → n+1 要 LEVEL.base + LEVEL.step × (n − 1) XP；每升一級送 LEVEL.coins 金幣。 */
 const XP = { round: 10, answer: 2, newStar: 20, mastered: 0.5 };
 const LEVEL = { base: 100, step: 50, coins: 50 };
+const DAILY = { n: 8, xp: 50, coins: 30 };   // 每日溫習：題數、獎勵（每日一次）；香港時間 00:00 換日
 const LEVEL_TITLES = ['Deckhand', 'Sailor', 'Navigator', 'Captain', 'Sea Legend'];   // 每 5 級一個稱號
 // =====================================================
 
@@ -162,7 +163,8 @@ const HEAD = {
     'Islands unlocked', 'Active minutes', 'Updated', 'State (do not edit)', 'Stars at', 'Coins at'],
   Log: ['Time', 'Email', 'Class', 'Class No', 'Name', 'Sea', 'Island', 'Island name', 'Stars', '1st try', 'Questions',
     '1st try %', 'Coins earned', 'Best combo', 'Seconds', 'Round ID', 'Skills', 'XP earned'],
-  Grants: ['Time', 'Teacher', 'Email', 'Class', 'Class No', 'Name', 'Sea', 'Opened up to island', 'Islands newly opened']
+  Grants: ['Time', 'Teacher', 'Email', 'Class', 'Class No', 'Name', 'Sea', 'Opened up to island', 'Islands newly opened'],
+  Daily: ['Time', 'Day', 'Email', 'Class', 'Class No', 'Name', 'Sea', 'Islands', '1st try', 'Questions', '1st try %', 'Seconds', 'XP given', 'Coins given', 'Round ID']
 };
 const COL_UPDATED = 11; // 0-based column of "Updated" in Progress
 const COL_STATE = 12;   // 0-based column of "State" in Progress
@@ -209,7 +211,8 @@ function passEmail_(pass) {
 /** Every call from the pages comes through here with the pass. */
 function api(pass, fn, args) {
   const fns = { getMe: getMe, register: register, saveProgress: saveProgress, getLeaderboard: getLeaderboard, getTeacherData: getTeacherData,
-    buyItem: buyItem, useItem: useItem, grantIslands: grantIslands, getAnalytics: getAnalytics };
+    buyItem: buyItem, useItem: useItem, grantIslands: grantIslands, getAnalytics: getAnalytics,
+    getDaily: getDaily, saveDaily: saveDaily };
   if (!fns[fn]) throw new Error('Unknown call: ' + fn);
   PASS_EMAIL_ = '';
   if (pass) {
@@ -782,6 +785,127 @@ function getTeacherData(sea) {
   };
 }
 
+/* ================= 每日溫習 (Daily review) =================
+ * Every day (Hong Kong time) each student gets one chapter and 8 questions from islands they have already cleared:
+ * about half from their weakest islands (lowest first-try %), half from the islands they have not practised for longest.
+ * The plan only uses rounds from BEFORE today, so it stays the same all day on every iPad.
+ * The first finished review of the day gives DAILY.xp XP and DAILY.coins coins (coins go to that chapter, like a round).
+ * Each finished review is one row in the Daily sheet. No streak counter. */
+function hkDay_(t) { const ms = t instanceof Date ? t.getTime() : Number(t) || Date.now(); return new Date(ms + 8 * 3600000).toISOString().slice(0, 10); }   // Hong Kong = UTC+8, no summer time
+function hash_(str) { let h = 2166136261; str = String(str); for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
+const isBossName_ = nm => /boss/i.test(String(nm || ''));
+/** The last Daily rows (newest at the end): [time ms, day, email, sea, islands "1,3", 1st try, questions, xp, coins, id]. */
+function dailyRows_(max) {
+  const sh = sh_('Daily'), last = sh ? sh.getLastRow() : 0;
+  if (last < 2) return [];
+  const from = Math.max(2, last - (max || 3000) + 1);
+  return sh.getRange(from, 1, last - from + 1, 15).getValues().map(function (r) {
+    return [ms_(r[0]), hkDay_(r[0]), String(r[2]).trim().toLowerCase(), String(r[6]), String(r[7]), Number(r[8]) || 0, Number(r[9]) || 0, Number(r[12]) || 0, Number(r[13]) || 0, String(r[14])];
+  });
+}
+/** Today's plan for one student: { day, sea, items: [[island (0-based), questions], …], n } or { day, none: true }. */
+function dailyPlan_(email, lv, teacher, day) {
+  const cache = CacheService.getScriptCache(), ck = 'dp_' + email + '_' + day;
+  try { const hit = cache.get(ck); if (hit) return JSON.parse(hit); } catch (e) { }
+  const ids = Object.keys(SEAS).filter(function (id) { return teacher || SEAS[id].level === lv; });
+  const t0 = Date.parse(day + 'T00:00:00+08:00');
+  const info = {};                                            // sea → island → { r: rounds, f, q, last, clear }
+  const lgSh = sh_('Log'), lgLast = lgSh.getLastRow();
+  const lg = lgLast >= 2 ? lgSh.getRange(2, 1, lgLast - 1, 11).getValues() : [];
+  lg.forEach(function (r) {
+    if (String(r[1]).trim().toLowerCase() !== email) return;
+    const sea = String(r[5]);
+    if (ids.indexOf(sea) < 0 || ms_(r[0]) >= t0) return;          // only rounds from before today
+    const isl = (Number(r[6]) || 1) - 1, o = (info[sea] = info[sea] || {}), x = (o[isl] = o[isl] || { r: 0, f: 0, q: 0, last: 0, clear: false });
+    x.r++; x.f += Number(r[9]) || 0; x.q += Number(r[10]) || 0; x.last = Math.max(x.last, ms_(r[0]));
+    if ((Number(r[8]) || 0) >= 1) x.clear = true;
+  });
+  dailyRows_().forEach(function (d) {                         // an earlier daily review also counts as practice
+    if (d[2] !== email || d[0] >= t0 || !info[d[3]]) return;
+    d[4].split(',').forEach(function (k) { const x = info[d[3]][(Number(k) || 1) - 1]; if (x) x.last = Math.max(x.last, d[0]); });
+  });
+  const seed = hash_(email + day);
+  const cands = ids.map(function (id) {
+    const o = info[id] || {}, isl = Object.keys(o).map(Number).filter(function (i) { return o[i].clear && i < SEAS[id].islands.length && !isBossName_(SEAS[id].islands[i]); });
+    return { id: id, isl: isl, last: isl.reduce(function (a, i) { return Math.max(a, o[i].last); }, 0) };
+  }).filter(function (c) { return c.isl.length; });
+  let plan;
+  if (!cands.length) plan = { day: day, none: true };
+  else {
+    cands.sort(function (a, b) { return a.last - b.last || (hash_(seed + a.id) - hash_(seed + b.id)); });   // the chapter not practised for longest
+    const c = cands[0], o = info[c.id], tie = i => hash_(seed + ':' + i);
+    const acc = i => o[i].q ? o[i].f / o[i].q : 1;
+    const weak = c.isl.slice().sort(function (a, b) { return acc(a) - acc(b) || tie(a) - tie(b); }).slice(0, 2);
+    const old = c.isl.filter(function (i) { return weak.indexOf(i) < 0; }).sort(function (a, b) { return o[a].last - o[b].last || tie(a) - tie(b); }).slice(0, 2);
+    const pick = weak.concat(old), k = pick.length, per = Math.floor(DAILY.n / k), extra = DAILY.n % k;
+    const n = {}; pick.forEach(function (i, j) { n[i] = per + (j < extra ? 1 : 0); });      // the weakest islands get the extra questions
+    plan = { day: day, sea: c.id, items: pick.slice().sort(function (a, b) { return a - b; }).map(function (i) { return [i, n[i]]; }), n: DAILY.n };
+  }
+  try { cache.put(ck, JSON.stringify(plan), 21600); } catch (e) { }
+  return plan;
+}
+/** Home page: today's plan, and whether today's review is already done. */
+function getDaily() {
+  const email = email_();
+  if (!email) throw new Error('Please sign in with your school Google account.');
+  ensureSheets_();
+  const teacher = isTeacher_(), st = table_('Students'), i = findRow_(st.v, email), profile = i > 0 ? profileFrom_(st.v[i]) : null;
+  const lv = levelOf_(profile && profile.cls), day = hkDay_(new Date());
+  if (!teacher && !lv) return { day: day, none: true, reward: { xp: DAILY.xp, coins: DAILY.coins } };
+  const plan = dailyPlan_(email, lv, teacher, day);
+  let done = null;
+  dailyRows_(800).forEach(function (d) { if (d[2] === email && d[1] === day && (!done || d[7] > 0)) done = { f: d[5], q: d[6], rewarded: d[7] > 0 }; });
+  return { day: day, none: !!plan.none, sea: plan.sea || '', items: plan.items || [], n: plan.n || DAILY.n, done: done, reward: { xp: DAILY.xp, coins: DAILY.coins } };
+}
+/**
+ * A finished daily review: r = { day, sea, items: [[island, n], …], first, n, sec, id }.
+ * The reward is given once a day, only for today's plan. Returns { ok, rewarded, award, level, state } (like saveProgress).
+ */
+function saveDaily(r) {
+  const email = email_();
+  if (!email) throw new Error('Please sign in with your school Google account.');
+  r = r || {};
+  const sea = String(r.sea || ''), conf = SEAS[sea];
+  if (!conf) throw new Error('Unknown sea: ' + sea);
+  if (!levelOk_(sea, email)) throw new Error('This sea is not for your class.');
+  ensureSheets_();
+  const id = String(r.id || '').slice(0, 40), cache = CacheService.getScriptCache();
+  return withLock_(function () {
+    const st = table_('Students'), si = findRow_(st.v, email), profile = si > 0 ? profileFrom_(st.v[si]) || {} : {};
+    const teacher = isTeacher_(), lv = levelOf_(profile.cls), day = hkDay_(new Date());
+    const rows = dailyRows_(800);
+    if (id && (cache.get('d_' + id) || rows.some(function (d) { return d[9] === id; }))) return { ok: true, rewarded: false, repeat: true };   // sent twice
+    const plan = dailyPlan_(email, lv, teacher, day);
+    const q = Math.max(0, Math.min(40, Math.round(Number(r.n) || 0))), f = Math.max(0, Math.min(q, Math.round(Number(r.first) || 0)));
+    const isl = (Array.isArray(r.items) ? r.items : []).map(function (x) { return Math.round(Number(x && x[0])) + 1; }).filter(function (k) { return k >= 1 && k <= conf.islands.length; });
+    const already = rows.some(function (d) { return d[2] === email && d[1] === day && d[7] > 0; });
+    const rewarded = !already && String(r.day) === day && !plan.none && plan.sea === sea && q >= plan.n;
+    let award = { xp: 0, coins: 0, levelCoins: 0, daily: true, rewarded: rewarded }, level = levelInfo_(si > 0 ? st.v[si][COL_XP] : 0), state = null;
+    if (rewarded) {
+      award.xp = DAILY.xp; award.coins = DAILY.coins;
+      if (si > 0) {
+        const xp0 = Math.max(0, Number(st.v[si][COL_XP]) || 0), a = levelInfo_(xp0), b = levelInfo_(xp0 + award.xp);
+        st.sh.getRange(si + 1, COL_XP + 1).setValue(xp0 + award.xp);
+        if (b.level > a.level) { award.levelUp = b.level; award.levelCoins = (b.level - a.level) * LEVEL.coins; }
+        level = b;
+      }
+      const pr = table_('Progress'), j = findRow_(pr.v, email, sea), prev = j > 0 ? pr.v[j] : null, n = conf.islands.length;
+      let s = null;
+      if (prev) { try { s = cleanState_(JSON.parse(prev[COL_STATE]), n); } catch (e) { s = null; } }
+      if (!s) s = cleanState_({}, n);
+      s.coins += award.coins + award.levelCoins;
+      const row = progressRow_(email, sea, s, prev ? prev[COL_SA] : '', Date.now());
+      if (j > 0) pr.sh.getRange(j + 1, 1, 1, row.length).setValues([row]); else pr.sh.appendRow(row);
+      state = s;
+      clearBoards_(conf.level);
+    }
+    sh_('Daily').appendRow([new Date(), "'" + day, email, profile.cls || '', profile.no || '', profile.name || '', sea, isl.join(','), f, q, q ? Math.round(f / q * 100) : '',
+      Math.max(0, Math.round(Number(r.sec) || 0)), award.xp, award.coins + award.levelCoins, id]);
+    if (id) cache.put('d_' + id, '1', 21600);
+    return { ok: true, rewarded: rewarded, award: award, level: level, state: state };
+  });
+}
+
 /**
  * Teacher page (Unlock + Progress): everything about one level (S3 / S4 / S5) in one call.
  * students: [{ email, cls, no, name, joined, lastSeen, xp, level }]
@@ -797,6 +921,7 @@ function getAnalytics(level) {
   levels.sort();
   const st = table_('Students').v, pr = table_('Progress').v, lgSh = sh_('Log'), lgLast = lgSh.getLastRow();
   const lg = lgLast >= 2 ? lgSh.getRange(2, 1, lgLast - 1, 15).getValues() : [];      // Time … Seconds (not the Skills / XP columns)
+  const dr = dailyRows_(20000);
   const part = function (lv) {
     const ids = Object.keys(SEAS).filter(function (id) { return SEAS[id].level === lv; }), seaK = {};
     ids.forEach(function (id, k) { seaK[id] = k; });
@@ -824,7 +949,9 @@ function getAnalytics(level) {
       if (k === undefined || idx[e] === undefined) continue;
       log.push([ms_(lg[i][0]), idx[e], k, (Number(lg[i][6]) || 1) - 1, Number(lg[i][8]) || 0, Number(lg[i][9]) || 0, Number(lg[i][10]) || 0, Number(lg[i][14]) || 0]);
     }
-    return { level: lv, seas: ids.map(function (id) { return { id: id, name: SEAS[id].name, title: SEAS[id].title, islands: SEAS[id].islands }; }), students: students, prog: prog, log: log };
+    const daily = [];                                         // [time ms, student, sea, 1st try, questions, rewarded 1/0]
+    dr.forEach(function (d) { const k = seaK[d[3]]; if (k !== undefined && idx[d[2]] !== undefined) daily.push([d[0], idx[d[2]], k, d[5], d[6], d[7] > 0 ? 1 : 0]); });
+    return { level: lv, seas: ids.map(function (id) { return { id: id, name: SEAS[id].name, title: SEAS[id].title, islands: SEAS[id].islands }; }), students: students, prog: prog, log: log, daily: daily };
   };
   if (level === '*') return { levels: levels, now: Date.now(), parts: levels.map(part) };       // the Teacher page asks for every level at once
   if (levels.indexOf(level) < 0) level = levels[0];
@@ -920,6 +1047,11 @@ function coinsFromLog_() {
     o.stars[isl] = Math.max(before, stars);
     o.rounds++;
   });
+  dailyRows_(100000).forEach(function (d) {                   // daily reviews: the coins written in the Daily sheet
+    if (!d[2] || !SEAS[d[3]] || !d[8]) return;
+    const o = out[d[2] + '|' + d[3]] || (out[d[2] + '|' + d[3]] = { coins: 0, rounds: 0, skipped: 0, stars: [] });
+    o.coins += d[8];
+  });
   return out;
 }
 
@@ -1004,6 +1136,11 @@ function xpFromLog_() {
     const o = out[e] || (out[e] = { xp: 0, rounds: 0 });
     o.xp += roundXp_(b, stars, first); o.rounds++;
     best[k] = Math.max(b, stars);
+  });
+  dailyRows_(100000).forEach(function (d) {                   // daily reviews: the XP written in the Daily sheet
+    if (!d[2] || !d[7]) return;
+    const o = out[d[2]] || (out[d[2]] = { xp: 0, rounds: 0 });
+    o.xp += d[7];
   });
   return out;
 }
