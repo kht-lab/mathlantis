@@ -681,6 +681,41 @@ html.calm .startb .bnc,html.calm .isl.cur .hop,html.calm .bob{animation:none !im
 .mx-port .rc{grid-template-columns:minmax(0,1fr);grid-template-rows:460px minmax(0,1fr)}
 .mx-port .rc .rstage{width:300px;height:210px}
 .rc-next .codebox{text-align:center}
+/* ===== 2.0 motion in a sea ===== */
+#gameScreen .ammo .shell.okk{background:#BFF0D2;border-color:#14794A}
+.hcoin{flex:none;display:flex;align-items:center;gap:6px;height:48px;padding:0 14px 0 8px;border-radius:999px;background:#0A1726;border:2px solid #2C4A66;color:var(--cream);font-weight:900;font-size:20px}
+.hcoin svg{width:30px;height:30px}
+.combo{background:#8EC5FF;transition:background .3s,color .3s}
+.combo.t5{background:linear-gradient(#FFD66B,#F4B63F)}
+.combo.t10{background:linear-gradient(#FF9A3C,#E5533D);color:#fff}
+.bigword{position:absolute;left:50%;top:14px;z-index:8;font:900 42px var(--title);color:#FFD66B;text-shadow:0 3px 0 #0A1726;white-space:nowrap;pointer-events:none;opacity:0}
+.edgeglow{position:absolute;inset:0;z-index:7;pointer-events:none;border-radius:inherit;box-shadow:inset 0 0 70px 14px rgba(255,120,40,.65);opacity:0}
+.rc-l h2 .w{display:inline-block}
+.rc-xp .rc-bar{position:relative}
+.rc-xp .rc-bar .shn{position:absolute;top:0;bottom:0;left:-60px;width:44px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.85),transparent);pointer-events:none}
+.rc-next .codebox span.hl{display:inline;font:inherit;color:#FFE08A;letter-spacing:inherit;background:linear-gradient(rgba(244,182,63,.55),rgba(244,182,63,.55)) 0 100%/100% 42% no-repeat;padding:0 2px;border-radius:2px}
+/* map: islands float, earned stars twinkle, the sea drifts, bubbles and sparkles */
+#mapSvg .isl{transform-box:fill-box;transform-origin:50% 60%;animation:isfloat 3.8s ease-in-out infinite alternate}
+#mapSvg .isl:nth-child(3n){animation-delay:-1.3s}
+#mapSvg .isl:nth-child(3n+1){animation-delay:-2.6s}
+@keyframes isfloat{from{transform:translateY(0)}to{transform:translateY(-5px)}}
+#mapSvg .pstars path[fill="#F4B63F"]{transform-box:fill-box;transform-origin:center;animation:twk 3.2s ease-in-out infinite}
+#mapSvg .pstars path:nth-child(2){animation-delay:.35s}
+#mapSvg .pstars path:nth-child(3){animation-delay:.7s}
+@keyframes twk{0%,70%,100%{transform:scale(1)}80%{transform:scale(1.28)}}
+.vsea{background:#123A63}
+.vwater{position:absolute;top:0;bottom:0;left:0;width:calc(100% + 520px);background:var(--mx-sea,none) 0 0/520px auto repeat;animation:vdrift 60s linear infinite;pointer-events:none;will-change:transform}
+@keyframes vdrift{to{transform:translateX(-520px)}}
+.vamb{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden}
+.vamb .bb{position:absolute;bottom:-24px;border-radius:50%;border:2px solid rgba(220,240,255,.5);background:rgba(220,240,255,.08);animation:vbub 7s linear infinite}
+.vamb .du{position:absolute;width:4px;height:4px;border-radius:50%;background:#FFF8E7;box-shadow:0 0 8px #FFD66B;opacity:0;animation:vdust 3.6s ease-in-out infinite}
+@keyframes vbub{0%{transform:translate(0,0);opacity:0}10%{opacity:.9}100%{transform:translate(16px,-900px);opacity:0}}
+@keyframes vdust{0%,100%{opacity:0;transform:translateY(0)}50%{opacity:.9;transform:translateY(-18px)}}
+#mapSvg .mascot .wl1{animation:wvr 2.4s ease-in-out infinite alternate}
+#mapSvg .mascot .wl2{animation:wvr 3s ease-in-out infinite alternate-reverse}
+@keyframes wvr{to{transform:translateX(9px)}}
+html.calm .vwater,html.calm .vamb{display:none}
+@media (prefers-reduced-motion:reduce){.vwater,.vamb{display:none}#mapSvg .isl,#mapSvg .pstars path{animation:none}}
 </style>
 </head>
 <body class="tabs">
@@ -694,7 +729,9 @@ html.calm .startb .bnc,html.calm .isl.cur .hop,html.calm .bob{animation:none !im
       <div class="vstars" id="vStars"></div>
     </div>
     <div class="vsea" id="vSea">
+      <div class="vwater" aria-hidden="true"></div>
       <div class="vscroll" id="vScroll"><svg id="mapSvg" class="vsvg" role="group" aria-label="Island map"></svg></div>
+      <div class="vamb" aria-hidden="true"><i class="bb" style="left:6%;animation-delay:0.0s;animation-duration:6.0s;width:8px;height:8px"></i><i class="bb" style="left:17%;animation-delay:1.1s;animation-duration:7.4s;width:12px;height:12px"></i><i class="bb" style="left:29%;animation-delay:2.2s;animation-duration:8.8s;width:16px;height:16px"></i><i class="bb" style="left:44%;animation-delay:3.3s;animation-duration:6.0s;width:8px;height:8px"></i><i class="bb" style="left:58%;animation-delay:4.4s;animation-duration:7.4s;width:12px;height:12px"></i><i class="bb" style="left:71%;animation-delay:5.5s;animation-duration:8.8s;width:16px;height:16px"></i><i class="bb" style="left:85%;animation-delay:6.6s;animation-duration:6.0s;width:8px;height:8px"></i><i class="bb" style="left:94%;animation-delay:7.7s;animation-duration:7.4s;width:12px;height:12px"></i><i class="du" style="left:10%;top:12%;animation-delay:0.0s"></i><i class="du" style="left:26%;top:31%;animation-delay:0.8s"></i><i class="du" style="left:48%;top:50%;animation-delay:1.6s"></i><i class="du" style="left:63%;top:69%;animation-delay:2.4s"></i><i class="du" style="left:80%;top:28%;animation-delay:3.2s"></i><i class="du" style="left:92%;top:47%;animation-delay:4.0s"></i></div>
       <div class="vdots" id="vDots"></div>
     </div>
   </section>
@@ -718,6 +755,7 @@ html.calm .startb .bnc,html.calm .isl.cur .hop,html.calm .bob{animation:none !im
     <div class="hud">
       <button class="ibtn ghost" id="gameBack" aria-label="Leave this round"></button>
       <div class="pbar" id="pips"></div>
+      <span class="hcoin" id="hCoin" aria-label="Coins this round"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#F4B63F" stroke="#0A1726" stroke-width="2"/><circle cx="12" cy="12" r="6" fill="none" stroke="#B9821F" stroke-width="2"/></svg><b>+0</b></span>
       <button class="ibtn ghost" id="helpBtn" aria-label="How to play"></button>
     </div>
     <div class="stage" id="stage">
@@ -1136,8 +1174,8 @@ html.calm .startb .bnc,html.calm .isl.cur .hop,html.calm .bob{animation:none !im
     layoutMap();
     const ci = curIsland(), reach = ci < 0 ? BOSS : ci;
     let all = 'M' + LEVELS[0].x + ',' + LEVELS[0].y, done = all;
-    for (let i = 1; i < LEVELS.length; i++) { const seg = routeD(LEVELS[i - 1], LEVELS[i]); all += seg; if (i <= reach) done += seg; }
-    let s = '<path d="' + all + '" fill="none" stroke="#CFE3F5" stroke-opacity=".32" stroke-width="7" stroke-linecap="round" stroke-dasharray="0.1 22"/>';
+    for (let i = 1; i < LEVELS.length; i++) { const seg = routeD(LEVELS[i - 1], LEVELS[i]); all += seg; if (i <= reach - (VM.half ? 1 : 0)) done += seg; }
+    let s = '<defs><radialGradient id="fogG"><stop offset="0" stop-color="#DCE8F3" stop-opacity=".95"/><stop offset=".7" stop-color="#DCE8F3" stop-opacity=".7"/><stop offset="1" stop-color="#DCE8F3" stop-opacity="0"/></radialGradient></defs><path d="' + all + '" fill="none" stroke="#CFE3F5" stroke-opacity=".32" stroke-width="7" stroke-linecap="round" stroke-dasharray="0.1 22"/>';
     if (reach > 0) s += '<path d="' + done + '" fill="none" stroke="#F6EBD0" stroke-width="9" stroke-linecap="round" stroke-dasharray="0.1 22"/>';
     for (let i = LEVELS.length - 1; i >= 0; i--) s += islandSVG(i);
 
@@ -1146,9 +1184,9 @@ html.calm .startb .bnc,html.calm .isl.cur .hop,html.calm .bob{animation:none !im
     if (FINN) {
       const fy = wy - Math.round(fs * 0.8);
       s += '<defs><clipPath id="finnWater"><rect x="' + (fx - 20) + '" y="' + (fy - 20) + '" width="' + (fs + 40) + '" height="' + (wy - fy + 22) + '"/></clipPath></defs>' +
-        '<g class="bob mascot"><g clip-path="url(#finnWater)">' + gator('').replace('<svg ', '<svg x="' + fx + '" y="' + fy + '" width="' + fs + '" height="' + fs + '" ') + '</g>' +
-        '<path d="M' + (fx + 2) + ',' + wy + ' q12,-7 24,0 t24,0 t24,0 t24,0" fill="none" stroke="#8EC5FF" stroke-width="3" stroke-opacity=".75" stroke-linecap="round"/>' +
-        '<path d="M' + (fx + 22) + ',' + (wy + 9) + ' q9,-5 18,0 t18,0" fill="none" stroke="#8EC5FF" stroke-width="2.5" stroke-opacity=".4" stroke-linecap="round"/></g>';
+        '<g class="mswim"><g class="bob mascot"><g clip-path="url(#finnWater)">' + gator('').replace('<svg ', '<svg x="' + fx + '" y="' + fy + '" width="' + fs + '" height="' + fs + '" ') + '</g>' +
+        '<path class="wl1" d="M' + (fx + 2) + ',' + wy + ' q12,-7 24,0 t24,0 t24,0 t24,0" fill="none" stroke="#8EC5FF" stroke-width="3" stroke-opacity=".75" stroke-linecap="round"/>' +
+        '<path class="wl2" d="M' + (fx + 22) + ',' + (wy + 9) + ' q9,-5 18,0 t18,0" fill="none" stroke="#8EC5FF" stroke-width="2.5" stroke-opacity=".4" stroke-linecap="round"/></g></g>';
     } else {
       const gx = fx + 6, gy = wy - 50;
       s += '<g class="bob mascot">' + gator('shut').replace('<svg ', '<svg x="' + gx + '" y="' + gy + '" width="78" height="55" ') +
@@ -1286,8 +1324,125 @@ html.calm .startb .bnc,html.calm .isl.cur .hop,html.calm .bob{animation:none !im
   function paintBanner() { if (!$('#mapScreen').hidden) paintBar(); }
   function scrollToCurrent() {
     if ($('#mapScreen').hidden) return;
+    const pend = VM.pend; VM.pend = null; VM.half = pend != null;
     VM.on = false; renderMap(); VM.on = true;
     const ci = curIsland(); setCam(camFor(ci < 0 ? BOSS : ci));
+    if (pend != null) { setCam(camFor(Math.max(0, pend - 1))); unlockFx(pend); }
+  }
+  /* ===== 2.0 motion inside a sea (uses the shell's motion kit, MXS.fx) ===== */
+  const FX = (window.MXS && MXS.fx) || null;
+  /* page position of an element (the app is one zoomed canvas, so screen px are divided by the zoom) */
+  function pageRect(el) {
+    const B = document.body.getBoundingClientRect(), z = (B.width / document.body.offsetWidth) || 1, r = el.getBoundingClientRect();
+    return { left: (r.left - B.left) / z, top: (r.top - B.top) / z, right: (r.right - B.left) / z, bottom: (r.bottom - B.top) / z, width: r.width / z, height: r.height / z };
+  }
+  const COIN_SVG = '<svg viewBox="0 0 24 24" style="display:block;width:100%;height:100%"><circle cx="12" cy="12" r="10" fill="#F4B63F" stroke="#0A1726" stroke-width="2"/><circle cx="12" cy="12" r="6" fill="none" stroke="#B9821F" stroke-width="2"/></svg>';
+  /* A: right answer: option pops, sparkles, a coin flies to the counter, Finn hops */
+  function rightFx(btn, first) {
+    if (!btn) return;
+    btn.classList.add('okk');
+    if (!FX) return;
+    FX.A(btn, [{ transform: 'scale(1)' }, { transform: 'scale(1.06)', offset: .35 }, { transform: 'scale(1)' }], { d: 460 });
+    const p = FX.at(btn);
+    FX.burst(p.x + p.w * .2, p.y, { n: 12, cols: ['#FFD66B', '#3FC37A', '#FFF8E7'] });
+    const g = $('#gGator');
+    if (g) FX.A(g, [{ transform: 'translateY(0) scale(1,1)' }, { transform: 'translateY(4px) scale(1.06,.92)', offset: .15 }, { transform: 'translateY(-22px) scale(.97,1.04)', offset: .45 }, { transform: 'translateY(0) scale(1.04,.95)', offset: .75 }, { transform: 'none' }], { d: 620, e: 'ease-out' });
+    const hc = $('#hCoin');
+    if (first && hc) FX.fly(COIN_SVG, { x: p.x, y: p.y }, FX.at($('svg', hc)), { d: 620, s: 30 }).then(() => {
+      G.coins = (G.coins || 0) + 2;
+      FX.count($('b', hc), G.coins - 2, G.coins, 380, n => '+' + n);
+      FX.A(hc, [{ transform: 'scale(1)' }, { transform: 'scale(1.18)', offset: .3 }, { transform: 'scale(1)' }], { d: 380 });
+    });
+  }
+  /* B: wrong answer: a gentle shake, a worried Finn, the hint slides up */
+  function wrongFx(btn) {
+    if (!FX || !btn) return;
+    FX.A(btn, [0, -9, 8, -6, 5, -3, 0].map(x => ({ transform: 'translateX(' + x + 'px)' })), { d: 380, e: 'linear' });
+    const g = $('#gGator');
+    if (g) FX.A(g, [{ transform: 'rotate(0)' }, { transform: 'rotate(-5deg)', offset: .4 }, { transform: 'none' }], { d: 700, e: 'cubic-bezier(.4,0,.2,1)' });
+  }
+  function slideIn(el) { if (FX && el) FX.A(el, [{ opacity: 0, transform: 'translateY(22px)' }, { opacity: 1, transform: 'none' }], { d: 380, dl: 60, f: 'backwards' }); }
+  /* C: combo: the number punches, colours climb (5 gold, 10 fire), sparks, big words, edge glow */
+  function updateCombo(bump) {
+    const c = $('#combo'), n = G.combo;
+    c.hidden = n < 2; c.textContent = 'Combo ×' + n;
+    c.classList.toggle('t5', n >= 5 && n < 10); c.classList.toggle('t10', n >= 10);
+    if (!bump) return;
+    if (!FX) { c.classList.remove('bump'); void c.offsetWidth; c.classList.add('bump'); return; }
+    FX.A(c, [{ transform: 'rotate(4deg) scale(1)' }, { transform: 'rotate(4deg) scale(' + (1.3 + Math.min(n, 10) * .015) + ')', offset: .2 }, { transform: 'rotate(4deg) scale(1)' }], { d: 340 });
+    const p = FX.at(c);
+    FX.burst(p.x, p.y, { n: Math.min(4 + n, 12), r1: 26, r2: 56 + Math.min(n, 12) * 3, s1: 6, s2: 11, d: 520, cols: n >= 10 ? ['#FF9A3C', '#FFD66B'] : n >= 5 ? ['#FFD66B', '#FFF8E7'] : ['#8EC5FF', '#FFF8E7'] });
+    if (n >= 5 && n % 5 === 0) bigWord(n >= 10 ? 'On fire!' : 'Great!');
+    if (n >= 10 && n % 5 === 0) edgeGlow();
+  }
+  function bigWord(t) {
+    const st = $('#stage'); if (!st || !FX) return;
+    const w = document.createElement('div'); w.className = 'bigword'; w.textContent = t; st.appendChild(w);
+    FX.A(w, [{ transform: 'translateX(-50%) scale(2.2) rotate(-8deg)', opacity: 0 }, { transform: 'translateX(-50%) scale(.95) rotate(2deg)', opacity: 1, offset: .45 }, { transform: 'translateX(-50%) scale(1) rotate(0)', opacity: 1, offset: .7 }, { transform: 'translateX(-50%) scale(1)', opacity: 0 }], { d: 1300, f: 'forwards' }).onfinish = () => w.remove();
+  }
+  function edgeGlow() {
+    const st = $('#stage'); if (!st || !FX) return;
+    const e = document.createElement('i'); e.className = 'edgeglow'; st.appendChild(e);
+    FX.A(e, [{ opacity: 0 }, { opacity: 1, offset: .3 }, { opacity: 0 }], { d: 1200, f: 'forwards' }).onfinish = () => e.remove();
+  }
+  /* D: round end: a burst on every star, the "New best!" stamp, words of the title pop in */
+  function starFx(s) { if (!FX) return; const p = FX.at(s); FX.burst(p.x, p.y, { n: 10, r1: 30, r2: 70 }); FX.ring(p.x, p.y, { size: 56, to: 2 }); }
+  function roundEndFx(sh, stars) {
+    if (!FX) return;
+    $$('.rc-l h2 .w', sh).forEach((w, k) => FX.A(w, [{ opacity: 0, transform: 'translateY(18px) scale(.8)' }, { opacity: 1, transform: 'none' }], { d: 420, dl: 80 + k * 140, e: 'cubic-bezier(.34,1.56,.64,1)', f: 'backwards' }));
+    const b = $('.rc-badge.new', sh);
+    if (b) { b.style.opacity = 0; setTimeout(() => { b.style.opacity = ''; FX.A(b, [{ transform: 'scale(2.2) rotate(-18deg)', opacity: 0 }, { transform: 'scale(.92) rotate(-4deg)', opacity: 1, offset: .55 }, { transform: 'none', opacity: 1 }], { d: 380 }); FX.A(sh, [0, 3, -3, 2, 0].map(y => ({ transform: 'translateY(' + y + 'px)' })), { d: 260, dl: 200, e: 'linear' }); }, 380 * stars + 500); }
+    const hl = $('.rc-next .hl', sh);
+    if (hl) FX.A(hl, [{ backgroundSize: '0% 42%' }, { backgroundSize: '100% 42%' }], { d: 560, dl: 900, f: 'backwards' });
+  }
+  /* I: a new island opens on the map: the path lights up, the lock breaks, the fog clears, Finn swims over */
+  const sleep2 = ms => new Promise(r => setTimeout(r, ms));
+  async function unlockFx(i) {
+    const P = LEVELS[i - 1], L = LEVELS[i], svg = $('#mapSvg'), isl = $('#mapSvg .isl[data-i="' + i + '"]');
+    if (!P || !L || !isl || !FX || FX.calm()) { if (VM.half) { VM.half = false; renderMap(); } return; }
+    const NS = 'http://www.w3.org/2000/svg', g = geo(L), sb = $('.startb', isl), sw = $('#mapSvg .mswim');
+    if (sb) sb.style.opacity = 0;
+    const off = 'translate(' + (P.x - L.x) + 'px,' + (P.y - L.y) + 'px)';
+    if (sw) sw.style.transform = off;
+    const ov = document.createElementNS(NS, 'g'); ov.setAttribute('class', 'ulk');
+    const lx = L.x, ly = g.top + g.H * .25;
+    ov.innerHTML = '<circle class="fog" cx="' + lx + '" cy="' + (g.top + g.H * .45) + '" r="' + (g.W * .7) + '" fill="url(#fogG)"/>' +
+      '<g class="lk" transform="translate(' + lx + ',' + ly + ')"><g class="lkin"><path class="shk" d="M-12,-2 v-10 a12,12 0 0 1 24,0 v10" fill="none" stroke="#0A1726" stroke-width="6" stroke-linecap="round"/>' +
+      '<rect class="lbd" x="-19" y="-4" width="38" height="30" rx="7" fill="#F4B63F" stroke="#0A1726" stroke-width="3"/><circle cx="0" cy="9" r="4" fill="#0A1726"/></g></g>';
+    svg.appendChild(ov);
+    await sleep2(500);
+    // I4: the path lights up, dot by dot, while the camera sails to the new island
+    panTo(camFor(i));
+    const pts = [], mx = (P.x + L.x) / 2, my = (P.y + L.y) / 2;
+    for (let k = 1; k < 14; k++) {
+      const t = k / 14, u = 1 - t;
+      const c1 = VM.land ? [mx, P.y] : [P.x, my], c2 = VM.land ? [mx, L.y] : [L.x, my];
+      pts.push([u * u * u * P.x + 3 * u * u * t * c1[0] + 3 * u * t * t * c2[0] + t * t * t * L.x, u * u * u * P.y + 3 * u * u * t * c1[1] + 3 * u * t * t * c2[1] + t * t * t * L.y]);
+    }
+    const dots = document.createElementNS(NS, 'g'); svg.insertBefore(dots, svg.firstChild.nextSibling);
+    for (const q of pts) {
+      const c = document.createElementNS(NS, 'circle'); c.setAttribute('cx', q[0].toFixed(1)); c.setAttribute('cy', q[1].toFixed(1)); c.setAttribute('r', '5'); c.setAttribute('fill', '#F6EBD0');
+      c.style.transformBox = 'fill-box'; c.style.transformOrigin = 'center'; dots.appendChild(c);
+      FX.A(c, [{ transform: 'scale(2)' }, { transform: 'scale(1)' }], { d: 300 });
+      await sleep2(55);
+    }
+    // I3: the lock shakes and breaks, the fog clears, the island pops
+    const lk = $('.lkin', ov);
+    await FX.A(lk, [0, -6, 6, -5, 4, 0].map(x => ({ transform: 'translateX(' + x + 'px)' })), { d: 360, e: 'linear' }).finished;
+    const lp = FX.at(lk); FX.burst(lp.x, lp.y, { n: 12 }); FX.ring(lp.x, lp.y, { size: 70, to: 2.2 });
+    FX.A($('.shk', ov), [{ transform: 'none', opacity: 1 }, { transform: 'translate(-22px,-34px) rotate(-40deg)', opacity: 0 }], { d: 520, f: 'forwards' });
+    FX.A($('.lbd', ov), [{ transform: 'none', opacity: 1 }, { transform: 'translate(16px,46px) rotate(30deg)', opacity: 0 }], { d: 520, e: 'cubic-bezier(.55,0,1,.45)', f: 'forwards' });
+    const fog = $('.fog', ov); fog.style.transformBox = 'fill-box'; fog.style.transformOrigin = 'center';
+    FX.A(fog, [{ opacity: 1, transform: 'scale(1)' }, { opacity: 0, transform: 'scale(1.6)' }], { d: 760, f: 'forwards' });
+    FX.A(isl, [{ transform: 'scale(1)' }, { transform: 'scale(1.08)', offset: .4 }, { transform: 'scale(1)' }], { d: 560, dl: 200 });
+    // I5: Finn swims over
+    if (sw) {
+      const mid = 'translate(' + ((P.x - L.x) / 2) + 'px,' + ((P.y - L.y) / 2 - 60) + 'px)';
+      await FX.A(sw, [{ transform: off }, { transform: mid, offset: .5 }, { transform: 'translate(0px,0px)' }], { d: 1100, dl: 250, e: 'cubic-bezier(.77,0,.175,1)', f: 'forwards' }).finished;
+      sw.style.transform = '';
+    }
+    if (sb) { sb.style.opacity = ''; FX.A(sb, [{ opacity: 0 }, { opacity: 1 }], { d: 300 }); const bp = FX.at(sb); FX.burst(bp.x, bp.y, { n: 8, r1: 20, r2: 50 }); }
+    setTimeout(() => { ov.remove(); VM.half = false; VM.on = true; renderMap(); }, 900);
   }
 
    
@@ -2152,7 +2307,7 @@ html.calm .startb .bnc,html.calm .isl.cur .hop,html.calm .bob{animation:none !im
   function startLevel(i) {
     G.level = i;
     if (!S.seen[i]) { openLearn(i, true); return; }
-    G.qs = makeRound(i); G.qi = 0; G.combo = 0; G.first = 0; G.coins = 0; G.best = 0; G.res = []; G.start = Date.now();
+    G.qs = makeRound(i); G.qi = 0; G.combo = 0; G.first = 0; G.coins = 0; G.best = 0; G.res = []; G.start = Date.now(); const hcb = $('#hCoin b'); if (hcb) hcb.textContent = '+0';
     $('#gameScreen').dataset.lv = i; G.hp = G.qs.length; $('#boss').classList.remove('down', 'hit'); renderBoss();
     show('gameScreen'); showQ();
   }
@@ -2220,7 +2375,7 @@ html.calm .startb .bnc,html.calm .isl.cur .hop,html.calm .bob{animation:none !im
     for (let i = 0; i < 8; i++) bu += '<path d="M0,-30 L5,-50 L0,-56 L-5,-50Z" fill="#F4B63F" stroke="' + OLc + '" stroke-width="2" transform="rotate(' + i * 45 + ')"/>';
     bu += '<path d="M0,-14 L4,-4 L14,0 L4,4 L0,14 L-4,4 L-14,0 L-4,-4Z" fill="#fff" stroke="' + OLc + '" stroke-width="2"/>';
     const fx = document.createElement('div'); fx.className = 'cfx';
-    fx.innerHTML = '<div class="vt"><svg class="vs" viewBox="0 0 220 220">' + vs + '</svg>' + dr + '<svg class="burst" viewBox="-60 -60 120 120">' + bu + '</svg></div><div class="cbadge">COMBO ×' + G.combo + '!</div>';
+    fx.innerHTML = '<div class="vt"><svg class="vs" viewBox="0 0 220 220">' + vs + '</svg>' + dr + '<svg class="burst" viewBox="-60 -60 120 120">' + bu + '</svg></div>';
     if (g.classList.contains('left')) $('.vt', fx).style.left = '79%';   
     $('#gGator').appendChild(fx); setTimeout(() => fx.remove(), 2400);
   }
@@ -2273,15 +2428,10 @@ html.calm .startb .bnc,html.calm .isl.cur .hop,html.calm .bob{animation:none !im
     am.innerHTML = st.opts.map((o, k) => '<button class="shell' + (st.layout === 'tf' ? ' tf' : st.layout === 'four' ? ' sm' : '') + '" data-o="' + o.o + '"><span class="k">' + (o.key || (k + 1)) + '</span><span class="oh">' + o.html + '</span></button>').join('');
     $$('#ammo .shell').forEach(b => b.addEventListener('click', () => choose(b.dataset.o, b)));
   }
-  function updateCombo(bump) {
-    const c = $('#combo');
-    c.hidden = G.combo < 2; c.textContent = 'Combo ×' + G.combo;
-    if (bump) { c.classList.remove('bump'); void c.offsetWidth; c.classList.add('bump'); }
-  }
   function targetEl() { const st = step(); return (st.target && $(st.target)) || $('#slot') || $('#board'); }
   const toBoardEdge = () => !step().target && !$('#slot');
   function fly(btn, label) {
-    const a = btn.getBoundingClientRect(), b = targetEl().getBoundingClientRect();
+    const a = pageRect(btn), b = pageRect(targetEl());
     const sx = a.left + a.width / 2, sy = a.top + a.height / 2;
     const tx = toBoardEdge() ? b.right - 44 : b.left + b.width / 2, ty = b.top + b.height / 2;
     const el = document.createElement('div');
@@ -2298,7 +2448,7 @@ html.calm .startb .bnc,html.calm .isl.cur .hop,html.calm .bob{animation:none !im
   }
   function bounceAway(el) {
     if (!el.animate) { el.remove(); return; }
-    const r = el.getBoundingClientRect();
+    const r = pageRect(el);
     el.getAnimations().forEach(a => a.cancel());
     el.style.left = (r.left + r.width / 2) + 'px'; el.style.top = (r.top + r.height / 2) + 'px';
     el.animate([{ transform: 'translate(0,0) rotate(0deg)', opacity: 1 }, { transform: 'translate(-40px,-50px) rotate(-200deg)', opacity: 1, offset: .3 }, { transform: 'translate(-90px,' + window.innerHeight + 'px) rotate(-540deg)', opacity: 0 }],
@@ -2309,7 +2459,7 @@ html.calm .startb .bnc,html.calm .isl.cur .hop,html.calm .bob{animation:none !im
     G.locked = true; SFX.shoot();
     const st = step(), opt = st.opts.find(x => x.o === o) || {};
     const flyer = await fly(btn, opt.fly || o);
-    const right = o === st.ans, stage = $('#stage'), sr = stage.getBoundingClientRect(), tEl = targetEl(), tr = tEl.getBoundingClientRect();
+    const right = o === st.ans, stage = $('#stage'), sr = pageRect(stage), tEl = targetEl(), tr = pageRect(tEl);
     const fx = (toBoardEdge() ? tr.right - 44 : tr.left + tr.width / 2) - sr.left, fy = tr.top - sr.top;
     if (right) {
       flyer.remove();
@@ -2322,10 +2472,11 @@ html.calm .startb .bnc,html.calm .isl.cur .hop,html.calm .bob{animation:none !im
       if (st.flip) { const wl = $('#work .wl:last-child'); if (wl) wl.classList.add('flipped'); setTimeout(() => floatAt('FLIP!', fx, fy + tr.height + 30, 'flip'), 100); }
       if (G.si < G.q.steps.length - 1) {          
         if (st.flip) { setGator('spin'); setTimeout(() => { const g = $('#gGator .gator'); g && g.classList.add('chomp'); }, 30); }
-        SFX.right(); G.si++;
+        rightFx(btn, false); SFX.right(); G.si++;
         setTimeout(() => { G.locked = false; renderStep(); }, 420);
         return;
       }
+      rightFx(btn, !G.mistake);
       $('#fuse').style.animationPlayState = 'paused';
       setGator((G.q.face || '') + (G.q.flip ? ' spin' : '')); await sleep(30);
       $('#gGator .gator').classList.add('chomp'); SFX.right(); setTimeout(SFX.chomp, 120);
@@ -2345,7 +2496,7 @@ html.calm .startb .bnc,html.calm .isl.cur .hop,html.calm .bob{animation:none !im
       S.bestCombo = Math.max(S.bestCombo, G.best); save(); renderPips();
       if (G.mistake) {
         $('#explain').innerHTML = G.q.explain(G.wrongSi === undefined ? G.si : G.wrongSi);
-        $('#explain').hidden = false;
+        $('#explain').hidden = false; slideIn($('#explain'));
         $('#tip').textContent = 'Got it!';
         $('#ammo').className = 'nextwrap';
         $('#ammo').innerHTML = '<button class="tbtn" id="nextBtn">Next →</button>';
@@ -2354,12 +2505,12 @@ html.calm .startb .bnc,html.calm .isl.cur .hop,html.calm .bob{animation:none !im
       return;
     }
     
-    G.mistake = true; G.combo = 0; updateCombo(false); btn.disabled = true;
+    G.mistake = true; G.combo = 0; updateCombo(false); btn.disabled = true; wrongFx(btn);
     bounceAway(flyer); SFX.wrong();
     tEl.classList.remove('shake'); void tEl.offsetWidth; tEl.classList.add('shake');
     setGator('shut no');
     
-    const ex = $('#explain'); ex.innerHTML = (G.q.hint || G.q.explain)(G.si, o); ex.hidden = false; G.wrongSi = G.si;
+    const ex = $('#explain'); ex.innerHTML = (G.q.hint || G.q.explain)(G.si, o); ex.hidden = false; G.wrongSi = G.si; slideIn(ex);
     $$('#bwrap .kp').forEach(k => k.classList.add('glow'));
     $('#tip').textContent = 'Look, then try again!';
     G.locked = false;
@@ -2381,7 +2532,7 @@ html.calm .startb .bnc,html.calm .isl.cur .hop,html.calm .bob{animation:none !im
   function zapBoss() {
     const st = $('#boss .storm'), g = $('#gGator');
     if (!st || !g) { hitBoss(); return; }
-    const a = g.getBoundingClientRect(), b = st.getBoundingClientRect();
+    const a = pageRect(g), b = pageRect(st);
     const el = document.createElement('div'); el.className = 'zap'; el.innerHTML = boltSVG;
     const sx = a.left + a.width * 0.75, sy = a.top + a.height * 0.35;
     el.style.left = sx + 'px'; el.style.top = sy + 'px'; document.body.appendChild(el);
@@ -2393,7 +2544,7 @@ html.calm .startb .bnc,html.calm .isl.cur .hop,html.calm .bob{animation:none !im
   }
   function hitBoss() {
     G.hp = Math.max(0, G.hp - 1);
-    const b = $('#boss'), segs = $$('.hpseg i', b), st = $('#stage'), sr = st.getBoundingClientRect(), br = $('.storm', b).getBoundingClientRect();
+    const b = $('#boss'), segs = $$('.hpseg i', b), st = $('#stage'), sr = pageRect(st), br = pageRect($('.storm', b));
     const seg = segs[G.hp]; if (seg) seg.classList.add('gone');
     b.classList.remove('hit'); void b.offsetWidth; b.classList.add('hit');
     b.classList.toggle('weak', G.hp > 0 && G.hp <= 2);
@@ -2412,16 +2563,16 @@ html.calm .startb .bnc,html.calm .isl.cur .hop,html.calm .bob{animation:none !im
     const stars = miss <= ok3 ? 3 : miss <= ok2 ? 2 : 1, old = S.stars[lv];
     S.stars[lv] = Math.max(old, stars); S.rounds[lv]++; renderPips();
     const opened = stars >= PASS_STARS && lv + 1 < LEVELS.length && !S.unlocked[lv + 1];
-    if (opened) S.unlocked[lv + 1] = true;
+    if (opened) { S.unlocked[lv + 1] = true; VM.pend = lv + 1; }
     G.roundId = newId();
     sync({ id: G.roundId, island: lv, stars, first: G.first, n, best: G.best, sec: Math.round((Date.now() - (G.start || Date.now())) / 1000), skills: roundSkills() });
     const next = lv + 2, code = stars < PASS_STARS ? '' : lv + 1 < LEVELS.length
-      ? (S.unlocked[lv + 1] ? '<div class="codebox open"><span class="cb-top">' + ICON.key + (opened ? 'NEW ISLAND' : 'NEXT') + '</span><b class="done">Island ' + next + ' is open!</b></div>' : '')
+      ? (S.unlocked[lv + 1] ? '<div class="codebox open"><span class="cb-top">' + ICON.key + (opened ? 'NEW ISLAND' : 'NEXT') + '</span><b class="done"><span class="hl">Island ' + next + '</span> is open!</b></div>' : '')
       : '<div class="codebox"><span>All ' + LEVELS.length + ' islands</span><b class="done">CH4 CLEAR!</b></div>';
     const isNew = S.stars[lv] > old;
     const TARGET = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2.4"/></svg>';
     modal('<div class="rc' + (stars === 3 ? ' gold' : '') + '">' +
-      '<div class="rc-l"><h2>' + (stars === 3 ? 'Island cleared!' : 'Round complete!') + '</h2>' +
+      '<div class="rc-l"><h2>' + (stars === 3 ? 'Island cleared!' : 'Round complete!').split(' ').map(w => '<span class="w">' + w + '</span>').join(' ') + '</h2>' +
         (FINN ? '<div class="rstage" id="rStage"><i class="rglow"></i>' + RAYS + '<div class="rf">' + gator('happy') + '</div></div>' : '<div class="rstage"></div>') +
         '<div class="bigstars">' + [0, 1, 2].map(k => '<span class="s" data-k="' + k + '">' + starSVG(k < stars) + '</span>').join('') + '</div>' +
         '<span class="rc-badge' + (isNew ? ' new' : '') + '">' + stars + ' star' + (stars > 1 ? 's' : '') + (isNew ? ' · New best!' : '') + '</span>' +
@@ -2430,14 +2581,14 @@ html.calm .startb .bnc,html.calm .isl.cur .hop,html.calm .bob{animation:none !im
       '</div>' +
       '<div class="rc-r"><p class="rc-lbl">Rewards</p>' +
         '<div class="rc-coins">' + RI.coin + '<div class="t"><p class="big"><b id="rCoins">' + (P.api ? '+ …' : '–') + '</b> coins</p><p class="award" id="rAward">' + (P.api ? 'Counting your coins…' : 'Coins come when you sign in.') + '</p></div></div>' +
-        '<div class="rc-xp" id="rXp"><div class="r"><b class="lv">Level</b><span class="gain">' + (P.api ? '+ … XP' : '') + '</span></div><div class="rc-bar"><i></i></div></div>' +
+        '<div class="rc-xp" id="rXp"><div class="r"><b class="lv">Level</b><span class="gain">' + (P.api ? '+ … XP' : '') + '</span></div><div class="rc-bar"><i></i><b class="shn"></b></div></div>' +
         '<div class="rc-next">' + code + '</div>' +
         '<div class="rc-btns"><button class="tbtn alt" id="rAgain">Play again</button><button class="tbtn" id="rMap">Continue ›</button></div>' +
       '</div></div>',
     (sh, m) => {
-      m.dataset.sticky = '1'; sh.classList.add('rcsheet');
+      m.dataset.sticky = '1'; sh.classList.add('rcsheet'); roundEndFx(sh, stars);
       endFx($('#rStage', sh), stars);
-      $$('.bigstars .s', sh).forEach((s, k) => setTimeout(() => { s.classList.add('in'); if (k < stars) tone([[660 + k * 220, 0.12]]); }, 300 + k * 380));
+      $$('.bigstars .s', sh).forEach((s, k) => setTimeout(() => { s.classList.add('in'); if (k < stars) starFx(s); if (k < stars) tone([[660 + k * 220, 0.12]]); }, 300 + k * 380));
       if (stars === 3) setTimeout(() => { confetti(); SFX.star(); }, 1400);
       $('#rMap', sh).addEventListener('click', () => { closeModal(); goMap(); });
       if (lv === BOSS) confetti();
@@ -2457,7 +2608,7 @@ html.calm .startb .bnc,html.calm .isl.cur .hop,html.calm .bob{animation:none !im
     if (!c || !w) return;
     if (offline) { w.textContent = 'No internet. Coins come when it is saved.'; const g = $('#rXp .gain'); if (g) g.textContent = 'Saved later'; return; }
     if (!a) { c.textContent = '+0'; w.textContent = ''; return; }
-    c.textContent = '+' + a.coins;
+    if (FX) FX.count(c, 0, a.coins, 900, n => '+' + n); else c.textContent = '+' + a.coins;
     const parts = a.newStars ? ['★ ' + a.newStars + ' new star' + (a.newStars > 1 ? 's' : '') + ' +' + a.stars] : ['Practice +' + a.practice].concat(a.perfect ? ['Perfect +' + a.perfect] : []);
     if (a.answers) parts.push('✓ ' + a.right + ' × 2 +' + a.answers);
     w.textContent = parts.join(' · ');

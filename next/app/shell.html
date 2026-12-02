@@ -699,6 +699,57 @@ html.mx-img .mxu .mx-logo-word,.mxu .mx-logo-word{display:block}
 /* chapter tiles: Oxford book colours */
 .chap{text-shadow:0 2px 0 var(--chapD,rgba(0,0,0,.25))}
 .mxu-pop .mx-gname{display:flex;align-items:center;font-weight:900;background:#EFE3C4;color:var(--ink)}
+
+/* ===== 2.0 motion ===== */
+/* F: voyage cards */
+.mxu .carousel{position:relative;height:236px;display:block;touch-action:pan-y;cursor:grab}
+.mxu .carousel .ctrack{position:absolute;inset:0 -40px;perspective:1100px;-webkit-mask:linear-gradient(90deg,transparent,#000 70px,#000 calc(100% - 70px),transparent);mask:linear-gradient(90deg,transparent,#000 70px,#000 calc(100% - 70px),transparent)}
+.mxu .carousel .seacard{position:absolute;left:50%;top:50%;margin:0;will-change:transform,opacity;backface-visibility:hidden}
+.mxu .carousel .seacard .top{will-change:transform}
+.mxu .carousel .icon{z-index:30;top:50%;margin-top:-28px}
+.mxu .carousel .icon[hidden]{display:none}
+.mxu .carousel .icon.l{left:0}.mxu .carousel .icon.r{right:0}
+.mxu .bubble .hl,.mxu-toast .hl{background:linear-gradient(#FFD66B,#FFD66B) 0 100%/100% 42% no-repeat;padding:0 2px;border-radius:2px}
+/* H4: a shine sweeps over the main PLAY button now and then */
+.mxu .btn.play{position:relative;overflow:hidden}
+.mxu .btn.play .shine{position:absolute;top:-12px;bottom:-12px;left:-70px;width:46px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.8),transparent);transform:translateX(0) skewX(-20deg);animation:mxshine 4.2s 1.2s infinite;pointer-events:none}
+@keyframes mxshine{0%{transform:translateX(0) skewX(-20deg)}26%,100%{transform:translateX(520px) skewX(-20deg)}}
+/* H1: buttons squash a little when pressed */
+.mxu .btn:active,.mxu-pop .btn:active{transform:translateY(3px) scale(.97)}
+/* H5: switch knob springs over */
+.mxu .switch::after{transition:left .42s cubic-bezier(.34,1.56,.64,1)}
+/* G1: one gold bar glides under the tabs */
+.mxu-tabs{position:relative}
+.mxu-tab.on{border-bottom-color:transparent}
+.mx-port .mxu-tab.on{border-top-color:transparent}
+.mxu-ind{position:absolute;left:0;bottom:0;height:4px;width:10px;border-radius:3px;background:var(--gold);pointer-events:none;transform-origin:0 50%}
+.mx-port .mxu-ind{top:0;bottom:auto}
+/* K: pop-ups and toasts move by script (the CSS entry is off) */
+.mxu-pop .modal{animation:none}
+.mxu-toast{animation:none;overflow:hidden}
+.mxu-toast .tbar{position:absolute;left:22px;right:22px;bottom:3px;height:3px;border-radius:2px;background:var(--gold);transform-origin:0 50%}
+/* E: level up */
+.mxu-lvup .pil{position:absolute;left:50%;top:-10%;bottom:-10%;width:220px;margin-left:-110px;background:linear-gradient(90deg,transparent,rgba(255,240,190,.55),rgba(255,248,231,.95),rgba(255,240,190,.55),transparent);transform-origin:50% 100%;opacity:0;pointer-events:none}
+.mxu-lvup .n{position:relative;border:0}
+.mxu-lvup .n svg{position:absolute;inset:-10px;width:calc(100% + 20px);height:calc(100% + 20px);transform:rotate(-90deg);overflow:visible}
+.mxu-lvup .n b{position:relative}
+.mxu-lvup .in>.n,.mxu-lvup .in>.c{animation:none}
+/* shop: hold to buy */
+.mxu #mxBuy.hold{position:relative;overflow:hidden}
+.mxu #mxBuy .fill{position:absolute;inset:0;background:var(--mint);transform:scaleX(0);transform-origin:0 50%}
+.mxu #mxBuy .lb{position:relative;display:inline-flex;align-items:center;gap:8px}
+/* J: a living sea on Home (bubbles, sparkle dust, Finn breathing) */
+#mxHome{position:relative}
+#mxHome .page{position:relative;z-index:1}
+.mx-amb{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.mx-amb .bb{position:absolute;bottom:-24px;border-radius:50%;border:2px solid rgba(220,240,255,.45);background:rgba(220,240,255,.08);animation:mxbub 6s linear infinite}
+.mx-amb .du{position:absolute;width:4px;height:4px;border-radius:50%;background:#FFF8E7;box-shadow:0 0 8px #FFD66B;opacity:0;animation:mxdust 3.4s ease-in-out infinite}
+@keyframes mxbub{0%{transform:translate(0,0);opacity:0}10%{opacity:.9}100%{transform:translate(14px,calc(-1 * var(--app-h,820px)));opacity:0}}
+@keyframes mxdust{0%,100%{opacity:0;transform:translateY(0)}50%{opacity:.9;transform:translateY(-18px)}}
+.mxu .hello .gator{transform-origin:50% 100%;animation:mxbreathe 1.8s ease-in-out infinite alternate}
+@keyframes mxbreathe{to{transform:scale(1.015,1.03)}}
+html.calm .mx-amb{display:none}
+@media (prefers-reduced-motion:reduce){.mx-amb{display:none}.mxu .hello .gator{animation:none}}
 </style>
 
 <header class="mx-top mxu" id="mxTop">
@@ -961,6 +1012,101 @@ window.MXS = (() => {
       else run[fn].apply(null, args);
     });
   }
+  /* ===================== 2.0 motion kit: Web Animations + springs, no library =====================
+     Transform and opacity only, so the iPad runs it on the graphics chip. Settings → Animations off
+     (html.calm) or "reduce motion" on the iPad: only fades are kept. */
+  const EZ = { out: 'cubic-bezier(.23,1,.32,1)', io: 'cubic-bezier(.77,0,.175,1)', back: 'cubic-bezier(.34,1.56,.64,1)', in: 'cubic-bezier(.55,0,1,.45)', soft: 'cubic-bezier(.4,0,.2,1)' };
+  const fxCalm = () => document.documentElement.classList.contains('calm') || !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  function fxNoop() { const o = { finished: Promise.resolve(), cancel() { }, play() { }, pause() { }, id: '', playState: 'finished' }; Object.defineProperty(o, 'onfinish', { set(f) { if (f) setTimeout(f, 0); } }); return o; }
+  function fxA(el, kf, o) {
+    o = o || {};
+    if (!el || !el.animate) return fxNoop();
+    if (fxCalm()) {
+      kf = kf.map(k => { const c = {}; if ('opacity' in k) c.opacity = k.opacity; if ('offset' in k) c.offset = k.offset; return c; });
+      if (!kf.some(k => 'opacity' in k)) return fxNoop();
+    }
+    try { return el.animate(kf, { duration: o.d == null ? 320 : o.d, delay: o.dl || 0, easing: o.e || EZ.out, fill: o.f || 'none', iterations: o.it || 1, direction: o.dir || 'normal' }); } catch (e) { return fxNoop(); }
+  }
+  function fxSpring(o) {           // a real spring, for things that follow a finger
+    let x = o.from, v = o.v || 0, last = performance.now(), id = 0;
+    const k = o.k || 260, c = o.c || 26;
+    if (fxCalm()) { o.set(o.to); if (o.done) o.done(); return () => 0; }
+    const step = t => {
+      const dt = Math.min(0.032, (t - last) / 1000); last = t;
+      v += (-k * (x - o.to) - c * v) * dt; x += v * dt; o.set(x);
+      if (Math.abs(v) < 0.002 && Math.abs(x - o.to) < 0.0015) { o.set(o.to); if (o.done) o.done(); return; }
+      id = requestAnimationFrame(step);
+    };
+    id = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(id);
+  }
+  function fxTween(d, f, e) {
+    e = e || (t => 1 - Math.pow(1 - t, 4));
+    return new Promise(res => { if (fxCalm()) { f(1); res(); return; } const t0 = performance.now(); const s = t => { const k = Math.min(1, (t - t0) / d); f(e(k)); if (k < 1) requestAnimationFrame(s); else res(); }; requestAnimationFrame(s); });
+  }
+  function fxLayer() {
+    let l = document.getElementById('mxFx');
+    if (!l) { l = document.createElement('div'); l.id = 'mxFx'; l.setAttribute('aria-hidden', 'true'); l.style.cssText = 'position:fixed;inset:0;pointer-events:none;z-index:90;overflow:hidden'; document.body.appendChild(l); }
+    return l;
+  }
+  function fxAt(el) {             // centre of an element, in page px (the page is zoomed, so divide by the zoom)
+    const b = document.body.getBoundingClientRect(), z = (b.width / document.body.offsetWidth) || 1, r = el.getBoundingClientRect();
+    return { x: (r.left - b.left + r.width / 2) / z, y: (r.top - b.top + r.height / 2) / z, w: r.width / z, h: r.height / z };
+  }
+  function fxPart(html, x, y) { const p = document.createElement('span'); p.style.cssText = 'position:absolute;left:0;top:0;will-change:transform,opacity;transform:translate(' + x + 'px,' + y + 'px)'; p.innerHTML = html; fxLayer().appendChild(p); return p; }
+  const rnd = (a, b) => a + Math.random() * (b - a);
+  function fxBurst(x, y, o) {     // little sparks, at most ~16
+    o = o || {};
+    if (fxCalm()) return;
+    const n = Math.min(16, o.n || 12), cols = o.cols || ['#FFD66B', '#F4B63F', '#FFF8E7'], kind = o.kind || 'star';
+    for (let i = 0; i < n; i++) {
+      const a = (i / n) * Math.PI * 2 + rnd(-.3, .3), dist = rnd(o.r1 || 36, o.r2 || 84), s = rnd(o.s1 || 8, o.s2 || 16), col = cols[i % cols.length];
+      const html = kind === 'star' ? '<svg width="' + s + '" height="' + s + '" viewBox="0 0 24 24" style="display:block"><path d="M12 0l3 9 9 3-9 3-3 9-3-9-9-3 9-3z" fill="' + col + '"/></svg>'
+        : '<i style="display:block;width:' + s + 'px;height:' + (kind === 'conf' ? s * .45 : s) + 'px;border-radius:' + (kind === 'dot' ? '50%' : '2px') + ';background:' + col + '"></i>';
+      const x0 = x - s / 2, y0 = y - s / 2, p = fxPart(html, x0, y0);
+      const tx = x0 + Math.cos(a) * dist, ty = y0 + Math.sin(a) * dist + (o.g || 0);
+      fxA(p, [{ transform: 'translate(' + x0 + 'px,' + y0 + 'px) scale(.3)', opacity: 1 },
+        { transform: 'translate(' + tx + 'px,' + ty + 'px) scale(1) rotate(' + rnd(-120, 120) + 'deg)', opacity: 1, offset: .6 },
+        { transform: 'translate(' + tx + 'px,' + (ty + (o.fall || 10)) + 'px) scale(.6) rotate(' + rnd(-200, 200) + 'deg)', opacity: 0 }], { d: o.d || 720, f: 'forwards' }).onfinish = () => p.remove();
+    }
+  }
+  function fxRing(x, y, o) {
+    o = o || {};
+    if (fxCalm()) return;
+    const s = o.size || 80, p = fxPart('<i style="display:block;width:' + s + 'px;height:' + s + 'px;border-radius:50%;border:' + (o.w || 4) + 'px solid ' + (o.col || '#FFF8E7') + '"></i>', x - s / 2, y - s / 2);
+    fxA(p, [{ transform: 'translate(' + (x - s / 2) + 'px,' + (y - s / 2) + 'px) scale(.3)', opacity: .9 }, { transform: 'translate(' + (x - s / 2) + 'px,' + (y - s / 2) + 'px) scale(' + (o.to || 2.2) + ')', opacity: 0 }], { d: o.d || 650, dl: o.dl || 0, f: 'forwards' }).onfinish = () => p.remove();
+  }
+  function fxFly(html, a, b, o) {  // a curved flight, e.g. a coin to the coin counter
+    o = o || {};
+    return new Promise(res => {
+      if (fxCalm()) { res(); return; }
+      const s = o.s || 30, p = fxPart('<span style="display:block;width:' + s + 'px;height:' + s + 'px">' + html + '</span>', a.x - s / 2, a.y - s / 2);
+      const cx = (a.x + b.x) / 2 + (o.bend || 0), cy = Math.min(a.y, b.y) + (o.lift == null ? -90 : o.lift), kf = [];
+      for (let i = 0; i <= 16; i++) {
+        const t = i / 16, x = (1 - t) * (1 - t) * a.x + 2 * (1 - t) * t * cx + t * t * b.x, y = (1 - t) * (1 - t) * a.y + 2 * (1 - t) * t * cy + t * t * b.y;
+        kf.push({ transform: 'translate(' + (x - s / 2) + 'px,' + (y - s / 2) + 'px) scale(' + (1 + Math.sin(t * Math.PI) * .25 - t * .35) + ') rotate(' + t * 200 + 'deg)', opacity: t > .95 ? 0 : 1 });
+      }
+      const an = fxA(p, kf, { d: o.d || 620, dl: o.dl || 0, e: EZ.io, f: 'forwards' });
+      an.onfinish = () => { p.remove(); res(); };
+    });
+  }
+  function fxCount(el, a, b, d, fmt) { fmt = fmt || (n => n.toLocaleString('en')); return fxTween(d || 700, k => { el.textContent = fmt(Math.round(a + (b - a) * k)); }); }
+  /* coins roll like a meter: each digit is a strip that slides */
+  function fxRoll(el, a, b) {
+    const sa = a.toLocaleString('en'), sb = b.toLocaleString('en');
+    if (fxCalm() || sa.length !== sb.length || a === b) { el.textContent = sb; return; }
+    const H = el.getBoundingClientRect().height / ((document.body.getBoundingClientRect().width / document.body.offsetWidth) || 1) || 24;
+    el.innerHTML = sa.split('').map((ch, i) => /\d/.test(ch) ? '<span style="display:inline-block;height:' + H + 'px;overflow:hidden;vertical-align:top"><span class="rs" data-i="' + i + '" style="display:block">' +
+      Array.from({ length: 10 }, (_, k) => '<span style="display:block;height:' + H + 'px;line-height:' + H + 'px">' + k + '</span>').join('') + '</span></span>' : ch).join('');
+    let last = null;
+    $$('.rs', el).forEach(s => {
+      const i = +s.dataset.i, f = +sa[i], t = +sb[i];
+      s.style.transform = 'translateY(' + (-f * H) + 'px)';
+      if (f !== t) last = fxA(s, [{ transform: 'translateY(' + (-f * H) + 'px)' }, { transform: 'translateY(' + (-t * H) + 'px)' }], { d: 600 + (sa.length - i) * 90, f: 'forwards' });
+    });
+    (last || fxNoop()).onfinish = () => { el.textContent = sb; };
+  }
+  const fx = { A: fxA, EZ, calm: fxCalm, spring: fxSpring, tween: fxTween, at: fxAt, burst: fxBurst, ring: fxRing, fly: fxFly, count: fxCount, roll: fxRoll };
   /* ===================== 2.0 UI: popups, toasts ===================== */
   const XSVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="#F6EBD0" stroke-width="3.4" stroke-linecap="round"/></svg>';
   const CHEV = '<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="#4A5563" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -978,10 +1124,15 @@ window.MXS = (() => {
     clearTimeout(toastT);
     const el = document.createElement('div');
     el.className = 'mxu-toast ' + kind; el.setAttribute('role', 'status');
-    el.innerHTML = '<span class="ti">' + (TOAST_ICON[kind] || TOAST_ICON.ok) + '</span><span></span>';
-    el.lastChild.textContent = t;
+    const dur = kind === 'bad' ? 3200 : 2200;
+    el.innerHTML = '<span class="ti">' + (TOAST_ICON[kind] || TOAST_ICON.ok) + '</span><span></span><i class="tbar"></i>';
+    el.children[1].textContent = t;
     document.body.appendChild(el); toastEl = el;
-    toastT = setTimeout(() => { el.remove(); if (toastEl === el) toastEl = null; }, kind === 'bad' ? 3200 : 2200);
+    fxA(el, [{ opacity: 0, transform: 'translate(-50%,-28px) scale(.9)' }, { opacity: 1, transform: 'translate(-50%,0) scale(1)' }], { d: 380, e: EZ.out });       // K4: drops in
+    fxA($('.tbar', el), [{ transform: 'scaleX(1)' }, { transform: 'scaleX(0)' }], { d: dur, e: 'linear', f: 'forwards' });                                     //     with a timer line
+    toastT = setTimeout(() => {
+      fxA(el, [{ opacity: 1, transform: 'translate(-50%,0)' }, { opacity: 0, transform: 'translate(-50%,-14px)' }], { d: 240, e: EZ.in, f: 'forwards' }).onfinish = () => { el.remove(); if (toastEl === el) toastEl = null; };
+    }, dur);
   }
   /* one popup system: navy title, Finn, cream content, cream secondary (left), gold primary (right) */
   function pop(o, onMount) {
@@ -996,10 +1147,37 @@ window.MXS = (() => {
     if (!o.sticky) m.addEventListener('click', e => { if (e.target === m) closeModal(); });
     $$('[data-a]', sh).forEach(b => b.addEventListener('click', () => { const a = b.dataset.a; if (a === 'close') { closeModal(); return; } const f = o.on && o.on[a]; if (f) f(sh, b); else closeModal(); }));
     if (onMount) onMount(sh);
+    popIn(sh);
     return sh;
   }
+  /* K1-K3: the window grows out of the button that opened it; its parts arrive one after another */
+  let lastTap = null;
+  document.addEventListener('pointerdown', e => { lastTap = e.target && e.target.closest ? e.target.closest('button,a,[role=button],.mx-item,.peek') : null; }, true);
+  function popIn(sh) {
+    const org = lastTap && lastTap.isConnected && !sh.contains(lastTap) ? fxAt(lastTap) : null, m = fxAt(sh);
+    sh.__org = org;
+    if (org) sh.style.transformOrigin = (org.x - (m.x - m.w / 2)).toFixed(0) + 'px ' + (org.y - (m.y - m.h / 2)).toFixed(0) + 'px';
+    fxA(sh, org ? [{ opacity: 0, transform: 'scale(.3)' }, { opacity: 1, transform: 'scale(1.03)', offset: .62 }, { opacity: 1, transform: 'scale(1)' }]
+      : [{ opacity: 0, transform: 'scale(.94)' }, { opacity: 1, transform: 'scale(1)' }], { d: org ? 430 : 260, e: EZ.out });
+    $$('.mbody > *', sh).slice(0, 6).forEach((c, k) => fxA(c, [{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }], { d: 300, dl: 130 + k * 55, f: 'backwards' }));
+  }
   function modal(html, onMount, sticky) { return pop({ title: '', body: html, close: !sticky, sticky }, onMount); }
-  function closeModal() { $('#mxModal').innerHTML = ''; }
+  function closeModal() {          // K5: closes back into its button
+    const root = $('#mxModal'), m = $('.mxu-pop', root);
+    if (!m || fxCalm()) { root.innerHTML = ''; return; }
+    const sh = $('.modal', m), org = sh && sh.__org;
+    document.body.appendChild(m); m.style.pointerEvents = 'none';
+    root.innerHTML = '';
+    if (sh) fxA(sh, org ? [{ opacity: 1, transform: 'scale(1)' }, { opacity: 0, transform: 'scale(.3)' }] : [{ opacity: 1 }, { opacity: 0, transform: 'scale(.96)' }], { d: 240, e: EZ.in, f: 'forwards' });
+    fxA(m, [{ opacity: 1 }, { opacity: 0 }], { d: 250, f: 'forwards' }).onfinish = () => m.remove();
+  }
+  /* H2: a springy release on buttons (the press squash is CSS :active) */
+  const SPRINGY = '.btn,.tbtn,.vback,.vsec,.vdot,.mxu-tab,.choice,.mx-item,.mx-clsbtn,.seg button';
+  document.addEventListener('pointerup', e => {
+    const b = e.target && e.target.closest ? e.target.closest(SPRINGY) : null;
+    if (!b || b.disabled || b.closest('.mxu-lvup')) return;
+    fxA(b, [{ transform: 'translateY(3px) scale(.97)' }, { transform: 'translateY(-2px) scale(1.03)', offset: .42 }, { transform: 'none' }], { d: 380, e: EZ.out });
+  }, true);
   const facts = rows => '<dl class="facts">' + rows.map(r => '<dt>' + r[0] + '</dt><dd>' + r[1] + '</dd>').join('') + '</dl>';
   const levelOf = cls => { const m = String(cls || '').match(/^\s*(\d)/); return m ? 'S' + m[1] : ''; };
   const pctOf = (f, q) => (q ? Math.round(f / q * 100) + '%' : MINUS);
@@ -1100,9 +1278,14 @@ window.MXS = (() => {
     const c = bookColor(title);
     return c ? 'background:' + c.p + ';--chapD:' + c.d : 'background:' + esc(fallback || '#2E86AB');
   }
+  let paintCoins = null;
   function paint() {
-    const t = totals(), L = myLevel();
-    $('#mxCoinNum').textContent = (ME ? coinsLeft() : t.coins).toLocaleString('en');
+    const t = totals(), L = myLevel(), c = ME ? coinsLeft() : t.coins, el = $('#mxCoinNum');
+    if (paintCoins != null && c !== paintCoins && el.offsetParent !== null) {
+      fxRoll(el, paintCoins, c);
+      if (c > paintCoins) { const pill = el.closest('.mxu-pill') || el; fxA(pill, [{ transform: 'scale(1)' }, { transform: 'scale(1.12)', offset: .3 }, { transform: 'scale(1)' }], { d: 420 }); fxA(el, [{ color: '#7CF0AE' }, { color: 'inherit' }], { d: 1000, e: EZ.out }); }
+    } else el.textContent = c.toLocaleString('en');
+    paintCoins = c;
     $('#mxLv').outerHTML = lvRing(L, 38).replace('class="mx-lv"', 'class="mx-lv" id="mxLv"');
     $('#mxLvNum').textContent = 'Lv ' + L.level;
     $('#mxStarBtn').setAttribute('aria-label', 'Level ' + L.level + ', ' + L.into + ' of ' + L.need + ' XP');
@@ -1125,8 +1308,13 @@ window.MXS = (() => {
     gain.textContent = '+' + xp + ' XP';
     bar.style.transition = 'none'; bar.style.width = (up ? pct(before) : xp ? pct(before) : pct(r.level)).toFixed(1) + '%';
     void bar.offsetWidth; bar.style.transition = '';
+    const shine = () => {
+      const sh = slot.querySelector('.rc-bar .shn'), d = slot.ownerDocument;
+      if (!sh || !sh.animate || d.documentElement.classList.contains('calm') || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      sh.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(' + (sh.parentNode.offsetWidth + 120) + 'px)' }], { duration: 700, easing: 'cubic-bezier(.4,0,.2,1)' });
+    };
     setTimeout(() => {
-      if (!up) { bar.style.width = pct(r.level).toFixed(1) + '%'; return; }
+      if (!up) { bar.style.width = pct(r.level).toFixed(1) + '%'; setTimeout(shine, 750); return; }
       bar.style.width = '100%';
       setTimeout(() => {
         if (!slot.isConnected) return;
@@ -1140,12 +1328,27 @@ window.MXS = (() => {
   function levelUp(L, coins) {
     const el = document.createElement('div');
     el.className = 'mxu-lvup'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', 'Level up');
-    el.innerHTML = '<div class="in">' + gator('happy') + '<h2>Level up!</h2><div class="n">' + L.level + '</div>' +
+    el.innerHTML = '<i class="pil"></i><div class="in">' + gator('happy') + '<h2>Level up!</h2>' +
+      '<div class="n"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="none" stroke="#0A1726" stroke-width="9"/><circle class="rf" cx="50" cy="50" r="46" fill="none" stroke="#F4B63F" stroke-width="7" stroke-linecap="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"/></svg><b>' + Math.max(1, L.level - 1) + '</b></div>' +
       (coins ? '<div class="c">' + COIN + '+' + coins + ' coins</div>' : '') + '<div class="k">Tap to continue</div></div>';
     $$('.in>*', el).forEach((n, i) => { n.style.animationDelay = (i * 0.12).toFixed(2) + 's'; });
-    el.addEventListener('click', () => el.remove());
+    let ready = false; setTimeout(() => { ready = true; }, fxCalm() ? 0 : 900);
+    el.addEventListener('click', () => { if (!ready) return; fxA(el, [{ opacity: 1 }, { opacity: 0 }], { d: 220, f: 'forwards' }).onfinish = () => el.remove(); });
     document.body.appendChild(el);
     try { if (OPTS.onLevelUp) OPTS.onLevelUp(L); } catch (e) { }
+    const n = $('.n', el), num = $('.n b', el), rf = $('.rf', el), c = $('.c', el);
+    if (fxCalm()) { rf.style.strokeDashoffset = 0; num.textContent = L.level; return; }
+    fxA($('.pil', el), [{ transform: 'scaleY(0)', opacity: 0 }, { transform: 'scaleY(1)', opacity: 1, offset: .3 }, { transform: 'scaleY(1) scaleX(.55)', opacity: 0 }], { d: 1500, dl: 150, e: EZ.out, f: 'forwards' });      // E1
+    fxA(n, [{ opacity: 0, transform: 'scale(.8)' }, { opacity: 1, transform: 'none' }], { d: 300, dl: 240, f: 'backwards' });
+    fxA(rf, [{ strokeDashoffset: 100 }, { strokeDashoffset: 0 }], { d: 750, dl: 420, e: EZ.io, f: 'forwards' }).onfinish = () => {                                                      // E4
+      num.textContent = L.level;
+      fxA(num, [{ transform: 'scale(3)', opacity: 0 }, { transform: 'scale(.9)', opacity: 1, offset: .6 }, { transform: 'scale(1)', opacity: 1 }], { d: 420, e: EZ.out });                // E3
+      const p = fxAt(n);
+      fxRing(p.x, p.y, { size: 160, to: 2.4, w: 6, d: 800 }); fxRing(p.x, p.y, { size: 160, to: 3.2, w: 3, col: '#FFD66B', d: 950, dl: 120 });                                        // E6
+      for (let i = 0; i < 3; i++) setTimeout(() => fxBurst(p.x + rnd(-90, 90), p.y - 30, { n: 12, kind: 'conf', r1: 80, r2: 220, s1: 10, s2: 18, g: -60, fall: 140, d: 1600, cols: ['#FFD66B', '#3FC37A', '#8EC5FF', '#E5533D', '#A794FF'] }), i * 150);  // E5
+      if (c) fxA(c, [{ opacity: 0, transform: 'translateY(18px)' }, { opacity: 1, transform: 'none' }], { d: 420, dl: 250, e: EZ.out, f: 'backwards' });
+    };
+    if (c) c.style.opacity = 0, setTimeout(() => { c.style.opacity = ''; }, 1170);
   }
   function status(k) {
     const el = $('#mxSync');
@@ -1197,13 +1400,33 @@ window.MXS = (() => {
     gear: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="#C9A7FF" stroke="#0A1726" stroke-width="2" stroke-dasharray="4 2.3"/><circle cx="12" cy="12" r="3.2" fill="#F6EBD0" stroke="#0A1726" stroke-width="2"/></svg>'
   };
   const SCR = { home: 'mxHome', shop: 'mxShop', board: 'mxBoard', me: 'mxMe', set: 'mxSet' };
+  let tabInd = null, tabStop = null, tabX = null, tabW = null;
   function setTab(tab) {
     $$('#mxTabbar .mxu-tab').forEach(b => { b.classList.toggle('on', b.dataset.tab === tab); b.setAttribute('aria-current', b.dataset.tab === tab ? 'page' : 'false'); });
     $('#mxGear').classList.toggle('on', tab === 'set');
+    moveTabInd(tab);
   }
+  /* G1: the gold bar glides to the chosen tab with a spring */
+  function moveTabInd(tab) {
+    const bar = $('#mxTabbar'), b = tab && $('.mxu-tab[data-tab="' + tab + '"]', bar);
+    if (!bar) return;
+    if (!tabInd) { tabInd = document.createElement('i'); tabInd.className = 'mxu-ind'; bar.appendChild(tabInd); }
+    if (!b || !b.offsetWidth) { tabInd.style.opacity = 0; return; }
+    const port = document.documentElement.classList.contains('mx-port'), inset = port ? 14 : 8;
+    const x1 = b.offsetLeft + inset, w1 = b.offsetWidth - inset * 2;
+    const put = (x, w) => { tabX = x; tabW = w; tabInd.style.transform = 'translateX(' + x.toFixed(1) + 'px) scaleX(' + (w / 10).toFixed(3) + ')'; };
+    tabInd.style.opacity = 1;
+    if (tabStop) tabStop();
+    if (tabX == null || tabInd.__port !== port) { tabInd.__port = port; put(x1, w1); return; }
+    const x0 = tabX, w0 = tabW;
+    tabStop = fxSpring({ from: 0, to: 1, k: 300, c: 26, set: t => put(x0 + (x1 - x0) * t, w0 + (w1 - w0) * t) });
+  }
+  window.addEventListener('resize', () => { tabX = null; const on = $('#mxTabbar .mxu-tab.on'); setTimeout(() => moveTabInd(on && on.dataset.tab), 60); });
+  const TAB_ORDER = ['home', 'map', 'board', 'shop', 'me', 'set'];
   function show(name) {
     if (!ME) return;
     if (name === 'harbour') name = 'home';
+    const prev = screen || (OPTS.sea && document.getElementById('app') && !document.getElementById('app').hidden ? 'map' : '');
     const app = document.getElementById('app');
     if (app) app.hidden = true;
     $('#mxScreens').hidden = false;
@@ -1214,6 +1437,14 @@ window.MXS = (() => {
     setTab(name);
     if (name === 'home') renderHome(); else if (name === 'board') openBoard(); else if (name === 'me') renderMe(); else if (name === 'shop') renderShop(); else renderSet();
     window.scrollTo(0, 0);
+    if (prev && prev !== name) pageIn($('#' + SCR[name]), TAB_ORDER.indexOf(name) > TAB_ORDER.indexOf(prev) ? 1 : -1);
+  }
+  /* G2 + G3: the new page slides in from the side it lives on; its parts arrive one after another */
+  function pageIn(el, dir) {
+    if (!el) return;
+    fxA(el, [{ opacity: 0, transform: 'translateX(' + (dir * 44) + 'px)' }, { opacity: 1, transform: 'none' }], { d: 340, e: EZ.out });
+    $$('.card,.stat,.hello,.h-sec,.seg,.srow,.lrow,.mx-item,.carousel,.btn.play', el).filter(c => !c.closest('.ctrack')).slice(0, 10)
+      .forEach((c, k) => fxA(c, [{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }], { d: 360, dl: 90 + k * 45, f: 'backwards' }));
   }
   function close() {
     screen = '';
@@ -1270,7 +1501,7 @@ window.MXS = (() => {
       if (usingId(sel.type) === sel.id) btn = '<button class="btn cream" id="mxBuy" data-act="none" style="width:100%">' + ICON.tick.replace('<svg ', '<svg width="28" height="28" ') + 'Using</button>';
       else if (owns(sel.id)) btn = '<button class="btn" id="mxBuy" data-act="use" style="width:100%">Use it</button>';
       else if (lvLocked(sel)) btn = '<button class="btn dim" id="mxBuy" data-act="lv" style="width:100%">' + ICON.lock + 'Reach Lv ' + sel.lv + '</button>';
-      else if (sel.price <= left) btn = '<button class="btn" id="mxBuy" data-act="buy" style="width:100%">Buy ' + COIN + sel.price + '</button>';
+      else if (sel.price <= left) btn = '<button class="btn hold" id="mxBuy" data-act="buy" style="width:100%"><i class="fill"></i><span class="lb">Hold to buy ' + COIN + sel.price + '</span></button>';
       else btn = '<button class="btn dim" id="mxBuy" data-act="poor" style="width:100%">Need ' + COIN + (sel.price - left) + ' more</button>';
     }
     const aside = '<aside class="card shopaside"><p class="label" style="color:#4A5563">Your name plate</p>' +
@@ -1292,10 +1523,34 @@ window.MXS = (() => {
     $$('#mxShop .seg button').forEach(b => b.addEventListener('click', () => { shopCat = b.dataset.c; renderShop(); }));
     $$('#mxShop .mx-item').forEach(b => b.addEventListener('click', () => { shopSel[shopCat] = b.dataset.id; renderShop(); }));
     const bb = $('#mxBuy');
+    if (bb && bb.dataset.act === 'buy') {        // H6: hold the button until it fills, then it is bought
+      let ha = null, done = false;
+      const start = e => {
+        if (done) return; e.preventDefault();
+        if (fxCalm()) { done = true; buyIt(sel); return; }
+        ha = fxA($('.fill', bb), [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { d: 850, e: 'linear', f: 'forwards' });
+        ha.onfinish = () => {
+          if (done || !ha) return; done = true;
+          const p = fxAt(bb); fxBurst(p.x, p.y, { n: 14, cols: ['#FFD66B', '#3FC37A', '#FFF8E7'] });
+          fxA(bb, [{ transform: 'scale(1)' }, { transform: 'scale(1.05)', offset: .4 }, { transform: 'none' }], { d: 380 });
+          setTimeout(() => buyIt(sel), 260);
+        };
+      };
+      const stop = () => {
+        if (done || !ha) return;
+        const f = $('.fill', bb), now = getComputedStyle(f).transform; ha.cancel(); ha = null;
+        fxA(f, [{ transform: now === 'none' ? 'scaleX(0)' : now }, { transform: 'scaleX(0)' }], { d: 220, f: 'forwards' });
+        toast('Keep holding to buy', 'info');
+      };
+      bb.addEventListener('pointerdown', start);
+      bb.addEventListener('pointerup', stop); bb.addEventListener('pointerleave', stop); bb.addEventListener('pointercancel', stop);
+      bb.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && !done) { done = true; buyIt(sel); } });
+      bb.addEventListener('contextmenu', e => e.preventDefault());
+    }
     if (bb) bb.addEventListener('click', () => {
       const act = bb.dataset.act;
       if (act === 'use') useIt(sel);
-      else if (act === 'buy') confirmBuy(sel, view);
+      else if (act === 'buy') return;
       else if (act === 'poor') toast('Not enough coins. Play more!', 'bad');
       else if (act === 'lv') toast('Reach Lv ' + sel.lv + ' first!', 'info');
     });
@@ -1360,7 +1615,8 @@ window.MXS = (() => {
     return levels;
   }
   /* ===================== HOME: hello, continue your voyage, you, top voyagers ===================== */
-  let homeIdx = -1, homeLv = null, homeLvKey = '', wheelT = 0;
+  let homeIdx = -1, homeLv = null, homeLvKey = '', homeRightFn = null, HC = null;
+  function homeRefreshRight() { const r = $('#mxHomeR'); if (screen === 'home' && r && homeRightFn) r.innerHTML = homeRightFn(); }
   const TROPHY = '<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M12 6h16v8a8 8 0 0 1-16 0z" fill="#8EC5FF" stroke="#0A1726" stroke-width="2.6" stroke-linejoin="round"/><path d="M20 22v6M14 34h12" stroke="#0A1726" stroke-width="2.8" stroke-linecap="round"/></svg>';
   const shortName = n => { const w = String(n || '').trim().split(/\s+/); return w.length > 1 ? w[0] + ' ' + w.slice(1).map(x => x[0] + '.').join('') : w[0] || ''; };
   const myLevelTag = () => levelOf(ME.profile && ME.profile.cls) || ((seas()[0] || {}).level) || '';
@@ -1374,8 +1630,8 @@ window.MXS = (() => {
     const lv = myLevelTag(), key = 'xp|' + lv;
     if (!API || homeLvKey === key) return;
     homeLvKey = key; homeLv = null;
-    call('getLeaderboard', 'ALL', lv).then(r => { homeLv = ranked(r.rows || [], 'xp'); homeLv.all = r.rows || []; if (screen === 'home') renderHome(); },
-      () => { homeLv = { error: 1 }; if (screen === 'home') renderHome(); });
+    call('getLeaderboard', 'ALL', lv).then(r => { homeLv = ranked(r.rows || [], 'xp'); homeLv.all = r.rows || []; homeRefreshRight(); },
+      () => { homeLv = { error: 1 }; homeRefreshRight(); });
   }
   function renderHome() {
     const L = seas(), pr = ME.profile || {}, LL = myLevel(), T = totals();
@@ -1383,61 +1639,127 @@ window.MXS = (() => {
     const x = L[homeIdx];
     const chap = k => { const t = String((L[k] || {}).title || ''), m = t.match(/^(\w+)\s+Ch\s*(\d+)/i); return m ? { book: m[1], ch: m[2], topic: t.split('·').slice(1).join('·').trim() } : { book: '', ch: '?', topic: t }; };
     const pic = (k, big) => { const c = chap(k); return '<span class="chap' + (big ? ' big' : '') + '" style="' + chapStyle((L[k] || {}).title, (L[k] || {}).color) + '"><small>' + esc(c.book) + '</small><b>Ch ' + esc(c.ch) + '</b></span>'; };
-    let card = '<div class="empty">No seas yet.</div>';
-    if (x) {
-      const ni = nextIsland(x), pct = x.max ? Math.round(x.total / x.max * 100) : 0;
-      card = '<div class="card seacard"><div class="keystrip"></div><div class="top">' + pic(homeIdx, true) + '<div style="min-width:0"><div class="topic">' + esc(chap(homeIdx).topic) + '</div><div class="nm">' + esc(x.name) + '</div></div></div>' +
-        '<div class="next"><span class="no">' + (ni + 1) + '</span><b>' + esc(x.islands[ni] || '') + '</b><span class="st">★ ' + x.total + ' / ' + x.max + '</span></div>' +
+    const cardOf = k => {
+      const y = L[k], ni = nextIsland(y), pct = y.max ? Math.round(y.total / y.max * 100) : 0;
+      return '<div class="card seacard" data-k="' + k + '"><div class="keystrip"></div><div class="top">' + pic(k, true) + '<div style="min-width:0"><div class="topic">' + esc(chap(k).topic) + '</div><div class="nm">' + esc(y.name) + '</div></div></div>' +
+        '<div class="next"><span class="no">' + (ni + 1) + '</span><b>' + esc(y.islands[ni] || '') + '</b><span class="st">★ ' + y.total + ' / ' + y.max + '</span></div>' +
         '<div class="bar"><i style="width:' + pct + '%"></i></div></div>';
-    }
-    const peek = k => (k >= 0 && k < L.length ? '<button class="peek" data-k="' + k + '" aria-label="' + esc(L[k].name) + '">' + pic(k) + '</button>' : '<span class="peek none"></span>');
+    };
+    const card = L.length ? '<div class="ctrack">' + L.map((_, k) => cardOf(k)).join('') + '</div>' : '<div class="empty">No seas yet.</div>';
     const nm = pr.name ? String(pr.name).trim().split(/\s+/).slice(-2).join(' ') : '';
-    const ni = x ? nextIsland(x) : 0;
-    // you + top voyagers (Level board of your form)
-    let rk = '–', voy = '<div class="empty" style="min-height:150px;color:#4A5563">' + (API ? 'Loading…' : 'Ranks need the internet') + '</div>', goal = '';
-    if (homeLv && !homeLv.error) {
-      const me = homeLv.find(r => r.me) || (homeLv.all || []).find(r => r.me);
-      if (me && me.rk) rk = '#' + me.rk;
-      const top = homeLv.slice(0, 3), by = k => top.find(r => r.rk === k) || top[k - 1];
-      const col = (r, k) => r ? '<div class="p' + k + '">' + avatar(r.name, r.a) + '<b>' + esc(shortName(r.name)) + '</b><span class="blk" style="height:' + [0, 52, 36, 28][k] + 'px;background:' + ['', '#F4B63F', '#C9D6E3', '#E8A06A'][k] + '">' + k + '</span></div>' : '<div></div>';
-      voy = top.length ? '<div class="podium">' + col(by(2), 2) + col(by(1), 1) + col(by(3), 3) + '</div>' : '<div class="empty" style="min-height:120px;color:#4A5563">Be the first!</div>';
-      if (me) {
-        voy += '<div class="merow"><span>' + (me.rk ? '#' + me.rk : '–') + '</span>' + avatar(me.name, me.a) + '<span style="flex:1">You</span><span>Lv ' + LL.level + '</span></div>';
-        const above = me.rk > 1 ? homeLv.filter(r => r.rk < me.rk).pop() : null;
-        goal = me.rk === 1 ? 'You are #1!' : above ? ((above.xp || 0) - (me.xp || 0) + 1) + ' XP to pass #' + above.rk : '';
-      }
-    }
+    const hello = k => { const y = L[k], n = y ? nextIsland(y) : 0; return (nm ? 'Hi, ' + esc(nm) + '! ' : '') + 'Ready to sail?' + (y ? '<small>' + (chap(k).book ? chap(k).book + ' Ch ' + chap(k).ch + ' · ' : '') + '<span class="hl">Island ' + (n + 1) + '</span> is waiting for you.</small>' : ''); };
     const stat = (ic, b, l) => '<div class="stat">' + ic + '<div><b>' + b + '</b><span class="l">' + l + '</span></div></div>';
-    $('#mxHome').innerHTML = '<main class="page home">' +
+    const amb = '<div class="mx-amb" aria-hidden="true">' + [8, 19, 31, 47, 62, 74, 88].map((x, i) => '<i class="bb" style="left:' + x + '%;animation-delay:' + (i * .9).toFixed(1) + 's;animation-duration:' + (5 + (i % 3) * 1.3).toFixed(1) + 's;width:' + (8 + (i % 3) * 4) + 'px;height:' + (8 + (i % 3) * 4) + 'px"></i>').join('') +
+      [12, 28, 55, 70, 91].map((x, i) => '<i class="du" style="left:' + x + '%;top:' + (15 + (i * 17) % 60) + '%;animation-delay:' + (i * .7).toFixed(1) + 's"></i>').join('') + '</div>';
+    $('#mxHome').innerHTML = amb + '<main class="page home">' +
       '<section style="display:flex;flex-direction:column;gap:10px;min-width:0">' +
-        '<div class="hello">' + gator('look') + '<div class="bubble">' + (nm ? 'Hi, ' + esc(nm) + '! ' : '') + 'Ready to sail?' + (x ? '<small>' + (chap(homeIdx).book ? chap(homeIdx).book + ' Ch ' + chap(homeIdx).ch + ' · ' : '') + 'Island ' + (ni + 1) + ' is waiting for you.</small>' : '') + '</div></div>' +
+        '<div class="hello">' + gator('look') + '<div class="bubble">' + hello(homeIdx) + '</div></div>' +
         '<h2 class="h-sec">Continue your voyage</h2>' +
-        '<div class="carousel">' + (homeIdx > 0 ? '<button class="icon l" data-d="-1" aria-label="Previous sea">' + ARROW('l') + '</button>' : '') + peek(homeIdx - 1) + card + peek(homeIdx + 1) +
-          (homeIdx < L.length - 1 ? '<button class="icon r" data-d="1" aria-label="Next sea">' + ARROW('r') + '</button>' : '') + '</div>' +
-        (x ? '<button class="btn play" id="mxPlay" style="width:364px;align-self:center">PLAY ›</button>' : '') +
+        '<div class="carousel" id="mxCar">' + card + (L.length > 1 ? '<button class="icon l" data-d="-1" aria-label="Previous sea">' + ARROW('l') + '</button><button class="icon r" data-d="1" aria-label="Next sea">' + ARROW('r') + '</button>' : '') + '</div>' +
+        (x ? '<button class="btn play" id="mxPlay" style="width:364px;align-self:center">PLAY ›<i class="shine" aria-hidden="true"></i></button>' : '') +
       '</section>' +
-      '<section style="display:flex;flex-direction:column;gap:14px;min-width:0">' +
-        '<div class="stats4">' + stat(lvRing(LL, 40), 'Lv ' + LL.level, 'Level') + stat(COIN, coinsLeft().toLocaleString('en'), 'Coins') +
+      '<section id="mxHomeR" style="display:flex;flex-direction:column;gap:14px;min-width:0">' + homeRight() + '</section></main>';
+    function homeRight() {
+      // you + top voyagers (Level board of your form)
+      let rk = '–', voy = '<div class="empty" style="min-height:150px;color:#4A5563">' + (API ? 'Loading…' : 'Ranks need the internet') + '</div>', goal = '';
+      if (homeLv && !homeLv.error) {
+        const me = homeLv.find(r => r.me) || (homeLv.all || []).find(r => r.me);
+        if (me && me.rk) rk = '#' + me.rk;
+        const top = homeLv.slice(0, 3), by = k => top.find(r => r.rk === k) || top[k - 1];
+        const col = (r, k) => r ? '<div class="p' + k + '">' + avatar(r.name, r.a) + '<b>' + esc(shortName(r.name)) + '</b><span class="blk" style="height:' + [0, 52, 36, 28][k] + 'px;background:' + ['', '#F4B63F', '#C9D6E3', '#E8A06A'][k] + '">' + k + '</span></div>' : '<div></div>';
+        voy = top.length ? '<div class="podium">' + col(by(2), 2) + col(by(1), 1) + col(by(3), 3) + '</div>' : '<div class="empty" style="min-height:120px;color:#4A5563">Be the first!</div>';
+        if (me) {
+          voy += '<div class="merow"><span>' + (me.rk ? '#' + me.rk : '–') + '</span>' + avatar(me.name, me.a) + '<span style="flex:1">You</span><span>Lv ' + LL.level + '</span></div>';
+          const above = me.rk > 1 ? homeLv.filter(r => r.rk < me.rk).pop() : null;
+          goal = me.rk === 1 ? 'You are #1!' : above ? ((above.xp || 0) - (me.xp || 0) + 1) + ' XP to pass #' + above.rk : '';
+        }
+      }
+      return '<div class="stats4">' + stat(lvRing(LL, 40), 'Lv ' + LL.level, 'Level') + stat(COIN, coinsLeft().toLocaleString('en'), 'Coins') +
           stat(STAR, T.stars + '<small>/' + T.max + '</small>', 'Stars') + stat(TROPHY, rk, 'in ' + esc(myLevelTag())) + '</div>' +
-        '<div class="card voy"><h2 class="cz" style="margin:0;font-size:17px;letter-spacing:2px">TOP VOYAGERS</h2>' + voy + (goal ? '<span class="goal">' + goal + '</span>' : '') + '</div>' +
-      '</section></main>';
-    $$('#mxHome [data-d]').forEach(b => b.addEventListener('click', () => { homeIdx += +b.dataset.d; renderHome(); }));
-    $$('#mxHome .peek[data-k]').forEach(b => b.addEventListener('click', () => { homeIdx = +b.dataset.k; renderHome(); }));
-    const car = $('#mxHome .carousel');            // computer: the mouse wheel turns the voyage cards too
-    if (car) car.addEventListener('wheel', e => {
-      const d = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
-      if (Math.abs(d) < 4) return;
-      e.preventDefault();
-      const now = Date.now(); if (now - wheelT < 450) return; wheelT = now;
-      const n = homeIdx + (d > 0 ? 1 : -1); if (n < 0 || n >= L.length) return;
-      homeIdx = n; renderHome();
-    }, { passive: false });
+        '<div class="card voy"><h2 class="cz" style="margin:0;font-size:17px;letter-spacing:2px">TOP VOYAGERS</h2>' + voy + (goal ? '<span class="goal">' + goal + '</span>' : '') + '</div>';
+    }
+    homeRightFn = homeRight;
+    homeCarousel(L, hello, k => { const p = $('#mxHome .hello .bubble'); if (p) { p.innerHTML = hello(k); highlight(p); } });
     const pb = $('#mxPlay');
     if (pb) pb.addEventListener('click', () => {
+      const x = L[homeIdx]; if (!x) return;
       if (x.id === OPTS.sea) { close(); if (OPTS.openMap) OPTS.openMap(); return; }
       const u = seaUrl(x.id); if (u) location.href = u; else toast('Coming soon', 'info');
     });
     loadHomeRanks();
+  }
+  /* L6: a soft gold highlight sweeps under the key words (e.g. "Island 3") */
+  function highlight(root) { $$('.hl', root).forEach(h => fxA(h, [{ backgroundSize: '0% 42%' }, { backgroundSize: '100% 42%' }], { d: 520, dl: 150, e: EZ.out, f: 'backwards' })); }
+  /* F: the voyage cards follow the finger and settle with a spring; side cards are smaller, tilted, with depth */
+  function homeCarousel(L, hello, onPick) {
+    const car = $('#mxCar'); if (!car || !L.length) return;
+    const cards = $$('.seacard', car), n = L.length, GAP = 300;
+    if (HC && HC.stop) HC.stop();
+    HC = { p: homeIdx, stop: null, drag: null, k: homeIdx };
+    const render = () => {
+      cards.forEach((c, i) => {
+        const d = i - HC.p, ad = Math.abs(d);
+        c.style.transform = 'translate(-50%,-50%) translateX(' + (d * GAP).toFixed(1) + 'px) rotateY(' + Math.max(-32, Math.min(32, -d * 24)).toFixed(1) + 'deg) scale(' + Math.max(.66, 1 - ad * .22).toFixed(3) + ')';
+        c.style.opacity = Math.max(0, Math.min(1, 1.35 - ad * .7)).toFixed(3);
+        c.style.zIndex = 20 - Math.round(ad * 4);
+        c.style.visibility = ad > 2.2 ? 'hidden' : '';
+        const t = $('.top', c); if (t) t.style.transform = 'translateX(' + (-d * 20).toFixed(1) + 'px)';   // depth: content drifts a little, the card background stays
+      });
+      const k = Math.round(Math.max(0, Math.min(n - 1, HC.p)));
+      const l = $('.icon.l', car), r = $('.icon.r', car);
+      if (l) l.hidden = k <= 0; if (r) r.hidden = k >= n - 1;
+    };
+    const settle = k => {
+      if (k === HC.k) return;
+      HC.k = k; homeIdx = k; onPick(k);
+      const ch = $('.chap', cards[k]); if (ch) fxA(ch, [{ transform: 'scale(1)' }, { transform: 'scale(1.18) rotate(-6deg)', offset: .4 }, { transform: 'scale(1)' }], { d: 440, e: EZ.out });
+    };
+    const go = (to, v) => {
+      to = Math.max(0, Math.min(n - 1, to));
+      if (HC.stop) HC.stop();
+      HC.stop = fxSpring({ from: HC.p, to, v: v || 0, k: 210, c: 24, set: x => { HC.p = x; render(); }, done: () => settle(to) });
+      if (fxCalm()) settle(to);
+    };
+    HC.go = go;
+    const z = () => (car.getBoundingClientRect().width / car.offsetWidth) || 1;
+    car.addEventListener('pointerdown', e => {
+      if (e.button > 0 || e.target.closest('.icon')) return;
+      if (HC.stop) HC.stop();
+      HC.drag = { x: e.clientX, p: HC.p, t: performance.now(), lx: e.clientX, v: 0, moved: false, id: e.pointerId };
+    });
+    car.addEventListener('pointermove', e => {
+      const d = HC.drag; if (!d) return;
+      const dx = (e.clientX - d.x) / z();
+      if (!d.moved) { if (Math.abs(dx) < 8) return; d.moved = true; try { car.setPointerCapture(d.id); } catch (x) { } }
+      let p = d.p - dx / GAP;
+      if (p < 0) p = p * .35; else if (p > n - 1) p = n - 1 + (p - n + 1) * .35;     // rubber band at the ends
+      const now = performance.now(), dt = Math.max(.008, (now - d.t) / 1000);
+      d.v = d.v * .3 + (-(e.clientX - d.lx) / z() / GAP / dt) * .7; d.t = now; d.lx = e.clientX;
+      HC.p = p; render();
+    });
+    const up = e => {
+      const d = HC.drag; HC.drag = null; if (!d) return;
+      if (!d.moved) {                       // a tap on a side card brings it to the middle
+        const c = e.target.closest && e.target.closest('.seacard');
+        if (c && +c.dataset.k !== HC.k) go(+c.dataset.k);
+        return;
+      }
+      if (performance.now() - d.t > 120) d.v = 0;
+      let to = Math.round(HC.p + d.v * .12);
+      to = Math.max(Math.round(d.p) - 2, Math.min(Math.round(d.p) + 2, to));
+      go(to, d.v);
+    };
+    car.addEventListener('pointerup', up); car.addEventListener('pointercancel', up);
+    let wt = 0;
+    car.addEventListener('wheel', e => {
+      const d = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+      if (Math.abs(d) < 4) return;
+      e.preventDefault();
+      const now = performance.now(); if (now - wt < 380) return; wt = now;
+      go(Math.round(HC.p) + (d > 0 ? 1 : -1));
+    }, { passive: false });
+    $$('.icon[data-d]', car).forEach(b => b.addEventListener('click', () => go(Math.round(HC.p) + (+b.dataset.d))));
+    render();
   }
    
   let lbScope = 'ALL', lbTab = 'stars', lbLevel = '', lbData = null, lbKey = '';
@@ -1567,8 +1889,9 @@ window.MXS = (() => {
       (OPTS.unlockAll ? '<button class="srow" id="mxUnlockAll">' + sic(ICON.key) + '<span class="sl">Unlock all islands</span>' + CHEV + '</button>' : '') + '</div>';
     right += '</section>';
     $('#mxSet').innerHTML = '<div class="band"><h1>Settings</h1></div><main class="page" style="grid-template-columns:repeat(2,minmax(0,1fr));align-content:start;gap:22px 26px">' + left + right + '</main>';
-    $('#mxSwSound').addEventListener('click', e => { prefs.sound = prefs.sound === false; savePrefs(); renderSet(); });
-    $('#mxSwMotion').addEventListener('click', e => { prefs.calm = !prefs.calm; savePrefs(); applyPrefs(); renderSet(); });
+    const flip = (b, then) => { const k = $('.switch', b); if (k) k.classList.toggle('on'); b.setAttribute('aria-checked', String(!!(k && k.classList.contains('on')))); setTimeout(then, fxCalm() ? 0 : 420); };
+    $('#mxSwSound').addEventListener('click', e => { prefs.sound = prefs.sound === false; savePrefs(); flip(e.currentTarget, renderSet); });
+    $('#mxSwMotion').addEventListener('click', e => { prefs.calm = !prefs.calm; savePrefs(); flip(e.currentTarget, () => { applyPrefs(); renderSet(); }); });
     const ub = $('#mxUnlockAll'); if (ub) ub.addEventListener('click', () => OPTS.unlockAll());
     const so = $('#mxSignOut'); if (so) so.addEventListener('click', () => pop({ title: 'Sign out?', finn: 'calm', body: '<p>Only sign out if this is not your iPad.</p>',
       acts: [{ t: 'Cancel', cls: 'cream', id: 'no' }, { t: 'Sign out', id: 'yes' }], on: { yes: () => APP.signOut() } }));
@@ -1694,7 +2017,7 @@ window.MXS = (() => {
   }
 
   return {
-    start, show, close, setTab, paint, status, toast, pop, closeModal, levelUp, bookColor, gator, onFinn, onCombo, onScene, call, seaUrl, harbourUrl, boot: BOOT, api: API,
+    start, show, close, setTab, paint, status, toast, pop, closeModal, levelUp, bookColor, fx, gator, onFinn, onCombo, onScene, call, seaUrl, harbourUrl, boot: BOOT, api: API,
     soundOn: () => prefs.sound !== false,
     me: () => ME, screen: () => screen,
     
