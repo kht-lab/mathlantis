@@ -500,6 +500,18 @@ button.mxu-pill{cursor:pointer}
 .mxu .carousel{position:relative;height:236px;display:flex;align-items:center;justify-content:center;gap:12px}
 .mxu .peek{width:108px;height:170px;flex:none;opacity:.5;border:3px solid var(--ink);border-radius:16px;background:var(--cream);display:grid;place-items:center;overflow:hidden;cursor:pointer;padding:0}
 .mxu .peek img{width:84px}
+.mxu .chap{display:flex;flex-direction:column;align-items:center;justify-content:center;width:84px;height:84px;flex:none;border:3px solid var(--ink);border-radius:16px;box-shadow:0 3px 0 var(--ink);color:#fff;text-shadow:2px 2px 0 var(--ink);line-height:1}
+.mxu .chap small{font:900 16px "Nunito",sans-serif}
+.mxu .chap b{font:900 26px "Nunito",sans-serif;margin-top:2px;white-space:nowrap}
+.mxu .chap.big{width:104px;height:104px}
+.mxu .chap.big b{font-size:32px}
+.mxu .chap.big small{font-size:18px}
+.mxu .seacard .topic{font:900 17px "Nunito",sans-serif;color:var(--ink);line-height:1.15}
+.mxu .seacard .nm{font-size:18px !important;color:var(--sea)}
+.mxu .peek{opacity:.6}
+.mxu .selinfo.col{flex-direction:column;align-items:flex-start;gap:8px}
+.mxu .selinfo.col .sw{width:auto;min-height:0;justify-content:start}
+.mxu .selinfo .sw .mx-ttl{max-width:280px}
 .mxu .peek.none{visibility:hidden}
 .mxu .seacard{width:364px;flex:none;overflow:hidden;display:flex;flex-direction:column;padding-bottom:14px}
 .mxu .seacard .top{display:flex;align-items:center;gap:10px;padding:10px 14px 4px}
@@ -1226,7 +1238,7 @@ window.MXS = (() => {
     const aside = '<aside class="card shopaside"><p class="label" style="color:#4A5563">Your name plate</p>' +
       '<div class="mx-mycard" id="mxMyCard">' + plate({ name: pr.name || 'You', a: view.avatar, f: view.frame, c: view.color, t: view.title }, { noRank: true, val: STAR + totals().stars }) + '</div>' +
       (preview ? '<span class="prevchip"><svg viewBox="0 0 24 24" aria-hidden="true" width="20" height="20"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z" fill="#FFF8E7" stroke="#0A1726" stroke-width="2"/><circle cx="12" cy="12" r="3.2" fill="#2E86AB" stroke="#0A1726" stroke-width="1.8"/></svg>Preview</span>' : '') +
-      (sel ? '<div class="selinfo"><span class="sw">' + swatch(sel, view, true) + '</span><div><b>' + esc(sel.name) + '</b><span>' + TYPE_NAME[sel.type] + (sel.lv ? ' · from Lv ' + sel.lv : '') + '</span></div></div>' : '') +
+      (sel ? '<div class="selinfo' + (sel.type === 'avatar' ? '' : ' col') + '"><span class="sw">' + swatch(sel, view, true) + '</span><div><b>' + esc(sel.name) + '</b><span>' + TYPE_NAME[sel.type] + (sel.lv ? ' · from Lv ' + sel.lv : '') + '</span></div></div>' : '') +
       btn + (!API ? '<span style="font-weight:800;font-size:15px;color:#4A5563">Preview: ' + PREVIEW_COINS + ' practice coins.</span>' : '') + '</aside>';
     const grid = '<div class="mx-shopgrid">' + sd.items.filter(it => it.type === shopCat).sort((p, q) => p.price - q.price).map(it => {
       const st = usingId(it.type) === it.id ? '<span class="ist use">' + ICON.tick + 'Using</span>'
@@ -1331,11 +1343,12 @@ window.MXS = (() => {
     const L = seas(), pr = ME.profile || {}, LL = myLevel(), T = totals();
     if (homeIdx < 0 || homeIdx >= L.length) { const last = APP && APP.lastSea ? APP.lastSea() : ''; homeIdx = Math.max(0, L.findIndex(x => x.id === (OPTS.sea || last))); }
     const x = L[homeIdx];
-    const pic = k => SCENE ? '<img src="' + [SCENE.wide, SCENE.round, SCENE.long][((k % 3) + 3) % 3] + '" alt="">' : '<span class="emb">' + emblem((L[k] || {}).icon || '?', (L[k] || {}).color) + '</span>';
+    const chap = k => { const t = String((L[k] || {}).title || ''), m = t.match(/^(\w+)\s+Ch\s*(\d+)/i); return m ? { book: m[1], ch: m[2], topic: t.split('·').slice(1).join('·').trim() } : { book: '', ch: '?', topic: t }; };
+    const pic = (k, big) => { const c = chap(k); return '<span class="chap' + (big ? ' big' : '') + '" style="background:' + esc((L[k] || {}).color || '#2E86AB') + '"><small>' + esc(c.book) + '</small><b>Ch ' + esc(c.ch) + '</b></span>'; };
     let card = '<div class="empty">No seas yet.</div>';
     if (x) {
       const ni = nextIsland(x), pct = x.max ? Math.round(x.total / x.max * 100) : 0;
-      card = '<div class="card seacard"><div class="keystrip"></div><div class="top">' + pic(homeIdx) + '<div style="min-width:0"><div class="nm">' + esc(x.name) + '</div></div></div>' +
+      card = '<div class="card seacard"><div class="keystrip"></div><div class="top">' + pic(homeIdx, true) + '<div style="min-width:0"><div class="topic">' + esc(chap(homeIdx).topic) + '</div><div class="nm">' + esc(x.name) + '</div></div></div>' +
         '<div class="next"><span class="no">' + (ni + 1) + '</span><b>' + esc(x.islands[ni] || '') + '</b><span class="st">★ ' + x.total + ' / ' + x.max + '</span></div>' +
         '<div class="bar"><i style="width:' + pct + '%"></i></div></div>';
     }
@@ -1359,7 +1372,7 @@ window.MXS = (() => {
     const stat = (ic, b, l) => '<div class="stat">' + ic + '<div><b>' + b + '</b><span class="l">' + l + '</span></div></div>';
     $('#mxHome').innerHTML = '<main class="page home">' +
       '<section style="display:flex;flex-direction:column;gap:10px;min-width:0">' +
-        '<div class="hello">' + gator('look') + '<div class="bubble">' + (nm ? 'Hi, ' + esc(nm) + '! ' : '') + 'Ready to sail?' + (x ? '<small>Island ' + (ni + 1) + ' is waiting for you.</small>' : '') + '</div></div>' +
+        '<div class="hello">' + gator('look') + '<div class="bubble">' + (nm ? 'Hi, ' + esc(nm) + '! ' : '') + 'Ready to sail?' + (x ? '<small>' + (chap(homeIdx).book ? chap(homeIdx).book + ' Ch ' + chap(homeIdx).ch + ' · ' : '') + 'Island ' + (ni + 1) + ' is waiting for you.</small>' : '') + '</div></div>' +
         '<h2 class="h-sec">Continue your voyage</h2>' +
         '<div class="carousel">' + (homeIdx > 0 ? '<button class="icon l" data-d="-1" aria-label="Previous sea">' + ARROW('l') + '</button>' : '') + peek(homeIdx - 1) + card + peek(homeIdx + 1) +
           (homeIdx < L.length - 1 ? '<button class="icon r" data-d="1" aria-label="Next sea">' + ARROW('r') + '</button>' : '') + '</div>' +
@@ -1437,7 +1450,7 @@ window.MXS = (() => {
       const all = ranked(lbData, lbTab), ic = lbTab === 'stars' ? STAR : lbTab === 'coins' ? COIN : '';
       const row = r => plate(r, { rank: r.rk, val: isLv ? 'Lv ' + (r.lv || 1) : ic + (r[lbTab] || 0) });
       const top = all.filter(r => r.rk <= TOP_N), me = all.find(r => r.me), meRaw = lbData.find(r => r.me);
-      list = top.length ? '<div class="lgrid">' + top.map(row).join('') + '</div>' : '<div class="empty">Be the first!</div>';
+      list = top.length ? '<div class="lgrid" style="grid-template-rows:repeat(' + Math.ceil(top.length / 2) + ',auto)">' + top.map(row).join('') + '</div>' : '<div class="empty">Be the first!</div>';
       if (meRaw && !top.some(r => r.me)) list += (top.length ? '<div class="lgap" aria-hidden="true">• • •</div>' : '') + '<div class="lme">' + row(me || meRaw) + '</div>';
       const unit = lbTab === 'stars' ? ' ★' : lbTab === 'coins' ? ' coins' : ' XP', key = isLv ? 'xp' : lbTab;
       if (me && me.rk === 1) goal = 'You are #1!';
