@@ -493,7 +493,8 @@ function seaList_(teacher, profile, mine) {
   return Object.keys(SEAS).filter(function (id) { return teacher || SEAS[id].level === lv; }).map(function (id) {
     const c = SEAS[id], s = mine[id] || cleanState_({}, c.islands.length);
     return { id: id, name: c.name, title: c.title, level: c.level || '', icon: c.icon || '?', color: c.color || '#3E8EDE', islands: c.islands,
-      stars: s.stars, unlocked: s.unlocked, q: s.q, first: s.first, coins: s.coins, acc: s.acc, best: s.bestCombo, extraQ: s.extraQ, extraF: s.extraF };
+      stars: s.stars, unlocked: s.unlocked, q: s.q, first: s.first, coins: s.coins, acc: s.acc, best: s.bestCombo, extraQ: s.extraQ, extraF: s.extraF,
+      seen: s.seen, rounds: s.rounds };   // seen + rounds: the page can open any sea at once from this copy
   });
 }
 
@@ -512,6 +513,9 @@ function isTeacher_() { return isTeacherEmail_(email_()); }
 function ss_() { return SpreadsheetApp.getActive(); }
 function sh_(name) { return ss_().getSheetByName(name); }
 function ensureSheets_() {
+  // checking every table on every call is slow: once it has passed, skip it for 6 hours (a new column in HEAD checks again at once)
+  const cache = CacheService.getScriptCache(), key = 'sheets_ok_' + Object.keys(HEAD).map(function (k) { return k + HEAD[k].length; }).join('_');
+  try { if (cache.get(key)) return; } catch (e) { }
   const ss = ss_();
   Object.keys(HEAD).forEach(function (name) {
     let sh = ss.getSheetByName(name);
@@ -525,6 +529,7 @@ function ensureSheets_() {
       sh.getRange(1, from, 1, head.length - from + 1).setValues([head.slice(from - 1)]).setFontWeight('bold').setBackground('#0F2438').setFontColor('#F6EBD0');
     }
   });
+  try { cache.put(key, '1', 21600); } catch (e) { }
 }
 function table_(name) { const sh = sh_(name); return { sh: sh, v: sh.getDataRange().getValues() }; }
 function findRow_(v, email, sea) {
@@ -680,7 +685,7 @@ function getMe(sea) {
   const profile = i > 0 ? profileFrom_(st.v[i]) : null;
   if (!profile && ONLY_ROSTER && !teacher) return { ok: false, error: 'roster', email: email, url: url };
   if (SEAS[sea] && profile && !teacher && levelOf_(profile.cls) !== SEAS[sea].level) return { ok: false, error: 'level', email: email, cls: profile.cls, url: url };
-  if (i > 0) st.sh.getRange(i + 1, 6).setValue(new Date());
+  if (i > 0 && Date.now() - ms_(st.v[i][5]) > 10 * 60000) st.sh.getRange(i + 1, 6).setValue(new Date());   // Last seen: at most every 10 minutes (a write is slow)
   const mine = progressOf_(table_('Progress').v, email);
   return {
     ok: true, email: email, teacher: teacher, profile: profile, classes: CLASSES,
@@ -914,7 +919,7 @@ function getTeacherData(sea) {
  * students: [{ email, cls, no, name, joined, lastSeen, xp, level }]
  * prog:     [[student, sea, unlocked "1100…", stars "3200…", updated ms]]
  * log:      [[time ms, student, sea, island (0-based), stars, 1st try, questions, seconds]]   (one row per finished round)
- * Read only; the page asks again every 30 s while it is open.
+ * getAnalytics("*") gives every level at once ({ levels, now, parts: [...] }). Read only; the page asks again every 30 s while it is open.
  */
 function getAnalytics(level) {
   if (!isTeacher_()) throw new Error('Teachers only.');
@@ -922,38 +927,42 @@ function getAnalytics(level) {
   const levels = [];
   Object.keys(SEAS).forEach(function (id) { if (levels.indexOf(SEAS[id].level) < 0) levels.push(SEAS[id].level); });
   levels.sort();
-  if (levels.indexOf(level) < 0) level = levels[0];
-  const ids = Object.keys(SEAS).filter(function (id) { return SEAS[id].level === level; }), seaK = {};
-  ids.forEach(function (id, k) { seaK[id] = k; });
-  const students = [], idx = {}, st = table_('Students').v;
-  for (let i = 1; i < st.length; i++) {
-    const e = String(st[i][0]).trim().toLowerCase();
-    if (!e || idx[e] !== undefined || isTeacherEmail_(e)) continue;
-    const p = profileFrom_(st[i]);
-    if (!p || levelOf_(p.cls) !== level) continue;
-    const lvi = levelInfo_(st[i][COL_XP]);
-    idx[e] = students.length;
-    students.push({ email: e, cls: p.cls, no: p.no, name: p.name, joined: ms_(st[i][4]), lastSeen: ms_(st[i][5]), xp: lvi.xp, level: lvi.level });
-  }
-  const prog = [], pr = table_('Progress').v;
-  for (let i = 1; i < pr.length; i++) {
-    const e = String(pr[i][0]).trim().toLowerCase(), k = seaK[String(pr[i][1])];
-    if (k === undefined || idx[e] === undefined) continue;
-    let s = null;
-    try { s = cleanState_(JSON.parse(pr[i][COL_STATE]), SEAS[ids[k]].islands.length); } catch (err) { continue; }
-    prog.push([idx[e], k, s.unlocked.map(function (u) { return u ? 1 : 0; }).join(''), s.stars.map(function (x) { return Math.max(0, Math.min(3, Number(x) || 0)); }).join(''), ms_(pr[i][COL_UPDATED])]);
-  }
-  const log = [], lg = table_('Log').v;
-  for (let i = 1; i < lg.length; i++) {
-    const e = String(lg[i][1]).trim().toLowerCase(), k = seaK[String(lg[i][5])];
-    if (k === undefined || idx[e] === undefined) continue;
-    log.push([ms_(lg[i][0]), idx[e], k, (Number(lg[i][6]) || 1) - 1, Number(lg[i][8]) || 0, Number(lg[i][9]) || 0, Number(lg[i][10]) || 0, Number(lg[i][14]) || 0]);
-  }
-  return {
-    level: level, levels: levels, now: Date.now(),
-    seas: ids.map(function (id) { return { id: id, name: SEAS[id].name, title: SEAS[id].title, islands: SEAS[id].islands }; }),
-    students: students, prog: prog, log: log
+  const st = table_('Students').v, pr = table_('Progress').v, lgSh = sh_('Log'), lgLast = lgSh.getLastRow();
+  const lg = lgLast >= 2 ? lgSh.getRange(2, 1, lgLast - 1, 15).getValues() : [];      // Time … Seconds (not the Skills / XP columns)
+  const part = function (lv) {
+    const ids = Object.keys(SEAS).filter(function (id) { return SEAS[id].level === lv; }), seaK = {};
+    ids.forEach(function (id, k) { seaK[id] = k; });
+    const students = [], idx = {};
+    for (let i = 1; i < st.length; i++) {
+      const e = String(st[i][0]).trim().toLowerCase();
+      if (!e || idx[e] !== undefined || isTeacherEmail_(e)) continue;
+      const p = profileFrom_(st[i]);
+      if (!p || levelOf_(p.cls) !== lv) continue;
+      const lvi = levelInfo_(st[i][COL_XP]);
+      idx[e] = students.length;
+      students.push({ email: e, cls: p.cls, no: p.no, name: p.name, joined: ms_(st[i][4]), lastSeen: ms_(st[i][5]), xp: lvi.xp, level: lvi.level });
+    }
+    const prog = [];
+    for (let i = 1; i < pr.length; i++) {
+      const e = String(pr[i][0]).trim().toLowerCase(), k = seaK[String(pr[i][1])];
+      if (k === undefined || idx[e] === undefined) continue;
+      let s = null;
+      try { s = cleanState_(JSON.parse(pr[i][COL_STATE]), SEAS[ids[k]].islands.length); } catch (err) { continue; }
+      prog.push([idx[e], k, s.unlocked.map(function (u) { return u ? 1 : 0; }).join(''), s.stars.map(function (x) { return Math.max(0, Math.min(3, Number(x) || 0)); }).join(''), ms_(pr[i][COL_UPDATED])]);
+    }
+    const log = [];
+    for (let i = 0; i < lg.length; i++) {
+      const e = String(lg[i][1]).trim().toLowerCase(), k = seaK[String(lg[i][5])];
+      if (k === undefined || idx[e] === undefined) continue;
+      log.push([ms_(lg[i][0]), idx[e], k, (Number(lg[i][6]) || 1) - 1, Number(lg[i][8]) || 0, Number(lg[i][9]) || 0, Number(lg[i][10]) || 0, Number(lg[i][14]) || 0]);
+    }
+    return { level: lv, seas: ids.map(function (id) { return { id: id, name: SEAS[id].name, title: SEAS[id].title, islands: SEAS[id].islands }; }), students: students, prog: prog, log: log };
   };
+  if (level === '*') return { levels: levels, now: Date.now(), parts: levels.map(part) };       // the Teacher page asks for every level at once
+  if (levels.indexOf(level) < 0) level = levels[0];
+  const one = part(level);
+  one.levels = levels; one.now = Date.now();
+  return one;
 }
 
 /**

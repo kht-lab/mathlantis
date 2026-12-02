@@ -1829,8 +1829,10 @@ window.MXS = (() => {
     const lv = myLevelTag(), key = 'xp|' + lv;
     if (!API || homeLvKey === key) return;
     homeLvKey = key; homeLv = null;
-    call('getLeaderboard', 'ALL', lv).then(r => { homeLv = ranked(r.rows || [], 'xp'); homeLv.all = r.rows || []; homeRefreshRight(); },
-      () => { homeLv = { error: 1 }; homeRefreshRight(); });
+    const ck = lbKeyOf('ALL', lv), old = lsGet(ck);
+    if (Array.isArray(old)) { homeLv = ranked(old, 'xp'); homeLv.all = old; }      // last known ranks at once
+    call('getLeaderboard', 'ALL', lv).then(r => { lsSet(ck, r.rows || []); homeLv = ranked(r.rows || [], 'xp'); homeLv.all = r.rows || []; homeRefreshRight(); },
+      () => { if (!homeLv) homeLv = { error: 1 }; homeRefreshRight(); });
   }
   function renderHome() {
     const L = seas(), pr = ME.profile || {}, LL = myLevel(), T = totals();
@@ -1970,14 +1972,14 @@ window.MXS = (() => {
   function openBoard() { renderBoard(); loadBoard(); }
   function loadBoard() {
     const key = lbScope + '|' + lbLevel;
-    lbKey = key; lbData = null; renderBoard();
+    lbKey = key; lbData = lsGet(lbKeyOf(lbScope, lbLevel)); renderBoard();
     if (!API) {   
       const t = lbScope === 'ALL' ? totals() : (seas().find(x => x.id === lbScope) || { total: 0, coins: 0 }), u = shopData().using;
       lbData = [{ cls: (ME.profile && ME.profile.cls) || 'You', no: 0, name: (ME.profile && ME.profile.name) || 'You', lv: myLevel().level, stars: lbScope === 'ALL' ? t.stars : t.total, coins: t.coins, sa: 0, ca: 0, a: u.avatar, f: u.frame, c: u.color, t: u.title, me: true }];
       renderBoard(); return;
     }
-    call('getLeaderboard', lbScope, lbLevel).then(r => { if (lbKey !== key) return; lbData = r.rows; if (screen === 'board') renderBoard(); },
-      () => { if (lbKey !== key) return; lbData = { error: 1 }; if (screen === 'board') renderBoard(); });
+    call('getLeaderboard', lbScope, lbLevel).then(r => { lsSet(lbKeyOf(lbScope, lbLevel), r.rows); if (lbKey !== key) return; lbData = r.rows; if (screen === 'board') renderBoard(); },
+      () => { if (lbKey !== key || Array.isArray(lbData)) return; lbData = { error: 1 }; if (screen === 'board') renderBoard(); });
   }
   
   function ranked(rows, key) {
@@ -2169,29 +2171,54 @@ window.MXS = (() => {
   };
   const tpPill = f => '<span class="tp-pill ' + f.cls + '">' + TP_ICON[f.cls] + f.tag + '</span>';
 
+  /* every level comes in one call; the last copy is kept on this iPad so the page opens at once next time */
+  const tpKey = () => 'mx-tp:' + String((ME && ME.email) || '').toLowerCase();
+  function tpApply(d, at) {
+    if (!d.parts && d.level) d = { levels: d.levels, now: d.now, parts: [d] };   // an older back end answers one level at a time
+    TP.levels = d.levels || [];
+    (d.parts || []).forEach(p => { p.now = d.now; TP.data[p.level] = p; TP.at[p.level] = at; });
+    if (!TP.lv || !TP.data[TP.lv]) {                      // start on the level played most recently
+      let best = '', t = -1;
+      (d.parts || []).forEach(p => p.log.forEach(r => { if (r[0] > t) { t = r[0]; best = p.level; } }));
+      TP.lv = best || TP.levels[0] || '';
+    }
+  }
   function tpLoad(lv, quiet) {
     if (!API) { TP.err = 'The teacher page needs the internet.'; renderTeach(); return; }
     if (TP.busy) return;
     TP.busy = true;
     if (!quiet) renderTeach();
-    call('getAnalytics', lv || '').then(d => {
+    call('getAnalytics', '*').then(d => {
       TP.busy = false; TP.err = '';
-      TP.levels = d.levels || []; TP.data[d.level] = d; TP.at[d.level] = Date.now();
-      if (!TP.lv || TP.lv === lv || !lv) TP.lv = d.level;
+      const at = Date.now();
+      tpApply(d, at);
+      try { const j = JSON.stringify({ at, d }); if (j.length < 2500000) localStorage.setItem(tpKey(), j); else localStorage.removeItem(tpKey()); } catch (e) { }
       if (screen === 'teach') renderTeach();
-    }, e => { TP.busy = false; TP.err = (e && e.message) || 'Could not load.'; if (screen === 'teach') renderTeach(); });
+    }, e => { TP.busy = false; if (!TP.data[TP.lv]) TP.err = (e && e.message) || 'Could not load.'; if (screen === 'teach') renderTeach(); });
+  }
+  /* teachers: get the Teacher page numbers ready in the background (at most every 5 minutes) */
+  function tpWarm() {
+    if (!API || TP.busy || screen === 'teach') return;
+    const c = lsGet(tpKey());
+    if (c && Date.now() - (c.at || 0) < 5 * 6e4) return;
+    tpLoad('', true);
+  }
+  function tpLoadOne(lv) {                                // only with an older back end (no "every level" answer)
+    TP.busy = true; renderTeach();
+    call('getAnalytics', lv).then(d => { TP.busy = false; tpApply(d, Date.now()); if (screen === 'teach') renderTeach(); }, () => { TP.busy = false; if (screen === 'teach') renderTeach(); });
   }
   function tpTick() {
     clearInterval(TP.timer);
     TP.timer = setInterval(() => {
       if (screen !== 'teach') { clearInterval(TP.timer); TP.timer = 0; return; }
-      if (TP.page === 'progress' && !document.hidden && TP.lv) tpLoad(TP.lv, true);
+      if (TP.page === 'progress' && !document.hidden) tpLoad('', true);
     }, 30000);
   }
 
   function renderTeach() {
     if (!ME || !ME.teacher) { show('set'); return; }
     if (!TP.timer) tpTick();
+    if (!TP.levels.length && !TP.busy) { const c = lsGet(tpKey()); if (c && c.d && c.d.parts) { tpApply(c.d, c.at || 0); tpLoad('', true); } }   // last copy first, then the new one
     const R = $('#mxTeach'), D = TP.data[TP.lv];
     const keep = { main: R.querySelector('.tp-main') ? R.querySelector('.tp-main').scrollTop : 0, rep: R.querySelector('.tp-rep .tp-rb') ? R.querySelector('.tp-rep .tp-rb').scrollTop : 0 };
     const seg = '<div class="tp-seg" role="tablist">' + ['unlock', 'progress'].map(p => '<button role="tab" data-p="' + p + '" aria-selected="' + (TP.page === p) + '"' + (TP.page === p ? ' class="on"' : '') + '>' + (p === 'unlock' ? 'Unlock' : 'Progress') + '</button>').join('') + '</div>';
@@ -2214,7 +2241,7 @@ window.MXS = (() => {
     const main = $('.tp-main', R); main.scrollTop = keep.main;
     const rb = $('.tp-rep .tp-rb', R); if (rb) rb.scrollTop = keep.rep;
     tpWire(R, D);
-    if (!D && !TP.busy && !TP.err) tpLoad(TP.lv, true);   // first visit to this level
+    if (!D && !TP.busy && !TP.err) tpLoad('', true);   // nothing yet: ask the back end
   }
 
   /* ---------- Unlock: pick an island, then tick students ---------- */
@@ -2451,10 +2478,10 @@ window.MXS = (() => {
   /* ---------- taps ---------- */
   function tpWire(R, D) {
     $('.tp-back', R).addEventListener('click', () => { TP.rep = null; show('set'); });
-    $$('.tp-seg button', R).forEach(b => b.addEventListener('click', () => { if (TP.page === b.dataset.p) return; TP.page = b.dataset.p; TP.rep = null; renderTeach(); $('.tp-main', R).scrollTop = 0; if (TP.page === 'progress' && TP.lv) tpLoad(TP.lv, true); }));
+    $$('.tp-seg button', R).forEach(b => b.addEventListener('click', () => { if (TP.page === b.dataset.p) return; TP.page = b.dataset.p; TP.rep = null; renderTeach(); $('.tp-main', R).scrollTop = 0; if (TP.page === 'progress') tpLoad('', true); }));
     const ref = $('.tp-ref', R); if (ref) ref.addEventListener('click', () => tpLoad(TP.lv, true));
     const rt = $('.tp-retry', R); if (rt) rt.addEventListener('click', () => tpLoad(TP.lv));
-    $$('.tp-lv', R).forEach(b => b.addEventListener('click', () => { const l = b.dataset.lv; if (l === TP.lv) return; TP.lv = l; TP.rep = null; if (!TP.data[l]) tpLoad(l); else { renderTeach(); tpLoad(l, true); } }));
+    $$('.tp-lv', R).forEach(b => b.addEventListener('click', () => { const l = b.dataset.lv; if (l === TP.lv) return; TP.lv = l; TP.rep = null; renderTeach(); $('.tp-main', R).scrollTop = 0; if (!TP.data[l] && !TP.busy) tpLoadOne(l); }));
     $$('.tp-ch', R).forEach(b => b.addEventListener('click', () => { TP.sea[TP.lv] = b.dataset.k === 'all' ? 'all' : +b.dataset.k; TP.rep = null; renderTeach(); }));
     $$('.tp-cr', R).forEach(b => b.addEventListener('click', () => { TP.sea[TP.lv] = +b.dataset.k; renderTeach(); $('.tp-main', R).scrollTop = 0; }));
     if (!D) return;
@@ -2527,7 +2554,7 @@ window.MXS = (() => {
     setTimeout(() => {
       clearInterval(BT.bt); BT.p = 100; setBar();
       setTimeout(() => { bootStop(); b.hidden = true; then(); }, 380);
-    }, Math.max(0, BOOT_MIN - (Date.now() - BT.t0)));
+    }, Math.max(0, (bootSeen() ? 0 : BOOT_MIN) - (Date.now() - BT.t0)));
   }
   $('#mxBoot').addEventListener('click', e => {      
     if ($('#mxBoot').dataset.err || e.target.closest('button,a')) return;
@@ -2585,25 +2612,79 @@ window.MXS = (() => {
     const go = $('#mxModal [data-a="go"]'); if (go) go.id = 'mxRegGo';
   }
    
+  /* ---------- quick start: show the last known data at once, then bring it up to date in the background ---------- */
+  const lsGet = k => { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } };
+  const lsSet = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } };
+  const meKey = () => 'mx-me:' + String(BOOT.email || '').toLowerCase() + ':' + (OPTS.sea || '');
+  const lbKeyOf = (scope, lv) => 'mx-lb:' + String(BOOT.email || '').toLowerCase() + ':' + scope + ':' + (lv || '');
+  /* the story screen with the 2-second minimum only shows once each time the app is opened */
+  function bootSeen() { try { return sessionStorage.getItem('mx-booted') === '1'; } catch (e) { return false; } }
+  function bootMark() { try { sessionStorage.setItem('mx-booted', '1'); } catch (e) { } }
   function start(opts) {
     OPTS = opts || {};
     applyPrefs();
-    bootLoading();
-    const ready = () => { if (!ME.profile) ME.profile = { cls: '', no: '', name: ME.teacher ? ((window.MX_APP && MX_APP.googleName && MX_APP.googleName()) || 'Teacher') : '' }; paint(); if (OPTS.onReady) OPTS.onReady(ME); };
-    if (!API) {   
+    const ready = () => { bootMark(); if (ME && ME.teacher && !OPTS.sea) setTimeout(tpWarm, 4000); if (APP && APP.prefetch) setTimeout(() => APP.prefetch((ME && ME.seas || []).map(x => x.id)), 2500); if (!ME.profile) ME.profile = { cls: '', no: '', name: ME.teacher ? ((window.MX_APP && MX_APP.googleName && MX_APP.googleName()) || 'Teacher') : '' }; paint(); if (OPTS.onReady) OPTS.onReady(ME); };
+    if (!API) {
+      bootLoading();
       ME = { ok: true, email: 'local', teacher: true, profile: { cls: '', no: '', name: 'Preview' }, classes: [], seas: [], url: '', teacherUrl: '', state: null };
       bootFinish(ready); return;
     }
+    const old = BOOT.email ? lsGet(meKey()) : null;
+    const oldJson = old ? JSON.stringify(Object.assign({}, old, { __t: 0 })) : '';
+    const quick = old && old.ok && (old.profile || old.teacher) && Date.now() - (old.__t || 0) < 21 * 864e5;
+    if (quick) {                                      // known player: straight in, no waiting for the back end
+      ME = old; $('#mxBoot').hidden = true; bootStop(); ready();
+    } else bootLoading();
     call('getMe', OPTS.sea || '').then(me => {
-      if (!me || !me.ok) { ME = me || null; bootError(me && me.error, me && me.email); return; }
+      if (!me || !me.ok) { ME = me || null; try { localStorage.removeItem(meKey()); } catch (e) { } bootError(me && me.error, me && me.email); return; }
+      lsSet(meKey(), Object.assign({}, me, { __t: Date.now() }));
+      seedSeas(me);
+      if (quick) { if (JSON.stringify(Object.assign({}, me, { __t: 0 })) !== oldJson) fresh(me); return; }
       ME = me;
       if (!me.profile && !me.teacher) {
-        if (OPTS.sea) { bootError('register'); return; }      
+        if (OPTS.sea) { bootError('register'); return; }
         bootFinish(() => openRegister(ready));
         return;
       }
       bootFinish(ready);
-    }, () => bootError('network'));
+    }, () => { if (!quick) bootError('network'); });
+  }
+  /* every sea's numbers come with getMe: keep a copy for each sea, so the first visit to a sea opens at once too */
+  function seedSeas(me) {
+    if (!me || !me.ok || !Array.isArray(me.seas)) return;
+    const t = Date.now(), who = String(BOOT.email || '').toLowerCase();
+    me.seas.forEach(x => {
+      if (x.id === OPTS.sea || !Array.isArray(x.unlocked)) return;
+      const k = 'mx-me:' + who + ':' + x.id, had = lsGet(k);
+      if (had && had.__t > t - 60000) return;
+      lsSet(k, Object.assign({}, me, { __t: t, state: { unlocked: x.unlocked, seen: x.seen || [], stars: x.stars, q: x.q, first: x.first, rounds: x.rounds || [], coins: x.coins, acc: x.acc, bestCombo: x.best, extraQ: x.extraQ, extraF: x.extraF } }));
+    });
+  }
+  /* leaving the page (Map ↔ Home): keep what this page knows now, so the next page starts from the newest numbers */
+  function keepNow() {
+    if (!API || !ME || !ME.ok || !BOOT.email) return;
+    try {
+      const t = Date.now(), list = seas(), who = String(BOOT.email).toLowerCase();
+      const now = Object.assign({}, ME, { seas: list, __t: t });
+      if (OPTS.sea && OPTS.getLocal) {
+        const L = OPTS.getLocal();
+        now.state = Object.assign({}, ME.state || {}, { unlocked: L.unlocked, stars: L.stars, q: L.q, first: L.first, coins: L.coins, acc: L.acc, bestCombo: L.best, extraQ: L.extraQ, extraF: L.extraF });
+        const hk = 'mx-me:' + who + ':', home = lsGet(hk);
+        if (home && home.ok) lsSet(hk, Object.assign({}, home, { seas: list, level: ME.level, shop: ME.shop, __t: t }));
+      }
+      lsSet(meKey(), now);
+    } catch (e) { }
+  }
+  window.addEventListener('pagehide', keepNow);
+  document.addEventListener('visibilitychange', () => { if (document.hidden) keepNow(); });
+  /* newer numbers arrived after the page was already showing the old ones */
+  function fresh(me) {
+    const prev = ME;
+    ME = me;
+    if (!ME.profile) ME.profile = prev && prev.profile && !me.teacher ? prev.profile : { cls: '', no: '', name: ME.teacher ? ((window.MX_APP && MX_APP.googleName && MX_APP.googleName()) || 'Teacher') : '' };
+    paint();
+    if (OPTS.onFresh) { try { OPTS.onFresh(me); } catch (e) { } }
+    if (screen === 'home') renderHome(); else if (screen === 'me') renderMe(); else if (screen === 'set') renderSet();
   }
 
   return {

@@ -127,6 +127,7 @@
   function signOut() {
     clearPass();
     try { localStorage.removeItem(LAST_KEY); } catch (e) { }
+    try { Object.keys(localStorage).filter(k => /^mx-(me|lb|tp):/.test(k)).forEach(k => localStorage.removeItem(k)); } catch (e) { }   // copies of this player's numbers
     try { if (window.google && google.accounts && google.accounts.id) google.accounts.id.disableAutoSelect(); } catch (e) { }
     location.href = base;
   }
@@ -137,6 +138,13 @@
     return s && C.SEAS[s] ? s : '';
   }
   const lastSea = () => { let l = ''; try { l = localStorage.getItem(LAST_KEY) || ''; } catch (e) { } return C.SEAS[l] ? l : ''; };
+  /* quietly load the pages this player can open next, so tapping Map / Home opens from the browser cache */
+  let prefetched = false;
+  function prefetch(ids) {
+    if (prefetched) return; prefetched = true;
+    const files = ['seas/harbour.html'].concat((ids || []).map(id => C.SEAS[id]).filter(Boolean));
+    files.forEach((f, k) => setTimeout(() => { fetch(f).catch(() => { }); }, k * 300));
+  }
   const getText = url => fetch(url).then(r => { if (!r.ok) throw new Error(url + ' ' + r.status); return r.text(); });
   async function start() {
     const sea = pickSea();
@@ -151,7 +159,7 @@
     }
     const p = getPass(), island = sea && sea === qs.get('sea') && /^\d{1,2}$/.test(qs.get('island') || '') ? Number(qs.get('island')) : 0;
     window.MX_BOOT = { url: '', email: p ? p.email : '', pass: '', sea, page: sea ? 'sea' : 'harbour', island };
-    window.MX_APP = { api, seaUrl, harbourUrl, signIn, signOut, lastSea, googleName: () => (getPass() || {}).name || '', teacherUrl: C.TEACHER_URL || '' };
+    window.MX_APP = { api, seaUrl, harbourUrl, signIn, signOut, lastSea, prefetch, googleName: () => (getPass() || {}).name || '', teacherUrl: C.TEACHER_URL || '' };
     if (sea) { try { localStorage.setItem(LAST_KEY, sea); } catch (e) { } }
     mount(shell, page);
     if (!sea) homeHint();                           // only at the Harbour, never over a question

@@ -2791,6 +2791,7 @@ html.calm .vwater,html.calm .vamb{display:none}
       openMap: ready,
       startIsland: i => { if (S.unlocked[i]) startLevel(i); else { ready(); openUnlock(i); } },
       unlockAll,
+      onFresh: me => { if (!me.state) return; const was = JSON.stringify([S.unlocked, S.stars, S.coins]); mergeState(me.state); if (JSON.stringify([S.unlocked, S.stars, S.coins]) === was) return; save(); if (!$('#mapScreen').hidden) renderMap(); },
       onReady: me => {
         P.email = me.email; P.teacher = !!me.teacher; P.teacherUrl = me.teacherUrl || ''; P.profile = me.profile; P.url = me.url || '';
         load();                                       
