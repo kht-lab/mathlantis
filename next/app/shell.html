@@ -553,7 +553,7 @@ button.mxu-pill{cursor:pointer}
 
 /* ---- name plates (shop items): keep the live plate, tidy for the new layout ---- */
 .mxu .mx-lbrow{margin:0}
-.mxu .lgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(5,auto);grid-auto-flow:column;gap:12px 18px}
+.mxu .lgrid{display:grid;grid-template-columns:minmax(0,1fr);grid-auto-flow:row;gap:10px}
 .mx-port .mxu .lgrid{grid-template-columns:1fr;grid-template-rows:none;grid-auto-flow:row;gap:8px}
 .mxu .lgap{text-align:center;font-weight:900;letter-spacing:6px;color:var(--muted)}
 .mxu .lme{padding:8px;border-radius:20px;background:rgba(244,182,63,.14);box-shadow:inset 0 0 0 3px var(--gold)}
@@ -1475,7 +1475,7 @@ window.MXS = (() => {
       const all = ranked(lbData, lbTab), ic = lbTab === 'stars' ? STAR : lbTab === 'coins' ? COIN : '';
       const row = r => plate(r, { rank: r.rk, val: isLv ? (r.xp || 0).toLocaleString('en') + ' XP' : ic + (r[lbTab] || 0) });
       const top = all.filter(r => r.rk <= TOP_N), me = all.find(r => r.me), meRaw = lbData.find(r => r.me);
-      list = top.length ? '<div class="lgrid" style="grid-template-rows:repeat(' + Math.ceil(top.length / 2) + ',auto)">' + top.map(row).join('') + '</div>' : '<div class="empty">Be the first!</div>';
+      list = top.length ? '<div class="lgrid">' + top.map(row).join('') + '</div>' : '<div class="empty">Be the first!</div>';
       if (meRaw && !top.some(r => r.me)) list += (top.length ? '<div class="lgap" aria-hidden="true">• • •</div>' : '') + '<div class="lme">' + row(me || meRaw) + '</div>';
       const unit = lbTab === 'stars' ? ' ★' : lbTab === 'coins' ? ' coins' : ' XP', key = isLv ? 'xp' : lbTab;
       if (me && me.rk === 1) goal = 'You are #1!';
