@@ -423,6 +423,7 @@ html.mx-port body.tabs,html.mx-land body.tabs{padding-bottom:calc(var(--nvh) + v
 .mxu .btn,.mxu-pop .btn{display:flex;align-items:center;justify-content:center;gap:10px;height:64px;padding:0 22px;border:3px solid var(--ink);border-radius:16px;background:var(--gold);box-shadow:0 5px 0 var(--ink);font:900 22px "Nunito",sans-serif;color:var(--ink);text-decoration:none;cursor:pointer}
 .mxu .btn.cream,.mxu-pop .btn.cream{background:var(--cream-2)}
 .mxu .btn.play{height:72px;font-size:30px;letter-spacing:4px;font-style:italic}
+.mxu #mxPlay{width:364px;align-self:center}
 .mxu .btn.sm,.mxu-pop .btn.sm{height:56px;font-size:17px;padding:0 16px;border-radius:14px;box-shadow:0 4px 0 var(--ink)}
 .mxu .btn.dim{background:var(--cream-3);color:var(--muted-ink)}
 .mxu .btn svg,.mxu-pop .btn svg{width:28px;height:28px;flex:none}
@@ -468,7 +469,7 @@ button.mxu-pill{cursor:pointer}
 .mxu .band h1{margin:0;font:900 26px "Cinzel",Georgia,serif;line-height:1.05;color:var(--cream)}
 .mxu .band .end{margin-left:auto;display:flex;align-items:center;gap:12px}
 .mxu .page{flex:1;min-height:0;display:grid;gap:22px;padding:20px 24px 22px}
-.mx-port .mxu .page{grid-template-columns:1fr !important;align-content:start}
+.mx-port .mxu .page{grid-template-columns:1fr !important;align-content:start !important}
 .mxu .seg{display:flex;gap:4px;padding:4px;border:3px solid var(--ink);border-radius:18px;background:var(--ink)}
 .mxu .seg button{display:flex;align-items:center;justify-content:center;gap:8px;min-height:56px;padding:0 16px;border:0;border-radius:13px;background:transparent;font:900 17px "Nunito",sans-serif;color:var(--cream);cursor:pointer}
 .mxu .seg button.on{background:var(--gold);color:var(--ink)}
@@ -550,6 +551,21 @@ button.mxu-pill{cursor:pointer}
 .mx-port .mxu .hello{height:150px}
 .mx-port .mxu .hello .gator{width:150px;height:150px}
 .mx-port .mxu .bubble{margin-bottom:40px}
+/* standing iPad home: Finn + bubble in one row, a big sea card and PLAY, then stats and top voyagers */
+.mx-port .mxu .home{align-content:space-evenly !important;gap:14px}
+.mx-port .mxu .hello{height:150px;gap:14px}
+.mx-port .mxu .hello .bubble{flex:1;font-size:23px;padding:14px 20px}
+.mx-port .mxu .h-sec{text-align:center;margin-top:4px}
+.mx-port .mxu .carousel{height:300px}
+.mx-port .mxu .seacard{width:500px}
+.mx-port .mxu .seacard .top{padding:14px 18px 6px;gap:14px}
+.mx-port .mxu .seacard .topic{font-size:20px}
+.mx-port .mxu .seacard .nm{font-size:22px !important}
+.mx-port .mxu .seacard .next{margin:8px 18px 0;padding:10px 12px}
+.mx-port .mxu .seacard .next b{font-size:19px}
+.mx-port .mxu .seacard .bar{margin:12px 18px 0}
+.mx-port .mxu #mxPlay{width:500px;align-self:center;height:80px;font-size:32px}
+.mx-port .mxu .voy .empty{min-height:70px !important}
 
 /* ---- name plates (shop items): keep the live plate, tidy for the new layout ---- */
 .mxu .mx-lbrow{margin:0}
@@ -1656,7 +1672,7 @@ window.MXS = (() => {
         '<div class="hello">' + gator('look') + '<div class="bubble">' + hello(homeIdx) + '</div></div>' +
         '<h2 class="h-sec">Continue your voyage</h2>' +
         '<div class="carousel" id="mxCar">' + card + (L.length > 1 ? '<button class="icon l" data-d="-1" aria-label="Previous sea">' + ARROW('l') + '</button><button class="icon r" data-d="1" aria-label="Next sea">' + ARROW('r') + '</button>' : '') + '</div>' +
-        (x ? '<button class="btn play" id="mxPlay" style="width:364px;align-self:center">PLAY ›<i class="shine" aria-hidden="true"></i></button>' : '') +
+        (x ? '<button class="btn play" id="mxPlay">PLAY ›<i class="shine" aria-hidden="true"></i></button>' : '') +
       '</section>' +
       '<section id="mxHomeR" style="display:flex;flex-direction:column;gap:14px;min-width:0">' + homeRight() + '</section></main>';
     function homeRight() {
@@ -1693,7 +1709,7 @@ window.MXS = (() => {
   /* F: the voyage cards follow the finger and settle with a spring; side cards are smaller, tilted, with depth */
   function homeCarousel(L, hello, onPick) {
     const car = $('#mxCar'); if (!car || !L.length) return;
-    const cards = $$('.seacard', car), n = L.length, GAP = 300;
+    const cards = $$('.seacard', car), n = L.length, GAP = cards[0] && cards[0].offsetWidth > 380 ? Math.round(cards[0].offsetWidth * .84) : 300;
     if (HC && HC.stop) HC.stop();
     HC = { p: homeIdx, stop: null, drag: null, k: homeIdx };
     const render = () => {
@@ -1855,11 +1871,11 @@ window.MXS = (() => {
       const pct = x.max ? Math.round(x.total / x.max * 100) : 0, ni = x.islands.findIndex((_, k) => x.unlocked[k] && !x.stars[k]);
       const rows = Math.ceil(x.islands.length / 2);
       sec = '<div class="card" style="display:flex;align-items:center;gap:12px;padding:10px 12px">' +
-        '<button class="icon" data-d="-1" aria-label="Previous sea"' + (meIdx > 0 ? '' : ' style="visibility:hidden"') + '>' + ARROW('l') + '</button>' +
+        '<button class="icon" data-d="-1" aria-label="Previous sea"' + (L.length < 2 ? ' style="display:none"' : meIdx > 0 ? '' : ' style="visibility:hidden"') + '>' + ARROW('l') + '</button>' +
         '<span class="emb" style="width:46px;height:46px">' + emblem(x.icon || '?', x.color) + '</span>' +
         '<div style="flex:1;min-width:0"><b class="cz" style="display:block;font-size:22px;line-height:1.1">' + esc(x.name) + '</b>' +
         '<div style="display:flex;align-items:center;gap:10px;margin-top:6px"><div class="bar" style="flex:1"><i style="width:' + pct + '%"></i></div><b style="font-size:16px;white-space:nowrap">★ ' + x.total + ' / ' + x.max + '</b></div></div>' +
-        '<button class="icon" data-d="1" aria-label="Next sea"' + (meIdx < L.length - 1 ? '' : ' style="visibility:hidden"') + '>' + ARROW('r') + '</button></div>' +
+        '<button class="icon" data-d="1" aria-label="Next sea"' + (L.length < 2 ? ' style="display:none"' : meIdx < L.length - 1 ? '' : ' style="visibility:hidden"') + '>' + ARROW('r') + '</button></div>' +
         '<div class="igrid" style="grid-template-rows:repeat(' + rows + ',auto)">' + x.islands.map((nm, i) => {
           if (!x.unlocked[i]) return '<div class="irow lock"><span class="no">' + (i + 1) + '</span><span class="nm">' + esc(nm) + '</span><span class="lk">' + ICON.lock + '</span></div>';
           const right = i === ni ? '<span class="chip" style="background:#F4B63F;min-height:30px;font-size:14px">Next</span>' : '<span class="stz">' + [0, 1, 2].map(k => smallStar(k < x.stars[i])).join('') + '</span>';
