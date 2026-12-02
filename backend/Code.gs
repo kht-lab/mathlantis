@@ -255,7 +255,27 @@ function login_(token) {
   if (t.aud !== CLIENT_ID || !issOk || !verified || !(Number(t.exp) * 1000 > Date.now()) || !email) throw new Error('Sign-in failed. Please try again.');
   const school = t.hd === SCHOOL_DOMAIN && email.slice(-(SCHOOL_DOMAIN.length + 1)) === '@' + SCHOOL_DOMAIN;
   if (!school && !isTeacherEmail_(email)) throw new Error('Please use your school Google account.');
-  return { pass: makePass_(email, APP_PASS_DAYS * 24), email: email, days: APP_PASS_DAYS };
+  const gname = cleanName_(t.name);
+  if (gname) { try { useGoogleName_(email, gname); } catch (e) { } }   // never stop a sign-in because of this
+  return { pass: makePass_(email, APP_PASS_DAYS * 24), email: email, days: APP_PASS_DAYS, name: gname };
+}
+/** A name with no extra spaces, at most 40 letters. */
+function cleanName_(n) {
+  return String(n || '').replace(/\s+/g, ' ').trim().slice(0, 40);
+}
+/**
+ * 學生個名用 Google 帳戶嘅名（學校已經改好）：每次登入都寫返落 Students 表 D 欄。
+ * 未登記嘅學生，個名會留喺 cache，登記嗰陣用。
+ */
+function useGoogleName_(email, name) {
+  try { CacheService.getScriptCache().put('gn_' + email, name, 21600); } catch (e) { }
+  const st = table_('Students'), i = findRow_(st.v, email);
+  if (i > 0 && String(st.v[i][3]) !== name) {
+    withLock_(function () {
+      const again = table_('Students'), j = findRow_(again.v, email);
+      if (j > 0) again.sh.getRange(j + 1, 4).setValue(safeCell_(name));
+    });
+  }
 }
 /** Text a student typed must never start a formula in the sheet. */
 function safeCell_(s) {
@@ -677,10 +697,12 @@ function register(p) {
   if (!email) throw new Error('Please sign in with your school Google account.');
   const cls = String(p && p.cls || '').trim().toUpperCase();
   const no = Math.round(Number(p && p.no));
-  const name = String(p && p.name || '').replace(/\s+/g, ' ').trim().slice(0, 40);
+  let name = '';
+  try { name = cleanName_(CacheService.getScriptCache().get('gn_' + email)); } catch (e) { }
+  if (!name) name = cleanName_(p && p.name);                 // old page: the student typed it
   if (CLASSES.indexOf(cls) < 0) throw new Error('Choose your class.');
   if (!(no >= 1 && no <= 45)) throw new Error('Choose your class number.');
-  if (name.length < 2) throw new Error('Type your full name.');
+  if (name.length < 2) throw new Error('Please sign in again.');
   return withLock_(function () {
     const st = table_('Students'), i = findRow_(st.v, email);
     if (i > 0) {

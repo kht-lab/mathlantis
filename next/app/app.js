@@ -10,7 +10,8 @@
 (() => {
   'use strict';
   const C = window.MX_CONFIG || {};
-  const PASS_KEY = 'mathlantis-pass', LAST_KEY = 'mathlantis-last-sea', HINT_KEY = 'mathlantis-hint-home';
+  const PASS_KEY = 'mathlantis-pass-2',   // v2: also keeps the Google name (everyone signs in once more)
+        LAST_KEY = 'mathlantis-last-sea', HINT_KEY = 'mathlantis-hint-home';
   const qs = new URLSearchParams(location.search);
   const base = location.pathname.replace(/[^/]*$/, '');           // e.g. /mathlantis/
   const $ = s => document.querySelector(s);
@@ -42,9 +43,9 @@
     } catch (e) { }
     return null;
   }
-  function setPass(pass, email) {
+  function setPass(pass, email, name) {
     const exp = Number(String(pass).split('|')[1]) || 0;
-    try { localStorage.setItem(PASS_KEY, JSON.stringify({ pass, email, exp })); } catch (e) { }
+    try { localStorage.setItem(PASS_KEY, JSON.stringify({ pass, email, exp, name: String(name || '').slice(0, 60) })); } catch (e) { }
   }
   const clearPass = () => { try { localStorage.removeItem(PASS_KEY); } catch (e) { } };
 
@@ -112,7 +113,7 @@
   function onCredential(resp) {
     signMsg('Signing in…');
     post({ fn: 'login', token: resp && resp.credential }, 2).then(d => {
-      setPass(d.pass, d.email);
+      setPass(d.pass, d.email, d.name);
       if (!ready) { location.reload(); return; }   // first sign-in (or the pass ran out while opening): start again
       $('#mxSignin').hidden = true;                 // ran out in the middle: just carry on, saving will try again
       signMsg('');
@@ -145,7 +146,7 @@
     }
     const p = getPass(), island = sea && sea === qs.get('sea') && /^\d{1,2}$/.test(qs.get('island') || '') ? Number(qs.get('island')) : 0;
     window.MX_BOOT = { url: '', email: p ? p.email : '', pass: '', sea, page: sea ? 'sea' : 'harbour', island };
-    window.MX_APP = { api, seaUrl, harbourUrl, signIn, signOut, lastSea, teacherUrl: C.TEACHER_URL || '' };
+    window.MX_APP = { api, seaUrl, harbourUrl, signIn, signOut, lastSea, googleName: () => (getPass() || {}).name || '', teacherUrl: C.TEACHER_URL || '' };
     if (sea) { try { localStorage.setItem(LAST_KEY, sea); } catch (e) { } }
     mount(shell, page);
     if (!sea) homeHint();                           // only at the Harbour, never over a question

@@ -446,26 +446,17 @@ html.mx-finn .pond{height:132px}
 .vsec.on{background:var(--cream);color:var(--ol);border-color:var(--ol);box-shadow:0 4px 0 var(--ol)}
 .vstars{flex:none;display:flex;align-items:center;gap:6px;font-weight:900;font-size:22px;color:var(--gold);white-space:nowrap}
 .vstars svg{width:24px;height:24px}
-.vsea{position:relative;flex:1;min-height:0;overflow:hidden;touch-action:none;background:#123A63 var(--mx-sea,none) center/520px auto repeat}
+.vsea{position:relative;flex:1;min-height:0;overflow:hidden;background:#123A63 var(--mx-sea,none) center/520px auto repeat}
 .vsea::after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 70px rgba(6,17,28,.55)}
-#mapSvg.vsvg{position:absolute;inset:0;display:block;width:100%;height:100%;max-width:none;margin:0;border:0;border-radius:0;box-shadow:none;background:none;overflow:hidden}
-.vsea.drag .isl{pointer-events:none}
-.varrow{position:absolute;z-index:3;width:64px;height:64px;border-radius:18px;display:grid;place-items:center;padding:0;background:var(--cream);color:var(--ol);border:3px solid var(--ol);box-shadow:0 5px 0 var(--ol)}
-.varrow:active{transform:translateY(4px);box-shadow:0 1px 0 var(--ol)}
-.varrow svg{width:30px;height:30px}
-.varrow[hidden]{display:none}
-.mx-land .varrow.prev{left:18px;top:calc(50% - 70px)}
-.mx-land .varrow.next{right:18px;top:calc(50% - 70px)}
-.mx-port .varrow.prev{right:18px;bottom:130px}
-.mx-port .varrow.next{right:18px;top:18px}
+#mapSvg.vsvg{position:static;display:block;flex:none;max-width:none;max-height:none;margin:0;border:0;border-radius:0;box-shadow:none;background:none;overflow:hidden}
 .vdots{position:absolute;z-index:3;left:50%;bottom:16px;transform:translateX(-50%);display:flex;align-items:center;gap:10px;padding:10px 18px;border-radius:22px;background:#13304C;border:3px solid var(--ol);box-shadow:0 5px 0 var(--ol);max-width:calc(100% - 24px)}
 .vdots .vlbl{font-weight:900;font-size:19px;color:#DCE8F3;white-space:nowrap;margin-right:6px}
 .vdots .vsep{width:3px;height:36px;border-radius:2px;background:#45637F;flex:none}
-.vdot{flex:none;width:56px;height:56px;border-radius:50%;padding:0;display:grid;place-items:center;font-weight:900;font-size:20px;border:3px solid var(--ol);background:#23415E;color:#9FB6CC}
-.vdot.open{background:#56D9A4;color:var(--ol)}
-.vdot.done{background:var(--gold);color:var(--ol)}
-.vdot.cur{background:var(--cream);color:var(--ol);box-shadow:0 0 0 4px var(--gold)}
-.vdot.lock{background:#1A3550;color:#6F8AA4;border-color:#0A1726}
+.vdot{flex:none;width:56px;height:56px;border-radius:50%;padding:0;display:grid;place-items:center;font-weight:900;font-size:20px;border:3px solid var(--ol)}
+.vdot.done{background:#3FC37A;color:#fff;text-shadow:0 2px 0 #1E7A49}
+.vdot.cur{background:var(--gold);color:var(--ol);box-shadow:0 0 0 4px #FFF3C4}
+.vdot.open{background:var(--cream);color:var(--ol)}
+.vdot.lock{background:#1A3550;color:#5E7A95;border-color:#0A1726}
 .vdot.foc{outline:3px solid #8EC5FF;outline-offset:3px}
 .vtop{display:flex;align-items:center;gap:14px;min-width:0}
 .mx-land .vtop{flex:0 1 auto;max-width:440px}
@@ -480,6 +471,11 @@ html.calm .startb .bnc,html.calm .isl.cur .hop,html.calm .bob{animation:none !im
 .mx-port .vdots.many{gap:6px;padding:8px 12px}
 .mx-port .vdots.many .vsep{width:0;margin:0 3px;background:none}
 .codebox.open .done{display:block;margin-top:6px;font-family:var(--round);font-size:24px;font-weight:900;letter-spacing:0;color:#F6EBD0;line-height:1.2}
+.vscroll{position:absolute;inset:0;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.vscroll::-webkit-scrollbar{display:none}
+.vscroll.x{overflow-x:auto;overflow-y:hidden;touch-action:pan-x}
+.vscroll.y{overflow-y:auto;overflow-x:hidden;touch-action:pan-y}
+.vchap{text-shadow:0 2px 0 var(--seaD,rgba(0,0,0,.25))}
 </style>
 </head>
 <body class="tabs">
@@ -493,9 +489,7 @@ html.calm .startb .bnc,html.calm .isl.cur .hop,html.calm .bob{animation:none !im
       <div class="vstars" id="vStars"></div>
     </div>
     <div class="vsea" id="vSea">
-      <svg id="mapSvg" class="vsvg" role="group" aria-label="Island map"></svg>
-      <button class="varrow prev" id="vPrev" aria-label="Back"></button>
-      <button class="varrow next" id="vNext" aria-label="More islands"></button>
+      <div class="vscroll" id="vScroll"><svg id="mapSvg" class="vsvg" role="group" aria-label="Island map"></svg></div>
       <div class="vdots" id="vDots"></div>
     </div>
   </section>
@@ -759,7 +753,7 @@ html.calm .startb .bnc,html.calm .isl.cur .hop,html.calm .bob{animation:none !im
    
   
   
-  /* 2.0 map: islands go across (iPad lying down) or upwards (iPad standing up); the camera shows a few at a time */
+  /* 2.0 map: islands go across (iPad lying down) or downwards (iPad standing up, boss at the bottom); the camera shows a few at a time */
   const VM = { land: true, K: 1.1, VW: 1000, VH: 600, worldW: 1000, worldH: 600, cam: 0, anim: 0, drag: null, foc: -1, on: false };
   const upOf = L => L.boss ? 222 : (LM_H[L.lm] || 70) + 68;
   const downOf = L => geo(Object.assign({}, L, { y: 0 })).bottom + 74;
@@ -783,11 +777,10 @@ html.calm .startb .bnc,html.calm .isl.cur .hop,html.calm .bob{animation:none !im
     } else {
       const cx = VM.VW / 2, A = Math.max(60, Math.min(150, cx - 130));
       let top = 30;
-      for (let i = LEVELS.length - 1; i >= 0; i--) {
-        const L = LEVELS[i];
+      LEVELS.forEach((L, i) => {
         L.x = Math.round(L.boss ? cx : cx + (i % 2 ? A : -A));
         top += upOf(L); L.y = Math.round(top); top += downOf(L) + 34;
-      }
+      });
       VM.worldW = VM.VW; VM.worldH = top + dotsH;
     }
   }
@@ -946,6 +939,7 @@ html.calm .startb .bnc,html.calm .isl.cur .hop,html.calm .bob{animation:none !im
     });
     renderBar(ci);
     VM.foc = -1;
+    sizeWorld();
     setCam(VM.on ? clampCam(VM.cam) : camFor(reach));
     paintTop();
   }
@@ -959,7 +953,9 @@ html.calm .startb .bnc,html.calm .isl.cur .hop,html.calm .bob{animation:none !im
     const t = String(SEA.title || ''), m = t.match(/^(\d[A-Z])\s*Ch\s*(\d+)\s*[·•-]?\s*(.*)$/i);
     const chap = $('#vChap');
     chap.innerHTML = m ? '<small>' + esc(m[1]) + '</small><b>Ch ' + esc(m[2]) + '</b>' : '<b>' + esc(SEA.icon || '') + '</b>';
-    chap.style.setProperty('--seaC', SEA.color || '#3E8EDE');
+    const bc = MXS.bookColor && MXS.bookColor(SEA.title);
+    chap.style.setProperty('--seaC', bc ? bc.p : (SEA.color || '#3E8EDE'));
+    chap.style.setProperty('--seaD', bc ? bc.d : 'rgba(0,0,0,.25)');
     $('#vName').innerHTML = '<b>' + esc(SEA.name) + '</b><span>' + esc(m ? m[3] : t) + '</span>';
     $('#vStars').innerHTML = STARICON + totalStars() + ' / ' + LEVELS.length * 3;
     $('#vSecs').innerHTML = SECTIONS.map((sec, k) => '<button class="vsec" data-k="' + k + '" style="--sc:' + sec.color + '"><i></i>' + esc(sec.id) + ' · ' +
@@ -976,27 +972,32 @@ html.calm .startb .bnc,html.calm .isl.cur .hop,html.calm .bob{animation:none !im
     const dots = $('#vDots');
     dots.innerHTML = d; dots.classList.toggle('many', LEVELS.length > 9);
     $$('#vDots .vdot').forEach(b => b.addEventListener('click', () => panTo(camFor(+b.dataset.i))));
-    $('#vPrev').innerHTML = VM.land ? CH.l : CH.d; $('#vNext').innerHTML = VM.land ? CH.r : CH.u;
   }
 
-  /* ---- camera ---- */
+  /* ---- camera: the sea scrolls by itself (finger or mouse wheel) ---- */
   const axisLen = () => VM.land ? VM.VW : VM.VH, worldLen = () => VM.land ? VM.worldW : VM.worldH;
   const posOf = i => VM.land ? LEVELS[i].x : LEVELS[i].y;
-  function clampCam(c) { const max = worldLen() - axisLen(); return max <= 0 ? max / 2 : Math.max(0, Math.min(max, c)); }
+  function clampCam(c) { const max = worldLen() - axisLen(); return max <= 0 ? 0 : Math.max(0, Math.min(max, c)); }
   const camFor = i => clampCam(posOf(i) - axisLen() / 2 + (VM.land ? 0 : 20));
   const calm = () => document.documentElement.classList.contains('calm') || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  function sizeWorld() {
+    const svg = $('#mapSvg'), w = Math.max(VM.worldW, VM.VW), h = Math.max(VM.worldH, VM.VH);
+    svg.setAttribute('viewBox', '0 0 ' + w.toFixed(1) + ' ' + h.toFixed(1));
+    svg.style.width = (w * VM.K).toFixed(1) + 'px'; svg.style.height = (h * VM.K).toFixed(1) + 'px';
+    const sc = $('#vScroll');
+    sc.classList.toggle('x', VM.land); sc.classList.toggle('y', !VM.land);
+  }
   function setCam(c) {
     VM.cam = c;
-    const a = VM.land ? [c, 0] : [0, c];
-    $('#mapSvg').setAttribute('viewBox', a[0].toFixed(1) + ' ' + a[1].toFixed(1) + ' ' + VM.VW.toFixed(1) + ' ' + VM.VH.toFixed(1));
+    const sc = $('#vScroll'), px = c * VM.K;
+    if (VM.land) sc.scrollLeft = px; else sc.scrollTop = px;
     paintBar();
   }
-  function panTo(c, now) {
-    c = clampCam(c); cancelAnimationFrame(VM.anim);
-    if (now || calm() || Math.abs(c - VM.cam) < 1) { setCam(c); return; }
-    const from = VM.cam, t0 = performance.now(), D = 380;
-    const step = t => { const k = Math.min(1, (t - t0) / D), e = 1 - Math.pow(1 - k, 3); setCam(from + (c - from) * e); if (k < 1) VM.anim = requestAnimationFrame(step); };
-    VM.anim = requestAnimationFrame(step);
+  function panTo(c) {
+    c = clampCam(c);
+    const sc = $('#vScroll'), px = c * VM.K, smooth = !calm() && 'scrollBehavior' in document.documentElement.style;
+    if (smooth) sc.scrollTo(VM.land ? { left: px, behavior: 'smooth' } : { top: px, behavior: 'smooth' });
+    else setCam(c);
   }
   function centreIsland() {
     const mid = VM.cam + axisLen() / 2; let b = 0, bd = 1e9;
@@ -1004,9 +1005,6 @@ html.calm .startb .bnc,html.calm .isl.cur .hop,html.calm .bob{animation:none !im
     return b;
   }
   function paintBar() {
-    const max = worldLen() - axisLen(), low = VM.cam <= 1, high = VM.cam >= max - 1;
-    $('#vPrev').hidden = max <= 0 || (VM.land ? low : high);
-    $('#vNext').hidden = max <= 0 || (VM.land ? high : low);
     const f = centreIsland();
     if (f === VM.foc) return;
     VM.foc = f;
@@ -1017,32 +1015,22 @@ html.calm .startb .bnc,html.calm .isl.cur .hop,html.calm .bob{animation:none !im
       if (j === k && box.scrollWidth > box.clientWidth) box.scrollLeft = Math.max(0, b.offsetLeft - 12);
     });
   }
-  const pageStep = dir => panTo(VM.cam + dir * axisLen() * 0.7);
-  $('#vPrev').addEventListener('click', () => pageStep(VM.land ? -1 : 1));
-  $('#vNext').addEventListener('click', () => pageStep(VM.land ? 1 : -1));
+  let vmTick = 0;
+  $('#vScroll').addEventListener('scroll', () => {
+    if (vmTick) return;
+    vmTick = requestAnimationFrame(() => {
+      vmTick = 0;
+      const sc = $('#vScroll');
+      VM.cam = (VM.land ? sc.scrollLeft : sc.scrollTop) / VM.K;
+      paintBar();
+    });
+  }, { passive: true });
+  $('#vScroll').addEventListener('wheel', e => {     // a mouse wheel moves the sea sideways too
+    if (!VM.land || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+    e.preventDefault(); $('#vScroll').scrollLeft += e.deltaY;
+  }, { passive: false });
   $('#vBack').innerHTML = CH.l;
   $('#vBack').addEventListener('click', () => { const h = document.querySelector('.mxu-tab[data-tab="home"]'); if (h) h.click(); });
-  (function bindDrag() {
-    const sea = $('#vSea');
-    sea.addEventListener('pointerdown', e => {
-      if (e.button > 0 || e.target.closest('button')) return;
-      VM.drag = { x: e.clientX, y: e.clientY, cam: VM.cam, moved: false, id: e.pointerId };
-    });
-    sea.addEventListener('pointermove', e => {
-      const d = VM.drag; if (!d) return;
-      const dp = VM.land ? e.clientX - d.x : e.clientY - d.y;
-      if (!d.moved) {
-        if (Math.abs(dp) < 10) return;
-        d.moved = true; cancelAnimationFrame(VM.anim); sea.classList.add('drag');
-        try { sea.setPointerCapture(d.id); } catch (x) { }
-      }
-      const r = sea.getBoundingClientRect();
-      setCam(clampCam(d.cam - dp * (VM.land ? VM.VW / r.width : VM.VH / r.height)));
-    });
-    const end = () => { const d = VM.drag; VM.drag = null; if (d && d.moved) setTimeout(() => sea.classList.remove('drag'), 0); };
-    sea.addEventListener('pointerup', end); sea.addEventListener('pointercancel', end);
-    sea.addEventListener('wheel', e => { if ($('#mapScreen').hidden) return; e.preventDefault(); cancelAnimationFrame(VM.anim); setCam(clampCam(VM.cam + (Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY))); }, { passive: false });
-  })();
   let vmResize = 0;
   window.addEventListener('resize', () => {
     clearTimeout(vmResize);
@@ -2195,7 +2183,6 @@ html.calm .startb .bnc,html.calm .isl.cur .hop,html.calm .bob{animation:none !im
 
    
   function islandTap(i) {
-    if (VM.drag && VM.drag.moved) return;
     if (!S.unlocked[i]) { openUnlock(i); return; }
     startLevel(i);
   }

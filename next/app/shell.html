@@ -690,8 +690,16 @@ html.mx-img .mxu .mx-logo-word,.mxu .mx-logo-word{display:block}
 .mxu-pop .mhead:not(.nofinn)+.mbody{padding-top:40px}
 .mx-port .mxu .boardaside .goalcard{order:-1}
 .mx-port .mxu .boardaside{gap:10px !important}
-</style>
 .mx-boot.mxu .mx-acc b{color:var(--ink)}
+/* level pill on name plates */
+.np-lv{display:inline-flex;align-items:baseline;gap:2px;flex:none;margin-left:8px;padding:2px 9px 3px;border-radius:999px;background:linear-gradient(#FFD66B,#F4B63F);color:#0A1726;border:2px solid #0A1726;box-shadow:0 2px 0 #0A1726;font-weight:900;font-size:15px;line-height:1.1;vertical-align:middle;white-space:nowrap}
+.np-lv i{font-style:normal;font-size:11px;letter-spacing:.04em;text-transform:uppercase}
+.mx-who b{display:flex;align-items:center;min-width:0}
+.mx-who b .nm{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* chapter tiles: Oxford book colours */
+.chap{text-shadow:0 2px 0 var(--chapD,rgba(0,0,0,.25))}
+.mxu-pop .mx-gname{display:flex;align-items:center;font-weight:900;background:#EFE3C4;color:var(--ink)}
+</style>
 
 <header class="mx-top mxu" id="mxTop">
   <div class="mx-tb-in">
@@ -1076,6 +1084,22 @@ window.MXS = (() => {
       '<b style="font-size:' + Math.max(14, Math.round(px / 2.6)) + 'px">' + L.level + '</b></span>';
   }
   function lvBadge(L) { return lvRing(L, 36).replace(/^<span class="mx-lv"[^>]*>/, '').replace(/<\/span>$/, ''); }
+  /* Oxford book colours: S1-S3 six colours, S4-S6 three colours, by chapter */
+  const BOOK_COLORS = {
+    junior: [{ p: '#E65572', l: '#F497A9', d: '#B83B54' }, { p: '#EA8200', l: '#F8B659', d: '#BD6500' }, { p: '#8DC21F', l: '#BEE072', d: '#699612' },
+      { p: '#009EB0', l: '#5CC4D1', d: '#007582' }, { p: '#00B9F2', l: '#70D6F7', d: '#008AB8' }, { p: '#8E82B8', l: '#B9B1D6', d: '#675B91' }],
+    senior: [{ p: '#D9531E', l: '#F0B98D', d: '#9E0B0F' }, { p: '#6392C7', l: '#85D6F2', d: '#215E96' }, { p: '#29A329', l: '#A9D994', d: '#005A00' }]
+  };
+  function bookColor(title) {
+    const m = String(title || '').match(/^(\d)[A-Z]?\s*Ch\s*(\d+)/i);
+    if (!m) return null;
+    const pal = +m[1] <= 3 ? BOOK_COLORS.junior : BOOK_COLORS.senior;
+    return pal[(Math.max(1, +m[2]) - 1) % pal.length];
+  }
+  function chapStyle(title, fallback) {
+    const c = bookColor(title);
+    return c ? 'background:' + c.p + ';--chapD:' + c.d : 'background:' + esc(fallback || '#2E86AB');
+  }
   function paint() {
     const t = totals(), L = myLevel();
     $('#mxCoinNum').textContent = (ME ? coinsLeft() : t.coins).toLocaleString('en');
@@ -1103,7 +1127,7 @@ window.MXS = (() => {
   function levelUp(L, coins) {
     const el = document.createElement('div');
     el.className = 'mxu-lvup'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', 'Level up');
-    el.innerHTML = '<div class="in">' + gator('happy') + '<h2>Level up!</h2><div class="n">' + L.level + '</div><div class="t">' + esc(L.title) + '</div>' +
+    el.innerHTML = '<div class="in">' + gator('happy') + '<h2>Level up!</h2><div class="n">' + L.level + '</div>' +
       (coins ? '<div class="c">' + COIN + '+' + coins + ' coins</div>' : '') + '<div class="k">Tap to continue</div></div>';
     $$('.in>*', el).forEach((n, i) => { n.style.animationDelay = (i * 0.12).toFixed(2) + 's'; });
     el.addEventListener('click', () => el.remove());
@@ -1139,7 +1163,7 @@ window.MXS = (() => {
         else { const u = seaUrl(x.id, i + 1); rows += u ? '<a class="irow" href="' + esc(u) + '" target="_top" style="text-decoration:none">' + inner + '</a>' : '<div class="irow">' + inner + '</div>'; }
       });
     });
-    const body = '<div style="display:flex;align-items:center;gap:14px">' + lvRing(LL, 56) + '<div style="flex:1;min-width:0"><b style="display:block;font-size:20px">' + esc(LL.title) + '</b>' +
+    const body = '<div style="display:flex;align-items:center;gap:14px">' + lvRing(LL, 56) + '<div style="flex:1;min-width:0"><b style="display:block;font-size:20px">Level ' + LL.level + '</b>' +
       '<div class="xptrack" style="flex:none;margin:6px 0 4px"><div class="xpfill" style="width:' + (LL.need ? LL.into / LL.need * 100 : 0).toFixed(1) + '%"></div><em>' + LL.into + ' / ' + LL.need + ' XP</em></div>' +
       '<b style="font-size:16px">' + (LL.need - LL.into) + ' XP to Level ' + (LL.level + 1) + '</b></div></div>' +
       (rows ? '<p class="lbl">New stars give the most XP</p><div style="display:flex;flex-direction:column;gap:8px">' + rows + '</div>' : '<p>Every open island has 3 stars. Amazing!</p>');
@@ -1211,7 +1235,7 @@ window.MXS = (() => {
     const f = safeId(p.f) || 'f-rope', c = safeId(p.c) || 'c-cream', t = shopItem(safeId(p.t)) || shopItem('t-beginner');
     return '<div class="mx-lbrow np ' + f + ' ' + c + (p.me ? ' me' : '') + '"><span class="np-fx"></span>' + (SHOP_LOOK[f] ? '<span class="np-gem">' + SHOP_LOOK[f] + '</span>' : '') +
       (o.noRank ? '' : '<span class="mx-rk">' + (o.rank && o.rank <= 3 ? medal(o.rank) : (o.rank || MINUS)) + '</span>') + avatar(p.name, p.a) +
-      '<span class="mx-who"><b><span class="nm">' + esc(p.name) + '</span>' + (p.me ? '<span class="mx-you">YOU</span>' : '') + '</b>' +
+      '<span class="mx-who"><b><span class="nm">' + esc(p.name) + '</span>' + (p.lv ? '<span class="np-lv"><i>Lv</i>' + (+p.lv || 1) + '</span>' : '') + (p.me ? '<span class="mx-you">YOU</span>' : '') + '</b>' +
       (t ? '<span class="mx-ttl ' + safeId(t.id) + '">' + esc(t.name) + '</span>' : '') + '</span>' +
       (o.val ? '<span class="mx-val">' + o.val + '</span>' : '') + '</div>';
   }
@@ -1237,7 +1261,7 @@ window.MXS = (() => {
       else btn = '<button class="btn dim" id="mxBuy" data-act="poor" style="width:100%">Need ' + COIN + (sel.price - left) + ' more</button>';
     }
     const aside = '<aside class="card shopaside"><p class="label" style="color:#4A5563">Your name plate</p>' +
-      '<div class="mx-mycard" id="mxMyCard">' + plate({ name: pr.name || 'You', a: view.avatar, f: view.frame, c: view.color, t: view.title }, { noRank: true, val: STAR + totals().stars }) + '</div>' +
+      '<div class="mx-mycard" id="mxMyCard">' + plate({ name: pr.name || 'You', lv: myLevel().level, a: view.avatar, f: view.frame, c: view.color, t: view.title }, { noRank: true, val: STAR + totals().stars }) + '</div>' +
       (preview ? '<span class="prevchip"><svg viewBox="0 0 24 24" aria-hidden="true" width="20" height="20"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z" fill="#FFF8E7" stroke="#0A1726" stroke-width="2"/><circle cx="12" cy="12" r="3.2" fill="#2E86AB" stroke="#0A1726" stroke-width="1.8"/></svg>Preview</span>' : '') +
       (sel ? '<div class="selinfo' + (sel.type === 'avatar' ? '' : ' col') + '"><span class="sw">' + swatch(sel, view, true) + '</span><div><b>' + esc(sel.name) + '</b><span>' + TYPE_NAME[sel.type] + (sel.lv ? ' · from Lv ' + sel.lv : '') + '</span></div></div>' : '') +
       btn + (!API ? '<span style="font-weight:800;font-size:15px;color:#4A5563">Preview: ' + PREVIEW_COINS + ' practice coins.</span>' : '') + '</aside>';
@@ -1266,7 +1290,7 @@ window.MXS = (() => {
   function confirmBuy(it, view) {
     const pr = ME.profile || {}, v = Object.assign({}, view), left = coinsLeft();
     pop({ title: 'Buy ' + esc(it.name) + '?', finn: 'calm',
-      body: '<div class="mx-mycard">' + plate({ name: pr.name || 'You', a: v.avatar, f: v.frame, c: v.color, t: v.title }, { noRank: true, val: STAR + totals().stars }) + '</div>' +
+      body: '<div class="mx-mycard">' + plate({ name: pr.name || 'You', lv: myLevel().level, a: v.avatar, f: v.frame, c: v.color, t: v.title }, { noRank: true, val: STAR + totals().stars }) + '</div>' +
         facts([['Price', COIN + it.price], ['You have', COIN + left], ['Left after', COIN + (left - it.price)]]),
       acts: [{ t: 'Cancel', cls: 'cream', id: 'no' }, { t: 'Buy ' + COIN + it.price, id: 'yes' }],
       on: { yes: () => { closeModal(); buyIt(it); } } });
@@ -1274,7 +1298,7 @@ window.MXS = (() => {
   function bought(it) {
     const pr = ME.profile || {}, u = {}; SHOP_TYPES.forEach(t => { u[t] = usingId(t); });
     pop({ title: 'New ' + TYPE_NAME[it.type].toLowerCase() + '!', finn: 'happy', mark: 'ok', close: false,
-      body: '<div class="mx-mycard">' + plate({ name: pr.name || 'You', a: u.avatar, f: u.frame, c: u.color, t: u.title }, { noRank: true, val: STAR + totals().stars }) + '</div>' +
+      body: '<div class="mx-mycard">' + plate({ name: pr.name || 'You', lv: myLevel().level, a: u.avatar, f: u.frame, c: u.color, t: u.title }, { noRank: true, val: STAR + totals().stars }) + '</div>' +
         '<p>' + esc(it.name) + ' is on your name plate now.</p>', acts: [{ t: 'OK', id: 'ok' }] });
   }
   
@@ -1345,7 +1369,7 @@ window.MXS = (() => {
     if (homeIdx < 0 || homeIdx >= L.length) { const last = APP && APP.lastSea ? APP.lastSea() : ''; homeIdx = Math.max(0, L.findIndex(x => x.id === (OPTS.sea || last))); }
     const x = L[homeIdx];
     const chap = k => { const t = String((L[k] || {}).title || ''), m = t.match(/^(\w+)\s+Ch\s*(\d+)/i); return m ? { book: m[1], ch: m[2], topic: t.split('·').slice(1).join('·').trim() } : { book: '', ch: '?', topic: t }; };
-    const pic = (k, big) => { const c = chap(k); return '<span class="chap' + (big ? ' big' : '') + '" style="background:' + esc((L[k] || {}).color || '#2E86AB') + '"><small>' + esc(c.book) + '</small><b>Ch ' + esc(c.ch) + '</b></span>'; };
+    const pic = (k, big) => { const c = chap(k); return '<span class="chap' + (big ? ' big' : '') + '" style="' + chapStyle((L[k] || {}).title, (L[k] || {}).color) + '"><small>' + esc(c.book) + '</small><b>Ch ' + esc(c.ch) + '</b></span>'; };
     let card = '<div class="empty">No seas yet.</div>';
     if (x) {
       const ni = nextIsland(x), pct = x.max ? Math.round(x.total / x.max * 100) : 0;
@@ -1380,7 +1404,7 @@ window.MXS = (() => {
         (x ? '<button class="btn play" id="mxPlay" style="width:364px;align-self:center">PLAY ›</button>' : '') +
       '</section>' +
       '<section style="display:flex;flex-direction:column;gap:14px;min-width:0">' +
-        '<div class="stats4">' + stat(lvRing(LL, 40), 'Lv ' + LL.level, esc(LL.title)) + stat(COIN, coinsLeft().toLocaleString('en'), 'Coins') +
+        '<div class="stats4">' + stat(lvRing(LL, 40), 'Lv ' + LL.level, 'Level') + stat(COIN, coinsLeft().toLocaleString('en'), 'Coins') +
           stat(STAR, T.stars + '<small>/' + T.max + '</small>', 'Stars') + stat(TROPHY, rk, 'in ' + esc(myLevelTag())) + '</div>' +
         '<div class="card voy"><h2 class="cz" style="margin:0;font-size:17px;letter-spacing:2px">TOP VOYAGERS</h2>' + voy + (goal ? '<span class="goal">' + goal + '</span>' : '') + '</div>' +
       '</section></main>';
@@ -1406,7 +1430,7 @@ window.MXS = (() => {
     lbKey = key; lbData = null; renderBoard();
     if (!API) {   
       const t = lbScope === 'ALL' ? totals() : (seas().find(x => x.id === lbScope) || { total: 0, coins: 0 }), u = shopData().using;
-      lbData = [{ cls: (ME.profile && ME.profile.cls) || 'You', no: 0, name: (ME.profile && ME.profile.name) || 'You', stars: lbScope === 'ALL' ? t.stars : t.total, coins: t.coins, sa: 0, ca: 0, a: u.avatar, f: u.frame, c: u.color, t: u.title, me: true }];
+      lbData = [{ cls: (ME.profile && ME.profile.cls) || 'You', no: 0, name: (ME.profile && ME.profile.name) || 'You', lv: myLevel().level, stars: lbScope === 'ALL' ? t.stars : t.total, coins: t.coins, sa: 0, ca: 0, a: u.avatar, f: u.frame, c: u.color, t: u.title, me: true }];
       renderBoard(); return;
     }
     call('getLeaderboard', lbScope, lbLevel).then(r => { if (lbKey !== key) return; lbData = r.rows; if (screen === 'board') renderBoard(); },
@@ -1449,7 +1473,7 @@ window.MXS = (() => {
     else if (lbData.error) list = '<div class="empty">Ranks need the internet. Try again later.</div>';
     else {
       const all = ranked(lbData, lbTab), ic = lbTab === 'stars' ? STAR : lbTab === 'coins' ? COIN : '';
-      const row = r => plate(r, { rank: r.rk, val: isLv ? 'Lv ' + (r.lv || 1) : ic + (r[lbTab] || 0) });
+      const row = r => plate(r, { rank: r.rk, val: isLv ? (r.xp || 0).toLocaleString('en') + ' XP' : ic + (r[lbTab] || 0) });
       const top = all.filter(r => r.rk <= TOP_N), me = all.find(r => r.me), meRaw = lbData.find(r => r.me);
       list = top.length ? '<div class="lgrid" style="grid-template-rows:repeat(' + Math.ceil(top.length / 2) + ',auto)">' + top.map(row).join('') + '</div>' : '<div class="empty">Be the first!</div>';
       if (meRaw && !top.some(r => r.me)) list += (top.length ? '<div class="lgap" aria-hidden="true">• • •</div>' : '') + '<div class="lme">' + row(me || meRaw) + '</div>';
@@ -1476,7 +1500,7 @@ window.MXS = (() => {
       '<div class="card" style="display:flex;align-items:center;gap:12px;padding:12px 14px">' + avatar(pr.name || 'Me', usingId('avatar')).replace('class="mx-av', 'style="width:56px;height:56px" class="mx-av') +
         '<div style="min-width:0"><b style="display:block;font-size:19px">' + esc(pr.name || (API ? '' : 'Preview')) + '</b><span style="display:block;font-weight:800;font-size:15px;color:#4A5563">' + (pr.cls ? esc(pr.cls) + (pr.no ? ' · No. ' + esc(pr.no) : '') : '') + '</span></div></div>' +
       '<div class="card" style="display:flex;align-items:center;gap:12px;padding:12px 14px">' + lvRing(LL, 54) +
-        '<div style="flex:1;min-width:0"><b style="display:block;font-size:19px">Level ' + LL.level + ' · ' + esc(LL.title) + '</b>' +
+        '<div style="flex:1;min-width:0"><b style="display:block;font-size:19px">Level ' + LL.level + '</b>' +
         '<div class="xptrack" style="flex:none;margin:6px 0 4px"><div class="xpfill" style="width:' + (LL.need ? LL.into / LL.need * 100 : 0).toFixed(1) + '%"></div><em>' + LL.into + ' / ' + LL.need + ' XP</em></div>' +
         '<span style="font-weight:900;font-size:16px">' + (LL.need - LL.into) + ' XP to Level ' + (LL.level + 1) + '</span></div></div>' +
       '<p class="label">All seas</p><div class="tiles6">' + tile(STAR, t.stars + '<small>/' + t.max + '</small>', 'Stars') + tile(COIN, coinsLeft().toLocaleString('en'), 'Coins') +
@@ -1603,15 +1627,17 @@ window.MXS = (() => {
    
   function openRegister(done) {
     let cls = '';
+    const gname = (window.MX_APP && MX_APP.googleName && MX_APP.googleName()) || '';
     const nos = Array.from({ length: 40 }, (_, k) => '<option value="' + (k + 1) + '">' + (k + 1) + '</option>').join('');
     pop({ title: 'Welcome!', finn: 'wave', close: false, sticky: true,
       body: '<p class="lbl">1 · Your class</p><div class="choices">' + (ME.classes || []).map(c => '<button class="choice mx-clsbtn" data-c="' + esc(c) + '">' + esc(c) + '</button>').join('') + '</div>' +
         '<p class="lbl">2 · Class number</p><select class="field" id="mxRegNo"><option value="">–</option>' + nos + '</select>' +
-        '<p class="lbl">3 · Full name</p><input class="field" id="mxRegName" maxlength="40" placeholder="e.g. Chan Tai Man" autocomplete="off">' +
+        (gname ? '<p class="lbl">3 · Your name</p><div class="field mx-gname">' + esc(gname) + '</div>'
+          : '<p class="lbl">3 · Full name</p><input class="field" id="mxRegName" maxlength="40" placeholder="e.g. Chan Tai Man" autocomplete="off">') +
         '<p class="msg" id="mxRegMsg"></p>',
       acts: [{ t: 'Start!', id: 'go' }],
       on: { go: (sh, go) => {
-        const no = $('#mxRegNo', sh).value, name = $('#mxRegName', sh).value.trim(), msg = $('#mxRegMsg', sh);
+        const no = $('#mxRegNo', sh).value, name = gname || $('#mxRegName', sh).value.trim(), msg = $('#mxRegMsg', sh);
         if (!cls) { msg.className = 'msg bad'; msg.textContent = 'Choose your class.'; return; }
         if (!no) { msg.className = 'msg bad'; msg.textContent = 'Choose your class number.'; return; }
         if (name.length < 2) { msg.className = 'msg bad'; msg.textContent = 'Type your full name.'; return; }
@@ -1646,7 +1672,7 @@ window.MXS = (() => {
   }
 
   return {
-    start, show, close, setTab, paint, status, toast, pop, closeModal, levelUp, gator, onFinn, onCombo, onScene, call, seaUrl, harbourUrl, boot: BOOT, api: API,
+    start, show, close, setTab, paint, status, toast, pop, closeModal, levelUp, bookColor, gator, onFinn, onCombo, onScene, call, seaUrl, harbourUrl, boot: BOOT, api: API,
     soundOn: () => prefs.sound !== false,
     me: () => ME, screen: () => screen,
     
