@@ -153,9 +153,9 @@ select.field{appearance:auto}
 .fuse i.run{animation:fuse linear forwards}
 @keyframes fuse{to{transform:scaleX(0)}}
 .expr{display:flex;align-items:center;justify-content:center;gap:clamp(8px,3vw,16px);font-family:var(--serif);font-size:clamp(2.3rem,11vw,3.4rem);font-weight:700;line-height:1;white-space:nowrap}
-.n{position:relative}
-.n::after{content:'';position:absolute;left:50%;bottom:-14px;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:var(--mk,transparent);border:2px solid var(--ol)}
-.n.b{--mk:var(--blue)} .n.g{--mk:var(--gold)}
+.expr .n{position:relative}
+.expr .n::after{content:'';position:absolute;left:50%;bottom:-14px;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:var(--mk,transparent);border:2px solid var(--ol)}
+.expr .n.b{--mk:var(--blue)} .expr .n.g{--mk:var(--gold)}
 .slot{width:1.25em;height:1.25em;border:3px dashed rgba(10,23,38,.4);border-radius:14px;display:grid;place-items:center;background:rgba(10,23,38,.04)}
 .slot.ok{border:3px solid #1E9E6A;background:#CFF5E3;color:#0E6B45;animation:land .35s ease}
 .slot.shake,.board.shake{animation:shake .35s}
@@ -548,18 +548,72 @@ html.mx-finn .pond{height:132px}
 @media (prefers-reduced-motion: reduce){ *{animation:none !important;transition:none !important} }
 .app{padding-top:10px}
 .tbtn{transition:transform .08s}
+/* ===== 2.0 voyage map (across in landscape, up in portrait) ===== */
+#mapScreen.vmap{position:fixed;left:0;right:0;top:calc(var(--tbh,72px) + var(--safeT,0px));bottom:calc(var(--nvh,0px) + var(--safeB,0px));z-index:5;display:flex;flex-direction:column;animation:none;font-family:var(--round)}
+.vbar{flex:none;display:flex;align-items:center;gap:14px;padding:12px 18px;background:#0D2033;border-bottom:3px solid #06111C}
+.vrow{display:flex;align-items:center;gap:14px;min-width:0}
+.vback{flex:none;width:56px;height:56px;border-radius:16px;display:grid;place-items:center;padding:0;background:var(--cream);color:var(--ol);border:3px solid var(--ol);box-shadow:0 4px 0 var(--ol)}
+.vback:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ol)}
+.vback svg{width:26px;height:26px}
+.vchap{flex:none;width:60px;height:56px;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1;border:3px solid var(--ol);box-shadow:0 4px 0 var(--ol);color:#fff;background:var(--seaC,#3E8EDE)}
+.vchap small{font-size:14px;font-weight:900;opacity:.92}
+.vchap b{font-size:19px;font-weight:900;margin-top:3px;white-space:nowrap}
+.vname{min-width:0;display:flex;flex-direction:column;line-height:1.15}
+.vname b{font-family:var(--title);font-size:22px;font-weight:900;letter-spacing:.02em;color:var(--cream);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vname span{font-size:15px;font-weight:800;color:#9FB6CC;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vsecs{position:relative;flex:1;min-width:0;display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;padding:2px 2px 6px}
+.vsecs::-webkit-scrollbar{display:none}
+.vsec{flex:none;min-height:56px;padding:0 16px;border-radius:14px;border:3px solid #2C4A66;background:#16314B;color:#DCE8F3;font-weight:900;font-size:17px;white-space:nowrap;display:flex;align-items:center;gap:8px}
+.vsec i{font-style:normal;width:14px;height:14px;border-radius:50%;background:var(--sc);border:2px solid var(--ol)}
+.vsec.on{background:var(--cream);color:var(--ol);border-color:var(--ol);box-shadow:0 4px 0 var(--ol)}
+.vstars{flex:none;display:flex;align-items:center;gap:6px;font-weight:900;font-size:22px;color:var(--gold);white-space:nowrap}
+.vstars svg{width:24px;height:24px}
+.vsea{position:relative;flex:1;min-height:0;overflow:hidden;background:#123A63 var(--mx-sea,none) center/520px auto repeat}
+.vsea::after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 70px rgba(6,17,28,.55)}
+#mapSvg.vsvg{position:static;display:block;flex:none;max-width:none;max-height:none;margin:0;border:0;border-radius:0;box-shadow:none;background:none;overflow:hidden}
+.vdots{position:absolute;z-index:3;left:50%;bottom:16px;transform:translateX(-50%);display:flex;align-items:center;gap:10px;padding:10px 18px;border-radius:22px;background:#13304C;border:3px solid var(--ol);box-shadow:0 5px 0 var(--ol);max-width:calc(100% - 24px)}
+.vdots .vlbl{font-weight:900;font-size:19px;color:#DCE8F3;white-space:nowrap;margin-right:6px}
+.vdots .vsep{width:3px;height:36px;border-radius:2px;background:#45637F;flex:none}
+.vdot{flex:none;width:56px;height:56px;border-radius:50%;padding:0;display:grid;place-items:center;font-weight:900;font-size:20px;border:3px solid var(--ol)}
+.vdot.done{background:#3FC37A;color:#fff;text-shadow:0 2px 0 #1E7A49}
+.vdot.cur{background:var(--gold);color:var(--ol);box-shadow:0 0 0 4px #FFF3C4}
+.vdot.open{background:var(--cream);color:var(--ol)}
+.vdot.lock{background:#1A3550;color:#5E7A95;border-color:#0A1726}
+.vdot.foc{outline:3px solid #8EC5FF;outline-offset:3px}
+.vtop{display:flex;align-items:center;gap:14px;min-width:0}
+.mx-land .vtop{flex:0 1 auto;max-width:440px}
+.mx-port .vbar{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"top stars" "secs secs";gap:10px 14px;padding:10px 16px}
+.mx-port .vtop{grid-area:top}.mx-port .vstars{grid-area:stars}.mx-port .vsecs{grid-area:secs}
+.startb{cursor:pointer}
+.startb .sbt{font-size:20px}
+.isl.locked{cursor:default}
+html.calm .startb .bnc,html.calm .isl.cur .hop,html.calm .bob{animation:none !important}
+.mx-port .vdots.many .vlbl{display:none}
+#mapSvg .isl:focus{outline:none}
+.mx-port .vdots.many{gap:6px;padding:8px 12px}
+.mx-port .vdots.many .vsep{width:0;margin:0 3px;background:none}
+.codebox.open .done{display:block;margin-top:6px;font-family:var(--round);font-size:24px;font-weight:900;letter-spacing:0;color:#F6EBD0;line-height:1.2}
+.vscroll{position:absolute;inset:0;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.vscroll::-webkit-scrollbar{display:none}
+.vscroll.x{overflow-x:auto;overflow-y:hidden;touch-action:pan-x}
+.vscroll.y{overflow-y:auto;overflow-x:hidden;touch-action:pan-y}
+.vchap{text-shadow:0 2px 0 var(--seaD,rgba(0,0,0,.25))}
 </style>
 </head>
 <body class="tabs">
 <div class="app" id="app">
 
   
-  <section id="mapScreen" class="tabscreen">
-    <div class="seabanner" id="seaBanner">
-      <span class="sb-num" id="sbNum">4.1</span>
-      <span class="sb-txt"><b id="sbTitle">Basic Knowledge</b><span class="sb-sub"><span id="sbSub"></span><span class="sb-stars" id="sbStars"></span></span></span>
+  <section id="mapScreen" class="tabscreen vmap">
+    <div class="vbar">
+      <div class="vtop"><button class="vback" id="vBack" aria-label="Back to Home"></button><span class="vchap" id="vChap"></span><span class="vname" id="vName"></span></div>
+      <div class="vsecs" id="vSecs" role="group" aria-label="Parts"></div>
+      <div class="vstars" id="vStars"></div>
     </div>
-    <svg id="mapSvg" viewBox="0 40 400 1830" role="group" aria-label="Island map"></svg>
+    <div class="vsea" id="vSea">
+      <div class="vscroll" id="vScroll"><svg id="mapSvg" class="vsvg" role="group" aria-label="Island map"></svg></div>
+      <div class="vdots" id="vDots"></div>
+    </div>
   </section>
 
   
@@ -841,16 +895,37 @@ html.mx-finn .pond{height:132px}
    
   
   
-  LEVELS.forEach((L, i) => {
-    L.x = L.boss ? 200 : i % 2 ? 280 : 120; L.seed = 11 + i * 12;
-    if (!i) { L.y = 205; return; }
-    const P = LEVELS[i - 1], under = geo(P).bottom + 74, sec = SECTIONS.find((sc, k) => k && sc.from === i);   
-    let y = P.y + 175;
-    if (sec) { sec.dy = Math.round(under + 22); y = Math.max(y, sec.dy + 92 + (LM_H[L.lm] || 70)); }
-    if (L.boss) y = Math.max(y, P.y + 240, under + 206);   
-    L.y = Math.round(y);
-  });
-  const MAP_H = Math.round(geo(LEVELS[BOSS]).bottom + 90);   
+  /* 2.0 map: islands go across (iPad lying down) or downwards (iPad standing up, boss at the bottom); the camera shows a few at a time */
+  const VM = { land: true, K: 1.1, VW: 1000, VH: 600, worldW: 1000, worldH: 600, cam: 0, anim: 0, drag: null, foc: -1, on: false };
+  const upOf = L => L.boss ? 222 : (LM_H[L.lm] || 70) + 68;
+  const downOf = L => geo(Object.assign({}, L, { y: 0 })).bottom + 74;
+  function layoutMap() {
+    const sea = $('#vSea');
+    VM.land = !document.documentElement.classList.contains('mx-port');
+    const w = (sea && sea.clientWidth) || innerWidth, h = (sea && sea.clientHeight) || innerHeight;
+    VM.K = VM.land ? 1.3 : 1.3;
+    VM.VW = w / VM.K; VM.VH = h / VM.K;
+    const dotsH = 104 / VM.K;
+    LEVELS.forEach((L, i) => { L.seed = 11 + i * 12; });
+    if (VM.land) {
+      const room = VM.VH - dotsH, mid = room / 2 + 4, A = Math.max(0, Math.min(64, (room - 300) / 2));
+      let x = 175;
+      LEVELS.forEach((L, i) => {
+        if (i) x += L.boss ? 400 : 330;
+        L.x = Math.round(x);
+        L.y = Math.round(mid + (upOf(L) - downOf(L)) / 2 + (L.boss ? 0 : i % 2 ? A : -A));
+      });
+      VM.worldW = x + 240; VM.worldH = VM.VH;
+    } else {
+      const cx = VM.VW / 2, A = Math.max(60, Math.min(150, cx - 130));
+      let top = 30;
+      LEVELS.forEach((L, i) => {
+        L.x = Math.round(L.boss ? cx : cx + (i % 2 ? A : -A));
+        top += upOf(L); L.y = Math.round(top); top += downOf(L) + 34;
+      });
+      VM.worldW = VM.VW; VM.worldH = top + dotsH;
+    }
+  }
 
    
   
@@ -932,9 +1007,9 @@ html.mx-finn .pond{height:132px}
     if (locked && !cur) s += (L.boss ? '' : fogSVG(x, y - 16)) + lockSVG(L.boss ? x + 70 : x, L.boss ? y - 16 : y - 34, 1);
     s += '</g>';
     if (L.boss) s += '<g class="mapstorm"><g transform="translate(' + (x - 55) + ',' + (y - 150) + ') scale(.44)">' + stormInner() + '</g></g>';
-    if (cur) {   
-      const by0 = y - (LM_H[L.lm] || 70) - (L.boss ? 100 : 22), label = locked ? 'UNLOCK' : 'START', w = locked ? 118 : 100;
-      s += '<g class="startb" transform="translate(' + x + ',' + by0 + ')"><g class="bnc">' +
+    if (cur && !locked) {   
+      const by0 = y - (LM_H[L.lm] || 70) - (L.boss ? 100 : 22), label = 'PLAY ›', w = 128;
+      s += '<g class="startb" transform="translate(' + x + ',' + by0 + ') scale(1.2)"><g class="bnc">' +
         '<rect x="' + (-w / 2) + '" y="-34" width="' + w + '" height="34" rx="10" fill="' + OL + '"/>' +
         '<path d="M-9,-4 l9,11 l9,-11z" fill="#F4B63F" stroke="#0A1726" stroke-width="3" stroke-linejoin="round"/>' +
         '<rect x="' + (-w / 2) + '" y="-38" width="' + w + '" height="34" rx="10" fill="#F4B63F" stroke="#0A1726" stroke-width="3"/>' +
@@ -970,31 +1045,22 @@ html.mx-finn .pond{height:132px}
     for (let i = 1; i < LEVELS.length; i++) if (!S.unlocked[i] && S.stars[i - 1]) return i;
     return -1;
   }
+  function routeD(a, b) {
+    if (VM.land) { const mx = (a.x + b.x) / 2; return ' C' + mx + ',' + a.y + ' ' + mx + ',' + b.y + ' ' + b.x + ',' + b.y; }
+    const my = (a.y + b.y) / 2; return ' C' + a.x + ',' + my + ' ' + b.x + ',' + my + ' ' + b.x + ',' + b.y;
+  }
   function renderMap(freshIdx) {
-    let s = '';
-    $('#mapSvg').setAttribute('viewBox', '0 40 400 ' + (MAP_H - 40));
-    
-    let d = 'M' + LEVELS[0].x + ',' + LEVELS[0].y;
-    for (let i = 1; i < LEVELS.length; i++) {
-      const a = LEVELS[i - 1], b = LEVELS[i], my = (a.y + b.y) / 2;
-      d += ' C' + a.x + ',' + my + ' ' + b.x + ',' + my + ' ' + b.x + ',' + b.y;
-    }
-    s += '<path id="routeP" d="' + d + '" fill="none" stroke="none"/><g id="mapStones" class="stones"></g>';
-    
-    SECTIONS.forEach((sec, k) => {
-      if (!k) return;
-      s += '<g class="divider" data-sec="' + k + '" transform="translate(200,' + sec.dy + ')">' +
-        '<g class="dcl" transform="translate(-160,0)">' + column(0, 22, 18, true, 12) + '</g><g class="dcr" transform="translate(160,0)">' + column(0, 22, 24, false, 12) + '</g>' +
-        '<rect class="ds" x="-147" y="-12" width="300" height="30" rx="4" fill="' + OL + '"/>' +
-        '<rect class="db" x="-150" y="-16" width="300" height="30" rx="4" fill="' + STN.hi + '" ' + S3W + '/>' +
-        '<text class="dtxt" x="0" y="4" text-anchor="middle"><tspan class="dnum">' + sec.id + '</tspan>  ' + esc(sec.name.toUpperCase()) + '</text>' +
-        '<g class="dvn" transform="translate(130,0)">' + vine(0, 12, 22, 3) + '</g></g>';
-    });
+    layoutMap();
+    const ci = curIsland(), reach = ci < 0 ? BOSS : ci;
+    let all = 'M' + LEVELS[0].x + ',' + LEVELS[0].y, done = all;
+    for (let i = 1; i < LEVELS.length; i++) { const seg = routeD(LEVELS[i - 1], LEVELS[i]); all += seg; if (i <= reach) done += seg; }
+    let s = '<path d="' + all + '" fill="none" stroke="#CFE3F5" stroke-opacity=".32" stroke-width="7" stroke-linecap="round" stroke-dasharray="0.1 22"/>';
+    if (reach > 0) s += '<path d="' + done + '" fill="none" stroke="#F6EBD0" stroke-width="9" stroke-linecap="round" stroke-dasharray="0.1 22"/>';
     for (let i = LEVELS.length - 1; i >= 0; i--) s += islandSVG(i);
-    
-    const ci = curIsland(), L = LEVELS[ci < 0 ? BOSS : ci], g = geo(L), side = L.x < 200 || L.boss ? 1 : -1;
+
+    const L = LEVELS[reach], g = geo(L), side = VM.land ? 1 : (L.boss || L.x < VM.VW / 2 ? 1 : -1);
     const fs = 96, fx = side > 0 ? L.x + g.W / 2 - 12 : L.x - g.W / 2 - fs + 12, wy = g.wl + 6;
-    if (FINN) {   
+    if (FINN) {
       const fy = wy - Math.round(fs * 0.8);
       s += '<defs><clipPath id="finnWater"><rect x="' + (fx - 20) + '" y="' + (fy - 20) + '" width="' + (fs + 40) + '" height="' + (wy - fy + 22) + '"/></clipPath></defs>' +
         '<g class="bob mascot"><g clip-path="url(#finnWater)">' + gator('').replace('<svg ', '<svg x="' + fx + '" y="' + fy + '" width="' + fs + '" height="' + fs + '" ') + '</g>' +
@@ -1006,45 +1072,120 @@ html.mx-finn .pond{height:132px}
         '<path d="M' + (gx - 6) + ',' + (gy + 50) + ' q12,-8 24,0 t24,0 t24,0 t24,0" fill="#12355B" stroke="#8EC5FF" stroke-width="2.5" stroke-opacity=".6"/></g>';
     }
     $('#mapSvg').innerHTML = s;
-    routeStones(ci);
-    fitPlates(); fitDividers();
+    fitPlates();
     $$('#mapSvg .isl').forEach(el => {
       const go = () => islandTap(+el.dataset.i);
       el.addEventListener('click', go);
       el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
       if (+el.dataset.i === freshIdx) el.classList.add('fresh');
     });
-    paintTop(); paintBanner(true);
+    renderBar(ci);
+    VM.foc = -1;
+    sizeWorld();
+    setCam(VM.on ? clampCam(VM.cam) : camFor(reach));
+    paintTop();
   }
   const totalStars = () => S.stars.reduce((a, b) => a + b, 0);
-  function paintTop() { MXS.paint(); }   
-  
-  let secNow = -1;
-  function paintBanner(force) {
-    if ($('#mapScreen').hidden) return;
-    const bb = $('#seaBanner').getBoundingClientRect().bottom;
-    let k = 0;
-    $$('#mapSvg .divider').forEach(d => { if (d.getBoundingClientRect().top < bb + 30) k = Math.max(k, +d.dataset.sec); });
-    if (k === secNow && !force) return;
-    const sec = SECTIONS[k], ban = $('#seaBanner');
-    let got = 0; for (let i = sec.from; i <= sec.to; i++) got += S.stars[i];
-    $('#sbNum').textContent = sec.id;
-    $('#sbTitle').textContent = sec.name;
-    $('#sbSub').textContent = 'Islands ' + (sec.from + 1) + '–' + (sec.to + 1);
-    $('#sbStars').innerHTML = STARICON + got + '/' + (sec.to - sec.from + 1) * 3;
-    ban.style.setProperty('--secC', sec.color); ban.style.setProperty('--secD', sec.dark);
-    if (k !== secNow && secNow >= 0) { ban.classList.remove('swap'); void ban.offsetWidth; ban.classList.add('swap'); }
-    secNow = k;
+  function paintTop() { MXS.paint(); }
+
+  /* ---- top strip (chapter, sections, stars) and the island bar ---- */
+  const CHEV = d => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="' + d + '"/></svg>';
+  const CH = { l: CHEV('M15 5l-7 7 7 7'), r: CHEV('M9 5l7 7-7 7'), u: CHEV('M5 15l7-7 7 7'), d: CHEV('M5 9l7 7 7-7') };
+  function renderBar(ci) {
+    const t = String(SEA.title || ''), m = t.match(/^(\d[A-Z])\s*Ch\s*(\d+)\s*[·•-]?\s*(.*)$/i);
+    const chap = $('#vChap');
+    chap.innerHTML = m ? '<small>' + esc(m[1]) + '</small><b>Ch ' + esc(m[2]) + '</b>' : '<b>' + esc(SEA.icon || '') + '</b>';
+    const bc = MXS.bookColor && MXS.bookColor(SEA.title);
+    chap.style.setProperty('--seaC', bc ? bc.p : (SEA.color || '#3E8EDE'));
+    chap.style.setProperty('--seaD', bc ? bc.d : 'rgba(0,0,0,.25)');
+    $('#vName').innerHTML = '<b>' + esc(SEA.name) + '</b><span>' + esc(m ? m[3] : t) + '</span>';
+    $('#vStars').innerHTML = STARICON + totalStars() + ' / ' + LEVELS.length * 3;
+    $('#vSecs').innerHTML = SECTIONS.map((sec, k) => '<button class="vsec" data-k="' + k + '" style="--sc:' + sec.color + '"><i></i>' + esc(sec.id) + ' · ' +
+      (sec.from === sec.to ? 'Island ' + (sec.from + 1) : 'Islands ' + (sec.from + 1) + '–' + (sec.to + 1)) + '</button>').join('');
+    $$('#vSecs .vsec').forEach(b => b.addEventListener('click', () => { const sec = SECTIONS[+b.dataset.k]; panTo(camFor(sec.from)); }));
+    let d = '<span class="vlbl" id="vLbl"></span>';
+    LEVELS.forEach((L, i) => {
+      if (i && SECTIONS.some(sec => sec.from === i)) d += '<span class="vsep"></span>';
+      const st = !S.unlocked[i] ? 'lock' : i === ci ? 'cur' : S.stars[i] ? 'done' : 'open';
+      d += '<button class="vdot ' + st + '" data-i="' + i + '" aria-label="Island ' + (i + 1) + '">' + (i + 1) + '</button>';
+    });
+    const cn = ci < 0 ? LEVELS.length : ci + 1;
+    d = d.replace('<span class="vlbl" id="vLbl"></span>', '<span class="vlbl" id="vLbl">Island ' + cn + ' of ' + LEVELS.length + '</span>');
+    const dots = $('#vDots');
+    dots.innerHTML = d; dots.classList.toggle('many', LEVELS.length > 9);
+    $$('#vDots .vdot').forEach(b => b.addEventListener('click', () => panTo(camFor(+b.dataset.i))));
   }
-  let bannerTick = 0;
-  window.addEventListener('scroll', () => { if (!bannerTick) bannerTick = requestAnimationFrame(() => { bannerTick = 0; paintBanner(); }); }, { passive: true });
-  
+
+  /* ---- camera: the sea scrolls by itself (finger or mouse wheel) ---- */
+  const axisLen = () => VM.land ? VM.VW : VM.VH, worldLen = () => VM.land ? VM.worldW : VM.worldH;
+  const posOf = i => VM.land ? LEVELS[i].x : LEVELS[i].y;
+  function clampCam(c) { const max = worldLen() - axisLen(); return max <= 0 ? 0 : Math.max(0, Math.min(max, c)); }
+  const camFor = i => clampCam(posOf(i) - axisLen() / 2 + (VM.land ? 0 : 20));
+  const calm = () => document.documentElement.classList.contains('calm') || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  function sizeWorld() {
+    const svg = $('#mapSvg'), w = Math.max(VM.worldW, VM.VW), h = Math.max(VM.worldH, VM.VH);
+    svg.setAttribute('viewBox', '0 0 ' + w.toFixed(1) + ' ' + h.toFixed(1));
+    svg.style.width = (w * VM.K).toFixed(1) + 'px'; svg.style.height = (h * VM.K).toFixed(1) + 'px';
+    const sc = $('#vScroll');
+    sc.classList.toggle('x', VM.land); sc.classList.toggle('y', !VM.land);
+  }
+  function setCam(c) {
+    VM.cam = c;
+    const sc = $('#vScroll'), px = c * VM.K;
+    if (VM.land) sc.scrollLeft = px; else sc.scrollTop = px;
+    paintBar();
+  }
+  function panTo(c) {
+    c = clampCam(c);
+    const sc = $('#vScroll'), px = c * VM.K, smooth = !calm() && 'scrollBehavior' in document.documentElement.style;
+    if (smooth) sc.scrollTo(VM.land ? { left: px, behavior: 'smooth' } : { top: px, behavior: 'smooth' });
+    else setCam(c);
+  }
+  function centreIsland() {
+    const mid = VM.cam + axisLen() / 2; let b = 0, bd = 1e9;
+    LEVELS.forEach((L, i) => { const dd = Math.abs(posOf(i) - mid); if (dd < bd) { bd = dd; b = i; } });
+    return b;
+  }
+  function paintBar() {
+    const f = centreIsland();
+    if (f === VM.foc) return;
+    VM.foc = f;
+    $$('#vDots .vdot').forEach(b => b.classList.toggle('foc', +b.dataset.i === f));
+    const k = SECTIONS.findIndex(sec => f >= sec.from && f <= sec.to), box = $('#vSecs');
+    $$('#vSecs .vsec').forEach((b, j) => {
+      b.classList.toggle('on', j === k);
+      if (j === k && box.scrollWidth > box.clientWidth) box.scrollLeft = Math.max(0, b.offsetLeft - 12);
+    });
+  }
+  let vmTick = 0;
+  $('#vScroll').addEventListener('scroll', () => {
+    if (vmTick) return;
+    vmTick = requestAnimationFrame(() => {
+      vmTick = 0;
+      const sc = $('#vScroll');
+      VM.cam = (VM.land ? sc.scrollLeft : sc.scrollTop) / VM.K;
+      paintBar();
+    });
+  }, { passive: true });
+  $('#vScroll').addEventListener('wheel', e => {     // a mouse wheel moves the sea sideways too
+    if (!VM.land || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+    e.preventDefault(); $('#vScroll').scrollLeft += e.deltaY;
+  }, { passive: false });
+  $('#vBack').innerHTML = CH.l;
+  $('#vBack').addEventListener('click', () => { const h = document.querySelector('.mxu-tab[data-tab="home"]'); if (h) h.click(); });
+  let vmResize = 0;
+  window.addEventListener('resize', () => {
+    clearTimeout(vmResize);
+    vmResize = setTimeout(() => {
+      if ($('#mapScreen').hidden) return;
+      const f = VM.foc < 0 ? 0 : VM.foc; VM.on = false; renderMap(); VM.on = true; setCam(camFor(f));
+    }, 160);
+  });
+  function paintBanner() { if (!$('#mapScreen').hidden) paintBar(); }
   function scrollToCurrent() {
-    const el = $('#mapSvg [data-cur="1"]');
-    if (!el || $('#mapScreen').hidden) return;
-    const r = el.getBoundingClientRect(), y = window.scrollY + r.top + r.height / 2 - window.innerHeight / 2 + 40;
-    window.scrollTo({ top: Math.max(0, y), behavior: 'auto' });
-    paintBanner(true);
+    if ($('#mapScreen').hidden) return;
+    VM.on = false; renderMap(); VM.on = true;
+    const ci = curIsland(); setCam(camFor(ci < 0 ? BOSS : ci));
   }
 
    
@@ -2168,12 +2309,13 @@ html.mx-finn .pond{height:132px}
     const lv = G.level, n = G.qs.length, miss = n - G.first, ok3 = Math.max(1, Math.floor(n * 0.1)), ok2 = Math.ceil(n * 0.3);
     const stars = miss <= ok3 ? 3 : miss <= ok2 ? 2 : 1, old = S.stars[lv];
     S.stars[lv] = Math.max(old, stars); S.rounds[lv]++; renderPips();
+    const opened = stars >= PASS_STARS && lv + 1 < LEVELS.length && !S.unlocked[lv + 1];
+    if (opened) S.unlocked[lv + 1] = true;
     G.roundId = newId();
     sync({ id: G.roundId, island: lv, stars, first: G.first, n, best: G.best, sec: Math.round((Date.now() - (G.start || Date.now())) / 1000), skills: roundSkills() });
-    const next = lv + 2, code = stars >= PASS_STARS ? (UNLOCK_CODES[next]
-      ? '<div class="codebox" role="group" aria-label="Unlock code for Island ' + next + ': ' + UNLOCK_CODES[next] + '"><span class="cb-top">' + ICON.key + 'UNLOCK CODE</span>' +
-        '<b class="cb-code">' + UNLOCK_CODES[next].split('').map(ch => '<i>' + ch + '</i>').join('') + '</b><span class="cb-sub">Use it to open Island ' + next + '</span></div>'
-      : '<div class="codebox"><span>All ' + LEVELS.length + ' islands</span><b class="done">CH4 CLEAR!</b></div>') : '';
+    const next = lv + 2, code = stars < PASS_STARS ? '' : lv + 1 < LEVELS.length
+      ? (S.unlocked[lv + 1] ? '<div class="codebox open"><span class="cb-top">' + ICON.key + (opened ? 'NEW ISLAND' : 'NEXT') + '</span><b class="done">Island ' + next + ' is open!</b></div>' : '')
+      : '<div class="codebox"><span>All ' + LEVELS.length + ' islands</span><b class="done">CH4 CLEAR!</b></div>';
     modal('<h2>' + (stars === 3 ? 'Island cleared!' : 'Round complete!') + '</h2>' +
       (FINN ? '<div class="rstage" id="rStage"><i class="rglow"></i>' + RAYS + '<div class="rf">' + gator('happy') + '</div></div>' : '') +
       '<div class="bigstars">' + [0, 1, 2].map(k => '<span class="s" data-k="' + k + '">' + starSVG(k < stars) + '</span>').join('') + '</div>' +
@@ -2349,24 +2491,7 @@ html.mx-finn .pond{height:132px}
     if (!S.unlocked[i]) { openUnlock(i); return; }
     startLevel(i);
   }
-  function openUnlock(i) {
-    modal('<div class="lockart"><svg viewBox="-24 -24 48 48">' + lockSVG(0, 0, 1) + '</svg></div><h2>Island ' + (i + 1) + ' is locked</h2><p>Clear Island ' + i + ' to get the code.</p>' +
-      '<input class="field" id="codeIn" maxlength="12" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Unlock code"><p class="msg" id="codeMsg"></p>' +
-      '<div class="row"><button class="tbtn alt" id="cCancel">Cancel</button><button class="tbtn" id="cGo">Unlock</button></div>', sh => {
-      const inp = $('#codeIn', sh), msg = $('#codeMsg', sh), known = S.stars[i - 1] >= PASS_STARS && UNLOCK_CODES[i + 1];
-      if (known) { inp.value = UNLOCK_CODES[i + 1]; msg.className = 'msg auto'; msg.textContent = 'Code from Island ' + i + ' ✓'; }
-      const tryIt = () => {
-        const v = inp.value.trim().toUpperCase().replace(/\s+/g, '');
-        if (v && v === String(UNLOCK_CODES[i + 1] || '').toUpperCase()) { S.unlocked[i] = true; }
-        else { inp.classList.remove('err'); void inp.offsetWidth; inp.classList.add('err'); msg.className = 'msg bad'; msg.textContent = 'Wrong code. Try again!'; SFX.wrong(); return; }
-        sync(); closeModal(); SFX.unlock(); renderMap(i); toast('Island ' + (i + 1) + ' unlocked!');
-      };
-      $('#cGo', sh).addEventListener('click', tryIt);
-      inp.addEventListener('keydown', e => { if (e.key === 'Enter') tryIt(); });
-      $('#cCancel', sh).addEventListener('click', closeModal);
-      setTimeout(() => (known ? $('#cGo', sh) : inp).focus(), 60);
-    });
-  }
+  function openUnlock(i) { SFX.wrong(); toast('Clear Island ' + i + ' first!'); panTo(camFor(Math.max(0, i - 1))); }
   const esc = t => String(t == null ? '' : t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
   function unlockAll() { S.unlocked = S.unlocked.map(() => true); sync(); renderMap(); SFX.unlock(); toast('All islands unlocked!'); }
 
@@ -2405,8 +2530,11 @@ html.mx-finn .pond{height:132px}
         P.email = me.email; P.teacher = !!me.teacher; P.teacherUrl = me.teacherUrl || ''; P.profile = me.profile; P.url = me.url || '';
         load();                                       
         if (me.state) mergeState(me.state);
+        const before = S.unlocked.join();
+        S.unlocked = S.unlocked.map((u, i) => u || !i || S.stars[i - 1] >= PASS_STARS);
+        const autoOpened = S.unlocked.join() !== before;
         ready();
-        if (!P.api) setStatus('local'); else if (qGet().length) flush(); else if (!me.state) sync(); else setStatus('saved');
+        if (!P.api) setStatus('local'); else if (qGet().length || autoOpened) { if (autoOpened) sync(); else flush(); } else if (!me.state) sync(); else setStatus('saved');
         const isl = Number(MXS.boot.island) - 1;      
         if (isl >= 0 && isl < LEVELS.length) { if (S.unlocked[isl]) startLevel(isl); else openUnlock(isl); }
       }

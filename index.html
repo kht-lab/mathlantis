@@ -12,49 +12,65 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&amp;family=Nunito:ital,wght@0,700;0,800;0,900;1,900&amp;display=swap">
 <style>
-  /* only for the first screens (loading, sign-in); the Shell and the seas bring their own styles */
+  /* first screens only (loading, sign-in). Drawn on the fixed design canvas: 1180×820 across, 820×1180 upright (app.js scales it). */
   html{background:#0F2438}
-  .mx-l{position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:20px;background:#0F2438;color:#F6EBD0;
-    font-family:"Nunito","Arial Rounded MT Bold","Trebuchet MS","Segoe UI",system-ui,sans-serif;-webkit-user-select:none;user-select:none}
+  body{margin:0}
+  .mx-l{position:fixed;inset:0;z-index:80;display:grid;grid-template-columns:minmax(0,1fr) 440px;align-items:center;gap:40px;padding:40px 64px;
+    background:#0F2438 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='60'%3E%3Cpath d='M0 30q15-12 30 0t30 0 30 0 30 0' fill='none' stroke='%2316365A' stroke-width='3'/%3E%3C/svg%3E");
+    color:#F6EBD0;font-family:"Nunito","Arial Rounded MT Bold","Trebuchet MS",system-ui,sans-serif;-webkit-user-select:none;user-select:none;box-sizing:border-box}
   .mx-l[hidden]{display:none}
-  .mx-l .card{width:100%;max-width:420px;background:#F6EBD0;color:#0A1726;border:4px solid #0A1726;border-radius:24px;box-shadow:6px 6px 0 #0A1726;padding:28px 22px;text-align:center}
-  .mx-l .logo{width:112px;height:112px;border-radius:26px;border:4px solid #0A1726;box-shadow:4px 4px 0 #0A1726;display:block;margin:0 auto 14px}
-  .mx-l h1{margin:0 0 6px;font-size:2rem;letter-spacing:.02em}
-  .mx-l p{margin:0 0 18px;font-size:1.1rem;font-weight:700}
-  .mx-l .gbtn{display:flex;justify-content:center;min-height:48px}
-  .si-msg{margin:16px 0 0;min-height:1.4em;font-weight:800}
-  .si-msg.bad{color:#C0404A}
-  .mx-l .spin{font-weight:800;font-size:1.1rem}
-  .mx-l .retry{margin-top:14px;font:inherit;font-weight:800;font-size:1.05rem;background:#F4B63F;color:#0A1726;border:3px solid #0A1726;border-radius:14px;box-shadow:3px 3px 0 #0A1726;padding:10px 22px}
+  .mx-port .mx-l{grid-template-columns:1fr;justify-items:center;align-content:center;gap:24px}
+  .mx-l .hero{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0}
+  .mx-l .hero img.finn{width:300px;height:300px;object-fit:contain}
+  .mx-l .hero img.word{width:440px;max-width:100%;height:auto}
+  .mx-l .hero .tag{margin:6px 0 0;font-weight:800;font-size:19px;color:#9FB6CC}
+  .mx-l .card{width:100%;max-width:440px;box-sizing:border-box;background:#F6EBD0;color:#0A1726;border:3px solid #0A1726;border-radius:18px;box-shadow:0 5px 0 #0A1726;padding:28px 28px 26px;display:flex;flex-direction:column;gap:16px}
+  .mx-l h1{margin:0;font:900 28px "Cinzel",Georgia,serif;line-height:1.1}
+  .mx-l p{margin:0;font-weight:800;font-size:19px;line-height:1.35}
+  .mx-l p b{color:#2E86AB}
+  .mx-l .gbtn{display:flex;justify-content:center;min-height:56px}
+  .mx-l .ok{display:flex;align-items:center;gap:10px;padding:10px 12px;border:2px solid #0A1726;border-radius:12px;background:#FFF8E7;font-weight:800;font-size:15px;color:#4A5563}
+  .si-msg{margin:0;min-height:1.4em;font-weight:800;font-size:17px}
+  .si-msg.bad{color:#C9582B}
+  .mx-l .spin{font-weight:800;font-size:18px;color:#9FB6CC}
+  .mx-l .bar{width:420px;max-width:80%;height:26px;border:3px solid #0A1726;border-radius:13px;background:#13304D;overflow:hidden}
+  .mx-l .bar i{display:block;height:100%;width:30%;background:#F4B63F;animation:mxl 1.6s ease-in-out infinite alternate}
+  @keyframes mxl{to{width:85%}}
+  .mx-l .retry{min-height:64px;font:900 22px "Nunito",sans-serif;background:#F4B63F;color:#0A1726;border:3px solid #0A1726;border-radius:16px;box-shadow:0 5px 0 #0A1726;padding:0 34px}
   .mx-l .retry[hidden]{display:none}
+  #mxSplash{grid-template-columns:1fr;justify-items:center;align-content:center;gap:14px}
   /* "Add to Home Screen" card */
-  .mx-homehint{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:66;width:min(92vw,460px);
+  .mx-homehint{position:fixed;right:24px;top:calc(88px + env(safe-area-inset-top,0px));z-index:55;width:min(92%,420px);
     display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center;background:#F6EBD0;color:#0A1726;border:3px solid #0A1726;border-radius:16px;
-    box-shadow:4px 4px 0 #0A1726;padding:12px 14px;font-family:"Nunito","Arial Rounded MT Bold",system-ui,sans-serif;font-size:1rem}
+    box-shadow:0 4px 0 #0A1726;padding:12px 14px;font-family:"Nunito","Arial Rounded MT Bold",system-ui,sans-serif;font-size:17px;font-weight:800}
   .mx-homehint span{grid-column:1}
-  .mx-homehint button{grid-row:1 / span 2;grid-column:2;width:44px;height:44px;border-radius:12px;border:3px solid #0A1726;background:#fff;font-size:1.1rem;font-weight:900;color:#0A1726}
-  .mx-homehint .shr{display:inline-block;width:16px;height:18px;vertical-align:-3px;border:2.5px solid #3E8EDE;border-top:0;border-radius:0 0 4px 4px;position:relative;margin:0 2px}
-  .mx-homehint .shr::after{content:"↑";position:absolute;left:50%;top:-9px;transform:translateX(-50%);color:#3E8EDE;font-weight:900;font-size:14px}
+  .mx-homehint button{grid-row:1 / span 2;grid-column:2;width:56px;height:56px;border-radius:14px;border:3px solid #0A1726;background:#fff;font-size:20px;font-weight:900;color:#0A1726}
+  .mx-homehint .shr{display:inline-block;width:16px;height:18px;vertical-align:-3px;border:2.5px solid #2E86AB;border-top:0;border-radius:0 0 4px 4px;position:relative;margin:0 2px}
+  .mx-homehint .shr::after{content:"↑";position:absolute;left:50%;top:-9px;transform:translateX(-50%);color:#2E86AB;font-weight:900;font-size:14px}
 </style>
 </head>
 <body>
 <div class="mx-l" id="mxSplash">
-  <div class="card">
-    <img class="logo" src="icons/icon-192.png" alt="">
-    <h1>Mathlantis</h1>
-    <p class="spin" id="mxSplashMsg">Loading…</p>
-    <button class="retry" id="mxSplashRetry" hidden>Try again</button>
-  </div>
+  <img src="icons/icon-192.png" alt="" style="width:150px;height:150px;border-radius:30px;border:3px solid #0A1726">
+  <p class="spin" id="mxSplashMsg">Loading…</p>
+  <div class="bar" aria-hidden="true"><i></i></div>
+  <button class="retry" id="mxSplashRetry" hidden>Try again</button>
 </div>
 <div class="mx-l" id="mxSignin" hidden>
-  <div class="card">
-    <img class="logo" src="icons/icon-192.png" alt="">
-    <h1>Mathlantis</h1>
-    <p>Sign in with your <b>school</b> account.</p>
+  <section class="hero">
+    <img class="finn" id="mxSiFinn" alt="Finn waves hello">
+    <img class="word" id="mxSiWord" alt="Mathlantis">
+    <p class="tag">Sail the seas. Learn the maths.</p>
+  </section>
+  <section class="card">
+    <h1>Welcome, Voyager!</h1>
+    <p>Sign in with your <b>school</b> Google account.</p>
     <div class="gbtn" id="mxSignBtn"></div>
     <p class="si-msg" id="mxSignMsg" aria-live="polite"></p>
-  </div>
+    <div class="ok"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#1E9E6A" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Your iPad stays signed in for 30 days.</div>
+  </section>
 </div>
 <div id="mxLoader" hidden></div>
 <script src="app/config.js"></script>

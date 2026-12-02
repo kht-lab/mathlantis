@@ -10,12 +10,30 @@
 (() => {
   'use strict';
   const C = window.MX_CONFIG || {};
-  const PASS_KEY = 'mathlantis-pass', LAST_KEY = 'mathlantis-last-sea', HINT_KEY = 'mathlantis-hint-home';
+  const PASS_KEY = 'mathlantis-pass-2',   // v2: also keeps the Google name (everyone signs in once more)
+        LAST_KEY = 'mathlantis-last-sea', HINT_KEY = 'mathlantis-hint-home';
   const qs = new URLSearchParams(location.search);
   const base = location.pathname.replace(/[^/]*$/, '');           // e.g. /mathlantis/
   const $ = s => document.querySelector(s);
   const standalone = () => window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
   let ready = false;                                               // true after the first getMe worked
+
+  /* ---------- one fixed design canvas: 1180×820 across, 820×1180 upright. The whole app is zoomed as one piece,
+     so nothing moves when the screen is bigger or smaller; only turning the iPad changes the layout. ---------- */
+  function fit() {
+    const W = window.innerWidth, H = window.innerHeight, land = W >= H;
+    const rw = land ? 1180 : 820, rh = land ? 820 : 1180, s = Math.min(W / rw, H / rh);
+    const de = document.documentElement;
+    de.style.zoom = s;
+    de.classList.toggle('mx-land', land); de.classList.toggle('mx-port', !land);
+    de.style.setProperty('--app-w', rw + 'px');
+    de.style.setProperty('--app-h', (H / s).toFixed(1) + 'px');
+    de.style.setProperty('--app-vw', (W / s).toFixed(1) + 'px');
+    window.MX_ZOOM = s;
+  }
+  fit();
+  window.addEventListener('resize', fit);
+  window.addEventListener('orientationchange', () => setTimeout(fit, 120));
 
   /* ---------- the pass (30 days, from the back end) ---------- */
   function getPass() {
@@ -25,9 +43,9 @@
     } catch (e) { }
     return null;
   }
-  function setPass(pass, email) {
+  function setPass(pass, email, name) {
     const exp = Number(String(pass).split('|')[1]) || 0;
-    try { localStorage.setItem(PASS_KEY, JSON.stringify({ pass, email, exp })); } catch (e) { }
+    try { localStorage.setItem(PASS_KEY, JSON.stringify({ pass, email, exp, name: String(name || '').slice(0, 60) })); } catch (e) { }
   }
   const clearPass = () => { try { localStorage.removeItem(PASS_KEY); } catch (e) { } };
 
@@ -62,7 +80,7 @@
 
   /* ---------- links inside the app (stay in the same full-screen app) ---------- */
   const seaUrl = (id, island) => (C.SEAS && C.SEAS[id] ? base + '?sea=' + encodeURIComponent(id) + (island ? '&island=' + island : '') : '');
-  const harbourUrl = () => base + '?page=harbour';
+  const harbourUrl = () => base;
 
   /* ---------- Sign in with Google ---------- */
   let gisLoading = null;
@@ -81,18 +99,21 @@
     const box = $('#mxSignin');
     if (!box.hidden) return;
     $('#mxSplash').hidden = true;
+    const P = window.MX_PICS || {};
+    if (P['finn-o']) $('#mxSiFinn').src = P['finn-o'];
+    if (P.word) $('#mxSiWord').src = P.word;
     box.hidden = false;
     signMsg(C.API_URL ? '' : 'Mathlantis is not ready yet. Please ask your teacher.', !C.API_URL);
     if (!C.API_URL) return;
     loadGis().then(() => {
       google.accounts.id.initialize({ client_id: C.CLIENT_ID, callback: onCredential, ux_mode: 'popup', auto_select: false, hd: C.SCHOOL_DOMAIN });
-      google.accounts.id.renderButton($('#mxSignBtn'), { theme: 'filled_blue', size: 'large', shape: 'pill', text: 'signin_with', width: 280, locale: 'en' });
+      google.accounts.id.renderButton($('#mxSignBtn'), { theme: 'outline', size: 'large', shape: 'rectangular', text: 'signin_with', width: 384, locale: 'en' });
     }, () => signMsg('Cannot load Google sign-in. Check the internet, then try again.', true));
   }
   function onCredential(resp) {
     signMsg('Signing in…');
     post({ fn: 'login', token: resp && resp.credential }, 2).then(d => {
-      setPass(d.pass, d.email);
+      setPass(d.pass, d.email, d.name);
       if (!ready) { location.reload(); return; }   // first sign-in (or the pass ran out while opening): start again
       $('#mxSignin').hidden = true;                 // ran out in the middle: just carry on, saving will try again
       signMsg('');
@@ -106,14 +127,11 @@
   }
 
   /* ---------- put the page together (same as page_() in Code.gs) ---------- */
-  function pickSea() {
-    if (qs.get('page') === 'harbour') return '';
+  function pickSea() {                              // Home opens first, every time; a sea only with ?sea=
     const s = qs.get('sea');
-    if (s) return C.SEAS[s] ? s : '';
-    let last = '';
-    try { last = localStorage.getItem(LAST_KEY) || ''; } catch (e) { }
-    return C.SEAS[last] ? last : '';
+    return s && C.SEAS[s] ? s : '';
   }
+  const lastSea = () => { let l = ''; try { l = localStorage.getItem(LAST_KEY) || ''; } catch (e) { } return C.SEAS[l] ? l : ''; };
   const getText = url => fetch(url).then(r => { if (!r.ok) throw new Error(url + ' ' + r.status); return r.text(); });
   async function start() {
     const sea = pickSea();
@@ -128,7 +146,7 @@
     }
     const p = getPass(), island = sea && sea === qs.get('sea') && /^\d{1,2}$/.test(qs.get('island') || '') ? Number(qs.get('island')) : 0;
     window.MX_BOOT = { url: '', email: p ? p.email : '', pass: '', sea, page: sea ? 'sea' : 'harbour', island };
-    window.MX_APP = { api, seaUrl, harbourUrl, signIn, signOut, teacherUrl: C.TEACHER_URL || '' };
+    window.MX_APP = { api, seaUrl, harbourUrl, signIn, signOut, lastSea, googleName: () => (getPass() || {}).name || '', teacherUrl: C.TEACHER_URL || '' };
     if (sea) { try { localStorage.setItem(LAST_KEY, sea); } catch (e) { } }
     mount(shell, page);
     if (!sea) homeHint();                           // only at the Harbour, never over a question
@@ -163,8 +181,7 @@
     '.mx-top{height:calc(var(--tbh) + var(--safeT));padding-top:var(--safeT)}' +
     'body.tabs{padding-top:calc(var(--tbh) + var(--safeT))}' +
     'body.focus{padding-top:var(--safeT)}' +
-    'html,body{overscroll-behavior:none}button,a{touch-action:manipulation}' +
-    '@media (min-width:700px) and (pointer:coarse){html{font-size:20px}}';
+    'html,body{overscroll-behavior:none}button,a{touch-action:manipulation}';
 
   /* ---------- "Add to Home Screen" card (Safari tab only, until closed) ---------- */
   function homeHint() {
