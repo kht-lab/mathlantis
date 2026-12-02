@@ -35,6 +35,6 @@ self.addEventListener('fetch', e => {
     e.respondWith(caches.match('index.html').then(r => r || fetch(req)).catch(() => fetch(req)));
     return;
   }
-  if (req.mode === 'navigate') return;                                         // other pages (e.g. login-test.html): not part of the app
+  if (req.mode === 'navigate') return;                                         // other pages: not part of the app
   e.respondWith(caches.match(req, { ignoreSearch: true }).then(r => r || fetch(req)));
 });

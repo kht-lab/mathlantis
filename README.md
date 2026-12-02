@@ -1,22 +1,34 @@
 # Mathlantis
 
-A maths learning game for secondary students: sail between islands, answer multiple-choice questions, earn stars, coins and levels.
+中學數學練習遊戲：學生喺海上島嶼之間航行，答選擇題，攞星、金幣同 Level。
 
-- Front end: this repository, served by GitHub Pages.
-- Back end: Google Apps Script + Google Sheet (not in this repository).
+- 前端：呢個 repo，用 GitHub Pages 放上網（https://kht-lab.github.io/mathlantis/）。
+- 後端：Google Apps Script + Google Sheet（學生資料只會喺 Sheet 入面）。
 
-## Privacy rule
+## 私隱規則
 
-This repository is public. It holds code, question generators and pictures only.
-**Never commit student data**: no names, emails, classes, scores, sheet exports or screenshots of them.
-All student data stays in the Google Sheet.
+呢個 repo 係公開嘅，只可以放程式、出題程式同圖片。
+**永遠唔好放學生資料**：名、email、班別、分數、Sheet 匯出檔，或者有呢啲資料嘅截圖，都唔可以。
 
-## Files (Mathlantis 2.0)
-- `index.html` + `app/app.js`: the app. Sign in with Google, then load the Shell and one page.
-- `app/config.js`: public settings (back-end URL, Client ID, which seas are on this site).
-- `app/shell.html`: top bar, tabs, Harbour, shop, ranks, progress, settings.
-- `app/pics/`: pictures (logo, Finn, map, avatars, frames).
-- `seas/`: one file per sea (`harbour.html` is the Harbour).
-- `sw.js`, `manifest.webmanifest`, `icons/`: home-screen app. Change `VERSION` in `sw.js` on every release.
-- `backend/Code.gs`: copy of the Apps Script back end (paste into Apps Script; no secrets inside).
-- `legacy/`: the old Apps Script files, for reference.
+## 資料夾
+
+| 位置 | 做咩 |
+|---|---|
+| `index.html` | 學生開嘅網址：登入畫面，之後載入 app |
+| `app/app.js` | 登入、畫布縮放、載入 Shell 同海 |
+| `app/config.js` | 公開設定：後端網址、Client ID、有邊幾個海 |
+| `app/shell.html` | 頂部 bar、Home、Ranks、Shop、Progress、Settings |
+| `app/pics/` | 圖片（logo、Finn、地圖、頭像、名牌框） |
+| `seas/` | 每個海一個檔案（`harbour.html` 係 Home 用嘅空白頁） |
+| `next/` | 測試版：新改動先放呢度（/mathlantis/next/），批咗先抄去正式版 |
+| `backend/` | Apps Script 後端（`Code.gs`）同老師版面（`teacher.html`）嘅副本 |
+| `sw.js`、`manifest.webmanifest`、`icons/` | iPad 主畫面 app 用；每次更新正式版要改 `sw.js` 入面嘅 `VERSION` |
+
+## 更新後端（Apps Script）
+
+1. 打開 Apps Script，將 `backend/Code.gs`（同 `backend/teacher.html`）成份貼入去。
+2. 「部署 → 管理部署」，兩個部署都揀「新版本」。網址唔會變。
+
+## 舊版
+
+舊 Apps Script 版嘅檔案已經由 repo 拎走，喺 git 歷史入面搵得返（2026-12-02 之前嘅 commit 有 `legacy/` 資料夾）。
