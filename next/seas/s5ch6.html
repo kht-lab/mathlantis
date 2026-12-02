@@ -593,6 +593,7 @@ html.calm .startb .bnc,html.calm .isl.cur .hop,html.calm .bob{animation:none !im
 .vscroll.x{overflow-x:auto;overflow-y:hidden;touch-action:pan-x}
 .vscroll.y{overflow-y:auto;overflow-x:hidden;touch-action:pan-y}
 .vchap{text-shadow:0 2px 0 var(--seaD,rgba(0,0,0,.25))}
+.vscroll.grab{cursor:grabbing}
 /* ===== 2.0 question screen: work area + options, fixed canvas ===== */
 #gameScreen:not([hidden]){position:fixed;top:var(--safeT,0px);bottom:var(--safeB,0px);left:0;right:0;margin:0 auto;width:min(100%,1180px);z-index:5;display:grid;box-sizing:border-box;padding:18px 28px 24px;gap:0 28px;
   grid-template-columns:minmax(0,500px) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto auto minmax(0,1fr);
@@ -1271,10 +1272,29 @@ html.calm .startb .bnc,html.calm .isl.cur .hop,html.calm .bob{animation:none !im
       paintBar();
     });
   }, { passive: true });
-  $('#vScroll').addEventListener('wheel', e => {     // a mouse wheel moves the sea sideways too
-    if (!VM.land || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
-    e.preventDefault(); $('#vScroll').scrollLeft += e.deltaY;
+  /* computer: mouse wheel anywhere on the sea (also over the island bar), and click-and-drag */
+  const wheelD = e => { const d = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY; return e.deltaMode === 1 ? d * 40 : d; };
+  $('#vSea').addEventListener('wheel', e => {
+    const sc = $('#vScroll'); e.preventDefault();
+    if (VM.land) sc.scrollLeft += wheelD(e); else sc.scrollTop += wheelD(e);
   }, { passive: false });
+  $('#vSecs').addEventListener('wheel', e => { const b = $('#vSecs'); if (b.scrollWidth <= b.clientWidth) return; e.preventDefault(); b.scrollLeft += wheelD(e); }, { passive: false });
+  (function mouseDrag() {
+    const sc = $('#vScroll'); let d = null;
+    sc.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse' || e.button) return; d = { x: e.clientX, y: e.clientY, l: sc.scrollLeft, t: sc.scrollTop, moved: false }; });
+    window.addEventListener('pointermove', e => {
+      if (!d) return;
+      const dx = e.clientX - d.x, dy = e.clientY - d.y;
+      if (!d.moved && Math.abs(VM.land ? dx : dy) < 6) return;
+      d.moved = true; sc.classList.add('grab');
+      const R = sc.getBoundingClientRect(), k = VM.land ? sc.clientWidth / R.width : sc.clientHeight / R.height;   // screen px -> page px
+      if (VM.land) sc.scrollLeft = d.l - dx * k; else sc.scrollTop = d.t - dy * k;
+    });
+    window.addEventListener('pointerup', () => {
+      if (d && d.moved) { const stop = ev => { ev.stopPropagation(); ev.preventDefault(); }; sc.addEventListener('click', stop, { capture: true, once: true }); setTimeout(() => sc.removeEventListener('click', stop, { capture: true }), 0); }
+      d = null; sc.classList.remove('grab');
+    });
+  })();
   $('#vBack').innerHTML = CH.l;
   $('#vBack').addEventListener('click', () => { const h = document.querySelector('.mxu-tab[data-tab="home"]'); if (h) h.click(); });
   let vmResize = 0;

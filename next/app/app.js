@@ -29,8 +29,11 @@
     de.style.setProperty('--app-w', rw + 'px');
     de.style.setProperty('--app-h', rh + 'px');           // the canvas never changes shape: extra room becomes a plain border
     de.style.setProperty('--app-vw', rw + 'px');
-    de.style.setProperty('--app-ox', Math.max(0, (W / s - rw) / 2).toFixed(1) + 'px');
-    de.style.setProperty('--app-oy', Math.max(0, (H / s - rh) / 2).toFixed(1) + 'px');
+    const ox = Math.max(0, (W / s - rw) / 2), oy = Math.max(0, (H / s - rh) / 2);
+    de.style.setProperty('--app-ox', ox.toFixed(1) + 'px');
+    de.style.setProperty('--app-oy', oy.toFixed(1) + 'px');
+    de.classList.toggle('mx-gapx', ox >= 24);            // a real border at the sides: the canvas edge fades out
+    de.classList.toggle('mx-gapy', oy >= 24);
     window.MX_ZOOM = s;
   }
   fit();
@@ -187,6 +190,8 @@
     /* one fixed canvas: everything (also fixed bars and pop-ups) lives inside this box, so only the size changes */
     'html{height:100%;overflow:hidden}' +
     'body{position:relative;box-sizing:border-box;width:var(--app-w);height:var(--app-h);margin:var(--app-oy,0) 0 0 var(--app-ox,0);overflow:hidden;transform:translateZ(0)}' +
+    '.mx-gapx body{-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}' +
+    '.mx-gapy body{-webkit-mask-image:linear-gradient(180deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(180deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}' +
     /* a long press must never select text (it stops scrolling on the iPad) */
     'html,body,body *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}' +
     'input,textarea,select,[contenteditable]{-webkit-user-select:text;user-select:text}';
