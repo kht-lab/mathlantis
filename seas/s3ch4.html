@@ -271,7 +271,7 @@ select.field{appearance:auto}
 .signrow .eg .ck{color:#1E9E6A}
 
  
-.modal{position:fixed;inset:0;z-index:40;background:rgba(5,12,20,.72);display:grid;place-items:center;padding:16px;animation:fade .2s}
+#modalRoot>.modal{position:fixed;inset:0;z-index:40;background:rgba(5,12,20,.72);display:grid;place-items:center;padding:16px;animation:fade .2s}
 @keyframes fade{from{opacity:0}}
 .sheet{width:100%;max-width:420px;background:var(--cream);color:var(--ol);border:3px solid var(--ol);border-radius:22px;box-shadow:6px 6px 0 var(--ol);padding:18px;text-align:center;animation:pop .3s ease;max-height:92vh;overflow:auto}
 @keyframes pop{from{transform:scale(.85)}}
@@ -598,6 +598,89 @@ html.calm .startb .bnc,html.calm .isl.cur .hop,html.calm .bob{animation:none !im
 .vscroll.x{overflow-x:auto;overflow-y:hidden;touch-action:pan-x}
 .vscroll.y{overflow-y:auto;overflow-x:hidden;touch-action:pan-y}
 .vchap{text-shadow:0 2px 0 var(--seaD,rgba(0,0,0,.25))}
+.vscroll.grab{cursor:grabbing}
+/* ===== 2.0 question screen: work area + options, fixed canvas ===== */
+#gameScreen:not([hidden]){position:fixed;top:var(--safeT,0px);bottom:var(--safeB,0px);left:0;right:0;margin:0 auto;width:min(100%,1180px);z-index:5;display:grid;box-sizing:border-box;padding:18px 28px 24px;gap:0 28px;
+  grid-template-columns:minmax(0,500px) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto auto minmax(0,1fr);
+  grid-template-areas:"hud hud" "stage ." "stage tip" "stage ammo" "stage .";animation:none}
+#gameScreen .hud{grid-area:hud;display:flex;align-items:center;gap:16px;margin:0 0 18px}
+#gameScreen .hud .ibtn{flex:none;width:56px;height:56px;border-radius:16px;background:var(--cream);color:var(--ol);border:3px solid var(--ol);box-shadow:0 4px 0 var(--ol);display:grid;place-items:center;padding:0;opacity:1}
+#gameScreen .hud .ibtn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ol)}
+#gameScreen .hud .ibtn svg{width:26px;height:26px}
+#gameScreen .hud .ibtn svg *{stroke:var(--ol)}
+#gameScreen .pbar{height:24px;gap:6px;padding:4px}
+#gameScreen .stage{grid-area:stage;display:flex;flex-direction:column;justify-content:center;min-height:0;overflow-x:hidden;overflow-y:auto;scrollbar-width:none;margin:0;padding:16px 18px 0;border-radius:20px;box-shadow:0 6px 0 var(--ol)}
+#gameScreen .stage::-webkit-scrollbar{display:none}
+#gameScreen .raft{width:100%;max-width:460px;margin:auto}
+#gameScreen .pond{flex:none;height:150px}
+#gameScreen .pond .gator{width:170px}
+#gameScreen .pond .gator.finn{width:168px}
+#gameScreen .explain{flex:none;margin:0 -18px}
+#gameScreen .tip{grid-area:tip;align-self:end;text-align:left;margin:0 0 16px;font-size:28px;line-height:1.2}
+#gameScreen .ammo,#gameScreen .nextwrap,#gameScreen .checkrow{grid-area:ammo;align-self:start;width:100%;max-width:none;margin:0}
+#gameScreen .ammo{gap:16px}
+#gameScreen .ammo:not(.three):not(.num3):not(.pic3){grid-template-columns:minmax(0,1fr)}
+#gameScreen .ammo .shell{min-height:92px;border-radius:18px;padding:6px 18px 6px 76px;box-shadow:0 6px 0 var(--ol)}
+#gameScreen .ammo.three .shell,#gameScreen .ammo.num3 .shell,#gameScreen .ammo.pic3 .shell{padding:30px 8px 8px}
+#gameScreen .shell .k{left:16px;top:50%;width:42px;height:42px;margin-top:-21px;border-radius:12px;border:0;background:var(--ol);color:var(--cream);font-size:20px;font-weight:900}
+#gameScreen .ammo.three .shell .k,#gameScreen .ammo.num3 .shell .k,#gameScreen .ammo.pic3 .shell .k{left:8px;top:8px;margin-top:0;width:30px;height:30px;font-size:15px;border-radius:9px}
+#gameScreen .ammo .shell.sm{min-height:80px}
+#gameScreen .shell[disabled]{background:#F6C9BE;border-color:#C2502F;color:#7A2C18;opacity:1}
+#gameScreen .nextwrap{display:flex}
+#gameScreen .nextwrap .tbtn{width:100%;min-height:72px;font-size:24px}
+/* standing iPad: work area on top, options below */
+.mx-port #gameScreen:not([hidden]){grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto auto;grid-template-areas:"hud" "stage" "tip" "ammo";padding:18px 24px 28px}
+.mx-port #gameScreen .stage{margin-bottom:22px}
+.mx-port #gameScreen .tip{text-align:center;margin-bottom:14px}
+.mx-port #gameScreen .ammo:not(.three):not(.num3):not(.pic3){grid-template-columns:repeat(2,minmax(0,1fr))}
+.mx-port #gameScreen .ammo.four.wide{grid-template-columns:minmax(0,1fr)}
+.mx-port #gameScreen .ammo{min-height:200px;align-content:start}
+.mx-port #gameScreen .ammo .shell{min-height:120px}
+.mx-port #gameScreen .ammo .shell.sm{min-height:96px}
+.mx-port #gameScreen .ammo.four .shell{min-height:96px}
+#gameScreen .checkrow{display:flex}
+#gameScreen .checkrow .tbtn{width:100%;min-height:72px;font-size:24px}
+.mx-port #gameScreen .raft{max-width:560px}
+/* ===== 2.0 round-end card: one fixed size, nothing moves ===== */
+.modal .sheet.rcsheet{width:880px;max-width:calc(var(--app-vw,1180px) - 40px);height:560px;max-height:none;padding:0;overflow:hidden;text-align:left;border-radius:22px;box-shadow:0 8px 0 var(--ol)}
+.modal .sheet.rcsheet::before{display:none}
+.rc{display:grid;grid-template-columns:340px minmax(0,1fr);height:100%}
+.rc-l{background:#13304C;color:var(--cream);display:flex;flex-direction:column;align-items:center;padding:24px 18px 20px;text-align:center;min-height:0}
+.rc-l h2{font-family:var(--title);font-size:28px;line-height:1.1;margin:0 0 4px;color:var(--cream);white-space:nowrap}
+.rc .rstage{flex:none;width:280px;height:190px;max-width:none;margin:0}
+.rc .rstage .rf{width:132px;margin:-74px 0 0 -66px}
+.rc .rstage .rrays{width:250px;height:250px;margin:-125px 0 0 -125px}
+.rc .bigstars{flex:none;height:76px;margin:4px 0 8px;align-items:center}
+.rc .bigstars svg{width:70px;height:70px}
+.rc .bigstars .s:nth-child(2) svg{width:82px;height:82px}
+.rc-badge{flex:none;display:inline-block;padding:5px 14px;border-radius:10px;background:#2C4A66;color:#DCE8F3;font-weight:900;font-size:16px}
+.rc-badge.new{background:#3FC37A;color:#06331B}
+.rc-sub{flex:none;margin:8px 0 0;font-weight:800;font-size:16px;color:#BFD0E0}
+.rc-hint{flex:none;margin:auto 0 0;display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border:2px solid #8EC5FF;border-radius:12px;color:#DCE8F3;font-weight:800;font-size:15px}
+.rc-hint svg{width:20px;height:20px;color:#8EC5FF}
+.rc-r{display:flex;flex-direction:column;gap:16px;padding:28px 28px 26px;min-width:0;min-height:0}
+.rc-lbl{margin:0;font-family:var(--title);font-weight:900;letter-spacing:.14em;font-size:14px;text-transform:uppercase;color:var(--ol)}
+.rc-coins{flex:none;height:112px;box-sizing:border-box;display:flex;align-items:center;gap:18px;padding:0 22px;border:3px solid var(--ol);border-radius:18px;background:#FFF8E7}
+.rc-coins .ri{flex:none;width:64px;height:64px}
+.rc-coins .t{min-width:0;flex:1}
+.rc-coins .big{margin:0;font-size:24px;font-weight:900;line-height:1.1;white-space:nowrap}
+.rc-coins .big b{font-size:38px}
+.rc-coins .award{margin:6px 0 0;height:22px;font-size:16px;font-weight:800;color:#5A6472;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rc-xp{flex:none;height:80px;box-sizing:border-box;padding:13px 20px;border:3px solid var(--ol);border-radius:18px;background:#FFF8E7}
+.rc-xp .r{display:flex;justify-content:space-between;align-items:baseline;height:24px;margin-bottom:9px;font-weight:900;font-size:19px;white-space:nowrap}
+.rc-xp .gain{color:#6B4FD8}
+.rc-xp .rc-bar{height:18px;border-radius:999px;background:#E9DDBD;border:2px solid var(--ol);overflow:hidden}
+.rc-xp .rc-bar i{display:block;height:100%;width:0;background:linear-gradient(#A794FF,#6B4FD8);transition:width .9s cubic-bezier(.23,1,.32,1)}
+.rc-xp.up .lv::after{content:" · Level up!";color:#1E9E6A}
+.rc-next{flex:none;height:96px}
+.rc-next .codebox{max-width:none;height:100%;box-sizing:border-box;margin:0;display:flex;flex-direction:column;justify-content:center;animation:none}
+.rc-btns{margin-top:auto;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.rc-btns .tbtn{min-height:64px;margin:0;font-size:22px;box-shadow:0 5px 0 var(--ol)}
+.rc-btns .tbtn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--ol)}
+.mx-port .modal .sheet.rcsheet{width:700px;height:1000px}
+.mx-port .rc{grid-template-columns:minmax(0,1fr);grid-template-rows:460px minmax(0,1fr)}
+.mx-port .rc .rstage{width:300px;height:210px}
+.rc-next .codebox{text-align:center}
 </style>
 </head>
 <body class="tabs">
@@ -1167,10 +1250,29 @@ html.calm .startb .bnc,html.calm .isl.cur .hop,html.calm .bob{animation:none !im
       paintBar();
     });
   }, { passive: true });
-  $('#vScroll').addEventListener('wheel', e => {     // a mouse wheel moves the sea sideways too
-    if (!VM.land || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
-    e.preventDefault(); $('#vScroll').scrollLeft += e.deltaY;
+  /* computer: mouse wheel anywhere on the sea (also over the island bar), and click-and-drag */
+  const wheelD = e => { const d = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY; return e.deltaMode === 1 ? d * 40 : d; };
+  $('#vSea').addEventListener('wheel', e => {
+    const sc = $('#vScroll'); e.preventDefault();
+    if (VM.land) sc.scrollLeft += wheelD(e); else sc.scrollTop += wheelD(e);
   }, { passive: false });
+  $('#vSecs').addEventListener('wheel', e => { const b = $('#vSecs'); if (b.scrollWidth <= b.clientWidth) return; e.preventDefault(); b.scrollLeft += wheelD(e); }, { passive: false });
+  (function mouseDrag() {
+    const sc = $('#vScroll'); let d = null;
+    sc.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse' || e.button) return; d = { x: e.clientX, y: e.clientY, l: sc.scrollLeft, t: sc.scrollTop, moved: false }; });
+    window.addEventListener('pointermove', e => {
+      if (!d) return;
+      const dx = e.clientX - d.x, dy = e.clientY - d.y;
+      if (!d.moved && Math.abs(VM.land ? dx : dy) < 6) return;
+      d.moved = true; sc.classList.add('grab');
+      const R = sc.getBoundingClientRect(), k = VM.land ? sc.clientWidth / R.width : sc.clientHeight / R.height;   // screen px -> page px
+      if (VM.land) sc.scrollLeft = d.l - dx * k; else sc.scrollTop = d.t - dy * k;
+    });
+    window.addEventListener('pointerup', () => {
+      if (d && d.moved) { const stop = ev => { ev.stopPropagation(); ev.preventDefault(); }; sc.addEventListener('click', stop, { capture: true, once: true }); setTimeout(() => sc.removeEventListener('click', stop, { capture: true }), 0); }
+      d = null; sc.classList.remove('grab');
+    });
+  })();
   $('#vBack').innerHTML = CH.l;
   $('#vBack').addEventListener('click', () => { const h = document.querySelector('.mxu-tab[data-tab="home"]'); if (h) h.click(); });
   let vmResize = 0;
@@ -2316,17 +2418,24 @@ html.calm .startb .bnc,html.calm .isl.cur .hop,html.calm .bob{animation:none !im
     const next = lv + 2, code = stars < PASS_STARS ? '' : lv + 1 < LEVELS.length
       ? (S.unlocked[lv + 1] ? '<div class="codebox open"><span class="cb-top">' + ICON.key + (opened ? 'NEW ISLAND' : 'NEXT') + '</span><b class="done">Island ' + next + ' is open!</b></div>' : '')
       : '<div class="codebox"><span>All ' + LEVELS.length + ' islands</span><b class="done">CH4 CLEAR!</b></div>';
-    modal('<h2>' + (stars === 3 ? 'Island cleared!' : 'Round complete!') + '</h2>' +
-      (FINN ? '<div class="rstage" id="rStage"><i class="rglow"></i>' + RAYS + '<div class="rf">' + gator('happy') + '</div></div>' : '') +
-      '<div class="bigstars">' + [0, 1, 2].map(k => '<span class="s" data-k="' + k + '">' + starSVG(k < stars) + '</span>').join('') + '</div>' +
-      (S.stars[lv] > old ? '<p style="font-weight:900;color:#1E9E6A">New best!</p>' : '') +
-      '<div class="rstats"><div>' + RI.tick + '<b>' + G.first + '/' + G.qs.length + '</b></div><div>' + RI.coin + '<b id="rCoins">' + (P.api ? '…' : '–') + '</b></div><div>' + RI.fire + '<b>' + G.best + '</b></div></div>' +
-      '<p class="award" id="rAward">' + (P.api ? 'Saving your coins…' : 'Preview: coins are given on Google only.') + '</p>' +
-      code +
-      '<p class="small">' + (stars < 3 ? 'Make ' + ok3 + ' mistake or fewer for 3 stars.' : 'Perfect!') + '</p>' +
-      '<div class="row"><button class="tbtn alt" id="rAgain">Play again</button><button class="tbtn" id="rMap">Continue</button></div>',
+    const isNew = S.stars[lv] > old;
+    const TARGET = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2.4"/></svg>';
+    modal('<div class="rc' + (stars === 3 ? ' gold' : '') + '">' +
+      '<div class="rc-l"><h2>' + (stars === 3 ? 'Island cleared!' : 'Round complete!') + '</h2>' +
+        (FINN ? '<div class="rstage" id="rStage"><i class="rglow"></i>' + RAYS + '<div class="rf">' + gator('happy') + '</div></div>' : '<div class="rstage"></div>') +
+        '<div class="bigstars">' + [0, 1, 2].map(k => '<span class="s" data-k="' + k + '">' + starSVG(k < stars) + '</span>').join('') + '</div>' +
+        '<span class="rc-badge' + (isNew ? ' new' : '') + '">' + stars + ' star' + (stars > 1 ? 's' : '') + (isNew ? ' · New best!' : '') + '</span>' +
+        '<p class="rc-sub">' + G.first + ' / ' + n + ' right · Best combo ' + G.best + '</p>' +
+        '<p class="rc-hint"' + (stars === 3 ? ' style="visibility:hidden"' : '') + '>' + TARGET + '3 stars: ' + ok3 + ' mistake' + (ok3 > 1 ? 's' : '') + ' or fewer</p>' +
+      '</div>' +
+      '<div class="rc-r"><p class="rc-lbl">Rewards</p>' +
+        '<div class="rc-coins">' + RI.coin + '<div class="t"><p class="big"><b id="rCoins">' + (P.api ? '+ …' : '–') + '</b> coins</p><p class="award" id="rAward">' + (P.api ? 'Counting your coins…' : 'Coins come when you sign in.') + '</p></div></div>' +
+        '<div class="rc-xp" id="rXp"><div class="r"><b class="lv">Level</b><span class="gain">' + (P.api ? '+ … XP' : '') + '</span></div><div class="rc-bar"><i></i></div></div>' +
+        '<div class="rc-next">' + code + '</div>' +
+        '<div class="rc-btns"><button class="tbtn alt" id="rAgain">Play again</button><button class="tbtn" id="rMap">Continue ›</button></div>' +
+      '</div></div>',
     (sh, m) => {
-      m.dataset.sticky = '1';
+      m.dataset.sticky = '1'; sh.classList.add('rcsheet');
       endFx($('#rStage', sh), stars);
       $$('.bigstars .s', sh).forEach((s, k) => setTimeout(() => { s.classList.add('in'); if (k < stars) tone([[660 + k * 220, 0.12]]); }, 300 + k * 380));
       if (stars === 3) setTimeout(() => { confetti(); SFX.star(); }, 1400);
@@ -2346,7 +2455,7 @@ html.calm .startb .bnc,html.calm .isl.cur .hop,html.calm .bob{animation:none !im
     if (id !== G.roundId) return;
     const c = $('#rCoins'), w = $('#rAward');
     if (!c || !w) return;
-    if (offline) { w.textContent = 'No internet. Coins come when it is saved.'; return; }
+    if (offline) { w.textContent = 'No internet. Coins come when it is saved.'; const g = $('#rXp .gain'); if (g) g.textContent = 'Saved later'; return; }
     if (!a) { c.textContent = '+0'; w.textContent = ''; return; }
     c.textContent = '+' + a.coins;
     const parts = a.newStars ? ['★ ' + a.newStars + ' new star' + (a.newStars > 1 ? 's' : '') + ' +' + a.stars] : ['Practice +' + a.practice].concat(a.perfect ? ['Perfect +' + a.perfect] : []);

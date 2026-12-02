@@ -1107,22 +1107,35 @@ window.MXS = (() => {
     $('#mxLvNum').textContent = 'Lv ' + L.level;
     $('#mxStarBtn').setAttribute('aria-label', 'Level ' + L.level + ', ' + L.into + ' of ' + L.need + ' XP');
   }
-  /* After a round is saved: show the XP in the round-end card, and the level-up moment */
+  /* After a round is saved: fill the XP line of the round-end card (its space is already there), then the level-up moment */
   function onSaved(r) {
     if (!r || !r.level || !ME) return;
     const before = myLevel();
     ME.level = r.level; paint();
-    const a = r.award;
-    if (!a || !a.xp) return;
+    const a = r.award, slot = document.getElementById('rXp');
+    const pct = L => L && L.need ? Math.max(0, Math.min(100, L.into / L.need * 100)) : 0;
+    if (!slot) {
+      if (a && a.xp) toast('+' + a.xp + ' XP');
+      if (a && a.levelUp) setTimeout(() => levelUp(r.level, a.levelCoins), 300);
+      return;
+    }
+    const bar = slot.querySelector('.rc-bar i'), lv = slot.querySelector('.lv'), gain = slot.querySelector('.gain');
+    const up = !!(a && a.levelUp), xp = (a && a.xp) || 0;
+    lv.textContent = 'Lv ' + (up ? before.level : r.level.level);
+    gain.textContent = '+' + xp + ' XP';
+    bar.style.transition = 'none'; bar.style.width = (up ? pct(before) : xp ? pct(before) : pct(r.level)).toFixed(1) + '%';
+    void bar.offsetWidth; bar.style.transition = '';
     setTimeout(() => {
-      const w = document.getElementById('rAward');
-      if (w && !document.getElementById('mxXpGain')) {
-        const up = !!a.levelUp, from = up ? 0 : before.need ? before.into / before.need * 100 : 0, to = r.level.need ? r.level.into / r.level.need * 100 : 0;
-        w.insertAdjacentHTML('afterend', '<div class="mx-xpgain" id="mxXpGain"><div class="r"><b>Lv ' + r.level.level + '</b><span>+' + a.xp + ' XP</span></div><div class="mx-xpbar"><i style="width:' + from.toFixed(1) + '%"></i></div></div>');
-        requestAnimationFrame(() => requestAnimationFrame(() => { const i = document.querySelector('#mxXpGain i'); if (i) i.style.width = to.toFixed(1) + '%'; }));
-      } else if (!w) toast('+' + a.xp + ' XP');
-      if (a.levelUp) setTimeout(() => levelUp(r.level, a.levelCoins), w ? 1100 : 300);
-    }, 60);
+      if (!up) { bar.style.width = pct(r.level).toFixed(1) + '%'; return; }
+      bar.style.width = '100%';
+      setTimeout(() => {
+        if (!slot.isConnected) return;
+        slot.classList.add('up'); lv.textContent = 'Lv ' + r.level.level;
+        bar.style.transition = 'none'; bar.style.width = '0%'; void bar.offsetWidth; bar.style.transition = '';
+        bar.style.width = pct(r.level).toFixed(1) + '%';
+        levelUp(r.level, a.levelCoins);
+      }, 1000);
+    }, 350);
   }
   function levelUp(L, coins) {
     const el = document.createElement('div');
@@ -1347,7 +1360,7 @@ window.MXS = (() => {
     return levels;
   }
   /* ===================== HOME: hello, continue your voyage, you, top voyagers ===================== */
-  let homeIdx = -1, homeLv = null, homeLvKey = '';
+  let homeIdx = -1, homeLv = null, homeLvKey = '', wheelT = 0;
   const TROPHY = '<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M12 6h16v8a8 8 0 0 1-16 0z" fill="#8EC5FF" stroke="#0A1726" stroke-width="2.6" stroke-linejoin="round"/><path d="M20 22v6M14 34h12" stroke="#0A1726" stroke-width="2.8" stroke-linecap="round"/></svg>';
   const shortName = n => { const w = String(n || '').trim().split(/\s+/); return w.length > 1 ? w[0] + ' ' + w.slice(1).map(x => x[0] + '.').join('') : w[0] || ''; };
   const myLevelTag = () => levelOf(ME.profile && ME.profile.cls) || ((seas()[0] || {}).level) || '';
@@ -1410,6 +1423,15 @@ window.MXS = (() => {
       '</section></main>';
     $$('#mxHome [data-d]').forEach(b => b.addEventListener('click', () => { homeIdx += +b.dataset.d; renderHome(); }));
     $$('#mxHome .peek[data-k]').forEach(b => b.addEventListener('click', () => { homeIdx = +b.dataset.k; renderHome(); }));
+    const car = $('#mxHome .carousel');            // computer: the mouse wheel turns the voyage cards too
+    if (car) car.addEventListener('wheel', e => {
+      const d = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+      if (Math.abs(d) < 4) return;
+      e.preventDefault();
+      const now = Date.now(); if (now - wheelT < 450) return; wheelT = now;
+      const n = homeIdx + (d > 0 ? 1 : -1); if (n < 0 || n >= L.length) return;
+      homeIdx = n; renderHome();
+    }, { passive: false });
     const pb = $('#mxPlay');
     if (pb) pb.addEventListener('click', () => {
       if (x.id === OPTS.sea) { close(); if (OPTS.openMap) OPTS.openMap(); return; }
