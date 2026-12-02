@@ -766,47 +766,186 @@ html.mx-img .mxu .mx-logo-word,.mxu .mx-logo-word{display:block}
 @keyframes mxbreathe{to{transform:scale(1.015,1.03)}}
 html.calm .mx-amb{display:none}
 @media (prefers-reduced-motion:reduce){.mx-amb{display:none}.mxu .hello .gator{animation:none}}
-/* ===== Class (teachers only) ===== */
-.mxu #mxClass .band .cl-codes{margin-left:auto;height:52px;padding:0 20px;font-size:18px;display:inline-flex;align-items:center;gap:8px}
-.mxu #mxClass .band .cl-codes svg{width:22px;height:22px}
-.mxu .cl-page{overflow-y:auto;scrollbar-width:none;gap:14px}
-.mxu .cl-page::-webkit-scrollbar{display:none}
-.mxu .cl-seas{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;padding:2px 2px 6px}
-.mxu .cl-seas::-webkit-scrollbar{display:none}
-.mxu .cl-sea{flex:none;display:flex;align-items:center;gap:10px;min-height:56px;padding:6px 14px 6px 8px;border:3px solid var(--ink);border-radius:14px;background:#13304C;color:var(--cream);box-shadow:0 4px 0 var(--ink);font:800 16px "Nunito",sans-serif;white-space:nowrap}
-.mxu .cl-sea b{background:var(--bc);color:#fff;border:2px solid var(--ink);border-radius:9px;padding:4px 8px;font-size:15px}
-.mxu .cl-sea.on{background:var(--cream);color:var(--ink)}
-.mxu .cl-bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-.mxu .cl-clss{display:flex;gap:8px;flex-wrap:wrap;flex:1}
-.mxu .cl-cls{min-width:70px;height:50px;padding:0 14px;border:3px solid var(--ink);border-radius:12px;background:#13304C;color:var(--cream);font:900 18px "Nunito",sans-serif;box-shadow:0 4px 0 var(--ink)}
-.mxu .cl-cls.on{background:var(--gold);color:var(--ink)}
-.mxu .cl-all{height:52px;padding:0 20px;font-size:18px}
-.mxu .cl-key{display:flex;align-items:center;gap:8px;flex-wrap:wrap;color:#C9D6E3;font:800 15px "Nunito",sans-serif}
-.mxu .cl-key .cl-c{width:36px;height:30px;margin-left:6px}
-.mxu .cl-table{background:var(--cream);border:3px solid var(--ink);border-radius:16px;box-shadow:0 5px 0 var(--ink);padding:4px 8px;overflow-x:auto;scrollbar-width:none}
-.mxu .cl-row{display:grid;grid-template-columns:44px minmax(150px,1fr) repeat(var(--n),50px);align-items:center;gap:6px;padding:6px 0;border-bottom:1px solid rgba(10,23,38,.12);color:var(--ink)}
-.mxu .cl-row:last-child{border-bottom:0}
-.mxu .cl-head{font:900 14px "Nunito",sans-serif;color:#4A5563}
-.mxu .cl-head .cl-ih{text-align:center}
-.mxu .cl-no{font:900 16px "Nunito",sans-serif;text-align:center}
-.mxu .cl-nm{font:800 17px "Nunito",sans-serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.mxu .cl-c{width:50px;height:44px;box-sizing:border-box;border-radius:10px;border:2px solid var(--ink);display:inline-flex;align-items:center;justify-content:center;gap:2px;padding:0;font:900 17px "Nunito",sans-serif}
-.mxu .cl-c svg{width:17px;height:17px}
-.mxu .cl-c.done{background:#3FC37A;color:#fff}
-.mxu .cl-c.open{background:#FFF8E7}
-.mxu .cl-c.lock{background:#1A3550;color:#8FA8C0;border-color:#0A1726}
-.mxu .cl-c.lock svg{width:20px;height:20px}
-.mxu button.cl-c.lock:active{transform:scale(.94)}
 .mxu .cl-q{margin:0 0 6px;font:800 20px "Nunito",sans-serif;color:var(--ink)}
 .mxu .cl-note{margin:0;font:700 15px "Nunito",sans-serif;color:#4A5563}
-.mxu .cl-pick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}
-.mxu .cl-pk{min-height:68px;border:3px solid var(--ink);border-radius:12px;background:var(--cream);box-shadow:0 3px 0 var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--ink);font:800 13px "Nunito",sans-serif;padding:4px}
-.mxu .cl-pk b{font:900 22px "Nunito",sans-serif}
-.mxu .cl-pk span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
-.mxu .cl-codes-l{display:flex;flex-direction:column}
-.mxu .cl-code{display:grid;grid-template-columns:40px 1fr auto;align-items:center;gap:10px;padding:9px 4px;border-bottom:1px solid rgba(10,23,38,.12);color:var(--ink);font:800 17px "Nunito",sans-serif}
-.mxu .cl-code .no{width:32px;height:32px;border-radius:9px;background:var(--ink);color:var(--cream);display:grid;place-items:center;font-size:15px}
-.mxu .cl-code b{font:700 22px "Courier New",monospace;letter-spacing:3px}
+/* ===== Teacher page (Settings → Teacher page): Unlock · Progress ===== */
+.mxu .srow .sl small.ssub{display:block;font:700 13px "Nunito",sans-serif;color:#5B6675;margin-top:1px}
+.mxu #mxTeach{position:relative}
+.mxu .tp-band{gap:14px}
+.mxu .tp-back{flex:none;width:48px;height:48px;border-radius:14px;border:3px solid var(--ink);background:var(--cream);color:var(--ink);display:grid;place-items:center;box-shadow:0 3px 0 var(--ink)}
+.mxu .tp-back svg{width:24px;height:24px}
+.mxu .tp-seg{display:inline-flex;gap:4px;padding:4px;border:3px solid var(--ink);border-radius:14px;background:#0D1F33;margin-left:8px}
+.mxu .tp-seg button{height:40px;padding:0 22px;border:0;border-radius:10px;background:none;color:var(--cream);font:900 18px "Nunito",sans-serif}
+.mxu .tp-seg button.on{background:var(--gold);color:var(--ink)}
+.mxu .tp-meta{margin-left:auto;display:flex;align-items:center;gap:8px;font:700 14px "Nunito",sans-serif;color:#C9D6E3;white-space:nowrap}
+.mxu .tp-ref{width:40px;height:40px;border-radius:12px;border:3px solid var(--ink);background:var(--cream);color:var(--ink);display:grid;place-items:center}
+.mxu .tp-ref svg{width:20px;height:20px}
+.mxu .tp-dot{flex:none;display:inline-block;width:10px;height:10px;border-radius:50%;background:#1F9D55;box-shadow:0 0 0 0 rgba(31,157,85,.5);animation:tpdot 2s infinite}
+@keyframes tpdot{0%{box-shadow:0 0 0 0 rgba(31,157,85,.55)}70%,100%{box-shadow:0 0 0 7px rgba(31,157,85,0)}}
+html.calm .mxu .tp-dot{animation:none}
+@media (prefers-reduced-motion:reduce){.mxu .tp-dot{animation:none}}
+.mxu .tp-main{flex:1;min-height:0;overflow-y:auto;scrollbar-width:none;padding:16px 24px 28px;display:flex;flex-direction:column;gap:14px}
+.mxu .tp-main::-webkit-scrollbar{display:none}
+.mxu .tp-empty{min-height:260px;display:grid;place-items:center;align-content:center;gap:14px}
+.mxu .tp-row{display:flex;align-items:center;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px 2px 5px;flex:none}
+.mxu .tp-row::-webkit-scrollbar{display:none}
+.mxu .tp-lab{flex:none;width:74px;font:800 13px "Nunito",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#8FA8C0}
+.mxu .tp-chip{flex:none;display:inline-flex;align-items:center;gap:8px;height:46px;padding:0 14px 0 8px;border:3px solid var(--ink);border-radius:12px;background:#13304C;color:var(--cream);font:800 16px "Nunito",sans-serif;box-shadow:0 3px 0 var(--ink);white-space:nowrap}
+.mxu .tp-chip b{background:var(--bc,#4A5A6E);color:#fff;border:2px solid var(--ink);border-radius:8px;padding:2px 7px;font-size:14px}
+.mxu .tp-chip.tp-lv{min-width:66px;justify-content:center;padding:0 14px;font:900 18px "Nunito",sans-serif}
+.mxu .tp-chip.on{background:var(--cream);color:var(--ink)}
+.mxu .tp-chip.tp-lv.on{background:var(--gold)}
+.mxu .tp-card{flex:none;background:var(--cream);border:3px solid var(--ink);border-radius:16px;box-shadow:0 5px 0 var(--ink);padding:14px 16px;color:var(--ink);min-width:0}
+.mxu .tp-card h2{margin:0 0 10px;display:flex;align-items:center;gap:8px;font:900 19px "Nunito",sans-serif;color:var(--ink)}
+.mxu .tp-card h3{margin:12px 0 4px;font:800 12px "Nunito",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#5B6675}
+.mxu .tp-sub2{font:700 13px "Nunito",sans-serif;color:#5B6675;margin-left:4px}
+.mxu .tp-cnt{background:var(--ink);color:var(--cream);border-radius:999px;padding:2px 10px;font:800 13px "Nunito",sans-serif}
+.mxu .tp-n{width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--cream);display:grid;place-items:center;font:900 15px "Nunito",sans-serif}
+.mxu .tp-mut{color:#5B6675;font-weight:700}
+.mxu .tp-none{margin:6px 0;font:700 15px "Nunito",sans-serif;color:#5B6675;display:flex;align-items:center;gap:6px}
+.mxu .tp-none svg{width:20px;height:20px;color:#1F7A4B}
+.mxu .tp-foot{margin:8px 0 0;font:700 13px "Nunito",sans-serif;color:#5B6675}
+/* unlock */
+.mxu .tp-isls{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:8px}
+.mxu .tp-isl{min-height:64px;border:3px solid var(--ink);border-radius:12px;background:#FFF8E7;color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:4px 6px;box-shadow:0 3px 0 var(--ink)}
+.mxu .tp-isl b{font:900 22px "Nunito",sans-serif}
+.mxu .tp-isl span{font:800 13px "Nunito",sans-serif;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mxu .tp-isl.in{background:#FCE7B0}
+.mxu .tp-isl.on{background:var(--gold)}
+.mxu .tp-card h2 .tp-cnt{margin-left:6px}
+.mxu .tp-all-b{margin-left:auto;height:42px;padding:0 14px 0 8px;border:2px solid var(--ink);border-radius:10px;background:#fff;color:var(--ink);display:inline-flex;align-items:center;gap:8px;font:800 15px "Nunito",sans-serif}
+.mxu .tp-all-b .tp-box{width:24px;height:24px}
+.mxu .tp-whos{display:flex;flex-direction:column;gap:6px}
+.mxu .tp-who{display:grid;grid-template-columns:30px 66px minmax(0,1fr) auto 140px;align-items:center;gap:10px;min-height:54px;padding:6px 10px;border:2px solid rgba(10,23,38,.18);border-radius:12px;background:#FFF8E7;color:var(--ink);text-align:left;font:800 17px "Nunito",sans-serif}
+.mxu .tp-who.on{border-color:var(--ink);background:#FFEDB8}
+.mxu .tp-who.done{opacity:.5}
+.mxu .tp-box{width:28px;height:28px;border:3px solid var(--ink);border-radius:8px;background:#fff;display:grid;place-items:center;color:transparent}
+.mxu .tp-box svg{width:18px;height:18px}
+.mxu .tp-who.on .tp-box,.mxu .tp-all-b.on .tp-box{background:var(--ink);color:var(--cream)}
+.mxu .tp-who .tp-cn{font:800 14px "Nunito",sans-serif;color:#5B6675}
+.mxu .tp-nm,.mxu .tp-nmc{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mxu .tp-dots{display:flex;gap:3px}
+.mxu .tp-dots i,.mxu .tp-key i{display:inline-block;width:14px;height:14px;border-radius:4px;border:1.5px solid var(--ink);box-sizing:border-box}
+.mxu .tp-sub{font:700 13px "Nunito",sans-serif;color:#5B6675;text-align:right}
+.mxu .tp-key{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:10px;font:700 13px "Nunito",sans-serif;color:#5B6675}
+.mxu .tp-key i{margin-left:8px}
+.mxu .tp-key i:first-child{margin-left:0}
+.mxu .s1{background:#64B283}.mxu .s2{background:#34905C}.mxu .s3{background:#18603B}
+.mxu i.s0,.mxu .tp-h.s0{background:#FFF8E7}
+.mxu i.op,.mxu .tp-h.op{background:#FFF8E7;border-style:dashed !important;border-color:rgba(10,23,38,.45) !important}
+.mxu i.lk,.mxu .tp-h.lk{background:#1A3550;border-color:#1A3550 !important}
+.mxu i.lk.will{background:var(--gold);border:1.5px solid var(--ink) !important}
+.mxu .tp-go{position:sticky;bottom:-28px;margin:0 -24px -28px;padding:10px 24px 24px;background:linear-gradient(rgba(15,36,56,0),var(--navy) 30%);flex:none}
+.mxu .tp-open{width:100%;height:64px;font-size:22px}
+/* progress */
+.mxu .tp-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;flex:none}
+.mxu .tp-kpi{background:var(--cream);border:3px solid var(--ink);border-radius:14px;box-shadow:0 4px 0 var(--ink);padding:10px 14px;display:flex;flex-direction:column;gap:2px;color:var(--ink);min-width:0}
+.mxu .tp-kpi .kl{font:800 12px "Nunito",sans-serif;letter-spacing:.05em;text-transform:uppercase;color:#5B6675}
+.mxu .tp-kpi .kv{font:900 30px "Nunito",sans-serif;font-variant-numeric:tabular-nums;line-height:1.1}
+.mxu .tp-kpi .kv small{font-size:16px;color:#5B6675;margin-left:2px}
+.mxu .tp-kpi .ks{font:700 13px "Nunito",sans-serif;color:#5B6675}
+.mxu .tp-bar{display:block;height:6px;border-radius:3px;background:#E4D7B8;overflow:hidden;margin:4px 0 2px}
+.mxu .tp-bar i{display:block;height:100%;border-radius:3px;background:#2F6FB0}
+.mxu .tp-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start;flex:none}
+.mx-port .mxu .tp-two{grid-template-columns:minmax(0,1fr)}
+.mxu .tp-pill{flex:none;display:inline-flex;align-items:center;gap:5px;height:26px;padding:0 10px 0 8px;border-radius:999px;font:800 13px "Nunito",sans-serif;white-space:nowrap}
+.mxu .tp-pill svg{width:14px;height:14px}
+.mxu .tp-pill.bad{color:#B3261E;background:#FBE1DD}
+.mxu .tp-pill.warn{color:#8A5A00;background:#FCEBC5}
+.mxu .tp-pill.info{color:#3D5A7A;background:#E3ECF5}
+.mxu .tp-pill.good{color:#1F7A4B;background:#DDF2E5}
+.mxu .tp-at{display:flex;flex-direction:column}
+.mxu .tp-at-r{display:grid;grid-template-columns:128px minmax(0,1fr);gap:2px 10px;align-items:center;padding:8px 2px;border:0;border-bottom:1px solid rgba(10,23,38,.12);background:none;color:var(--ink);text-align:left;width:100%}
+.mxu .tp-at-r:last-child{border-bottom:0}
+.mxu .tp-at-r .tp-pill{grid-row:span 2;justify-self:start}
+.mxu .tp-at-r .nm{font:800 16px "Nunito",sans-serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mxu .tp-at-r .why{font:700 14px "Nunito",sans-serif;color:#4A5563}
+.mxu .tp-today{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:8px}
+.mxu .tp-today span{display:flex;flex-direction:column;font:700 13px "Nunito",sans-serif;color:#5B6675;line-height:1.2}
+.mxu .tp-today b{font:900 24px "Nunito",sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
+.mxu .tp-lv-r,.mxu .tp-feed{width:100%;border:0;border-bottom:1px solid rgba(10,23,38,.1);background:none;color:var(--ink);text-align:left;display:grid;align-items:center;gap:8px;padding:6px 2px;font:700 15px "Nunito",sans-serif}
+.mxu .tp-lv-r{grid-template-columns:14px minmax(0,auto) minmax(0,1fr) auto}
+.mxu .tp-feed{grid-template-columns:62px minmax(0,1.3fr) minmax(0,1fr) 46px 46px;font-variant-numeric:tabular-nums}
+.mxu .tp-lv-r .nm,.mxu .tp-feed .nm{font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mxu .tp-lv-r .tp-mut,.mxu .tp-feed .tp-mut{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mxu .tp-ago{font:700 13px "Nunito",sans-serif;color:#5B6675;white-space:nowrap}
+.mxu .tp-feed b{text-align:right}
+.mxu .tp-st{display:inline-flex;align-items:center;gap:2px;font-weight:800}
+.mxu .tp-st svg{width:15px;height:15px}
+.mxu .tp-tw{overflow-x:auto;scrollbar-width:none}
+.mxu .tp-tw::-webkit-scrollbar{display:none}
+.mxu .tp-t{width:100%;border-collapse:collapse;font:700 15px "Nunito",sans-serif;font-variant-numeric:tabular-nums;color:var(--ink)}
+.mxu .tp-t th{font:800 12px "Nunito",sans-serif;letter-spacing:.03em;text-transform:uppercase;color:#5B6675;padding:6px;border-bottom:2px solid var(--ink);text-align:center;white-space:nowrap;vertical-align:bottom;line-height:1.2}
+.mxu .tp-t td{padding:7px 6px;text-align:center;border-bottom:1px solid rgba(10,23,38,.12);white-space:nowrap}
+.mxu .tp-t tbody tr:last-child td{border-bottom:0}
+.mxu .tp-t .l{text-align:left}
+.mxu .tp-t .w{width:30%;min-width:170px}
+.mxu .tp-t td small{color:#5B6675;font-size:13px}
+.mxu .tp-in{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:7px;background:var(--ink);color:var(--cream);font:800 13px "Nunito",sans-serif;margin-right:8px;vertical-align:middle}
+.mxu .tp-hb{display:inline-block;position:relative;width:calc(100% - 54px);height:10px;border-radius:5px;background:#E4D7B8;vertical-align:middle;margin-right:8px}
+.mxu .tp-hb i{position:absolute;left:0;top:0;bottom:0;border-radius:5px;background:#2F6FB0}
+.mxu .tp-hb u{position:absolute;top:-4px;bottom:-4px;width:2px;margin-left:-1px;background:var(--ink)}
+.mxu .tp-t td.w b{font:800 15px "Nunito",sans-serif}
+.mxu .tp-t td .tp-pill{margin:0 4px 0 0}
+.mxu .tp-sort{cursor:pointer;user-select:none}
+.mxu .tp-sort.on{color:var(--ink)}
+.mxu .tp-sort i{font-style:normal;font-size:9px;margin-left:3px}
+.mxu .tp-stab td.tp-hc{padding:4px 2px}
+.mxu .tp-h{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:7px;border:2px solid var(--ink);box-sizing:border-box;font:800 13px "Nunito",sans-serif;color:var(--ink);vertical-align:middle}
+.mxu .tp-h.s2,.mxu .tp-h.s3{color:#fff}
+.mxu .tp-sr,.mxu .tp-cr{cursor:pointer}
+@media (hover:hover){.mxu .tp-sr:hover td,.mxu .tp-cr:hover td{background:rgba(244,182,63,.18)}}
+.mxu .tp-nmc{max-width:220px;font-weight:800 !important;font-size:16px !important}
+.mxu .tp-stab td.tp-cn{font:800 13px "Nunito",sans-serif;color:#5B6675}
+.mxu .tp-old{color:#8A5A00}
+.mxu .tp-old svg{width:14px;height:14px;vertical-align:-2px;margin-right:3px}
+.mxu .tp-chc{min-width:96px}
+.mxu .tp-mb{display:inline-block;position:relative;width:52px;height:8px;border-radius:4px;background:#E4D7B8;vertical-align:middle;margin-right:6px}
+.mxu .tp-mb i{position:absolute;left:0;top:0;bottom:0;border-radius:4px;background:#2F6FB0}
+.mxu .tp-chc .v{font:800 13px "Nunito",sans-serif}
+.mxu .tp-cb{display:inline-block;background:var(--bc);color:#fff;border:2px solid var(--ink);border-radius:7px;padding:1px 6px;font:800 12px "Nunito",sans-serif;margin-right:8px;vertical-align:middle}
+.mxu .tp-lkr td{opacity:.55}
+.mx-port .mxu .tp-time{display:none}
+/* one student's report */
+.mxu .tp-rep{position:absolute;inset:0;z-index:6;background:var(--navy);display:flex;flex-direction:column}
+.mxu .tp-rh{flex:none;display:flex;align-items:center;gap:12px;min-height:70px;padding:8px 24px;border-bottom:3px solid var(--ink)}
+.mxu .tp-rh h2{margin:0;font:900 26px "Cinzel",Georgia,serif;color:var(--cream);line-height:1.1}
+.mxu .tp-rh p{margin:2px 0 0;font:700 15px "Nunito",sans-serif;color:#C9D6E3}
+.mxu .tp-x{margin-left:auto;flex:none;width:52px;height:52px;border-radius:14px;border:3px solid var(--ink);background:var(--cream);color:var(--ink);display:grid;place-items:center;box-shadow:0 3px 0 var(--ink)}
+.mxu .tp-x svg{width:24px;height:24px}
+.mxu .tp-rb{flex:1;min-height:0;overflow-y:auto;scrollbar-width:none;padding:16px 24px 28px;display:flex;flex-direction:column;gap:14px}
+.mxu .tp-rb::-webkit-scrollbar{display:none}
+.mxu .tp-finds{display:flex;flex-direction:column;gap:8px}
+.mxu .tp-fd{display:flex;align-items:center;gap:10px;font:700 15px "Nunito",sans-serif}
+.mxu .tp-fd .tp-pill{min-width:112px}
+.mxu .tp-svg{display:block;width:100%;height:auto}
+.mxu .tp-svg .gr{stroke:rgba(10,23,38,.14);stroke-width:1}
+.mxu .tp-svg .ax{font:700 12px "Nunito",sans-serif;fill:#5B6675}
+.mxu .tp-svg .ref{stroke:#5B6675;stroke-width:1.5;stroke-dasharray:5 4}
+.mxu .tp-svg .ln{fill:none;stroke:#2F6FB0;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.mxu .tp-svg .pt{fill:#2F6FB0;stroke:var(--cream);stroke-width:2}
+.mxu .tp-svg .bar{fill:#2F6FB0}
+.mxu .tp-svg .hit{fill:transparent}
+.tp-tip{position:absolute;z-index:9999;max-width:320px;padding:7px 10px;border-radius:8px;background:#0A1726;color:#F6EBD0;font:700 14px "Nunito",sans-serif;pointer-events:none;box-shadow:0 3px 0 rgba(0,0,0,.3)}
+.tp-tip[hidden]{display:none}
+.mx-port .mxu .tp-who{grid-template-columns:30px 60px minmax(0,1fr) auto 118px}
+.mx-port .mxu .tp-meta{font-size:0;gap:6px}
+html:not(.mx-onhome) .mx-homehint{display:none !important}
+.mx-port .mxu .tp-kpis{grid-template-columns:repeat(3,minmax(0,1fr))}
+.mx-port .mxu .tp-svg{max-width:560px;margin:0 auto}
+.mx-port .mxu .tp-stab .tp-rnd{display:none}
+.mx-port .mxu .tp-stab td.tp-hc{padding:3px 1px}
+.mx-port .mxu .tp-stab .tp-h{width:23px;height:24px;font-size:12px;border-radius:6px}
+.mx-port .mxu .tp-stab .tp-nmc{max-width:150px}
+.mx-port .mxu .tp-t th{padding:6px 3px;font-size:11px}
+.mx-port .mxu .tp-t td{padding-left:4px;padding-right:4px}
+.mx-port .mxu .tp-t .w{width:auto;min-width:118px}
+.mx-port .mxu .tp-hb{width:calc(100% - 46px)}
+.mx-port .mxu .tp-fin{display:none}
+.mx-port .mxu .tp-cr td.l{white-space:normal}
+.mx-port .mxu .tp-chc{min-width:0}
+.mx-port .mxu .tp-mb{width:34px;margin-right:4px}
+.mx-port .mxu .tp-stab.all .tp-nmc{max-width:130px}
 </style>
 
 <header class="mx-top mxu" id="mxTop">
@@ -818,7 +957,6 @@ html.calm .mx-amb{display:none}
       <button class="mxu-tab" data-tab="board"><span class="ti"></span><span class="tl">Ranks</span></button>
       <button class="mxu-tab" data-tab="shop"><span class="ti"></span><span class="tl">Shop</span></button>
       <button class="mxu-tab" data-tab="me"><span class="ti"></span><span class="tl">Progress</span></button>
-      <button class="mxu-tab" data-tab="class" hidden><span class="ti"></span><span class="tl">Class</span></button>
     </nav>
     <div class="mx-stats">
       <span class="mxu-pill" title="Coins"><span class="si" id="mxCoinIcon"></span><b id="mxCoinNum">0</b></span>
@@ -835,7 +973,7 @@ html.calm .mx-amb{display:none}
   <section class="mx-scr" id="mxBoard" hidden></section>
   <section class="mx-scr" id="mxMe" hidden></section>
   <section class="mx-scr" id="mxSet" hidden></section>
-  <section class="mx-scr" id="mxClass" hidden></section>
+  <section class="mx-scr" id="mxTeach" hidden></section>
 </div>
 
 <div id="mxModal"></div>
@@ -1339,7 +1477,6 @@ window.MXS = (() => {
   }
   let paintCoins = null;
   function paint() {
-    const ctab = $('#mxTabbar .mxu-tab[data-tab="class"]'); if (ctab) ctab.hidden = !(ME && ME.teacher);
     const t = totals(), L = myLevel(), c = ME ? coinsLeft() : t.coins, el = $('#mxCoinNum');
     if (paintCoins != null && c !== paintCoins && el.offsetParent !== null) {
       fxRoll(el, paintCoins, c);
@@ -1457,10 +1594,9 @@ window.MXS = (() => {
     board: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v5a5 5 0 0 1-10 0zM12 14v4M8 21h8" fill="#F4B63F" stroke="#0A1726" stroke-width="2" stroke-linejoin="round"/></svg>',
     shop: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5a9 5 0 0 1 18 0v10H3z" fill="#B9824E" stroke="#0A1726" stroke-width="2" stroke-linejoin="round"/><path d="M3 14h18" stroke="#0A1726" stroke-width="2"/></svg>',
     me: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="12" width="4.5" height="8.5" fill="#F4B63F" stroke="#0A1726" stroke-width="2"/><rect x="9.75" y="7" width="4.5" height="13.5" fill="#56D9A4" stroke="#0A1726" stroke-width="2"/><rect x="16" y="3.5" width="4.5" height="17" fill="#8EC5FF" stroke="#0A1726" stroke-width="2"/></svg>',
-    class: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="8.5" r="3.5" fill="#8EC5FF" stroke="#0A1726" stroke-width="2"/><circle cx="16.5" cy="9.5" r="3" fill="#F4B63F" stroke="#0A1726" stroke-width="2"/><path d="M2.5 20c0-3.6 2.5-6 5.5-6s5.5 2.4 5.5 6zM12.5 20c.3-3 2-5 4-5s3.7 2 4 5z" fill="#F6EBD0" stroke="#0A1726" stroke-width="2" stroke-linejoin="round"/></svg>',
     gear: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="#C9A7FF" stroke="#0A1726" stroke-width="2" stroke-dasharray="4 2.3"/><circle cx="12" cy="12" r="3.2" fill="#F6EBD0" stroke="#0A1726" stroke-width="2"/></svg>'
   };
-  const SCR = { home: 'mxHome', shop: 'mxShop', board: 'mxBoard', me: 'mxMe', set: 'mxSet', class: 'mxClass' };
+  const SCR = { home: 'mxHome', shop: 'mxShop', board: 'mxBoard', me: 'mxMe', set: 'mxSet', teach: 'mxTeach' };
   let tabInd = null, tabStop = null, tabX = null, tabW = null;
   function setTab(tab) {
     $$('#mxTabbar .mxu-tab').forEach(b => { b.classList.toggle('on', b.dataset.tab === tab); b.setAttribute('aria-current', b.dataset.tab === tab ? 'page' : 'false'); });
@@ -1483,7 +1619,7 @@ window.MXS = (() => {
     tabStop = fxSpring({ from: 0, to: 1, k: 300, c: 26, set: t => put(x0 + (x1 - x0) * t, w0 + (w1 - w0) * t) });
   }
   window.addEventListener('resize', () => { tabX = null; const on = $('#mxTabbar .mxu-tab.on'); setTimeout(() => moveTabInd(on && on.dataset.tab), 60); });
-  const TAB_ORDER = ['home', 'map', 'board', 'shop', 'me', 'class', 'set'];
+  const TAB_ORDER = ['home', 'map', 'board', 'shop', 'me', 'set', 'teach'];
   function show(name) {
     if (!ME) return;
     if (name === 'harbour') name = 'home';
@@ -1494,9 +1630,10 @@ window.MXS = (() => {
     Object.keys(SCR).forEach(k => { $('#' + SCR[k]).hidden = k !== name; });
     if (name !== 'shop') shopSel = {};
     screen = name;
+    document.documentElement.classList.toggle('mx-onhome', name === 'home');   // the Add-to-Home-Screen card only shows on Home
     document.body.className = 'tabs';
-    setTab(name);
-    if (name === 'home') renderHome(); else if (name === 'board') openBoard(); else if (name === 'me') renderMe(); else if (name === 'shop') renderShop(); else if (name === 'class') renderClass(); else renderSet();
+    setTab(name === 'teach' ? 'set' : name);
+    if (name === 'home') renderHome(); else if (name === 'board') openBoard(); else if (name === 'me') renderMe(); else if (name === 'shop') renderShop(); else if (name === 'teach') renderTeach(); else renderSet();
     window.scrollTo(0, 0);
     if (prev && prev !== name) pageIn($('#' + SCR[name]), TAB_ORDER.indexOf(name) > TAB_ORDER.indexOf(prev) ? 1 : -1);
   }
@@ -1509,6 +1646,7 @@ window.MXS = (() => {
   }
   function close() {
     screen = '';
+    document.documentElement.classList.remove('mx-onhome');
     shopSel = {};
     $('#mxScreens').hidden = true;
     const app = document.getElementById('app');
@@ -1946,7 +2084,7 @@ window.MXS = (() => {
     let right = '<section style="display:flex;flex-direction:column;gap:10px;min-width:0">';
     if (APP && APP.signOut) right += '<p class="label">This iPad</p><div class="group"><button class="srow" id="mxSignOut">' + sic(ICON.user) + '<span class="sl">Sign out</span>' + CHEV + '</button></div>';
     if (ME.teacher) right += '<p class="label" style="margin-top:8px;display:flex;align-items:center;gap:8px">Teacher <span class="tchip">Only teachers see this</span></p><div class="group" style="border-style:dashed;box-shadow:none">' +
-      (tUrl() ? '<a class="srow" href="' + esc(tUrl() + (OPTS.sea ? '&sea=' + encodeURIComponent(OPTS.sea) : '')) + '" target="_blank" rel="noopener">' + sic(ICON.board) + '<span class="sl">Teacher dashboard</span>' + CHEV + '</a>' : '') +
+      '<button class="srow" id="mxTeachBtn">' + sic(ICON.chart) + '<span class="sl">Teacher page<small class="ssub">Unlock islands · class progress</small></span>' + CHEV + '</button>' +
       (OPTS.unlockAll ? '<button class="srow" id="mxUnlockAll">' + sic(ICON.key) + '<span class="sl">Unlock all islands</span>' + CHEV + '</button>' : '') + '</div>';
     right += '</section>';
     $('#mxSet').innerHTML = '<div class="band"><h1>Settings</h1></div><main class="page" style="grid-template-columns:repeat(2,minmax(0,1fr));align-content:start;gap:22px 26px">' + left + right + '</main>';
@@ -1954,115 +2092,400 @@ window.MXS = (() => {
     $('#mxSwSound').addEventListener('click', e => { prefs.sound = prefs.sound === false; savePrefs(); flip(e.currentTarget, renderSet); });
     $('#mxSwMotion').addEventListener('click', e => { prefs.calm = !prefs.calm; savePrefs(); flip(e.currentTarget, () => { applyPrefs(); renderSet(); }); });
     const ub = $('#mxUnlockAll'); if (ub) ub.addEventListener('click', () => OPTS.unlockAll());
+    const tb = $('#mxTeachBtn'); if (tb) tb.addEventListener('click', openTeacher);
     const so = $('#mxSignOut'); if (so) so.addEventListener('click', () => pop({ title: 'Sign out?', finn: 'calm', body: '<p>Only sign out if this is not your iPad.</p>',
       acts: [{ t: 'Cancel', cls: 'cream', id: 'no' }, { t: 'Sign out', id: 'yes' }], on: { yes: () => APP.signOut() } }));
   }
-  /* ===================== Class (teachers only): who is where, open islands, unlock codes ===================== */
-  let clsSea = '', clsName = '', clsData = {}, clsBusy = false;
-  const clsChap = t => { const m = String(t || '').match(/^(\d[A-Z])\s*Ch\s*(\d+)/i); return m ? m[1] + ' Ch' + m[2] : String(t || ''); };
-  function renderClass() {
-    if (!ME || !ME.teacher) { show('home'); return; }
-    const L = seas();
-    if (!clsSea || !L.some(x => x.id === clsSea)) clsSea = (L.find(x => APP && APP.lastSea && x.id === APP.lastSea()) || L[0] || {}).id || '';
-    const d = clsData[clsSea];
-    const seaChips = L.map(x => { const bc = bookColor(x.title); return '<button class="cl-sea' + (x.id === clsSea ? ' on' : '') + '" data-sea="' + esc(x.id) + '" style="--bc:' + (bc ? bc.p : '#3E8EDE') + '"><b>' + esc(clsChap(x.title)) + '</b><span>' + esc(x.name) + '</span></button>'; }).join('');
-    let body = '<div class="empty" style="min-height:200px">' + (API ? 'Loading…' : 'Needs the internet') + '</div>';
-    if (d && d.error) body = '<div class="empty" style="min-height:200px">' + esc(d.error) + '</div>';
-    else if (d) {
-      const classes = d.classes.slice();
-      if (d.students.some(s => !s.cls)) classes.push('');
-      if (!classes.includes(clsName)) clsName = classes[0] || '';
-      const list = d.students.filter(s => s.cls === clsName).sort((a, b) => (Number(a.no) || 99) - (Number(b.no) || 99) || String(a.name).localeCompare(b.name));
-      const n = d.islands.length;
-      const clsChips = classes.map(c => '<button class="cl-cls' + (c === clsName ? ' on' : '') + '" data-cls="' + esc(c) + '">' + (c ? esc(c) : 'No class') + '</button>').join('');
-      const head = '<div class="cl-row cl-head" style="--n:' + n + '"><span class="cl-no">No</span><span class="cl-nm">Name</span>' +
-        d.islands.map((nm, i) => '<span class="cl-ih" title="' + esc(nm) + '">' + (i + 1) + '</span>').join('') + '</div>';
-      const rows = list.map(s => {
-        const st = s.state || { unlocked: [true], stars: [] };
-        return '<div class="cl-row" style="--n:' + n + '"><span class="cl-no">' + esc(s.no === '' ? '–' : s.no) + '</span><span class="cl-nm">' + esc(s.name || s.email) + '</span>' +
-          d.islands.map((_, i) => {
-            const open = i === 0 || !!st.unlocked[i], stars = Number(st.stars[i]) || 0;
-            if (!open) return '<button class="cl-c lock" data-e="' + esc(s.email) + '" data-i="' + i + '" aria-label="Open island ' + (i + 1) + '">' + ICON.lock + '</button>';
-            return '<span class="cl-c ' + (stars ? 'done' : 'open') + '">' + (stars ? '<b>' + stars + '</b>' + smallStar(true) : '') + '</span>';
-          }).join('') + '</div>';
-      }).join('');
-      body = '<div class="cl-bar"><div class="cl-clss">' + clsChips + '</div>' +
-          '<button class="btn cl-all"' + (list.length ? '' : ' disabled') + '>Open for the whole class</button></div>' +
-        '<div class="cl-key"><span class="cl-c done"><b>3</b>' + smallStar(true) + '</span> stars <span class="cl-c open"></span> open <span class="cl-c lock">' + ICON.lock + '</span> locked · tap to open</div>' +
-        '<div class="cl-table">' + head + (rows || '<div class="empty" style="min-height:120px">No students in this class yet.</div>') + '</div>';
+  /* ===================== Teacher page (opened from Settings): Unlock · Progress ===================== */
+  const TP = { page: 'unlock', lv: '', levels: [], data: {}, at: {}, sea: {}, isl: {}, pick: {}, sort: 'no', dir: 1, rep: null, timer: 0, busy: false, err: '' };
+  const TPD = 864e5, TP_LIVE = 15 * 6e4;
+  const tpChap = t => { const m = String(t || '').match(/^(\d[A-Z])\s*Ch\s*(\d+)/i); return m ? m[1] + ' Ch' + m[2] : String(t || ''); };
+  const tpPct = x => x == null || isNaN(x) ? '–' : Math.round(x * 100) + '%';
+  const tpAcc = rs => { let f = 0, q = 0; rs.forEach(r => { f += r.f; q += r.q; }); return q ? f / q : null; };
+  const tpSecQ = rs => { let s = 0, q = 0; rs.forEach(r => { s += r.sec; q += r.q; }); return q ? s / q : null; };
+  const tpMins = s => { const m = Math.round(s / 60); return m < 60 ? m + ' min' : (m / 60).toFixed(m < 600 ? 1 : 0) + ' h'; };
+  const tpAgo = (t, now, short) => {
+    if (!t) return '–';
+    const m = Math.max(0, Math.round((now - t) / 6e4));
+    if (m < 1) return 'now';
+    if (m < 60) return m + (short ? ' min' : ' min ago');
+    const h = Math.round(m / 60);
+    if (h < 24) return h + (short ? ' h' : ' h ago');
+    const d = Math.round(h / 24);
+    return d === 1 ? 'yesterday' : d + (short ? ' days' : ' days ago');
+  };
+  const tpDay = t => new Date(t).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' });
+  const tpStars = n => '<span class="tp-st">' + n + smallStar(true) + '</span>';
+  const tpN = (n, w) => n + ' ' + w + (n === 1 ? '' : 's');
+  const tpMed = a => { const b = a.filter(x => x != null).sort((x, y) => x - y); return b.length ? b[Math.floor(b.length / 2)] : null; };
+
+  function openTeacher() { if (ME && ME.teacher) show('teach'); }
+  /* one level's numbers, worked out once per download */
+  function tpModel(D) {
+    if (D.__m) return D.__m;
+    const S = D.students.map((s, i) => Object.assign({ i, st: {}, rounds: [] }, s));
+    D.prog.forEach(p => { if (S[p[0]]) S[p[0]].st[p[1]] = { u: String(p[2]).split('').map(c => c === '1'), s: String(p[3]).split('').map(Number), upd: p[4] }; });
+    const R = D.log.map(r => ({ t: r[0], si: r[1], k: r[2], isl: r[3], stars: r[4], f: r[5], q: r[6], sec: r[7] })).filter(r => S[r.si] && D.seas[r.k]).sort((a, b) => a.t - b.t);
+    R.forEach(r => S[r.si].rounds.push(r));
+    S.sort((a, b) => String(a.cls).localeCompare(String(b.cls)) || (Number(a.no) || 99) - (Number(b.no) || 99) || String(a.name).localeCompare(b.name));
+    D.__m = { S, R };
+    return D.__m;
+  }
+  function tpState(s, k, n) {
+    const x = s.st[k], u = [], st = [];
+    for (let j = 0; j < n; j++) { u.push(j === 0 || !!(x && x.u[j])); st.push(x ? Number(x.s[j]) || 0 : 0); }
+    return { u, s: st };
+  }
+  /* everything about one student in one chapter */
+  function tpStu(s, D, k, now) {
+    const n = D.seas[k].islands.length, st = tpState(s, k, n), rk = s.rounds.filter(r => r.k === k);
+    const stars = st.s.reduce((a, b) => a + b, 0), cleared = st.s.filter(x => x > 0).length;
+    return { s, k, n, st, rk, stars, max: 3 * n, cleared, finished: cleared === n, started: rk.length > 0 || stars > 0,
+      acc: tpAcc(rk), secq: tpSecQ(rk), time: rk.reduce((a, r) => a + r.sec, 0), last: rk.length ? rk[rk.length - 1].t : 0, upTo: st.u.lastIndexOf(true) + 1 };
+  }
+  /* who needs the teacher, most urgent first */
+  function tpFlags(x, D, medSecQ, now, withSea) {
+    const out = [], isl = j => 'Island ' + (j + 1) + ' ' + D.seas[x.k].islands[j], where = withSea ? tpChap(D.seas[x.k].title) + ' · ' : '';
+    if (!x.started) return withSea ? out : [{ sev: 1, tag: 'Not started', cls: 'info', why: 'No rounds in this chapter yet' }];
+    for (let j = 0; j < x.n; j++) {
+      const rj = x.rk.filter(r => r.isl === j);
+      if (rj.length >= 3 && x.st.s[j] <= 1 && !x.st.u[j + 1]) out.push({ sev: 4, tag: 'Stuck', cls: 'bad', why: where + isl(j) + ' · ' + tpN(rj.length, 'round') + ' · best ' + x.st.s[j] + '★' });
     }
-    $('#mxClass').innerHTML = '<div class="band"><h1>Class</h1><button class="btn cl-codes">' + ICON.key + 'Codes</button></div>' +
-      '<main class="page cl-page" style="grid-template-columns:minmax(0,1fr);align-content:start">' +
-      '<div class="cl-seas">' + seaChips + '</div>' + body + '</main>';
-    const R = $('#mxClass');
-    $$('.cl-sea', R).forEach(b => b.addEventListener('click', () => { clsSea = b.dataset.sea; clsName = ''; renderClass(); }));
-    $$('.cl-cls', R).forEach(b => b.addEventListener('click', () => { clsName = b.dataset.cls; renderClass(); }));
-    $$('.cl-c.lock[data-e]', R).forEach(b => b.addEventListener('click', () => {
-      const s = d.students.find(x => x.email === b.dataset.e), k = +b.dataset.i + 1;
-      grantAsk([s.email], k, esc(s.name || s.email));
-    }));
-    const all = $('.cl-all', R);
-    if (all) all.addEventListener('click', () => {
-      const list = d.students.filter(s => s.cls === clsName);
-      pop({ title: 'Open for ' + (clsName || 'this group'), body: '<p class="cl-q">Open islands 1 to …</p><div class="cl-pick">' +
-          d.islands.map((nm, i) => '<button class="cl-pk" data-k="' + (i + 1) + '"><b>' + (i + 1) + '</b><span>' + esc(nm) + '</span></button>').join('') + '</div>' },
-        sh => $$('.cl-pk', sh).forEach(p => p.addEventListener('click', () => grantAsk(list.map(s => s.email), +p.dataset.k, 'all ' + list.length + ' students of ' + esc(clsName || 'this group')))));
-    });
-    $('.cl-codes', R).addEventListener('click', openCodes);
-    if (!d) loadClass(clsSea);
+    const l5 = x.rk.slice(-5), a5 = tpAcc(l5);
+    if (l5.length >= 3 && a5 < 0.5) out.push({ sev: 3, tag: 'Low accuracy', cls: 'bad', why: where + tpPct(a5) + ' first try in the last ' + l5.length + ' rounds' });
+    if (x.rk.length >= 3 && medSecQ && x.secq < medSecQ * 0.45 && x.acc < 0.6) out.push({ sev: 2, tag: 'Rushing', cls: 'warn', why: where + Math.round(x.secq) + ' s per question (group ' + Math.round(medSecQ) + ' s) · ' + tpPct(x.acc) + ' first try' });
+    if (!x.finished && x.last && now - x.last >= 7 * TPD) out.push({ sev: 2, tag: 'Inactive', cls: 'warn', why: where + 'Last played ' + tpAgo(x.last, now) + ' · open to Island ' + x.upTo });
+    return out;
   }
-  function loadClass(id) {
-    if (!id || !API) return;
-    call('getTeacherData', id).then(r => { clsData[id] = r; if (screen === 'class' && clsSea === id) renderClass(); },
-      e => { clsData[id] = { error: (e && e.message) || 'Could not load.' }; if (screen === 'class' && clsSea === id) renderClass(); });
+  const TP_ICON = {
+    bad: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5l7 12.5H1z" fill="currentColor"/><path d="M8 6v4M8 11.6v.6" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg>',
+    warn: '<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 4.5V8l2.5 1.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+    info: '<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="3 2"/></svg>',
+    live: '<i class="tp-dot"></i>',
+    ref: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v4.5h-4.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    back: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    x: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>',
+    tick: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+  };
+  const tpPill = f => '<span class="tp-pill ' + f.cls + '">' + TP_ICON[f.cls] + f.tag + '</span>';
+
+  function tpLoad(lv, quiet) {
+    if (!API) { TP.err = 'The teacher page needs the internet.'; renderTeach(); return; }
+    if (TP.busy) return;
+    TP.busy = true;
+    if (!quiet) renderTeach();
+    call('getAnalytics', lv || '').then(d => {
+      TP.busy = false; TP.err = '';
+      TP.levels = d.levels || []; TP.data[d.level] = d; TP.at[d.level] = Date.now();
+      if (!TP.lv || TP.lv === lv || !lv) TP.lv = d.level;
+      if (screen === 'teach') renderTeach();
+    }, e => { TP.busy = false; TP.err = (e && e.message) || 'Could not load.'; if (screen === 'teach') renderTeach(); });
   }
-  function grantAsk(emails, k, who) {
-    const d = clsData[clsSea], nm = d.islands[k - 1];
-    pop({ title: 'Open islands?', mark: 'info', body: '<p class="cl-q">Open <b>' + (k > 1 ? 'Islands 1–' + k : 'Island 1') + '</b> (' + esc(nm) + ') for <b>' + who + '</b>?</p><p class="cl-note">Stars, coins and XP stay the same.</p>',
+  function tpTick() {
+    clearInterval(TP.timer);
+    TP.timer = setInterval(() => {
+      if (screen !== 'teach') { clearInterval(TP.timer); TP.timer = 0; return; }
+      if (TP.page === 'progress' && !document.hidden && TP.lv) tpLoad(TP.lv, true);
+    }, 30000);
+  }
+
+  function renderTeach() {
+    if (!ME || !ME.teacher) { show('set'); return; }
+    if (!TP.timer) tpTick();
+    const R = $('#mxTeach'), D = TP.data[TP.lv];
+    const keep = { main: R.querySelector('.tp-main') ? R.querySelector('.tp-main').scrollTop : 0, rep: R.querySelector('.tp-rep .tp-rb') ? R.querySelector('.tp-rep .tp-rb').scrollTop : 0 };
+    const seg = '<div class="tp-seg" role="tablist">' + ['unlock', 'progress'].map(p => '<button role="tab" data-p="' + p + '" aria-selected="' + (TP.page === p) + '"' + (TP.page === p ? ' class="on"' : '') + '>' + (p === 'unlock' ? 'Unlock' : 'Progress') + '</button>').join('') + '</div>';
+    const meta = TP.page === 'progress' && D ? '<span class="tp-meta">' + TP_ICON.live + 'Live · updated ' + new Date(TP.at[TP.lv]).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', second: '2-digit' }) +
+      '<button class="tp-ref" aria-label="Refresh">' + TP_ICON.ref + '</button></span>' : '';
+    let body;
+    if (!D) body = '<div class="empty tp-empty">' + esc(TP.err || 'Loading…') + (TP.err ? '<button class="btn tp-retry">Try again</button>' : '') + '</div>';
+    else {
+      if (TP.sea[TP.lv] == null) { const R0 = tpModel(D).R; TP.sea[TP.lv] = R0.length ? R0[R0.length - 1].k : 0; }   // start on the chapter played last
+      let k = TP.sea[TP.lv];
+      if (k === 'all') { if (TP.page === 'unlock') k = 0; }
+      else if (typeof k !== 'number' || k >= D.seas.length) k = TP.sea[TP.lv] = 0;
+      const lvRow = '<div class="tp-row"><span class="tp-lab">Level</span>' + TP.levels.map(l => '<button class="tp-chip tp-lv' + (l === TP.lv ? ' on' : '') + '" data-lv="' + esc(l) + '">' + esc(l) + '</button>').join('') + '</div>';
+      const chRow = '<div class="tp-row tp-chs"><span class="tp-lab">Chapter</span>' + (TP.page === 'progress' ? '<button class="tp-chip tp-ch' + (k === 'all' ? ' on' : '') + '" data-k="all"><b class="tp-all">All</b>All chapters</button>' : '') +
+        D.seas.map((x, i) => { const bc = bookColor(x.title); return '<button class="tp-chip tp-ch' + (k === i ? ' on' : '') + '" data-k="' + i + '" style="--bc:' + (bc ? bc.p : '#3E8EDE') + '"><b>' + esc(tpChap(x.title)) + '</b>' + esc(x.name) + '</button>'; }).join('') + '</div>';
+      body = lvRow + chRow + (TP.page === 'unlock' ? tpUnlock(D, k) : k === 'all' ? tpAll(D) : tpSea(D, k));
+    }
+    R.innerHTML = '<div class="band tp-band"><button class="tp-back" aria-label="Back to Settings">' + TP_ICON.back + '</button><h1>Teacher</h1>' + seg + meta + '</div>' +
+      '<main class="tp-main' + (TP.page === 'unlock' ? ' tp-un' : '') + '">' + body + '</main>' + (TP.rep != null && D ? tpReport(D) : '');
+    const main = $('.tp-main', R); main.scrollTop = keep.main;
+    const rb = $('.tp-rep .tp-rb', R); if (rb) rb.scrollTop = keep.rep;
+    tpWire(R, D);
+    if (!D && !TP.busy && !TP.err) tpLoad(TP.lv, true);   // first visit to this level
+  }
+
+  /* ---------- Unlock: pick an island, then tick students ---------- */
+  function tpUnlock(D, k) {
+    const sea = D.seas[k], n = sea.islands.length, key = TP.lv + ':' + k, up = TP.isl[key] || 0, pick = TP.pick[key] || (TP.pick[key] = {});
+    const { S } = tpModel(D);
+    const isl = '<section class="tp-card"><h2><span class="tp-n">1</span>Open up to island</h2><div class="tp-isls">' +
+      sea.islands.map((nm, j) => '<button class="tp-isl' + (up === j + 1 ? ' on' : '') + (up && j < up ? ' in' : '') + '" data-up="' + (j + 1) + '"><b>' + (j + 1) + '</b><span>' + esc(nm) + '</span></button>').join('') + '</div></section>';
+    const rows = S.map(s => {
+      const st = tpState(s, k, n), done = up && st.u.slice(0, up).every(Boolean), on = !done && !!pick[s.email];
+      const dots = st.u.map((u, j) => '<i class="' + (!u ? 'lk' : st.s[j] ? 's' + st.s[j] : 'op') + (up && j < up && !u ? ' will' : '') + '"></i>').join('');
+      return '<button class="tp-who' + (on ? ' on' : '') + (done ? ' done' : '') + '" data-e="' + esc(s.email) + '" role="checkbox" aria-checked="' + on + '"' + (done ? ' disabled' : '') + '>' +
+        '<span class="tp-box">' + TP_ICON.tick + '</span><span class="tp-cn">' + esc(s.cls) + (s.no !== '' ? ' · ' + esc(s.no) : '') + '</span><span class="tp-nm">' + esc(s.name) + '</span>' +
+        '<span class="tp-dots" aria-hidden="true">' + dots + '</span><span class="tp-sub">' + (done ? 'Already open' : 'Open to Island ' + (st.u.lastIndexOf(true) + 1)) + '</span></button>';
+    }).join('');
+    const can = S.filter(s => !(up && tpState(s, k, n).u.slice(0, up).every(Boolean))), nPick = can.filter(s => pick[s.email]).length, all = can.length && nPick === can.length;
+    const who = '<section class="tp-card"><h2><span class="tp-n">2</span>Who<span class="tp-cnt">' + nPick + ' picked</span>' +
+      '<button class="tp-all-b' + (all ? ' on' : '') + '"' + (can.length ? '' : ' disabled') + ' role="checkbox" aria-checked="' + !!all + '"><span class="tp-box">' + TP_ICON.tick + '</span>Select all</button></h2>' +
+      (rows ? '<div class="tp-whos">' + rows + '</div>' : '<div class="empty">No students in ' + esc(TP.lv) + ' yet.</div>') +
+      '<div class="tp-key"><i class="s3"></i>stars <i class="op"></i>open <i class="lk"></i>locked <i class="lk will"></i>will open</div></section>';
+    const go = '<div class="tp-go"><button class="btn tp-open"' + (up && nPick ? '' : ' disabled') + '>' +
+      (!up ? 'Pick an island first' : !nPick ? 'Pick students' : 'Open ' + (up > 1 ? 'Islands 1–' + up : 'Island 1') + ' for ' + nPick + (nPick > 1 ? ' students' : ' student')) + '</button></div>';
+    return isl + who + go;
+  }
+  function tpGrant(D, k) {
+    const key = TP.lv + ':' + k, up = TP.isl[key], sea = D.seas[k], pick = TP.pick[key] || {};
+    const { S } = tpModel(D), list = S.filter(s => pick[s.email] && !tpState(s, k, sea.islands.length).u.slice(0, up).every(Boolean));
+    if (!up || !list.length) return;
+    pop({ title: 'Open islands?', mark: 'info', body: '<p class="cl-q">Open <b>' + (up > 1 ? 'Islands 1–' + up : 'Island 1') + '</b> of ' + esc(tpChap(sea.title)) + ' for <b>' + list.length + (list.length > 1 ? ' students' : ' student') + '</b>?</p>' +
+        '<p class="cl-note">' + esc(list.slice(0, 6).map(s => s.name).join(', ') + (list.length > 6 ? ' and ' + (list.length - 6) + ' more' : '')) + '</p><p class="cl-note">Stars, coins and XP stay the same.</p>',
       acts: [{ id: 'no', t: 'Cancel', cls: 'cream' }, { id: 'yes', t: 'Open' }],
       on: { yes: () => {
-        if (clsBusy) return; clsBusy = true; closeModal();
-        call('grantIslands', clsSea, emails, k).then(r => {
-          clsBusy = false;
+        closeModal();
+        call('grantIslands', sea.id, list.map(s => s.email), up).then(r => {
           const got = (r.changed || []).filter(c => c.opened > 0).length;
           toast(got ? 'Opened for ' + got + (got > 1 ? ' students' : ' student') : 'Already open', got ? 'ok' : 'info');
-          delete clsData[clsSea]; if (screen === 'class') renderClass();
-        }, e => { clsBusy = false; toast((e && e.message) || 'Could not open. Try again.', 'bad'); });
+          TP.pick[key] = {}; tpLoad(TP.lv, true);
+        }, e => toast((e && e.message) || 'Could not open. Try again.', 'bad'));
       } } });
   }
-  /* the fixed unlock codes live in each sea's own file (students never need them now) */
-  function codesOf(id) {
-    const f = window.MX_CONFIG && MX_CONFIG.SEAS && MX_CONFIG.SEAS[id];
-    if (!f || !APP || !APP.seaUrl) return Promise.resolve(null);
-    return fetch(new URL(f, new URL(APP.seaUrl(id), location.href)).href).then(r => r.text()).then(t => {
-      const m = t.match(/UNLOCK_CODES\s*=\s*\{([\s\S]*?)\}/), o = {};
-      if (m) m[1].replace(/(\d+)\s*:\s*'([^']*)'/g, (_, k, v) => { o[k] = v; });
-      return o;
-    }).catch(() => null);
+
+  const tpNone = () => '<section class="tp-card"><p class="tp-none">No ' + esc(TP.lv) + ' students have joined yet. They appear here after they sign in and pick their class.</p></section>';
+  /* ---------- Progress: one chapter ---------- */
+  function tpKpi(label, val, sub, bar) {
+    return '<div class="tp-kpi"><span class="kl">' + label + '</span><b class="kv">' + val + '</b>' + (bar != null ? '<span class="tp-bar"><i style="width:' + Math.round(Math.max(0, Math.min(1, bar)) * 100) + '%"></i></span>' : '') + (sub ? '<span class="ks">' + sub + '</span>' : '') + '</div>';
   }
-  function openCodes() {
-    const x = seas().find(s => s.id === clsSea);
-    if (!x) return;
-    const sh = pop({ title: 'Codes · ' + esc(clsChap(x.title)), body: '<div class="empty" style="min-height:120px">Loading…</div>' });
-    codesOf(clsSea).then(o => {
-      if (!sh.isConnected) return;
-      const rows = (x.islands || []).map((nm, i) => i && o && o[i + 1] ? '<div class="cl-code"><span class="no">' + (i + 1) + '</span><span class="nm">' + esc(nm) + '</span><b>' + esc(o[i + 1]) + '</b></div>' : '').join('');
-      $('.mbody', sh).innerHTML = (rows ? '<div class="cl-codes-l">' + rows + '</div>' : '<div class="empty" style="min-height:120px">No codes for this sea.</div>') +
-        (rows ? '<div class="macts one"><button class="btn" data-p="1">Print</button></div>' : '');
-      const pb = $('[data-p]', sh);
-      if (pb) pb.addEventListener('click', () => printCodes(x, o));
+  function tpLive(D, rs, now) {
+    const { S } = tpModel(D), t0 = new Date(now), multi = new Set(rs.map(r => r.k)).size > 1; t0.setHours(0, 0, 0, 0);
+    const recent = rs.filter(r => now - r.t <= TP_LIVE), today = rs.filter(r => r.t >= t0.getTime());
+    const on = {};
+    recent.forEach(r => { on[r.si] = r; });
+    S.forEach(s => { if (!on[s.i] && s.lastSeen && now - s.lastSeen <= TP_LIVE) on[s.i] = { t: s.lastSeen, app: true }; });
+    const ids = Object.keys(on).sort((a, b) => on[b].t - on[a].t);
+    const nowList = ids.length ? ids.map(i => { const r = on[i], s = S.find(x => x.i === +i); return '<button class="tp-lv-r" data-s="' + i + '">' + TP_ICON.live + '<span class="nm">' + esc(s.name) + '</span><span class="tp-mut">' +
+        (r.app ? 'in the app' : (multi ? esc(tpChap(D.seas[r.k].title)) + ' · ' : '') + 'Island ' + (r.isl + 1) + ' · ' + r.stars + '★ · ' + tpPct(r.q ? r.f / r.q : null)) + '</span><span class="tp-ago">' + tpAgo(r.t, now, true) + '</span></button>'; }).join('')
+      : '<p class="tp-none">Nobody right now.</p>';
+    const feed = rs.slice(-6).reverse().map(r => { const s = S.find(x => x.i === r.si); return '<button class="tp-feed" data-s="' + r.si + '"><span class="tp-ago">' + tpAgo(r.t, now, true) + '</span><span class="nm">' + esc(s.name) + '</span><span class="tp-mut">' +
+      (multi ? esc(tpChap(D.seas[r.k].title)) + ' · ' : '') + 'Island ' + (r.isl + 1) + '</span>' + tpStars(r.stars) + '<b>' + tpPct(r.q ? r.f / r.q : null) + '</b></button>'; }).join('');
+    const todayS = {}; today.forEach(r => { todayS[r.si] = 1; });
+    return '<section class="tp-card tp-live"><h2>' + TP_ICON.live + 'Live</h2><div class="tp-today"><span><b>' + ids.length + '</b> playing now</span><span><b>' + today.length + '</b> rounds today</span><span><b>' + Object.keys(todayS).length + '</b> students today</span><span><b>' + tpPct(tpAcc(today)) + '</b> first try today</span></div>' +
+      '<div class="tp-lvl">' + nowList + '</div>' + (feed ? '<h3>Latest rounds</h3><div class="tp-feeds">' + feed + '</div>' : '') + '</section>';
+  }
+  function tpAttn(items, now) {
+    items.sort((a, b) => b.f.sev - a.f.sev || String(a.s.name).localeCompare(b.s.name));
+    const shown = items.slice(0, 10);
+    return '<section class="tp-card tp-attn"><h2>Needs attention<span class="tp-cnt">' + items.length + '</span></h2>' +
+      (shown.length ? '<div class="tp-at">' + shown.map(x => '<button class="tp-at-r" data-s="' + x.s.i + '">' + tpPill(x.f) + '<span class="nm">' + esc(x.s.name) + ' <span class="tp-mut">' + esc(x.s.cls) + '</span></span><span class="why">' + esc(x.f.why) + '</span></button>').join('') + '</div>' +
+        (items.length > shown.length ? '<p class="tp-none">+ ' + (items.length - shown.length) + ' more in the student table</p>' : '') : '<p class="tp-none">' + TP_ICON.tick + ' Everyone is on track.</p>') + '</section>';
+  }
+  function tpSea(D, k) {
+    const { S, R } = tpModel(D), now = D.now + (Date.now() - TP.at[TP.lv]), sea = D.seas[k], n = sea.islands.length;
+    if (!S.length) return tpNone();
+    const X = S.map(s => tpStu(s, D, k, now)), rs = R.filter(r => r.k === k), r7 = rs.filter(r => now - r.t <= 7 * TPD);
+    const N = X.length, started = X.filter(x => x.started), med = tpMed(started.map(x => x.secq));
+    const avgStars = N ? X.reduce((a, x) => a + x.stars, 0) / N : 0, time = rs.reduce((a, r) => a + r.sec, 0);
+    const kpis = '<div class="tp-kpis">' +
+      tpKpi('Started', started.length + '<small>/' + N + '</small>', N - started.length ? (N - started.length) + ' not started' : 'everyone', N ? started.length / N : 0) +
+      tpKpi('Average stars', avgStars.toFixed(1) + '<small>/' + 3 * n + '</small>', 'per student', avgStars / (3 * n)) +
+      tpKpi('Finished', X.filter(x => x.finished).length + '<small>/' + N + '</small>', 'a star on every island', N ? X.filter(x => x.finished).length / N : 0) +
+      tpKpi('First-try accuracy', tpPct(tpAcc(rs)), 'last 7 days: ' + tpPct(tpAcc(r7))) +
+      tpKpi('Rounds', rs.length, 'last 7 days: ' + r7.length) +
+      tpKpi('Time played', tpMins(time), started.length ? '≈ ' + tpMins(time / started.length) + ' per student' : '') + '</div>';
+    // islands
+    const all = tpAcc(rs), rows = sea.islands.map((nm, j) => {
+      const rj = rs.filter(r => r.isl === j), pl = {}; rj.forEach(r => { pl[r.si] = (pl[r.si] || 0) + 1; });
+      const players = Object.keys(pl).length, cleared = X.filter(x => x.st.s[j] > 0).length, three = X.filter(x => x.st.s[j] === 3).length;
+      const stuck = X.filter(x => (pl[x.s.i] || 0) >= 3 && x.st.s[j] <= 1 && !x.st.u[j + 1]).length;
+      return { j, nm, rj, players, cleared, three, stuck, acc: tpAcc(rj), rpp: players ? rj.length / players : null, secq: tpSecQ(rj) };
     });
+    const elig = rows.filter(r => r.players >= 3 && r.acc != null), hard = elig.length > 1 ? elig.reduce((a, b) => b.acc < a.acc ? b : a) : null;
+    const bott = rows.filter(r => r.stuck >= 2).sort((a, b) => b.stuck - a.stuck)[0];
+    const itab = '<section class="tp-card"><h2>Islands<span class="tp-sub2">whole ' + esc(TP.lv) + ' group · first try = right on the first answer</span></h2><div class="tp-tw"><table class="tp-t tp-it"><thead><tr><th class="l">Island</th><th>Played</th><th>Cleared</th><th>3★</th><th class="l w">First-try accuracy</th><th>Rounds<br>per player</th><th>Sec per<br>question</th><th class="l">Note</th></tr></thead><tbody>' +
+      rows.map(r => '<tr data-tip="' + esc('Island ' + (r.j + 1) + ' ' + r.nm + ': ' + r.players + ' played, ' + r.cleared + ' cleared, ' + r.three + ' with 3★, ' + tpN(r.rj.length, 'round')) + '"><td class="l"><span class="tp-in">' + (r.j + 1) + '</span>' + esc(r.nm) + '</td><td>' + r.players + '</td><td>' + r.cleared + '</td><td>' + r.three + '</td>' +
+        '<td class="l w">' + (r.acc == null ? '<span class="tp-mut">no rounds</span>' : '<span class="tp-hb"><i style="width:' + Math.round(r.acc * 100) + '%"></i>' + (all != null ? '<u style="left:' + Math.round(all * 100) + '%"></u>' : '') + '</span><b>' + tpPct(r.acc) + '</b>') + '</td>' +
+        '<td>' + (r.rpp == null ? '–' : r.rpp.toFixed(1)) + '</td><td>' + (r.secq == null ? '–' : Math.round(r.secq)) + '</td><td class="l">' +
+        (hard && hard.j === r.j ? '<span class="tp-pill bad">' + TP_ICON.bad + 'Hardest</span>' : '') + (r.stuck ? '<span class="tp-pill warn">' + TP_ICON.warn + r.stuck + ' stuck</span>' : '') + '</td></tr>').join('') +
+      '</tbody></table></div><p class="tp-foot">The thin line in each bar is the chapter average (' + tpPct(all) + ').' +
+      (hard ? ' Hardest island: <b>' + (hard.j + 1) + ' ' + esc(hard.nm) + '</b> (' + tpPct(hard.acc) + ').' : '') + (bott ? ' Most students stuck on <b>Island ' + (bott.j + 1) + '</b>.' : '') + '</p></section>';
+    const attn = []; X.forEach(x => tpFlags(x, D, med, now, false).forEach(f => attn.push({ s: x.s, f })));
+    return kpis + '<div class="tp-two">' + tpAttn(attn, now) + tpLive(D, rs, now) + '</div>' + itab + tpTable(D, X, k, now, med);
   }
-  function printCodes(x, o) {
-    const rows = (x.islands || []).map((nm, i) => i && o[i + 1] ? '<tr><td>' + (i + 1) + '</td><td>' + esc(nm) + '</td><td class="c">' + esc(o[i + 1]) + '</td></tr>' : '').join('');
-    const html = '<!DOCTYPE html><html><head><meta charset="utf-8"><title>' + esc(x.name) + ' codes</title><style>body{font:16px/1.4 Arial,sans-serif;margin:32px;color:#0A1726}h1{font-size:22px;margin:0 0 4px}p{margin:0 0 18px;color:#555}' +
-      'table{border-collapse:collapse;width:100%}td,th{border:1px solid #999;padding:8px 12px;text-align:left}th{background:#eee}td.c{font:700 20px "Courier New",monospace;letter-spacing:3px}</style></head><body>' +
-      '<h1>' + esc(x.title) + ' · ' + esc(x.name) + '</h1><p>Unlock codes (teachers only)</p><table><tr><th>Island</th><th>Name</th><th>Code</th></tr>' + rows + '</table>' +
-      '<script>window.onload=function(){window.print()}<\/script></body></html>';
-    const w = window.open('', '_blank');
-    if (!w) { toast('Allow pop-ups to print', 'info'); return; }
-    w.document.open(); w.document.write(html); w.document.close();
+  /* sortable student table; tap a row for the report */
+  function tpTable(D, X, k, now, med) {
+    const key = TP.sort, dir = TP.dir, val = x => key === 'name' ? String(x.s.name) : key === 'stars' ? x.stars : key === 'acc' ? (x.acc == null ? -1 : x.acc) : key === 'rounds' ? x.rk.length : key === 'time' ? x.time : key === 'last' ? x.last : null;
+    const list = X.slice();
+    if (key !== 'no') list.sort((a, b) => { const p = val(a), q = val(b); return (typeof p === 'string' ? p.localeCompare(q) : p - q) * dir; });
+    else if (dir < 0) list.reverse();
+    const th = (id, t, cls) => '<th class="tp-sort' + (cls ? ' ' + cls : '') + (key === id ? ' on' : '') + '" data-sort="' + id + '" aria-sort="' + (key === id ? (dir > 0 ? 'ascending' : 'descending') : 'none') + '">' + t + (key === id ? '<i>' + (dir > 0 ? '▲' : '▼') + '</i>' : '') + '</th>';
+    const isAll = k === 'all';
+    const cols = isAll ? D.seas.map(x => '<th class="tp-ch-h">' + esc(tpChap(x.title)) + '</th>').join('') : D.seas[k].islands.map((nm, j) => '<th class="tp-ih" title="' + esc(nm) + '">' + (j + 1) + '</th>').join('');
+    const rows = list.map(x => {
+      let cells;
+      if (isAll) cells = x.per.map(p => { const f = p.max ? p.stars / p.max : 0; return '<td class="tp-chc" data-tip="' + esc(tpChap(D.seas[p.k].title) + ': ' + p.stars + '/' + p.max + ' stars · ' + tpN(p.rk.length, 'round') + ' · ' + tpPct(p.acc) + ' first try') + '"><span class="tp-mb"><i style="width:' + Math.round(f * 100) + '%"></i></span><span class="v">' + (p.started ? Math.round(f * 100) + '%' : '–') + '</span></td>'; }).join('');
+      else cells = x.st.u.map((u, j) => { const rj = x.rk.filter(r => r.isl === j), sj = x.st.s[j];
+        const c = !u ? 'lk' : sj ? 's' + sj : rj.length ? 's0' : 'op';
+        return '<td class="tp-hc"><span class="tp-h ' + c + '" data-tip="' + esc('Island ' + (j + 1) + ' ' + D.seas[k].islands[j] + ' · ' + (!u ? 'locked' : sj + '★ · ' + tpN(rj.length, 'round') + (rj.length ? ' · ' + tpPct(tpAcc(rj)) + ' first try' : ''))) + '">' + (c === 'lk' ? '' : c === 'op' ? '' : sj) + '</span></td>'; }).join('');
+      const old = x.last && now - x.last >= 7 * TPD;
+      return '<tr class="tp-sr" data-s="' + x.s.i + '"><td class="tp-cn">' + esc(x.s.cls) + (x.s.no !== '' ? ' · ' + esc(x.s.no) : '') + '</td><td class="l tp-nmc">' + esc(x.s.name) + '</td>' + cells +
+        '<td><b>' + x.stars + '</b><small>/' + x.max + '</small></td><td>' + tpPct(x.acc) + '</td><td class="tp-rnd">' + x.rk.length + '</td><td class="tp-time">' + (x.time ? tpMins(x.time) : '–') + '</td><td class="' + (old ? 'tp-old' : '') + '">' + (old ? TP_ICON.warn : '') + tpAgo(x.last, now, true) + '</td></tr>';
+    }).join('');
+    return '<section class="tp-card"><h2>Students<span class="tp-sub2">tap a student for the full report · tap a heading to sort</span></h2><div class="tp-tw"><table class="tp-t tp-stab' + (isAll ? ' all' : '') + '"><thead><tr>' + th('no', 'Class') + th('name', 'Name', 'l') + cols +
+      th('stars', 'Stars') + th('acc', 'First try') + th('rounds', 'Rounds', 'tp-rnd') + th('time', 'Time', 'tp-time') + th('last', 'Last active') + '</tr></thead><tbody>' + (rows || '<tr><td colspan="20" class="tp-none">No students yet.</td></tr>') + '</tbody></table></div>' +
+      (isAll ? '' : '<div class="tp-key"><i class="s1"></i>1★ <i class="s2"></i>2★ <i class="s3"></i>3★ <i class="s0"></i>played, no star <i class="op"></i>open <i class="lk"></i>locked</div>') + '</section>';
   }
+  /* ---------- Progress: all chapters of the level ---------- */
+  function tpAll(D) {
+    const { S, R } = tpModel(D), now = D.now + (Date.now() - TP.at[TP.lv]), N = S.length;
+    if (!N) return tpNone();
+    const per = S.map(s => D.seas.map((_, k) => tpStu(s, D, k, now)));
+    const r7 = R.filter(r => now - r.t <= 7 * TPD), act7 = {}; r7.forEach(r => { act7[r.si] = 1; });
+    const totStars = per.reduce((a, p) => a + p.reduce((b, x) => b + x.stars, 0), 0), maxStars = D.seas.reduce((a, x) => a + 3 * x.islands.length, 0);
+    const kpis = '<div class="tp-kpis">' +
+      tpKpi('Students', N, Object.keys(act7).length + ' active in the last 7 days', N ? Object.keys(act7).length / N : 0) +
+      tpKpi('Stars collected', N ? Math.round(totStars / N) + '<small>/' + maxStars + '</small>' : '0', 'average per student', N ? totStars / N / maxStars : 0) +
+      tpKpi('First-try accuracy', tpPct(tpAcc(R)), 'last 7 days: ' + tpPct(tpAcc(r7))) +
+      tpKpi('Rounds', R.length, 'last 7 days: ' + r7.length) +
+      tpKpi('Time played', tpMins(R.reduce((a, r) => a + r.sec, 0)), 'all chapters') +
+      tpKpi('Finished a chapter', per.filter(p => p.some(x => x.finished)).length + '<small>/' + N + '</small>', 'a star on every island', N ? per.filter(p => p.some(x => x.finished)).length / N : 0) + '</div>';
+    const crow = D.seas.map((sea, k) => {
+      const X = per.map(p => p[k]), st = X.filter(x => x.started), rk = R.filter(r => r.k === k), avg = N ? X.reduce((a, x) => a + x.stars, 0) / N / (3 * sea.islands.length) : 0;
+      let hard = null;
+      sea.islands.forEach((nm, j) => { const rj = rk.filter(r => r.isl === j), pl = {}; rj.forEach(r => { pl[r.si] = 1; }); const a = tpAcc(rj); if (Object.keys(pl).length >= 3 && a != null && (!hard || a < hard.a)) hard = { j, nm, a }; });
+      const bc = bookColor(sea.title);
+      return '<tr class="tp-cr" data-k="' + k + '"><td class="l"><span class="tp-cb" style="--bc:' + (bc ? bc.p : '#3E8EDE') + '">' + esc(tpChap(sea.title)) + '</span>' + esc(sea.name) + '</td><td>' + st.length + '<small>/' + N + '</small></td>' +
+        '<td class="l w"><span class="tp-hb"><i style="width:' + Math.round(avg * 100) + '%"></i></span><b>' + tpPct(avg) + '</b></td><td class="tp-fin">' + X.filter(x => x.finished).length + '</td><td>' + tpPct(tpAcc(rk)) + '</td><td>' + rk.filter(r => now - r.t <= 7 * TPD).length + '</td>' +
+        '<td class="l">' + (hard ? '<span class="tp-in">' + (hard.j + 1) + '</span>' + esc(hard.nm) + ' <span class="tp-mut">' + tpPct(hard.a) + '</span>' : '<span class="tp-mut">–</span>') + '</td></tr>';
+    }).join('');
+    const ctab = '<section class="tp-card"><h2>Chapters<span class="tp-sub2">tap a chapter to open it</span></h2><div class="tp-tw"><table class="tp-t"><thead><tr><th class="l">Chapter</th><th>Started</th><th class="l w">Stars collected (average)</th><th class="tp-fin">Finished</th><th>First try</th><th>Rounds<br>last 7 days</th><th class="l">Hardest island</th></tr></thead><tbody>' + crow + '</tbody></table></div></section>';
+    const attn = [], meds = D.seas.map((_, k) => tpMed(per.map(p => p[k]).filter(x => x.started).map(x => x.secq)));
+    S.forEach((s, i) => {
+      const p = per[i], last = s.rounds.length ? s.rounds[s.rounds.length - 1].t : 0;
+      if (!s.rounds.length) { attn.push({ s, f: { sev: 1, tag: 'Not started', cls: 'info', why: 'No rounds in any chapter yet' } }); return; }
+      if (now - last >= 7 * TPD) attn.push({ s, f: { sev: 2, tag: 'Inactive', cls: 'warn', why: 'Last played ' + tpAgo(last, now) } });
+      p.forEach((x, k) => tpFlags(x, D, meds[k], now, true).filter(f => f.tag !== 'Inactive').forEach(f => attn.push({ s, f })));
+    });
+    const X = S.map((s, i) => { const p = per[i], rk = s.rounds; return { s, per: p, rk, stars: p.reduce((a, x) => a + x.stars, 0), max: maxStars, acc: tpAcc(rk), time: rk.reduce((a, r) => a + r.sec, 0), last: rk.length ? rk[rk.length - 1].t : 0 }; });
+    return kpis + '<div class="tp-two">' + tpAttn(attn, now) + tpLive(D, R, now) + '</div>' + ctab + tpTable(D, X, 'all', now);
+  }
+
+  /* ---------- one student's report ---------- */
+  function tpTrend(rs, avg) {
+    if (!rs.length) return '<p class="tp-none">No rounds yet.</p>';
+    const W = 520, H = 180, L = 46, Rr = 80, T = 12, B = 26, w = W - L - Rr, h = H - T - B, n = rs.length;
+    const X = i => L + (n === 1 ? w / 2 : i * w / (n - 1)), Y = v => T + h * (1 - v);
+    let g = '';
+    [0, 0.5, 1].forEach(v => { g += '<line x1="' + L + '" x2="' + (L + w) + '" y1="' + Y(v) + '" y2="' + Y(v) + '" class="gr"/><text x="' + (L - 6) + '" y="' + (Y(v) + 4) + '" class="ax" text-anchor="end">' + Math.round(v * 100) + '%</text>'; });
+    if (avg != null) g += '<line x1="' + L + '" x2="' + (L + w) + '" y1="' + Y(avg) + '" y2="' + Y(avg) + '" class="ref"/><text x="' + (L + w + 6) + '" y="' + (Y(avg) + 4) + '" class="ax">group ' + tpPct(avg) + '</text>';
+    const pts = rs.map((r, i) => [X(i), Y(r.q ? r.f / r.q : 0)]);
+    g += '<polyline points="' + pts.map(p => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' ') + '" class="ln"/>';
+    g += rs.map((r, i) => '<circle cx="' + pts[i][0].toFixed(1) + '" cy="' + pts[i][1].toFixed(1) + '" r="4.5" class="pt"/><rect x="' + (pts[i][0] - Math.max(8, w / n / 2)).toFixed(1) + '" y="' + T + '" width="' + Math.max(16, w / n).toFixed(1) + '" height="' + h + '" class="hit" data-tip="' + esc(tpDay(r.t) + ' · Island ' + (r.isl + 1) + ' · ' + r.stars + '★ · ' + tpPct(r.q ? r.f / r.q : 0) + ' first try') + '"/>').join('');
+    g += '<text x="' + L + '" y="' + (H - 6) + '" class="ax">' + esc(tpDay(rs[0].t)) + '</text><text x="' + (L + w) + '" y="' + (H - 6) + '" class="ax" text-anchor="end">' + esc(tpDay(rs[n - 1].t)) + '</text>';
+    return '<svg class="tp-svg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="First-try accuracy of the last ' + n + ' rounds">' + g + '</svg>';
+  }
+  function tpDays(rs, now) {
+    const W = 520, H = 180, L = 28, Rr = 8, T = 14, B = 26, w = W - L - Rr, h = H - T - B, days = [];
+    const d0 = new Date(now); d0.setHours(0, 0, 0, 0);
+    for (let i = 13; i >= 0; i--) { const a = d0.getTime() - i * TPD; days.push({ a, n: rs.filter(r => r.t >= a && r.t < a + TPD).length }); }
+    const mx = Math.max(1, ...days.map(d => d.n)), bw = w / 14;
+    let g = '<line x1="' + L + '" x2="' + (L + w) + '" y1="' + (T + h) + '" y2="' + (T + h) + '" class="gr"/><text x="' + (L - 6) + '" y="' + (T + 4) + '" class="ax" text-anchor="end">' + mx + '</text><text x="' + (L - 6) + '" y="' + (T + h + 4) + '" class="ax" text-anchor="end">0</text>';
+    days.forEach((d, i) => {
+      const x = L + i * bw + 1, bwid = bw - 2, bh = d.n ? Math.max(4, h * d.n / mx) : 0, y = T + h - bh, rr = Math.min(4, bh);
+      if (bh) g += '<path d="M' + x.toFixed(1) + ' ' + (T + h) + 'V' + (y + rr).toFixed(1) + 'Q' + x.toFixed(1) + ' ' + y.toFixed(1) + ' ' + (x + rr).toFixed(1) + ' ' + y.toFixed(1) + 'H' + (x + bwid - rr).toFixed(1) + 'Q' + (x + bwid).toFixed(1) + ' ' + y.toFixed(1) + ' ' + (x + bwid).toFixed(1) + ' ' + (y + rr).toFixed(1) + 'V' + (T + h) + 'Z" class="bar"/>';
+      g += '<rect x="' + (L + i * bw) + '" y="' + T + '" width="' + bw + '" height="' + h + '" class="hit" data-tip="' + esc(tpDay(d.a) + ' · ' + d.n + (d.n === 1 ? ' round' : ' rounds')) + '"/>';
+      if (i % 2 === 1 || i === 13) g += '<text x="' + (L + i * bw + bw / 2).toFixed(1) + '" y="' + (H - 6) + '" class="ax" text-anchor="middle">' + new Date(d.a).getDate() + '</text>';
+    });
+    return '<svg class="tp-svg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Rounds per day, last 14 days">' + g + '</svg>';
+  }
+  function tpReport(D) {
+    const { S, R } = tpModel(D), s = S.find(x => x.i === TP.rep);
+    if (!s) return '';
+    const now = D.now + (Date.now() - TP.at[TP.lv]), k = TP.sea[TP.lv] === 'all' ? 'all' : TP.sea[TP.lv] || 0;
+    const rs = k === 'all' ? s.rounds : s.rounds.filter(r => r.k === k), grs = k === 'all' ? R : R.filter(r => r.k === k);
+    const acc = tpAcc(rs), gacc = tpAcc(grs), last = rs.length ? rs[rs.length - 1].t : 0, finds = [];
+    let tiles, table;
+    if (k === 'all') {
+      const per = D.seas.map((_, kk) => tpStu(s, D, kk, now)), st = per.reduce((a, x) => a + x.stars, 0), mx = per.reduce((a, x) => a + x.max, 0);
+      tiles = tpKpi('Stars', st + '<small>/' + mx + '</small>', 'all chapters', mx ? st / mx : 0);
+      table = '<table class="tp-t"><thead><tr><th class="l">Chapter</th><th class="l w">Stars</th><th>Rounds</th><th>First try</th><th>Time</th><th>Last played</th></tr></thead><tbody>' +
+        per.map(x => '<tr><td class="l"><span class="tp-cb" style="--bc:' + ((bookColor(D.seas[x.k].title) || {}).p || '#3E8EDE') + '">' + esc(tpChap(D.seas[x.k].title)) + '</span>' + esc(D.seas[x.k].name) + '</td><td class="l w"><span class="tp-hb"><i style="width:' + Math.round(x.stars / x.max * 100) + '%"></i></span><b>' + x.stars + '/' + x.max + '</b></td><td>' + x.rk.length + '</td><td>' + tpPct(x.acc) + '</td><td>' + (x.time ? tpMins(x.time) : '–') + '</td><td>' + tpAgo(x.last, now, true) + '</td></tr>').join('') + '</tbody></table>';
+      per.forEach(x => tpFlags(x, D, null, now, true).forEach(f => { if (f.tag !== 'Rushing') finds.push(f); }));
+    } else {
+      const x = tpStu(s, D, k, now), sea = D.seas[k], med = tpMed(S.map(y => tpStu(y, D, k, now)).filter(y => y.started).map(y => y.secq));
+      tiles = tpKpi('Stars', x.stars + '<small>/' + x.max + '</small>', x.cleared + ' of ' + x.n + ' islands cleared', x.stars / x.max);
+      table = '<table class="tp-t"><thead><tr><th class="l">Island</th><th>Stars</th><th>Rounds</th><th class="l w">First try (all rounds)</th><th>Best round</th><th>Sec per<br>question</th><th>Last played</th></tr></thead><tbody>' +
+        sea.islands.map((nm, j) => { const rj = x.rk.filter(r => r.isl === j), a = tpAcc(rj), gj = tpAcc(grs.filter(r => r.isl === j)), best = rj.length ? Math.max(...rj.map(r => r.q ? r.f / r.q : 0)) : null;
+          return '<tr class="' + (x.st.u[j] ? '' : 'tp-lkr') + '"><td class="l"><span class="tp-in">' + (j + 1) + '</span>' + esc(nm) + '</td><td>' + (x.st.u[j] ? '<span class="tp-h ' + (x.st.s[j] ? 's' + x.st.s[j] : rj.length ? 's0' : 'op') + '">' + (x.st.s[j] || (rj.length ? '0' : '')) + '</span>' : '<span class="tp-h lk"></span>') + '</td><td>' + rj.length + '</td>' +
+            '<td class="l w">' + (a == null ? '<span class="tp-mut">' + (x.st.u[j] ? 'not played' : 'locked') + '</span>' : '<span class="tp-hb"><i style="width:' + Math.round(a * 100) + '%"></i>' + (gj != null ? '<u style="left:' + Math.round(gj * 100) + '%"></u>' : '') + '</span><b>' + tpPct(a) + '</b>') + '</td>' +
+            '<td>' + tpPct(best) + '</td><td>' + (rj.length ? Math.round(tpSecQ(rj)) : '–') + '</td><td>' + (rj.length ? tpAgo(rj[rj.length - 1].t, now, true) : '–') + '</td></tr>'; }).join('') + '</tbody></table><p class="tp-foot">The thin line in each bar is the group average for that island.</p>';
+      tpFlags(x, D, med, now, false).forEach(f => finds.push(f));
+      // weakest island vs group, a clear trend, and what went well
+      let weak = null;
+      sea.islands.forEach((nm, j) => { const rj = x.rk.filter(r => r.isl === j), a = tpAcc(rj), gj = tpAcc(grs.filter(r => r.isl === j)); if (rj.length && a != null && gj != null && gj - a >= 0.1 && (!weak || gj - a > weak.d)) weak = { j, nm, a, gj, d: gj - a }; });
+      if (weak) finds.push({ sev: 1, tag: 'Weakest', cls: 'warn', why: 'Island ' + (weak.j + 1) + ' ' + weak.nm + ': ' + tpPct(weak.a) + ' first try (group ' + tpPct(weak.gj) + ')' });
+      const three = x.st.s.map((v, j) => v === 3 ? j + 1 : 0).filter(Boolean);
+      if (three.length) finds.push({ sev: 0, tag: 'Strong', cls: 'good', why: '3★ on ' + (three.length === x.n ? 'every island' : 'Island ' + three.join(', ')) });
+    }
+    const l10 = rs.slice(-10);
+    if (l10.length >= 6) { const a1 = tpAcc(l10.slice(0, Math.floor(l10.length / 2))), a2 = tpAcc(l10.slice(Math.floor(l10.length / 2))); if (Math.abs(a2 - a1) >= 0.1) finds.push({ sev: 0, tag: a2 > a1 ? 'Improving' : 'Dropping', cls: a2 > a1 ? 'good' : 'warn', why: 'First try ' + tpPct(a1) + ' → ' + tpPct(a2) + ' over the last ' + l10.length + ' rounds' }); }
+    if (!rs.length) finds.push({ sev: 1, tag: 'Not started', cls: 'info', why: k === 'all' ? 'No rounds yet' : 'No rounds in this chapter yet' });
+    const good = '<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="currentColor"/><path d="M4.6 8.3l2.2 2.2 4.6-4.8" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    const pill = f => '<span class="tp-pill ' + f.cls + '">' + (f.cls === 'good' ? good : TP_ICON[f.cls]) + f.tag + '</span>';
+    finds.sort((a, b) => b.sev - a.sev);
+    const recent = rs.slice(-8).reverse().map(r => '<tr><td class="l">' + esc(tpDay(r.t)) + ' <span class="tp-mut">' + new Date(r.t).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }) + '</span></td><td class="l">' + (k === 'all' ? esc(tpChap(D.seas[r.k].title)) + ' · ' : '') + 'Island ' + (r.isl + 1) + ' ' + esc(D.seas[r.k].islands[r.isl] || '') + '</td><td>' + tpStars(r.stars) + '</td><td>' + r.f + '/' + r.q + '</td><td>' + tpMins(r.sec) + '</td></tr>').join('');
+    return '<div class="tp-rep" role="dialog" aria-label="Student report"><div class="tp-rh"><div><h2>' + esc(s.name) + '</h2><p>' + esc(s.cls) + (s.no !== '' ? ' · No. ' + esc(s.no) : '') + ' · ' + esc(k === 'all' ? 'All chapters' : tpChap(D.seas[k].title) + ' ' + D.seas[k].name) + '</p></div>' +
+      '<button class="tp-x" aria-label="Close">' + TP_ICON.x + '</button></div><div class="tp-rb">' +
+      '<div class="tp-kpis">' + tiles + tpKpi('First-try accuracy', tpPct(acc), 'group ' + tpPct(gacc)) + tpKpi('Rounds', rs.length, rs.filter(r => now - r.t <= 7 * TPD).length + ' in the last 7 days') + tpKpi('Time played', tpMins(rs.reduce((a, r) => a + r.sec, 0)), rs.length ? Math.round(tpSecQ(rs)) + ' s per question' : '') + tpKpi('Last active', tpAgo(Math.max(last, s.lastSeen || 0), now, true), last ? 'last round ' + tpAgo(last, now) : 'no rounds') + tpKpi('Level', 'Lv ' + s.level, s.xp + ' XP in total') + '</div>' +
+      '<section class="tp-card"><h2>Findings</h2>' + (finds.length ? '<div class="tp-finds">' + finds.map(f => '<div class="tp-fd">' + pill(f) + '<span>' + esc(f.why) + '</span></div>').join('') + '</div>' : '<p class="tp-none">Nothing stands out.</p>') + '</section>' +
+      '<div class="tp-two"><section class="tp-card"><h2>First-try accuracy<span class="tp-sub2">' + (rs.length === 1 ? 'one round' : 'last ' + Math.min(20, rs.length) + ' rounds') + '</span></h2>' + tpTrend(rs.slice(-20), gacc) + '</section><section class="tp-card"><h2>Rounds per day<span class="tp-sub2">last 14 days</span></h2>' + tpDays(rs, now) + '</section></div>' +
+      '<section class="tp-card"><h2>' + (k === 'all' ? 'Chapters' : 'Islands') + '</h2><div class="tp-tw">' + table + '</div></section>' +
+      (recent ? '<section class="tp-card"><h2>Recent rounds</h2><div class="tp-tw"><table class="tp-t"><thead><tr><th class="l">When</th><th class="l">Island</th><th>Stars</th><th>First try</th><th>Time</th></tr></thead><tbody>' + recent + '</tbody></table></div></section>' : '') +
+      '</div></div>';
+  }
+
+  /* ---------- taps ---------- */
+  function tpWire(R, D) {
+    $('.tp-back', R).addEventListener('click', () => { TP.rep = null; show('set'); });
+    $$('.tp-seg button', R).forEach(b => b.addEventListener('click', () => { if (TP.page === b.dataset.p) return; TP.page = b.dataset.p; TP.rep = null; renderTeach(); $('.tp-main', R).scrollTop = 0; if (TP.page === 'progress' && TP.lv) tpLoad(TP.lv, true); }));
+    const ref = $('.tp-ref', R); if (ref) ref.addEventListener('click', () => tpLoad(TP.lv, true));
+    const rt = $('.tp-retry', R); if (rt) rt.addEventListener('click', () => tpLoad(TP.lv));
+    $$('.tp-lv', R).forEach(b => b.addEventListener('click', () => { const l = b.dataset.lv; if (l === TP.lv) return; TP.lv = l; TP.rep = null; if (!TP.data[l]) tpLoad(l); else { renderTeach(); tpLoad(l, true); } }));
+    $$('.tp-ch', R).forEach(b => b.addEventListener('click', () => { TP.sea[TP.lv] = b.dataset.k === 'all' ? 'all' : +b.dataset.k; TP.rep = null; renderTeach(); }));
+    $$('.tp-cr', R).forEach(b => b.addEventListener('click', () => { TP.sea[TP.lv] = +b.dataset.k; renderTeach(); $('.tp-main', R).scrollTop = 0; }));
+    if (!D) return;
+    const k = TP.sea[TP.lv], key = TP.lv + ':' + k;
+    $$('.tp-isl', R).forEach(b => b.addEventListener('click', () => { TP.isl[key] = +b.dataset.up; renderTeach(); }));
+    $$('.tp-who', R).forEach(b => b.addEventListener('click', () => { const p = TP.pick[key] || (TP.pick[key] = {}); p[b.dataset.e] = !p[b.dataset.e]; renderTeach(); }));
+    const ab = $('.tp-all-b', R); if (ab) ab.addEventListener('click', () => {
+      const p = TP.pick[key] || (TP.pick[key] = {}), on = ab.classList.contains('on');
+      $$('.tp-who:not(.done)', R).forEach(b => { p[b.dataset.e] = !on; });
+      renderTeach();
+    });
+    const go = $('.tp-open', R); if (go) go.addEventListener('click', () => tpGrant(D, k));
+    $$('.tp-sort', R).forEach(h => h.addEventListener('click', () => { const s = h.dataset.sort; if (TP.sort === s) TP.dir = -TP.dir; else { TP.sort = s; TP.dir = s === 'no' || s === 'name' ? 1 : -1; } renderTeach(); }));
+    $$('[data-s]', R).forEach(b => b.addEventListener('click', () => { TP.rep = +b.dataset.s; renderTeach(); }));
+    const x = $('.tp-x', R); if (x) x.addEventListener('click', () => { TP.rep = null; renderTeach(); });
+  }
+  /* one small tooltip for every number on the page (mouse hover, or a tap on the iPad) */
+  (function () {
+    let tip = null, hideT = 0;
+    const put = (el, e) => {
+      if (!tip) { tip = document.createElement('div'); tip.className = 'tp-tip'; document.body.appendChild(tip); }
+      tip.textContent = el.dataset.tip; tip.hidden = false;
+      const b = document.body.getBoundingClientRect(), z = (b.width / document.body.offsetWidth) || 1;
+      const x = (e.clientX - b.left) / z, y = (e.clientY - b.top) / z, w = tip.offsetWidth, W = document.body.offsetWidth;
+      tip.style.left = Math.max(8, Math.min(W - w - 8, x - w / 2)) + 'px'; tip.style.top = Math.max(8, y - tip.offsetHeight - 14) + 'px';
+      clearTimeout(hideT); if (e.pointerType !== 'mouse') hideT = setTimeout(() => { tip.hidden = true; }, 2600);
+    };
+    document.addEventListener('pointerover', e => { const el = e.target.closest && e.target.closest('#mxTeach [data-tip]'); if (el && e.pointerType === 'mouse') put(el, e); else if (tip && e.pointerType === 'mouse') tip.hidden = true; });
+    document.addEventListener('pointerdown', e => { const el = e.target.closest && e.target.closest('#mxTeach [data-tip]'); if (el) put(el, e); else if (tip) tip.hidden = true; }, true);
+    document.addEventListener('scroll', () => { if (tip) tip.hidden = true; }, true);
+  })();
    
   const LORE = [
     'Long ago, the city of Mathlantis sank into the sea.',
