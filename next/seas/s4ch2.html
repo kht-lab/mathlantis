@@ -593,6 +593,7 @@ html.calm #gameScreen .fbfinn,html.calm #gameScreen .tip{transition:none}
 .mx-port #gameScreen .stage{align-self:end;width:100%;max-height:var(--stmax,780px);height:100%}
 /* after the tries: the right answer turns green, the student taps it */
 #gameScreen .ammo .shell.show{background:#DDF3E4 !important;border-color:#2E9E5B !important;box-shadow:0 0 0 3px #2E9E5B,0 4px 0 var(--ol) !important}
+#gameScreen .ammo .shell.off[disabled]{background:#EFE7D2 !important;border-color:#B9AE95 !important;color:#8A8270 !important;opacity:.6 !important;transform:none}
 /* ===== 2.0 round-end card: one fixed size, nothing moves ===== */
 .modal .sheet.rcsheet{width:880px;max-width:calc(var(--app-vw,1180px) - 40px);height:560px;max-height:none;padding:0;overflow:hidden;text-align:left;border-radius:22px;box-shadow:0 8px 0 var(--ol)}
 .modal .sheet.rcsheet::before{display:none}
@@ -1556,7 +1557,7 @@ html.calm .vwater,html.calm .vamb{display:none}
     if (!shells.length || !rightBtn) return false;
     const tries = shells.length <= 2 ? 1 : 2;                  // wrong answers allowed before the right one is shown
     if (G.wrongN < tries) return false;
-    shells.forEach(b => { if (b !== rightBtn) b.disabled = true; });
+    shells.forEach(b => { if (b !== rightBtn && !b.disabled) { b.disabled = true; b.classList.add('off'); } });   // not picked: just faded, not red
     rightBtn.classList.add('show');
     return true;                                               // the right answer is now shown
   }
