@@ -524,6 +524,34 @@ html.calm .startb .bnc,html.calm .isl.cur .hop,html.calm .bob{animation:none !im
 .mx-port #gameScreen .pond .gator,.mx-port #gameScreen .pond .gator.finn{width:180px}
 #gameScreen .checkrow{display:flex}
 #gameScreen .checkrow .tbtn{width:100%;min-height:72px;font-size:24px}
+/* ===== question screen, Dec 2026 (approved): still question, no Finn while answering, answers without A/B/C/D, boxes as tall as their content ===== */
+/* 1. the question never floats */
+.raft{animation:none !important}
+/* 2. Finn only comes for feedback: a small Finn beside the tip line (never over the question or the answers) */
+#gameScreen .pond{display:none !important}
+#gameScreen{--fbw:72px}
+#gameScreen .fbfinn{grid-area:tip;align-self:end;justify-self:start;position:relative;z-index:3;width:var(--fbw,60px);height:var(--fbw,60px);margin:0 0 var(--tipmb,16px);pointer-events:none;
+  opacity:0;transform:translateY(10px) scale(.85);transition:opacity .16s ease,transform .24s cubic-bezier(.23,1,.32,1)}
+#gameScreen.fb .fbfinn{opacity:1;transform:none}
+#gameScreen .fbfinn #gGator{width:100%;height:100%;display:flex;align-items:flex-end;justify-content:center}
+#gameScreen .fbfinn .gator,#gameScreen .fbfinn .gator.finn{width:100% !important;height:auto;max-height:100%;margin:0 !important}
+#gameScreen .tip{display:block;box-sizing:border-box;min-height:var(--fbw,60px);padding-top:max(0px,calc((var(--fbw,60px) - 1.2em) / 2));margin-bottom:var(--tipmb,16px) !important;transition:padding-left .2s ease}   /* block, not flex: the tip has inline maths and spaces */
+#gameScreen.fb .tip{padding-left:calc(var(--fbw,60px) + 12px)}
+.mx-port #gameScreen{--tipmb:14px;--fbw:72px}
+html.calm #gameScreen .fbfinn,html.calm #gameScreen .tip{transition:none}
+/* 3 + 4. answers: no letter tiles, the answer is the whole box; boxes only as tall as the answer needs */
+#gameScreen .shell .k{display:none !important}
+#gameScreen .ammo{gap:12px !important}
+#gameScreen .ammo .shell,.mx-port #gameScreen .ammo .shell,
+#gameScreen .ammo:not(.four):not(.three):not(.num3):not(.pic3) .shell:not(.sm),.mx-port #gameScreen .ammo:not(.four):not(.three):not(.num3):not(.pic3) .shell:not(.sm),
+#gameScreen .ammo .shell.sm,.mx-port #gameScreen .ammo .shell.sm,.mx-port #gameScreen .ammo.four .shell{min-height:64px;height:auto;padding:12px 20px;line-height:1.25}
+#gameScreen .ammo.three .shell,#gameScreen .ammo.num3 .shell,#gameScreen .ammo.pic3 .shell,
+.mx-port #gameScreen .ammo.three .shell,.mx-port #gameScreen .ammo.num3 .shell,.mx-port #gameScreen .ammo.pic3 .shell{min-height:64px;padding:10px 8px}
+#gameScreen .shell .oh{max-width:100%;white-space:normal;overflow-wrap:break-word}
+#gameScreen .ammo.longs .shell{justify-content:flex-start;text-align:left}   /* one long answer: the whole set reads from the left */
+/* standing iPad + phone: the question panel is only as tall as the question needs (never tiny); question, tip and answers stay together a little below the middle */
+.mx-port #gameScreen:not([hidden]){grid-template-rows:auto minmax(0,1fr) auto auto minmax(0,.15fr);grid-template-areas:"hud" "stage" "tip" "ammo" "."}
+.mx-port #gameScreen .stage{align-self:end;width:100%;max-height:var(--stmax,780px);height:100%}
 /* ===== 2.0 round-end card: one fixed size, nothing moves ===== */
 .modal .sheet.rcsheet{width:880px;max-width:calc(var(--app-vw,1180px) - 40px);height:560px;max-height:none;padding:0;overflow:hidden;text-align:left;border-radius:22px;box-shadow:0 8px 0 var(--ol)}
 .modal .sheet.rcsheet::before{display:none}
@@ -564,6 +592,14 @@ html.calm .startb .bnc,html.calm .isl.cur .hop,html.calm .bob{animation:none !im
 .mx-port .rc{grid-template-columns:minmax(0,1fr);grid-template-rows:460px minmax(0,1fr)}
 .mx-port .rc .rstage{width:300px;height:210px}
 .rc-next .codebox{text-align:center}
+/* round end, Dec 2026: no unlock box (the map shows the new island); the blue side keeps Finn, stars and lines together in its middle */
+.rc-l{justify-content:center;gap:2px}
+.rc-hint{margin:12px 0 0}
+.modal .sheet.rcsheet{height:470px}
+.mx-port .modal .sheet.rcsheet{height:860px}
+.mx-port .rc{grid-template-rows:440px minmax(0,1fr)}
+.modal .sheet.rcsheet:has(.rc.daily){height:560px}
+.mx-port .modal .sheet.rcsheet:has(.rc.daily){height:980px}
 /* ===== 2.0 motion in a sea ===== */
 #gameScreen .ammo .shell.okk{background:#BFF0D2;border-color:#14794A}
 .hcoin{flex:none;display:flex;align-items:center;gap:6px;height:48px;padding:0 14px 0 8px;border-radius:999px;background:#0A1726;border:2px solid #2C4A66;color:var(--cream);font-weight:900;font-size:20px}
@@ -602,6 +638,14 @@ html.calm .vwater,html.calm .vamb{display:none}
 
 .pbar i.rv{box-shadow:inset 0 0 0 3px #B48CFF}
 .pbar i.rv.cur{box-shadow:inset 0 0 0 3px #B48CFF,0 0 0 2px #FFF3C4}
+
+/* daily review */
+#gameScreen.daily .hcoin{display:none}
+.rc.daily .dscore{flex:none;display:flex;align-items:baseline;justify-content:center;gap:8px;margin:6px 0 0;color:var(--cream)}
+.rc.daily .dscore b{font:900 64px/1 "Nunito",sans-serif;color:#F4B63F;text-shadow:0 4px 0 #0A1726}
+.rc.daily .dscore span{font:900 30px "Nunito",sans-serif;color:#BFD0E0}
+.rc.daily .rc-isl{flex:none;margin:6px 0 0;font-weight:800;font-size:14px;color:#8FA8C0}
+#gameScreen.daily .pbar::before{content:'DAILY';flex:none;align-self:center;margin-right:4px;padding:2px 8px;border-radius:999px;background:#F4B63F;color:#0A1726;border:2px solid #0A1726;font:900 12px/1.2 "Nunito",sans-serif;letter-spacing:.06em}
 </style>
 </head>
 <body class="tabs">
@@ -648,7 +692,7 @@ html.calm .vwater,html.calm .vamb{display:none}
       <span class="combo" id="combo" hidden></span>
       <div class="boss" id="boss" hidden></div>
       <div class="raft"><div class="board" id="board"><div class="fuse"><i id="fuse"></i></div><div id="bwrap"></div></div><div class="logs"></div></div>
-      <div class="pond"><div id="gGator"></div>
+      <div class="pond">
         <svg class="wfront" viewBox="0 0 400 30" preserveAspectRatio="none" aria-hidden="true">
           <g class="w2"><path d="M0,12 Q25,4 50,12 T100,12 T150,12 T200,12 T250,12 T300,12 T350,12 T400,12 T450,12 T500,12 V30 H0Z" fill="#1C4469"/></g>
           <g class="w1"><path d="M0,16 Q25,9 50,16 T100,16 T150,16 T200,16 T250,16 T300,16 T350,16 T400,16 T450,16 T500,16 V30 H0Z" fill="#163A5A" stroke="#8EC5FF" stroke-opacity=".5" stroke-width="2"/></g>
@@ -657,6 +701,7 @@ html.calm .vwater,html.calm .vamb{display:none}
       <div class="explain" id="explain" hidden></div>
     </div>
     <div class="tip" id="tip"></div>
+    <div class="fbfinn" id="fbFinn" aria-hidden="true"><div id="gGator"></div></div>
     <div class="ammo" id="ammo"></div>
   </section>
 
@@ -882,7 +927,7 @@ html.calm .vwater,html.calm .vamb{display:none}
     const sea = $('#vSea');
     VM.land = !document.documentElement.classList.contains('mx-port');
     const w = (sea && sea.clientWidth) || innerWidth, h = (sea && sea.clientHeight) || innerHeight;
-    VM.K = VM.land ? 1.3 : 1.2;
+    VM.K = VM.land ? 1.3 : document.documentElement.classList.contains('mx-phone') ? 1.0 : 1.2;   // phone: the camera shows a little more sea
     VM.VW = w / VM.K; VM.VH = h / VM.K;
     const dotsH = 104 / VM.K;
     LEVELS.forEach((L, i) => { L.seed = 11 + i * 12; });
@@ -1310,6 +1355,122 @@ html.calm .vwater,html.calm .vamb{display:none}
     setTimeout(() => { ov.remove(); VM.half = false; VM.on = true; renderMap(); }, 900);
   }
 
+  /* ===== Daily review: opened from Home with ?daily=2026-12-03:0x2,1x2,3x2,6x2 (island index × questions) ===== */
+  function startDaily(str) {
+    const m = String(str || '').split(':'), day = m[0];
+    const items = (m[1] || '').split(',').map(x => x.split('x').map(Number))
+      .filter(x => x.length === 2 && x[0] >= 0 && x[0] < LEVELS.length && !LEVELS[x[0]].boss && x[1] > 0 && x[1] <= 10);   // never a Boss island
+    if (!items.length) return false;
+    G.daily = { day, items, n: items.reduce((a, x) => a + x[1], 0) };
+    $('#gameScreen').classList.add('daily');
+    startLevel(items[0][0]);
+    return true;
+  }
+  /* a few questions from each chosen island, spread from the easy start of its round to the harder end */
+  function dailyQs() {
+    const out = [];
+    G.daily.items.forEach(it => {
+      const isl = it[0], n = it[1], r = makeRound(isl);
+      if (!r.length) return;
+      const used = {};
+      for (let k = 0; k < n; k++) {
+        let j = Math.round(n === 1 ? (r.length - 1) / 2 : k * (r.length - 1) / (n - 1));
+        while (used[j] && j < r.length - 1) j++;
+        used[j] = 1;
+        const q = r[Math.min(j, r.length - 1)];
+        q.__isl = isl; out.push(q);
+      }
+    });
+    return out;
+  }
+  const dailyEmail = () => String(P.email || (MXS.boot && MXS.boot.email) || '').toLowerCase();
+  function dailyPend(body) {
+    try { const k = 'mx-daily-pend:' + dailyEmail(); if (body) localStorage.setItem(k, JSON.stringify(body)); else localStorage.removeItem(k); } catch (e) { }
+  }
+  function dailyHome() {
+    const u = MXS.harbourUrl ? MXS.harbourUrl() : '';
+    if (u) { location.href = u; return; }
+    closeModal(); goMap();
+  }
+  function dailyDone() {
+    G.locked = true; clearTimeout(G.timer);
+    const D = G.daily, f = G.first, n = G.base, sec = Math.round((Date.now() - (G.start || Date.now())) / 1000);
+    const body = { day: D.day, sea: SEA_ID, items: D.items, first: f, n, sec, id: newId() };
+    G.roundId = body.id;
+    let wasDone = false;
+    try { const c0 = JSON.parse(localStorage.getItem('mx-daily:' + dailyEmail()) || 'null'); wasDone = !!(c0 && c0.day === D.day && c0.done); } catch (e) { }
+    try {                                                    // Home shows "Done" at once, even before it is saved
+      const k = 'mx-daily:' + dailyEmail(), c = JSON.parse(localStorage.getItem(k) || 'null');
+      if (c && c.day === D.day && !c.done) { c.done = { f, q: n }; localStorage.setItem(k, JSON.stringify(c)); }
+    } catch (e) { }
+    const isl = D.items.map(x => x[0] + 1);
+    modal('<div class="rc daily' + (f === n ? ' gold' : '') + '">' +
+      '<div class="rc-l"><h2>' + 'Daily review done!'.split(' ').map(w => '<span class="w">' + w + '</span>').join(' ') + '</h2>' +
+        (FINN ? '<div class="rstage" id="rStage"><i class="rglow"></i>' + RAYS + '<div class="rf">' + gator('happy') + '</div></div>' : '<div class="rstage"></div>') +
+        '<div class="dscore"><b>' + f + '</b><span>/ ' + n + '</span></div>' +
+        '<p class="rc-sub">right the first time</p>' +
+        '<p class="rc-isl">Islands ' + isl.join(', ') + '</p>' +
+      '</div>' +
+      '<div class="rc-r"><p class="rc-lbl">Rewards</p>' +
+        '<div class="rc-coins">' + RI.coin + '<div class="t"><p class="big"><b id="rCoins">' + (P.api ? '+ …' : '–') + '</b> coins</p><p class="award" id="rAward">' + (P.api ? 'Counting…' : 'Rewards come when you sign in.') + '</p></div></div>' +
+        '<div class="rc-xp" id="rXp"><div class="r"><b class="lv">Level</b><span class="gain">' + (P.api ? '+ … XP' : '') + '</span></div><div class="rc-bar"><i></i><b class="shn"></b></div></div>' +
+        '<div class="rc-next"><div class="codebox open"><span class="cb-top">' + ICON.key + 'DAILY REVIEW</span><b class="done"><span class="hl">See you tomorrow!</span></b></div></div>' +
+        '<div class="rc-btns"><button class="tbtn alt" id="rMap">Map</button><button class="tbtn" id="rHome">Home ›</button></div>' +
+      '</div></div>',
+    (sh, m) => {
+      m.dataset.sticky = '1'; sh.classList.add('rcsheet'); roundEndFx(sh, f === n ? 3 : f >= n * 0.7 ? 2 : 1);
+      endFx($('#rStage', sh), f === n ? 3 : 2);
+      if (f === n) setTimeout(() => { confetti(); SFX.star(); }, 900);
+      $('#rHome', sh).addEventListener('click', dailyHome);
+      $('#rMap', sh).addEventListener('click', () => { closeModal(); goMap(); });
+    });
+    const dailyShow = (coins, text) => {                    // the coins line; shown at once, the server's answer only corrects it
+      const c = $('#rCoins'), w = $('#rAward'); if (!c || !w) return;
+      w.textContent = text; w.classList.toggle('got', coins > 0);
+      if (c.dataset.v === String(coins)) return; c.dataset.v = coins;
+      if (coins && FX) FX.count(c, 0, coins, 900, k => '+' + k); else c.textContent = '+' + coins;
+    };
+    if (P.api) {
+      if (!wasDone) { dailyShow(PRED.dCoins, 'Daily review +' + PRED.dCoins); if (MXS.previewXp) MXS.previewXp(PRED.dXp); }
+      else { dailyShow(0, 'Practice · reward is once a day'); if (MXS.previewXp) MXS.previewXp(0); }
+    }
+    call('saveDaily', body).then(r => {
+      dailyPend(null);
+      if (r && r.state) { mergeState(r.state); save(); paintTop(); }
+      const a = r && r.award;
+      if (a && a.rewarded) dailyShow(a.coins + (a.levelCoins || 0), 'Daily review +' + a.coins + (a.levelCoins ? ' · Level up +' + a.levelCoins : ''));
+      else dailyShow(0, 'Practice · reward is once a day');
+    }, () => {
+      dailyPend(body);
+      const w = $('#rAward'); if (w) w.textContent = 'No internet. Saved later.';
+      const g = $('#rXp .gain'); if (g) g.textContent = 'Saved later';
+    });
+  }
+  /* ===== question screen (Dec 2026): Finn only for feedback, long answers read from the left, rewards shown at once ===== */
+  let fbT = 0;
+  function finnFb(cls) {                               // 'shut look' = a new question: Finn goes; any other face = feedback: Finn comes
+    const gs = $('#gameScreen'); if (!gs) return;
+    clearTimeout(fbT);
+    const on = !/\blook\b/.test(cls || '');
+    gs.classList.toggle('fb', on);
+    if (on && /\bno\b/.test(cls)) fbT = setTimeout(() => gs.classList.remove('fb'), 1500);   // wrong: a short "no", then the student tries again without him
+  }
+  function finnOff() { clearTimeout(fbT); const gs = $('#gameScreen'); if (gs) gs.classList.remove('fb'); }
+  function tagLong() {                                  // any long answer: all answers of this question read from the left (same alignment in one set)
+    const am = $('#ammo'); if (!am) return;
+    am.classList.toggle('longs', $$('.shell', am).some(b => ((b.querySelector('.oh') || b).textContent || '').replace(/\s+/g, ' ').trim().length > 22));
+  }
+  // the same rules as Code.gs (roundCoins_, roundXp_): the server still decides, this only lets the card show them at once
+  const PRED = { star: 50, practice: 10, perfect: 5, answer: 2, xRound: 10, xAnswer: 2, xStar: 20, mastered: 0.5, dCoins: 30, dXp: 50 };
+  function predictRound(before, now, first, n) {
+    const fresh = Math.max(0, now - before), perfect = n > 0 && first >= n;
+    const a = fresh ? { newStars: fresh, stars: fresh * PRED.star, practice: 0, perfect: 0 } : { newStars: 0, stars: 0, practice: PRED.practice, perfect: perfect ? PRED.perfect : 0 };
+    a.right = first; a.answers = first * PRED.answer; a.coins = a.stars + a.practice + a.perfect + a.answers;
+    const x = PRED.xRound + PRED.xAnswer * first + PRED.xStar * fresh;
+    a.xp = before >= 3 ? Math.floor(x * PRED.mastered) : x;
+    return a;
+  }
+
    
   const Z = v => LEVELS.map(() => v);
   const S = { v: 1, unlocked: LEVELS.map((_, i) => i === 0), stars: Z(0), q: Z(0), first: Z(0), rounds: Z(0),
@@ -1458,7 +1619,7 @@ html.calm .vwater,html.calm .vamb{display:none}
   function fourOpts(list) {
     const seen = new Set(), out = [];
     list.forEach(([html, o]) => { if (!seen.has(html)) { seen.add(html); out.push({ o, html }); } });
-    return shuffle(out).map((x, i) => Object.assign(x, { fly: LETTERS[i], key: LETTERS[i] }));
+    return shuffle(out).map((x, i) => Object.assign(x, { fly: '★', key: LETTERS[i] }));
   }
   const lineOpts = (right, wrong) => { const seen = new Set([right]), w = []; wrong.forEach(x => { if (x && !seen.has(x) && w.length < 3) { seen.add(x); w.push(x); } }); return fourOpts([[right, 'R']].concat(w.map((x, i) => [x, 'W' + i]))); };
   
@@ -2127,15 +2288,15 @@ html.calm .vwater,html.calm .vamb{display:none}
   const G = { level: 0, qs: [], qi: 0, si: 0, q: null, mistake: false, locked: true, combo: 0, first: 0, coins: 0, best: 0, t0: 0, res: [], timer: 0 };
   function startLevel(i) {
     G.level = i;
-    if (!S.seen[i]) { openLearn(i, true); return; }
-    G.qs = makeRound(i); G.base = G.qs.length; G.qi = 0; G.combo = 0; G.first = 0; G.coins = 0; G.best = 0; G.res = []; G.start = Date.now(); const hcb = $('#hCoin b'); if (hcb) hcb.textContent = '+0';
+    if (!S.seen[i] && !G.daily) { openLearn(i, true); return; }
+    G.qs = G.daily ? dailyQs() : makeRound(i); G.base = G.qs.length; G.qi = 0; G.combo = 0; G.first = 0; G.coins = 0; G.best = 0; G.res = []; G.start = Date.now(); const hcb = $('#hCoin b'); if (hcb) hcb.textContent = '+0';
     $('#gameScreen').dataset.lv = i; G.hp = G.qs.length; $('#boss').classList.remove('down', 'hit'); renderBoss();
     show('gameScreen'); showQ();
   }
   function renderPips() {
     $('#pips').innerHTML = G.qs.map((q, i) => '<i class="' + (G.res[i] || (i === G.qi ? 'cur' : '')) + (q.review ? ' rv' : '') + '"></i>').join('');
   }
-  function setGator(cls) { $('#gGator').innerHTML = gator(cls); }
+  function setGator(cls) { $('#gGator').innerHTML = gator(cls); finnFb(cls); }
   
   let CMB = null, cmbEl = null, cmbT = [];
   if (MXS.onCombo) MXS.onCombo(c => { CMB = c; });
@@ -2229,6 +2390,7 @@ html.calm .vwater,html.calm .vamb{display:none}
   function showQ() {
     clearTimeout(G.timer); G.fxMs = 0; cmbEnd(false);
     const q = G.q = G.qs[G.qi];
+    if (G.daily && q.__isl != null && q.__isl !== G.level) { G.level = q.__isl; $('#gameScreen').dataset.lv = q.__isl; }
     G.mistake = false; G.locked = false; G.wrongSi = undefined; G.t0 = Date.now(); G.si = 0;
     renderPips(); if (q.review) bigWord('Try again!');
     const board = $('#board');
@@ -2243,12 +2405,13 @@ html.calm .vwater,html.calm .vamb{display:none}
   }
   const SHELL_CLS = { tf: ' tf', four: ' sm', two: ' sm', three: ' sm' };
   function renderStep() {
+    finnOff();
     const st = step();
     $('#tip').innerHTML = st.tip;
     const am = $('#ammo');
     am.className = 'ammo ' + st.layout + (st.wide ? ' wide' : '');
     am.innerHTML = st.opts.map((o, k) => '<button class="shell' + (SHELL_CLS[st.layout] || '') + '" data-o="' + o.o + '"><span class="k">' + (o.key || (k + 1)) + '</span><span class="oh">' + o.html + '</span></button>').join('');
-    $$('#ammo .shell').forEach(b => b.addEventListener('click', () => choose(b.dataset.o, b)));
+    $$('#ammo .shell').forEach(b => b.addEventListener('click', () => choose(b.dataset.o, b))); tagLong();
   }
   function targetEl() { const st = step(); return (st.target && $(st.target)) || $('#slot') || $('#board'); }
   const toBoardEdge = () => !step().target && !$('#slot');
@@ -2301,7 +2464,7 @@ html.calm .vwater,html.calm .vamb{display:none}
       setGator(''); await sleep(30);
       $('#gGator .gator').classList.add('chomp'); SFX.right(); setTimeout(SFX.chomp, 120);
       const wl = $('#work .wl:last-child'); if (wl) wl.classList.add('ok');
-      if (isBoss(G.level) && !G.q.review) zapBoss();
+      if (isBoss(G.level) && !G.q.review && !G.daily) zapBoss();
       
       if (!G.mistake) {
         if (!G.q.review) G.first++; G.combo++; G.best = Math.max(G.best, G.combo); G.res[G.qi] = 'r';
@@ -2373,6 +2536,7 @@ html.calm .vwater,html.calm .vamb{display:none}
     finishRound();
   }
   function finishRound() {
+    if (G.daily) { dailyDone(); return; }
     G.locked = true;
     const lv = G.level, n = G.base, miss = n - G.first, ok3 = Math.max(1, Math.floor(n * 0.1)), ok2 = Math.ceil(n * 0.3);
     const stars = miss <= ok3 ? 3 : miss <= ok2 ? 2 : 1, old = S.stars[lv];
@@ -2392,12 +2556,11 @@ html.calm .vwater,html.calm .vamb{display:none}
         '<div class="bigstars">' + [0, 1, 2].map(k => '<span class="s" data-k="' + k + '">' + starSVG(k < stars) + '</span>').join('') + '</div>' +
         '<span class="rc-badge' + (isNew ? ' new' : '') + '">' + stars + ' star' + (stars > 1 ? 's' : '') + (isNew ? ' · New best!' : '') + '</span>' +
         '<p class="rc-sub">' + G.first + ' / ' + n + ' right · Best combo ' + G.best + '</p>' +
-        '<p class="rc-hint"' + (stars === 3 ? ' style="visibility:hidden"' : '') + '>' + TARGET + '3 stars: ' + ok3 + ' mistake' + (ok3 > 1 ? 's' : '') + ' or fewer</p>' +
+        (stars === 3 ? '' : '<p class="rc-hint">' + TARGET + '3 stars: ' + ok3 + ' mistake' + (ok3 > 1 ? 's' : '') + ' or fewer</p>') +
       '</div>' +
       '<div class="rc-r"><p class="rc-lbl">Rewards</p>' +
         '<div class="rc-coins">' + RI.coin + '<div class="t"><p class="big"><b id="rCoins">' + (P.api ? '+ …' : '–') + '</b> coins</p><p class="award" id="rAward">' + (P.api ? 'Counting your coins…' : 'Coins come when you sign in.') + '</p></div></div>' +
         '<div class="rc-xp" id="rXp"><div class="r"><b class="lv">Level</b><span class="gain">' + (P.api ? '+ … XP' : '') + '</span></div><div class="rc-bar"><i></i><b class="shn"></b></div></div>' +
-        '<div class="rc-next">' + code + '</div>' +
         '<div class="rc-btns"><button class="tbtn alt" id="rAgain">Play again</button><button class="tbtn" id="rMap">Continue ›</button></div>' +
       '</div></div>',
     (sh, m) => {
@@ -2409,6 +2572,7 @@ html.calm .vwater,html.calm .vamb{display:none}
       if (isBoss(lv)) confetti();
       $('#rAgain', sh).addEventListener('click', () => { closeModal(); startLevel(lv); });
     });
+    if (P.api) { const pa = predictRound(old, stars, G.first, n); showAward(G.roundId, pa); if (MXS.previewXp) MXS.previewXp(pa.xp); }   // rewards at once; the server's answer only corrects them
   }
   
   const RI = {
@@ -2423,13 +2587,15 @@ html.calm .vwater,html.calm .vamb{display:none}
     if (!c || !w) return;
     if (offline) { w.textContent = 'No internet. Coins come when it is saved.'; const g = $('#rXp .gain'); if (g) g.textContent = 'Saved later'; return; }
     if (!a) { c.textContent = '+0'; w.textContent = ''; return; }
+    if (c.dataset.v === String(a.coins)) return;                 // already shown (worked out at once)
+    c.dataset.v = a.coins;
     if (FX) FX.count(c, 0, a.coins, 900, n => '+' + n); else c.textContent = '+' + a.coins;
     const parts = a.newStars ? ['★ ' + a.newStars + ' new star' + (a.newStars > 1 ? 's' : '') + ' +' + a.stars] : ['Practice +' + a.practice].concat(a.perfect ? ['Perfect +' + a.perfect] : []);
     if (a.answers) parts.push('✓ ' + a.right + ' × 2 +' + a.answers);
     w.textContent = parts.join(' · ');
     w.classList.add('got');
   }
-  function goMap() { clearTimeout(G.timer); G.locked = true; lclear(); renderMap(); show('mapScreen'); requestAnimationFrame(scrollToCurrent); }
+  function goMap() { if (G.daily) { G.daily = null; $('#gameScreen').classList.remove('daily'); } clearTimeout(G.timer); G.locked = true; lclear(); renderMap(); show('mapScreen'); requestAnimationFrame(scrollToCurrent); }
 
   function openLearn(lv, thenPlay) { L.lv = lv; L.i = 0; L.play = thenPlay; show('learnScreen'); renderSlide(); }
   function renderSlide() {
@@ -2498,6 +2664,7 @@ html.calm .vwater,html.calm .vamb{display:none}
         const autoOpened = S.unlocked.join() !== before;
         ready();
         if (!P.api) setStatus('local'); else if (qGet().length || autoOpened) { if (autoOpened) sync(); else flush(); } else if (!me.state) sync(); else setStatus('saved');
+        if (MXS.boot.daily && startDaily(MXS.boot.daily)) return;
         const isl = Number(MXS.boot.island) - 1;      
         if (isl >= 0 && isl < LEVELS.length) { if (S.unlocked[isl]) startLevel(isl); else openUnlock(isl); }
       }

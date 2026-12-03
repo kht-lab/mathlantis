@@ -860,7 +860,8 @@ html.calm .mxu .tp-dot{animation:none}
 .mxu .tp-at-r .tp-pill{grid-row:span 2;justify-self:start}
 .mxu .tp-at-r .nm{font:800 16px "Nunito",sans-serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .mxu .tp-at-r .why{font:700 14px "Nunito",sans-serif;color:#4A5563}
-.mxu .tp-today{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:8px}
+.mxu .tp-today{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-bottom:8px}
+.mxu .tp-today b small{font-size:15px;color:#5B6675}
 .mxu .tp-today span{display:flex;flex-direction:column;font:700 13px "Nunito",sans-serif;color:#5B6675;line-height:1.2}
 .mxu .tp-today b{font:900 24px "Nunito",sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
 .mxu .tp-lv-r,.mxu .tp-feed{width:100%;border:0;border-bottom:1px solid rgba(10,23,38,.1);background:none;color:var(--ink);text-align:left;display:grid;align-items:center;gap:8px;padding:6px 2px;font:700 15px "Nunito",sans-serif}
@@ -946,6 +947,331 @@ html:not(.mx-onhome) .mx-homehint{display:none !important}
 .mx-port .mxu .tp-chc{min-width:0}
 .mx-port .mxu .tp-mb{width:34px;margin-right:4px}
 .mx-port .mxu .tp-stab.all .tp-nmc{max-width:130px}
+.mxu .dly{padding:12px 14px 14px;display:flex;flex-direction:column;gap:10px;flex:none}
+.mxu .dly .dh{display:flex;align-items:center;gap:8px}
+.mxu .dly .dic{width:28px;height:28px;flex:none}
+.mxu .dly h2.cz{margin:0;font-size:17px;letter-spacing:2px}
+.mxu .dly .dch{display:flex;align-items:center;gap:12px;min-width:0}
+.mxu .dly .dnm{flex:1;min-width:0;font:900 18px/1.15 "Nunito",sans-serif;color:var(--ink);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.mxu .dly .dfoot{display:flex;align-items:center;gap:8px}
+.mxu .dly .dq{font:800 15px "Nunito",sans-serif;color:#4A5563;white-space:nowrap}
+.mxu .dly .drw{display:inline-flex;align-items:center;gap:3px;height:30px;padding:0 10px;border-radius:999px;border:2px solid var(--ink);background:#FFF3C4;color:var(--ink);font:900 14px "Nunito",sans-serif;white-space:nowrap}
+.mxu .dly .drw svg{width:16px;height:16px}
+.mxu .dly .dgo{margin-left:auto;flex:none;height:52px;padding:0 22px;font-size:20px}
+.mxu .dly .chap{width:58px;height:58px;border-radius:12px}
+.mxu .dly .chap small{font-size:12px}
+.mxu .dly .chap b{font-size:18px}
+.mxu .dly .dsub{margin:0;font:800 15px "Nunito",sans-serif;color:#4A5563}
+.mxu .dly .ddone{display:flex;align-items:center;gap:10px}
+.mxu .dly .dtk{width:36px;height:36px;border-radius:50%;background:#2E9B62;border:2px solid var(--ink);color:#fff;display:grid;place-items:center}
+.mxu .dly .dtk svg{width:20px;height:20px}
+.mxu .dly .ddone b{font:900 24px "Nunito",sans-serif;color:var(--ink)}
+.mxu .dly .dsc{font:800 18px "Nunito",sans-serif;color:#4A5563}
+.mxu .dly .dagain{margin-left:auto;height:44px;padding:0 16px;font-size:16px}
+.mxu .dly.done{background:#E6F4EA}
+/* standing iPad Home with the daily review card: everything a little shorter so it all fits */
+.mx-port .mxu .home{gap:8px}
+.mx-port .mxu .hello{height:118px}
+.mx-port .mxu .hello .gator{width:118px !important;height:118px !important}
+.mx-port .mxu .carousel{height:246px}
+.mx-port .mxu #mxPlay{height:70px;font-size:30px}
+.mx-port .mxu .dly{padding:10px 14px 12px;gap:8px}
+.mx-port .mxu .voy{padding:10px 14px 12px;gap:8px}
+.mx-port .mxu .podium .mx-av{width:40px;height:40px}
+.mx-port .mxu .podium .p1 .mx-av{width:50px;height:50px}
+/* standing iPad Home: one column, every part keeps its size, spare room is shared out; if it still does not fit, the page scrolls (never under the tab bar) */
+html.mx-port .mxu .home{display:flex !important;flex-direction:column;align-items:stretch !important;justify-content:space-between;gap:var(--gap,8px);padding:14px 24px;
+  overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none}   /* sideways never: the side sea cards stick out */
+html.mx-port .mxu .home::-webkit-scrollbar{display:none}
+html.mx-port .mxu .home>section{display:contents !important}
+html.mx-port .mxu .home>section>*{flex:none}
+.mx-port .mxu .hello{height:104px}
+.mx-port .mxu .hello .gator{width:104px !important;height:104px !important}
+.mx-port .mxu .hello .bubble{margin-bottom:22px}
+.mx-port .mxu .carousel{height:224px}
+/* ===== PROTOTYPE (not live): one scaling system for phones + standing iPad Home =====
+   app.js gives:  --z   scale of the canvas (phones 0.85–1.15, design width 430)
+                  --app-w / --app-h  canvas size in design px (phones: the real screen shape, no empty bands)
+                  --hk  0…1 how tall the phone is (0 = short like iPhone SE, 1 = tall like iPhone 15)
+   Rule: tall screen → extra room goes into the gaps; short screen → gaps shrink first, then the page scrolls.
+   Nothing is stretched: every size below is a fixed design size or a clamp between two design sizes. */
+
+/* ---------- tokens ---------- */
+html.mx-phone{
+  --tbh:56px; --nvh:62px;
+  --pad:12px;                                     /* page side padding */
+  --gap:calc(6px + 2px * var(--hk,1));            /* gap between Home parts: 6 (short) → 8 (tall) */
+  --safeT:calc(env(safe-area-inset-top,0px) / var(--z,1));      /* safe areas are real px; the canvas is zoomed */
+  --safeB:calc(env(safe-area-inset-bottom,0px) / var(--z,1));
+  --fs-s:max(12px, calc(11px / var(--z,1))); --fs-m:14px; --fs-l:16px;          /* small label / body / title */
+  --tap:max(44px, calc(44px / var(--z,1)));       /* every button at least 44 real px */
+  --fs-min:max(11px, calc(11px / var(--z,1)));    /* no text under 11 real px */
+}
+
+/* ---------- top bar ---------- */
+html.mx-phone .mxu .mx-tb-in{padding:0 var(--pad);gap:6px}
+html.mx-phone .mxu .mx-logo{gap:6px}
+html.mx-phone .mxu .mx-logo-mark{width:30px;height:30px}
+html.mx-phone .mxu .mx-logo-word{font-size:14px;letter-spacing:1.2px}
+html.mx-phone .mxu .mx-stats{gap:6px}
+html.mx-phone .mxu-pill{height:var(--tap);padding:0 10px 0 4px;gap:4px;font-size:15px}
+html.mx-phone .mxu-pill .si{width:24px;height:24px}
+html.mx-phone .mxu-pill .mx-lv{width:30px;height:30px}
+html.mx-phone .mxu .mx-stats .icon{width:var(--tap);height:var(--tap);border-radius:12px}
+html.mx-phone .mxu .mx-stats .icon svg{width:22px;height:22px}
+
+/* ---------- bottom tabs: sit on the real bottom edge, safe area inside the bar ---------- */
+html.mx-phone .mxu-tabs{padding:0 4px var(--safeB)}
+html.mx-phone .mxu-tab{font-size:var(--fs-min);gap:3px;min-height:0}
+html.mx-phone .mxu-tab .ti{width:24px;height:24px}
+
+/* ---------- Home: one column, parts keep their shape, free room is shared out ---------- */
+html.mx-phone .mxu .home{padding:8px var(--pad) 10px}
+
+/* Finn + greeting */
+html.mx-phone .mxu .hello{height:calc(72px + 6px * var(--hk,1));gap:8px}
+html.mx-phone .mxu .hello .gator{width:calc(72px + 6px * var(--hk,1)) !important;height:calc(72px + 6px * var(--hk,1)) !important}
+html.mx-phone .mxu .hello .bubble{font-size:var(--fs-l);padding:8px 12px;margin-bottom:14px;border-radius:14px 14px 14px 4px;box-shadow:0 3px 0 var(--ink)}
+html.mx-phone .mxu .hello .bubble small{font-size:var(--fs-s)}
+
+/* Continue your voyage */
+html.mx-phone .mxu .h-sec{font-size:13px;letter-spacing:1.6px;margin:0}
+html.mx-phone .mxu .carousel{height:calc(166px + 10px * var(--hk,1))}
+html.mx-phone .mxu .carousel .ctrack{inset:0 calc(-1 * var(--pad))}
+html.mx-phone .mxu .seacard{width:min(340px, calc(var(--app-w) - 2 * var(--pad) - 56px));border-radius:16px;padding-bottom:10px}
+html.mx-phone .mxu .seacard .keystrip{height:10px;background-size:23px 10px}
+html.mx-phone .mxu .seacard .top{padding:8px 12px 4px;gap:10px}
+html.mx-phone .mxu .seacard .chap{width:calc(54px + 8px * var(--hk,1));height:calc(54px + 8px * var(--hk,1));border-radius:12px}
+html.mx-phone .mxu .seacard .chap small{font-size:var(--fs-min)}
+html.mx-phone .mxu .seacard .chap b{font-size:20px}
+html.mx-phone .mxu .seacard .topic{font-size:var(--fs-m)}
+html.mx-phone .mxu .seacard .nm{font-size:var(--fs-l) !important}
+html.mx-phone .mxu .seacard .next{margin:6px 12px 0;padding:6px 8px;gap:8px;border-radius:10px}
+html.mx-phone .mxu .seacard .next .no{width:26px;height:26px;border-radius:8px;font-size:14px}
+html.mx-phone .mxu .seacard .next b{font-size:var(--fs-m)}
+html.mx-phone .mxu .seacard .next .st{font-size:13px}
+html.mx-phone .mxu .seacard .bar{margin:8px 12px 0}
+html.mx-phone .mxu .carousel .icon{width:var(--tap);height:var(--tap);margin-top:calc(var(--tap) / -2);border-radius:12px}
+html.mx-phone .mxu .carousel .icon svg{width:20px;height:20px}
+
+/* PLAY: same art, same border and shadow; a little shorter, never stretched */
+html.mx-phone .mxu #mxPlay{width:min(340px, calc(var(--app-w) - 2 * var(--pad) - 56px));height:calc(52px + 6px * var(--hk,1));font-size:24px;letter-spacing:3px;border-radius:14px}
+
+/* Daily review card */
+html.mx-phone .mxu .dly{padding:8px 10px 10px;gap:6px;border-radius:16px}
+html.mx-phone .mxu .dly .dic{width:22px;height:22px}
+html.mx-phone .mxu .dly h2.cz{font-size:13px;letter-spacing:1.6px}
+html.mx-phone .mxu .dly .dch{gap:8px}
+html.mx-phone .mxu .dly .chap{width:42px;height:42px;border-radius:10px;box-shadow:0 2px 0 var(--ink)}
+html.mx-phone .mxu .dly .chap small{font-size:var(--fs-min)}
+html.mx-phone .mxu .dly .chap b{font-size:14px}
+html.mx-phone .mxu .dly .dnm{font-size:var(--fs-l)}
+html.mx-phone .mxu .dly .dgo{height:var(--tap);padding:0 16px;font-size:17px;border-radius:12px}
+html.mx-phone .mxu .dly .dagain{height:var(--tap);padding:0 12px;font-size:14px}
+html.mx-phone .mxu .dly .dq{font-size:13px}
+html.mx-phone .mxu .dly .drw{height:24px;padding:0 8px;font-size:var(--fs-min)}
+html.mx-phone .mxu .dly .drw svg{width:14px;height:14px}
+html.mx-phone .mxu .dly .ddone b{font-size:19px}
+html.mx-phone .mxu .dly .dsc,html.mx-phone .mxu .dly .dsub{font-size:13px}
+html.mx-phone .mxu .dly .dtk{width:30px;height:30px}
+
+/* four stats: equal widths, same order */
+html.mx-phone .mxu .home .stats4{gap:6px}
+html.mx-phone .mxu .home .stat{min-height:calc(64px + 2px * var(--hk,1));padding:5px 2px;gap:3px;border-radius:14px;box-shadow:0 3px 0 var(--ink)}
+html.mx-phone .mxu .stat>svg{width:26px;height:26px}
+html.mx-phone .mxu .stat .mx-lv{width:28px !important;height:28px !important}
+html.mx-phone .mxu .stat .mx-lv svg{width:100%;height:100%}
+html.mx-phone .mxu .stat .mx-lv b{font-size:var(--fs-min) !important}
+html.mx-phone .mxu .stat b{font-size:19px}
+html.mx-phone .mxu .stat b small{font-size:var(--fs-min)}
+html.mx-phone .mxu .stat span.l{font-size:var(--fs-min);margin-top:1px}
+
+/* Top voyagers */
+html.mx-phone .mxu .voy{padding:8px 10px 10px;gap:6px;border-radius:16px}
+html.mx-phone .mxu .voy h2.cz{font-size:13px !important;letter-spacing:1.6px !important}
+html.mx-phone .mxu .podium .mx-av{width:32px;height:32px}
+html.mx-phone .mxu .podium .p1 .mx-av{width:40px;height:40px}
+html.mx-phone .mxu .podium b{font-size:var(--fs-min)}
+html.mx-phone .mxu .podium .blk{font-size:16px;border-width:2px}
+html.mx-phone .mxu .podium .p1 .blk{height:40px !important}
+html.mx-phone .mxu .podium .p2 .blk{height:28px !important}
+html.mx-phone .mxu .podium .p3 .blk{height:22px !important}
+html.mx-phone .mxu .merow{padding:5px 10px;gap:8px;border-radius:12px;font-size:var(--fs-m)}
+html.mx-phone .mxu .merow .mx-av{width:28px;height:28px}
+html.mx-phone .mxu .goal{font-size:13px}
+html.mx-phone .mxu .voy .empty{min-height:90px !important;font-size:var(--fs-m)}
+
+/* Add-to-Home card: above the tab bar, never wider than the screen */
+html.mx-phone .mx-homehint{width:calc(100% - 2 * var(--pad)) !important}
+
+/* ================= every other screen on a phone ================= */
+/* pages: one column, never wider than the screen, scroll down when long */
+html.mx-phone .mxu .page{grid-template-columns:minmax(0,1fr) !important;align-content:start !important;gap:12px;padding:10px var(--pad) 14px;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-width:none}
+html.mx-phone .mxu .page::-webkit-scrollbar{display:none}
+html.mx-phone .mxu .page>*{min-width:0}
+html.mx-phone .mxu .band{min-height:56px;gap:10px;padding:6px var(--pad)}
+html.mx-phone .mxu .band h1{font-size:21px}
+html.mx-phone .mxu .label{font-size:var(--fs-min);letter-spacing:1.3px}
+html.mx-phone .mxu .card{border-radius:16px;box-shadow:0 4px 0 var(--ink)}
+html.mx-phone .mxu .btn{height:max(52px, var(--tap));font-size:18px;padding:0 16px;border-radius:14px}
+html.mx-phone .mxu .btn.sm{height:var(--tap);font-size:15px;padding:0 12px}
+html.mx-phone .mxu .icon{width:var(--tap);height:var(--tap);border-radius:12px}
+html.mx-phone .mxu .seg{border-radius:14px;padding:3px;gap:2px}
+html.mx-phone .mxu .seg button{min-height:var(--tap);padding:0 9px;gap:5px;font-size:14px;border-radius:11px}
+html.mx-phone .mxu .seg svg{width:18px;height:18px}
+html.mx-phone .mxu .seg .mx-lv{width:20px;height:20px}
+html.mx-phone .mxu .navbtn{min-height:var(--tap);font-size:14px}
+html.mx-phone .mxu .empty{font-size:15px}
+
+/* top bar: the level ring already shows the number, so the "Lv 1" words go; room for the save cloud */
+html.mx-phone .mxu #mxLvNum{display:none}
+html.mx-phone .mxu #mxStarBtn{padding:0 6px;min-width:var(--tap);justify-content:center}
+html.mx-phone .mxu .mx-stats{gap:5px}
+
+/* Ranks */
+html.mx-phone .mxu .boardaside{gap:8px !important}
+html.mx-phone .mxu .goalcard{font-size:16px;padding:8px 12px;gap:10px;border-radius:14px}
+html.mx-phone .mxu .goalcard svg{width:30px;height:30px}
+html.mx-phone .mxu .lgrid{gap:6px;grid-template-columns:minmax(0,1fr) !important}
+html.mx-phone .mxu .mx-lbrow .mx-av{width:36px;height:36px}
+html.mx-phone .mxu .mx-who b{font-size:15px}
+html.mx-phone .mxu .mx-val{font-size:15px}
+html.mx-phone .mxu .mx-lbrow.np{padding:8px 10px;min-height:56px;gap:8px}
+html.mx-phone .mxu .mx-lbrow>*{min-width:0}
+
+/* Shop: 3 items a row, the name plate card above */
+html.mx-phone .mxu .shopaside{display:flex !important;flex-direction:column;gap:10px;padding:12px}
+html.mx-phone .mxu .selinfo .sw,html.mx-phone .mxu .selinfo .sw .mx-av{width:64px;min-height:64px;height:64px}
+html.mx-phone .mxu .selinfo b{font-size:19px}
+html.mx-phone .mxu .mx-shopgrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;overflow:visible}
+html.mx-phone .mxu .mx-item{min-height:128px;border-radius:14px}
+
+/* Progress: name card and level card one under the other, islands in one list */
+html.mx-phone .mxu .measide{grid-template-columns:minmax(0,1fr) !important;gap:10px}
+html.mx-phone .mxu .measide .tiles6{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+html.mx-phone .mxu .tile{min-height:60px;padding:6px 8px;gap:6px;border-radius:12px}
+html.mx-phone .mxu .tile svg{width:22px;height:22px}
+html.mx-phone .mxu .tile b{font-size:17px}
+html.mx-phone .mxu .tile b small{font-size:var(--fs-min)}
+html.mx-phone .mxu .tile span{font-size:var(--fs-min)}
+html.mx-phone .mxu .igrid{grid-template-columns:minmax(0,1fr) !important;grid-template-rows:none !important;grid-auto-flow:row !important;gap:6px}
+html.mx-phone .mxu .irow{min-height:var(--tap);padding:4px 10px 4px 6px;gap:8px;border-radius:12px}
+html.mx-phone .mxu .irow .no{width:30px;height:30px;font-size:14px}
+html.mx-phone .mxu .irow .nm{font-size:15px}
+html.mx-phone .mxu .irow .stz svg{width:18px;height:18px}
+html.mx-phone .mxu .xptrack{height:22px}
+
+/* Settings */
+html.mx-phone .mxu .group{border-radius:16px;box-shadow:0 4px 0 var(--ink)}
+html.mx-phone .mxu .srow{min-height:56px;padding:6px 12px;gap:10px}
+html.mx-phone .mxu .srow .sic{width:36px;height:36px;border-radius:10px}
+html.mx-phone .mxu .srow .sic svg{width:20px;height:20px}
+html.mx-phone .mxu .srow .sl{font-size:16px}
+html.mx-phone .mxu .srow .sv{font-size:14px}
+html.mx-phone .mxu .switch{width:60px;height:36px}
+html.mx-phone .mxu .switch::after{width:24px;height:24px}
+html.mx-phone .mxu .switch.on::after{left:27px}
+
+/* popups and toasts */
+html.mx-phone .mxu-pop{padding:12px}
+html.mx-phone .mxu-pop .modal{max-height:calc(var(--app-h) - 24px - var(--safeT) - var(--safeB));border-radius:18px}
+html.mx-phone .mxu-pop .mhead{min-height:68px;padding:10px 64px 10px 96px;border-radius:15px 15px 0 0}
+html.mx-phone .mxu-pop .mhead.nofinn{padding-left:16px}
+html.mx-phone .mxu-pop .mhead h2{font-size:20px}
+html.mx-phone .mxu-pop .mhead .finn{left:8px;bottom:-18px;width:82px;height:82px}
+html.mx-phone .mxu-pop .mhead .x{right:10px;width:var(--tap);height:var(--tap);border-radius:12px}
+html.mx-phone .mxu-pop .mbody{padding:24px 14px 16px;gap:12px}
+html.mx-phone .mxu-pop .mbody p{font-size:16px}
+html.mx-phone .mxu-pop .macts{gap:10px}
+html.mx-phone .mxu-pop .choice{min-height:var(--tap);min-width:var(--tap);font-size:16px;padding:0 12px}
+html.mx-phone .mxu-pop .field{min-height:var(--tap);font-size:16px}
+html.mx-phone .mxu-toast{min-height:44px;font-size:16px;padding:4px 16px 4px 6px;max-width:calc(var(--app-w) - 2 * var(--pad));top:calc(var(--tbh) + var(--safeT) + 8px)}
+html.mx-phone .mxu-toast .ti{width:28px;height:28px}
+
+/* loading / story screen */
+html.mx-phone .mx-boot.mxu{padding:calc(12px + var(--safeT)) var(--pad) calc(12px + var(--safeB))}
+html.mx-phone .mx-boot.mxu .mx-bootcard{width:calc(var(--app-w) - 2 * var(--pad));max-width:none;margin-top:-40px;gap:10px}
+html.mx-phone .mx-boot.mxu .mx-boot-logo{width:104px;height:104px}
+html.mx-phone .mx-boot.mxu .mx-boot-word{width:100%;max-width:340px;height:52px}
+html.mx-phone .mx-boot.mxu .mx-boot-bar{width:100%;max-width:300px;height:22px}
+html.mx-phone .mx-boot.mxu .mx-boot-msg{font-size:17px}
+html.mx-phone .mx-boot.mxu .mx-boot-foot{padding:12px var(--pad) calc(18px + var(--safeB));gap:8px}
+html.mx-phone .mx-boot.mxu .mx-boot-lore{flex:1 1 auto;min-width:0;max-width:none;margin-bottom:20px;padding:8px 12px;font-size:15px;border-radius:14px 14px 14px 4px}
+html.mx-phone .mx-boot.mxu .mx-boot-finn{width:84px;height:84px}
+html.mx-phone .mx-boot.mxu .mx-row .mx-btn{min-height:52px;font-size:18px}
+
+/* ---------- sea pages (map, learn, question, round end) ---------- */
+/* map */
+html.mx-phone .vbar{gap:8px 10px;padding:8px var(--pad)}
+html.mx-phone .vtop{gap:8px}
+html.mx-phone .vback{width:var(--tap);height:var(--tap);border-radius:12px}
+html.mx-phone .vback svg{width:22px;height:22px}
+html.mx-phone .vchap{width:48px;height:var(--tap);border-radius:12px}
+html.mx-phone .vchap small{font-size:var(--fs-min)}
+html.mx-phone .vchap b{font-size:16px}
+html.mx-phone .vname b{font-size:17px}
+html.mx-phone .vname span{font-size:var(--fs-min)}
+html.mx-phone .vstars{font-size:18px;gap:4px}
+html.mx-phone .vstars svg{width:20px;height:20px}
+html.mx-phone .vsecs{gap:6px}
+html.mx-phone .vsec{min-height:var(--tap);padding:0 12px;font-size:14px;border-radius:12px}
+html.mx-phone .vdots{bottom:10px;padding:6px 10px !important;gap:6px !important;border-radius:18px;max-width:calc(100% - 2 * var(--pad))}
+html.mx-phone .vdots .vlbl{font-size:15px}
+html.mx-phone .vdot{width:var(--tap);height:var(--tap);font-size:17px}
+
+/* learn slides + question: same order as the standing iPad, smaller frames, bigger room for the picture */
+html.mx-phone #learnScreen .hud .ibtn,html.mx-phone #gameScreen .hud .ibtn{width:var(--tap);height:var(--tap);border-radius:12px}
+html.mx-phone #learnScreen .hud .ibtn svg,html.mx-phone #gameScreen .hud .ibtn svg{width:22px;height:22px}
+html.mx-phone #gameScreen:not([hidden]){padding:8px var(--pad) 10px}
+html.mx-phone #gameScreen .hud{margin:0 0 8px;gap:8px}
+html.mx-phone #gameScreen .stage{justify-content:flex-start;margin-bottom:10px;padding:8px 10px 0;border-radius:16px}
+html.mx-phone #gameScreen .pond{height:calc(84px + 16px * var(--hk,1))}
+html.mx-phone #gameScreen .pond .gator,html.mx-phone #gameScreen .pond .gator.finn{width:calc(100px + 20px * var(--hk,1))}
+html.mx-phone #gameScreen .expr{font-size:3rem}
+html.mx-phone #gameScreen .expr.sm{font-size:2rem}
+html.mx-phone #gameScreen .explain{margin:0 -10px}
+html.mx-phone #gameScreen .tip{font-size:21px;margin:0 0 8px;line-height:1.15}
+html.mx-phone #gameScreen .ammo{gap:10px !important}
+html.mx-phone #gameScreen{--fbw:46px;--tipmb:8px;--stmax:calc(330px + 90px * var(--hk,1))}
+html.mx-phone #gameScreen .ammo .shell{min-height:max(56px, var(--tap)) !important;padding:10px 14px !important;border-radius:14px;box-shadow:0 4px 0 var(--ol)}
+html.mx-phone #gameScreen .ammo.three .shell,html.mx-phone #gameScreen .ammo.num3 .shell,html.mx-phone #gameScreen .ammo.pic3 .shell{min-height:max(56px, var(--tap)) !important;padding:8px 6px !important}
+html.mx-phone #gameScreen .shell .k{left:10px;width:32px;height:32px;margin-top:-16px;border-radius:9px;font-size:16px}
+html.mx-phone #gameScreen .ammo.three .shell .k,html.mx-phone #gameScreen .ammo.num3 .shell .k,html.mx-phone #gameScreen .ammo.pic3 .shell .k{left:6px;top:6px;margin-top:0;width:24px;height:24px;font-size:13px}
+html.mx-phone #gameScreen .nextwrap .tbtn,html.mx-phone #gameScreen .checkrow .tbtn{min-height:56px;font-size:20px}
+html.mx-phone #gameScreen .pbar{height:20px;gap:4px;padding:3px}
+
+/* round end + daily result: one card that fits the phone, buttons always on screen */
+html.mx-phone .modal .sheet.rcsheet{width:calc(var(--app-w) - 2 * var(--pad));height:auto;max-height:calc(var(--app-h) - 24px - var(--safeT) - var(--safeB));overflow-y:auto;border-radius:18px;box-shadow:0 6px 0 var(--ol)}
+html.mx-phone .rc{grid-template-rows:auto auto !important;height:auto}
+html.mx-phone .rc-l{padding:14px 12px 12px}
+html.mx-phone .rc-l h2{font-size:22px}
+html.mx-phone .rc .rstage{width:240px;height:calc(120px + 30px * var(--hk,1))}
+html.mx-phone .rc .rstage .rf{width:calc(92px + 14px * var(--hk,1));margin:calc(-50px - 8px * var(--hk,1)) 0 0 calc(-46px - 7px * var(--hk,1))}
+html.mx-phone .rc .rstage .rrays{width:190px;height:190px;margin:-95px 0 0 -95px}
+html.mx-phone .rc .bigstars{height:58px;margin:2px 0 6px}
+html.mx-phone .rc .bigstars svg{width:52px;height:52px}
+html.mx-phone .rc .bigstars .s:nth-child(2) svg{width:62px;height:62px}
+html.mx-phone .rc-badge{font-size:14px;padding:4px 10px}
+html.mx-phone .rc-sub{font-size:14px;margin-top:6px}
+html.mx-phone .rc-hint{font-size:13px;margin-top:8px}
+html.mx-phone .rc-r{gap:10px;padding:14px 12px 14px}
+html.mx-phone .rc-lbl{font-size:var(--fs-min)}
+html.mx-phone .rc-coins{height:76px;gap:12px;padding:0 14px;border-radius:14px}
+html.mx-phone .rc-coins .ri{width:46px;height:46px}
+html.mx-phone .rc-coins .big{font-size:18px}
+html.mx-phone .rc-coins .big b{font-size:28px}
+html.mx-phone .rc-coins .award{font-size:13px;height:18px;margin-top:3px}
+html.mx-phone .rc-xp{height:64px;padding:9px 14px;border-radius:14px}
+html.mx-phone .rc-xp .r{font-size:16px;height:20px;margin-bottom:7px}
+html.mx-phone .rc-xp .rc-bar{height:16px}
+html.mx-phone .rc-next{height:74px}
+html.mx-phone .rc-next .codebox{padding:8px 10px}
+html.mx-phone .rc-btns{margin-top:4px;gap:10px}
+html.mx-phone .rc-btns .tbtn{min-height:52px;font-size:18px;box-shadow:0 4px 0 var(--ol)}
+/* boss storm: smaller on a phone so the question board keeps its room */
+html.mx-phone #gameScreen .boss{margin:-10px auto 2px}
+html.mx-phone #gameScreen .boss .storm{width:calc(120px + 50px * var(--hk,1))}
+
 </style>
 
 <header class="mx-top mxu" id="mxTop">
@@ -1202,7 +1528,7 @@ window.MXS = (() => {
     const args = [].slice.call(arguments, 1);
     return new Promise((res, rej) => {
       if (!API) { rej(new Error('offline')); return; }
-      const ok = r => { if (fn === 'saveProgress') { try { onSaved(r); } catch (e) { } } res(r); };
+      const ok = r => { if (fn === 'saveProgress' || fn === 'saveDaily') { try { onSaved(r); } catch (e) { } } res(r); };
       if (APP && APP.api) { APP.api(fn, args).then(ok, rej); return; }
       const run = google.script.run.withSuccessHandler(ok).withFailureHandler(rej);
       if (BOOT.pass) run.api(BOOT.pass, fn, args);          
@@ -1490,9 +1816,12 @@ window.MXS = (() => {
   /* After a round is saved: fill the XP line of the round-end card (its space is already there), then the level-up moment */
   function onSaved(r) {
     if (!r || !r.level || !ME) return;
+    const a = r.award, slot = document.getElementById('rXp');
+    // the card already showed the same XP (worked out at once with the server's rules): only update the numbers
+    if (slot && slot.dataset.pxp != null && Number(slot.dataset.pxp) === ((a && a.xp) || 0) && Number(slot.dataset.plv) === r.level.level) { ME.level = r.level; paint(); return; }
+    if (slot) { delete slot.dataset.pxp; delete slot.dataset.plv; }
     const before = myLevel();
     ME.level = r.level; paint();
-    const a = r.award, slot = document.getElementById('rXp');
     const pct = L => L && L.need ? Math.max(0, Math.min(100, L.into / L.need * 100)) : 0;
     if (!slot) {
       if (a && a.xp) toast('+' + a.xp + ' XP');
@@ -1521,6 +1850,18 @@ window.MXS = (() => {
         levelUp(r.level, a.levelCoins);
       }, 1000);
     }, 350);
+  }
+
+  /* Round end: show the XP at once (same rule as Code.gs: roundXp_, levelInfo_, LEVEL.coins = 50); onSaved only corrects it if the server says otherwise */
+  function previewXp(xp) {
+    const slot = document.getElementById('rXp');
+    if (!slot || !ME || !(xp >= 0)) return;
+    const before = myLevel(), after = levelOfXp((before.xp || 0) + xp), up = after.level > before.level;
+    const keep = ME.level;
+    ME.level = before;                                  // onSaved draws from "before" to "after"
+    onSaved({ level: after, award: { xp, levelUp: up ? after.level : 0, levelCoins: up ? (after.level - before.level) * 50 : 0 } });
+    ME.level = keep; paint();                           // the real level changes when the server answers
+    slot.dataset.pxp = xp; slot.dataset.plv = after.level;
   }
   function levelUp(L, coins) {
     const el = document.createElement('div');
@@ -1834,6 +2175,35 @@ window.MXS = (() => {
     call('getLeaderboard', 'ALL', lv).then(r => { lsSet(ck, r.rows || []); homeLv = ranked(r.rows || [], 'xp'); homeLv.all = r.rows || []; homeRefreshRight(); },
       () => { if (!homeLv) homeLv = { error: 1 }; homeRefreshRight(); });
   }
+  /* ---------- Daily review (Home, top of the right column) ---------- */
+  let homeDaily = null, homeDailyAsked = false;
+  const hkToday = () => new Date(Date.now() + 8 * 3600e3).toISOString().slice(0, 10);   // Hong Kong day (UTC+8)
+  const dailyKey = () => 'mx-daily:' + String(BOOT.email || '').toLowerCase();
+  function loadDaily() {
+    const c = lsGet(dailyKey());
+    homeDaily = c && c.day === hkToday() ? c : null;          // today's copy at once
+    dailyFlush();
+    if (!API || homeDailyAsked) return;
+    homeDailyAsked = true;
+    call('getDaily').then(d => {
+      const loc = lsGet(dailyKey());
+      if (!d.done && loc && loc.day === d.day && loc.done) d.done = loc.done;   // finished here, not saved yet
+      homeDaily = d; lsSet(dailyKey(), d); homeRefreshRight();
+    }, () => { if (!homeDaily) homeDaily = { error: 1 }; homeRefreshRight(); });
+  }
+  function dailyFlush() {                                    // a finished review that could not be sent before
+    const k = 'mx-daily-pend:' + String(BOOT.email || '').toLowerCase(), p = lsGet(k);
+    if (!p || !API) return;
+    call('saveDaily', p).then(() => { try { localStorage.removeItem(k); } catch (e) { } }, () => { });
+  }
+  function dailyGo() {
+    const d = homeDaily;
+    if (!d || !d.sea || !(d.items || []).length) return;
+    const u = seaUrl(d.sea);
+    if (!u) { toast('Coming soon', 'info'); return; }
+    location.href = u + '&daily=' + encodeURIComponent(d.day + ':' + d.items.map(x => x[0] + 'x' + x[1]).join(','));
+  }
+  const CAL = '<svg class="dic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3" fill="#F6EBD0" stroke="#0A1726" stroke-width="2"/><path d="M3 10h18" stroke="#0A1726" stroke-width="2"/><rect x="3" y="5" width="18" height="5" rx="2" fill="#E5533D" stroke="#0A1726" stroke-width="2"/><path d="M8 3v4M16 3v4" stroke="#0A1726" stroke-width="2.4" stroke-linecap="round"/><path d="M8.5 15.5l2.2 2.2 4.6-4.6" fill="none" stroke="#2E9B62" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   function renderHome() {
     const L = seas(), pr = ME.profile || {}, LL = myLevel(), T = totals();
     if (homeIdx < 0 || homeIdx >= L.length) { const last = APP && APP.lastSea ? APP.lastSea() : ''; homeIdx = Math.max(0, L.findIndex(x => x.id === (OPTS.sea || last))); }
@@ -1849,6 +2219,18 @@ window.MXS = (() => {
     const card = L.length ? '<div class="ctrack">' + L.map((_, k) => cardOf(k)).join('') + '</div>' : '<div class="empty">No seas yet.</div>';
     const nm = pr.name ? String(pr.name).trim().split(/\s+/).slice(-2).join(' ') : '';
     const hello = k => { const y = L[k], n = y ? nextIsland(y) : 0; return (nm ? 'Hi, ' + esc(nm) + '! ' : '') + 'Ready to sail?' + (y ? '<small>' + (chap(k).book ? chap(k).book + ' Ch ' + chap(k).ch + ' · ' : '') + '<span class="hl">Island ' + (n + 1) + '</span> is waiting for you.</small>' : ''); };
+    const dailyCard = () => {
+      const d = homeDaily, k = d && d.sea ? L.findIndex(y => y.id === d.sea) : -1;
+      let body;
+      if (!d) body = '<p class="dsub">' + (API ? 'Loading…' : 'Needs the internet') + '</p>';
+      else if (d.error) body = '<p class="dsub">Needs the internet</p>';
+      else if (d.done) body = '<div class="ddone"><span class="dtk">' + ICON.tick + '</span><b>Done!</b><span class="dsc">' + d.done.f + '/' + d.done.q + ' right</span></div>' +
+        '<div class="dfoot"><span class="dsub">New review tomorrow</span>' + (k >= 0 ? '<button class="btn cream dagain">Practice</button>' : '') + '</div>';
+      else if (d.none || k < 0) body = '<p class="dsub">Clear an island first.</p>';
+      else body = '<div class="dch">' + pic(k) + '<span class="dnm">' + esc(L[k].name) + '</span><button class="btn dgo">Start</button></div>' +
+        '<div class="dfoot"><span class="dq">' + d.n + ' questions</span><span class="drw">+' + d.reward.xp + ' XP</span><span class="drw">' + COIN + '+' + d.reward.coins + '</span></div>';
+      return '<div class="card dly' + (d && d.done ? ' done' : '') + '"><div class="dh">' + CAL + '<h2 class="cz">DAILY REVIEW</h2></div>' + body + '</div>';
+    };
     const stat = (ic, b, l) => '<div class="stat">' + ic + '<div><b>' + b + '</b><span class="l">' + l + '</span></div></div>';
     const amb = '<div class="mx-amb" aria-hidden="true">' + [8, 19, 31, 47, 62, 74, 88].map((x, i) => '<i class="bb" style="left:' + x + '%;animation-delay:' + (i * .9).toFixed(1) + 's;animation-duration:' + (5 + (i % 3) * 1.3).toFixed(1) + 's;width:' + (8 + (i % 3) * 4) + 'px;height:' + (8 + (i % 3) * 4) + 'px"></i>').join('') +
       [12, 28, 55, 70, 91].map((x, i) => '<i class="du" style="left:' + x + '%;top:' + (15 + (i * 17) % 60) + '%;animation-delay:' + (i * .7).toFixed(1) + 's"></i>').join('') + '</div>';
@@ -1875,7 +2257,7 @@ window.MXS = (() => {
           goal = me.rk === 1 ? 'You are #1!' : above ? ((above.xp || 0) - (me.xp || 0) + 1) + ' XP to pass #' + above.rk : '';
         }
       }
-      return '<div class="stats4">' + stat(lvRing(LL, 40), 'Lv ' + LL.level, 'Level') + stat(COIN, coinsLeft().toLocaleString('en'), 'Coins') +
+      return dailyCard() + '<div class="stats4">' + stat(lvRing(LL, 40), 'Lv ' + LL.level, 'Level') + stat(COIN, coinsLeft().toLocaleString('en'), 'Coins') +
           stat(STAR, T.stars + '<small>/' + T.max + '</small>', 'Stars') + stat(TROPHY, rk, 'in ' + esc(myLevelTag())) + '</div>' +
         '<div class="card voy"><h2 class="cz" style="margin:0;font-size:17px;letter-spacing:2px">TOP VOYAGERS</h2>' + voy + (goal ? '<span class="goal">' + goal + '</span>' : '') + '</div>';
     }
@@ -1888,13 +2270,16 @@ window.MXS = (() => {
       const u = seaUrl(x.id); if (u) location.href = u; else toast('Coming soon', 'info');
     });
     loadHomeRanks();
+    loadDaily();
+    const hr = $('#mxHomeR');
+    if (hr) hr.addEventListener('click', e => { if (e.target.closest('.dgo,.dagain')) dailyGo(); });
   }
   /* L6: a soft gold highlight sweeps under the key words (e.g. "Island 3") */
   function highlight(root) { $$('.hl', root).forEach(h => fxA(h, [{ backgroundSize: '0% 42%' }, { backgroundSize: '100% 42%' }], { d: 520, dl: 150, e: EZ.out, f: 'backwards' })); }
   /* F: the voyage cards follow the finger and settle with a spring; side cards are smaller, tilted, with depth */
   function homeCarousel(L, hello, onPick) {
     const car = $('#mxCar'); if (!car || !L.length) return;
-    const cards = $$('.seacard', car), n = L.length, GAP = cards[0] && cards[0].offsetWidth > 380 ? Math.round(cards[0].offsetWidth * .84) : 300;
+    const cards = $$('.seacard', car), n = L.length, GAP = cards[0] && document.documentElement.classList.contains('mx-phone') ? Math.round(cards[0].offsetWidth * .9) : cards[0] && cards[0].offsetWidth > 380 ? Math.round(cards[0].offsetWidth * .84) : 300;
     if (HC && HC.stop) HC.stop();
     HC = { p: homeIdx, stop: null, drag: null, k: homeIdx };
     const render = () => {
@@ -2118,6 +2503,9 @@ window.MXS = (() => {
   };
   const tpDay = t => new Date(t).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' });
   const tpStars = n => '<span class="tp-st">' + n + smallStar(true) + '</span>';
+  const tpHK = t => new Date(t + 8 * 3600e3).toISOString().slice(0, 10);     // Hong Kong day
+  const tpDaily7 = (s, now) => { const d = {}; (s.dailies || []).forEach(x => { if (now - x.t < 7 * TPD) d[tpHK(x.t)] = 1; }); return Object.keys(d).length; };
+  const tpDailyToday = (s, now) => (s.dailies || []).some(x => tpHK(x.t) === tpHK(now));
   const tpN = (n, w) => n + ' ' + w + (n === 1 ? '' : 's');
   const tpMed = a => { const b = a.filter(x => x != null).sort((x, y) => x - y); return b.length ? b[Math.floor(b.length / 2)] : null; };
 
@@ -2129,6 +2517,8 @@ window.MXS = (() => {
     D.prog.forEach(p => { if (S[p[0]]) S[p[0]].st[p[1]] = { u: String(p[2]).split('').map(c => c === '1'), s: String(p[3]).split('').map(Number), upd: p[4] }; });
     const R = D.log.map(r => ({ t: r[0], si: r[1], k: r[2], isl: r[3], stars: r[4], f: r[5], q: r[6], sec: r[7] })).filter(r => S[r.si] && D.seas[r.k]).sort((a, b) => a.t - b.t);
     R.forEach(r => S[r.si].rounds.push(r));
+    S.forEach(s => { s.dailies = []; });
+    (D.daily || []).forEach(r => { if (S[r[1]]) S[r[1]].dailies.push({ t: r[0], k: r[2], f: r[3], q: r[4], rw: r[5] }); });
     S.sort((a, b) => String(a.cls).localeCompare(String(b.cls)) || (Number(a.no) || 99) - (Number(b.no) || 99) || String(a.name).localeCompare(b.name));
     D.__m = { S, R };
     return D.__m;
@@ -2301,7 +2691,7 @@ window.MXS = (() => {
     const feed = rs.slice(-6).reverse().map(r => { const s = S.find(x => x.i === r.si); return '<button class="tp-feed" data-s="' + r.si + '"><span class="tp-ago">' + tpAgo(r.t, now, true) + '</span><span class="nm">' + esc(s.name) + '</span><span class="tp-mut">' +
       (multi ? esc(tpChap(D.seas[r.k].title)) + ' · ' : '') + 'Island ' + (r.isl + 1) + '</span>' + tpStars(r.stars) + '<b>' + tpPct(r.q ? r.f / r.q : null) + '</b></button>'; }).join('');
     const todayS = {}; today.forEach(r => { todayS[r.si] = 1; });
-    return '<section class="tp-card tp-live"><h2>' + TP_ICON.live + 'Live</h2><div class="tp-today"><span><b>' + ids.length + '</b> playing now</span><span><b>' + today.length + '</b> rounds today</span><span><b>' + Object.keys(todayS).length + '</b> students today</span><span><b>' + tpPct(tpAcc(today)) + '</b> first try today</span></div>' +
+    return '<section class="tp-card tp-live"><h2>' + TP_ICON.live + 'Live</h2><div class="tp-today"><span><b>' + ids.length + '</b> playing now</span><span><b>' + today.length + '</b> rounds today</span><span><b>' + Object.keys(todayS).length + '</b> students today</span><span><b>' + S.filter(s => tpDailyToday(s, now)).length + '<small>/' + S.length + '</small></b> daily review today</span><span><b>' + tpPct(tpAcc(today)) + '</b> first try today</span></div>' +
       '<div class="tp-lvl">' + nowList + '</div>' + (feed ? '<h3>Latest rounds</h3><div class="tp-feeds">' + feed + '</div>' : '') + '</section>';
   }
   function tpAttn(items, now) {
@@ -2345,7 +2735,7 @@ window.MXS = (() => {
   }
   /* sortable student table; tap a row for the report */
   function tpTable(D, X, k, now, med) {
-    const key = TP.sort, dir = TP.dir, val = x => key === 'name' ? String(x.s.name) : key === 'stars' ? x.stars : key === 'acc' ? (x.acc == null ? -1 : x.acc) : key === 'rounds' ? x.rk.length : key === 'time' ? x.time : key === 'last' ? x.last : null;
+    const key = TP.sort, dir = TP.dir, val = x => key === 'name' ? String(x.s.name) : key === 'stars' ? x.stars : key === 'acc' ? (x.acc == null ? -1 : x.acc) : key === 'rounds' ? x.rk.length : key === 'time' ? x.time : key === 'last' ? x.last : key === 'daily' ? tpDaily7(x.s, now) : null;
     const list = X.slice();
     if (key !== 'no') list.sort((a, b) => { const p = val(a), q = val(b); return (typeof p === 'string' ? p.localeCompare(q) : p - q) * dir; });
     else if (dir < 0) list.reverse();
@@ -2360,10 +2750,10 @@ window.MXS = (() => {
         return '<td class="tp-hc"><span class="tp-h ' + c + '" data-tip="' + esc('Island ' + (j + 1) + ' ' + D.seas[k].islands[j] + ' · ' + (!u ? 'locked' : sj + '★ · ' + tpN(rj.length, 'round') + (rj.length ? ' · ' + tpPct(tpAcc(rj)) + ' first try' : ''))) + '">' + (c === 'lk' ? '' : c === 'op' ? '' : sj) + '</span></td>'; }).join('');
       const old = x.last && now - x.last >= 7 * TPD;
       return '<tr class="tp-sr" data-s="' + x.s.i + '"><td class="tp-cn">' + esc(x.s.cls) + (x.s.no !== '' ? ' · ' + esc(x.s.no) : '') + '</td><td class="l tp-nmc">' + esc(x.s.name) + '</td>' + cells +
-        '<td><b>' + x.stars + '</b><small>/' + x.max + '</small></td><td>' + tpPct(x.acc) + '</td><td class="tp-rnd">' + x.rk.length + '</td><td class="tp-time">' + (x.time ? tpMins(x.time) : '–') + '</td><td class="' + (old ? 'tp-old' : '') + '">' + (old ? TP_ICON.warn : '') + tpAgo(x.last, now, true) + '</td></tr>';
+        '<td><b>' + x.stars + '</b><small>/' + x.max + '</small></td><td>' + tpPct(x.acc) + '</td><td class="tp-rnd">' + x.rk.length + '</td><td class="tp-time">' + (x.time ? tpMins(x.time) : '–') + '</td><td>' + (tpDaily7(x.s, now) ? tpDaily7(x.s, now) + '<small>/7</small>' : '<span class="tp-mut">–</span>') + '</td><td class="' + (old ? 'tp-old' : '') + '">' + (old ? TP_ICON.warn : '') + tpAgo(x.last, now, true) + '</td></tr>';
     }).join('');
     return '<section class="tp-card"><h2>Students<span class="tp-sub2">tap a student for the full report · tap a heading to sort</span></h2><div class="tp-tw"><table class="tp-t tp-stab' + (isAll ? ' all' : '') + '"><thead><tr>' + th('no', 'Class') + th('name', 'Name', 'l') + cols +
-      th('stars', 'Stars') + th('acc', 'First try') + th('rounds', 'Rounds', 'tp-rnd') + th('time', 'Time', 'tp-time') + th('last', 'Last active') + '</tr></thead><tbody>' + (rows || '<tr><td colspan="20" class="tp-none">No students yet.</td></tr>') + '</tbody></table></div>' +
+      th('stars', 'Stars') + th('acc', 'First try') + th('rounds', 'Rounds', 'tp-rnd') + th('time', 'Time', 'tp-time') + th('daily', 'Daily<br>7 days') + th('last', 'Last active') + '</tr></thead><tbody>' + (rows || '<tr><td colspan="20" class="tp-none">No students yet.</td></tr>') + '</tbody></table></div>' +
       (isAll ? '' : '<div class="tp-key"><i class="s1"></i>1★ <i class="s2"></i>2★ <i class="s3"></i>3★ <i class="s0"></i>played, no star <i class="op"></i>open <i class="lk"></i>locked</div>') + '</section>';
   }
   /* ---------- Progress: all chapters of the level ---------- */
@@ -2460,6 +2850,8 @@ window.MXS = (() => {
     }
     const l10 = rs.slice(-10);
     if (l10.length >= 6) { const a1 = tpAcc(l10.slice(0, Math.floor(l10.length / 2))), a2 = tpAcc(l10.slice(Math.floor(l10.length / 2))); if (Math.abs(a2 - a1) >= 0.1) finds.push({ sev: 0, tag: a2 > a1 ? 'Improving' : 'Dropping', cls: a2 > a1 ? 'good' : 'warn', why: 'First try ' + tpPct(a1) + ' → ' + tpPct(a2) + ' over the last ' + l10.length + ' rounds' }); }
+    const d7 = tpDaily7(s, now);
+    finds.push(d7 >= 4 ? { sev: 0, tag: 'Daily review', cls: 'good', why: 'Done on ' + d7 + ' of the last 7 days' } : d7 ? { sev: 0, tag: 'Daily review', cls: 'info', why: 'Done on ' + d7 + ' of the last 7 days' } : { sev: 1, tag: 'Daily review', cls: 'warn', why: 'Not done in the last 7 days' });
     if (!rs.length) finds.push({ sev: 1, tag: 'Not started', cls: 'info', why: k === 'all' ? 'No rounds yet' : 'No rounds in this chapter yet' });
     const good = '<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="currentColor"/><path d="M4.6 8.3l2.2 2.2 4.6-4.8" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>';
     const pill = f => '<span class="tp-pill ' + f.cls + '">' + (f.cls === 'good' ? good : TP_ICON[f.cls]) + f.tag + '</span>';
@@ -2688,7 +3080,7 @@ window.MXS = (() => {
   }
 
   return {
-    start, show, close, setTab, paint, status, toast, pop, closeModal, levelUp, bookColor, fx, gator, onFinn, onCombo, onScene, call, seaUrl, harbourUrl, boot: BOOT, api: API,
+    start, show, close, setTab, paint, status, toast, pop, closeModal, levelUp, previewXp, bookColor, fx, gator, onFinn, onCombo, onScene, call, seaUrl, harbourUrl, boot: BOOT, api: API,
     soundOn: () => prefs.sound !== false,
     me: () => ME, screen: () => screen,
     
