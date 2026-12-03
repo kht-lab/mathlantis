@@ -1218,6 +1218,11 @@ html.mx-phone .vsec{min-height:var(--tap);padding:0 12px;font-size:14px;border-r
 html.mx-phone .vdots{bottom:10px;padding:6px 10px !important;gap:6px !important;border-radius:18px;max-width:calc(100% - 2 * var(--pad))}
 html.mx-phone .vdots .vlbl{font-size:15px}
 html.mx-phone .vdot{width:var(--tap);height:var(--tap);font-size:17px}
+/* phone map (Dec 2026): any number of islands, the dot bar slides sideways and follows the island in view */
+html.mx-phone .vdots{overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;touch-action:pan-x;overscroll-behavior-x:contain;justify-content:flex-start;padding:7px 10px !important}
+html.mx-phone .vdots::-webkit-scrollbar{display:none}
+html.mx-phone .vdots .vlbl{display:none}
+html.mx-phone .vdots .vsep{width:3px;height:28px;margin:0 2px;background:#45637F}
 
 /* learn slides + question: same order as the standing iPad, smaller frames, bigger room for the picture */
 html.mx-phone #learnScreen .hud .ibtn,html.mx-phone #gameScreen .hud .ibtn{width:var(--tap);height:var(--tap);border-radius:12px}
@@ -1239,6 +1244,11 @@ html.mx-phone #gameScreen .shell .k{left:10px;width:32px;height:32px;margin-top:
 html.mx-phone #gameScreen .ammo.three .shell .k,html.mx-phone #gameScreen .ammo.num3 .shell .k,html.mx-phone #gameScreen .ammo.pic3 .shell .k{left:6px;top:6px;margin-top:0;width:24px;height:24px;font-size:13px}
 html.mx-phone #gameScreen .nextwrap .tbtn,html.mx-phone #gameScreen .checkrow .tbtn{min-height:56px;font-size:20px}
 html.mx-phone #gameScreen .pbar{height:20px;gap:4px;padding:3px}
+/* phone question (Dec 2026): the question panel takes all the spare room (no empty band below); short answers two per row */
+html.mx-phone #gameScreen:not([hidden]){grid-template-rows:auto minmax(0,1fr) auto auto !important;grid-template-areas:"hud" "stage" "tip" "ammo" !important}
+html.mx-phone #gameScreen{--stmax:none}
+html.mx-phone #gameScreen .stage > .raft{margin-top:auto;margin-bottom:auto;flex-shrink:0}
+html.mx-phone #gameScreen .ammo.short:not(.three):not(.num3):not(.pic3){grid-template-columns:repeat(2,minmax(0,1fr)) !important}
 
 /* round end + daily result: one card that fits the phone, buttons always on screen */
 html.mx-phone .modal .sheet.rcsheet{width:calc(var(--app-w) - 2 * var(--pad));height:auto;max-height:calc(var(--app-h) - 24px - var(--safeT) - var(--safeB));overflow-y:auto;border-radius:18px;box-shadow:0 6px 0 var(--ol)}
@@ -1290,6 +1300,15 @@ html.mx-phone #gameScreen .boss .storm{width:calc(120px + 50px * var(--hk,1))}
 .mxu .tp-op.on i{color:#1E7A49}
 .mxu .tp-op.own{opacity:.7;cursor:default}
 .mxu .tp-op:active:not(.own){transform:translateY(2px);box-shadow:0 1px 0 var(--ink)}
+/* phone teacher page (Dec 2026): the three tabs get their own full row; pages are one column and never wider than the phone */
+html.mx-phone .mxu .tp-band{flex-wrap:wrap;row-gap:8px;padding-top:8px;padding-bottom:10px}
+html.mx-phone .mxu .tp-back{width:var(--tap);height:var(--tap)}
+html.mx-phone .mxu .tp-seg{order:3;flex:1 0 100%;margin-left:0;display:flex;min-width:0}
+html.mx-phone .mxu .tp-seg button{flex:1 1 0;min-width:0;height:var(--tap);padding:0 4px;font-size:16px}
+html.mx-phone .mxu .tp-meta{font-size:12px;gap:6px}
+html.mx-phone .mxu .tp-main{padding:12px var(--pad) 20px;overflow-x:hidden}
+html.mx-phone .mxu .tp-ops{grid-template-columns:minmax(0,1fr)}
+html.mx-phone .mxu .tp-card{padding:12px}
 </style>
 
 <header class="mx-top mxu" id="mxTop">
@@ -2297,31 +2316,35 @@ window.MXS = (() => {
   /* F: the voyage cards follow the finger and settle with a spring; side cards are smaller, tilted, with depth */
   function homeCarousel(L, hello, onPick) {
     const car = $('#mxCar'); if (!car || !L.length) return;
-    const cards = $$('.seacard', car), n = L.length, GAP = cards[0] && document.documentElement.classList.contains('mx-phone') ? Math.round(cards[0].offsetWidth * .9) : cards[0] && cards[0].offsetWidth > 380 ? Math.round(cards[0].offsetWidth * .84) : 300;
+    // side cards peek out a little behind the middle one (Dec 2026: narrower); 3+ seas go round and round
+    const cards = $$('.seacard', car), n = L.length, W0 = cards[0] ? cards[0].offsetWidth : 360, GAP = Math.round(W0 * (document.documentElement.classList.contains('mx-phone') ? .74 : .64));
+    const loop = n >= 3, mod = x => ((x % n) + n) % n, wrap = d => loop ? mod(d + n / 2) - n / 2 : d;
     if (HC && HC.stop) HC.stop();
     HC = { p: homeIdx, stop: null, drag: null, k: homeIdx };
     const render = () => {
       cards.forEach((c, i) => {
-        const d = i - HC.p, ad = Math.abs(d);
-        c.style.transform = 'translate(-50%,-50%) translateX(' + (d * GAP).toFixed(1) + 'px) rotateY(' + Math.max(-32, Math.min(32, -d * 24)).toFixed(1) + 'deg) scale(' + Math.max(.66, 1 - ad * .22).toFixed(3) + ')';
+        const d = wrap(i - HC.p), ad = Math.abs(d);
+        c.style.transform = 'translate(-50%,-50%) translateX(' + (d * GAP).toFixed(1) + 'px) rotateY(' + Math.max(-44, Math.min(44, -d * 40)).toFixed(1) + 'deg) scale(' + Math.max(.62, 1 - ad * .24).toFixed(3) + ')';
         c.style.opacity = Math.max(0, Math.min(1, 1.35 - ad * .7)).toFixed(3);
         c.style.zIndex = 20 - Math.round(ad * 4);
         c.style.visibility = ad > 2.2 ? 'hidden' : '';
         const t = $('.top', c); if (t) t.style.transform = 'translateX(' + (-d * 20).toFixed(1) + 'px)';   // depth: content drifts a little, the card background stays
       });
-      const k = Math.round(Math.max(0, Math.min(n - 1, HC.p)));
+      const k = loop ? mod(Math.round(HC.p)) : Math.round(Math.max(0, Math.min(n - 1, HC.p)));
       const l = $('.icon.l', car), r = $('.icon.r', car);
-      if (l) l.hidden = k <= 0; if (r) r.hidden = k >= n - 1;
+      if (l) l.hidden = !loop && k <= 0; if (r) r.hidden = !loop && k >= n - 1;
     };
-    const settle = k => {
+    const settle = to => {
+      const k = loop ? mod(to) : to;
+      if (loop && !HC.drag) HC.p = mod(HC.p);                     // keep the numbers small; looks the same
       if (k === HC.k) return;
       HC.k = k; homeIdx = k; onPick(k);
       const ch = $('.chap', cards[k]); if (ch) fxA(ch, [{ transform: 'scale(1)' }, { transform: 'scale(1.18) rotate(-6deg)', offset: .4 }, { transform: 'scale(1)' }], { d: 440, e: EZ.out });
     };
     const go = (to, v) => {
-      to = Math.max(0, Math.min(n - 1, to));
+      if (!loop) to = Math.max(0, Math.min(n - 1, to));
       if (HC.stop) HC.stop();
-      HC.stop = fxSpring({ from: HC.p, to, v: v || 0, k: 210, c: 24, set: x => { HC.p = x; render(); }, done: () => settle(to) });
+      HC.stop = fxSpring({ from: HC.p, to, v: v || 0, k: 210, c: 24, set: x => { HC.p = x; render(); }, done: () => { HC.stop = null; settle(to); } });
       if (fxCalm()) settle(to);
     };
     HC.go = go;
@@ -2336,7 +2359,7 @@ window.MXS = (() => {
       const dx = (e.clientX - d.x) / z();
       if (!d.moved) { if (Math.abs(dx) < 8) return; d.moved = true; try { car.setPointerCapture(d.id); } catch (x) { } }
       let p = d.p - dx / GAP;
-      if (p < 0) p = p * .35; else if (p > n - 1) p = n - 1 + (p - n + 1) * .35;     // rubber band at the ends
+      if (!loop) { if (p < 0) p = p * .35; else if (p > n - 1) p = n - 1 + (p - n + 1) * .35; }     // rubber band at the ends (only 2 seas)
       const now = performance.now(), dt = Math.max(.008, (now - d.t) / 1000);
       d.v = d.v * .3 + (-(e.clientX - d.lx) / z() / GAP / dt) * .7; d.t = now; d.lx = e.clientX;
       HC.p = p; render();
@@ -2345,7 +2368,7 @@ window.MXS = (() => {
       const d = HC.drag; HC.drag = null; if (!d) return;
       if (!d.moved) {                       // a tap on a side card brings it to the middle
         const c = e.target.closest && e.target.closest('.seacard');
-        if (c && +c.dataset.k !== HC.k) go(+c.dataset.k);
+        if (c && +c.dataset.k !== HC.k) go(loop ? Math.round(HC.p) + wrap(+c.dataset.k - Math.round(HC.p)) : +c.dataset.k);
         return;
       }
       if (performance.now() - d.t > 120) d.v = 0;
@@ -2403,13 +2426,13 @@ window.MXS = (() => {
     else if (cr.right > rr.right) row.scrollLeft += cr.right - rr.right + 8;
   }
   function renderBoard() {
+    if (lbTab === 'coins') lbTab = 'stars';        // Dec 2026: no coin ranking (coins are for spending)
     const sl = boardSeas();
     if (lbScope !== 'ALL' && !sl.some(x => x.id === lbScope)) lbScope = 'ALL';
     const isLv = lbTab === 'xp';
     if (isLv && lbScope !== 'ALL') { lbScope = 'ALL'; loadBoard(); return; }
     const seg = '<div class="seg" role="tablist" aria-label="Rank by">' +
       '<button role="tab" data-t="stars"' + (lbTab === 'stars' ? ' class="on"' : '') + '>' + STAR + 'Stars</button>' +
-      '<button role="tab" data-t="coins"' + (lbTab === 'coins' ? ' class="on"' : '') + '>' + COIN + 'Coins</button>' +
       '<button role="tab" data-t="xp"' + (isLv ? ' class="on"' : '') + '>' + lvRing(myLevel(), 24).replace(/<b[^>]*>.*?<\/b>/, '') + 'Level</button></div>';
     const T = totals(), my = x => lbTab === 'coins' ? '' : '★ ' + (x ? x.total : T.stars);
     let aside = '';

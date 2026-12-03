@@ -1349,6 +1349,8 @@ html.calm .vwater,html.calm .vamb{display:none}
     if (f === VM.foc) return;
     VM.foc = f;
     $$('#vDots .vdot').forEach(b => b.classList.toggle('foc', +b.dataset.i === f));
+    const dots = $('#vDots'), fb = dots && dots.querySelector('.vdot.foc');      // phone: the dot bar slides so the island in view is in the middle
+    if (fb && dots.scrollWidth > dots.clientWidth + 1) { const x = Math.max(0, fb.offsetLeft - (dots.clientWidth - fb.offsetWidth) / 2); if (calm() || !dots.scrollTo) dots.scrollLeft = x; else dots.scrollTo({ left: x, behavior: 'smooth' }); }
     const k = SECTIONS.findIndex(sec => f >= sec.from && f <= sec.to), box = $('#vSecs');
     $$('#vSecs .vsec').forEach((b, j) => {
       b.classList.toggle('on', j === k);
@@ -1625,8 +1627,22 @@ html.calm .vwater,html.calm .vamb{display:none}
   function finnOff() { clearTimeout(fbT); const gs = $('#gameScreen'); if (gs) gs.classList.remove('fb'); }
   function tagLong() {                                  // any long answer: all answers of this question read from the left (same alignment in one set)
     const am = $('#ammo'); if (!am) return;
-    am.classList.toggle('longs', $$('.shell', am).some(b => ((b.querySelector('.oh') || b).textContent || '').replace(/\s+/g, ' ').trim().length > 22));
+    const sh = $$('.shell', am), txt = b => ((b.querySelector('.oh') || b).textContent || '').replace(/\s+/g, ' ').trim();
+    am.classList.toggle('longs', sh.some(b => txt(b).length > 22));
+    // phone: short answers (2 or 4, no pictures) sit two per row, so the question keeps its room
+    am.classList.toggle('short', (sh.length === 2 || sh.length === 4) && sh.every(b => txt(b).length <= 9 && !b.querySelector('svg,img,canvas')));
+    fitStage(); requestAnimationFrame(fitStage);
   }
+  // phone: if the question is taller than its panel, shrink it a little (not below 75%) instead of making it scroll
+  function fitStage() {
+    const st = $('#stage'), r = st && st.querySelector('.raft'); if (!r) return;
+    r.style.zoom = '';
+    if (!document.documentElement.classList.contains('mx-phone')) return;
+    const over = st.scrollHeight - st.clientHeight; if (over <= 2) return;
+    const h = r.offsetHeight; if (h < 40) return;
+    r.style.zoom = Math.max(0.75, (h - over - 2) / h).toFixed(3);
+  }
+  addEventListener('resize', () => requestAnimationFrame(fitStage));
   // the same rules as Code.gs (roundCoins_, roundXp_): the server still decides, this only lets the card show them at once
   const PRED = { star: 50, practice: 10, perfect: 5, answer: 2, xRound: 10, xAnswer: 2, xStar: 20, mastered: 0.5, dCoins: 30, dXp: 50 };
   function predictRound(before, now, first, n) {
