@@ -981,7 +981,7 @@ html:not(.mx-onhome) .mx-homehint{display:none !important}
 .mx-port .mxu .podium .p1 .mx-av{width:50px;height:50px}
 /* standing iPad Home: one column, every part keeps its size, spare room is shared out; if it still does not fit, the page scrolls (never under the tab bar) */
 html.mx-port .mxu .home{display:flex !important;flex-direction:column;align-items:stretch !important;justify-content:space-between;gap:var(--gap,8px);padding:14px 24px;
-  overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none}   /* sideways never: the side sea cards stick out */
 html.mx-port .mxu .home::-webkit-scrollbar{display:none}
 html.mx-port .mxu .home>section{display:contents !important}
 html.mx-port .mxu .home>section>*{flex:none}
@@ -1106,7 +1106,7 @@ html.mx-phone .mx-homehint{width:calc(100% - 2 * var(--pad)) !important}
 
 /* ================= every other screen on a phone ================= */
 /* pages: one column, never wider than the screen, scroll down when long */
-html.mx-phone .mxu .page{grid-template-columns:minmax(0,1fr) !important;align-content:start !important;gap:12px;padding:10px var(--pad) 14px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}
+html.mx-phone .mxu .page{grid-template-columns:minmax(0,1fr) !important;align-content:start !important;gap:12px;padding:10px var(--pad) 14px;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-width:none}
 html.mx-phone .mxu .page::-webkit-scrollbar{display:none}
 html.mx-phone .mxu .page>*{min-width:0}
 html.mx-phone .mxu .band{min-height:56px;gap:10px;padding:6px var(--pad)}
