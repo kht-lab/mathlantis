@@ -18,21 +18,28 @@
   const standalone = () => window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
   let ready = false;                                               // true after the first getMe worked
 
-  /* ---------- one fixed design canvas: 1180×820 across, 820×1180 upright. The whole app is zoomed as one piece,
-     so nothing moves when the screen is bigger or smaller; only turning the iPad changes the layout. ---------- */
+  /* ---------- one design canvas, zoomed as one piece: 1180×820 across and 820×1180 upright on an iPad;
+     on a phone held upright the canvas is 430 wide and as tall as the real screen (no empty bands). ---------- */
   function fit() {
     const W = window.innerWidth, H = window.innerHeight, land = W >= H;
-    const rw = land ? 1180 : 820, rh = land ? 820 : 1180, s = Math.min(W / rw, H / rh);
     const de = document.documentElement;
+    // phone (or a narrow iPad split view) held upright: the canvas takes the screen's own shape, so there is
+    // no empty band above or below. 430 is the design width; the scale stays 0.85–1.15 so text never gets tiny.
+    const phone = !land && W < 600;
+    let rw, rh, s;
+    if (phone) { s = Math.min(1.15, Math.max(0.85, W / 430)); rw = Math.floor(W / s); rh = Math.floor(H / s); }
+    else { rw = land ? 1180 : 820; rh = land ? 820 : 1180; s = Math.min(W / rw, H / rh); }
     de.style.zoom = s;
-    de.classList.toggle('mx-land', land); de.classList.toggle('mx-port', !land);
+    de.classList.toggle('mx-land', land); de.classList.toggle('mx-port', !land); de.classList.toggle('mx-phone', phone);
+    de.style.setProperty('--z', s.toFixed(4));
+    de.style.setProperty('--hk', phone ? Math.max(0, Math.min(1, (rh - 760) / 170)).toFixed(3) : '1');   // 0 short phone … 1 tall phone
     de.style.setProperty('--app-w', rw + 'px');
-    de.style.setProperty('--app-h', rh + 'px');           // the canvas never changes shape: extra room becomes a plain border
+    de.style.setProperty('--app-h', rh + 'px');
     de.style.setProperty('--app-vw', rw + 'px');
     const ox = Math.max(0, (W / s - rw) / 2), oy = Math.max(0, (H / s - rh) / 2);
     de.style.setProperty('--app-ox', ox.toFixed(1) + 'px');
     de.style.setProperty('--app-oy', oy.toFixed(1) + 'px');
-    de.classList.toggle('mx-gapx', ox >= 24);            // a real border at the sides: the canvas edge fades out
+    de.classList.toggle('mx-gapx', ox >= 24);
     de.classList.toggle('mx-gapy', oy >= 24);
     window.MX_ZOOM = s;
   }
