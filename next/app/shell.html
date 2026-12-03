@@ -1231,9 +1231,10 @@ html.mx-phone #gameScreen .expr{font-size:3rem}
 html.mx-phone #gameScreen .expr.sm{font-size:2rem}
 html.mx-phone #gameScreen .explain{margin:0 -10px}
 html.mx-phone #gameScreen .tip{font-size:21px;margin:0 0 8px;line-height:1.15}
-html.mx-phone #gameScreen .ammo{gap:8px}
-html.mx-phone #gameScreen .ammo .shell{min-height:calc(var(--tap) + 8px + 6px * var(--hk,1)) !important;padding:4px 12px 4px 54px;border-radius:14px;box-shadow:0 4px 0 var(--ol)}
-html.mx-phone #gameScreen .ammo.three .shell,html.mx-phone #gameScreen .ammo.num3 .shell,html.mx-phone #gameScreen .ammo.pic3 .shell{min-height:96px !important;padding:28px 6px 6px}
+html.mx-phone #gameScreen .ammo{gap:10px !important}
+html.mx-phone #gameScreen{--fbw:46px;--tipmb:8px;--stmax:calc(330px + 90px * var(--hk,1))}
+html.mx-phone #gameScreen .ammo .shell{min-height:max(56px, var(--tap)) !important;padding:10px 14px !important;border-radius:14px;box-shadow:0 4px 0 var(--ol)}
+html.mx-phone #gameScreen .ammo.three .shell,html.mx-phone #gameScreen .ammo.num3 .shell,html.mx-phone #gameScreen .ammo.pic3 .shell{min-height:max(56px, var(--tap)) !important;padding:8px 6px !important}
 html.mx-phone #gameScreen .shell .k{left:10px;width:32px;height:32px;margin-top:-16px;border-radius:9px;font-size:16px}
 html.mx-phone #gameScreen .ammo.three .shell .k,html.mx-phone #gameScreen .ammo.num3 .shell .k,html.mx-phone #gameScreen .ammo.pic3 .shell .k{left:6px;top:6px;margin-top:0;width:24px;height:24px;font-size:13px}
 html.mx-phone #gameScreen .nextwrap .tbtn,html.mx-phone #gameScreen .checkrow .tbtn{min-height:56px;font-size:20px}
@@ -1815,9 +1816,12 @@ window.MXS = (() => {
   /* After a round is saved: fill the XP line of the round-end card (its space is already there), then the level-up moment */
   function onSaved(r) {
     if (!r || !r.level || !ME) return;
+    const a = r.award, slot = document.getElementById('rXp');
+    // the card already showed the same XP (worked out at once with the server's rules): only update the numbers
+    if (slot && slot.dataset.pxp != null && Number(slot.dataset.pxp) === ((a && a.xp) || 0) && Number(slot.dataset.plv) === r.level.level) { ME.level = r.level; paint(); return; }
+    if (slot) { delete slot.dataset.pxp; delete slot.dataset.plv; }
     const before = myLevel();
     ME.level = r.level; paint();
-    const a = r.award, slot = document.getElementById('rXp');
     const pct = L => L && L.need ? Math.max(0, Math.min(100, L.into / L.need * 100)) : 0;
     if (!slot) {
       if (a && a.xp) toast('+' + a.xp + ' XP');
@@ -1846,6 +1850,18 @@ window.MXS = (() => {
         levelUp(r.level, a.levelCoins);
       }, 1000);
     }, 350);
+  }
+
+  /* Round end: show the XP at once (same rule as Code.gs: roundXp_, levelInfo_, LEVEL.coins = 50); onSaved only corrects it if the server says otherwise */
+  function previewXp(xp) {
+    const slot = document.getElementById('rXp');
+    if (!slot || !ME || !(xp >= 0)) return;
+    const before = myLevel(), after = levelOfXp((before.xp || 0) + xp), up = after.level > before.level;
+    const keep = ME.level;
+    ME.level = before;                                  // onSaved draws from "before" to "after"
+    onSaved({ level: after, award: { xp, levelUp: up ? after.level : 0, levelCoins: up ? (after.level - before.level) * 50 : 0 } });
+    ME.level = keep; paint();                           // the real level changes when the server answers
+    slot.dataset.pxp = xp; slot.dataset.plv = after.level;
   }
   function levelUp(L, coins) {
     const el = document.createElement('div');
@@ -3064,7 +3080,7 @@ window.MXS = (() => {
   }
 
   return {
-    start, show, close, setTab, paint, status, toast, pop, closeModal, levelUp, bookColor, fx, gator, onFinn, onCombo, onScene, call, seaUrl, harbourUrl, boot: BOOT, api: API,
+    start, show, close, setTab, paint, status, toast, pop, closeModal, levelUp, previewXp, bookColor, fx, gator, onFinn, onCombo, onScene, call, seaUrl, harbourUrl, boot: BOOT, api: API,
     soundOn: () => prefs.sound !== false,
     me: () => ME, screen: () => screen,
     

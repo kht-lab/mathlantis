@@ -21,7 +21,8 @@
     background:#0F2438 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='60'%3E%3Cpath d='M0 30q15-12 30 0t30 0 30 0 30 0' fill='none' stroke='%2316365A' stroke-width='3'/%3E%3C/svg%3E");
     color:#F6EBD0;font-family:"Nunito","Arial Rounded MT Bold","Trebuchet MS",system-ui,sans-serif;-webkit-user-select:none;user-select:none;box-sizing:border-box}
   .mx-l[hidden]{display:none}
-  .mx-port .mx-l{grid-template-columns:1fr;justify-items:center;align-content:center;gap:24px}
+  .mx-port .mx-l{grid-template-columns:minmax(0,1fr);justify-items:center;align-content:center;gap:24px}
+  @media (max-width:599px){.mx-l{grid-template-columns:minmax(0,1fr);justify-items:center;align-content:center;gap:20px;padding:24px 16px}}   /* phones: never wider than the screen */
   .mx-l .hero{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0}
   .mx-l .hero img.finn{width:300px;height:300px;object-fit:contain}
   .mx-l .hero img.word{width:440px;max-width:100%;height:auto}
@@ -35,12 +36,12 @@
   .si-msg{margin:0;min-height:1.4em;font-weight:800;font-size:17px}
   .si-msg.bad{color:#C9582B}
   .mx-l .spin{font-weight:800;font-size:18px;color:#9FB6CC}
-  .mx-l .bar{width:420px;max-width:80%;height:26px;border:3px solid #0A1726;border-radius:13px;background:#13304D;overflow:hidden}
+  .mx-l .bar{width:min(420px,80%);height:26px;border:3px solid #0A1726;border-radius:13px;background:#13304D;overflow:hidden}
   .mx-l .bar i{display:block;height:100%;width:30%;background:#F4B63F;animation:mxl 1.6s ease-in-out infinite alternate}
   @keyframes mxl{to{width:85%}}
   .mx-l .retry{min-height:64px;font:900 22px "Nunito",sans-serif;background:#F4B63F;color:#0A1726;border:3px solid #0A1726;border-radius:16px;box-shadow:0 5px 0 #0A1726;padding:0 34px}
   .mx-l .retry[hidden]{display:none}
-  #mxSplash{grid-template-columns:1fr;justify-items:center;align-content:center;gap:14px}
+  #mxSplash{grid-template-columns:minmax(0,1fr);justify-items:center;align-content:center;gap:14px}   /* minmax(0,…): the bar can never push the column wider (it was off-centre on phones) */
   /* "Add to Home Screen" card */
   .mx-homehint{position:fixed;left:0;right:0;margin:0 auto;bottom:calc(24px + env(safe-area-inset-bottom,0px));z-index:55;width:min(92%,460px);box-sizing:border-box;
     display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center;background:#F6EBD0;color:#0A1726;border:3px solid #0A1726;border-radius:16px;
