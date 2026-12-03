@@ -968,7 +968,8 @@ html:not(.mx-onhome) .mx-homehint{display:none !important}
 .mxu .dly .ddone b{font:900 24px "Nunito",sans-serif;color:var(--ink)}
 .mxu .dly .dsc{font:800 18px "Nunito",sans-serif;color:#4A5563}
 .mxu .dly .dagain{margin-left:auto;height:44px;padding:0 16px;font-size:16px}
-.mx/* standing iPad Home with the daily review card: everything a little shorter so it all fits */
+.mxu .dly.done{background:#E6F4EA}
+/* standing iPad Home with the daily review card: everything a little shorter so it all fits */
 .mx-port .mxu .home{gap:8px}
 .mx-port .mxu .hello{height:118px}
 .mx-port .mxu .hello .gator{width:118px !important;height:118px !important}
@@ -978,7 +979,16 @@ html:not(.mx-onhome) .mx-homehint{display:none !important}
 .mx-port .mxu .voy{padding:10px 14px 12px;gap:8px}
 .mx-port .mxu .podium .mx-av{width:40px;height:40px}
 .mx-port .mxu .podium .p1 .mx-av{width:50px;height:50px}
-u .dly.done{background:#E6F4EA}
+/* standing iPad Home: one column, every part keeps its size, spare room is shared out; if it still does not fit, the page scrolls (never under the tab bar) */
+html.mx-port .mxu .home{display:flex !important;flex-direction:column;align-items:stretch !important;justify-content:space-between;gap:var(--gap,8px);padding:14px 24px;
+  overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+html.mx-port .mxu .home::-webkit-scrollbar{display:none}
+html.mx-port .mxu .home>section{display:contents !important}
+html.mx-port .mxu .home>section>*{flex:none}
+.mx-port .mxu .hello{height:104px}
+.mx-port .mxu .hello .gator{width:104px !important;height:104px !important}
+.mx-port .mxu .hello .bubble{margin-bottom:22px}
+.mx-port .mxu .carousel{height:224px}
 </style>
 
 <header class="mx-top mxu" id="mxTop">
