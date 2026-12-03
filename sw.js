@@ -1,6 +1,6 @@
 /* Mathlantis service worker: keeps the app files on the iPad so it opens fast.
  * Every release: change VERSION (and add any new file to FILES). Calls to the back end are never cached. */
-const VERSION = 'mx-2.6.0';
+const VERSION = 'mx-2.6.1';
 const FILES = [
   './', 'index.html', 'manifest.webmanifest',
   'app/config.js', 'app/app.js', 'app/shell.html',
@@ -20,7 +20,8 @@ const FILES = [
 ];
 
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(VERSION).then(c => c.addAll(FILES)));
+  // cache: 'reload' = always the newest file from the internet (never an older copy the browser kept)
+  e.waitUntil(caches.open(VERSION).then(c => c.addAll(FILES.map(f => new Request(f, { cache: 'reload' }))))); 
 });
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k !== VERSION).map(k => caches.delete(k)))).then(() => self.clients.claim()));

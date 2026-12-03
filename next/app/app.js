@@ -226,15 +226,29 @@
 
   /* ---------- new version: use it the next time a page opens (never in the middle of a round) ---------- */
   function swReady() {
-    return Promise.resolve();                       // test version (/next/): never installs a service worker
     if (!('serviceWorker' in navigator)) return Promise.resolve();
-    return navigator.serviceWorker.register('sw.js').then(reg => {
-      if (!reg.waiting || !navigator.serviceWorker.controller) return;
-      return new Promise(res => {
+    return Promise.resolve();                       // test version (/next/): never installs a service worker
+    return navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(reg => {
+      if (!navigator.serviceWorker.controller) return;            // first visit: nothing old to replace
+      const swap = w => new Promise(res => {                      // switch to the new version and reload once
         navigator.serviceWorker.addEventListener('controllerchange', () => location.reload());
-        reg.waiting.postMessage('skip');
-        setTimeout(res, 3000);                      // if it does not switch, just go on
+        w.postMessage('skip');
+        setTimeout(res, 3000);                                    // if it does not switch, just go on
       });
+      if (reg.waiting) return swap(reg.waiting);
+      // look for a new version every time the app opens; if one is coming, wait a little for it (slow internet: next time)
+      return reg.update().then(() => {
+        const w = reg.installing || reg.waiting;
+        if (!w) return;
+        return new Promise(res => {
+          const t = setTimeout(res, 8000);
+          const check = () => {
+            if (w.state === 'installed') { clearTimeout(t); swap(w).then(res); }
+            else if (w.state === 'redundant') { clearTimeout(t); res(); }
+          };
+          w.addEventListener('statechange', check); check();
+        });
+      }).catch(() => { });
     }).catch(() => { });
   }
 
