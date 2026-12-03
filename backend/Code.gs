@@ -44,6 +44,15 @@ const SEAS = {                              // 每片海（課題）；以後加
     islands: ['Compare', 'Words → Sign', 'Number Line', 'Flip Sign', 'True or False',   // 島名要同 s3ch4.html 入面 LEVELS 一樣
       'Solve', 'Fractions', 'Integers', 'Boss']
   },
+  'S3-CH6': {
+    file: 's3ch6',
+    level: 'S3',
+    icon: 'Σ', color: '#8E82B8',
+    name: 'Sea of Averages',
+    title: '3B Ch6 · Measures of Central Tendency',
+    islands: ['Mean', 'Median', 'Mode & Stem', 'Best Measure', 'Freq. Table',   // 島名要同 s3ch6.html 入面 LEVELS 一樣
+      'Grouped', 'Quartiles', 'Data Shift', 'Weighted', 'Boss']
+  },
   'S4-CH2': {
     file: 's4ch2',
     level: 'S4',
