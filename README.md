@@ -20,7 +20,7 @@ This repository is public. It holds code, question generators and pictures only.
 | `app/shell.html` | Top bar, Home, Ranks, Shop, Progress, Settings, Teacher page (Unlock + Progress analysis) |
 | `app/pics/` | Pictures (logo, Finn, map, avatars, name-plate frames) |
 | `seas/` | One file per sea (`harbour.html` is the blank page used by Home) |
-| `next/` | Test version: new changes go here first (/mathlantis/next/), then are copied to the live site once approved |
+| `next/` | Test version: new changes go here first (/mathlantis/next/), then are copied to the live site once approved. It has its own home-screen app (`next/manifest.webmanifest`, name "MX Test"); when copying `next/index.html` to the live site, keep the live `manifest.webmanifest` link and the title "Mathlantis" |
 | `backend/` | Copy of the Apps Script back end (`Code.gs`, the only file in the Apps Script project) |
 | `sw.js`, `manifest.webmanifest`, `icons/` | iPad home-screen app; change `VERSION` in `sw.js` on every live release |
 
