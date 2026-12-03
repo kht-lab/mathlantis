@@ -162,9 +162,9 @@ const HEAD = {
   Progress: ['Email', 'Sea', 'Total stars', 'Coins', 'Questions', '1st try', '1st try %', 'Rounds', 'Best combo',
     'Islands unlocked', 'Active minutes', 'Updated', 'State (do not edit)', 'Stars at', 'Coins at'],
   Log: ['Time', 'Email', 'Class', 'Class No', 'Name', 'Sea', 'Island', 'Island name', 'Stars', '1st try', 'Questions',
-    '1st try %', 'Coins earned', 'Best combo', 'Seconds', 'Round ID', 'Skills', 'XP earned'],
+    '1st try %', 'Coins earned', 'Best combo', 'Seconds', 'Round ID', 'Skills', 'XP earned', 'Wrong answers'],
   Grants: ['Time', 'Teacher', 'Email', 'Class', 'Class No', 'Name', 'Sea', 'Opened up to island', 'Islands newly opened'],
-  Daily: ['Time', 'Day', 'Email', 'Class', 'Class No', 'Name', 'Sea', 'Islands', '1st try', 'Questions', '1st try %', 'Seconds', 'XP given', 'Coins given', 'Round ID']
+  Daily: ['Time', 'Day', 'Email', 'Class', 'Class No', 'Name', 'Sea', 'Islands', '1st try', 'Questions', '1st try %', 'Seconds', 'XP given', 'Coins given', 'Round ID', 'Wrong answers']
 };
 const COL_UPDATED = 11; // 0-based column of "Updated" in Progress
 const COL_STATE = 12;   // 0-based column of "State" in Progress
@@ -212,7 +212,7 @@ function passEmail_(pass) {
 function api(pass, fn, args) {
   const fns = { getMe: getMe, register: register, saveProgress: saveProgress, getLeaderboard: getLeaderboard, getTeacherData: getTeacherData,
     buyItem: buyItem, useItem: useItem, grantIslands: grantIslands, getAnalytics: getAnalytics,
-    getDaily: getDaily, saveDaily: saveDaily };
+    getDaily: getDaily, saveDaily: saveDaily, getOpenSeas: getOpenSeas, setOpenSea: setOpenSea };
   if (!fns[fn]) throw new Error('Unknown call: ' + fn);
   PASS_EMAIL_ = '';
   if (pass) {
@@ -343,9 +343,50 @@ function levelOk_(sea, email) {
   if (!SEAS[sea] || isTeacherEmail_(email)) return true;
   const st = table_('Students'), i = email ? findRow_(st.v, email) : -1;
   const lv = i > 0 ? levelOf_(st.v[i][1]) : '';
-  return !lv || SEAS[sea].level === lv;        // not registered yet: allowed (they choose a class first)
+  return !lv || seaOpen_(sea, lv);             // not registered yet: allowed (they choose a class first)
 }
 function levels_() { const o = []; Object.keys(SEAS).forEach(function (id) { if (o.indexOf(SEAS[id].level) < 0) o.push(SEAS[id].level); }); return o.sort(); }
+
+/* ---------- which levels may play each sea ----------
+   Every sea is always open to its own level (SEAS[…].level). On the Teacher page (Seas) the teacher can also open it to other
+   levels, e.g. S4-CH2 for S5 revision. Kept in Script Properties as { seaId: ['S5', …] }. */
+let OPEN_MAP_ = null;
+function openMap_() {
+  if (OPEN_MAP_) return OPEN_MAP_;
+  try { OPEN_MAP_ = JSON.parse(PropertiesService.getScriptProperties().getProperty('OPEN_SEAS') || '{}') || {}; } catch (e) { OPEN_MAP_ = {}; }
+  return OPEN_MAP_;
+}
+function seaLevels_(id) {
+  if (!SEAS[id]) return [];
+  const own = SEAS[id].level, extra = (openMap_()[id] || []).filter(function (l) { return l !== own && levels_().indexOf(l) >= 0; });
+  return [own].concat(extra);
+}
+function seaOpen_(id, lv) { return !!lv && seaLevels_(id).indexOf(lv) >= 0; }
+function seasFor_(lv) { return Object.keys(SEAS).filter(function (id) { return seaOpen_(id, lv); }); }
+/** Teacher page → Seas: every sea with the levels it is open to. */
+function getOpenSeas() {
+  if (!isTeacher_()) throw new Error('Teachers only.');
+  return { levels: levels_(), seas: Object.keys(SEAS).map(function (id) { return { id: id, name: SEAS[id].name, title: SEAS[id].title, level: SEAS[id].level, open: seaLevels_(id) }; }) };
+}
+/** Teacher: open (on = true) or close one sea for one more level. A sea's own level can not be closed. */
+function setOpenSea(sea, level, on) {
+  if (!isTeacher_()) throw new Error('Teachers only.');
+  if (!SEAS[sea]) throw new Error('Unknown sea: ' + sea);
+  level = String(level || '');
+  if (levels_().indexOf(level) < 0) throw new Error('Unknown level: ' + level);
+  if (level === SEAS[sea].level) return getOpenSeas();
+  return withLock_(function () {
+    const props = PropertiesService.getScriptProperties();
+    let m = {}; try { m = JSON.parse(props.getProperty('OPEN_SEAS') || '{}') || {}; } catch (e) { }
+    const list = (m[sea] || []).filter(function (l) { return l !== level; });
+    if (on) list.push(level);
+    if (list.length) m[sea] = list.sort(); else delete m[sea];
+    props.setProperty('OPEN_SEAS', JSON.stringify(m));
+    OPEN_MAP_ = m;
+    clearBoards_(level);
+    return getOpenSeas();
+  });
+}
 
 /** This player's saved progress in every sea: { seaId: state }. */
 function progressOf_(pr, email) {
@@ -361,9 +402,9 @@ function progressOf_(pr, email) {
 function seaList_(teacher, profile, mine) {
   const lv = levelOf_(profile && profile.cls);
   if (!teacher && !lv) return [];
-  return Object.keys(SEAS).filter(function (id) { return teacher || SEAS[id].level === lv; }).map(function (id) {
+  return Object.keys(SEAS).filter(function (id) { return teacher || seaOpen_(id, lv); }).map(function (id) {
     const c = SEAS[id], s = mine[id] || cleanState_({}, c.islands.length);
-    return { id: id, name: c.name, title: c.title, level: c.level || '', icon: c.icon || '?', color: c.color || '#3E8EDE', islands: c.islands,
+    return { id: id, name: c.name, title: c.title, level: c.level || '', levels: seaLevels_(id), icon: c.icon || '?', color: c.color || '#3E8EDE', islands: c.islands,
       stars: s.stars, unlocked: s.unlocked, q: s.q, first: s.first, coins: s.coins, acc: s.acc, best: s.bestCombo, extraQ: s.extraQ, extraF: s.extraF,
       seen: s.seen, rounds: s.rounds };   // seen + rounds: the page can open any sea at once from this copy
   });
@@ -512,7 +553,7 @@ function earnedOf_(email, teacher, lv) {
   for (let i = 0; i < pr.length; i++) {
     const sea = String(pr[i][1]);
     if (String(pr[i][0]).trim().toLowerCase() !== email || !SEAS[sea]) continue;
-    if (!teacher && SEAS[sea].level !== lv) continue;
+    if (!teacher && !seaOpen_(sea, lv)) continue;
     c += Number(pr[i][3]) || 0;
   }
   return c;
@@ -527,7 +568,7 @@ function shopFor_(row) { return shopOut_(shopOf_(row)); }
 function clearBoards_(lv) {
   if (!lv) return;
   const keys = ['lb_ALL_' + lv];
-  Object.keys(SEAS).forEach(function (id) { if (SEAS[id].level === lv) keys.push('lb_' + id + '_' + lv); });
+  seasFor_(lv).forEach(function (id) { keys.push('lb_' + id + '_' + lv); });
   CacheService.getScriptCache().removeAll(keys);
 }
 /** This player's row in Students for the shop (a teacher without a row gets one, so teachers can try the shop). */
@@ -555,7 +596,7 @@ function getMe(sea) {
   const st = table_('Students'), i = findRow_(st.v, email);
   const profile = i > 0 ? profileFrom_(st.v[i]) : null;
   if (!profile && ONLY_ROSTER && !teacher) return { ok: false, error: 'roster', email: email, url: url };
-  if (SEAS[sea] && profile && !teacher && levelOf_(profile.cls) !== SEAS[sea].level) return { ok: false, error: 'level', email: email, cls: profile.cls, url: url };
+  if (SEAS[sea] && profile && !teacher && !seaOpen_(sea, levelOf_(profile.cls))) return { ok: false, error: 'level', email: email, cls: profile.cls, url: url };
   if (i > 0 && Date.now() - ms_(st.v[i][5]) > 10 * 60000) st.sh.getRange(i + 1, 6).setValue(new Date());   // Last seen: at most every 10 minutes (a write is slow)
   const mine = progressOf_(table_('Progress').v, email);
   return {
@@ -640,7 +681,7 @@ function saveProgress(sea, state, round) {
     const coinsAt = merged.coins > (old ? old.coins : 0) ? now : (prev ? prev[COL_CA] : '');
     const row = progressRow_(email, sea, merged, starsAt, coinsAt);
     if (j > 0) pr.sh.getRange(j + 1, 1, 1, row.length).setValues([row]); else pr.sh.appendRow(row);
-    CacheService.getScriptCache().removeAll(['lb_' + sea + '_' + conf.level, 'lb_ALL_' + conf.level]);
+    seaLevels_(sea).forEach(function (l) { CacheService.getScriptCache().removeAll(['lb_' + sea + '_' + l, 'lb_ALL_' + l]); });
     return { ok: true, state: merged, logged: logged, award: award, level: level };
   });
 }
@@ -650,13 +691,21 @@ function roundLogged_(id) {
   const from = Math.max(2, last - 299), ids = sh.getRange(from, COL_ROUNDID, last - from + 1, 1).getValues();
   return ids.some(function (r) { return String(r[0]) === id; });
 }
+/** The first wrong answers of one round, for the teacher: [[question prompt, answer picked, right answer], …] as short text. */
+function wrongsCell_(w) {
+  if (!Array.isArray(w)) return '';
+  const out = w.slice(0, 40).map(function (x) {
+    return Array.isArray(x) ? x.slice(0, 3).map(function (t) { return String(t == null ? '' : t).replace(/\s+/g, ' ').trim().slice(0, 80); }) : null;
+  }).filter(function (x) { return x && x[1]; });
+  return out.length ? JSON.stringify(out) : '';
+}
 function appendLog_(email, sea, conf, r, id, coins, xp) {
   const st = table_('Students'), i = findRow_(st.v, email), p = i > 0 ? profileFrom_(st.v[i]) || {} : {};
   const isl = Math.max(0, Math.min(conf.islands.length - 1, Math.round(Number(r.island) || 0)));
   const n = Math.max(0, Math.round(Number(r.n) || 0)), f = Math.max(0, Math.min(n, Math.round(Number(r.first) || 0)));
   sh_('Log').appendRow([new Date(), email, p.cls || '', p.no || '', p.name || '', sea, isl + 1, conf.islands[isl],
     Math.max(0, Math.min(3, Math.round(Number(r.stars) || 0))), f, n, n ? Math.round(f / n * 100) : '',
-    Math.max(0, Math.round(Number(coins) || 0)), Math.max(0, Math.round(Number(r.best) || 0)), Math.max(0, Math.round(Number(r.sec) || 0)), id, skillsCell_(r.skills), Math.max(0, Math.round(Number(xp) || 0))]);
+    Math.max(0, Math.round(Number(coins) || 0)), Math.max(0, Math.round(Number(r.best) || 0)), Math.max(0, Math.round(Number(r.sec) || 0)), id, skillsCell_(r.skills), Math.max(0, Math.round(Number(xp) || 0)), wrongsCell_(r.wrongs)]);
 }
 
 /**
@@ -713,7 +762,7 @@ function getLeaderboard(scope, level) {
   let lv;
   if (isTeacherEmail_(me)) { lv = String(level || ''); if (levels_().indexOf(lv) < 0) lv = levels_()[0]; }
   else { const st = table_('Students'), i = findRow_(st.v, me); lv = i > 0 ? levelOf_(st.v[i][1]) : ''; }
-  if (scope !== 'ALL' && (!SEAS[scope] || SEAS[scope].level !== lv)) scope = 'ALL';
+  if (scope !== 'ALL' && !seaOpen_(scope, lv)) scope = 'ALL';
   const cache = CacheService.getScriptCache(), key = 'lb_' + scope + '_' + lv;
   let rows, hit = cache.get(key);
   if (hit) rows = JSON.parse(hit);
@@ -733,7 +782,7 @@ function buildBoard_(scope, lv) {
       people[e] = { e: e, cls: p.cls, no: p.no, name: p.name, stars: 0, coins: 0, sa: 0, ca: 0, a: u.avatar, f: u.frame, c: u.color, t: u.title, xp: Math.max(0, Number(st[i][COL_XP]) || 0) };
     }
   }
-  const seas = scope === 'ALL' ? Object.keys(SEAS).filter(function (id) { return SEAS[id].level === lv; }) : [scope];
+  const seas = scope === 'ALL' ? seasFor_(lv) : [scope];
   const pr = table_('Progress').v;
   for (let i = 1; i < pr.length; i++) {
     const e = String(pr[i][0]).trim().toLowerCase(), p = people[e];
@@ -758,7 +807,7 @@ function getTeacherData(sea) {
     const e = String(st[i][0]).trim().toLowerCase();
     if (!e || idx[e] !== undefined || isTeacherEmail_(e)) continue;
     const p = profileFrom_(st[i]) || { cls: '', no: '', name: '' };
-    if (p.cls && levelOf_(p.cls) !== conf.level) continue;      // only students of this sea's level
+    if (p.cls && !seaOpen_(sea, levelOf_(p.cls))) continue;      // only students of the levels this sea is open to
     idx[e] = students.length;
     const lvi = levelInfo_(st[i][COL_XP]);
     students.push({ email: e, cls: p.cls, no: p.no, name: p.name, joined: ms_(st[i][4]), lastSeen: ms_(st[i][5]), state: null, updated: 0, xp: lvi.xp, level: lvi.level });
@@ -777,7 +826,7 @@ function getTeacherData(sea) {
     // [time, student index, island (0-based), stars, 1st try, questions, coins, seconds]
     log.push([ms_(lg[i][0]), idx[e], (Number(lg[i][6]) || 1) - 1, Number(lg[i][8]) || 0, Number(lg[i][9]) || 0, Number(lg[i][10]) || 0, Number(lg[i][12]) || 0, Number(lg[i][14]) || 0]);
   }
-  const classes = CLASSES.filter(function (c) { return levelOf_(c) === conf.level; });
+  const classes = CLASSES.filter(function (c) { return seaOpen_(sea, levelOf_(c)); });
   return {
     sea: sea, seaName: conf.name, title: conf.title, islands: conf.islands, classes: classes,
     seas: Object.keys(SEAS).map(function (id) { return { id: id, name: SEAS[id].name, title: SEAS[id].title, level: SEAS[id].level }; }),
@@ -807,7 +856,7 @@ function dailyRows_(max) {
 function dailyPlan_(email, lv, teacher, day) {
   const cache = CacheService.getScriptCache(), ck = 'dp_' + email + '_' + day;
   try { const hit = cache.get(ck); if (hit) return JSON.parse(hit); } catch (e) { }
-  const ids = Object.keys(SEAS).filter(function (id) { return teacher || SEAS[id].level === lv; });
+  const ids = Object.keys(SEAS).filter(function (id) { return teacher || seaOpen_(id, lv); });
   const t0 = Date.parse(day + 'T00:00:00+08:00');
   const info = {};                                            // sea → island → { r: rounds, f, q, last, clear }
   const lgSh = sh_('Log'), lgLast = lgSh.getLastRow();
@@ -897,10 +946,10 @@ function saveDaily(r) {
       const row = progressRow_(email, sea, s, prev ? prev[COL_SA] : '', Date.now());
       if (j > 0) pr.sh.getRange(j + 1, 1, 1, row.length).setValues([row]); else pr.sh.appendRow(row);
       state = s;
-      clearBoards_(conf.level);
+      clearBoards_(lv);
     }
     sh_('Daily').appendRow([new Date(), "'" + day, email, profile.cls || '', profile.no || '', profile.name || '', sea, isl.join(','), f, q, q ? Math.round(f / q * 100) : '',
-      Math.max(0, Math.round(Number(r.sec) || 0)), award.xp, award.coins + award.levelCoins, id]);
+      Math.max(0, Math.round(Number(r.sec) || 0)), award.xp, award.coins + award.levelCoins, id, wrongsCell_(r.wrongs)]);
     if (id) cache.put('d_' + id, '1', 21600);
     return { ok: true, rewarded: rewarded, award: award, level: level, state: state };
   });
@@ -920,10 +969,11 @@ function getAnalytics(level) {
   Object.keys(SEAS).forEach(function (id) { if (levels.indexOf(SEAS[id].level) < 0) levels.push(SEAS[id].level); });
   levels.sort();
   const st = table_('Students').v, pr = table_('Progress').v, lgSh = sh_('Log'), lgLast = lgSh.getLastRow();
-  const lg = lgLast >= 2 ? lgSh.getRange(2, 1, lgLast - 1, 15).getValues() : [];      // Time … Seconds (not the Skills / XP columns)
+  const lgCols = Math.min(Math.max(15, lgSh.getLastColumn()), 19);
+  const lg = lgLast >= 2 ? lgSh.getRange(2, 1, lgLast - 1, lgCols).getValues() : [];   // Time … Seconds, + Wrong answers (column S) when it is there
   const dr = dailyRows_(20000);
   const part = function (lv) {
-    const ids = Object.keys(SEAS).filter(function (id) { return SEAS[id].level === lv; }), seaK = {};
+    const ids = seasFor_(lv), seaK = {};
     ids.forEach(function (id, k) { seaK[id] = k; });
     const students = [], idx = {};
     for (let i = 1; i < st.length; i++) {
@@ -943,15 +993,27 @@ function getAnalytics(level) {
       try { s = cleanState_(JSON.parse(pr[i][COL_STATE]), SEAS[ids[k]].islands.length); } catch (err) { continue; }
       prog.push([idx[e], k, s.unlocked.map(function (u) { return u ? 1 : 0; }).join(''), s.stars.map(function (x) { return Math.max(0, Math.min(3, Number(x) || 0)); }).join(''), ms_(pr[i][COL_UPDATED])]);
     }
-    const log = [];
+    const log = [], mc = {};                                  // mc: common wrong answers, sea|island|prompt|picked|right → { times, students }
     for (let i = 0; i < lg.length; i++) {
       const e = String(lg[i][1]).trim().toLowerCase(), k = seaK[String(lg[i][5])];
       if (k === undefined || idx[e] === undefined) continue;
-      log.push([ms_(lg[i][0]), idx[e], k, (Number(lg[i][6]) || 1) - 1, Number(lg[i][8]) || 0, Number(lg[i][9]) || 0, Number(lg[i][10]) || 0, Number(lg[i][14]) || 0]);
+      const isl = (Number(lg[i][6]) || 1) - 1;
+      log.push([ms_(lg[i][0]), idx[e], k, isl, Number(lg[i][8]) || 0, Number(lg[i][9]) || 0, Number(lg[i][10]) || 0, Number(lg[i][14]) || 0]);
+      const wc = lg[i][18];
+      if (wc) { let w = []; try { w = JSON.parse(wc); } catch (err) { } (Array.isArray(w) ? w : []).forEach(function (x) {
+        if (!Array.isArray(x) || !x[1]) return;
+        const key = k + '\u0001' + isl + '\u0001' + x[0] + '\u0001' + x[1] + '\u0001' + (x[2] || ''), m = mc[key] || (mc[key] = { k: k, j: isl, p: String(x[0] || ''), w: String(x[1]), r: String(x[2] || ''), t: 0, s: {} });
+        m.t++; m.s[idx[e]] = 1;
+      }); }
     }
+    // the 3 wrong answers most students picked, for every island: [sea, island, prompt, picked, right, times, students]
+    const byIsl = {};
+    Object.keys(mc).forEach(function (key) { const m = mc[key], n = Object.keys(m.s).length, g = m.k + '_' + m.j; (byIsl[g] || (byIsl[g] = [])).push([m.k, m.j, m.p, m.w, m.r, m.t, n]); });
+    const mist = [];
+    Object.keys(byIsl).forEach(function (g) { byIsl[g].sort(function (a, b) { return b[6] - a[6] || b[5] - a[5]; }).slice(0, 3).forEach(function (r) { mist.push(r); }); });
     const daily = [];                                         // [time ms, student, sea, 1st try, questions, rewarded 1/0]
     dr.forEach(function (d) { const k = seaK[d[3]]; if (k !== undefined && idx[d[2]] !== undefined) daily.push([d[0], idx[d[2]], k, d[5], d[6], d[7] > 0 ? 1 : 0]); });
-    return { level: lv, seas: ids.map(function (id) { return { id: id, name: SEAS[id].name, title: SEAS[id].title, islands: SEAS[id].islands }; }), students: students, prog: prog, log: log, daily: daily };
+    return { level: lv, seas: ids.map(function (id) { return { id: id, name: SEAS[id].name, title: SEAS[id].title, islands: SEAS[id].islands }; }), students: students, prog: prog, log: log, daily: daily, mist: mist };
   };
   if (level === '*') return { levels: levels, now: Date.now(), parts: levels.map(part) };       // the Teacher page asks for every level at once
   if (levels.indexOf(level) < 0) level = levels[0];
@@ -984,7 +1046,7 @@ function grantIslands(sea, emails, upTo) {
       const e = String(st[i][0]).trim().toLowerCase();
       if (list.indexOf(e) < 0 || who[e]) continue;
       const p = profileFrom_(st[i]) || { cls: '', no: '', name: '' };
-      if (p.cls && levelOf_(p.cls) !== conf.level) continue;  // only students of this sea's level
+      if (p.cls && !seaOpen_(sea, levelOf_(p.cls))) continue;  // only students of the levels this sea is open to
       who[e] = p;
     }
     const pr = table_('Progress'), changed = [], log = [], now = new Date();
@@ -1108,7 +1170,7 @@ function applyCoinFix() {
       pr.sh.getRange(j + 1, COL_STATE + 1).setValue(JSON.stringify(s));   // State
       pr.v[j][3] = coins; pr.v[j][COL_STATE] = JSON.stringify(s);
       fx.getRange(k + 2, 13).setValue(new Date());
-      levels[SEAS[sea].level] = true;
+      seaLevels_(sea).forEach(function (l) { levels[l] = true; });
       changed++;
     });
   });

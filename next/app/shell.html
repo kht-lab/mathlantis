@@ -1272,6 +1272,24 @@ html.mx-phone .rc-btns .tbtn{min-height:52px;font-size:18px;box-shadow:0 4px 0 v
 html.mx-phone #gameScreen .boss{margin:-10px auto 2px}
 html.mx-phone #gameScreen .boss .storm{width:calc(120px + 50px * var(--hk,1))}
 
+/* teacher page: common mistakes + Seas (Dec 2026) */
+.mxu .tp-mist .tp-mi{padding:10px 0;border-top:2px dashed #E3D6B6}
+.mxu .tp-mist .tp-mi:first-of-type{border-top:0}
+.mxu .tp-mist h3{display:flex;align-items:center;gap:8px;margin:0 0 6px;font:900 16px "Nunito",sans-serif;text-transform:none;letter-spacing:0;color:var(--ink)}
+.mxu .tp-mr{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;padding:6px 0}
+.mxu .tp-mq{flex:1 1 100%;font-size:14px;color:#5A6472}
+.mxu .tp-mr .tp-pill{white-space:normal;height:auto;min-height:26px;padding:3px 10px 3px 8px;max-width:100%}
+.mxu .tp-mn{margin-left:auto;font-size:14px;color:var(--ink);white-space:nowrap}
+.mxu .tp-seas-intro{margin:0 0 4px}
+.mxu .tp-ops{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.mxu .tp-op{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto;column-gap:10px;align-items:center;text-align:left;min-height:64px;padding:8px 12px;border:3px solid var(--ink);border-radius:14px;background:#FFF8E7;box-shadow:0 3px 0 var(--ink);color:var(--ink);cursor:pointer}
+.mxu .tp-op b{grid-row:1 / 3;display:grid;place-items:center;min-width:58px;height:44px;padding:0 6px;border-radius:10px;background:var(--bc);color:#fff;font-size:14px;border:2px solid var(--ink)}
+.mxu .tp-op span{font-weight:800;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mxu .tp-op i{font-style:normal;font-size:12px;font-weight:800;color:#8A93A0}
+.mxu .tp-op.on{background:#E6F4EA;border-color:#1E7A49;box-shadow:0 3px 0 #1E7A49}
+.mxu .tp-op.on i{color:#1E7A49}
+.mxu .tp-op.own{opacity:.7;cursor:default}
+.mxu .tp-op:active:not(.own){transform:translateY(2px);box-shadow:0 1px 0 var(--ink)}
 </style>
 
 <header class="mx-top mxu" id="mxTop">
@@ -2351,8 +2369,9 @@ window.MXS = (() => {
   let lbScope = 'ALL', lbTab = 'stars', lbLevel = '', lbData = null, lbKey = '';
   function boardSeas() {
     const all = seas();
-    if (!lbLevel) { const here = all.find(x => x.id === OPTS.sea); lbLevel = here ? here.level : levelOf(ME.profile && ME.profile.cls) || (all[0] && all[0].level) || ''; }
-    return all.filter(x => x.level === lbLevel);
+    const mine = levelOf(ME.profile && ME.profile.cls);
+    if (!lbLevel) { const here = all.find(x => x.id === OPTS.sea); lbLevel = !ME.teacher && mine ? mine : here ? here.level : mine || (all[0] && all[0].level) || ''; }   // students: always their own level
+    return all.filter(x => (x.levels || [x.level]).indexOf(lbLevel) >= 0);   // every sea open to this level (the teacher can open seas of other levels)
   }
   function openBoard() { renderBoard(); loadBoard(); }
   function loadBoard() {
@@ -2611,11 +2630,12 @@ window.MXS = (() => {
     if (!TP.levels.length && !TP.busy) { const c = lsGet(tpKey()); if (c && c.d && c.d.parts) { tpApply(c.d, c.at || 0); tpLoad('', true); } }   // last copy first, then the new one
     const R = $('#mxTeach'), D = TP.data[TP.lv];
     const keep = { main: R.querySelector('.tp-main') ? R.querySelector('.tp-main').scrollTop : 0, rep: R.querySelector('.tp-rep .tp-rb') ? R.querySelector('.tp-rep .tp-rb').scrollTop : 0 };
-    const seg = '<div class="tp-seg" role="tablist">' + ['unlock', 'progress'].map(p => '<button role="tab" data-p="' + p + '" aria-selected="' + (TP.page === p) + '"' + (TP.page === p ? ' class="on"' : '') + '>' + (p === 'unlock' ? 'Unlock' : 'Progress') + '</button>').join('') + '</div>';
+    const seg = '<div class="tp-seg" role="tablist">' + ['unlock', 'progress', 'seas'].map(p => '<button role="tab" data-p="' + p + '" aria-selected="' + (TP.page === p) + '"' + (TP.page === p ? ' class="on"' : '') + '>' + (p === 'unlock' ? 'Unlock' : p === 'seas' ? 'Seas' : 'Progress') + '</button>').join('') + '</div>';
     const meta = TP.page === 'progress' && D ? '<span class="tp-meta">' + TP_ICON.live + 'Live · updated ' + new Date(TP.at[TP.lv]).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', second: '2-digit' }) +
       '<button class="tp-ref" aria-label="Refresh">' + TP_ICON.ref + '</button></span>' : '';
     let body;
-    if (!D) body = '<div class="empty tp-empty">' + esc(TP.err || 'Loading…') + (TP.err ? '<button class="btn tp-retry">Try again</button>' : '') + '</div>';
+    if (TP.page === 'seas') body = tpSeasPage();
+    else if (!D) body = '<div class="empty tp-empty">' + esc(TP.err || 'Loading…') + (TP.err ? '<button class="btn tp-retry">Try again</button>' : '') + '</div>';
     else {
       if (TP.sea[TP.lv] == null) { const R0 = tpModel(D).R; TP.sea[TP.lv] = R0.length ? R0[R0.length - 1].k : 0; }   // start on the chapter played last
       let k = TP.sea[TP.lv];
@@ -2632,6 +2652,42 @@ window.MXS = (() => {
     const rb = $('.tp-rep .tp-rb', R); if (rb) rb.scrollTop = keep.rep;
     tpWire(R, D);
     if (!D && !TP.busy && !TP.err) tpLoad('', true);   // nothing yet: ask the back end
+  }
+
+  /* ---------- Common mistakes: the wrong answers most students picked first, per island ---------- */
+  function tpMist(D, k) {
+    const sea = D.seas[k], all = (D.mist || []).filter(m => m[0] === k);
+    const head = '<section class="tp-card tp-mist"><h2>Common mistakes<span class="tp-sub2">first wrong answers · most students first</span></h2>';
+    if (!all.length) return head + '<p class="tp-foot">No wrong answers kept yet. They are kept from rounds played on the new version.</p></section>';
+    const isl = [...new Set(all.map(m => m[1]))].sort((a, b) => a - b);
+    return head + isl.map(j => '<div class="tp-mi"><h3><span class="tp-in">' + (j + 1) + '</span>' + esc(sea.islands[j] || '') + '</h3>' +
+      all.filter(m => m[1] === j).map(m => '<div class="tp-mr"><span class="tp-mq">' + esc(m[2] || 'Question') + '</span>' +
+        '<span class="tp-pill bad">' + TP_ICON.bad + 'Picked ' + esc(m[3]) + '</span>' + (m[4] ? '<span class="tp-pill good">Right ' + esc(m[4]) + '</span>' : '') +
+        '<b class="tp-mn" data-tip="' + esc(tpN(m[6], 'student') + ', ' + tpN(m[5], 'time')) + '">' + tpN(m[6], 'student') + '</b></div>').join('') + '</div>').join('') + '</section>';
+  }
+
+  /* ---------- Seas: which seas each level can play (a sea is always open to its own level) ---------- */
+  function tpSeasPage() {
+    if (!TP.open) { if (!TP.openBusy) tpOpenLoad(); return '<div class="empty tp-empty">' + esc(TP.openErr || 'Loading…') + '</div>'; }
+    const O = TP.open;
+    return '<p class="tp-foot tp-seas-intro">Open a sea to another level, e.g. an S4 chapter for S5 revision. Students see it on Home and the map; Ranks stay inside each level.</p>' +
+      O.levels.map(lv => '<section class="tp-card"><h2>' + esc(lv) + ' can play</h2><div class="tp-ops">' +
+        O.seas.map(x => { const own = x.level === lv, on = own || x.open.indexOf(lv) >= 0, bc = bookColor(x.title);
+          return '<button class="tp-op' + (on ? ' on' : '') + (own ? ' own' : '') + '" data-sea="' + esc(x.id) + '" data-lv="' + esc(lv) + '"' + (own ? ' disabled' : '') + ' style="--bc:' + (bc ? bc.p : '#3E8EDE') + '">' +
+            '<b>' + esc(tpChap(x.title)) + '</b><span>' + esc(x.name) + '</span><i>' + (own ? 'Own level' : on ? 'Open' : 'Closed') + '</i></button>'; }).join('') +
+        '</div></section>').join('');
+  }
+  function tpOpenLoad() {
+    TP.openBusy = true; TP.openErr = '';
+    call('getOpenSeas').then(r => { TP.open = r; TP.openBusy = false; if (screen === 'teach') renderTeach(); },
+      () => { TP.openBusy = false; TP.openErr = 'Needs the internet (and the new Code.gs).'; if (screen === 'teach') renderTeach(); });
+  }
+  function tpOpenSet(sea, lv, on) {
+    const x = TP.open && TP.open.seas.find(s => s.id === sea); if (!x) return;
+    x.open = on ? x.open.concat(lv) : x.open.filter(l => l !== lv); renderTeach();        // show it at once
+    call('setOpenSea', sea, lv, on).then(r => { TP.open = r; TP.data = {}; TP.levels = []; try { localStorage.removeItem(tpKey()); } catch (e) { }
+      toast((on ? 'Opened ' : 'Closed ') + tpChap(x.title) + ' for ' + lv); if (screen === 'teach') renderTeach(); },
+      () => { TP.open = null; toast('Not saved. Check the internet.'); if (screen === 'teach') renderTeach(); });
   }
 
   /* ---------- Unlock: pick an island, then tick students ---------- */
@@ -2731,7 +2787,7 @@ window.MXS = (() => {
       '</tbody></table></div><p class="tp-foot">The thin line in each bar is the chapter average (' + tpPct(all) + ').' +
       (hard ? ' Hardest island: <b>' + (hard.j + 1) + ' ' + esc(hard.nm) + '</b> (' + tpPct(hard.acc) + ').' : '') + (bott ? ' Most students stuck on <b>Island ' + (bott.j + 1) + '</b>.' : '') + '</p></section>';
     const attn = []; X.forEach(x => tpFlags(x, D, med, now, false).forEach(f => attn.push({ s: x.s, f })));
-    return kpis + '<div class="tp-two">' + tpAttn(attn, now) + tpLive(D, rs, now) + '</div>' + itab + tpTable(D, X, k, now, med);
+    return kpis + '<div class="tp-two">' + tpAttn(attn, now) + tpLive(D, rs, now) + '</div>' + itab + tpMist(D, k) + tpTable(D, X, k, now, med);
   }
   /* sortable student table; tap a row for the report */
   function tpTable(D, X, k, now, med) {
@@ -2870,6 +2926,7 @@ window.MXS = (() => {
   /* ---------- taps ---------- */
   function tpWire(R, D) {
     $('.tp-back', R).addEventListener('click', () => { TP.rep = null; show('set'); });
+    $$('.tp-op:not(.own)', R).forEach(b => b.addEventListener('click', () => tpOpenSet(b.dataset.sea, b.dataset.lv, !b.classList.contains('on'))));
     $$('.tp-seg button', R).forEach(b => b.addEventListener('click', () => { if (TP.page === b.dataset.p) return; TP.page = b.dataset.p; TP.rep = null; renderTeach(); $('.tp-main', R).scrollTop = 0; if (TP.page === 'progress') tpLoad('', true); }));
     const ref = $('.tp-ref', R); if (ref) ref.addEventListener('click', () => tpLoad(TP.lv, true));
     const rt = $('.tp-retry', R); if (rt) rt.addEventListener('click', () => tpLoad(TP.lv));

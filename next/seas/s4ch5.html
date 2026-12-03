@@ -552,6 +552,8 @@ html.calm #gameScreen .fbfinn,html.calm #gameScreen .tip{transition:none}
 /* standing iPad + phone: the question panel is only as tall as the question needs (never tiny); question, tip and answers stay together a little below the middle */
 .mx-port #gameScreen:not([hidden]){grid-template-rows:auto minmax(0,1fr) auto auto minmax(0,.15fr);grid-template-areas:"hud" "stage" "tip" "ammo" "."}
 .mx-port #gameScreen .stage{align-self:end;width:100%;max-height:var(--stmax,780px);height:100%}
+/* after the tries: the right answer turns green, the student taps it */
+#gameScreen .ammo .shell.show{background:#DDF3E4 !important;border-color:#2E9E5B !important;box-shadow:0 0 0 3px #2E9E5B,0 4px 0 var(--ol) !important}
 /* ===== 2.0 round-end card: one fixed size, nothing moves ===== */
 .modal .sheet.rcsheet{width:880px;max-width:calc(var(--app-vw,1180px) - 40px);height:560px;max-height:none;padding:0;overflow:hidden;text-align:left;border-radius:22px;box-shadow:0 8px 0 var(--ol)}
 .modal .sheet.rcsheet::before{display:none}
@@ -1395,7 +1397,7 @@ html.calm .vwater,html.calm .vamb{display:none}
   function dailyDone() {
     G.locked = true; clearTimeout(G.timer);
     const D = G.daily, f = G.first, n = G.base, sec = Math.round((Date.now() - (G.start || Date.now())) / 1000);
-    const body = { day: D.day, sea: SEA_ID, items: D.items, first: f, n, sec, id: newId() };
+    const body = { day: D.day, sea: SEA_ID, items: D.items, first: f, n, sec, id: newId(), wrongs: G.wrongs || [] };
     G.roundId = body.id;
     let wasDone = false;
     try { const c0 = JSON.parse(localStorage.getItem('mx-daily:' + dailyEmail()) || 'null'); wasDone = !!(c0 && c0.day === D.day && c0.done); } catch (e) { }
@@ -1469,6 +1471,38 @@ html.calm .vwater,html.calm .vamb{display:none}
     const x = PRED.xRound + PRED.xAnswer * first + PRED.xStar * fresh;
     a.xp = before >= 3 ? Math.floor(x * PRED.mastered) : x;
     return a;
+  }
+  /* ===== answering again (Dec 2026) =====
+     - a wrong question comes back at the end ONCE, as the same kind of question with new numbers (not the same numbers)
+     - 2 answers: no second guess; 3–4 answers: one more try. After that the right answer turns green and the student taps it
+     - the first wrong answer of every question is kept for the teacher (question tip, answer picked, right answer) */
+  function shellText(b) {
+    if (!b) return '';
+    const c = b.cloneNode(true); c.querySelectorAll('.k').forEach(x => x.remove());
+    const t = (c.textContent || '').replace(/\s+/g, ' ').trim();
+    return (t || (b.getAttribute('aria-label') || '') || 'picture ' + (b.dataset.o || '')).slice(0, 80);
+  }
+  function queueReview() {
+    if (G.q.review || G.q.queued) return;
+    G.q.queued = true;
+    let n = null;
+    try { n = G.q.regen ? G.q.regen() : null; } catch (e) { n = null; }
+    if (!n || typeof n !== 'object' || !n.steps) n = Object.assign({}, G.q);
+    else Object.keys(G.q).forEach(k => { if (!(k in n) && k !== 'queued') n[k] = G.q[k]; });   // keep what the round added (boss, island…)
+    n.review = true; delete n.queued;
+    G.qs.push(n); renderPips();
+  }
+  function afterWrong(st, o, btn, prompt) {
+    G.wrongN = (G.wrongN || 0) + 1;
+    const shells = $$('#ammo .shell[data-o]');
+    const rightBtn = shells.find(b => b.dataset.o === String(st.ans));
+    if (G.wrongN === 1 && !G.q.review && G.wrongs) G.wrongs.push([prompt, shellText(btn), shellText(rightBtn)]);
+    if (!shells.length || !rightBtn) return false;
+    const tries = shells.length <= 2 ? 1 : 2;                  // wrong answers allowed before the right one is shown
+    if (G.wrongN < tries) return false;
+    shells.forEach(b => { if (b !== rightBtn) b.disabled = true; });
+    rightBtn.classList.add('show');
+    return true;                                               // the right answer is now shown
   }
 
    
@@ -2264,11 +2298,12 @@ html.calm .vwater,html.calm .vamb{display:none}
   /* Skill tags (students never see them): every question remembers which skill it practises,
      so the daily review and the teacher's analysis can find weak skills later.
      Tag = sea + question type (+ the kind of question, when the type has kinds). */
-  const tagSkill = (gen, skill) => function () {
+  const tagSkill0 = (gen, skill) => function () {
     const q = gen.apply(null, arguments), a = arguments[0];
     if (q && typeof q === 'object') q.skill = SEA_ID + '.' + skill + (typeof a === 'string' && /^[A-Za-z0-9-]{1,12}$/.test(a) ? '.' + a.toLowerCase() : '');
     return q;
   };
+  const tagSkill = (gen, skill) => { const t = tagSkill0(gen, skill); return function () { const args = Array.prototype.slice.call(arguments), q = t.apply(null, args); if (q && typeof q === 'object') q.regen = () => t.apply(null, args); return q; }; };   // a question can be made again with new numbers
   genRead = tagSkill(genRead, 'read');
   genAC = tagSkill(genAC, 'ac');
   genSym = tagSkill(genSym, 'sym');
@@ -2289,7 +2324,7 @@ html.calm .vwater,html.calm .vamb{display:none}
   function startLevel(i) {
     G.level = i;
     if (!S.seen[i] && !G.daily) { openLearn(i, true); return; }
-    G.qs = G.daily ? dailyQs() : makeRound(i); G.base = G.qs.length; G.qi = 0; G.combo = 0; G.first = 0; G.coins = 0; G.best = 0; G.res = []; G.start = Date.now(); const hcb = $('#hCoin b'); if (hcb) hcb.textContent = '+0';
+    G.wrongs = []; G.qs = G.daily ? dailyQs() : makeRound(i); G.base = G.qs.length; G.qi = 0; G.combo = 0; G.first = 0; G.coins = 0; G.best = 0; G.res = []; G.start = Date.now(); const hcb = $('#hCoin b'); if (hcb) hcb.textContent = '+0';
     $('#gameScreen').dataset.lv = i; G.hp = G.qs.length; $('#boss').classList.remove('down', 'hit'); renderBoss();
     show('gameScreen'); showQ();
   }
@@ -2405,7 +2440,7 @@ html.calm .vwater,html.calm .vamb{display:none}
   }
   const SHELL_CLS = { tf: ' tf', four: ' sm', two: ' sm', three: ' sm' };
   function renderStep() {
-    finnOff();
+    finnOff(); G.wrongN = 0;
     const st = step();
     $('#tip').innerHTML = st.tip;
     const am = $('#ammo');
@@ -2487,14 +2522,14 @@ html.calm .vwater,html.calm .vamb{display:none}
       return;
     }
     
-    G.mistake = true; G.combo = 0; updateCombo(false); btn.disabled = true; wrongFx(btn); if (!G.q.review && !G.q.queued) { G.q.queued = true; G.qs.push(Object.assign({}, G.q, { review: true })); renderPips(); }
+    G.mistake = true; G.combo = 0; updateCombo(false); btn.disabled = true; wrongFx(btn); const prompt0 = ($('#tip').textContent || '').trim(); queueReview(); const shown = afterWrong(st, o, btn, prompt0);
     bounceAway(flyer); SFX.wrong();
     tEl.classList.remove('shake'); void tEl.offsetWidth; tEl.classList.add('shake');
     setGator('shut no');
     
     const ex2 = $('#explain'); ex2.innerHTML = (G.q.hint || G.q.explain)(G.si, o); ex2.hidden = false; G.wrongSi = G.si; slideIn(ex2);
     $$('#bwrap .kp').forEach(k => k.classList.add('glow'));
-    $('#tip').textContent = 'Look, then try again!';
+    $('#tip').textContent = shown ? 'Tap the green answer.' : 'Look, then try again!';
     G.locked = false;
   }
   function renderBoss() {
@@ -2544,7 +2579,7 @@ html.calm .vwater,html.calm .vamb{display:none}
     const opened = stars >= PASS_STARS && lv + 1 < LEVELS.length && !S.unlocked[lv + 1];
     if (opened) { S.unlocked[lv + 1] = true; VM.pend = lv + 1; }
     G.roundId = newId();
-    sync({ id: G.roundId, island: lv, stars, first: G.first, n, best: G.best, sec: Math.round((Date.now() - (G.start || Date.now())) / 1000), skills: roundSkills() });
+    sync({ id: G.roundId, island: lv, stars, first: G.first, n, best: G.best, sec: Math.round((Date.now() - (G.start || Date.now())) / 1000), skills: roundSkills(), wrongs: G.wrongs || [] });
     const next = lv + 2, code = stars < PASS_STARS ? '' : lv + 1 < LEVELS.length
       ? (S.unlocked[lv + 1] ? '<div class="codebox open"><span class="cb-top">' + ICON.key + (opened ? 'NEW ISLAND' : 'NEXT') + '</span><b class="done"><span class="hl">Island ' + next + '</span> is open!</b></div>' : '')
       : '<div class="codebox"><span>All ' + LEVELS.length + ' islands</span><b class="done">' + CLEAR_TEXT + '</b></div>';
