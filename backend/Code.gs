@@ -270,11 +270,24 @@ function login_(token) {
   if (!school && !isTeacherEmail_(email)) throw new Error('Please use your school Google account.');
   const gname = cleanName_(t.name);
   if (gname) { try { useGoogleName_(email, gname); } catch (e) { } }   // never stop a sign-in because of this
-  return { pass: makePass_(email, APP_PASS_DAYS * 24), email: email, days: APP_PASS_DAYS, name: gname };
+  return { pass: makePass_(email, APP_PASS_DAYS * 24), email: email, days: APP_PASS_DAYS, name: schoolName_(gname) };
 }
 /** A name with no extra spaces, at most 40 letters. */
 function cleanName_(n) {
   return String(n || '').replace(/\s+/g, ' ').trim().slice(0, 40);
+}
+/**
+ * 學生見到嘅名：只用中文名（2026年12月）。
+ * 學校嘅 Google 名係「班 學號 英文名 中文名 年份」，例如 3A 01 CHAN TAI MING 陳大明 26-27 → 陳大明。
+ * 冇中文名：拎走前面嘅班同學號、後面嘅年份，用英文名。Students 表 D 欄照舊儲全名。
+ */
+function schoolName_(n) {
+  n = cleanName_(n);
+  if (!n) return '';
+  const han = n.match(/[\u3400-\u9FFF\uF900-\uFAFF\u{20000}-\u{2FA1F}]+(?:[·・][\u3400-\u9FFF]+)*/gu);
+  if (han) return han.join('');
+  const en = n.replace(/^\d[A-Za-z]\s*\d{0,2}\s+/, '').replace(/\s+\d{2}\s*[-–]\s*\d{2}$/, '').trim();
+  return en || n;
 }
 /**
  * 學生個名用 Google 帳戶嘅名（學校已經改好）：每次登入都寫返落 Students 表 D 欄。
@@ -460,7 +473,7 @@ function findRow_(v, email, sea) {
   return -1;
 }
 function profileFrom_(row) {
-  const cls = String(row[1] || '').trim(), name = String(row[3] || '').trim();
+  const cls = String(row[1] || '').trim(), name = schoolName_(row[3]);
   if (!cls || !name) return null;
   return { cls: cls, no: row[2] === '' ? '' : Number(row[2]) || String(row[2]), name: name };
 }
@@ -639,7 +652,7 @@ function register(p) {
     } else {
       st.sh.appendRow([email, cls, no, safeCell_(name), new Date(), new Date()]);
     }
-    return { cls: cls, no: no, name: name };
+    return { cls: cls, no: no, name: schoolName_(name) };
   });
 }
 

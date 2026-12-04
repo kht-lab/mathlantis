@@ -3059,6 +3059,14 @@ window.MXS = (() => {
   }
 
    
+  // Dec 2026: students see only the Chinese name ("3A 01 CHAN TAI MING 陳大明 26-27" → 陳大明); same rule as schoolName_ in Code.gs
+  function dispName(n) {
+    n = String(n || '').replace(/\s+/g, ' ').trim().slice(0, 40);
+    if (!n) return '';
+    const han = n.match(/[㐀-鿿豈-﫿\u{20000}-\u{2FA1F}]+(?:[·・][㐀-鿿]+)*/gu);
+    if (han) return han.join('');
+    return n.replace(/^\d[A-Za-z]\s*\d{0,2}\s+/, '').replace(/\s+\d{2}\s*[-–]\s*\d{2}$/, '').trim() || n;
+  }
   function openRegister(done) {
     let cls = '';
     const gname = (window.MX_APP && MX_APP.googleName && MX_APP.googleName()) || '';
@@ -3066,7 +3074,7 @@ window.MXS = (() => {
     pop({ title: 'Welcome!', finn: 'wave', close: false, sticky: true,
       body: '<p class="lbl">1 · Your class</p><div class="choices">' + (ME.classes || []).map(c => '<button class="choice mx-clsbtn" data-c="' + esc(c) + '">' + esc(c) + '</button>').join('') + '</div>' +
         '<p class="lbl">2 · Class number</p><select class="field" id="mxRegNo"><option value="">–</option>' + nos + '</select>' +
-        (gname ? '<p class="lbl">3 · Your name</p><div class="field mx-gname">' + esc(gname) + '</div>'
+        (gname ? '<p class="lbl">3 · Your name</p><div class="field mx-gname">' + esc(dispName(gname)) + '</div>'
           : '<p class="lbl">3 · Full name</p><input class="field" id="mxRegName" maxlength="40" placeholder="e.g. Chan Tai Man" autocomplete="off">') +
         '<p class="msg" id="mxRegMsg"></p>',
       acts: [{ t: 'Start!', id: 'go' }],
@@ -3153,7 +3161,7 @@ window.MXS = (() => {
   function fresh(me) {
     const prev = ME;
     ME = me;
-    if (!ME.profile) ME.profile = prev && prev.profile && !me.teacher ? prev.profile : { cls: '', no: '', name: ME.teacher ? ((window.MX_APP && MX_APP.googleName && MX_APP.googleName()) || 'Teacher') : '' };
+    if (!ME.profile) ME.profile = prev && prev.profile && !me.teacher ? prev.profile : { cls: '', no: '', name: ME.teacher ? (dispName(window.MX_APP && MX_APP.googleName && MX_APP.googleName()) || 'Teacher') : '' };
     paint();
     if (OPTS.onFresh) { try { OPTS.onFresh(me); } catch (e) { } }
     if (screen === 'home') renderHome(); else if (screen === 'me') renderMe(); else if (screen === 'set') renderSet();
