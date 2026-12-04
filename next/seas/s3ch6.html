@@ -908,8 +908,8 @@ html.mx-phone .vwords b{display:none}
 .spotw .spl > b{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#0F2438;color:#F4B63F;font:700 15px/1 Fredoka,sans-serif}
 .spotw .spt{font:600 14px/1.2 Nunito,sans-serif;color:#4A5A70}
 html.mx-phone .spotw .spl{font-size:16px;padding:5px 8px}
-#gameScreen.storm .boss .bname{background:#3A4A63}
-#gameScreen.daily.storm .pbar::before{content:'STORM';background:#8EC5FF}
+#gameScreen.storm .boss .bname{background:#4B3A75}
+#gameScreen.daily.storm .pbar::before{content:'KRAKEN';background:#B39BE6}
 </style>
 </head>
 <body class="tabs">
@@ -2873,7 +2873,7 @@ html.mx-phone .spotw .spl{font-size:16px;padding:5px 8px}
     ],
     [ /* 10 Boss */
       c => {
-        c.innerHTML = '<div class="bossdemo">' + stormSVG() + '</div><p class="lcap">The <b>Exam Storm</b> is here!</p>' +
+        c.innerHTML = '<div class="bossdemo">' + stormSVG() + '</div><p class="lcap">The <b>Temple Guardian</b> is here!</p>' +
           '<div class="bosslist">' + LEVELS.slice(0, BOSS).map(L => '<span>' + L.name + '</span>').join('') + '</div>' +
           '<p class="lsub">Every right answer = <b>one ZAP</b> ⚡</p>';
       }
@@ -3173,7 +3173,7 @@ html.mx-phone .spotw .spl{font-size:16px;padding:5px 8px}
     b.hidden = G.level !== BOSS;
     b.className = 'boss';
     if (b.hidden) return;
-    b.innerHTML = '<div class="bname">EXAM STORM</div>' + stormSVG() + '<div class="sunwin">' + sunSVG() + '<b>STORM CLEARED!</b></div>' +
+    b.innerHTML = '<div class="bname">TEMPLE GUARDIAN</div>' + stormSVG() + '<div class="sunwin">' + sunSVG() + '<b>GUARDIAN DOWN!</b></div>' +
       '<div class="hpseg">' + G.qs.map(() => '<i></i>').join('') + '</div>';
   }
   function zapBoss() {
@@ -3354,7 +3354,7 @@ html.mx-phone .spotw .spl{font-size:16px;padding:5px 8px}
       stormPill();
     }, () => { stormAt = 0; });
   }
-  const stormIcon = () => '<svg viewBox="0 0 250 170" aria-hidden="true">' + stormInner() + '</svg>';
+  const stormIcon = sleep => '<svg viewBox="0 0 250 170" aria-hidden="true">' + krakenInner(sleep) + '</svg>';
   function pillBox() {                                        // top-right corner of the map: Words + Class Storm
     const sea = $('#vSea'); if (!sea) return null;
     let c = $('#vPills'); if (!c) { c = document.createElement('div'); c.className = 'vpills'; c.id = 'vPills'; sea.appendChild(c); }
@@ -3372,8 +3372,8 @@ html.mx-phone .spotw .spl{font-size:16px;padding:5px 8px}
     const I = STORMI, ready = I.open && I.canFight;
     b.hidden = false;
     b.className = 'vstorm' + (I.open ? ' open' : '') + (ready ? ' ready' : '');
-    b.setAttribute('aria-label', 'Class Storm ' + I.pct + '%');
-    b.innerHTML = '<span class="vs-ic">' + stormIcon() + '</span><span class="vs-t"><b>CLASS STORM</b>' +
+    b.setAttribute('aria-label', 'The Kraken ' + I.pct + '%');
+    b.innerHTML = '<span class="vs-ic">' + stormIcon(!I.open) + '</span><span class="vs-t"><b>THE KRAKEN</b>' +
       (ready ? '<em>FIGHT!</em>' : I.open ? '<em class="lk">' + ICON.lock + ' ' + I.cleared + ' / ' + I.needIslands + ' islands</em>'
         : '<span class="vs-bar"><i style="width:' + Math.max(4, I.pct) + '%"></i></span>') +
       '</span>' + (I.open ? '' : '<span class="vs-pc">' + I.pct + '%</span>');
@@ -3386,14 +3386,14 @@ html.mx-phone .spotw .spl{font-size:16px;padding:5px 8px}
     let body;
     if (!I.open) body =
       '<p class="sm-big"><b>' + I.pct + '%</b></p><div class="sm-bar"><i style="width:' + Math.max(3, I.pct) + '%"></i></div>' +
-      '<p class="sm-say">Your class wakes the Storm.<br>Keep playing!</p>' +
+      '<p class="sm-say">Your class\'s wrong answers wake the Kraken.<br>Keep playing!</p>' +
       row('Wrong answers found', I.wrongs, I.need) + row('Classmates playing', I.players, I.half);
     else body =
-      '<p class="sm-say">The Storm asks what <b>your class</b> finds hard:</p><div class="sm-chips">' + chipsH + '</div>' +
+      '<p class="sm-say">The Kraken attacks what <b>your class</b> finds hard:</p><div class="sm-chips">' + chipsH + '</div>' +
       '<p class="sm-say sm-s">' + (I.concepts.length * 2) + ' questions · no steps · find the wrong line</p>' +
       (I.canFight ? '' : '<p class="sm-lock">' + ICON.lock + ' Clear <b>' + I.needIslands + '</b> islands first · you: <b>' + I.cleared + '</b></p>') +
       '<p class="sm-rew">' + (I.firstReward ? 'First win' : 'Again') + ': <b>' + rew + '</b>' + (I.best ? ' · Best ' + I.best.f + '/' + I.best.q : '') + '</p>';
-    modal('<div class="stormcard' + (I.open ? ' open' : '') + '"><div class="sm-art">' + stormIcon() + '</div><h2>Class Storm</h2>' + body +
+    modal('<div class="stormcard' + (I.open ? ' open' : '') + '"><div class="sm-art">' + stormIcon(!I.open) + '</div><h2>The Kraken</h2>' + body +
       '<div class="sm-btns"><button class="tbtn alt" id="smClose">Close</button>' + (I.open && I.canFight ? '<button class="tbtn" id="smGo">Fight! ›</button>' : '') + '</div></div>',
     sh => {
       $('#smClose', sh).addEventListener('click', closeModal);
@@ -3467,7 +3467,7 @@ html.mx-phone .spotw .spl{font-size:16px;padding:5px 8px}
     const win = f >= Math.ceil(n * 0.6);
     const res = by.map(b => '<span class="sm-chip ' + (b[1] === b[2] ? 'ok' : 'no') + '">' + LEVELS[b[0]].name + ' <b>' + b[1] + '/' + b[2] + '</b></span>').join('');
     modal('<div class="rc daily storm' + (f === n ? ' gold' : '') + '">' +
-      '<div class="rc-l"><h2>' + (win ? 'Storm cleared!' : 'Storm still here!').split(' ').map(w => '<span class="w">' + w + '</span>').join(' ') + '</h2>' +
+      '<div class="rc-l"><h2>' + (win ? 'Kraken defeated!' : 'Kraken still here!').split(' ').map(w => '<span class="w">' + w + '</span>').join(' ') + '</h2>' +
         (FINN ? '<div class="rstage" id="rStage"><i class="rglow"></i>' + RAYS + '<div class="rf">' + gator(win ? 'happy' : 'look') + '</div></div>' : '<div class="rstage"></div>') +
         '<div class="dscore"><b>' + f + '</b><span>/ ' + n + '</span></div>' +
         '<p class="rc-sub">right the first time</p>' +
@@ -3492,13 +3492,13 @@ html.mx-phone .spotw .spl{font-size:16px;padding:5px 8px}
       if (coins && FX) FX.count(c, 0, coins, 900, k => '+' + k); else c.textContent = '+' + coins;
     };
     if (P.api && I.reward) {
-      if (I.firstReward) { show(I.reward.coins, 'First Storm win +' + I.reward.coins); if (MXS.previewXp) MXS.previewXp(I.reward.xp); }
+      if (I.firstReward) { show(I.reward.coins, 'First Kraken win +' + I.reward.coins); if (MXS.previewXp) MXS.previewXp(I.reward.xp); }
       else { show(0, 'Coins: first win only'); if (MXS.previewXp) MXS.previewXp(I.reward.xpAgain); }
     }
     call('saveStorm', body).then(r => {
       if (r && r.state) { mergeState(r.state); save(); paintTop(); }
       const a = r && r.award;
-      if (a && a.coins) show(a.coins + (a.levelCoins || 0), 'First Storm win +' + a.coins + (a.levelCoins ? ' · Level up +' + a.levelCoins : ''));
+      if (a && a.coins) show(a.coins + (a.levelCoins || 0), 'First Kraken win +' + a.coins + (a.levelCoins ? ' · Level up +' + a.levelCoins : ''));
       else if (a) show(a.levelCoins || 0, a.levelCoins ? 'Level up +' + a.levelCoins : 'Coins: first win only');
       if (STORMI) { STORMI.tries = (STORMI.tries || 0) + 1; if (a && a.coins) STORMI.firstReward = false; if (!STORMI.best || f / n > STORMI.best.f / (STORMI.best.q || 1)) STORMI.best = { f, q: n }; }
       stormLoad(true);
@@ -3524,9 +3524,54 @@ html.mx-phone .spotw .spl{font-size:16px;padding:5px 8px}
     const b = $('#boss');
     $('#stage').classList.add('bossStage');
     b.hidden = false; b.className = 'boss';
-    b.innerHTML = '<div class="bname">CLASS STORM</div>' + stormSVG() + '<div class="sunwin">' + sunSVG() + '<b>STORM CLEARED!</b></div>' +
+    b.innerHTML = '<div class="bname">THE KRAKEN</div><svg class="storm kraken" viewBox="0 0 250 170" aria-hidden="true">' + krakenInner(false) + '</svg><div class="sunwin">' + sunSVG() + '<b>KRAKEN DEFEATED!</b></div>' +
       '<div class="hpseg">' + G.qs.map(() => '<i></i>').join('') + '</div>';
   })(renderBoss);
+  /* ===== Boss looks (Dec 2026, until the ChatGPT pictures come): the old end-of-sea Boss is the Temple Guardian (a stone statue),
+     the whole-level Boss is The Kraken. Both keep the class names the old Storm animations use (sb, brow, pup, sweat, b1, b2, rain). ===== */
+  function guardianInner() {
+    const O = '#0A1726';
+    return '<g transform="translate(10,12) scale(.92)"><g class="rain">' + [70, 96, 150, 178].map((x, i) => '<line x1="' + x + '" y1="150" x2="' + (x - 2) + '" y2="158" stroke="#A79FAD" stroke-width="4" stroke-linecap="round" style="animation-delay:' + (i * 0.2) + 's"/>').join('') + '</g>' +
+      '<g class="bolts"><path class="b1" d="M50,52 l4,10 l10,4 l-10,4 l-4,10 l-4,-10 l-10,-4 l10,-4z" fill="#F4B63F" stroke="' + O + '" stroke-width="2.5"/><path class="b2" d="M200,46 l3,8 l8,3 l-8,3 l-3,8 l-3,-8 l-8,-3 l8,-3z" fill="#F4B63F" stroke="' + O + '" stroke-width="2.5"/></g>' +
+      '<g class="sb">' +
+      '<path d="M78,170 L90,114 Q125,100 160,114 L172,170 Z" fill="#06111C" transform="translate(6,6)"/>' +
+      '<path d="M78,170 L90,114 Q125,100 160,114 L172,170 Z" fill="#A79FAD" stroke="' + O + '" stroke-width="4" stroke-linejoin="round"/>' +
+      '<path d="M104,124 h42 M98,142 h54 M95,158 h60" stroke="#8E879A" stroke-width="3"/>' +
+      '<circle cx="88" cy="118" r="16" fill="#8E879A" stroke="' + O + '" stroke-width="4"/><circle cx="162" cy="118" r="16" fill="#8E879A" stroke="' + O + '" stroke-width="4"/>' +
+      '<rect x="96" y="44" width="58" height="64" rx="22" fill="#C2BCC8" stroke="' + O + '" stroke-width="4"/>' +
+      '<path d="M104,30 Q125,-2 150,30 Q138,20 125,20 Q112,20 104,30 Z" fill="#B23A52" stroke="' + O + '" stroke-width="3.5" stroke-linejoin="round"/>' +
+      '<path d="M90,74 Q90,30 125,28 Q160,30 160,74 L150,74 Q150,46 125,44 Q100,46 100,74 Z" fill="#F4B63F" stroke="' + O + '" stroke-width="3.5" stroke-linejoin="round"/>' +
+      '<g class="face"><path class="brow" d="M102,66 l18,6" stroke="' + O + '" stroke-width="6" stroke-linecap="round"/><path class="brow" d="M148,66 l-18,6" stroke="' + O + '" stroke-width="6" stroke-linecap="round"/>' +
+      '<ellipse cx="111" cy="80" rx="9" ry="6.5" fill="#F4B63F" stroke="' + O + '" stroke-width="3"/><ellipse cx="139" cy="80" rx="9" ry="6.5" fill="#F4B63F" stroke="' + O + '" stroke-width="3"/>' +
+      '<circle class="pup" cx="112" cy="81" r="3" fill="' + O + '"/><circle class="pup" cx="138" cy="81" r="3" fill="' + O + '"/>' +
+      '<path d="M114,96 h22" stroke="' + O + '" stroke-width="4" stroke-linecap="round"/>' +
+      '<path class="sweat" d="M118,48 l6,10 l-5,8 l7,9 M150,132 l-8,12 l6,10 M98,120 l8,8" stroke="' + O + '" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>' +
+      '<circle cx="66" cy="140" r="24" fill="#F4B63F" stroke="' + O + '" stroke-width="4"/><circle cx="66" cy="140" r="13" fill="#C98F1C" stroke="' + O + '" stroke-width="3"/><path d="M60,140 h12 M66,134 v12" stroke="' + O + '" stroke-width="3"/>' +
+      '</g></g>';
+  }
+  function krakenInner(sleep) {
+    const O = '#0A1726', B = '#8A6CC9', L = '#B39BE6';
+    const ten = d => '<path d="' + d + '" stroke="' + O + '" stroke-width="19" fill="none" stroke-linecap="round"/><path d="' + d + '" stroke="' + B + '" stroke-width="12" fill="none" stroke-linecap="round"/>';
+    return '<g class="rain">' + [40, 210].map((x, i) => '<circle cx="' + x + '" cy="' + (130 - i * 10) + '" r="5" fill="none" stroke="#8EC5FF" stroke-width="2.5"/>').join('') + '</g>' +
+      '<g class="bolts"><circle class="b1" cx="58" cy="40" r="6" fill="none" stroke="#8EC5FF" stroke-width="3"/><circle class="b2" cx="196" cy="34" r="5" fill="none" stroke="#8EC5FF" stroke-width="3"/></g>' +
+      '<g class="sb">' +
+      ten('M84,140 C46,124 34,92 56,70 C68,60 80,74 68,84') + ten('M166,140 C204,124 216,92 194,70 C182,60 170,74 182,84') +
+      ten('M100,150 C88,126 74,116 62,124') + ten('M150,150 C162,126 176,116 188,124') +
+      '<circle cx="50" cy="96" r="3.5" fill="' + L + '"/><circle cx="200" cy="96" r="3.5" fill="' + L + '"/>' +
+      '<path d="M82,146 C80,72 102,40 125,40 C148,40 170,72 168,146 Z" fill="#06111C" transform="translate(6,5)"/>' +
+      '<path d="M82,146 C80,72 102,40 125,40 C148,40 170,72 168,146 Z" fill="' + B + '" stroke="' + O + '" stroke-width="4" stroke-linejoin="round"/>' +
+      '<circle cx="106" cy="62" r="7" fill="' + L + '"/><circle cx="146" cy="58" r="5" fill="' + L + '"/><circle cx="126" cy="50" r="4" fill="' + L + '"/>' +
+      '<g class="face">' + (sleep
+        ? '<path d="M98,100 q10,8 20,0 M132,100 q10,8 20,0" stroke="' + O + '" stroke-width="4" fill="none" stroke-linecap="round"/><text x="176" y="58" font-family="Fredoka,sans-serif" font-weight="700" font-size="20" fill="#F6EBD0" stroke="' + O + '" stroke-width="1">z</text><text x="190" y="40" font-family="Fredoka,sans-serif" font-weight="700" font-size="15" fill="#F6EBD0">z</text>'
+        : '<path class="brow" d="M94,80 l24,8" stroke="' + O + '" stroke-width="7" stroke-linecap="round"/><path class="brow" d="M156,80 l-24,8" stroke="' + O + '" stroke-width="7" stroke-linecap="round"/>' +
+          '<ellipse cx="108" cy="102" rx="12" ry="14" fill="#FFF8E7" stroke="' + O + '" stroke-width="3.5"/><ellipse cx="142" cy="102" rx="12" ry="14" fill="#FFF8E7" stroke="' + O + '" stroke-width="3.5"/>' +
+          '<circle class="pup" cx="110" cy="105" r="6" fill="' + O + '"/><circle class="pup" cx="140" cy="105" r="6" fill="' + O + '"/>' +
+          '<path class="sweat" d="M168,78 q-8,12 0,16 q8,-4 0,-16z" fill="#8EC5FF" stroke="' + O + '" stroke-width="2.5"/>') +
+      '<path d="M116,126 q9,8 18,0" stroke="' + O + '" stroke-width="4" fill="none" stroke-linecap="round"/></g>' +
+      '</g>' +
+      '<path d="M0,150 q20,-8 40,0 t40,0 t40,0 t40,0 t40,0 t40,0 t40,0 V170 H0 Z" fill="#2C6FB7" stroke="' + O + '" stroke-width="3"/>';
+  }
+  stormInner = guardianInner;                                   // the old end-of-sea Boss: map, Learn page and fight
   /*STORM-END*/
   boot();
   

@@ -1471,9 +1471,22 @@ html.mx-phone .wr-ph .gator{width:72px;height:72px}
 html.mx-phone .wr-ph h2{font-size:19px}
 html.mx-phone .wr-endr{flex-direction:column}
 html.mx-phone .wr-endc .rc-xp{width:100%}
-.mxu #mxWordsBtn{width:364px;align-self:center;height:52px}
-.mx-port .mxu #mxWordsBtn{width:500px;height:60px}
-html.mx-phone .mxu #mxWordsBtn{width:min(340px, calc(var(--app-w) - 2 * var(--pad) - 56px));height:50px}
+.mxu #mxWordsBtn{width:364px;align-self:center;height:56px;margin-top:6px}
+.mx-port .mxu #mxWordsBtn{width:500px;height:62px}
+html.mx-phone .mxu #mxWordsBtn{width:min(340px, calc(var(--app-w) - 2 * var(--pad) - 56px));height:52px}
+/* Word Scrolls entry on Home: a parchment scroll between two wooden rods, with a wax seal */
+.mxu .scrollbtn{position:relative;display:flex;align-items:stretch;padding:0;border:0;background:none;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;filter:drop-shadow(0 4px 0 var(--ink))}
+.mxu .scrollbtn:active{transform:translateY(3px);filter:drop-shadow(0 1px 0 var(--ink))}
+.mxu .scrollbtn .sc-rod{flex:none;width:16px;margin:-6px 0;border:3px solid var(--ink);border-radius:9px;background:linear-gradient(90deg,#6E4524,#B07A44 45%,#7A4E2A);position:relative;z-index:1}
+.mxu .scrollbtn .sc-rod::before,.mxu .scrollbtn .sc-rod::after{content:'';position:absolute;left:-6px;right:-6px;height:9px;border:3px solid var(--ink);border-radius:5px;background:var(--gold)}
+.mxu .scrollbtn .sc-rod::before{top:-9px}.mxu .scrollbtn .sc-rod::after{bottom:-9px}
+.mxu .scrollbtn .sc-paper{flex:1;min-width:0;display:flex;align-items:center;justify-content:center;gap:12px;margin:0 -3px;padding:0 14px;border-top:3px solid var(--ink);border-bottom:3px solid var(--ink);background:linear-gradient(180deg,#F8EBC8,#EBD39E 55%,#E2C68C);color:var(--ink)}
+.mxu .scrollbtn b{font:900 19px "Cinzel",Georgia,serif;letter-spacing:2px;white-space:nowrap}
+.mxu .scrollbtn small{font:800 14px Nunito,sans-serif;color:#6B5232;white-space:nowrap}
+.mxu .scrollbtn .sc-seal{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#D45A72,#9E2D45);border:3px solid var(--ink);color:#FFF8E7;font:700 15px/1 "Noto Serif",serif;box-shadow:inset 0 0 0 3px rgba(255,255,255,.18)}
+html.mx-phone .mxu .scrollbtn b{font-size:16px;letter-spacing:1px}
+html.mx-phone .mxu .scrollbtn small{font-size:12px}
+html.mx-phone .mxu .scrollbtn .sc-seal{width:30px;height:30px;font-size:13px}
 </style>
 
 <header class="mx-top mxu" id="mxTop">
@@ -2443,7 +2456,7 @@ window.MXS = (() => {
         '<h2 class="h-sec">Continue your voyage</h2>' +
         '<div class="carousel" id="mxCar">' + card + (L.length > 1 ? '<button class="icon l" data-d="-1" aria-label="Previous sea">' + ARROW('l') + '</button><button class="icon r" data-d="1" aria-label="Next sea">' + ARROW('r') + '</button>' : '') + '</div>' +
         (x ? '<button class="btn play" id="mxPlay">PLAY ›<i class="shine" aria-hidden="true"></i></button>' : '') +
-        (wordSeas().length ? '<button class="btn cream wordsbtn" id="mxWordsBtn"><span class="vw-ic">Aa</span><b>WORDS</b><small>' + wordsGot() + '</small></button>' : '') +
+        (wordSeas().length ? '<button class="scrollbtn" id="mxWordsBtn" aria-label="Word Scrolls"><i class="sc-rod"></i><span class="sc-paper"><span class="sc-seal">Aa</span><b>WORD SCROLLS</b><small>' + wordsGot() + '</small></span><i class="sc-rod"></i></button>' : '') +
       '</section>' +
       '<section id="mxHomeR" style="display:flex;flex-direction:column;gap:14px;min-width:0">' + homeRight() + '</section></main>';
     function homeRight() {
@@ -2861,7 +2874,7 @@ window.MXS = (() => {
   /* ---------- Class Storm of one sea for this level (Dec 2026) ---------- */
   function tpStorm(D, k) {
     const x = (D.storm || []).find(s => s.k === k), sea = D.seas[k];
-    const head = '<section class="tp-card tp-storm"><h2>Class Storm<span class="tp-sub2">the whole-level Boss · opens from wrong answers</span></h2>';
+    const head = '<section class="tp-card tp-storm"><h2>The Kraken<span class="tp-sub2">the whole-level Boss · wakes from the class\'s wrong answers</span></h2>';
     if (!x) return head + '<p class="tp-foot">Needs the new Code.gs.</p></section>';
     const bar = (a, b) => '<span class="tp-sbar"><i style="width:' + Math.min(100, Math.round(a / Math.max(1, b) * 100)) + '%"></i></span>';
     const status = x.open ? '<span class="tp-pill good">Open</span>' : '<span class="tp-pill">' + x.pct + '%</span>';
@@ -2872,8 +2885,8 @@ window.MXS = (() => {
     return head + '<div class="tp-srow">' + status + '<div class="tp-sline"><span>Wrong answers</span>' + bar(x.wrongs, x.need) + '<b>' + x.wrongs + ' / ' + x.need + '</b></div>' +
       '<div class="tp-sline"><span>Students playing</span>' + bar(x.players, x.half) + '<b>' + x.players + ' / ' + x.half + '</b></div></div>' +
       '<div class="tp-sctl"><span>Open:</span>' + modes + '<span>Wrong answers needed:</span>' + needs + '</div>' +
-      '<table class="tp-stab"><thead><tr><th>Storm asks (not fixed yet)</th><th data-tip="1st-try accuracy in the islands">Before</th><th data-tip="1st-try accuracy in the Storm">In Storm</th><th data-tip="students whose last try was under 80%">Not fixed</th></tr></thead><tbody>' + rows + '</tbody></table>' +
-      '<p class="tp-foot">' + tpN(x.tries, 'Storm round') + ' · ' + tpN(x.done, 'student') + ' fought it. Students need half of the islands cleared to fight.</p></section>';
+      '<table class="tp-stab"><thead><tr><th>Kraken asks (not fixed yet)</th><th data-tip="1st-try accuracy in the islands">Before</th><th data-tip="1st-try accuracy when fighting the Kraken">In Kraken</th><th data-tip="students whose last try was under 80%">Not fixed</th></tr></thead><tbody>' + rows + '</tbody></table>' +
+      '<p class="tp-foot">' + tpN(x.tries, 'Kraken fight') + ' · ' + tpN(x.done, 'student') + ' fought it. Students need half of the islands cleared to fight.</p></section>';
   }
   function tpStormSet(k, o) {
     const D = TP.data[TP.lv], x = D && (D.storm || []).find(s => s.k === k); if (!x) return;
@@ -2885,7 +2898,7 @@ window.MXS = (() => {
     const all = (D.words || []).filter(w => w[0] === k);
     if (!all.length) return '';
     const MN = { match: 'Match', cloze: 'Fill gap', spell: 'Build', pick: 'Spelling' };
-    return '<section class="tp-card tp-words"><h2>Word Reef<span class="tp-sub2">words most often wrong</span></h2><table class="tp-stab"><thead><tr><th>Word</th><th>Wrong</th><th>Where</th><th>Picked instead</th></tr></thead><tbody>' +
+    return '<section class="tp-card tp-words"><h2>Word Scrolls<span class="tp-sub2">words most often wrong</span></h2><table class="tp-stab"><thead><tr><th>Word</th><th>Wrong</th><th>Where</th><th>Picked instead</th></tr></thead><tbody>' +
       all.slice(0, 12).map(w => '<tr><td><b>' + esc(w[1]) + '</b></td><td data-tip="' + esc(tpN(w[2], 'try') + ' · ' + tpN(w[4], 'student')) + '">' + Math.round(w[3] / w[2] * 100) + '%</td><td>' +
         Object.keys(w[5]).map(m => esc(MN[m] || m) + ' ' + w[5][m]).join(' · ') + '</td><td>' + (w[6] || []).map(p => '<span class="tp-pill bad">' + esc(p[0]) + ' ×' + p[1] + '</span>').join(' ') + '</td></tr>').join('') +
       '</tbody></table></section>';
@@ -3189,7 +3202,7 @@ window.MXS = (() => {
     document.addEventListener('pointerdown', e => { const el = e.target.closest && e.target.closest('#mxTeach [data-tip]'); if (el) put(el, e); else if (tip) tip.hidden = true; }, true);
     document.addEventListener('scroll', () => { if (tip) tip.hidden = true; }, true);
   })();
-  /* ===================== WORD REEF (Dec 2026): maths words — match, fill the gap, build the word, pick the spelling; my glossary ===================== */
+  /* ===================== WORD SCROLLS (Dec 2026): maths words — match, fill the gap, build the word, pick the spelling; my glossary ===================== */
   const WI = (inner, vb) => '<svg class="wpic" viewBox="' + (vb || '0 0 120 90') + '" aria-hidden="true">' + inner + '</svg>';
   const W_AX = '<path d="M8 74H114M28 86V6" stroke="#0A1726" stroke-width="2.5" fill="none"/><path d="M114 74l-6-3.5v7zM28 6l-3.5 6h7z" fill="#0A1726"/>';
   const W_L = (x1, y1, x2, y2, c, w) => '<path d="M' + x1 + ' ' + y1 + 'L' + x2 + ' ' + y2 + '" stroke="' + (c || '#2C6FB7') + '" stroke-width="' + (w || 4) + '" stroke-linecap="round" fill="none"/>';
@@ -3251,7 +3264,7 @@ window.MXS = (() => {
     WR.view = 'play'; WR.g = null;
     show('words');
   }
-  function wordsGot() { wLoad(); let g = 0, n = 0; wordSeas().forEach(x => (WORD_SETS[x.id] || []).forEach(o => { n++; if (wState(x.id, o.w) === 'got') g++; })); return g + ' / ' + n + ' got it'; }
+  function wordsGot() { wLoad(); let g = 0, n = 0; wordSeas().forEach(x => (WORD_SETS[x.id] || []).forEach(o => { n++; if (wState(x.id, o.w) === 'got') g++; })); return g + ' / ' + n + ' words'; }
   function wordsBack() {
     WR.g = null;
     if (OPTS.sea) { close(); if (OPTS.openMap) OPTS.openMap(); } else show('home');
@@ -3266,7 +3279,7 @@ window.MXS = (() => {
   function say(w) { try { const u = new SpeechSynthesisUtterance(w.replace(/-/g, ' ')); u.lang = 'en-GB'; u.rate = .85; speechSynthesis.cancel(); speechSynthesis.speak(u); } catch (e) { } }
   const SPK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#F6EBD0" stroke="#0A1726" stroke-width="2" stroke-linejoin="round"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11" stroke="#0A1726" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
   const canSay = () => 'speechSynthesis' in window;
-  /* ---------- the Word Reef page: Play + My glossary ---------- */
+  /* ---------- the Word Scrolls page: Play + My glossary ---------- */
   function renderWords() {
     wLoad();
     const R = $('#mxWords'); if (!R) return;
@@ -3294,8 +3307,8 @@ window.MXS = (() => {
             '<div class="wr-st">' + (st === 'got' ? '<span class="got">' + ICON.tick + ' Got it</span>' : st === 'fix' ? '<span class="fix">✗ To fix</span>' : '<span class="new">New</span>') + (wrong > 0 ? '<span class="wrn">wrong ' + wrong + '×</span>' : '') + '</div></div></div>';
         }).join('') + '</div>' : '<div class="empty">' + (f === 'fix' ? 'Nothing to fix. Great!' : 'No words here yet.') + '</div>');
     }
-    R.innerHTML = '<div class="band wr-band"><button class="icon tp-back" id="wrBack" aria-label="Back">' + ARROW('l') + '</button><h1 class="cz">WORD REEF</h1>' +
-      '<div class="seg wr-seg" role="tablist"><button role="tab" data-v="play"' + (WR.view === 'play' ? ' class="on"' : '') + '>Play</button><button role="tab" data-v="gloss"' + (WR.view === 'gloss' ? ' class="on"' : '') + '>My glossary</button></div></div>' +
+    R.innerHTML = '<div class="band wr-band"><button class="icon tp-back" id="wrBack" aria-label="Back">' + ARROW('l') + '</button><h1 class="cz">WORD SCROLLS</h1>' +
+      '<div class="seg wr-seg" role="tablist"><button role="tab" data-v="play"' + (WR.view === 'play' ? ' class="on"' : '') + '>Play</button><button role="tab" data-v="gloss"' + (WR.view === 'gloss' ? ' class="on"' : '') + '>My scrolls</button></div></div>' +
       '<main class="page wr-main">' + chipsH + body + '</main>';
     $('#wrBack', R).addEventListener('click', wordsBack);
     $$('.wr-seg button', R).forEach(b => b.addEventListener('click', () => { WR.view = b.dataset.v; renderWords(); }));
@@ -3485,7 +3498,7 @@ window.MXS = (() => {
       (bad.length ? '<div class="wr-tofix"><span>To fix:</span>' + bad.map(w => '<b>' + esc(w) + '</b>').join('') + '</div>' : '') +
       '<div class="wr-endr"><span class="drw">' + COIN + ' <b id="wrCoins">+' + predCoins + '</b></span>' +
       '<div class="rc-xp" id="rXp"><div class="r"><b class="lv">Level</b><span class="gain">+' + predXp + ' XP</span></div><div class="rc-bar"><i></i><b class="shn"></b></div></div></div>' +
-      '<div class="wr-endb"><button class="btn cream" id="wrGl">My glossary</button><button class="btn" id="wrAgain">Play again</button></div></div></div>';
+      '<div class="wr-endb"><button class="btn cream" id="wrGl">My scrolls</button><button class="btn" id="wrAgain">Play again</button></div></div></div>';
     if (G.right === G.n) wTone([[523, .1], [659, .1], [784, .1], [1047, .25]]);
     $('#wrGl', R).addEventListener('click', () => { WR.g = null; WR.view = 'gloss'; WR.filter = bad.length ? 'fix' : 'all'; renderWords(); });
     $('#wrAgain', R).addEventListener('click', () => { WR.g = null; wStart(); });
