@@ -1,6 +1,6 @@
 /* Mathlantis service worker: keeps the app files on the iPad so it opens fast.
  * Every release: change VERSION (and add any new file to FILES). Calls to the back end are never cached. */
-const VERSION = 'mx-2.6.1';
+const VERSION = 'mx-2.6.2';
 const FILES = [
   './', 'index.html', 'manifest.webmanifest',
   'app/config.js', 'app/app.js', 'app/shell.html',
@@ -14,7 +14,7 @@ const FILES = [
   'app/pics/fr-silver.png', 'app/pics/fr-trident.png', 'app/pics/isl-long.png', 'app/pics/isl-round.png',
   'app/pics/isl-wide.png', 'app/pics/logo-s.png', 'app/pics/logo.png', 'app/pics/pics.js',
   'app/pics/sea.jpg', 'app/pics/word-bar.png', 'app/pics/word.png', 'app/pics/waves.png', 'app/pics/key-gold.png',
-  'seas/harbour.html', 'seas/s3ch4.html', 'seas/s4ch2.html', 'seas/s4ch3.html', 'seas/s4ch4.html',
+  'seas/harbour.html', 'seas/s3ch4.html', 'seas/s3ch6.html', 'seas/s4ch2.html', 'seas/s4ch3.html', 'seas/s4ch4.html',
   'seas/s4ch5.html', 'seas/s5ch2.html', 'seas/s5ch6.html',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'
 ];

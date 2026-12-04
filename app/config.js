@@ -9,6 +9,7 @@ window.MX_CONFIG = {
   // Seas already moved to this site: sea id → file in seas/. Other seas show "Coming soon".
   SEAS: {
     'S3-CH4': 'seas/s3ch4.html',
+    'S3-CH6': 'seas/s3ch6.html',
     'S4-CH2': 'seas/s4ch2.html',
     'S4-CH3': 'seas/s4ch3.html',
     'S4-CH4': 'seas/s4ch4.html',
