@@ -2966,7 +2966,7 @@ html.mx-phone .spotw .spl{font-size:16px;padding:5px 8px}
     b.addEventListener('click', () => MXS.openWords(SEA_ID));
     sea.appendChild(b);
   }
-  renderMap = (orig => function () { const r = orig.apply(this, arguments); stormPill(); wordsPill(); stormLoad(); return r; })(renderMap);
+  renderMap = (orig => function () { const r = orig.apply(this, arguments); stormPill(); stormLoad(); return r; })(renderMap);   // the word game opens from Home only
   const stormOn = () => !!(G.daily && G.daily.storm);
   renderBoss = (orig => function () {
     orig.apply(this, arguments);
