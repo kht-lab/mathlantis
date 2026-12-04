@@ -812,9 +812,6 @@ html.calm .vwater,html.calm .vamb{display:none}
 .lvsvg,.dsvg,.csvg{display:block;width:100%;height:auto;margin:2px auto 0}
 .lvsvg{max-width:300px} .dsvg{max-width:380px} .csvg{max-width:400px}
 .explain .lvsvg{max-width:240px} .explain .csvg{max-width:320px}
-.pbar100{position:relative;max-width:360px;height:34px;margin:8px auto 2px;border:3px solid var(--ol);border-radius:10px;background:#F4B63F;overflow:hidden}
-.pbar100 i{position:absolute;left:0;top:0;bottom:0;background:#8EC5FF;border-right:3px solid var(--ol)}
-.pbar100 span{position:absolute;left:8px;top:50%;transform:translateY(-50%);font-family:var(--round);font-weight:900;font-size:.95rem;color:var(--ol)}
 .ylw{background:#FFD27A;padding:0 4px;border-radius:5px;color:#0A1726}
 .qbar{position:relative;display:flex;width:100%;max-width:380px;box-sizing:border-box;height:40px;margin:32px auto 10px;border:3px solid var(--ol);border-radius:10px;overflow:visible;background:#fff}
 .qbar i{flex:1;border-right:3px solid var(--ol)}
@@ -828,13 +825,22 @@ sub{font-size:.62em;vertical-align:-.25em}
 #bwrap .garea{max-width:420px;margin:0 auto}
 .shell .fr{font-size:.92em}
 /* bigger boards on the iPad (the board is wide there) */
-html:not(.mx-phone) #bwrap .ft,html:not(.mx-phone) #bwrap .stl,html:not(.mx-phone) #bwrap .toks,html:not(.mx-phone) #bwrap .posrow,html:not(.mx-phone) #bwrap .opchip,html:not(.mx-phone) #bwrap .given,html:not(.mx-phone) #bwrap .pbar100{zoom:1.12}
-.mx-port:not(.mx-phone) #bwrap .ft,.mx-port:not(.mx-phone) #bwrap .stl,.mx-port:not(.mx-phone) #bwrap .toks,.mx-port:not(.mx-phone) #bwrap .posrow,.mx-port:not(.mx-phone) #bwrap .opchip,.mx-port:not(.mx-phone) #bwrap .given,.mx-port:not(.mx-phone) #bwrap .pbar100{zoom:1.4}
+html:not(.mx-phone) #bwrap .ft,html:not(.mx-phone) #bwrap .stl,html:not(.mx-phone) #bwrap .toks,html:not(.mx-phone) #bwrap .posrow,html:not(.mx-phone) #bwrap .opchip,html:not(.mx-phone) #bwrap .given{zoom:1.12}
+.mx-port:not(.mx-phone) #bwrap .ft,.mx-port:not(.mx-phone) #bwrap .stl,.mx-port:not(.mx-phone) #bwrap .toks,.mx-port:not(.mx-phone) #bwrap .posrow,.mx-port:not(.mx-phone) #bwrap .opchip,.mx-port:not(.mx-phone) #bwrap .given{zoom:1.4}
 .mx-port:not(.mx-phone) #bwrap .garea{max-width:560px}
 .mx-port:not(.mx-phone) #bwrap .garea svg{max-width:560px}
 .mx-port:not(.mx-phone) #bwrap .sent.sml,.mx-port:not(.mx-phone) #bwrap .bigq{font-size:1.6rem}
 .mx-port:not(.mx-phone) #bwrap .mrows{zoom:1.15}
 .lcard .raft .csvg{max-width:360px}
+
+.pbar100{width:100%;max-width:380px;margin:10px auto 4px;box-sizing:border-box}
+.pbar100 .pb{display:flex;height:34px;border:3px solid var(--ol);border-radius:10px;overflow:hidden;background:#fff}
+.pbar100 .pb i{display:block;height:100%;background:#8EC5FF}
+.pbar100 .pb i+i{border-left:4px solid #E0573A}
+.pbar100 .pb i.on{background:#F4B63F}
+.pbar100 .pl{display:flex;margin-top:4px}
+.pbar100 .pl span{text-align:center;white-space:nowrap;font-family:var(--round);font-weight:900;font-size:.9rem;color:var(--ol)}
+.mx-port:not(.mx-phone) #bwrap .pbar100{zoom:1.35}
 </style>
 </head>
 <body class="tabs">
@@ -2286,9 +2292,9 @@ html:not(.mx-phone) #bwrap .ft,html:not(.mx-phone) #bwrap .stl,html:not(.mx-phon
   };
   function genMatch() {
     const rows = shuffle(MMM.map(k => ({ t: pick(PROPS[k]), a: k })));
-    return mq(ASK + mrowsHTML(rows), [0, 1].map(i => ({
+    return mq(ASK + mrowsHTML(rows), [0, 1, 2].map(i => ({
       tip: (i ? 'Next' : 'Yellow') + ' row: which one?', layout: 'three', opts: mmmOpts(), ans: rows[i].a,
-      right: () => mfill(i, rows[i].a, i === 1, rows),
+      right: () => mfill(i, rows[i].a, i === 2, rows),
       hint: chips([chip('mean: sum ÷ count'), chip('median: the middle'), chip('mode: the most often')]),
       explain: mrowsDone(rows)
     })), { meta: { kind: 'match' } });
@@ -2434,9 +2440,9 @@ html:not(.mx-phone) #bwrap .ft,html:not(.mx-phone) #bwrap .stl,html:not(.mx-phon
   function genMark() {
     const cs = classes(3), rows = cs.map(c => ({ t: '<b class="cls">' + cl(c) + '</b>', a: num(mark(c)) }));
     const wr = c => { const m = mark(c); return [num(c[0]), num(c[1]), num(c[0] + c[1]), num(m % 1 ? m - 0.5 : m + 0.5)]; };
-    return mq(sentT('Class mark of each class?') + ASK + mrowsHTML(rows), [0, 1].map(i => ({
+    return mq(sentT('Class mark of each class?') + ASK + mrowsHTML(rows), [0, 1, 2].map(i => ({
       tip: (i ? 'Next' : 'Yellow') + ' row: class mark = ?', layout: 'four', ans: 'R', opts: lineOpts(num(mark(cs[i])), wr(cs[i])),
-      right: () => mfill(i, num(mark(cs[i])), i === 1, rows),
+      right: () => mfill(i, num(mark(cs[i])), i === 2, rows),
       hint: chips([chip('class mark = ' + frac('lower + upper', 2))]),
       explain: mrowsDone(rows)
     })), { meta: { kind: 'mark' } });
@@ -2474,10 +2480,10 @@ html:not(.mx-phone) #bwrap .ft,html:not(.mx-phone) #bwrap .stl,html:not(.mx-phon
     const pool = shuffle(QS.map(q => ({ t: '<b class="cls">' + q.l + '</b>', a: q.p + '%', p: q.p })).concat([{ t: '<b class="cls">' + sub('P', px) + '</b>', a: px + '%', p: px }]));
     const rows = pool.slice(0, 3);
     const extra = [25, 50, 75, px].filter(p => !rows.some(r => r.p === p));
-    return mq(sentT('What % of the data<br>are <b>below</b> it?') + ASK + mrowsHTML(rows), [0, 1].map(i => ({
+    return mq(sentT('What % of the data<br>are <b>below</b> it?') + ASK + mrowsHTML(rows), [0, 1, 2].map(i => ({
       tip: (i ? 'Next' : 'Yellow') + ' row: ?% below', layout: 'four', ans: 'R',
       opts: lineOpts(rows[i].a, rows.filter((r, k) => k !== i).map(r => r.a).concat(extra.map(p => p + '%'), [(100 - rows[i].p) + '%'])),
-      right: () => mfill(i, rows[i].a, i === 1, rows),
+      right: () => mfill(i, rows[i].a, i === 2, rows),
       hint: chips([chip('Q₁, Q₂, Q₃ cut the data into 4 equal parts'), chip(sub('P', '<i>x</i>') + ': <i>x</i>% below')]),
       explain: mrowsDone(rows)
     })), { meta: { kind: 'term' } });
@@ -2527,7 +2533,10 @@ html:not(.mx-phone) #bwrap .ft,html:not(.mx-phone) #bwrap .stl,html:not(.mx-phon
   function genTop() {
     const top = Math.random() < 0.6, x = pick([10, 20, 30, 40]), ans = top ? 100 - x : x;
     const t = top ? 'The <b>top ' + x + '%</b> get a prize.' : 'The <b>bottom ' + x + '%</b> get extra lessons.';
-    return mq(sentT(t) + '<div class="pbar100"><i style="width:' + (top ? 100 - x : x) + '%"></i><span>' + (top ? (100 - x) + '% below' : x + '% below') + '</span></div>' + ASK, [
+    const lo = top ? 100 - x : x, hi = 100 - lo;   // the bar: bottom part | top part, the wanted group in gold
+    const bar = '<div class="pbar100"><div class="pb"><i class="' + (top ? '' : 'on') + '" style="width:' + lo + '%"></i><i class="' + (top ? 'on' : '') + '" style="width:' + hi + '%"></i></div>' +
+      '<div class="pl"><span style="width:' + lo + '%">' + (top ? lo + '% below' : 'bottom ' + lo + '%') + '</span><span style="width:' + hi + '%">' + (top ? 'top ' + hi + '%' : hi + '% above') + '</span></div></div>';
+    return mq(sentT(t) + bar + ASK, [
       { tip: 'The cut-off mark is …', layout: 'four', ans: 'R', opts: lineOpts(sub('P', ans), [100 - ans, ans + 10, ans - 10, ans + 20].filter(p => p > 0 && p < 100).map(p => sub('P', p))),
         hint: chips([chip(sub('P', '<i>x</i>') + ': <i>x</i>% of the data are BELOW it')]),
         explain: chips([chip(top ? 'top ' + x + '% above → ' + (100 - x) + '% below' : x + '% below'), chip('→ ' + sub('P', ans))]) }
@@ -2553,11 +2562,11 @@ html:not(.mx-phone) #bwrap .ft,html:not(.mx-phone) #bwrap .stl,html:not(.mx-phon
     do { v = op.pct ? distinctInts(3, 1, 9).map(x => x * 10) : op.even ? distinctInts(3, 2, 10).map(x => x * 2) : distinctInts(3, 5, 15); } while (hasDup(v));
     const names = ['Mean', 'Median', 'Mode'], order = shuffle([0, 1, 2]);
     const rows = order.map(i => ({ t: 'New ' + names[i].toLowerCase(), a: num(+op.f(v[i]).toFixed(2)), i }));
-    return mq(givens(names.map((nm, i) => nm + ' = ' + v[i])) + '<div class="opchip">Each datum <b>' + op.t + '</b></div>' + ASK + mrowsHTML(rows), [0, 1].map(k => {
+    return mq(givens(names.map((nm, i) => nm + ' = ' + v[i])) + '<div class="opchip">Each datum <b>' + op.t + '</b></div>' + ASK + mrowsHTML(rows), [0, 1, 2].map(k => {
       const i = rows[k].i, r = +op.f(v[i]).toFixed(2);
       return {
         tip: (k ? 'Next' : 'Yellow') + ' row = ?', layout: 'four', ans: 'R', opts: lineOpts(num(r), op.w(v[i]).map(x => num(+x.toFixed(2)))),
-        right: () => mfill(k, num(r), k === 1, rows),
+        right: () => mfill(k, num(r), k === 2, rows),
         hint: chips([chip('every datum ' + op.t + ' → mean, median and mode all ' + op.t)]),
         explain: mrowsDone(rows)
       };
