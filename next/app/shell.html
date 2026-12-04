@@ -1328,6 +1328,25 @@ html.mx-phone .mxu .tp-card{padding:12px}
 html.mx-phone .mxu .tp-stab{font-size:13px}
 html.mx-phone .mxu .tp-stab th,html.mx-phone .mxu .tp-stab td{padding:5px 4px}
 html.mx-phone .mxu .tp-sbar{width:80px}
+/* art direction (Dec 2026): top 3 ranks get a gold / silver-blue / bronze edge (their bought plate colour stays); level = small navy badge; phone stats 2 x 2 */
+.mxu .mx-lbrow.rk1,.mxu .mx-lbrow.rk2,.mxu .mx-lbrow.rk3{box-shadow:inset 10px 0 0 var(--rkc),0 0 0 3px var(--rkc)}
+.mxu .mx-lbrow.rk1{--rkc:#F5B82E}.mxu .mx-lbrow.rk2{--rkc:#9DB8D6}.mxu .mx-lbrow.rk3{--rkc:#C98A55}
+.mxu .np-lv{background:#1B2A4A !important;color:#FFF4DC !important;border-color:#0A1726 !important}
+.mxu .np-lv i{color:#F5B82E !important}
+html.mx-phone .mxu .home .stats4{grid-template-columns:repeat(2,minmax(0,1fr)) !important}
+/* teacher (art direction): each common mistake in its own cream card; Word Scrolls error bars */
+.mxu .tp-mist .tp-mi{border-top:0;padding:8px 0 4px}
+.mxu .tp-mr{display:block;padding:10px 12px;margin:8px 0;background:#FFF8E7;border:2px solid var(--ink);border-radius:12px;box-shadow:0 3px 0 var(--ink)}
+.mxu .tp-mh{display:flex;align-items:flex-start;gap:10px}
+.mxu .tp-mr .tp-mq{flex:1;font:900 15px "Nunito",sans-serif;color:var(--ink)}
+.mxu .tp-mr .tp-mn{margin-left:auto;flex:none}
+.mxu .tp-mp{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.mxu .tp-mr .tp-pill.bad,.mxu .tp-pill.wbad{color:#7A2A1C;background:#F7CFC6;border:2px solid #E98270}
+.mxu .tp-mr .tp-pill.good{color:#145C43;background:#D5F1E6;border:2px solid #48B99A}
+.mxu .tp-words .tp-stab td,.mxu .tp-words .tp-stab th{padding:8px 14px}
+.mxu .tp-wb{display:inline-block;vertical-align:middle;width:70px;height:10px;margin-right:8px;border-radius:6px;border:2px solid var(--ink);background:#E9DDBD;overflow:hidden}
+.mxu .tp-wb i{display:block;height:100%;background:#E98270}
+html.mx-phone .mxu .tp-wb{width:40px}
 /* ===================== WORD REEF (Dec 2026) ===================== */
 .mxu .wordsbtn{display:flex;align-items:center;justify-content:center;gap:10px;height:56px;font-size:18px}
 .mxu .wordsbtn small{font:800 14px Nunito,sans-serif;color:#4A5A70}
@@ -1342,15 +1361,18 @@ html.mx-phone .mxu .tp-sbar{width:80px}
 .wr-sea.on,.wr-f.on{background:var(--gold);color:var(--ink)}
 .wr-filt{display:flex;flex-wrap:wrap;gap:8px}
 .mxu .wr-play{padding:22px;display:flex;flex-direction:column;gap:18px;max-width:640px;width:100%;margin:0 auto;box-sizing:border-box}
-.wr-ph{display:flex;align-items:center;gap:16px}
-.wr-ph .gator{width:96px;height:96px;flex:none}
-.wr-ph h2{margin:0 0 8px;font:900 24px Nunito,sans-serif}
+.wr-ph{display:flex;align-items:center;gap:18px}
+.wr-ph .sc-art{width:170px;height:auto;flex:none}
+.wr-pt{min-width:0}
+.wr-ph h2{margin:0;font:900 26px "Cinzel",Georgia,serif;letter-spacing:2px}
+.wr-pn{margin:2px 0 10px;font:800 17px Nunito,sans-serif;color:#4A5A70}
 .wr-cnt{display:flex;flex-wrap:wrap;gap:8px}
 .wr-cnt span,.wr-st span{display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:10px;font:800 14px Nunito,sans-serif;border:2px solid var(--ink)}
 .wr-cnt svg,.wr-st svg{width:14px;height:14px}
-.wr-cnt .got,.wr-st .got{background:#CDEFD9;color:#0F5E3B}
-.wr-cnt .fix,.wr-st .fix{background:#F9D3DB;color:#8E2238}
-.wr-cnt .new,.wr-st .new{background:#E3ECF7;color:#24405E}
+.wr-cnt .got,.wr-st .got{background:#D5F1E6;color:#145C43}
+.wr-cnt .fix,.wr-st .fix{background:#FBDCD4;color:#8E3322}
+.wr-cnt .new,.wr-st .new{background:#DCEEF6;color:#1D5D78}
+.wr-cnt .seal{width:20px;height:20px}
 .wr-st .wrn{background:#fff;color:#8E2238;border-style:dashed}
 .wr-modes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 .wr-modes span{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 4px;border-radius:12px;background:var(--cream-2);border:2px solid var(--ink);font:800 13px Nunito,sans-serif;text-align:center}
@@ -1359,8 +1381,13 @@ html.mx-phone .mxu .tp-sbar{width:80px}
 .wr-rew svg{width:18px;height:18px}
 /* glossary */
 .wr-gl{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px}
-.mxu .wr-gc{display:flex;gap:12px;padding:12px;align-items:flex-start}
-.mxu .wr-gc.fix{border-color:#B23A52;box-shadow:0 5px 0 #B23A52}
+.mxu .wr-gc{position:relative;display:flex;gap:12px;padding:12px;align-items:flex-start}
+.mxu .wr-gc.new{background:#FFF4DC;border-left:8px solid #2E86AB}
+.mxu .wr-gc.fix{border-color:#E98270;box-shadow:0 5px 0 #C25A48}
+.mxu .wr-gc.got{background:linear-gradient(180deg,#FFF6DA,#F6E4B4);border-color:#B8862F;box-shadow:0 5px 0 #8A6420,inset 0 0 0 3px #F5D98A}
+.wr-gseal{position:absolute;top:8px;right:8px;width:40px;height:40px;z-index:1}
+.wr-gseal .seal{width:100%;height:100%;filter:drop-shadow(0 2px 0 rgba(10,23,38,.6))}
+.mxu .wr-gc .wr-gw{padding-right:40px}
 .wr-gpic{width:96px;flex:none;background:#fff;border:2px solid var(--ink);border-radius:12px;padding:2px}
 .wpic{width:100%;height:auto;display:block}
 .wr-gt{min-width:0;flex:1;display:flex;flex-direction:column;gap:4px}
@@ -1384,9 +1411,10 @@ html.mx-phone .mxu .tp-sbar{width:80px}
 .wr-head{margin:0;text-align:center;font:900 24px Nunito,sans-serif;color:var(--cream)}
 .wr-area{display:flex;flex-direction:column;gap:14px;flex:1}
 .mxu .wr-q{padding:18px;text-align:center}
-.wr-sent{margin:0;font:800 22px/1.5 Nunito,sans-serif}
-.wr-gap{display:inline-block;min-width:110px;padding:0 10px;border-bottom:4px solid var(--ink);color:#6B4FD8}
-.wr-gap.ok{color:#0F5E3B;border-color:#1E9E6A}
+.wr-sent{margin:0;font:800 28px/1.6 Nunito,sans-serif}
+.mxu .wr-q:has(.wr-sent){padding:34px 22px}
+.wr-gap{display:inline-block;min-width:150px;padding:0 12px;border:3px dashed var(--ink);border-radius:12px;background:#FFF8E7;color:#6B4FD8;line-height:1.4}
+.wr-gap.ok{color:#0A1726;background:#48B99A;border-style:solid}
 .mxu .wr-qp{display:flex;align-items:center;justify-content:center;gap:18px}
 .wr-qpic{width:150px;background:#fff;border:2px solid var(--ink);border-radius:12px;padding:4px}
 .wr-opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
@@ -1394,9 +1422,9 @@ html.mx-phone .mxu .tp-sbar{width:80px}
 .wr-ob{min-height:64px;padding:8px 12px}
 .wr-ob.sp{font-family:"Noto Serif",serif;font-weight:700;letter-spacing:.02em}
 .wr-ob:active,.wr-mb:active,.wr-tile:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
-.wr-ob.ok,.wr-mb.ok,.wr-sl.ok{background:#56D9A4}
-.wr-ob.no{background:#F7B7C4;opacity:.75}
-.wr-ob.show{background:#56D9A4;animation:wrPulse 1.2s ease-in-out infinite}
+.wr-ob.ok,.wr-mb.ok,.wr-sl.ok{background:#48B99A}
+.wr-ob.no{background:#F4C1B7;opacity:.8}
+.wr-ob.show{background:#48B99A;animation:wrPulse 1.2s ease-in-out infinite}
 .wr-ob.off{opacity:.45}
 @keyframes wrPulse{50%{box-shadow:0 4px 0 var(--ink),0 0 0 6px rgba(86,217,164,.45)}}
 html.calm .wr-ob.show{animation:none}
@@ -1407,20 +1435,24 @@ html.calm .wr-ob.show{animation:none}
 .wr-mb.p .wpic{max-height:78px;width:auto;max-width:100%}
 .wr-mb.sel{background:var(--gold);transform:translateY(2px);box-shadow:0 2px 0 var(--ink)}
 .wr-mb.p.sel{background:#FFE7A8}
-.wr-mb.ok{opacity:.6;cursor:default}
+.wr-mb.ok{cursor:default;box-shadow:0 2px 0 var(--ink)}
+.wr-mb.p.ok{background:#DDF3EA;border-color:#2C8F72}
 .wr-slots{display:flex;flex-wrap:nowrap;justify-content:center;gap:5px}
 .wr-sl{flex:0 1 44px;min-width:0;width:44px;height:54px;padding:0;font-family:"Noto Serif",serif;font-weight:700;font-size:24px;background:#fff;border-style:dashed;box-shadow:none}
 .wr-sl.f{border-style:solid;background:var(--cream-2);box-shadow:0 3px 0 var(--ink)}
-.wr-sl.bad{background:#F7B7C4}
+.wr-sl.bad{background:#E98270}
+.wr-sl.good{background:#48B99A}
 .wr-sl.fx{display:grid;place-items:center;border:0;background:transparent;box-shadow:none;color:var(--cream);cursor:default}
 .wr-tiles{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
 .wr-tile{width:52px;height:56px;padding:0;font-family:"Noto Serif",serif;font-weight:700;font-size:26px;background:var(--gold)}
-.wr-tile.used{opacity:.2;box-shadow:none}
+.wr-tile.used{background:transparent;color:transparent;border:3px dashed #4A6480;box-shadow:none}
 .wr-show{flex-basis:100%;max-width:220px;margin-top:6px;height:52px}
 .wr-fb{min-height:0}
 .wr-fbin{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:18px;border:3px solid var(--ink);box-shadow:0 5px 0 var(--ink)}
-.wr-fbin.ok{background:#CDEFD9}
-.wr-fbin.no{background:#FDE7C2}
+.wr-fbin.ok{background:#DDF3EA}
+.wr-fbin.no{background:#FBE3DC}
+.wr-fbic{flex:none;width:44px;height:44px}
+.wr-fbic .seal{width:100%;height:100%}
 .wr-fbt{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px;color:var(--ink)}
 .wr-fbt > b{font:900 22px Nunito,sans-serif}
 .wr-fbw{font:800 16px Nunito,sans-serif;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
@@ -1428,7 +1460,12 @@ html.calm .wr-ob.show{animation:none}
 /* end card */
 .wr-end{justify-content:center}
 .mxu .wr-endc{padding:22px;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;max-width:520px;width:100%;margin:0 auto;box-sizing:border-box}
-.wr-endf .gator{width:110px;height:110px}
+.wr-endf .sc-art{width:180px;height:auto}
+.wr-seals{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.wr-seals span{display:inline-flex;align-items:center;gap:4px;padding:3px 10px 3px 4px;border-radius:12px;border:2px solid var(--ink);font:800 14px Nunito,sans-serif}
+.wr-seals span.got{background:#FFF1C9}
+.wr-seals span.fix{background:#FBDCD4}
+.wr-seals .seal{width:24px;height:24px}
 .wr-endc h2{margin:0;font:900 30px Nunito,sans-serif}
 .wr-endc .dscore{display:flex;align-items:baseline;gap:6px}
 .wr-endc .dscore b{font:900 54px/1 Nunito,sans-serif}
@@ -1467,8 +1504,13 @@ html.mx-phone .wr-sl{height:46px;font-size:20px;border-radius:10px}
 html.mx-phone .wr-tile{width:46px;height:50px;font-size:22px}
 html.mx-phone .wr-fbin{flex-wrap:wrap}
 html.mx-phone .mxu .wr-next{flex:1 0 100%;height:54px}
-html.mx-phone .wr-ph .gator{width:72px;height:72px}
-html.mx-phone .wr-ph h2{font-size:19px}
+html.mx-phone .wr-ph .sc-art{width:110px}
+html.mx-phone .wr-ph h2{font-size:19px;letter-spacing:1px}
+html.mx-phone .wr-pn{font-size:15px}
+html.mx-phone .wr-sent{font-size:21px}
+html.mx-phone .wr-gap{min-width:100px}
+html.mx-phone .mxu .wr-q:has(.wr-sent){padding:22px 14px}
+html.mx-phone .wr-endf .sc-art{width:130px}
 html.mx-phone .wr-endr{flex-direction:column}
 html.mx-phone .wr-endc .rc-xp{width:100%}
 .mxu #mxWordsBtn{width:364px;align-self:center;height:56px;margin-top:6px}
@@ -2499,15 +2541,15 @@ window.MXS = (() => {
   function homeCarousel(L, hello, onPick) {
     const car = $('#mxCar'); if (!car || !L.length) return;
     // side cards peek out a little behind the middle one (Dec 2026: narrower); 3+ seas go round and round
-    const cards = $$('.seacard', car), n = L.length, W0 = cards[0] ? cards[0].offsetWidth : 360, GAP = Math.round(W0 * (document.documentElement.classList.contains('mx-phone') ? .74 : .64));
+    const cards = $$('.seacard', car), n = L.length, W0 = cards[0] ? cards[0].offsetWidth : 360, GAP = Math.round(W0 * (document.documentElement.classList.contains('mx-phone') ? .74 : .58));
     const loop = n >= 3, mod = x => ((x % n) + n) % n, wrap = d => loop ? mod(d + n / 2) - n / 2 : d;
     if (HC && HC.stop) HC.stop();
     HC = { p: homeIdx, stop: null, drag: null, k: homeIdx };
     const render = () => {
       cards.forEach((c, i) => {
         const d = wrap(i - HC.p), ad = Math.abs(d);
-        c.style.transform = 'translate(-50%,-50%) translateX(' + (d * GAP).toFixed(1) + 'px) rotateY(' + Math.max(-44, Math.min(44, -d * 40)).toFixed(1) + 'deg) scale(' + Math.max(.62, 1 - ad * .24).toFixed(3) + ')';
-        c.style.opacity = Math.max(0, Math.min(1, 1.35 - ad * .7)).toFixed(3);
+        c.style.transform = 'translate(-50%,-50%) translateX(' + (d * GAP).toFixed(1) + 'px) rotateY(' + Math.max(-44, Math.min(44, -d * 40)).toFixed(1) + 'deg) scale(' + Math.max(.7, 1 - ad * .12).toFixed(3) + ')';
+        c.style.opacity = (ad <= 1 ? 1 - ad * .35 : Math.max(0, .65 - (ad - 1) * .9)).toFixed(3);   // side cards .65 (art direction)
         c.style.zIndex = 20 - Math.round(ad * 4);
         c.style.visibility = ad > 2.2 ? 'hidden' : '';
         const t = $('.top', c); if (t) t.style.transform = 'translateX(' + (-d * 20).toFixed(1) + 'px)';   // depth: content drifts a little, the card background stays
@@ -2627,7 +2669,7 @@ window.MXS = (() => {
     else if (lbData.error) list = '<div class="empty">Ranks need the internet. Try again later.</div>';
     else {
       const all = ranked(lbData, lbTab), ic = lbTab === 'stars' ? STAR : lbTab === 'coins' ? COIN : '';
-      const row = r => plate(r, { rank: r.rk, val: isLv ? (r.xp || 0).toLocaleString('en') + ' XP' : ic + (r[lbTab] || 0) });
+      const row = r => { const h = plate(r, { rank: r.rk, val: isLv ? (r.xp || 0).toLocaleString('en') + ' XP' : ic + (r[lbTab] || 0) }); return r.rk <= 3 ? h.replace('class="mx-lbrow np ', 'class="mx-lbrow np rk' + r.rk + ' ') : h; };
       const top = all.filter(r => r.rk <= TOP_N), me = all.find(r => r.me), meRaw = lbData.find(r => r.me);
       list = top.length ? '<div class="lgrid">' + top.map(row).join('') + '</div>' : '<div class="empty">Be the first!</div>';
       if (meRaw && !top.some(r => r.me)) list += (top.length ? '<div class="lgap" aria-hidden="true">• • •</div>' : '') + '<div class="lme">' + row(me || meRaw) + '</div>';
@@ -2866,9 +2908,9 @@ window.MXS = (() => {
     if (!all.length) return head + '<p class="tp-foot">No wrong answers kept yet. They are kept from rounds played on the new version.</p></section>';
     const isl = [...new Set(all.map(m => m[1]))].sort((a, b) => a - b);
     return head + isl.map(j => '<div class="tp-mi"><h3><span class="tp-in">' + (j + 1) + '</span>' + esc(sea.islands[j] || '') + '</h3>' +
-      all.filter(m => m[1] === j).map(m => '<div class="tp-mr"><span class="tp-mq">' + esc(m[2] || 'Question') + '</span>' +
-        '<span class="tp-pill bad">' + TP_ICON.bad + 'Picked ' + esc(m[3]) + '</span>' + (m[4] ? '<span class="tp-pill good">Right ' + esc(m[4]) + '</span>' : '') +
-        '<b class="tp-mn" data-tip="' + esc(tpN(m[6], 'student') + ', ' + tpN(m[5], 'time')) + '">' + tpN(m[6], 'student') + '</b></div>').join('') + '</div>').join('') + '</section>';
+      all.filter(m => m[1] === j).map(m => '<div class="tp-mr"><div class="tp-mh"><b class="tp-mq">' + esc(m[2] || 'Question') + '</b>' +
+        '<b class="tp-mn" data-tip="' + esc(tpN(m[6], 'student') + ', ' + tpN(m[5], 'time')) + '">' + tpN(m[6], 'student') + '</b></div><div class="tp-mp">' +
+        '<span class="tp-pill bad">' + TP_ICON.bad + 'Picked ' + esc(m[3]) + '</span>' + (m[4] ? '<span class="tp-pill good">Right ' + esc(m[4]) + '</span>' : '') + '</div></div>').join('') + '</div>').join('') + '</section>';
   }
 
   /* ---------- Class Storm of one sea for this level (Dec 2026) ---------- */
@@ -2899,8 +2941,8 @@ window.MXS = (() => {
     if (!all.length) return '';
     const MN = { match: 'Match', cloze: 'Fill gap', spell: 'Build', pick: 'Spelling' };
     return '<section class="tp-card tp-words"><h2>Word Scrolls<span class="tp-sub2">words most often wrong</span></h2><table class="tp-stab"><thead><tr><th>Word</th><th>Wrong</th><th>Where</th><th>Picked instead</th></tr></thead><tbody>' +
-      all.slice(0, 12).map(w => '<tr><td><b>' + esc(w[1]) + '</b></td><td data-tip="' + esc(tpN(w[2], 'try') + ' · ' + tpN(w[4], 'student')) + '">' + Math.round(w[3] / w[2] * 100) + '%</td><td>' +
-        Object.keys(w[5]).map(m => esc(MN[m] || m) + ' ' + w[5][m]).join(' · ') + '</td><td>' + (w[6] || []).map(p => '<span class="tp-pill bad">' + esc(p[0]) + ' ×' + p[1] + '</span>').join(' ') + '</td></tr>').join('') +
+      all.slice(0, 12).map(w => '<tr><td><b>' + esc(w[1]) + '</b></td><td data-tip="' + esc(tpN(w[2], 'try') + ' · ' + tpN(w[4], 'student')) + '"><span class="tp-wb"><i style="width:' + Math.round(w[3] / w[2] * 100) + '%"></i></span>' + Math.round(w[3] / w[2] * 100) + '%</td><td>' +
+        Object.keys(w[5]).map(m => esc(MN[m] || m) + ' ' + w[5][m]).join(' · ') + '</td><td>' + (w[6] || []).map(p => '<span class="tp-pill wbad">' + esc(p[0]) + ' ×' + p[1] + '</span>').join(' ') + '</td></tr>').join('') +
       '</tbody></table></section>';
   }
 
@@ -3245,6 +3287,19 @@ window.MXS = (() => {
     ]
   };
   const hasWords = id => !!WORD_SETS[id];
+  /* scroll art (Dec 2026 art direction): big scroll, and three small marks — new (rolled, blue ribbon), to fix (cracked red seal), got it (gold seal + check) */
+  const SC_O = '#0A1726';
+  const SCROLL_ART = (inner) => '<svg class="sc-art" viewBox="0 0 200 150" aria-hidden="true">' +
+    '<rect x="30" y="24" width="140" height="104" fill="#06111C" transform="translate(5,5)"/>' +
+    '<rect x="30" y="24" width="140" height="104" fill="#F3E2B8" stroke="' + SC_O + '" stroke-width="4"/>' +
+    '<path d="M44,50 h96 M44,66 h112 M44,82 h80 M44,98 h104" stroke="#C9A96A" stroke-width="5" stroke-linecap="round"/>' +
+    [24, 176].map(x => '<rect x="' + (x - 10) + '" y="14" width="20" height="124" rx="10" fill="#9A6A3A" stroke="' + SC_O + '" stroke-width="4"/><rect x="' + (x - 14) + '" y="6" width="28" height="12" rx="5" fill="#F5B82E" stroke="' + SC_O + '" stroke-width="3.5"/><rect x="' + (x - 14) + '" y="134" width="28" height="12" rx="5" fill="#F5B82E" stroke="' + SC_O + '" stroke-width="3.5"/>').join('') +
+    (inner || '<circle cx="140" cy="108" r="20" fill="#B23A52" stroke="' + SC_O + '" stroke-width="4"/><text x="140" y="115" font-family="Noto Serif,serif" font-weight="700" font-size="17" fill="#FFF4DC" text-anchor="middle">Aa</text>') + '</svg>';
+  const SEAL = {
+    got: '<svg class="seal" viewBox="0 0 40 40" aria-hidden="true"><path d="M20,3 l4,4 5,-1 2,5 5,2 -1,5 4,4 -4,4 1,5 -5,2 -2,5 -5,-1 -4,4 -4,-4 -5,1 -2,-5 -5,-2 1,-5 -4,-4 4,-4 -1,-5 5,-2 2,-5 5,1z" fill="#F5B82E" stroke="' + SC_O + '" stroke-width="2.6" stroke-linejoin="round"/><path d="M13,20 l5,5 9,-10" stroke="#1E7A5A" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    fix: '<svg class="seal" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="15" fill="#B23A52" stroke="' + SC_O + '" stroke-width="2.6"/><path d="M18,5 l3,9 -5,6 6,6 -3,9" stroke="' + SC_O + '" stroke-width="2.6" fill="none" stroke-linejoin="round"/></svg>',
+    new: '<svg class="seal" viewBox="0 0 40 40" aria-hidden="true"><rect x="6" y="12" width="28" height="16" rx="8" fill="#F3E2B8" stroke="' + SC_O + '" stroke-width="2.6"/><rect x="17" y="10" width="6" height="20" fill="#2E86AB" stroke="' + SC_O + '" stroke-width="2.2"/></svg>'
+  };
   const WR = { sea: '', view: 'play', filter: 'all', data: null, asked: false, g: null };
   window.__WR = WR;
   const wKey = () => 'mx-words:' + String(BOOT.email || '').toLowerCase();
@@ -3292,8 +3347,8 @@ window.MXS = (() => {
     const left = WR.data ? WR.data.coinRoundsLeft : 3;
     let body;
     if (WR.view === 'play') body =
-      '<div class="card wr-play"><div class="wr-ph">' + gator('happy') + '<div><h2>' + (m ? esc(m[1] + ' Ch ' + m[2]) + ' · ' : '') + set.length + ' words</h2>' +
-        '<div class="wr-cnt"><span class="got">' + ICON.tick + ' ' + cnt.got + ' got it</span><span class="fix">✗ ' + cnt.fix + ' to fix</span><span class="new">● ' + cnt.new + ' new</span></div></div></div>' +
+      '<div class="card wr-play"><div class="wr-ph">' + SCROLL_ART() + '<div class="wr-pt"><h2>WORD SCROLLS</h2><p class="wr-pn">' + (m ? esc(m[1] + ' Ch ' + m[2]) + ' · ' : '') + set.length + ' words</p>' +
+        '<div class="wr-cnt"><span class="new">' + SEAL.new + cnt.new + ' New</span><span class="fix">' + SEAL.fix + cnt.fix + ' To fix</span><span class="got">' + SEAL.got + cnt.got + ' Got it</span></div></div></div>' +
         '<div class="wr-modes"><span>' + wModeIc('match') + 'Match</span><span>' + wModeIc('cloze') + 'Fill the gap</span><span>' + wModeIc('spell') + 'Build the word</span><span>' + wModeIc('pick') + 'Spelling</span></div>' +
         '<button class="btn play wr-go" id="wrGo">PLAY ›<i class="shine" aria-hidden="true"></i></button>' +
         '<p class="wr-rew">8 tasks · +XP' + (left > 0 ? ' · ' + COIN + ' coins: ' + left + ' more round' + (left > 1 ? 's' : '') + ' today' : ' · coins again tomorrow') + '</p></div>';
@@ -3302,9 +3357,9 @@ window.MXS = (() => {
       body = '<div class="wr-filt">' + [['all', 'All ' + set.length], ['fix', 'To fix ' + cnt.fix], ['got', 'Got it ' + cnt.got], ['new', 'New ' + cnt.new]].map(([k, l]) => '<button class="wr-f' + (f === k ? ' on' : '') + '" data-f="' + k + '">' + l + '</button>').join('') + '</div>' +
         (list.length ? '<div class="wr-gl">' + list.map(o => {
           const s = wStat(sea, o.w), st = wState(sea, o.w), wrong = s[0] - s[1];
-          return '<div class="card wr-gc ' + st + '"><div class="wr-gpic">' + o.pic + '</div><div class="wr-gt"><div class="wr-gw"><b>' + esc(o.w) + '</b>' + (canSay() ? '<button class="wr-say" data-say="' + esc(o.w) + '" aria-label="Say it">' + SPK + '</button>' : '') + '</div>' +
+          return '<div class="card wr-gc ' + st + '"><span class="wr-gseal">' + SEAL[st] + '</span><div class="wr-gpic">' + o.pic + '</div><div class="wr-gt"><div class="wr-gw"><b>' + esc(o.w) + '</b>' + (canSay() ? '<button class="wr-say" data-say="' + esc(o.w) + '" aria-label="Say it">' + SPK + '</button>' : '') + '</div>' +
             '<div class="wr-zh">' + esc(o.zh) + '</div><p class="wr-ex">' + o.ex + '</p>' +
-            '<div class="wr-st">' + (st === 'got' ? '<span class="got">' + ICON.tick + ' Got it</span>' : st === 'fix' ? '<span class="fix">✗ To fix</span>' : '<span class="new">New</span>') + (wrong > 0 ? '<span class="wrn">wrong ' + wrong + '×</span>' : '') + '</div></div></div>';
+            '<div class="wr-st">' + (st === 'got' ? '<span class="got">✓ Got it</span>' : st === 'fix' ? '<span class="fix">To fix</span>' : '<span class="new">New</span>') + (wrong > 0 ? '<span class="wrn">wrong ' + wrong + '×</span>' : '') + '</div></div></div>';
         }).join('') + '</div>' : '<div class="empty">' + (f === 'fix' ? 'Nothing to fix. Great!' : 'No words here yet.') + '</div>');
     }
     R.innerHTML = '<div class="band wr-band"><button class="icon tp-back" id="wrBack" aria-label="Back">' + ARROW('l') + '</button><h1 class="cz">WORD SCROLLS</h1>' +
@@ -3399,9 +3454,9 @@ window.MXS = (() => {
     const fb = $('#wrFb'); if (!fb) return;
     T.done = true;
     const o = T.o || {};
-    fb.innerHTML = '<div class="wr-fbin ' + (ok ? 'ok' : 'no') + '"><div class="wr-fbt"><b>' + (ok ? pickOne(['Great!', 'Nice!', 'Yes!', 'Super!']) : 'Remember:') + '</b>' +
+    fb.innerHTML = '<div class="wr-fbin ' + (ok ? 'ok' : 'no') + '"><span class="wr-fbic">' + SEAL[ok ? 'got' : 'fix'] + '</span><div class="wr-fbt"><b>' + (ok ? pickOne(['Great!', 'Nice!', 'Yes!', 'Super!']) : 'Remember:') + '</b>' +
       (o.w ? '<span class="wr-fbw">' + esc(o.w) + ' · ' + esc(o.zh) + (canSay() ? ' <button class="wr-say" data-say="' + esc(o.w) + '" aria-label="Say it">' + SPK + '</button>' : '') + '</span>' : '') + (extra || '') + '</div>' +
-      '<button class="btn wr-next" id="wrNext">Next ›</button></div>';
+      '<button class="btn wr-next" id="wrNext">NEXT ›</button></div>';
     const n = $('#wrNext', fb); n.addEventListener('click', () => { WR.g.i++; wRenderTask(); }); n.focus({ preventScroll: true });
     const s = $('.wr-say', fb); if (s) s.addEventListener('click', () => say(s.dataset.say));
     if (o.w && ok) say(o.w);
@@ -3437,7 +3492,7 @@ window.MXS = (() => {
         a.classList.add('ok'); b.classList.add('ok'); a.disabled = b.disabled = true; wOk();
         if (!T.bad[w]) wLog(o, 'match', true);
         if (T.k === 'pic' && canSay()) say(w);
-        if (--left === 0) wFeedback(T, !Object.keys(T.bad).length, '<span class="wr-fbw">' + T.words.map(x => esc(x.w) + ' ' + esc(x.zh)).join(' · ') + '</span>');
+        if (--left === 0) wFeedback(T, !Object.keys(T.bad).length, '<span class="wr-fbw">' + T.words.length + ' words matched</span>');
       } else {
         wNo(); fxShake(a); fxShake(b);
         if (!T.bad[w]) { T.bad[w] = 1; const p = T.words.find(x => x.w === b.dataset.w); wLog(o, 'match', false, T.k === 'pic' ? b.dataset.w : (p ? p.zh : '')); }
@@ -3454,20 +3509,20 @@ window.MXS = (() => {
   }
   function wPaintSpell(T) {
     const S = $('#wrSlots'), Tl = $('#wrTiles'); if (!S || !Tl) return;
-    S.innerHTML = T.slots.map((s, k) => s.fixed ? '<span class="wr-sl fx">' + s.fixed + '</span>' : '<button class="wr-sl' + (s.t ? ' f' : '') + (s.bad ? ' bad' : '') + '" data-k="' + k + '">' + (s.t ? s.t.c : '') + '</button>').join('');
+    S.innerHTML = T.slots.map((s, k) => s.fixed ? '<span class="wr-sl fx">' + s.fixed + '</span>' : '<button class="wr-sl' + (s.t ? ' f' : '') + (s.bad ? ' bad' : '') + (s.good ? ' good' : '') + '" data-k="' + k + '">' + (s.t ? s.t.c : '') + '</button>').join('');
     Tl.innerHTML = T.tiles.map(t => '<button class="wr-tile' + (t.used ? ' used' : '') + '" data-k="' + t.k + '"' + (t.used ? ' disabled' : '') + '>' + t.c + '</button>').join('') +
       (T.tries >= 2 && !T.done ? '<button class="btn cream wr-show" id="wrShow">Show me</button>' : '');
     $$('.wr-tile', Tl).forEach(b => b.addEventListener('click', () => {
       if (T.done) return;
       const t = T.tiles.find(x => x.k === +b.dataset.k), s = T.slots.find(x => !x.fixed && !x.t); if (!t || !s || t.used) return;
-      s.t = t; t.used = true; T.slots.forEach(x => { delete x.bad; });
+      s.t = t; t.used = true; T.slots.forEach(x => { delete x.bad; delete x.good; });
       wPaintSpell(T);
       if (!T.slots.some(x => !x.fixed && !x.t)) wCheckSpell(T);
     }));
     $$('.wr-sl[data-k]', S).forEach(b => b.addEventListener('click', () => {
       if (T.done) return;
       const s = T.slots[+b.dataset.k]; if (!s || !s.t) return;
-      s.t.used = false; s.t = null; T.slots.forEach(x => { delete x.bad; }); wPaintSpell(T);
+      s.t.used = false; s.t = null; T.slots.forEach(x => { delete x.bad; delete x.good; }); wPaintSpell(T);
     }));
     const sh = $('#wrShow'); if (sh) sh.addEventListener('click', () => {
       T.slots.forEach(s => { if (s.t) s.t.used = false; s.t = null; });
@@ -3486,16 +3541,17 @@ window.MXS = (() => {
     }
     wNo(); if (!T.tries) wLog(T.o, 'spell', false, got);
     T.tries++;
-    T.slots.forEach((s, k) => { if (!s.fixed && s.t.c !== T.o.w[k]) s.bad = true; });
+    T.slots.forEach((s, k) => { if (!s.fixed) { if (s.t.c !== T.o.w[k]) s.bad = true; else s.good = true; } });
     wPaintSpell(T); fxShake($('#wrSlots'));
   }
   function wFinish() {
     const G = WR.g, R = $('#mxWords'), sec = Math.round((Date.now() - G.t0) / 1000);
     const left = WR.data ? WR.data.coinRoundsLeft : 3, predXp = 10 + 2 * G.right, predCoins = left > 0 ? 2 * G.right : 0;
     const bad = G.items.filter(x => !x[2]).map(x => x[0]).filter((w, k, a) => a.indexOf(w) === k);
-    R.innerHTML = '<div class="wr-game wr-end"><div class="card wr-endc"><div class="wr-endf">' + gator(G.right >= G.n * .8 ? 'happy' : 'look') + '</div><h2>' + (G.right === G.n ? 'Perfect!' : G.right >= G.n * .7 ? 'Well done!' : 'Good try!') + '</h2>' +
+    const seen = G.items.map(x => x[0]).filter((w, k, a) => a.indexOf(w) === k);
+    R.innerHTML = '<div class="wr-game wr-end"><div class="card wr-endc"><div class="wr-endf">' + SCROLL_ART('<circle cx="140" cy="108" r="20" fill="#F5B82E" stroke="' + SC_O + '" stroke-width="4"/><path d="M131,108 l6,6 11,-12" stroke="#1E7A5A" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>') + '</div><h2>' + (G.right === G.n ? 'Perfect!' : G.right >= G.n * .7 ? 'Well done!' : 'Good try!') + '</h2>' +
       '<div class="dscore"><b>' + G.right + '</b><span>/ ' + G.n + '</span></div><p class="rc-sub">words right the first time</p>' +
-      (bad.length ? '<div class="wr-tofix"><span>To fix:</span>' + bad.map(w => '<b>' + esc(w) + '</b>').join('') + '</div>' : '') +
+      '<div class="wr-seals">' + seen.map(w => '<span class="' + (bad.indexOf(w) < 0 ? 'got' : 'fix') + '">' + SEAL[bad.indexOf(w) < 0 ? 'got' : 'fix'] + esc(w) + '</span>').join('') + '</div>' +
       '<div class="wr-endr"><span class="drw">' + COIN + ' <b id="wrCoins">+' + predCoins + '</b></span>' +
       '<div class="rc-xp" id="rXp"><div class="r"><b class="lv">Level</b><span class="gain">+' + predXp + ' XP</span></div><div class="rc-bar"><i></i><b class="shn"></b></div></div></div>' +
       '<div class="wr-endb"><button class="btn cream" id="wrGl">My scrolls</button><button class="btn" id="wrAgain">Play again</button></div></div></div>';

@@ -615,7 +615,7 @@ html.calm #gameScreen .fbfinn,html.calm #gameScreen .tip{transition:none}
 .mx-port #gameScreen:not([hidden]){grid-template-rows:auto minmax(0,1fr) auto auto minmax(0,.15fr);grid-template-areas:"hud" "stage" "tip" "ammo" "."}
 .mx-port #gameScreen .stage{align-self:end;width:100%;max-height:var(--stmax,780px);height:100%}
 /* after the tries: the right answer turns green, the student taps it */
-#gameScreen .ammo .shell.show{background:#DDF3E4 !important;border-color:#2E9E5B !important;box-shadow:0 0 0 3px #2E9E5B,0 4px 0 var(--ol) !important}
+#gameScreen .ammo .shell.show{background:#DDF3EA !important;border-color:#48B99A !important;box-shadow:0 0 0 3px #48B99A,0 4px 0 var(--ol) !important}
 #gameScreen .ammo .shell.off[disabled]{background:#EFE7D2 !important;border-color:#B9AE95 !important;color:#8A8270 !important;opacity:.6 !important;transform:none}
 /* ===== 2.0 round-end card: one fixed size, nothing moves ===== */
 .modal .sheet.rcsheet{width:880px;max-width:calc(var(--app-vw,1180px) - 40px);height:560px;max-height:none;padding:0;overflow:hidden;text-align:left;border-radius:22px;box-shadow:0 8px 0 var(--ol)}
@@ -721,16 +721,16 @@ html.calm .vwater,html.calm .vamb{display:none}
 .vwords{order:1}
 .vstorm:active,.vwords:active{transform:translateY(3px);box-shadow:0 1px 0 #0A1726}
 .vstorm[hidden]{display:none}
-.vstorm .vs-ic{width:46px;height:32px;flex:none}
+.vstorm .vs-ic{width:40px;height:40px;flex:none}
 .vstorm .vs-ic svg{width:100%;height:100%;display:block}
 .vstorm .vs-t{display:flex;flex-direction:column;gap:4px;min-width:0}
 .vstorm .vs-t b{font-size:12px;letter-spacing:.08em;white-space:nowrap}
 .vstorm .vs-bar{display:block;width:96px;height:10px;border-radius:6px;background:#D9CBA8;border:2px solid #0A1726;overflow:hidden}
-.vstorm .vs-bar i{display:block;height:100%;background:linear-gradient(90deg,#8EC5FF,#4FB6E8)}
+.vstorm .vs-bar i{display:block;height:100%;background:#8870C8}
 .vstorm .vs-pc{font:700 18px/1 Fredoka,Nunito,sans-serif}
 .vstorm em{font-style:normal;font-size:13px;color:#4A5A70;white-space:nowrap;display:flex;align-items:center;gap:4px}
 .vstorm em svg{width:14px;height:14px}
-.vstorm.open{background:#3A4A63;color:#F6EBD0}
+.vstorm.open{background:#4B3A75;color:#F6EBD0}
 .vstorm.open em{color:#BFD3EA}
 .vstorm.ready{background:#F4B63F;color:#0A1726;animation:vsPulse 1.6s ease-in-out infinite}
 .vstorm.ready em{color:#0A1726;font-size:17px;font-weight:700;letter-spacing:.06em}
@@ -741,7 +741,7 @@ html.calm .vstorm.ready{animation:none}
 .vwords b{font-size:13px;letter-spacing:.08em}
 html.mx-phone .vpills{top:8px;right:8px;gap:6px}
 html.mx-phone .vstorm{padding:4px 10px 4px 6px;gap:6px}
-html.mx-phone .vstorm .vs-ic{width:38px;height:27px}
+html.mx-phone .vstorm .vs-ic{width:34px;height:34px}
 html.mx-phone .vstorm .vs-bar{width:70px}
 html.mx-phone .vwords{padding:4px 7px}
 html.mx-phone .vwords b{display:none}
@@ -753,16 +753,17 @@ html.mx-phone .vwords b{display:none}
 .stormcard h2{font:700 30px/1.1 'Cinzel',Fredoka,serif;margin:4px 0 8px;letter-spacing:.04em}
 .stormcard .sm-big{margin:0;font:700 40px/1 Fredoka,sans-serif}
 .stormcard .sm-bar{height:18px;border-radius:10px;border:3px solid #0A1726;background:#E6D9B8;overflow:hidden;margin:8px 0 10px}
-.stormcard .sm-bar i{display:block;height:100%;background:linear-gradient(90deg,#8EC5FF,#4FB6E8)}
+.stormcard .sm-bar i{display:block;height:100%;background:#8870C8}
 .stormcard .sm-say{font:600 17px/1.35 Nunito,sans-serif;margin:6px 0 10px}
 .stormcard .sm-s{font-size:14px;color:#4A5A70}
 .stormcard .sm-row{display:grid;grid-template-columns:minmax(0,1fr) 90px auto;align-items:center;gap:10px;text-align:left;font:600 15px/1.2 Nunito,sans-serif;margin:6px 0}
 .stormcard .sm-b{height:10px;border-radius:6px;border:2px solid #0A1726;background:#E6D9B8;overflow:hidden}
-.stormcard .sm-b i{display:block;height:100%;background:#4FB6E8}
+.stormcard .sm-b i{display:block;height:100%;background:#8870C8}
 .sm-chips,.sm-res{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
 .sm-chip{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:12px;background:#0F2438;color:#F6EBD0;border:2px solid #0A1726;font:600 15px/1.1 Fredoka,sans-serif}
-.sm-chip.ok{background:#1E9E6A}
-.sm-chip.no{background:#B23A52}
+.sm-chip.ok{background:#48B99A;color:#0A1726}
+.sm-chip .sm-ck{font-style:normal;display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#FFF4DC;color:#1E7A5A;border:2px solid #0A1726;font-size:12px;font-weight:900}
+.sm-chip.no{background:#E98270;color:#0A1726}
 .sm-chip b{font-weight:700}
 .stormcard .sm-lock{display:flex;align-items:center;justify-content:center;gap:6px;font:600 16px/1.2 Nunito,sans-serif;background:#F1E3BF;border:2px dashed #8A7A55;border-radius:12px;padding:10px;margin:10px 0}
 .stormcard .sm-lock svg{width:18px;height:18px}
@@ -780,6 +781,16 @@ html.mx-phone .vwords b{display:none}
 html.mx-phone .spotw .spl{font-size:16px;padding:5px 8px}
 #gameScreen.storm .boss .bname{background:#4B3A75}
 #gameScreen.daily.storm .pbar::before{content:'KRAKEN';background:#B39BE6}
+
+.rc.storm .kr-end{flex:none;width:130px;height:88px;margin:0 auto 8px}
+.rc.storm .kr-end svg{width:100%;height:100%}
+.spotw .spl{border-left:6px solid #2E86AB}
+.spotw .spl.bad{border-color:#E98270;background:#FDE8E3;flex-wrap:wrap}
+.spotw .spl.bad > b{background:#E98270;color:#0A1726}
+.spotw .spl .spfix{flex-basis:100%;font-style:normal;font-size:15px;color:#1E7A5A;padding-left:38px}
+.spotw .spl .spfix::before{content:'✓ ';font-weight:900}
+html:not(.mx-phone) .spotq{zoom:1.15}
+html.mx-phone .vstorm .vs-t b{font-size:max(13px, var(--fs-min,11px))}
 </style>
 </head>
 <body class="tabs">
@@ -2982,7 +2993,7 @@ html.mx-phone .spotw .spl{font-size:16px;padding:5px 8px}
       stormPill();
     }, () => { stormAt = 0; });
   }
-  const stormIcon = sleep => '<svg viewBox="0 0 250 170" aria-hidden="true">' + krakenInner(sleep) + '</svg>';
+  const stormIcon = st => '<svg viewBox="0 0 250 170" aria-hidden="true">' + krakenInner(st) + '</svg>';
   function pillBox() {                                        // top-right corner of the map: Words + Class Storm
     const sea = $('#vSea'); if (!sea) return null;
     let c = $('#vPills'); if (!c) { c = document.createElement('div'); c.className = 'vpills'; c.id = 'vPills'; sea.appendChild(c); }
@@ -3001,7 +3012,7 @@ html.mx-phone .spotw .spl{font-size:16px;padding:5px 8px}
     b.hidden = false;
     b.className = 'vstorm' + (I.open ? ' open' : '') + (ready ? ' ready' : '');
     b.setAttribute('aria-label', 'The Kraken ' + I.pct + '%');
-    b.innerHTML = '<span class="vs-ic">' + stormIcon(!I.open) + '</span><span class="vs-t"><b>THE KRAKEN</b>' +
+    b.innerHTML = '<span class="vs-ic">' + krakenMark(!I.open) + '</span><span class="vs-t"><b>THE KRAKEN</b>' +
       (ready ? '<em>FIGHT!</em>' : I.open ? '<em class="lk">' + ICON.lock + ' ' + I.cleared + ' / ' + I.needIslands + ' islands</em>'
         : '<span class="vs-bar"><i style="width:' + Math.max(4, I.pct) + '%"></i></span>') +
       '</span>' + (I.open ? '' : '<span class="vs-pc">' + I.pct + '%</span>');
@@ -3021,7 +3032,7 @@ html.mx-phone .spotw .spl{font-size:16px;padding:5px 8px}
       '<p class="sm-say sm-s">' + (I.concepts.length * 2) + ' questions · no steps · find the wrong line</p>' +
       (I.canFight ? '' : '<p class="sm-lock">' + ICON.lock + ' Clear <b>' + I.needIslands + '</b> islands first · you: <b>' + I.cleared + '</b></p>') +
       '<p class="sm-rew">' + (I.firstReward ? 'First win' : 'Again') + ': <b>' + rew + '</b>' + (I.best ? ' · Best ' + I.best.f + '/' + I.best.q : '') + '</p>';
-    modal('<div class="stormcard' + (I.open ? ' open' : '') + '"><div class="sm-art">' + stormIcon(!I.open) + '</div><h2>The Kraken</h2>' + body +
+    modal('<div class="stormcard' + (I.open ? ' open' : '') + '"><div class="sm-art">' + stormIcon(I.open ? 'awake' : 'sleep') + '</div><h2>The Kraken</h2>' + body +
       '<div class="sm-btns"><button class="tbtn alt" id="smClose">Close</button>' + (I.open && I.canFight ? '<button class="tbtn" id="smGo">Fight! ›</button>' : '') + '</div></div>',
     sh => {
       $('#smClose', sh).addEventListener('click', closeModal);
@@ -3068,7 +3079,7 @@ html.mx-phone .spotw .spl{font-size:16px;padding:5px 8px}
     const shown = lines.map((l, i) => i === c.i ? bad : l);
     const work = '<div class="spotw">' + shown.map((l, i) => '<div class="spl"><b>' + (i + 1) + '</b><span>' + l + '</span></div>').join('') + '</div>';
     const fix = '<div class="exl sml"><b>Line ' + (c.i + 1) + '</b> <span class="ar">→</span> ' + lines[c.i] + '</div>';
-    const st = { tip: 'Which line is wrong?', layout: 'four', ans: 'R', stamp: true, target: '.spotw',
+    const st = { tip: 'Which line is wrong?', layout: 'four', ans: 'R', target: '.spotw', right: () => { const l = $$('.spotw .spl')[c.i]; if (l) { l.classList.add('bad'); l.insertAdjacentHTML('beforeend', '<em class="spfix">' + lines[c.i] + '</em>'); } },
       opts: fourOpts(shown.map((_, i) => ['<span class="word">Line ' + (i + 1) + '</span>', i === c.i ? 'R' : 'W' + i])).sort((a, b) => a.html < b.html ? -1 : 1).map((o, k) => Object.assign(o, { key: LETTERS[k] })),
       explain: fix, hint: chips([chip('check each line'), chip('one line has a mistake')]) };
     return Object.assign({}, q, { board: '<div class="spotq">' + q.board + '</div>' + work, steps: [st], explain: () => st.explain, hint: () => st.hint, __spot: true });
@@ -3093,9 +3104,9 @@ html.mx-phone .spotw .spl{font-size:16px;padding:5px 8px}
     const body = { sea: SEA_ID, concepts: D.items.map(x => x[0]), first: f, n, sec, id: newId(), wrongs: G.wrongs || [], by };
     G.roundId = body.id;
     const win = f >= Math.ceil(n * 0.6);
-    const res = by.map(b => '<span class="sm-chip ' + (b[1] === b[2] ? 'ok' : 'no') + '">' + LEVELS[b[0]].name + ' <b>' + b[1] + '/' + b[2] + '</b></span>').join('');
+    const res = by.map(b => '<span class="sm-chip ' + (b[1] === b[2] ? 'ok' : 'no') + '">' + (b[1] === b[2] ? '<i class="sm-ck">✓</i>' : '') + LEVELS[b[0]].name + ' <b>' + b[1] + '/' + b[2] + '</b></span>').join('');
     modal('<div class="rc daily storm' + (f === n ? ' gold' : '') + '">' +
-      '<div class="rc-l"><h2>' + (win ? 'Kraken defeated!' : 'Kraken still here!').split(' ').map(w => '<span class="w">' + w + '</span>').join(' ') + '</h2>' +
+      '<div class="rc-l"><div class="kr-end">' + stormIcon(win ? 'down' : 'awake') + '</div><h2>' + (win ? 'KRAKEN DEFEATED!' : 'Kraken still here!').split(' ').map(w => '<span class="w">' + w + '</span>').join(' ') + '</h2>' +
         (FINN ? '<div class="rstage" id="rStage"><i class="rglow"></i>' + RAYS + '<div class="rf">' + gator(win ? 'happy' : 'look') + '</div></div>' : '<div class="rstage"></div>') +
         '<div class="dscore"><b>' + f + '</b><span>/ ' + n + '</span></div>' +
         '<p class="rc-sub">right the first time</p>' +
@@ -3152,7 +3163,7 @@ html.mx-phone .spotw .spl{font-size:16px;padding:5px 8px}
     const b = $('#boss');
     $('#stage').classList.add('bossStage');
     b.hidden = false; b.className = 'boss';
-    b.innerHTML = '<div class="bname">THE KRAKEN</div><svg class="storm kraken" viewBox="0 0 250 170" aria-hidden="true">' + krakenInner(false) + '</svg><div class="sunwin">' + sunSVG() + '<b>KRAKEN DEFEATED!</b></div>' +
+    b.innerHTML = '<div class="bname">THE KRAKEN</div><svg class="storm kraken" viewBox="0 0 250 170" aria-hidden="true">' + krakenInner('awake') + '</svg><div class="sunwin">' + sunSVG() + '<b>KRAKEN DEFEATED!</b></div>' +
       '<div class="hpseg">' + G.qs.map(() => '<i></i>').join('') + '</div>';
   })(renderBoss);
   /* ===== Boss looks (Dec 2026, until the ChatGPT pictures come): the old end-of-sea Boss is the Temple Guardian (a stone statue),
@@ -3177,28 +3188,39 @@ html.mx-phone .spotw .spl{font-size:16px;padding:5px 8px}
       '<circle cx="66" cy="140" r="24" fill="#F4B63F" stroke="' + O + '" stroke-width="4"/><circle cx="66" cy="140" r="13" fill="#C98F1C" stroke="' + O + '" stroke-width="3"/><path d="M60,140 h12 M66,134 v12" stroke="' + O + '" stroke-width="3"/>' +
       '</g></g>';
   }
-  function krakenInner(sleep) {
-    const O = '#0A1726', B = '#8A6CC9', L = '#B39BE6';
+  /* The Kraken: purple + teal, big yellow eyes. state: 'sleep' | 'awake' | 'down' */
+  function krakenInner(state) {
+    if (state === true) state = 'sleep'; else if (!state) state = 'awake';
+    const O = '#0A1726', B = '#8870C8', L = '#B3A1E6', T = '#3FB6B0', Y = '#F5B82E', down = state === 'down', sleep = state === 'sleep';
     const ten = d => '<path d="' + d + '" stroke="' + O + '" stroke-width="19" fill="none" stroke-linecap="round"/><path d="' + d + '" stroke="' + B + '" stroke-width="12" fill="none" stroke-linecap="round"/>';
+    const lift = sleep ? 26 : down ? 30 : 0;                    // asleep / beaten: mostly under the water
     return '<g class="rain">' + [40, 210].map((x, i) => '<circle cx="' + x + '" cy="' + (130 - i * 10) + '" r="5" fill="none" stroke="#8EC5FF" stroke-width="2.5"/>').join('') + '</g>' +
       '<g class="bolts"><circle class="b1" cx="58" cy="40" r="6" fill="none" stroke="#8EC5FF" stroke-width="3"/><circle class="b2" cx="196" cy="34" r="5" fill="none" stroke="#8EC5FF" stroke-width="3"/></g>' +
-      '<g class="sb">' +
-      ten('M84,140 C46,124 34,92 56,70 C68,60 80,74 68,84') + ten('M166,140 C204,124 216,92 194,70 C182,60 170,74 182,84') +
-      ten('M100,150 C88,126 74,116 62,124') + ten('M150,150 C162,126 176,116 188,124') +
-      '<circle cx="50" cy="96" r="3.5" fill="' + L + '"/><circle cx="200" cy="96" r="3.5" fill="' + L + '"/>' +
+      '<g class="sb"><g transform="translate(0,' + lift + ')">' +
+      (down ? ten('M84,140 C60,140 50,128 56,118') + ten('M166,140 C190,140 200,128 194,118')
+        : ten('M84,140 C46,124 34,92 56,70 C68,60 80,74 68,84') + ten('M166,140 C204,124 216,92 194,70 C182,60 170,74 182,84') +
+          ten('M100,150 C88,126 74,116 62,124') + ten('M150,150 C162,126 176,116 188,124') +
+          '<circle cx="50" cy="96" r="3.5" fill="' + T + '"/><circle cx="200" cy="96" r="3.5" fill="' + T + '"/>') +
       '<path d="M82,146 C80,72 102,40 125,40 C148,40 170,72 168,146 Z" fill="#06111C" transform="translate(6,5)"/>' +
       '<path d="M82,146 C80,72 102,40 125,40 C148,40 170,72 168,146 Z" fill="' + B + '" stroke="' + O + '" stroke-width="4" stroke-linejoin="round"/>' +
-      '<circle cx="106" cy="62" r="7" fill="' + L + '"/><circle cx="146" cy="58" r="5" fill="' + L + '"/><circle cx="126" cy="50" r="4" fill="' + L + '"/>' +
+      '<circle cx="104" cy="62" r="7" fill="' + T + '" stroke="' + O + '" stroke-width="2"/><circle cx="148" cy="58" r="5" fill="' + T + '" stroke="' + O + '" stroke-width="2"/><circle cx="126" cy="50" r="4" fill="' + L + '"/>' +
       '<g class="face">' + (sleep
         ? '<path d="M98,100 q10,8 20,0 M132,100 q10,8 20,0" stroke="' + O + '" stroke-width="4" fill="none" stroke-linecap="round"/><text x="176" y="58" font-family="Fredoka,sans-serif" font-weight="700" font-size="20" fill="#F6EBD0" stroke="' + O + '" stroke-width="1">z</text><text x="190" y="40" font-family="Fredoka,sans-serif" font-weight="700" font-size="15" fill="#F6EBD0">z</text>'
+        : down ? '<path d="M100,94 l14,14 M114,94 l-14,14 M136,94 l14,14 M150,94 l-14,14" stroke="' + O + '" stroke-width="4.5" stroke-linecap="round"/>'
         : '<path class="brow" d="M94,80 l24,8" stroke="' + O + '" stroke-width="7" stroke-linecap="round"/><path class="brow" d="M156,80 l-24,8" stroke="' + O + '" stroke-width="7" stroke-linecap="round"/>' +
-          '<ellipse cx="108" cy="102" rx="12" ry="14" fill="#FFF8E7" stroke="' + O + '" stroke-width="3.5"/><ellipse cx="142" cy="102" rx="12" ry="14" fill="#FFF8E7" stroke="' + O + '" stroke-width="3.5"/>' +
-          '<circle class="pup" cx="110" cy="105" r="6" fill="' + O + '"/><circle class="pup" cx="140" cy="105" r="6" fill="' + O + '"/>' +
+          '<ellipse cx="108" cy="102" rx="12" ry="14" fill="' + Y + '" stroke="' + O + '" stroke-width="3.5"/><ellipse cx="142" cy="102" rx="12" ry="14" fill="' + Y + '" stroke="' + O + '" stroke-width="3.5"/>' +
+          '<ellipse class="pup" cx="110" cy="105" rx="3.5" ry="7" fill="' + O + '"/><ellipse class="pup" cx="140" cy="105" rx="3.5" ry="7" fill="' + O + '"/>' +
           '<path class="sweat" d="M168,78 q-8,12 0,16 q8,-4 0,-16z" fill="#8EC5FF" stroke="' + O + '" stroke-width="2.5"/>') +
-      '<path d="M116,126 q9,8 18,0" stroke="' + O + '" stroke-width="4" fill="none" stroke-linecap="round"/></g>' +
-      '</g>' +
-      '<path d="M0,150 q20,-8 40,0 t40,0 t40,0 t40,0 t40,0 t40,0 t40,0 V170 H0 Z" fill="#2C6FB7" stroke="' + O + '" stroke-width="3"/>';
+      '<path d="M116,126 q9,' + (down ? '-6' : '8') + ' 18,0" stroke="' + O + '" stroke-width="4" fill="none" stroke-linecap="round"/></g>' +
+      '</g></g>' +
+      (down ? '<path d="M80,154 a45,9 0 1,0 90,0 a32,6 0 1,0 -64,0 a18,3.5 0 1,0 36,0" fill="none" stroke="#BDE6FF" stroke-width="3" stroke-linecap="round"/>' : '') +
+      '<path d="M0,150 q20,-8 40,0 t40,0 t40,0 t40,0 t40,0 t40,0 t40,0 V170 H0 Z" fill="#2E86AB" stroke="' + O + '" stroke-width="3"/>';
   }
+  /* map button: one tentacle, one yellow eye, a wave (reads at 40px) */
+  const krakenMark = sleep => '<svg viewBox="0 0 48 48" aria-hidden="true">' +
+    '<path d="M14,38 C6,30 8,18 18,14 C26,11 30,18 25,22" stroke="#0A1726" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M14,38 C6,30 8,18 18,14 C26,11 30,18 25,22" stroke="#8870C8" stroke-width="5" fill="none" stroke-linecap="round"/>' +
+    '<circle cx="34" cy="28" r="9" fill="' + (sleep ? '#8870C8' : '#F5B82E') + '" stroke="#0A1726" stroke-width="3"/>' + (sleep ? '<path d="M29,29 q5,4 10,0" stroke="#0A1726" stroke-width="2.6" fill="none" stroke-linecap="round"/>' : '<ellipse cx="35" cy="29" rx="2.2" ry="4.4" fill="#0A1726"/>') +
+    '<path d="M2,40 q6,-5 11,0 t11,0 t11,0 t11,0 V48 H2 Z" fill="#2E86AB" stroke="#0A1726" stroke-width="2.6" stroke-linejoin="round"/></svg>';
   stormInner = guardianInner;                                   // the old end-of-sea Boss: map, Learn page and fight
   /*STORM-END*/
   boot();
