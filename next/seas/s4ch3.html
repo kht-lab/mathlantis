@@ -712,6 +712,75 @@ html.calm .vwater,html.calm .vamb{display:none}
 .rc.daily .rc-isl{flex:none;margin:6px 0 0;font-weight:800;font-size:14px;color:#8FA8C0}
 #gameScreen.daily .pbar::before{content:'DAILY';flex:none;align-self:center;margin-right:4px;padding:2px 8px;border-radius:999px;background:#F4B63F;color:#0A1726;border:2px solid #0A1726;font:900 12px/1.2 "Nunito",sans-serif;letter-spacing:.06em}
 </style>
+<style id="stormcss">
+/* ===== Class Storm + Words pills on the map (Dec 2026) ===== */
+.vpills{position:absolute;top:12px;right:14px;z-index:6;display:flex;flex-direction:row-reverse;align-items:flex-start;gap:8px;max-width:calc(100% - 28px)}
+.vstorm,.vwords{position:relative;display:flex;align-items:center;gap:8px;min-height:var(--tap,48px);padding:6px 12px 6px 8px;border-radius:16px;
+  background:#F6EBD0;color:#0A1726;border:3px solid #0A1726;box-shadow:0 4px 0 #0A1726;font:600 14px/1.1 Fredoka,Nunito,sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.vstorm{min-width:0;order:0}
+.vwords{order:1}
+.vstorm:active,.vwords:active{transform:translateY(3px);box-shadow:0 1px 0 #0A1726}
+.vstorm[hidden]{display:none}
+.vstorm .vs-ic{width:46px;height:32px;flex:none}
+.vstorm .vs-ic svg{width:100%;height:100%;display:block}
+.vstorm .vs-t{display:flex;flex-direction:column;gap:4px;min-width:0}
+.vstorm .vs-t b{font-size:12px;letter-spacing:.08em;white-space:nowrap}
+.vstorm .vs-bar{display:block;width:96px;height:10px;border-radius:6px;background:#D9CBA8;border:2px solid #0A1726;overflow:hidden}
+.vstorm .vs-bar i{display:block;height:100%;background:linear-gradient(90deg,#8EC5FF,#4FB6E8)}
+.vstorm .vs-pc{font:700 18px/1 Fredoka,Nunito,sans-serif}
+.vstorm em{font-style:normal;font-size:13px;color:#4A5A70;white-space:nowrap;display:flex;align-items:center;gap:4px}
+.vstorm em svg{width:14px;height:14px}
+.vstorm.open{background:#3A4A63;color:#F6EBD0}
+.vstorm.open em{color:#BFD3EA}
+.vstorm.ready{background:#F4B63F;color:#0A1726;animation:vsPulse 1.6s ease-in-out infinite}
+.vstorm.ready em{color:#0A1726;font-size:17px;font-weight:700;letter-spacing:.06em}
+@keyframes vsPulse{50%{box-shadow:0 4px 0 #0A1726,0 0 0 6px rgba(244,182,63,.35)}}
+html.calm .vstorm.ready{animation:none}
+@media (prefers-reduced-motion:reduce){.vstorm.ready{animation:none}}
+.vwords .vw-ic{display:grid;place-items:center;width:30px;height:30px;border-radius:9px;background:#0F2438;color:#F4B63F;font:700 15px/1 'Noto Serif',serif}
+.vwords b{font-size:13px;letter-spacing:.08em}
+html.mx-phone .vpills{top:8px;right:8px;gap:6px}
+html.mx-phone .vstorm{padding:4px 10px 4px 6px;gap:6px}
+html.mx-phone .vstorm .vs-ic{width:38px;height:27px}
+html.mx-phone .vstorm .vs-bar{width:70px}
+html.mx-phone .vwords{padding:4px 7px}
+html.mx-phone .vwords b{display:none}
+
+/* storm card (modal) */
+.stormcard{text-align:center;padding:6px 6px 2px;color:#0A1726;max-width:460px;margin:0 auto}
+.stormcard .sm-art{width:150px;height:102px;margin:0 auto -4px}
+.stormcard .sm-art svg{width:100%;height:100%}
+.stormcard h2{font:700 30px/1.1 'Cinzel',Fredoka,serif;margin:4px 0 8px;letter-spacing:.04em}
+.stormcard .sm-big{margin:0;font:700 40px/1 Fredoka,sans-serif}
+.stormcard .sm-bar{height:18px;border-radius:10px;border:3px solid #0A1726;background:#E6D9B8;overflow:hidden;margin:8px 0 10px}
+.stormcard .sm-bar i{display:block;height:100%;background:linear-gradient(90deg,#8EC5FF,#4FB6E8)}
+.stormcard .sm-say{font:600 17px/1.35 Nunito,sans-serif;margin:6px 0 10px}
+.stormcard .sm-s{font-size:14px;color:#4A5A70}
+.stormcard .sm-row{display:grid;grid-template-columns:minmax(0,1fr) 90px auto;align-items:center;gap:10px;text-align:left;font:600 15px/1.2 Nunito,sans-serif;margin:6px 0}
+.stormcard .sm-b{height:10px;border-radius:6px;border:2px solid #0A1726;background:#E6D9B8;overflow:hidden}
+.stormcard .sm-b i{display:block;height:100%;background:#4FB6E8}
+.sm-chips,.sm-res{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.sm-chip{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:12px;background:#0F2438;color:#F6EBD0;border:2px solid #0A1726;font:600 15px/1.1 Fredoka,sans-serif}
+.sm-chip.ok{background:#1E9E6A}
+.sm-chip.no{background:#B23A52}
+.sm-chip b{font-weight:700}
+.stormcard .sm-lock{display:flex;align-items:center;justify-content:center;gap:6px;font:600 16px/1.2 Nunito,sans-serif;background:#F1E3BF;border:2px dashed #8A7A55;border-radius:12px;padding:10px;margin:10px 0}
+.stormcard .sm-lock svg{width:18px;height:18px}
+.stormcard .sm-rew{font:600 14px/1.3 Nunito,sans-serif;color:#4A5A70;margin:8px 0 4px}
+.stormcard .sm-btns{display:flex;gap:10px;justify-content:center;margin-top:12px}
+.stormcard .sm-btns .tbtn{min-width:120px}
+.rc.storm .sm-res{margin:6px 0 2px}
+
+/* "Which line is wrong?" */
+.spotq .expr:has(.slot),.spotq #work,.spotq .work{display:none}
+.spotw{display:flex;flex-direction:column;gap:6px;margin:8px auto 2px;max-width:460px;text-align:left}
+.spotw .spl{display:flex;align-items:center;gap:10px;padding:6px 10px;border-radius:10px;background:#fff;border:2px solid #0A1726;font:600 18px/1.3 'Noto Serif',serif}
+.spotw .spl > b{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#0F2438;color:#F4B63F;font:700 15px/1 Fredoka,sans-serif}
+.spotw .spt{font:600 14px/1.2 Nunito,sans-serif;color:#4A5A70}
+html.mx-phone .spotw .spl{font-size:16px;padding:5px 8px}
+#gameScreen.storm .boss .bname{background:#3A4A63}
+#gameScreen.daily.storm .pbar::before{content:'STORM';background:#8EC5FF}
+</style>
 </head>
 <body class="tabs">
 <div class="app" id="app">
@@ -2519,7 +2588,7 @@ html.calm .vwater,html.calm .vamb{display:none}
   function startLevel(i) {
     G.level = i;
     if (!S.seen[i] && !G.daily) { openLearn(i, true); return; }
-    G.wrongs = []; G.qs = G.daily ? dailyQs() : makeRound(i); G.base = G.qs.length; G.qi = 0; G.combo = 0; G.first = 0; G.coins = 0; G.best = 0; G.res = []; G.start = Date.now(); const hcb = $('#hCoin b'); if (hcb) hcb.textContent = '+0';
+    G.wrongs = []; G.qs = G.daily ? (G.daily.storm ? stormQs() : dailyQs()) : makeRound(i); G.base = G.qs.length; G.qi = 0; G.combo = 0; G.first = 0; G.coins = 0; G.best = 0; G.res = []; G.start = Date.now(); const hcb = $('#hCoin b'); if (hcb) hcb.textContent = '+0';
     $('#gameScreen').dataset.lv = i; G.hp = G.qs.length; $('#boss').classList.remove('down', 'hit'); renderBoss();
     show('gameScreen'); showQ();
   }
@@ -2694,7 +2763,7 @@ html.calm .vwater,html.calm .vamb{display:none}
       setGator(''); await sleep(30);
       $('#gGator .gator').classList.add('chomp'); SFX.right(); setTimeout(SFX.chomp, 120);
       const wl = $('#work .wl:last-child'); if (wl) wl.classList.add('ok');
-      if (isBoss(G.level) && !G.q.review && !G.daily) zapBoss();
+      if ((isBoss(G.level) || stormOn()) && !G.q.review && (!G.daily || stormOn())) zapBoss();
       
       if (!G.mistake) {
         if (!G.q.review) G.first++; G.combo++; G.best = Math.max(G.best, G.combo); G.res[G.qi] = 'r';
@@ -2765,7 +2834,7 @@ html.calm .vwater,html.calm .vamb{display:none}
     finishRound();
   }
   function finishRound() {
-    if (G.daily) { dailyDone(); return; }
+    if (G.daily) { if (G.daily.storm) stormDone(); else dailyDone(); return; }
     G.locked = true;
     const lv = G.level, n = G.base, miss = n - G.first, ok3 = Math.max(1, Math.floor(n * 0.1)), ok2 = Math.ceil(n * 0.3);
     const stars = miss <= ok3 ? 3 : miss <= ok2 ? 2 : 1, old = S.stars[lv];
@@ -2824,7 +2893,7 @@ html.calm .vwater,html.calm .vamb{display:none}
     w.textContent = parts.join(' · ');
     w.classList.add('got');
   }
-  function goMap() { if (G.daily) { G.daily = null; $('#gameScreen').classList.remove('daily'); } clearTimeout(G.timer); G.locked = true; lclear(); renderMap(); show('mapScreen'); requestAnimationFrame(scrollToCurrent); }
+  function goMap() { if (G.daily) { G.daily = null; $('#gameScreen').classList.remove('daily', 'storm'); } clearTimeout(G.timer); G.locked = true; lclear(); renderMap(); show('mapScreen'); requestAnimationFrame(scrollToCurrent); }
 
   function openLearn(lv, thenPlay) { L.lv = lv; L.i = 0; L.play = thenPlay; show('learnScreen'); renderSlide(); }
   function renderSlide() {
@@ -2899,6 +2968,194 @@ html.calm .vwater,html.calm .vamb{display:none}
       }
     });
   }
+  /*STORM-BEGIN*/
+  /* ===== Class Storm (Dec 2026): a whole-level Boss. Opens when the class has made enough mistakes in this sea;
+     asks the concepts most students have not fixed yet, as whole questions (no steps) and "which line is wrong?" ===== */
+  let STORMI = null, stormAt = 0;
+  try { STORMI = JSON.parse(localStorage.getItem('mx-storm:' + SEA_ID) || 'null'); } catch (e) { }
+  function stormLoad(force) {
+    if (!P.api || (!force && Date.now() - stormAt < 60000)) return;
+    stormAt = Date.now();
+    call('getStorm', SEA_ID).then(r => {
+      if (!r || r.sea !== SEA_ID) return;
+      STORMI = r; try { localStorage.setItem('mx-storm:' + SEA_ID, JSON.stringify(r)); } catch (e) { }
+      stormPill();
+    }, () => { stormAt = 0; });
+  }
+  const stormIcon = () => '<svg viewBox="0 0 250 170" aria-hidden="true">' + stormInner() + '</svg>';
+  function pillBox() {                                        // top-right corner of the map: Words + Class Storm
+    const sea = $('#vSea'); if (!sea) return null;
+    let c = $('#vPills'); if (!c) { c = document.createElement('div'); c.className = 'vpills'; c.id = 'vPills'; sea.appendChild(c); }
+    return c;
+  }
+  function stormPill() {
+    const sea = pillBox(); if (!sea) return;
+    let b = $('#vStorm');
+    if (!P.api || !STORMI) { if (b) b.hidden = true; return; }
+    if (!b) {
+      b = document.createElement('button'); b.className = 'vstorm'; b.id = 'vStorm'; b.type = 'button';
+      b.addEventListener('click', stormModal);
+      sea.appendChild(b);
+    }
+    const I = STORMI, ready = I.open && I.canFight;
+    b.hidden = false;
+    b.className = 'vstorm' + (I.open ? ' open' : '') + (ready ? ' ready' : '');
+    b.setAttribute('aria-label', 'Class Storm ' + I.pct + '%');
+    b.innerHTML = '<span class="vs-ic">' + stormIcon() + '</span><span class="vs-t"><b>CLASS STORM</b>' +
+      (ready ? '<em>FIGHT!</em>' : I.open ? '<em class="lk">' + ICON.lock + ' ' + I.cleared + ' / ' + I.needIslands + ' islands</em>'
+        : '<span class="vs-bar"><i style="width:' + Math.max(4, I.pct) + '%"></i></span>') +
+      '</span>' + (I.open ? '' : '<span class="vs-pc">' + I.pct + '%</span>');
+  }
+  function stormModal() {
+    const I = STORMI; if (!I) return;
+    const row = (lbl, a, b) => '<div class="sm-row"><span>' + lbl + '</span><span class="sm-b"><i style="width:' + Math.min(100, Math.round(a / Math.max(1, b) * 100)) + '%"></i></span><b>' + Math.min(a, b) + ' / ' + b + '</b></div>';
+    const chipsH = (I.names || []).map(n => '<span class="sm-chip">' + n + '</span>').join('');
+    const rew = I.firstReward ? '+' + I.reward.xp + ' XP · +' + I.reward.coins + ' coins' : '+' + I.reward.xpAgain + ' XP';
+    let body;
+    if (!I.open) body =
+      '<p class="sm-big"><b>' + I.pct + '%</b></p><div class="sm-bar"><i style="width:' + Math.max(3, I.pct) + '%"></i></div>' +
+      '<p class="sm-say">Your class wakes the Storm.<br>Keep playing!</p>' +
+      row('Wrong answers found', I.wrongs, I.need) + row('Classmates playing', I.players, I.half);
+    else body =
+      '<p class="sm-say">The Storm asks what <b>your class</b> finds hard:</p><div class="sm-chips">' + chipsH + '</div>' +
+      '<p class="sm-say sm-s">' + (I.concepts.length * 2) + ' questions · no steps · find the wrong line</p>' +
+      (I.canFight ? '' : '<p class="sm-lock">' + ICON.lock + ' Clear <b>' + I.needIslands + '</b> islands first · you: <b>' + I.cleared + '</b></p>') +
+      '<p class="sm-rew">' + (I.firstReward ? 'First win' : 'Again') + ': <b>' + rew + '</b>' + (I.best ? ' · Best ' + I.best.f + '/' + I.best.q : '') + '</p>';
+    modal('<div class="stormcard' + (I.open ? ' open' : '') + '"><div class="sm-art">' + stormIcon() + '</div><h2>Class Storm</h2>' + body +
+      '<div class="sm-btns"><button class="tbtn alt" id="smClose">Close</button>' + (I.open && I.canFight ? '<button class="tbtn" id="smGo">Fight! ›</button>' : '') + '</div></div>',
+    sh => {
+      $('#smClose', sh).addEventListener('click', closeModal);
+      const go = $('#smGo', sh); if (go) go.addEventListener('click', () => { closeModal(); startStorm(); });
+    });
+  }
+  function startStorm() {
+    const I = STORMI; if (!I || !I.concepts || !I.concepts.length) return;
+    const items = I.concepts.filter(k => k >= 0 && k < LEVELS.length && !LEVELS[k].boss).map(k => [k, 2]);
+    if (!items.length) return;
+    G.daily = { storm: true, day: '', items, n: items.length * 2 };
+    $('#gameScreen').classList.add('daily', 'storm');
+    S.seen = S.seen || [];
+    startLevel(items[0][0]);
+  }
+  /* a whole question: only its last step, so the student decides how to start (help comes after a wrong answer) */
+  function stormFull(q) {
+    if (!q || !q.steps || !q.steps.length) return q;
+    const q2 = Object.assign({}, q), st = Object.assign({}, q.steps[q.steps.length - 1]);
+    q2.steps = [st];
+    q2.explain = si => q2.steps[si].explain || '';
+    q2.hint = si => (q2.steps[si].hint !== undefined ? q2.steps[si].hint : q2.steps[si].explain) || '';
+    q2.__full = true;
+    return q2;
+  }
+  const stormRight = s => { const o = (s.opts || []).find(x => x.o === s.ans); return o && o.html; };
+  const stormOkHtml = h => typeof h === 'string' && h && h.length < 160 && !/<svg|<img|<canvas/i.test(h);
+  const stormVal = s => typeof s.append === 'string' && s.append ? null : typeof s.fill === 'string' && s.fill ? s.fill : stormRight(s);
+  const stormLineOf = s => {
+    if (s.layout === 'tf' || !s.tip) return '';
+    if (typeof s.append === 'string' && s.append) return stormOkHtml(s.append) ? s.append : '';
+    const v = stormVal(s);
+    return stormOkHtml(v) ? '<span class="spt">' + s.tip.replace(/[?…]+$/, '') + ':</span> ' + v : '';
+  };
+  /* "Which line is wrong?": the right working of a question, with one line swapped for a wrong answer someone could pick */
+  function stormSpot(q) {
+    if (!q || !q.steps || q.steps.length < 2) return null;
+    const lines = q.steps.map(stormLineOf);
+    if (lines.some(l => !l)) return null;
+    const cand = q.steps.map((s, i) => ({ i, w: (s.opts || []).filter(o => o.o !== s.ans && stormOkHtml(o.html) && o.html !== (s.append || stormVal(s))) })).filter(c => c.w.length);
+    if (!cand.length) return null;
+    const c = pick(cand), w = pick(c.w), s = q.steps[c.i];
+    const bad = typeof s.append === 'string' && s.append ? w.html : '<span class="spt">' + s.tip.replace(/[?…]+$/, '') + ':</span> ' + w.html;
+    const shown = lines.map((l, i) => i === c.i ? bad : l);
+    const work = '<div class="spotw">' + shown.map((l, i) => '<div class="spl"><b>' + (i + 1) + '</b><span>' + l + '</span></div>').join('') + '</div>';
+    const fix = '<div class="exl sml"><b>Line ' + (c.i + 1) + '</b> <span class="ar">→</span> ' + lines[c.i] + '</div>';
+    const st = { tip: 'Which line is wrong?', layout: 'four', ans: 'R', stamp: true, target: '.spotw',
+      opts: fourOpts(shown.map((_, i) => ['<span class="word">Line ' + (i + 1) + '</span>', i === c.i ? 'R' : 'W' + i])).sort((a, b) => a.html < b.html ? -1 : 1).map((o, k) => Object.assign(o, { key: LETTERS[k] })),
+      explain: fix, hint: chips([chip('check each line'), chip('one line has a mistake')]) };
+    return Object.assign({}, q, { board: '<div class="spotq">' + q.board + '</div>' + work, steps: [st], explain: () => st.explain, hint: () => st.hint, __spot: true });
+  }
+  function stormQs() {
+    const out = [];
+    G.daily.items.forEach(it => {
+      const isl = it[0], r = makeRound(isl);
+      if (!r.length) return;
+      const hard = r.slice(Math.floor(r.length / 3));                   // from the harder part of the round
+      let spot = null;
+      for (const q of shuffle(r.slice())) { spot = stormSpot(q); if (spot) break; }
+      const h2 = shuffle(hard.slice()), a = stormFull(h2[0]), b = spot || stormFull(h2[1] || r[0]);
+      [a, b].forEach(q => { q.__isl = isl; out.push(q); });
+    });
+    return shuffle(out);
+  }
+  function stormDone() {
+    G.locked = true; clearTimeout(G.timer);
+    const D = G.daily, f = G.first, n = G.base, sec = Math.round((Date.now() - (G.start || Date.now())) / 1000), I = STORMI || {};
+    const by = D.items.map(it => { const k = it[0]; let ff = 0, qq = 0; G.qs.forEach((q, i) => { if (q.__isl === k && !q.review && i < n) { qq++; if (G.res[i] === 'r') ff++; } }); return [k, ff, qq]; });
+    const body = { sea: SEA_ID, concepts: D.items.map(x => x[0]), first: f, n, sec, id: newId(), wrongs: G.wrongs || [], by };
+    G.roundId = body.id;
+    const win = f >= Math.ceil(n * 0.6);
+    const res = by.map(b => '<span class="sm-chip ' + (b[1] === b[2] ? 'ok' : 'no') + '">' + LEVELS[b[0]].name + ' <b>' + b[1] + '/' + b[2] + '</b></span>').join('');
+    modal('<div class="rc daily storm' + (f === n ? ' gold' : '') + '">' +
+      '<div class="rc-l"><h2>' + (win ? 'Storm cleared!' : 'Storm still here!').split(' ').map(w => '<span class="w">' + w + '</span>').join(' ') + '</h2>' +
+        (FINN ? '<div class="rstage" id="rStage"><i class="rglow"></i>' + RAYS + '<div class="rf">' + gator(win ? 'happy' : 'look') + '</div></div>' : '<div class="rstage"></div>') +
+        '<div class="dscore"><b>' + f + '</b><span>/ ' + n + '</span></div>' +
+        '<p class="rc-sub">right the first time</p>' +
+      '</div>' +
+      '<div class="rc-r"><p class="rc-lbl">Rewards</p>' +
+        '<div class="rc-coins">' + RI.coin + '<div class="t"><p class="big"><b id="rCoins">' + (P.api ? '+ …' : '–') + '</b> coins</p><p class="award" id="rAward">' + (P.api ? 'Counting…' : 'Rewards come when you sign in') + '</p></div></div>' +
+        '<div class="rc-xp" id="rXp"><div class="r"><b class="lv">Level</b><span class="gain">' + (P.api ? '+ … XP' : '') + '</span></div><div class="rc-bar"><i></i><b class="shn"></b></div></div>' +
+        '<div class="rc-next sm-res">' + res + '</div>' +
+        '<div class="rc-btns"><button class="tbtn alt" id="rMap">Map</button><button class="tbtn" id="rHome">Home ›</button></div>' +
+      '</div></div>',
+    (sh, m) => {
+      m.dataset.sticky = '1'; sh.classList.add('rcsheet'); roundEndFx(sh, f === n ? 3 : win ? 2 : 1);
+      endFx($('#rStage', sh), win ? 3 : 1);
+      if (f === n) setTimeout(() => { confetti(); SFX.star(); }, 900);
+      $('#rHome', sh).addEventListener('click', dailyHome);
+      $('#rMap', sh).addEventListener('click', () => { closeModal(); goMap(); });
+    });
+    const show = (coins, text) => {
+      const c = $('#rCoins'), w = $('#rAward'); if (!c || !w) return;
+      w.textContent = text; w.classList.toggle('got', coins > 0);
+      if (c.dataset.v === String(coins)) return; c.dataset.v = coins;
+      if (coins && FX) FX.count(c, 0, coins, 900, k => '+' + k); else c.textContent = '+' + coins;
+    };
+    if (P.api && I.reward) {
+      if (I.firstReward) { show(I.reward.coins, 'First Storm win +' + I.reward.coins); if (MXS.previewXp) MXS.previewXp(I.reward.xp); }
+      else { show(0, 'Coins: first win only'); if (MXS.previewXp) MXS.previewXp(I.reward.xpAgain); }
+    }
+    call('saveStorm', body).then(r => {
+      if (r && r.state) { mergeState(r.state); save(); paintTop(); }
+      const a = r && r.award;
+      if (a && a.coins) show(a.coins + (a.levelCoins || 0), 'First Storm win +' + a.coins + (a.levelCoins ? ' · Level up +' + a.levelCoins : ''));
+      else if (a) show(a.levelCoins || 0, a.levelCoins ? 'Level up +' + a.levelCoins : 'Coins: first win only');
+      if (STORMI) { STORMI.tries = (STORMI.tries || 0) + 1; if (a && a.coins) STORMI.firstReward = false; if (!STORMI.best || f / n > STORMI.best.f / (STORMI.best.q || 1)) STORMI.best = { f, q: n }; }
+      stormLoad(true);
+    }, () => {
+      const w = $('#rAward'); if (w) w.textContent = 'No internet. Not saved.';
+      const g = $('#rXp .gain'); if (g) g.textContent = '';
+    });
+  }
+  /* Word Reef shortcut on the map (the word game lives in the app shell) */
+  function wordsPill() {
+    if (!MXS.openWords || !(MXS.hasWords && MXS.hasWords(SEA_ID)) || $('#vWords')) return;
+    const sea = pillBox(); if (!sea) return;
+    const b = document.createElement('button'); b.className = 'vwords'; b.id = 'vWords'; b.type = 'button'; b.setAttribute('aria-label', 'Words');
+    b.innerHTML = '<span class="vw-ic">Aa</span><b>WORDS</b>';
+    b.addEventListener('click', () => MXS.openWords(SEA_ID));
+    sea.appendChild(b);
+  }
+  renderMap = (orig => function () { const r = orig.apply(this, arguments); stormPill(); wordsPill(); stormLoad(); return r; })(renderMap);
+  const stormOn = () => !!(G.daily && G.daily.storm);
+  renderBoss = (orig => function () {
+    orig.apply(this, arguments);
+    if (!stormOn()) return;
+    const b = $('#boss');
+    $('#stage').classList.add('bossStage');
+    b.hidden = false; b.className = 'boss';
+    b.innerHTML = '<div class="bname">CLASS STORM</div>' + stormSVG() + '<div class="sunwin">' + sunSVG() + '<b>STORM CLEARED!</b></div>' +
+      '<div class="hpseg">' + G.qs.map(() => '<i></i>').join('') + '</div>';
+  })(renderBoss);
+  /*STORM-END*/
   boot();
   
   window.__G = { S, G, P, makeRound, LEVELS, choose, sync, qGet, curIsland, startLevel, renderMap, para, meter };

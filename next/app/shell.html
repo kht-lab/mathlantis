@@ -1309,6 +1309,171 @@ html.mx-phone .mxu .tp-meta{font-size:12px;gap:6px}
 html.mx-phone .mxu .tp-main{padding:12px var(--pad) 20px;overflow-x:hidden}
 html.mx-phone .mxu .tp-ops{grid-template-columns:minmax(0,1fr)}
 html.mx-phone .mxu .tp-card{padding:12px}
+/* teacher: Class Storm + Word Reef cards (Dec 2026) */
+.mxu .tp-srow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;margin:4px 0 10px}
+.mxu .tp-sline{display:flex;align-items:center;gap:8px;font-weight:800;font-size:14px}
+.mxu .tp-sbar{width:120px;height:12px;border-radius:8px;border:2px solid var(--ink);background:#E9DDBD;overflow:hidden}
+.mxu .tp-sbar i{display:block;height:100%;background:#4FB6E8}
+.mxu .tp-sctl{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:10px;font-weight:800;font-size:14px}
+.mxu .tp-sctl > span{margin:0 2px 0 8px}
+.mxu .tp-sctl > span:first-child{margin-left:0}
+.mxu .tp-sm,.mxu .tp-sn{min-height:40px;padding:0 12px;border-radius:12px;border:2px solid var(--ink);background:var(--cream-2);font:800 14px Nunito,sans-serif;cursor:pointer}
+.mxu .tp-sm.on,.mxu .tp-sn.on{background:var(--gold)}
+.mxu .tp-stab{width:100%;border-collapse:collapse;font-size:14px}
+.mxu .tp-stab th{text-align:left;font-weight:900;padding:6px 8px;border-bottom:2px solid var(--ink)}
+.mxu .tp-stab td{padding:7px 8px;border-bottom:1px solid #D9CBA8;vertical-align:middle}
+.mxu .tp-stab td .tp-in{margin-right:6px}
+.mxu .tp-stab b.up{color:#1E7A50}
+.mxu .tp-stab b.dn{color:#B23A52}
+html.mx-phone .mxu .tp-stab{font-size:13px}
+html.mx-phone .mxu .tp-stab th,html.mx-phone .mxu .tp-stab td{padding:5px 4px}
+html.mx-phone .mxu .tp-sbar{width:80px}
+/* ===================== WORD REEF (Dec 2026) ===================== */
+.mxu .wordsbtn{display:flex;align-items:center;justify-content:center;gap:10px;height:56px;font-size:18px}
+.mxu .wordsbtn small{font:800 14px Nunito,sans-serif;color:#4A5A70}
+.vw-ic{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:9px;background:var(--navy);color:var(--gold);font:700 16px/1 'Noto Serif',serif;flex:none}
+#mxWords{display:flex;flex-direction:column;min-height:100%}
+#mxWords[hidden]{display:none}
+.mxu .wr-band h1{flex:1;min-width:0}
+.mxu .wr-band .wr-seg{margin-left:auto}
+.mxu .wr-main{display:flex;flex-direction:column;gap:16px;max-width:980px;width:100%;margin:0 auto;box-sizing:border-box}
+.wr-seas{display:flex;flex-wrap:wrap;gap:8px}
+.wr-sea,.wr-f{min-height:44px;padding:0 16px;border-radius:14px;border:3px solid var(--ink);background:var(--navy-2);color:var(--cream);font:800 16px Nunito,sans-serif;cursor:pointer}
+.wr-sea.on,.wr-f.on{background:var(--gold);color:var(--ink)}
+.wr-filt{display:flex;flex-wrap:wrap;gap:8px}
+.mxu .wr-play{padding:22px;display:flex;flex-direction:column;gap:18px;max-width:640px;width:100%;margin:0 auto;box-sizing:border-box}
+.wr-ph{display:flex;align-items:center;gap:16px}
+.wr-ph .gator{width:96px;height:96px;flex:none}
+.wr-ph h2{margin:0 0 8px;font:900 24px Nunito,sans-serif}
+.wr-cnt{display:flex;flex-wrap:wrap;gap:8px}
+.wr-cnt span,.wr-st span{display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:10px;font:800 14px Nunito,sans-serif;border:2px solid var(--ink)}
+.wr-cnt svg,.wr-st svg{width:14px;height:14px}
+.wr-cnt .got,.wr-st .got{background:#CDEFD9;color:#0F5E3B}
+.wr-cnt .fix,.wr-st .fix{background:#F9D3DB;color:#8E2238}
+.wr-cnt .new,.wr-st .new{background:#E3ECF7;color:#24405E}
+.wr-st .wrn{background:#fff;color:#8E2238;border-style:dashed}
+.wr-modes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.wr-modes span{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 4px;border-radius:12px;background:var(--cream-2);border:2px solid var(--ink);font:800 13px Nunito,sans-serif;text-align:center}
+.wmi{width:28px;height:28px}
+.wr-rew{margin:0;text-align:center;font:700 15px Nunito,sans-serif;color:#4A5A70;display:flex;align-items:center;justify-content:center;gap:4px;flex-wrap:wrap}
+.wr-rew svg{width:18px;height:18px}
+/* glossary */
+.wr-gl{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px}
+.mxu .wr-gc{display:flex;gap:12px;padding:12px;align-items:flex-start}
+.mxu .wr-gc.fix{border-color:#B23A52;box-shadow:0 5px 0 #B23A52}
+.wr-gpic{width:96px;flex:none;background:#fff;border:2px solid var(--ink);border-radius:12px;padding:2px}
+.wpic{width:100%;height:auto;display:block}
+.wr-gt{min-width:0;flex:1;display:flex;flex-direction:column;gap:4px}
+.wr-gw{display:flex;align-items:center;gap:8px}
+.wr-gw b{font:900 20px Nunito,sans-serif;word-break:break-word}
+.wr-zh{font:800 17px "Noto Sans TC","PingFang HK",sans-serif;color:#24405E}
+.wr-zh.big{font-size:22px}
+.wr-ex{margin:0;font:600 14px/1.35 Nunito,sans-serif;color:#33445A}
+.wr-ex b{color:var(--ink);background:linear-gradient(transparent 60%,#F4D58A 60%)}
+.wr-st{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+.wr-say{width:36px;height:36px;border-radius:10px;border:2px solid var(--ink);background:var(--gold);display:inline-grid;place-items:center;padding:0;cursor:pointer;flex:none;vertical-align:middle}
+.wr-say svg{width:20px;height:20px}
+/* the game */
+.wr-game{display:flex;flex-direction:column;gap:14px;padding:16px 24px 24px;max-width:860px;width:100%;margin:0 auto;box-sizing:border-box;min-height:100%}
+.wr-gtop{display:flex;align-items:center;gap:14px}
+.wr-gtop .icon svg{width:22px;height:22px}
+.wr-pips{flex:1;display:flex;gap:6px}
+.wr-pips i{flex:1;height:14px;border-radius:8px;background:var(--navy-3);border:2px solid var(--ink)}
+.wr-pips i.d{background:var(--gold)}
+.wr-pips i.c{background:var(--cream)}
+.wr-head{margin:0;text-align:center;font:900 24px Nunito,sans-serif;color:var(--cream)}
+.wr-area{display:flex;flex-direction:column;gap:14px;flex:1}
+.mxu .wr-q{padding:18px;text-align:center}
+.wr-sent{margin:0;font:800 22px/1.5 Nunito,sans-serif}
+.wr-gap{display:inline-block;min-width:110px;padding:0 10px;border-bottom:4px solid var(--ink);color:#6B4FD8}
+.wr-gap.ok{color:#0F5E3B;border-color:#1E9E6A}
+.mxu .wr-qp{display:flex;align-items:center;justify-content:center;gap:18px}
+.wr-qpic{width:150px;background:#fff;border:2px solid var(--ink);border-radius:12px;padding:4px}
+.wr-opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.wr-ob,.wr-mb,.wr-tile,.wr-sl{border:3px solid var(--ink);background:var(--cream-2);color:var(--ink);border-radius:16px;box-shadow:0 4px 0 var(--ink);font:900 20px Nunito,sans-serif;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.wr-ob{min-height:64px;padding:8px 12px}
+.wr-ob.sp{font-family:"Noto Serif",serif;font-weight:700;letter-spacing:.02em}
+.wr-ob:active,.wr-mb:active,.wr-tile:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+.wr-ob.ok,.wr-mb.ok,.wr-sl.ok{background:#56D9A4}
+.wr-ob.no{background:#F7B7C4;opacity:.75}
+.wr-ob.show{background:#56D9A4;animation:wrPulse 1.2s ease-in-out infinite}
+.wr-ob.off{opacity:.45}
+@keyframes wrPulse{50%{box-shadow:0 4px 0 var(--ink),0 0 0 6px rgba(86,217,164,.45)}}
+html.calm .wr-ob.show{animation:none}
+.wr-match{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.wr-col{display:flex;flex-direction:column;gap:10px}
+.wr-mb{min-height:64px;padding:6px 10px;display:flex;align-items:center;justify-content:center}
+.wr-mb.p{padding:4px;background:#fff}
+.wr-mb.p .wpic{max-height:78px;width:auto;max-width:100%}
+.wr-mb.sel{background:var(--gold);transform:translateY(2px);box-shadow:0 2px 0 var(--ink)}
+.wr-mb.p.sel{background:#FFE7A8}
+.wr-mb.ok{opacity:.6;cursor:default}
+.wr-slots{display:flex;flex-wrap:nowrap;justify-content:center;gap:5px}
+.wr-sl{flex:0 1 44px;min-width:0;width:44px;height:54px;padding:0;font-family:"Noto Serif",serif;font-weight:700;font-size:24px;background:#fff;border-style:dashed;box-shadow:none}
+.wr-sl.f{border-style:solid;background:var(--cream-2);box-shadow:0 3px 0 var(--ink)}
+.wr-sl.bad{background:#F7B7C4}
+.wr-sl.fx{display:grid;place-items:center;border:0;background:transparent;box-shadow:none;color:var(--cream);cursor:default}
+.wr-tiles{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.wr-tile{width:52px;height:56px;padding:0;font-family:"Noto Serif",serif;font-weight:700;font-size:26px;background:var(--gold)}
+.wr-tile.used{opacity:.2;box-shadow:none}
+.wr-show{flex-basis:100%;max-width:220px;margin-top:6px;height:52px}
+.wr-fb{min-height:0}
+.wr-fbin{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:18px;border:3px solid var(--ink);box-shadow:0 5px 0 var(--ink)}
+.wr-fbin.ok{background:#CDEFD9}
+.wr-fbin.no{background:#FDE7C2}
+.wr-fbt{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px;color:var(--ink)}
+.wr-fbt > b{font:900 22px Nunito,sans-serif}
+.wr-fbw{font:800 16px Nunito,sans-serif;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.mxu .wr-next{height:60px;min-width:140px;font-size:22px}
+/* end card */
+.wr-end{justify-content:center}
+.mxu .wr-endc{padding:22px;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;max-width:520px;width:100%;margin:0 auto;box-sizing:border-box}
+.wr-endf .gator{width:110px;height:110px}
+.wr-endc h2{margin:0;font:900 30px Nunito,sans-serif}
+.wr-endc .dscore{display:flex;align-items:baseline;gap:6px}
+.wr-endc .dscore b{font:900 54px/1 Nunito,sans-serif}
+.wr-endc .dscore span{font:900 24px Nunito,sans-serif;color:#4A5A70}
+.wr-endc .rc-sub{margin:0;font:700 15px Nunito,sans-serif;color:#4A5A70}
+.wr-tofix{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center;font:800 15px Nunito,sans-serif}
+.wr-tofix b{padding:3px 10px;border-radius:10px;background:#F9D3DB;border:2px solid var(--ink)}
+.wr-endr{display:flex;align-items:center;gap:12px;width:100%}
+.wr-endr .drw{display:flex;align-items:center;gap:6px;font:900 22px Nunito,sans-serif;flex:none}
+.wr-endr .drw svg{width:30px;height:30px}
+.wr-endc .rc-xp{flex:1;height:72px;box-sizing:border-box;padding:10px 16px;border:3px solid var(--ink);border-radius:16px;background:#FFF8E7;text-align:left}
+.wr-endc .rc-xp .r{display:flex;justify-content:space-between;align-items:baseline;height:22px;margin-bottom:8px;font:900 17px Nunito,sans-serif;white-space:nowrap}
+.wr-endc .rc-xp .gain{color:#6B4FD8}
+.wr-endc .rc-xp .rc-bar{position:relative;height:16px;border-radius:999px;background:#E9DDBD;border:2px solid var(--ink);overflow:hidden}
+.wr-endc .rc-xp .rc-bar i{display:block;height:100%;width:0;background:linear-gradient(#A794FF,#6B4FD8);transition:width .9s cubic-bezier(.23,1,.32,1)}
+.wr-endc .rc-xp .shn{position:absolute;top:0;bottom:0;left:-100px;width:60px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.8),transparent)}
+.wr-endb{display:flex;gap:10px;width:100%}
+.wr-endb .btn{flex:1;height:60px;font-size:19px}
+/* phone */
+html.mx-phone .mxu .wr-band{flex-wrap:wrap;row-gap:8px}
+html.mx-phone .mxu .wr-band h1{font-size:22px}
+html.mx-phone .mxu .wr-band .wr-seg{order:3;flex:1 0 100%;margin-left:0}
+html.mx-phone .mxu .wr-band .wr-seg button{flex:1;min-height:var(--tap);font-size:16px}
+html.mx-phone .wr-game{padding:10px var(--pad) 18px;gap:10px}
+html.mx-phone .wr-head{font-size:19px}
+html.mx-phone .wr-modes{grid-template-columns:repeat(2,minmax(0,1fr))}
+html.mx-phone .wr-gl{grid-template-columns:minmax(0,1fr)}
+html.mx-phone .wr-gpic{width:80px}
+html.mx-phone .wr-sent{font-size:19px}
+html.mx-phone .wr-qpic{width:110px}
+html.mx-phone .wr-ob{min-height:56px;font-size:17px}
+html.mx-phone .wr-mb{min-height:58px;font-size:16px}
+html.mx-phone .wr-mb.p .wpic{max-height:60px}
+html.mx-phone .wr-slots{gap:3px}
+html.mx-phone .wr-sl{height:46px;font-size:20px;border-radius:10px}
+html.mx-phone .wr-tile{width:46px;height:50px;font-size:22px}
+html.mx-phone .wr-fbin{flex-wrap:wrap}
+html.mx-phone .mxu .wr-next{flex:1 0 100%;height:54px}
+html.mx-phone .wr-ph .gator{width:72px;height:72px}
+html.mx-phone .wr-ph h2{font-size:19px}
+html.mx-phone .wr-endr{flex-direction:column}
+html.mx-phone .wr-endc .rc-xp{width:100%}
+.mxu #mxWordsBtn{width:364px;align-self:center;height:52px}
+.mx-port .mxu #mxWordsBtn{width:500px;height:60px}
+html.mx-phone .mxu #mxWordsBtn{width:min(340px, calc(var(--app-w) - 2 * var(--pad) - 56px));height:50px}
 </style>
 
 <header class="mx-top mxu" id="mxTop">
@@ -1337,6 +1502,7 @@ html.mx-phone .mxu .tp-card{padding:12px}
   <section class="mx-scr" id="mxMe" hidden></section>
   <section class="mx-scr" id="mxSet" hidden></section>
   <section class="mx-scr" id="mxTeach" hidden></section>
+  <section class="mx-scr" id="mxWords" hidden></section>
 </div>
 
 <div id="mxModal"></div>
@@ -1565,7 +1731,7 @@ window.MXS = (() => {
     const args = [].slice.call(arguments, 1);
     return new Promise((res, rej) => {
       if (!API) { rej(new Error('offline')); return; }
-      const ok = r => { if (fn === 'saveProgress' || fn === 'saveDaily') { try { onSaved(r); } catch (e) { } } res(r); };
+      const ok = r => { if (fn === 'saveProgress' || fn === 'saveDaily' || fn === 'saveStorm' || fn === 'saveWords') { try { onSaved(r); } catch (e) { } } res(r); };
       if (APP && APP.api) { APP.api(fn, args).then(ok, rej); return; }
       const run = google.script.run.withSuccessHandler(ok).withFailureHandler(rej);
       if (BOOT.pass) run.api(BOOT.pass, fn, args);          
@@ -1974,7 +2140,7 @@ window.MXS = (() => {
     me: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="12" width="4.5" height="8.5" fill="#F4B63F" stroke="#0A1726" stroke-width="2"/><rect x="9.75" y="7" width="4.5" height="13.5" fill="#56D9A4" stroke="#0A1726" stroke-width="2"/><rect x="16" y="3.5" width="4.5" height="17" fill="#8EC5FF" stroke="#0A1726" stroke-width="2"/></svg>',
     gear: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="#C9A7FF" stroke="#0A1726" stroke-width="2" stroke-dasharray="4 2.3"/><circle cx="12" cy="12" r="3.2" fill="#F6EBD0" stroke="#0A1726" stroke-width="2"/></svg>'
   };
-  const SCR = { home: 'mxHome', shop: 'mxShop', board: 'mxBoard', me: 'mxMe', set: 'mxSet', teach: 'mxTeach' };
+  const SCR = { home: 'mxHome', shop: 'mxShop', board: 'mxBoard', me: 'mxMe', set: 'mxSet', teach: 'mxTeach', words: 'mxWords' };
   let tabInd = null, tabStop = null, tabX = null, tabW = null;
   function setTab(tab) {
     $$('#mxTabbar .mxu-tab').forEach(b => { b.classList.toggle('on', b.dataset.tab === tab); b.setAttribute('aria-current', b.dataset.tab === tab ? 'page' : 'false'); });
@@ -1997,7 +2163,7 @@ window.MXS = (() => {
     tabStop = fxSpring({ from: 0, to: 1, k: 300, c: 26, set: t => put(x0 + (x1 - x0) * t, w0 + (w1 - w0) * t) });
   }
   window.addEventListener('resize', () => { tabX = null; const on = $('#mxTabbar .mxu-tab.on'); setTimeout(() => moveTabInd(on && on.dataset.tab), 60); });
-  const TAB_ORDER = ['home', 'map', 'board', 'shop', 'me', 'set', 'teach'];
+  const TAB_ORDER = ['home', 'words', 'map', 'board', 'shop', 'me', 'set', 'teach'];
   function show(name) {
     if (!ME) return;
     if (name === 'harbour') name = 'home';
@@ -2010,8 +2176,8 @@ window.MXS = (() => {
     screen = name;
     document.documentElement.classList.toggle('mx-onhome', name === 'home');   // the Add-to-Home-Screen card only shows on Home
     document.body.className = 'tabs';
-    setTab(name === 'teach' ? 'set' : name);
-    if (name === 'home') renderHome(); else if (name === 'board') openBoard(); else if (name === 'me') renderMe(); else if (name === 'shop') renderShop(); else if (name === 'teach') renderTeach(); else renderSet();
+    setTab(name === 'teach' ? 'set' : name === 'words' ? (OPTS.sea ? 'map' : 'home') : name);
+    if (name === 'home') renderHome(); else if (name === 'board') openBoard(); else if (name === 'me') renderMe(); else if (name === 'shop') renderShop(); else if (name === 'teach') renderTeach(); else if (name === 'words') renderWords(); else renderSet();
     window.scrollTo(0, 0);
     if (prev && prev !== name) pageIn($('#' + SCR[name]), TAB_ORDER.indexOf(name) > TAB_ORDER.indexOf(prev) ? 1 : -1);
   }
@@ -2277,6 +2443,7 @@ window.MXS = (() => {
         '<h2 class="h-sec">Continue your voyage</h2>' +
         '<div class="carousel" id="mxCar">' + card + (L.length > 1 ? '<button class="icon l" data-d="-1" aria-label="Previous sea">' + ARROW('l') + '</button><button class="icon r" data-d="1" aria-label="Next sea">' + ARROW('r') + '</button>' : '') + '</div>' +
         (x ? '<button class="btn play" id="mxPlay">PLAY ›<i class="shine" aria-hidden="true"></i></button>' : '') +
+        (wordSeas().length ? '<button class="btn cream wordsbtn" id="mxWordsBtn"><span class="vw-ic">Aa</span><b>WORDS</b><small>' + wordsGot() + '</small></button>' : '') +
       '</section>' +
       '<section id="mxHomeR" style="display:flex;flex-direction:column;gap:14px;min-width:0">' + homeRight() + '</section></main>';
     function homeRight() {
@@ -2306,6 +2473,8 @@ window.MXS = (() => {
       if (x.id === OPTS.sea) { close(); if (OPTS.openMap) OPTS.openMap(); return; }
       const u = seaUrl(x.id); if (u) location.href = u; else toast('Coming soon', 'info');
     });
+    const wb = $('#mxWordsBtn'); if (wb) wb.addEventListener('click', () => openWords((L[homeIdx] || {}).id));
+    wLoad();
     loadHomeRanks();
     loadDaily();
     const hr = $('#mxHomeR');
@@ -2689,6 +2858,39 @@ window.MXS = (() => {
         '<b class="tp-mn" data-tip="' + esc(tpN(m[6], 'student') + ', ' + tpN(m[5], 'time')) + '">' + tpN(m[6], 'student') + '</b></div>').join('') + '</div>').join('') + '</section>';
   }
 
+  /* ---------- Class Storm of one sea for this level (Dec 2026) ---------- */
+  function tpStorm(D, k) {
+    const x = (D.storm || []).find(s => s.k === k), sea = D.seas[k];
+    const head = '<section class="tp-card tp-storm"><h2>Class Storm<span class="tp-sub2">the whole-level Boss · opens from wrong answers</span></h2>';
+    if (!x) return head + '<p class="tp-foot">Needs the new Code.gs.</p></section>';
+    const bar = (a, b) => '<span class="tp-sbar"><i style="width:' + Math.min(100, Math.round(a / Math.max(1, b) * 100)) + '%"></i></span>';
+    const status = x.open ? '<span class="tp-pill good">Open</span>' : '<span class="tp-pill">' + x.pct + '%</span>';
+    const modes = [['auto', 'Auto'], ['on', 'Open now'], ['off', 'Closed']].map(([m, l]) => '<button class="tp-sm' + (x.mode === m ? ' on' : '') + '" data-mode="' + m + '" data-k="' + k + '">' + l + '</button>').join('');
+    const needs = [30, 60, 100, 150].map(n => '<button class="tp-sn' + (x.need === n ? ' on' : '') + '" data-need="' + n + '" data-k="' + k + '">' + n + '</button>').join('');
+    const rows = x.concepts.map(j => { const i = x.islands[j] || {}, sa = i.stormQ ? Math.round(i.stormF / i.stormQ * 100) : null;
+      return '<tr><td><span class="tp-in">' + (j + 1) + '</span>' + esc(sea.islands[j] || '') + '</td><td>' + (i.acc == null ? '–' : i.acc + '%') + '</td><td>' + (sa == null ? '–' : '<b class="' + (i.acc != null && sa > i.acc ? 'up' : 'dn') + '">' + sa + '%</b>') + '</td><td>' + (i.uncleared || 0) + '</td></tr>'; }).join('');
+    return head + '<div class="tp-srow">' + status + '<div class="tp-sline"><span>Wrong answers</span>' + bar(x.wrongs, x.need) + '<b>' + x.wrongs + ' / ' + x.need + '</b></div>' +
+      '<div class="tp-sline"><span>Students playing</span>' + bar(x.players, x.half) + '<b>' + x.players + ' / ' + x.half + '</b></div></div>' +
+      '<div class="tp-sctl"><span>Open:</span>' + modes + '<span>Wrong answers needed:</span>' + needs + '</div>' +
+      '<table class="tp-stab"><thead><tr><th>Storm asks (not fixed yet)</th><th data-tip="1st-try accuracy in the islands">Before</th><th data-tip="1st-try accuracy in the Storm">In Storm</th><th data-tip="students whose last try was under 80%">Not fixed</th></tr></thead><tbody>' + rows + '</tbody></table>' +
+      '<p class="tp-foot">' + tpN(x.tries, 'Storm round') + ' · ' + tpN(x.done, 'student') + ' fought it. Students need half of the islands cleared to fight.</p></section>';
+  }
+  function tpStormSet(k, o) {
+    const D = TP.data[TP.lv], x = D && (D.storm || []).find(s => s.k === k); if (!x) return;
+    Object.assign(x, o.mode ? { mode: o.mode } : {}, o.need ? { need: o.need } : {}); renderTeach();
+    call('setStorm', x.sea, TP.lv, o).then(r => { Object.assign(x, r, { k }); renderTeach(); toast('Saved'); }, () => toast('Not saved. Check the internet.'));
+  }
+  /* ---------- Word Reef: the words this level gets wrong ---------- */
+  function tpWords(D, k) {
+    const all = (D.words || []).filter(w => w[0] === k);
+    if (!all.length) return '';
+    const MN = { match: 'Match', cloze: 'Fill gap', spell: 'Build', pick: 'Spelling' };
+    return '<section class="tp-card tp-words"><h2>Word Reef<span class="tp-sub2">words most often wrong</span></h2><table class="tp-stab"><thead><tr><th>Word</th><th>Wrong</th><th>Where</th><th>Picked instead</th></tr></thead><tbody>' +
+      all.slice(0, 12).map(w => '<tr><td><b>' + esc(w[1]) + '</b></td><td data-tip="' + esc(tpN(w[2], 'try') + ' · ' + tpN(w[4], 'student')) + '">' + Math.round(w[3] / w[2] * 100) + '%</td><td>' +
+        Object.keys(w[5]).map(m => esc(MN[m] || m) + ' ' + w[5][m]).join(' · ') + '</td><td>' + (w[6] || []).map(p => '<span class="tp-pill bad">' + esc(p[0]) + ' ×' + p[1] + '</span>').join(' ') + '</td></tr>').join('') +
+      '</tbody></table></section>';
+  }
+
   /* ---------- Seas: which seas each level can play (a sea is always open to its own level) ---------- */
   function tpSeasPage() {
     if (!TP.open) { if (!TP.openBusy) tpOpenLoad(); return '<div class="empty tp-empty">' + esc(TP.openErr || 'Loading…') + '</div>'; }
@@ -2810,7 +3012,7 @@ window.MXS = (() => {
       '</tbody></table></div><p class="tp-foot">The thin line in each bar is the chapter average (' + tpPct(all) + ').' +
       (hard ? ' Hardest island: <b>' + (hard.j + 1) + ' ' + esc(hard.nm) + '</b> (' + tpPct(hard.acc) + ').' : '') + (bott ? ' Most students stuck on <b>Island ' + (bott.j + 1) + '</b>.' : '') + '</p></section>';
     const attn = []; X.forEach(x => tpFlags(x, D, med, now, false).forEach(f => attn.push({ s: x.s, f })));
-    return kpis + '<div class="tp-two">' + tpAttn(attn, now) + tpLive(D, rs, now) + '</div>' + itab + tpMist(D, k) + tpTable(D, X, k, now, med);
+    return kpis + '<div class="tp-two">' + tpAttn(attn, now) + tpLive(D, rs, now) + '</div>' + itab + tpMist(D, k) + tpStorm(D, k) + tpWords(D, k) + tpTable(D, X, k, now, med);
   }
   /* sortable student table; tap a row for the report */
   function tpTable(D, X, k, now, med) {
@@ -2966,6 +3168,8 @@ window.MXS = (() => {
       renderTeach();
     });
     const go = $('.tp-open', R); if (go) go.addEventListener('click', () => tpGrant(D, k));
+    $$('.tp-sm', R).forEach(b => b.addEventListener('click', () => tpStormSet(+b.dataset.k, { mode: b.dataset.mode })));
+    $$('.tp-sn', R).forEach(b => b.addEventListener('click', () => tpStormSet(+b.dataset.k, { need: +b.dataset.need })));
     $$('.tp-sort', R).forEach(h => h.addEventListener('click', () => { const s = h.dataset.sort; if (TP.sort === s) TP.dir = -TP.dir; else { TP.sort = s; TP.dir = s === 'no' || s === 'name' ? 1 : -1; } renderTeach(); }));
     $$('[data-s]', R).forEach(b => b.addEventListener('click', () => { TP.rep = +b.dataset.s; renderTeach(); }));
     const x = $('.tp-x', R); if (x) x.addEventListener('click', () => { TP.rep = null; renderTeach(); });
@@ -2985,6 +3189,326 @@ window.MXS = (() => {
     document.addEventListener('pointerdown', e => { const el = e.target.closest && e.target.closest('#mxTeach [data-tip]'); if (el) put(el, e); else if (tip) tip.hidden = true; }, true);
     document.addEventListener('scroll', () => { if (tip) tip.hidden = true; }, true);
   })();
+  /* ===================== WORD REEF (Dec 2026): maths words — match, fill the gap, build the word, pick the spelling; my glossary ===================== */
+  const WI = (inner, vb) => '<svg class="wpic" viewBox="' + (vb || '0 0 120 90') + '" aria-hidden="true">' + inner + '</svg>';
+  const W_AX = '<path d="M8 74H114M28 86V6" stroke="#0A1726" stroke-width="2.5" fill="none"/><path d="M114 74l-6-3.5v7zM28 6l-3.5 6h7z" fill="#0A1726"/>';
+  const W_L = (x1, y1, x2, y2, c, w) => '<path d="M' + x1 + ' ' + y1 + 'L' + x2 + ' ' + y2 + '" stroke="' + (c || '#2C6FB7') + '" stroke-width="' + (w || 4) + '" stroke-linecap="round" fill="none"/>';
+  const W_D = (x, y, c) => '<circle cx="' + x + '" cy="' + y + '" r="5.5" fill="' + (c || '#F4B63F') + '" stroke="#0A1726" stroke-width="2.2"/>';
+  const W_T = (x, y, t, s, c) => '<text x="' + x + '" y="' + y + '" font-family="Noto Serif,serif" font-style="italic" font-weight="700" font-size="' + (s || 14) + '" fill="' + (c || '#0A1726') + '" text-anchor="middle">' + t + '</text>';
+  const W_F = (t, s) => WI('<rect x="4" y="18" width="112" height="54" rx="10" fill="#fff" stroke="#0A1726" stroke-width="2.5"/>' + W_T(60, 52, t, s || 17));
+  /* one list per sea: w = the word, zh = Chinese, cl = a sentence with ___ for the word, ex = a sentence in exam English */
+  const WORD_SETS = {
+    'S4-CH2': [
+      { w: 'slope', zh: '斜率', pic: WI(W_AX + W_L(36, 66, 104, 16) + '<path d="M50 56H86V30" stroke="#E0567A" stroke-width="2.5" stroke-dasharray="5 4" fill="none"/>' + W_T(68, 70, 'run', 12, '#B23A52') + W_T(98, 46, 'rise', 12, '#B23A52')),
+        cl: 'The ___ of AB is 2.', ex: 'Find the <b>slope</b> of the straight line passing through A(1, 2) and B(3, 6).' },
+      { w: 'mid-point', zh: '中點', pic: WI(W_L(16, 72, 104, 18, '#0A1726', 3) + W_D(16, 72) + W_D(104, 18) + W_D(60, 45, '#1E9E6A') + W_T(14, 88, 'A') + W_T(110, 14, 'B') + W_T(62, 34, 'M', 15, '#1E9E6A')),
+        cl: 'M is the ___ of AB.', ex: 'Find the <b>mid-point</b> of AB.' },
+      { w: 'parallel', zh: '平行', pic: WI(W_L(14, 70, 82, 18) + W_L(40, 82, 108, 30) + '<path d="M44 42l6 6M50 38l6 6" stroke="#0A1726" stroke-width="2.5"/>'),
+        cl: 'L₁ // L₂ means L₁ is ___ to L₂.', ex: 'L₁ is <b>parallel</b> to L₂. Find the slope of L₂.' },
+      { w: 'perpendicular', zh: '垂直', pic: WI(W_L(14, 70, 100, 16) + W_L(36, 18, 86, 82, '#E0567A') + '<path d="M50 44l7 11 11-7" stroke="#0A1726" stroke-width="2.5" fill="none"/>'),
+        cl: 'L₁ ⊥ L₂ means L₁ is ___ to L₂.', ex: 'L₁ is <b>perpendicular</b> to L₂. Find the slope of L₂.' },
+      { w: 'y-intercept', zh: 'y 截距', pic: WI(W_AX + W_L(6, 70, 110, 14) + W_D(28, 58, '#E0567A') + W_T(52, 66, '(0, c)', 12)),
+        cl: 'The line cuts the y-axis at (0, 3). Its ___ is 3.', ex: 'Find the <b>y-intercept</b> of the straight line.' },
+      { w: 'x-intercept', zh: 'x 截距', pic: WI(W_AX + W_L(40, 86, 100, 10) + W_D(50, 74, '#E0567A') + W_T(66, 88, '(a, 0)', 12)),
+        cl: 'The line cuts the x-axis at (5, 0). Its ___ is 5.', ex: 'Find the <b>x-intercept</b> of the straight line.' },
+      { w: 'horizontal', zh: '水平', pic: WI(W_AX + W_L(10, 40, 112, 40) + W_T(96, 32, 'y = 3', 12)),
+        cl: 'y = 3 is a ___ line.', ex: 'L is a <b>horizontal</b> line passing through (2, 3).' },
+      { w: 'vertical', zh: '鉛垂', pic: WI(W_AX + W_L(76, 8, 76, 86) + W_T(98, 24, 'x = 4', 12)),
+        cl: 'x = 4 is a ___ line.', ex: 'L is a <b>vertical</b> line passing through (4, 1).' },
+      { w: 'equation', zh: '方程', pic: W_F('y = 2x + 1'),
+        cl: 'The ___ of L is y = 2x + 1.', ex: 'Find the <b>equation</b> of the straight line L.' },
+      { w: 'point-slope form', zh: '點斜式', pic: WI('<rect x="4" y="12" width="112" height="66" rx="10" fill="#fff" stroke="#0A1726" stroke-width="2.5"/>' + W_T(42, 38, 'y − y₁', 13) + '<path d="M18 44H66" stroke="#0A1726" stroke-width="2"/>' + W_T(42, 62, 'x − x₁', 13) + W_T(88, 50, '= m', 15)),
+        cl: 'Use the ___ to write the equation from a point and the slope.', ex: 'Use the <b>point-slope form</b> to find the equation of L.' },
+      { w: 'general form', zh: '一般式', pic: W_F('Ax + By + C = 0', 14),
+        cl: 'Ax + By + C = 0 is the ___ of the equation.', ex: 'Write the equation of L in <b>general form</b>.' },
+      { w: 'intersection', zh: '交點', pic: WI(W_L(10, 76, 108, 14) + W_L(10, 20, 108, 70, '#E0567A') + W_D(56, 45)),
+        cl: 'L₁ and L₂ meet at the point of ___.', ex: 'Find the coordinates of the point of <b>intersection</b> of L₁ and L₂.' },
+      { w: 'coordinates', zh: '坐標', pic: WI(W_AX + '<path d="M28 34H84V74" stroke="#4A5A70" stroke-width="2" stroke-dasharray="5 4" fill="none"/>' + W_D(84, 34) + W_T(94, 24, 'P(3, 4)', 12)),
+        cl: 'The ___ of P are (3, 4).', ex: 'Find the <b>coordinates</b> of the mid-point M.' },
+      { w: 'origin', zh: '原點', pic: WI(W_AX + W_D(28, 74, '#E0567A') + W_T(16, 88, 'O', 15)),
+        cl: 'O(0, 0) is the ___.', ex: 'The line passes through the <b>origin</b> O.' },
+      { w: 'undefined', zh: '未有定義', pic: WI(W_AX + W_L(76, 8, 76, 86) + W_T(100, 50, 'm = ?', 13, '#B23A52')),
+        cl: 'The slope of a vertical line is ___.', ex: 'The slope of a vertical line is <b>undefined</b>.' }
+    ]
+  };
+  const hasWords = id => !!WORD_SETS[id];
+  const WR = { sea: '', view: 'play', filter: 'all', data: null, asked: false, g: null };
+  window.__WR = WR;
+  const wKey = () => 'mx-words:' + String(BOOT.email || '').toLowerCase();
+  function wordSeas() { return seas().filter(x => hasWords(x.id)); }
+  function wStat(sea, w) { const d = WR.data && WR.data.seas && WR.data.seas[sea]; return (d && d[w]) || [0, 0, 0, 0]; }   // [tries, right, last right, two last right]
+  const wState = (sea, w) => { const s = wStat(sea, w); return !s[0] ? 'new' : s[2] ? 'got' : 'fix'; };   // got = the last try was right
+  function wLoad(force) {
+    if (!WR.data) WR.data = lsGet(wKey()) || { seas: {}, coinRoundsLeft: 3 };
+    if (!API || (WR.asked && !force)) return;
+    WR.asked = true;
+    call('getWords').then(d => { WR.data = d; lsSet(wKey(), d); if (screen === 'words' && !WR.g) renderWords(); }, () => { });
+  }
+  function openWords(sea) {
+    const L = wordSeas();
+    if (!L.length) { toast('Words coming soon', 'info'); return; }
+    WR.sea = L.some(x => x.id === sea) ? sea : (L.find(x => x.id === (L[homeIdx] || {}).id) || L[0]).id;
+    WR.view = 'play'; WR.g = null;
+    show('words');
+  }
+  function wordsGot() { wLoad(); let g = 0, n = 0; wordSeas().forEach(x => (WORD_SETS[x.id] || []).forEach(o => { n++; if (wState(x.id, o.w) === 'got') g++; })); return g + ' / ' + n + ' got it'; }
+  function wordsBack() {
+    WR.g = null;
+    if (OPTS.sea) { close(); if (OPTS.openMap) OPTS.openMap(); } else show('home');
+  }
+  /* tiny sounds (the app shell has no sound of its own) */
+  let wAC = null;
+  function wTone(notes) {
+    try { if (document.documentElement.classList.contains('mute')) return; wAC = wAC || new (window.AudioContext || window.webkitAudioContext)(); let t = wAC.currentTime;
+      notes.forEach(([f, d]) => { const o = wAC.createOscillator(), g = wAC.createGain(); o.type = 'triangle'; o.frequency.value = f; g.gain.setValueAtTime(.08, t); g.gain.exponentialRampToValueAtTime(.001, t + d); o.connect(g); g.connect(wAC.destination); o.start(t); o.stop(t + d); t += d * .8; }); } catch (e) { }
+  }
+  const wOk = () => wTone([[660, .09], [990, .16]]), wNo = () => wTone([[220, .14], [180, .18]]);
+  function say(w) { try { const u = new SpeechSynthesisUtterance(w.replace(/-/g, ' ')); u.lang = 'en-GB'; u.rate = .85; speechSynthesis.cancel(); speechSynthesis.speak(u); } catch (e) { } }
+  const SPK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#F6EBD0" stroke="#0A1726" stroke-width="2" stroke-linejoin="round"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11" stroke="#0A1726" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
+  const canSay = () => 'speechSynthesis' in window;
+  /* ---------- the Word Reef page: Play + My glossary ---------- */
+  function renderWords() {
+    wLoad();
+    const R = $('#mxWords'); if (!R) return;
+    if (WR.g && WR.g.done) return;                          // the end card stays until a button is pressed
+    if (WR.g) { wRenderTask(); return; }
+    const L = wordSeas(), sea = WR.sea, set = WORD_SETS[sea] || [], x = L.find(y => y.id === sea) || {};
+    const cnt = { new: 0, got: 0, fix: 0 }; set.forEach(o => cnt[wState(sea, o.w)]++);
+    const t = String(x.title || ''), m = t.match(/^(\w+)\s+Ch\s*(\d+)/i);
+    const chipsH = L.length > 1 ? '<div class="wr-seas">' + L.map(y => { const mm = String(y.title || '').match(/^(\w+)\s+Ch\s*(\d+)/i); return '<button class="wr-sea' + (y.id === sea ? ' on' : '') + '" data-sea="' + y.id + '">' + (mm ? esc(mm[1] + ' Ch ' + mm[2]) : esc(y.name)) + '</button>'; }).join('') + '</div>' : '';
+    const left = WR.data ? WR.data.coinRoundsLeft : 3;
+    let body;
+    if (WR.view === 'play') body =
+      '<div class="card wr-play"><div class="wr-ph">' + gator('happy') + '<div><h2>' + (m ? esc(m[1] + ' Ch ' + m[2]) + ' · ' : '') + set.length + ' words</h2>' +
+        '<div class="wr-cnt"><span class="got">' + ICON.tick + ' ' + cnt.got + ' got it</span><span class="fix">✗ ' + cnt.fix + ' to fix</span><span class="new">● ' + cnt.new + ' new</span></div></div></div>' +
+        '<div class="wr-modes"><span>' + wModeIc('match') + 'Match</span><span>' + wModeIc('cloze') + 'Fill the gap</span><span>' + wModeIc('spell') + 'Build the word</span><span>' + wModeIc('pick') + 'Spelling</span></div>' +
+        '<button class="btn play wr-go" id="wrGo">PLAY ›<i class="shine" aria-hidden="true"></i></button>' +
+        '<p class="wr-rew">8 tasks · +XP' + (left > 0 ? ' · ' + COIN + ' coins: ' + left + ' more round' + (left > 1 ? 's' : '') + ' today' : ' · coins again tomorrow') + '</p></div>';
+    else {
+      const f = WR.filter, list = set.filter(o => f === 'all' || wState(sea, o.w) === f);
+      body = '<div class="wr-filt">' + [['all', 'All ' + set.length], ['fix', 'To fix ' + cnt.fix], ['got', 'Got it ' + cnt.got], ['new', 'New ' + cnt.new]].map(([k, l]) => '<button class="wr-f' + (f === k ? ' on' : '') + '" data-f="' + k + '">' + l + '</button>').join('') + '</div>' +
+        (list.length ? '<div class="wr-gl">' + list.map(o => {
+          const s = wStat(sea, o.w), st = wState(sea, o.w), wrong = s[0] - s[1];
+          return '<div class="card wr-gc ' + st + '"><div class="wr-gpic">' + o.pic + '</div><div class="wr-gt"><div class="wr-gw"><b>' + esc(o.w) + '</b>' + (canSay() ? '<button class="wr-say" data-say="' + esc(o.w) + '" aria-label="Say it">' + SPK + '</button>' : '') + '</div>' +
+            '<div class="wr-zh">' + esc(o.zh) + '</div><p class="wr-ex">' + o.ex + '</p>' +
+            '<div class="wr-st">' + (st === 'got' ? '<span class="got">' + ICON.tick + ' Got it</span>' : st === 'fix' ? '<span class="fix">✗ To fix</span>' : '<span class="new">New</span>') + (wrong > 0 ? '<span class="wrn">wrong ' + wrong + '×</span>' : '') + '</div></div></div>';
+        }).join('') + '</div>' : '<div class="empty">' + (f === 'fix' ? 'Nothing to fix. Great!' : 'No words here yet.') + '</div>');
+    }
+    R.innerHTML = '<div class="band wr-band"><button class="icon tp-back" id="wrBack" aria-label="Back">' + ARROW('l') + '</button><h1 class="cz">WORD REEF</h1>' +
+      '<div class="seg wr-seg" role="tablist"><button role="tab" data-v="play"' + (WR.view === 'play' ? ' class="on"' : '') + '>Play</button><button role="tab" data-v="gloss"' + (WR.view === 'gloss' ? ' class="on"' : '') + '>My glossary</button></div></div>' +
+      '<main class="page wr-main">' + chipsH + body + '</main>';
+    $('#wrBack', R).addEventListener('click', wordsBack);
+    $$('.wr-seg button', R).forEach(b => b.addEventListener('click', () => { WR.view = b.dataset.v; renderWords(); }));
+    $$('.wr-sea', R).forEach(b => b.addEventListener('click', () => { WR.sea = b.dataset.sea; renderWords(); }));
+    $$('.wr-f', R).forEach(b => b.addEventListener('click', () => { WR.filter = b.dataset.f; renderWords(); }));
+    $$('.wr-say', R).forEach(b => b.addEventListener('click', () => say(b.dataset.say)));
+    const go = $('#wrGo', R); if (go) go.addEventListener('click', wStart);
+  }
+  function wModeIc(m) {
+    const p = { match: '<path d="M4 7h6M14 17h6M10 7l4 10" stroke="#0A1726" stroke-width="2.4" stroke-linecap="round" fill="none"/>', cloze: '<path d="M3 15h5M16 15h5" stroke="#0A1726" stroke-width="2.4" stroke-linecap="round"/><rect x="9" y="11" width="6" height="7" rx="1.5" fill="#F4B63F" stroke="#0A1726" stroke-width="2"/>',
+      spell: '<rect x="3" y="7" width="8" height="10" rx="2" fill="#F6EBD0" stroke="#0A1726" stroke-width="2"/><rect x="13" y="7" width="8" height="10" rx="2" fill="#F4B63F" stroke="#0A1726" stroke-width="2"/>', pick: '<path d="M5 12l4 4 10-10" stroke="#1E9E6A" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>' }[m];
+    return '<svg class="wmi" viewBox="0 0 24 24" aria-hidden="true">' + p + '</svg>';
+  }
+  /* ---------- a round: 8 tasks, the words to fix first ---------- */
+  const wShuf = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const wCanSpell = w => /^[a-z]+(-[a-z]+)?$/.test(w) && w.replace('-', '').length <= 13;
+  function wPrio(sea, set) {
+    const pr = o => { const s = wStat(sea, o.w); return (s[0] - s[1]) * 3 + (!s[0] ? 2 : 0) + (s[2] ? -2 : 2) + (s[3] ? -2 : 0) + Math.random() * 2.5; };
+    return set.map(o => [pr(o), o]).sort((a, b) => b[0] - a[0]).map(x => x[1]);
+  }
+  function wStart() {
+    const sea = WR.sea, set = WORD_SETS[sea] || []; if (set.length < 4) return;
+    const P = wPrio(sea, set), take = (n, ok) => { const out = []; for (const o of P) { if (out.length >= n) break; if (!ok || ok(o)) out.push(o); } return out; };
+    const top = take(6), sp = take(2, o => wCanSpell(o.w));
+    const tasks = [
+      { m: 'match', k: 'pic', words: wShuf(take(4)) },
+      { m: 'cloze', o: top[0] }, { m: 'spell', o: sp[0] || top[1] }, { m: 'pick', o: top[1] },
+      { m: 'match', k: 'zh', words: wShuf(P.slice(2, 6).length === 4 ? P.slice(2, 6) : take(4)) },
+      { m: 'cloze', o: top[2] }, { m: 'spell', o: sp[1] || top[3] }, { m: 'pick', o: top[3] }
+    ].map(t => (t.m === 'spell' && !wCanSpell(t.o.w) ? Object.assign(t, { m: 'pick' }) : t));
+    WR.g = { sea, tasks, i: 0, items: [], right: 0, n: 0, t0: Date.now(), id: Date.now().toString(36) + Math.random().toString(36).slice(2, 8) };
+    wRenderTask();
+  }
+  function wMis(w) {                                          // three believable wrong spellings
+    const out = new Set(), V = { a: 'e', e: 'a', i: 'e', o: 'u', u: 'o' }, letters = w.split('');
+    const idx = () => { let i; do { i = Math.floor(Math.random() * letters.length); } while (!/[a-z]/.test(letters[i])); return i; };
+    for (let tries = 0; out.size < 3 && tries < 80; tries++) {
+      const a = letters.slice(), r = Math.random(), i = idx();
+      if (r < .3 && i < a.length - 1 && /[a-z]/.test(a[i + 1]) && a[i] !== a[i + 1]) [a[i], a[i + 1]] = [a[i + 1], a[i]];
+      else if (r < .55 && V[a[i]]) a[i] = V[a[i]];
+      else if (r < .75 && i > 0 && a[i] === a[i - 1]) a.splice(i, 1);
+      else if (r < .9 && !/[aeiou]/.test(a[i]) && a[i] !== a[i + 1]) a.splice(i, 0, a[i]);
+      else if (a.length > 4) a.splice(i, 1);
+      const s = a.join(''); if (s !== w && /[a-z]/.test(s)) out.add(s);
+    }
+    return [...out];
+  }
+  function wLog(o, mode, ok, picked) { const G = WR.g; G.items.push([o.w, mode, ok ? 1 : 0, picked || '']); G.n++; if (ok) G.right++; }
+  function wRenderTask() {
+    const G = WR.g, R = $('#mxWords'); if (!G || !G.tasks || !R) return;
+    if (G.i >= G.tasks.length) { wFinish(); return; }
+    const T = G.tasks[G.i], set = WORD_SETS[G.sea];
+    const pips = '<div class="wr-pips">' + G.tasks.map((_, k) => '<i class="' + (k < G.i ? 'd' : k === G.i ? 'c' : '') + '"></i>').join('') + '</div>';
+    let head = '', inner = '';
+    T.tries = 0; T.done = false;
+    if (T.m === 'match') {
+      head = T.k === 'pic' ? 'Match the word and the picture' : 'Match the word and the Chinese';
+      const right = wShuf(T.words);
+      inner = '<div class="wr-match"><div class="wr-col">' + T.words.map(o => '<button class="wr-mb w" data-w="' + esc(o.w) + '">' + esc(o.w) + '</button>').join('') + '</div>' +
+        '<div class="wr-col">' + right.map(o => '<button class="wr-mb ' + (T.k === 'pic' ? 'p' : 'z') + '" data-w="' + esc(o.w) + '">' + (T.k === 'pic' ? o.pic : '<span class="wr-zh">' + esc(o.zh) + '</span>') + '</button>').join('') + '</div></div>';
+      T.bad = {};
+    } else if (T.m === 'cloze') {
+      head = 'Fill the gap';
+      const opts = wShuf([T.o].concat(wShuf(set.filter(o => o !== T.o)).slice(0, 3)));
+      inner = '<div class="card wr-q"><p class="wr-sent">' + esc(T.o.cl).replace('___', '<span class="wr-gap" id="wrGap">?</span>') + '</p></div>' +
+        '<div class="wr-opts">' + opts.map(o => '<button class="wr-ob" data-w="' + esc(o.w) + '">' + esc(o.w) + '</button>').join('') + '</div>';
+    } else if (T.m === 'pick') {
+      head = 'Which spelling is right?';
+      const opts = wShuf([T.o.w].concat(wMis(T.o.w)));
+      inner = '<div class="card wr-q wr-qp"><div class="wr-qpic">' + T.o.pic + '</div><div class="wr-zh big">' + esc(T.o.zh) + '</div></div>' +
+        '<div class="wr-opts">' + opts.map(s => '<button class="wr-ob sp" data-w="' + esc(s) + '">' + esc(s) + '</button>').join('') + '</div>';
+    } else {
+      head = 'Build the word';
+      const w = T.o.w, letters = w.replace('-', '').split(''), ab = 'abcdefghijklmnoprstuvy';
+      const decoy = []; while (decoy.length < 3) { const c = ab[Math.floor(Math.random() * ab.length)]; if (letters.indexOf(c) < 0 && decoy.indexOf(c) < 0) decoy.push(c); }
+      T.tiles = wShuf(letters.concat(decoy)).map((c, k) => ({ c, k, used: false })); T.slots = w.split('').map(c => (c === '-' ? { fixed: '-' } : { t: null }));
+      inner = '<div class="card wr-q wr-qp"><div class="wr-qpic">' + T.o.pic + '</div><div class="wr-zh big">' + esc(T.o.zh) + '</div></div>' +
+        '<div class="wr-slots" id="wrSlots"></div><div class="wr-tiles" id="wrTiles"></div>';
+    }
+    R.innerHTML = '<div class="wr-game"><div class="wr-gtop"><button class="icon tp-back" id="wrQuit" aria-label="Stop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="#0A1726" stroke-width="3.2" stroke-linecap="round"/></svg></button>' + pips + '</div>' +
+      '<h2 class="wr-head">' + head + '</h2><div class="wr-area">' + inner + '</div><div class="wr-fb" id="wrFb"></div></div>';
+    $('#wrQuit', R).addEventListener('click', () => { WR.g = null; renderWords(); });
+    if (T.m === 'match') wWireMatch(T);
+    else if (T.m === 'spell') { wPaintSpell(T); }
+    else $$('.wr-ob', R).forEach(b => b.addEventListener('click', () => wChoose(T, b)));
+  }
+  function wFeedback(T, ok, extra) {
+    const fb = $('#wrFb'); if (!fb) return;
+    T.done = true;
+    const o = T.o || {};
+    fb.innerHTML = '<div class="wr-fbin ' + (ok ? 'ok' : 'no') + '"><div class="wr-fbt"><b>' + (ok ? pickOne(['Great!', 'Nice!', 'Yes!', 'Super!']) : 'Remember:') + '</b>' +
+      (o.w ? '<span class="wr-fbw">' + esc(o.w) + ' · ' + esc(o.zh) + (canSay() ? ' <button class="wr-say" data-say="' + esc(o.w) + '" aria-label="Say it">' + SPK + '</button>' : '') + '</span>' : '') + (extra || '') + '</div>' +
+      '<button class="btn wr-next" id="wrNext">Next ›</button></div>';
+    const n = $('#wrNext', fb); n.addEventListener('click', () => { WR.g.i++; wRenderTask(); }); n.focus({ preventScroll: true });
+    const s = $('.wr-say', fb); if (s) s.addEventListener('click', () => say(s.dataset.say));
+    if (o.w && ok) say(o.w);
+  }
+  const pickOne = a => a[Math.floor(Math.random() * a.length)];
+  function wChoose(T, b) {
+    if (T.done || b.disabled) return;
+    const right = T.m === 'pick' ? T.o.w : T.o.w, ok = b.dataset.w === right;
+    if (ok) {
+      b.classList.add('ok'); wOk();
+      if (!T.tries) wLog(T.o, T.m, true);
+      if (T.m === 'cloze') { const g = $('#wrGap'); if (g) { g.textContent = T.o.w; g.classList.add('ok'); } }
+      $$('.wr-ob').forEach(x => { if (x !== b) x.disabled = true; });
+      wFeedback(T, !T.tries);
+      return;
+    }
+    wNo(); b.classList.add('no'); b.disabled = true; fxShake(b);
+    if (!T.tries) wLog(T.o, T.m, false, b.dataset.w);
+    T.tries++;
+    if (T.tries >= 2) {                                       // show it: tap the green one
+      $$('.wr-ob').forEach(x => { if (x.dataset.w === right) x.classList.add('show'); else x.classList.add('off'); });
+    }
+  }
+  function fxShake(el) { if (el && el.animate && !document.documentElement.classList.contains('calm')) el.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(-7px)' }, { transform: 'translateX(7px)' }, { transform: 'translateX(0)' }], { duration: 260 }); }
+  function wWireMatch(T) {
+    let selL = null, selR = null, left = T.words.length;
+    const tryPair = () => {
+      if (!selL || !selR) return;
+      const a = selL, b = selR; selL = selR = null;
+      $$('.wr-mb.sel').forEach(x => x.classList.remove('sel'));
+      const w = a.dataset.w, o = T.words.find(x => x.w === w);
+      if (b.dataset.w === w) {
+        a.classList.add('ok'); b.classList.add('ok'); a.disabled = b.disabled = true; wOk();
+        if (!T.bad[w]) wLog(o, 'match', true);
+        if (T.k === 'pic' && canSay()) say(w);
+        if (--left === 0) wFeedback(T, !Object.keys(T.bad).length, '<span class="wr-fbw">' + T.words.map(x => esc(x.w) + ' ' + esc(x.zh)).join(' · ') + '</span>');
+      } else {
+        wNo(); fxShake(a); fxShake(b);
+        if (!T.bad[w]) { T.bad[w] = 1; const p = T.words.find(x => x.w === b.dataset.w); wLog(o, 'match', false, T.k === 'pic' ? b.dataset.w : (p ? p.zh : '')); }
+      }
+    };
+    $$('.wr-mb').forEach(b => b.addEventListener('click', () => {
+      if (b.disabled || T.done) return;
+      const isL = b.classList.contains('w');
+      $$('.wr-mb.' + (isL ? 'w' : 'p,.wr-mb.z')).forEach(x => x.classList.remove('sel'));
+      b.classList.add('sel');
+      if (isL) selL = b; else selR = b;
+      tryPair();
+    }));
+  }
+  function wPaintSpell(T) {
+    const S = $('#wrSlots'), Tl = $('#wrTiles'); if (!S || !Tl) return;
+    S.innerHTML = T.slots.map((s, k) => s.fixed ? '<span class="wr-sl fx">' + s.fixed + '</span>' : '<button class="wr-sl' + (s.t ? ' f' : '') + (s.bad ? ' bad' : '') + '" data-k="' + k + '">' + (s.t ? s.t.c : '') + '</button>').join('');
+    Tl.innerHTML = T.tiles.map(t => '<button class="wr-tile' + (t.used ? ' used' : '') + '" data-k="' + t.k + '"' + (t.used ? ' disabled' : '') + '>' + t.c + '</button>').join('') +
+      (T.tries >= 2 && !T.done ? '<button class="btn cream wr-show" id="wrShow">Show me</button>' : '');
+    $$('.wr-tile', Tl).forEach(b => b.addEventListener('click', () => {
+      if (T.done) return;
+      const t = T.tiles.find(x => x.k === +b.dataset.k), s = T.slots.find(x => !x.fixed && !x.t); if (!t || !s || t.used) return;
+      s.t = t; t.used = true; T.slots.forEach(x => { delete x.bad; });
+      wPaintSpell(T);
+      if (!T.slots.some(x => !x.fixed && !x.t)) wCheckSpell(T);
+    }));
+    $$('.wr-sl[data-k]', S).forEach(b => b.addEventListener('click', () => {
+      if (T.done) return;
+      const s = T.slots[+b.dataset.k]; if (!s || !s.t) return;
+      s.t.used = false; s.t = null; T.slots.forEach(x => { delete x.bad; }); wPaintSpell(T);
+    }));
+    const sh = $('#wrShow'); if (sh) sh.addEventListener('click', () => {
+      T.slots.forEach(s => { if (s.t) s.t.used = false; s.t = null; });
+      T.o.w.split('').forEach((c, k) => { const s = T.slots[k]; if (s.fixed) return; const t = T.tiles.find(x => x.c === c && !x.used); if (t) { t.used = true; s.t = t; } });
+      T.done = true; wPaintSpell(T); $$('#wrSlots .wr-sl').forEach(x => x.classList.add('ok'));
+      wFeedback(T, false);
+    });
+  }
+  function wCheckSpell(T) {
+    const got = T.slots.map(s => s.fixed || s.t.c).join('');
+    if (got === T.o.w) {
+      wOk(); if (!T.tries) wLog(T.o, 'spell', true);
+      T.done = true; $$('#wrSlots .wr-sl').forEach(x => x.classList.add('ok')); $$('#wrTiles .wr-tile').forEach(x => { x.disabled = true; });
+      wFeedback(T, !T.tries);
+      return;
+    }
+    wNo(); if (!T.tries) wLog(T.o, 'spell', false, got);
+    T.tries++;
+    T.slots.forEach((s, k) => { if (!s.fixed && s.t.c !== T.o.w[k]) s.bad = true; });
+    wPaintSpell(T); fxShake($('#wrSlots'));
+  }
+  function wFinish() {
+    const G = WR.g, R = $('#mxWords'), sec = Math.round((Date.now() - G.t0) / 1000);
+    const left = WR.data ? WR.data.coinRoundsLeft : 3, predXp = 10 + 2 * G.right, predCoins = left > 0 ? 2 * G.right : 0;
+    const bad = G.items.filter(x => !x[2]).map(x => x[0]).filter((w, k, a) => a.indexOf(w) === k);
+    R.innerHTML = '<div class="wr-game wr-end"><div class="card wr-endc"><div class="wr-endf">' + gator(G.right >= G.n * .8 ? 'happy' : 'look') + '</div><h2>' + (G.right === G.n ? 'Perfect!' : G.right >= G.n * .7 ? 'Well done!' : 'Good try!') + '</h2>' +
+      '<div class="dscore"><b>' + G.right + '</b><span>/ ' + G.n + '</span></div><p class="rc-sub">words right the first time</p>' +
+      (bad.length ? '<div class="wr-tofix"><span>To fix:</span>' + bad.map(w => '<b>' + esc(w) + '</b>').join('') + '</div>' : '') +
+      '<div class="wr-endr"><span class="drw">' + COIN + ' <b id="wrCoins">+' + predCoins + '</b></span>' +
+      '<div class="rc-xp" id="rXp"><div class="r"><b class="lv">Level</b><span class="gain">+' + predXp + ' XP</span></div><div class="rc-bar"><i></i><b class="shn"></b></div></div></div>' +
+      '<div class="wr-endb"><button class="btn cream" id="wrGl">My glossary</button><button class="btn" id="wrAgain">Play again</button></div></div></div>';
+    if (G.right === G.n) wTone([[523, .1], [659, .1], [784, .1], [1047, .25]]);
+    $('#wrGl', R).addEventListener('click', () => { WR.g = null; WR.view = 'gloss'; WR.filter = bad.length ? 'fix' : 'all'; renderWords(); });
+    $('#wrAgain', R).addEventListener('click', () => { WR.g = null; wStart(); });
+    if (previewXp) { try { previewXp(predXp); } catch (e) { } }
+    // my glossary changes at once, before the server answers
+    const d = WR.data || (WR.data = { seas: {}, coinRoundsLeft: 3 }), m = d.seas[G.sea] || (d.seas[G.sea] = {});
+    G.items.forEach(x => { const s = m[x[0]] || (m[x[0]] = [0, 0, 0, 0]); s[0]++; s[1] += x[2]; s[3] = s[2] && x[2] ? 1 : 0; s[2] = x[2]; });
+    d.coinRoundsLeft = Math.max(0, left - 1); lsSet(wKey(), d);
+    const body = { sea: G.sea, id: G.id, sec, items: G.items };
+    WR.g = { done: true, sea: G.sea };
+    if (!API) return;
+    call('saveWords', body).then(r => {
+      const a = r && r.award, c = $('#wrCoins');
+      if (a && c) c.textContent = '+' + ((a.coins || 0) + (a.levelCoins || 0));
+      if (r && r.state) {
+        const x = (ME.seas || []).find(y => y.id === G.sea); if (x) x.coins = r.state.coins;
+        if (OPTS.sea === G.sea && OPTS.onFresh) OPTS.onFresh({ state: r.state });
+        paint();
+      }
+      if (a && typeof a.coinRoundsLeft === 'number') { d.coinRoundsLeft = a.coinRoundsLeft; lsSet(wKey(), d); }
+      WR.asked = false; wLoad(true);
+    }, () => { const c = $('#wrCoins'); if (c) c.textContent = 'not saved'; });
+  }
    
   const LORE = [
     'Long ago, the city of Mathlantis sank into the sea.',
@@ -3168,7 +3692,7 @@ window.MXS = (() => {
   }
 
   return {
-    start, show, close, setTab, paint, status, toast, pop, closeModal, levelUp, previewXp, bookColor, fx, gator, onFinn, onCombo, onScene, call, seaUrl, harbourUrl, boot: BOOT, api: API,
+    start, show, close, setTab, paint, status, toast, pop, closeModal, levelUp, previewXp, bookColor, fx, openWords, hasWords, gator, onFinn, onCombo, onScene, call, seaUrl, harbourUrl, boot: BOOT, api: API,
     soundOn: () => prefs.sound !== false,
     me: () => ME, screen: () => screen,
     

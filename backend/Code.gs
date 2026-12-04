@@ -173,7 +173,9 @@ const HEAD = {
   Log: ['Time', 'Email', 'Class', 'Class No', 'Name', 'Sea', 'Island', 'Island name', 'Stars', '1st try', 'Questions',
     '1st try %', 'Coins earned', 'Best combo', 'Seconds', 'Round ID', 'Skills', 'XP earned', 'Wrong answers'],
   Grants: ['Time', 'Teacher', 'Email', 'Class', 'Class No', 'Name', 'Sea', 'Opened up to island', 'Islands newly opened'],
-  Daily: ['Time', 'Day', 'Email', 'Class', 'Class No', 'Name', 'Sea', 'Islands', '1st try', 'Questions', '1st try %', 'Seconds', 'XP given', 'Coins given', 'Round ID', 'Wrong answers']
+  Daily: ['Time', 'Day', 'Email', 'Class', 'Class No', 'Name', 'Sea', 'Islands', '1st try', 'Questions', '1st try %', 'Seconds', 'XP given', 'Coins given', 'Round ID', 'Wrong answers'],
+  Storm: ['Time', 'Email', 'Class', 'Class No', 'Name', 'Sea', 'Level', 'Concepts (islands)', '1st try', 'Questions', '1st try %', 'Seconds', 'XP given', 'Coins given', 'Round ID', 'Wrong answers', 'By concept (island:right/questions)'],
+  Words: ['Time', 'Email', 'Class', 'Class No', 'Name', 'Sea', 'Word', 'Mode', 'Right', 'Picked', 'Round ID']
 };
 const COL_UPDATED = 11; // 0-based column of "Updated" in Progress
 const COL_STATE = 12;   // 0-based column of "State" in Progress
@@ -221,9 +223,10 @@ function passEmail_(pass) {
 function api(pass, fn, args) {
   const fns = { getMe: getMe, register: register, saveProgress: saveProgress, getLeaderboard: getLeaderboard, getTeacherData: getTeacherData,
     buyItem: buyItem, useItem: useItem, grantIslands: grantIslands, getAnalytics: getAnalytics,
-    getDaily: getDaily, saveDaily: saveDaily, getOpenSeas: getOpenSeas, setOpenSea: setOpenSea };
+    getDaily: getDaily, saveDaily: saveDaily, getOpenSeas: getOpenSeas, setOpenSea: setOpenSea,
+    getStorm: getStorm, saveStorm: saveStorm, setStorm: setStorm, getWords: getWords, saveWords: saveWords };
   if (!fns[fn]) throw new Error('Unknown call: ' + fn);
-  PASS_EMAIL_ = '';
+  PASS_EMAIL_ = ''; STORM_SRC_ = null; STORM_SET_ = null;
   if (pass) {
     const e = passEmail_(pass);
     if (!e) {                    // out of date or changed: never fall back to another Google account
@@ -977,6 +980,259 @@ function saveDaily(r) {
   });
 }
 
+/* =====================================================================
+ * Class Storm（全級自適應 Boss，2026年12月）
+ * 每片海、每一級（例如 S4-CH2 嘅 S4 同 S5）各自計一條「Storm 能量」：
+ *   能量 = 呢級學生喺呢片海累積嘅錯答案（Log + Daily），夠 STORM.need 次；而且至少 STORM.half 嘅學生玩過。
+ * 解鎖之後，學生要過咗一半島（有星）先可以打。題目揀全級最多人「仲未清」嘅概念（最後一次做嗰個島答啱率 < 80%）。
+ * 老師頁可以改 need、或者強制開 / 關（Script Properties: STORM_SET）。
+ * ===================================================================== */
+const STORM = { need: 60, half: 0.5, concepts: 4, clearPct: 0.8, xp: 60, coins: 40, xpAgain: 10 };
+let STORM_SET_ = null;
+function stormSet_() {
+  if (STORM_SET_) return STORM_SET_;
+  try { STORM_SET_ = JSON.parse(PropertiesService.getScriptProperties().getProperty('STORM_SET') || '{}') || {}; } catch (e) { STORM_SET_ = {}; }
+  return STORM_SET_;
+}
+function stormConf_(sea, lv) {
+  const o = stormSet_()[sea + '|' + lv] || {};
+  return { need: Math.max(1, Math.round(Number(o.need) || STORM.need)), mode: o.mode === 'on' || o.mode === 'off' ? o.mode : 'auto' };
+}
+/** The last Storm rows: [time ms, email, sea, level, concepts [0-based], 1st try, questions, xp, coins, id, by [[isl, f, q]]] */
+function stormRows_(max) {
+  const sh = sh_('Storm'), last = sh ? sh.getLastRow() : 0;
+  if (last < 2) return [];
+  const from = Math.max(2, last - (max || 5000) + 1);
+  return sh.getRange(from, 1, last - from + 1, 17).getValues().map(function (r) {
+    const by = String(r[16] || '').split(',').map(function (x) { const m = x.match(/^(\d+):(\d+)\/(\d+)$/); return m ? [Number(m[1]) - 1, Number(m[2]), Number(m[3])] : null; }).filter(function (x) { return x; });
+    return [ms_(r[0]), String(r[1]).trim().toLowerCase(), String(r[5]), String(r[6]), String(r[7]).split(',').map(function (k) { return (Number(k) || 1) - 1; }), Number(r[8]) || 0, Number(r[9]) || 0, Number(r[12]) || 0, Number(r[13]) || 0, String(r[14]), by];
+  });
+}
+function wrongCount_(cell) { if (!cell) return 0; try { const w = JSON.parse(cell); return Array.isArray(w) ? w.length : 0; } catch (e) { return 0; } }
+/**
+ * Everything about one Class Storm (one sea × one level), for students and the teacher. Cached 5 minutes.
+ * { sea, level, need, mode, wrongs, players, students, half, pct (0–100), open, concepts: [isl], islands: [{ isl, name, tries, acc, uncleared, players, stormQ, stormF }], tries, done }
+ */
+function stormStats_(sea, lv, fresh) {
+  const cache = CacheService.getScriptCache(), ck = 'storm_' + sea + '_' + lv;
+  if (!fresh) { try { const hit = cache.get(ck); if (hit) return JSON.parse(hit); } catch (e) { } }
+  const conf = SEAS[sea], n = conf.islands.length, cf = stormConf_(sea, lv), src = stormSrc_(), st = src.st, lg = src.lg;
+  let students = 0;
+  for (let i = 1; i < st.length; i++) { const e = String(st[i][0]).trim().toLowerCase(); if (e && !isTeacherEmail_(e) && levelOf_(st[i][1]) === lv) students++; }
+  let wrongs = 0;
+  const players = {}, last = {}, isl = [];                      // last[email|island] = [time, f, q]
+  for (let k = 0; k < n; k++) isl.push({ isl: k, name: conf.islands[k], tries: 0, f: 0, q: 0, uncleared: 0, players: 0, stormQ: 0, stormF: 0 });
+  const seenP = {};
+  lg.forEach(function (r) {
+    if (String(r[5]) !== sea || levelOf_(r[2]) !== lv) return;
+    const e = String(r[1]).trim().toLowerCase(); if (!e || isTeacherEmail_(e)) return;
+    players[e] = 1;
+    const k = (Number(r[6]) || 1) - 1; if (k < 0 || k >= n) return;
+    const f = Number(r[9]) || 0, q = Number(r[10]) || 0, t = ms_(r[0]), x = isl[k];
+    x.tries++; x.f += f; x.q += q; if (!seenP[e + '|' + k]) { seenP[e + '|' + k] = 1; x.players++; }
+    wrongs += wrongCount_(r[18]);
+    const key = e + '|' + k; if (!last[key] || last[key][0] <= t) last[key] = [t, f, q];
+  });
+  src.daily.forEach(function (r) {
+    if (String(r[6]) === sea && levelOf_(r[3]) === lv && !isTeacherEmail_(String(r[2]).trim().toLowerCase())) wrongs += wrongCount_(r[15]);
+  });
+  let tries = 0; const doneBy = {};
+  src.storm.forEach(function (s) {
+    if (s[2] !== sea || s[3] !== lv || isTeacherEmail_(s[1])) return;
+    tries++; doneBy[s[1]] = 1;
+    s[10].forEach(function (b) {
+      if (b[0] < 0 || b[0] >= n) return;
+      isl[b[0]].stormQ += b[2]; isl[b[0]].stormF += b[1];
+      const key = s[1] + '|' + b[0]; if (!last[key] || last[key][0] <= s[0]) last[key] = [s[0], b[1], b[2]];   // a Storm answer also counts as the latest try
+    });
+  });
+  Object.keys(last).forEach(function (key) { const v = last[key], k = Number(key.split('|').pop()); if (v[2] && v[1] / v[2] < STORM.clearPct) isl[k].uncleared++; });
+  const half = Math.max(1, Math.ceil(students * STORM.half));
+  const nPlayers = Object.keys(players).length;
+  const pct = Math.floor(100 * Math.min(1, wrongs / cf.need, nPlayers / half));
+  const open = cf.mode === 'on' ? true : cf.mode === 'off' ? false : pct >= 100;
+  const cand = isl.filter(function (x) { return !isBossName_(x.name) && x.q > 0; });
+  cand.sort(function (a, b) { return b.uncleared - a.uncleared || (a.f / a.q) - (b.f / b.q) || a.isl - b.isl; });
+  let concepts = cand.slice(0, STORM.concepts).map(function (x) { return x.isl; });
+  if (concepts.length < 2) concepts = isl.filter(function (x) { return !isBossName_(x.name); }).slice(0, STORM.concepts).map(function (x) { return x.isl; });   // hardly any data yet (teacher opened it early)
+  const out = { sea: sea, level: lv, need: cf.need, mode: cf.mode, wrongs: wrongs, players: nPlayers, students: students, half: half, pct: pct, open: open,
+    concepts: concepts.sort(function (a, b) { return a - b; }), tries: tries, done: Object.keys(doneBy).length,
+    islands: isl.map(function (x) { return { isl: x.isl, name: x.name, tries: x.tries, acc: x.q ? Math.round(x.f / x.q * 100) : null, uncleared: x.uncleared, players: x.players, stormQ: x.stormQ, stormF: x.stormF }; }) };
+  try { cache.put(ck, JSON.stringify(out), 300); } catch (e) { }
+  return out;
+}
+/** The tables a Class Storm needs, read once per call (the Teacher page asks for every sea at once). */
+let STORM_SRC_ = null;
+function stormSrc_() {
+  if (STORM_SRC_) return STORM_SRC_;
+  const lgSh = sh_('Log'), lgLast = lgSh.getLastRow(), lgCols = Math.min(Math.max(15, lgSh.getLastColumn()), 19);
+  const dsh = sh_('Daily'), dl = dsh ? dsh.getLastRow() : 0;
+  STORM_SRC_ = { st: table_('Students').v, lg: lgLast >= 2 ? lgSh.getRange(2, 1, lgLast - 1, lgCols).getValues() : [],
+    daily: dl >= 2 && dsh.getLastColumn() >= 16 ? dsh.getRange(2, 1, dl - 1, 16).getValues() : [], storm: stormRows_() };
+  return STORM_SRC_;
+}
+/** Islands with at least one star (Boss island not counted) and how many are needed to fight the Storm. */
+function stormNeedIslands_(sea) { const c = SEAS[sea].islands.filter(function (nm) { return !isBossName_(nm); }).length; return Math.ceil(c / 2); }
+/** Sea map: this student's Class Storm. */
+function getStorm(sea) {
+  const email = email_();
+  if (!email) throw new Error('Please sign in with your school Google account.');
+  if (!SEAS[sea]) throw new Error('Unknown sea: ' + sea);
+  ensureSheets_();
+  const teacher = isTeacher_(), st = table_('Students'), i = findRow_(st.v, email), profile = i > 0 ? profileFrom_(st.v[i]) : null;
+  let lv = levelOf_(profile && profile.cls);
+  if (teacher && !seaOpen_(sea, lv)) lv = SEAS[sea].level;
+  if (!teacher && !seaOpen_(sea, lv)) throw new Error('This sea is not for your class.');
+  const s = stormStats_(sea, lv), mine = progressOf_(table_('Progress').v, email)[sea], conf = SEAS[sea];
+  const cleared = mine ? mine.stars.filter(function (x, k) { return x >= 1 && !isBossName_(conf.islands[k]); }).length : 0;
+  let best = null, tries = 0, rewarded = false;
+  stormRows_().forEach(function (r) { if (r[1] === email && r[2] === sea) { tries++; if (r[8] > 0) rewarded = true; if (!best || r[5] / (r[6] || 1) > best.f / (best.q || 1)) best = { f: r[5], q: r[6] }; } });
+  return { sea: sea, level: lv, pct: s.pct, open: s.open || teacher, wrongs: s.wrongs, need: s.need, players: s.players, half: s.half, students: s.students,
+    concepts: s.concepts, names: s.concepts.map(function (k) { return conf.islands[k]; }),
+    cleared: cleared, needIslands: stormNeedIslands_(sea), canFight: teacher || (s.open && cleared >= stormNeedIslands_(sea)),
+    tries: tries, best: best, firstReward: !rewarded, reward: { xp: STORM.xp, coins: STORM.coins, xpAgain: STORM.xpAgain } };
+}
+/** A finished Class Storm: r = { sea, concepts, first, n, sec, id, wrongs, by: [[island, f, q], …] }. First finish: STORM.xp + coins; later: STORM.xpAgain XP. */
+function saveStorm(r) {
+  const email = email_();
+  if (!email) throw new Error('Please sign in with your school Google account.');
+  r = r || {};
+  const sea = String(r.sea || ''), conf = SEAS[sea];
+  if (!conf) throw new Error('Unknown sea: ' + sea);
+  if (!levelOk_(sea, email)) throw new Error('This sea is not for your class.');
+  ensureSheets_();
+  const id = String(r.id || '').slice(0, 40), cache = CacheService.getScriptCache();
+  return withLock_(function () {
+    const st = table_('Students'), si = findRow_(st.v, email), profile = si > 0 ? profileFrom_(st.v[si]) || {} : {};
+    const teacher = isTeacher_();
+    let lv = levelOf_(profile.cls); if (teacher && !seaOpen_(sea, lv)) lv = conf.level;
+    const rows = stormRows_();
+    if (id && (cache.get('s_' + id) || rows.some(function (d) { return d[9] === id; }))) return { ok: true, rewarded: false, repeat: true };
+    const info = getStorm(sea);
+    if (!info.canFight) throw new Error('The Class Storm is not open for you yet.');
+    const n = conf.islands.length, q = Math.max(0, Math.min(40, Math.round(Number(r.n) || 0))), f = Math.max(0, Math.min(q, Math.round(Number(r.first) || 0)));
+    const by = (Array.isArray(r.by) ? r.by : []).map(function (b) { return [Math.round(Number(b && b[0])), Math.max(0, Math.round(Number(b && b[1]) || 0)), Math.max(0, Math.round(Number(b && b[2]) || 0))]; })
+      .filter(function (b) { return b[0] >= 0 && b[0] < n && b[2] > 0 && b[1] <= b[2]; }).slice(0, 12);
+    const concepts = (Array.isArray(r.concepts) ? r.concepts : []).map(function (k) { return Math.round(Number(k)); }).filter(function (k) { return k >= 0 && k < n; }).slice(0, 8);
+    const first = !rows.some(function (d) { return d[1] === email && d[2] === sea && d[8] > 0; });
+    const award = { xp: q ? (first ? STORM.xp : STORM.xpAgain) : 0, coins: q && first ? STORM.coins : 0, levelCoins: 0, storm: true, rewarded: !!q && first };
+    let level = levelInfo_(si > 0 ? st.v[si][COL_XP] : 0), state = null;
+    if (si > 0 && award.xp) {
+      const xp0 = Math.max(0, Number(st.v[si][COL_XP]) || 0), a = levelInfo_(xp0), b = levelInfo_(xp0 + award.xp);
+      st.sh.getRange(si + 1, COL_XP + 1).setValue(xp0 + award.xp);
+      if (b.level > a.level) { award.levelUp = b.level; award.levelCoins = (b.level - a.level) * LEVEL.coins; }
+      level = b;
+    }
+    if (award.coins + award.levelCoins) {
+      const pr = table_('Progress'), j = findRow_(pr.v, email, sea), prev = j > 0 ? pr.v[j] : null;
+      let s = null;
+      if (prev) { try { s = cleanState_(JSON.parse(prev[COL_STATE]), n); } catch (e) { s = null; } }
+      if (!s) s = cleanState_({}, n);
+      s.coins += award.coins + award.levelCoins;
+      const row = progressRow_(email, sea, s, prev ? prev[COL_SA] : '', Date.now());
+      if (j > 0) pr.sh.getRange(j + 1, 1, 1, row.length).setValues([row]); else pr.sh.appendRow(row);
+      state = s;
+    }
+    sh_('Storm').appendRow([new Date(), email, profile.cls || '', profile.no || '', profile.name || '', sea, lv, concepts.map(function (k) { return k + 1; }).join(','), f, q, q ? Math.round(f / q * 100) : '',
+      Math.max(0, Math.round(Number(r.sec) || 0)), award.xp, award.coins + award.levelCoins, id, wrongsCell_(r.wrongs), by.map(function (b) { return (b[0] + 1) + ':' + b[1] + '/' + b[2]; }).join(',')]);
+    if (id) cache.put('s_' + id, '1', 21600);
+    cache.remove('storm_' + sea + '_' + lv); STORM_SRC_ = null;
+    clearBoards_(lv);
+    return { ok: true, rewarded: award.rewarded, award: award, level: level, state: state };
+  });
+}
+/** Teacher page: change one Class Storm. o = { need, mode: 'auto' | 'on' | 'off' }. Returns the new stats. */
+function setStorm(sea, level, o) {
+  if (!isTeacher_()) throw new Error('Teachers only.');
+  if (!SEAS[sea]) throw new Error('Unknown sea: ' + sea);
+  level = String(level || ''); if (seaLevels_(sea).indexOf(level) < 0) throw new Error('This sea is not open to ' + level + '.');
+  o = o || {};
+  return withLock_(function () {
+    const props = PropertiesService.getScriptProperties();
+    let m = {}; try { m = JSON.parse(props.getProperty('STORM_SET') || '{}') || {}; } catch (e) { }
+    const k = sea + '|' + level, cur = m[k] || {};
+    if (o.need !== undefined) cur.need = Math.max(5, Math.min(1000, Math.round(Number(o.need) || STORM.need)));
+    if (o.mode !== undefined) cur.mode = o.mode === 'on' || o.mode === 'off' ? o.mode : 'auto';
+    m[k] = cur; props.setProperty('STORM_SET', JSON.stringify(m)); STORM_SET_ = m;
+    return stormStats_(sea, level, true);
+  });
+}
+
+/* =====================================================================
+ * Word Reef（數學英文字，2026年12月）：配對、填句、砌字、揀串法。每個字每次答嘅結果寫入 Words 表（一行一個字）。
+ * 獎勵：每輪 XP = WORDS.xp + 每個答啱 WORDS.xpRight；金幣每個答啱 WORDS.coin，每日頭 WORDS.coinRounds 輪先有。
+ * ===================================================================== */
+const WORDS = { xp: 10, xpRight: 2, coin: 2, coinRounds: 3, modes: ['match', 'cloze', 'spell', 'pick'] };
+/** Words rows: [time ms, day, email, sea, word, mode, right 1/0, picked, id] */
+function wordRows_(max) {
+  const sh = sh_('Words'), last = sh ? sh.getLastRow() : 0;
+  if (last < 2) return [];
+  const from = Math.max(2, last - (max || 20000) + 1);
+  return sh.getRange(from, 1, last - from + 1, 11).getValues().map(function (r) {
+    return [ms_(r[0]), hkDay_(r[0]), String(r[1]).trim().toLowerCase(), String(r[5]), String(r[6]), String(r[7]), Number(r[8]) ? 1 : 0, String(r[9] || ''), String(r[10])];
+  });
+}
+/** Word Reef: this student's record of every word: { seas: { seaId: { word: [tries, right, last right 1/0, the two last right 1/0] } }, coinRoundsLeft, reward } */
+function getWords() {
+  const email = email_();
+  if (!email) throw new Error('Please sign in with your school Google account.');
+  ensureSheets_();
+  const out = {}, day = hkDay_(new Date()), ids = {};
+  let roundsToday = 0;
+  wordRows_().forEach(function (w) {
+    if (w[2] !== email) return;
+    const o = out[w[3]] || (out[w[3]] = {}), x = o[w[4]] || (o[w[4]] = [0, 0, 0, 0]);
+    x[0]++; x[1] += w[6]; x[3] = x[2] && w[6] ? 1 : 0; x[2] = w[6];
+    if (w[1] === day && !ids[w[8]]) { ids[w[8]] = 1; roundsToday++; }
+  });
+  return { seas: out, coinRoundsLeft: Math.max(0, WORDS.coinRounds - roundsToday), reward: { xp: WORDS.xp, xpRight: WORDS.xpRight, coin: WORDS.coin, coinRounds: WORDS.coinRounds } };
+}
+/** A finished word round: r = { sea, id, sec, items: [[word, mode, right 1/0, picked], …] }. Returns { ok, award, level, state }. */
+function saveWords(r) {
+  const email = email_();
+  if (!email) throw new Error('Please sign in with your school Google account.');
+  r = r || {};
+  const sea = String(r.sea || ''), conf = SEAS[sea];
+  if (!conf) throw new Error('Unknown sea: ' + sea);
+  if (!levelOk_(sea, email)) throw new Error('This sea is not for your class.');
+  ensureSheets_();
+  const id = String(r.id || '').slice(0, 40), cache = CacheService.getScriptCache();
+  return withLock_(function () {
+    const st = table_('Students'), si = findRow_(st.v, email), profile = si > 0 ? profileFrom_(st.v[si]) || {} : {};
+    const day = hkDay_(new Date()), rows = wordRows_(8000);
+    if (id && (cache.get('w_' + id) || rows.some(function (w) { return w[8] === id; }))) return { ok: true, repeat: true };
+    const items = (Array.isArray(r.items) ? r.items : []).slice(0, 40).map(function (x) {
+      return [String(x && x[0] || '').slice(0, 40), WORDS.modes.indexOf(String(x && x[1])) >= 0 ? String(x[1]) : 'pick', x && x[2] ? 1 : 0, String(x && x[3] || '').slice(0, 40)];
+    }).filter(function (x) { return x[0]; });
+    if (!items.length) return { ok: true, award: { xp: 0, coins: 0, levelCoins: 0 } };
+    const ids = {}; rows.forEach(function (w) { if (w[2] === email && w[1] === day) ids[w[8]] = 1; });
+    const right = items.filter(function (x) { return x[2]; }).length, coinOk = Object.keys(ids).length < WORDS.coinRounds;
+    const award = { xp: WORDS.xp + WORDS.xpRight * right, coins: coinOk ? WORDS.coin * right : 0, levelCoins: 0, words: true, coinRoundsLeft: Math.max(0, WORDS.coinRounds - Object.keys(ids).length - 1) };
+    let level = levelInfo_(si > 0 ? st.v[si][COL_XP] : 0), state = null;
+    if (si > 0) {
+      const xp0 = Math.max(0, Number(st.v[si][COL_XP]) || 0), a = levelInfo_(xp0), b = levelInfo_(xp0 + award.xp);
+      st.sh.getRange(si + 1, COL_XP + 1).setValue(xp0 + award.xp);
+      if (b.level > a.level) { award.levelUp = b.level; award.levelCoins = (b.level - a.level) * LEVEL.coins; }
+      level = b;
+    }
+    if (award.coins + award.levelCoins) {
+      const n = conf.islands.length, pr = table_('Progress'), j = findRow_(pr.v, email, sea), prev = j > 0 ? pr.v[j] : null;
+      let s = null;
+      if (prev) { try { s = cleanState_(JSON.parse(prev[COL_STATE]), n); } catch (e) { s = null; } }
+      if (!s) s = cleanState_({}, n);
+      s.coins += award.coins + award.levelCoins;
+      const row = progressRow_(email, sea, s, prev ? prev[COL_SA] : '', Date.now());
+      if (j > 0) pr.sh.getRange(j + 1, 1, 1, row.length).setValues([row]); else pr.sh.appendRow(row);
+      state = s;
+    }
+    const now = new Date(), out = items.map(function (x) { return [now, email, profile.cls || '', profile.no || '', profile.name || '', sea, safeCell_(x[0]), x[1], x[2], safeCell_(x[3]), id]; });
+    const sh = sh_('Words'); sh.getRange(sh.getLastRow() + 1, 1, out.length, out[0].length).setValues(out);
+    if (id) cache.put('w_' + id, '1', 21600);
+    clearBoards_(levelOf_(profile.cls));
+    return { ok: true, award: award, level: level, state: state };
+  });
+}
+
 /**
  * Teacher page (Unlock + Progress): everything about one level (S3 / S4 / S5) in one call.
  * students: [{ email, cls, no, name, joined, lastSeen, xp, level }]
@@ -993,7 +1249,7 @@ function getAnalytics(level) {
   const st = table_('Students').v, pr = table_('Progress').v, lgSh = sh_('Log'), lgLast = lgSh.getLastRow();
   const lgCols = Math.min(Math.max(15, lgSh.getLastColumn()), 19);
   const lg = lgLast >= 2 ? lgSh.getRange(2, 1, lgLast - 1, lgCols).getValues() : [];   // Time … Seconds, + Wrong answers (column S) when it is there
-  const dr = dailyRows_(20000);
+  const dr = dailyRows_(20000), wr = wordRows_(30000);
   const part = function (lv) {
     const ids = seasFor_(lv), seaK = {};
     ids.forEach(function (id, k) { seaK[id] = k; });
@@ -1035,7 +1291,18 @@ function getAnalytics(level) {
     Object.keys(byIsl).forEach(function (g) { byIsl[g].sort(function (a, b) { return b[6] - a[6] || b[5] - a[5]; }).slice(0, 3).forEach(function (r) { mist.push(r); }); });
     const daily = [];                                         // [time ms, student, sea, 1st try, questions, rewarded 1/0]
     dr.forEach(function (d) { const k = seaK[d[3]]; if (k !== undefined && idx[d[2]] !== undefined) daily.push([d[0], idx[d[2]], k, d[5], d[6], d[7] > 0 ? 1 : 0]); });
-    return { level: lv, seas: ids.map(function (id) { return { id: id, name: SEAS[id].name, title: SEAS[id].title, islands: SEAS[id].islands }; }), students: students, prog: prog, log: log, daily: daily, mist: mist };
+    // Class Storm of every sea for this level; Word Reef: [sea, word, tries, wrong, students, { mode: wrong }, [[picked, times] …]]
+    const storm = ids.map(function (id) { const x = stormStats_(id, lv); x.k = seaK[id]; return x; });
+    const wm = {};
+    wr.forEach(function (w) {
+      const k = seaK[w[3]]; if (k === undefined || idx[w[2]] === undefined) return;
+      const key = k + '\u0001' + w[4], o = wm[key] || (wm[key] = { k: k, w: w[4], t: 0, x: 0, s: {}, m: {}, p: {} });
+      o.t++; o.s[idx[w[2]]] = 1;
+      if (!w[6]) { o.x++; o.m[w[5]] = (o.m[w[5]] || 0) + 1; if (w[7]) o.p[w[7]] = (o.p[w[7]] || 0) + 1; }
+    });
+    const words = Object.keys(wm).map(function (key) { const o = wm[key]; return [o.k, o.w, o.t, o.x, Object.keys(o.s).length, o.m, Object.keys(o.p).map(function (p) { return [p, o.p[p]]; }).sort(function (a, b) { return b[1] - a[1]; }).slice(0, 3)]; })
+      .sort(function (a, b) { return b[3] / b[2] - a[3] / a[2] || b[3] - a[3]; });
+    return { level: lv, seas: ids.map(function (id) { return { id: id, name: SEAS[id].name, title: SEAS[id].title, islands: SEAS[id].islands }; }), students: students, prog: prog, log: log, daily: daily, mist: mist, storm: storm, words: words };
   };
   if (level === '*') return { levels: levels, now: Date.now(), parts: levels.map(part) };       // the Teacher page asks for every level at once
   if (levels.indexOf(level) < 0) level = levels[0];
