@@ -784,7 +784,7 @@ html.calm .vwater,html.calm .vamb{display:none}
 .ft td.tc.on{background:#56D9A4}
 .ft td.hi,.ft tr.hi td{background:#FFE7A3}
 .stl{display:inline-block;margin:4px auto 0;text-align:left;color:var(--ol);background:#fff;border:3px solid var(--ol);border-radius:12px;padding:6px 14px 8px}
-.stl-h{display:flex;gap:14px;font-family:var(--round);font-weight:900;font-size:.85rem;color:#4A5868;margin-bottom:2px}
+.stl-h{display:flex;gap:14px;font-family:var(--round);font-weight:900;font-size:.85rem;color:#4A5868;margin-bottom:4px;padding-bottom:4px;border-bottom:3px solid var(--ol)}
 .stl-h span{display:flex;flex-direction:column;line-height:1.05}
 .stl-h small{font-weight:800;font-size:.75rem}
 .stl-h span:first-child{width:46px;text-align:right;align-items:flex-end;padding-right:10px}
@@ -2080,8 +2080,7 @@ html:not(.mx-phone) #bwrap .ft,html:not(.mx-phone) #bwrap .stl,html:not(.mx-phon
       sorted.forEach((v, i) => { if (Math.floor(v / 10) === st) { s += '<i class="' + ((o.hi || []).indexOf(i) >= 0 ? 'hi' : '') + ((o.ok || []).indexOf(i) >= 0 ? ' ok' : '') + '">' + (v % 10) + '</i>'; k++; } });
       s += '</span></div>';
     });
-    const ks = o.key || [sorted[0], Math.floor(sorted[0] / 10), sorted[0] % 10];
-    return s + '<div class="stl-k">Key: ' + ks[1] + ' | ' + ks[2] + ' means ' + ks[0] + '</div></div>';
+    return s + '</div>';
   }
 
   /* tables. ftab: across (label column + values); o.tap = the top row can be tapped; o.hi = columns to colour */
@@ -2251,10 +2250,9 @@ html:not(.mx-phone) #bwrap .ft,html:not(.mx-phone) #bwrap .stl,html:not(.mx-phon
   }
   function genStemRead() {
     const s = stemData(pick([7, 9])), i = ri(0, s.length - 1), v = s[i], st = Math.floor(v / 10), lf = v % 10;
-    const key = s.filter(x => x !== v)[0];
-    return mq(stemLeaf(s, { hi: [i], key: [key, Math.floor(key / 10), key % 10] }) + ASK, [
+    return mq(stemLeaf(s, { hi: [i] }) + ASK, [
       { tip: 'The <b class="ylw">yellow</b> leaf is …', layout: 'four', ans: 'R', opts: lineOpts(num(v), [num(lf), num(st + lf / 10), num(st + lf), num(lf * 10 + st), num(v + 10), num(st)]),
-        hint: chips([chip('stem = tens'), chip('leaf = units'), chip('look at the key')]),
+        hint: chips([chip('stem = tens'), chip('leaf = units')]),
         explain: chips([chip('stem ' + st + ', leaf ' + lf + ' → ' + v)]) }
     ], { meta: { kind: 'read' } });
   }
@@ -2296,15 +2294,12 @@ html:not(.mx-phone) #bwrap .ft,html:not(.mx-phone) #bwrap .stl,html:not(.mx-phon
     })), { meta: { kind: 'match' } });
   }
   const REASONS = ['Extreme value affects the mean', 'No extreme data', 'Want the most common one'];
+  /* "Why not …?" answers: the same list for every why-question */
+  const WHYS = ['Pulled by the extreme value', 'It is the highest datum', 'It is the lowest datum', 'No extreme data'];
   function genDot(kind) {
+    if (kind === 'median') return genDotMedian();
     let vals, o, ctx, best, rs;
-    if (kind === 'median') {
-      const lowSide = Math.random() < 0.4, c = [];
-      for (let i = 0; i < 8; i++) c.push(lowSide ? ri(12, 18) : ri(2, 8));
-      const ext = lowSide ? ri(0, 1) : ri(19, 20);
-      vals = c.concat(ext); o = { lo: 0, hi: 20, step: 2, red: [ext] };
-      ctx = 'Books read by 9 students'; best = 'Median'; rs = 0;
-    } else if (kind === 'mean') {
+    if (kind === 'mean') {
       const lo = ri(2, 6); vals = []; for (let i = 0; i < 9; i++) vals.push(lo + ri(0, 7));
       o = { lo: lo - 2, hi: lo + 9, step: 1 }; ctx = 'Books read by 9 students'; best = 'Mean'; rs = 1;
     } else {
@@ -2320,9 +2315,34 @@ html:not(.mx-phone) #bwrap .ft,html:not(.mx-phone) #bwrap .stl,html:not(.mx-phon
         hint: chips([chip('extreme value? mean is pulled'), chip('no extreme value? mean uses all data'), chip('most common? mode')]),
         explain: chips([chip(best + ': ' + REASONS[rs].toLowerCase())]) },
       { tip: 'Why?', layout: 'four', opts: listOpts(REASONS), ans: 'O' + rs,
-        hint: chips([chip(kind === 'median' ? 'look at the red dot' : kind === 'mean' ? 'are any dots far away?' : 'what does the shop want?')]),
+        hint: chips([chip(kind === 'mean' ? 'are any dots far away?' : 'what does the shop want?')]),
         explain: chips([chip(best + ': ' + REASONS[rs].toLowerCase())]) }
     ], { meta: { kind: 'dot-' + kind } });
+  }
+  /* an extreme value at one end, and the mode at the other end of the data (the highest or lowest datum) */
+  function genDotMedian() {
+    const lowSide = Math.random() < 0.4;   // lowSide: the extreme value is small, the mode is the highest datum
+    let c;
+    for (;;) {
+      c = [];
+      for (let i = 0; i < 8; i++) c.push(lowSide ? ri(12, 18) : ri(2, 8));
+      const end = lowSide ? Math.max.apply(null, c) : Math.min.apply(null, c), cnt = {};
+      c = c.filter(v => v !== end).slice(0, 5);                 // the end value appears 3 times, every other value at most twice
+      c.forEach(v => { cnt[v] = (cnt[v] || 0) + 1; });
+      if (c.length === 5 && Object.values(cnt).every(k => k <= 2) && new Set(c).size >= 3) { c = c.concat([end, end, end]); break; }
+    }
+    const ext = lowSide ? ri(0, 2) : ri(19, 20), vals = sortN(c.concat(ext)), mode = lowSide ? Math.max.apply(null, c) : Math.min.apply(null, c);
+    const mean = sum(vals) / vals.length, o = { lo: 0, hi: 20, step: 2, red: [ext], label: 'number of books' };
+    const modeW = lowSide ? 1 : 2;   // 'It is the highest datum' / 'It is the lowest datum'
+    const ex = chips([chip('mean ≈ ' + num(+mean.toFixed(1)) + ': pulled by ' + ext), chip('mode = ' + mode + ': the ' + (lowSide ? 'highest' : 'lowest') + ' datum'), chip('median = ' + vals[4] + ': the middle')]);
+    return mq(sentT('Books read by 9 students') + '<div class="garea" id="garea">' + dotPlot(vals, o) + '</div>' + ASK, [
+      { tip: 'Which measure is best?', layout: 'three', opts: mmmOpts(), ans: 'Median',
+        hint: chips([chip('extreme value? mean is pulled'), chip('mode at one end? not typical')]), explain: ex },
+      { tip: 'Why <b>NOT</b> the mean?', layout: 'four', opts: listOpts(WHYS), ans: 'O0',
+        hint: chips([chip('look at the red dot')]), explain: ex },
+      { tip: 'Why <b>NOT</b> the mode?', layout: 'four', opts: listOpts(WHYS), ans: 'O' + modeW,
+        hint: chips([chip('find the mode: the tallest stack'), chip('where is it in the data?')]), explain: ex }
+    ], { meta: { kind: 'dot-median' } });
   }
   function genTeams() {
     const bad = Math.random() < 0.5 ? 'A' : 'B', high = Math.random() < 0.4;   // high: one very HIGH score pulls its mean up
@@ -2706,8 +2726,8 @@ html:not(.mx-phone) #bwrap .ft,html:not(.mx-phone) #bwrap .stl,html:not(.mx-phon
       },
       c => {
         const s = [12, 15, 21, 23, 23, 28, 34];
-        c.innerHTML = raftBox(stemLeaf(s, { key: [25, 2, 5] })) + '<p class="lcap">Stem = tens, leaf = units</p><p class="lsub" id="lsub">&nbsp;</p>';
-        later(1200, () => { $('.lcard .stl').outerHTML = stemLeaf(s, { key: [25, 2, 5], ok: [3, 4] }); $('#lsub').innerHTML = 'mode = <b>23</b> (not 3)'; SFX.right(); });
+        c.innerHTML = raftBox(stemLeaf(s)) + '<p class="lcap">Stem = tens, leaf = units</p><p class="lsub" id="lsub">&nbsp;</p>';
+        later(1200, () => { $('.lcard .stl').outerHTML = stemLeaf(s, { ok: [3, 4] }); $('#lsub').innerHTML = 'mode = <b>23</b> (not 3)'; SFX.right(); });
       }
     ],
     [ /* 4 Best measure */
@@ -2719,9 +2739,9 @@ html:not(.mx-phone) #bwrap .ft,html:not(.mx-phone) #bwrap .stl,html:not(.mx-phon
         rowsIn(c, 450);
       },
       c => {
-        const v = [3, 4, 4, 5, 5, 6, 6, 7, 19];
+        const v = [2, 2, 2, 4, 5, 6, 7, 8, 19];
         c.innerHTML = raftBox(dotPlot(v, { lo: 0, hi: 20, step: 2, red: [19], label: 'number of books' })) +
-          '<p class="lcap">Extreme value? Use the <b>median</b></p><p class="lsub">mean ≈ 6.6 &nbsp; median = 5</p>';
+          '<p class="lcap">Extreme value? Use the <b>median</b></p><p class="lsub">mean: pulled by 19 &nbsp; mode: the lowest datum</p><p class="lsub">mean ≈ 6.1 &nbsp; median = 5 &nbsp; mode = 2</p>';
       }
     ],
     [ /* 5 Frequency table */
