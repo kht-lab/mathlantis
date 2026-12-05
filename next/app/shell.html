@@ -3127,18 +3127,19 @@ window.MXS = (() => {
   /* ---------- Class Storm of one sea for this level (Dec 2026) ---------- */
   function tpStorm(D, k) {
     const x = (D.storm || []).find(s => s.k === k), sea = D.seas[k];
-    const head = '<section class="tp-card tp-storm"><h2>The Kraken<span class="tp-sub2">the whole-level Boss · wakes from the class\'s wrong answers</span></h2>';
+    const head = '<section class="tp-card tp-storm"><h2>The Kraken<span class="tp-sub2">the whole-level Boss · wakes when the class has sailed far</span></h2>';
     if (!x) return head + '<p class="tp-foot">Needs the new Code.gs.</p></section>';
     const bar = (a, b) => '<span class="tp-sbar"><i style="width:' + Math.min(100, Math.round(a / Math.max(1, b) * 100)) + '%"></i></span>';
     const status = x.open ? '<span class="tp-pill good">Open</span>' : '<span class="tp-pill">' + x.pct + '%</span>';
     const modes = [['auto', 'Auto'], ['on', 'Open now'], ['off', 'Closed']].map(([m, l]) => '<button class="tp-sm' + (x.mode === m ? ' on' : '') + '" data-mode="' + m + '" data-k="' + k + '">' + l + '</button>').join('');
-    const needs = [30, 60, 100, 150].map(n => '<button class="tp-sn' + (x.need === n ? ' on' : '') + '" data-need="' + n + '" data-k="' + k + '">' + n + '</button>').join('');
     const rows = x.concepts.map(j => { const i = x.islands[j] || {}, sa = i.stormQ ? Math.round(i.stormF / i.stormQ * 100) : null;
-      return '<tr><td><span class="tp-in">' + (j + 1) + '</span>' + esc(sea.islands[j] || '') + '</td><td>' + (i.acc == null ? '–' : i.acc + '%') + '</td><td>' + (sa == null ? '–' : '<b class="' + (i.acc != null && sa > i.acc ? 'up' : 'dn') + '">' + sa + '%</b>') + '</td><td>' + (i.uncleared || 0) + '</td></tr>'; }).join('');
-    return head + '<div class="tp-srow">' + status + '<div class="tp-sline"><span>Wrong answers</span>' + bar(x.wrongs, x.need) + '<b>' + x.wrongs + ' / ' + x.need + '</b></div>' +
-      '<div class="tp-sline"><span>Students playing</span>' + bar(x.players, x.half) + '<b>' + x.players + ' / ' + x.half + '</b></div></div>' +
-      '<div class="tp-sctl"><span>Open:</span>' + modes + '<span>Wrong answers needed:</span>' + needs + '</div>' +
-      '<table class="tp-stab"><thead><tr><th>Kraken asks (not fixed yet)</th><th data-tip="1st-try accuracy in the islands">Before</th><th data-tip="1st-try accuracy when fighting the Kraken">In Kraken</th><th data-tip="students whose last try was under 80%">Not fixed</th></tr></thead><tbody>' + rows + '</tbody></table>' +
+      return '<tr><td><span class="tp-in">' + (j + 1) + '</span>' + esc(sea.islands[j] || '') + '</td><td>' + (i.acc == null ? '–' : i.acc + '%') + '</td><td>' + (sa == null ? '–' : '<b class="' + (i.acc != null && sa > i.acc ? 'up' : 'dn') + '">' + sa + '%</b>') + '</td><td>' + (i.uncleared || 0) + ' / ' + (i.players || 0) + '</td></tr>'; }).join('');
+    if (x.halfDone === undefined) return head + '<p class="tp-foot">Needs the new Code.gs (Kraken: effort rule).</p></section>';
+    return head + '<div class="tp-srow">' + status + '<div class="tp-sline" data-tip="60% of the students with good data have cleared half of the islands"><span>Cleared half the islands</span>' + bar(x.halfDone, x.goal) + '<b>' + Math.min(x.halfDone, x.goal) + ' / ' + x.goal + '</b></div>' +
+      '<div class="tp-sline" data-tip="students who played without rushing or random tapping; at least ' + x.minActive + ' needed"><span>Good data</span>' + bar(x.active, x.minActive) + '<b>' + x.active + ' of ' + x.students + '</b></div></div>' +
+      '<div class="tp-sctl"><span>Open:</span>' + modes + '</div>' +
+      (x.junk ? '<p class="tp-foot">' + tpN(x.junk, 'rushed round') + ' not counted (too fast or random taps).</p>' : '') +
+      '<table class="tp-stab"><thead><tr><th>Kraken asks (not fixed yet)</th><th data-tip="1st-try accuracy in the islands">Before</th><th data-tip="1st-try accuracy when fighting the Kraken">In Kraken</th><th data-tip="students whose last good try was under 80% / students who tried">Not fixed</th></tr></thead><tbody>' + rows + '</tbody></table>' +
       '<p class="tp-foot">' + tpN(x.tries, 'Kraken fight') + ' · ' + tpN(x.done, 'student') + ' fought it. Students need half of the islands cleared to fight.</p></section>';
   }
   function tpStormSet(k, o) {

@@ -971,6 +971,16 @@ html.calm .kb-gd.hit{animation:none}
 
 .krk .krk-t.cut{animation-delay:0s !important}
 .kb-finn .kb-fs{width:100%;height:100%;background-repeat:no-repeat}
+
+/* map: Kraken tentacles rising out of the sea */
+.krk-mapt{position:absolute;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.krk-mapt .mt{position:absolute;transform-origin:50% 100%;transform:translate(-50%,-100%) scaleX(var(--f)) rotate(var(--r));filter:drop-shadow(0 3px 0 rgba(6,17,28,.35)) brightness(.8) saturate(.8);opacity:.85;animation:mtRise .8s cubic-bezier(.34,1.4,.64,1) both,mtSway 3.2s ease-in-out .8s infinite;-webkit-mask-image:linear-gradient(#000 78%,transparent);mask-image:linear-gradient(#000 78%,transparent)}
+.krk-mapt .mt.awake{filter:drop-shadow(0 3px 0 rgba(6,17,28,.35));opacity:1}
+@keyframes mtRise{from{transform:translate(-50%,-30%) scaleX(var(--f)) rotate(var(--r)) scaleY(.2);opacity:0}}
+@keyframes mtSway{50%{transform:translate(-50%,-100%) scaleX(var(--f)) rotate(calc(var(--r) + 7deg))}}
+html.mx-phone .krk-mapt .mt{height:calc(var(--h,50px) * .7)}
+html.calm .krk-mapt .mt{animation:none}
+@media (prefers-reduced-motion:reduce){.krk-mapt .mt{animation:none}}
 </style>
 </head>
 <body class="tabs">
@@ -3219,10 +3229,19 @@ html.calm .kb-gd.hit{animation:none}
     call('getStorm', SEA_ID).then(r => {
       if (!r || r.sea !== SEA_ID) return;
       STORMI = r; try { localStorage.setItem('mx-storm:' + SEA_ID, JSON.stringify(r)); } catch (e) { }
-      stormPill();
+      stormPill(); mapTentacles();
     }, () => { stormAt = 0; });
   }
   const stormIcon = st => (PIC('boss-kraken') ? krakenPic(8, st === 'awake' ? '' : st) : '<svg viewBox="0 0 250 170" aria-hidden="true">' + krakenInner(st) + '</svg>');
+  /* the map sea: a few Kraken tentacles rise as the class gets closer (pct), all of them when it is awake */
+  const MAPT = [[6, 74, 64, -10, 1], [93, 64, 58, 12, -1], [10, 24, 50, -16, -1], [89, 18, 54, 14, 1], [50, 90, 46, 4, 1]];
+  function mapTentacles() {
+    const sea = $('#vSea'), I = STORMI; if (!sea || !I || !PIC('kraken-t1')) return;
+    let L = $('#krkMapT', sea); if (!L) { L = document.createElement('div'); L.id = 'krkMapT'; L.className = 'krk-mapt'; sea.insertBefore(L, $('.vscroll', sea) || sea.firstChild); }
+    const n = I.open ? MAPT.length : Math.min(MAPT.length - 1, Math.floor((I.pct || 0) / 100 * (MAPT.length - 1) + .5));
+    if (+L.dataset.n === n) return; L.dataset.n = n;
+    L.innerHTML = MAPT.slice(0, n).map((t, i) => '<img class="mt' + (I.open ? ' awake' : '') + '" src="' + PIC('kraken-t' + (i % 8 + 1)) + '" alt="" style="left:' + t[0] + '%;top:' + t[1] + '%;height:' + t[2] + 'px;--r:' + t[3] + 'deg;--f:' + t[4] + ';animation-delay:-' + (i * .7).toFixed(1) + 's">').join('');
+  }
   function pillBox() {                                        // top-right corner of the map: Words + Class Storm
     const sea = $('#vSea'); if (!sea) return null;
     let c = $('#vPills'); if (!c) { c = document.createElement('div'); c.className = 'vpills'; c.id = 'vPills'; sea.appendChild(c); }
@@ -3254,9 +3273,9 @@ html.calm .kb-gd.hit{animation:none}
     let body;
     if (!I.open) body =
       '<p class="sm-big"><b>' + I.pct + '%</b></p><div class="sm-bar"><i style="width:' + Math.max(3, I.pct) + '%"></i></div>' +
-      '<p class="sm-say">Your class\'s wrong answers wake the Kraken.<br>Keep playing!</p>' +
-      row('Wrong answers found', I.wrongs, I.need) + row('Classmates playing', I.players, I.half) +
-      (I.teacher ? '<p class="sm-lock">Teacher: students can not fight yet. You can test it.</p>' : '');
+      '<p class="sm-say">The Kraken is waking up…<br>Sail far with your class!</p>' +
+      (I.teacher ? row('Clear half the islands', I.halfDone || 0, I.goal || 1) + row('Students with good data', I.active || 0, I.minActive || 8) +
+        '<p class="sm-lock">Teacher: students can not fight yet. You can test it.</p>' : '');
     else body =
       '<p class="sm-say">The Kraken attacks what <b>your class</b> finds hard:</p><div class="sm-chips">' + chipsH + '</div>' +
       '<p class="sm-say sm-s">' + (I.concepts.length * 2) + ' tentacles + the body · no steps · find the wrong line</p>' +
@@ -3388,7 +3407,7 @@ html.calm .kb-gd.hit{animation:none}
     b.addEventListener('click', () => MXS.openWords(SEA_ID));
     sea.appendChild(b);
   }
-  renderMap = (orig => function () { const r = orig.apply(this, arguments); stormPill(); stormLoad(); return r; })(renderMap);   // the word game opens from Home only
+  renderMap = (orig => function () { const r = orig.apply(this, arguments); stormPill(); mapTentacles(); stormLoad(); return r; })(renderMap);   // the word game opens from Home only
   const stormOn = () => !!(G.daily && G.daily.storm);
   renderBoss = (orig => function () {
     orig.apply(this, arguments);

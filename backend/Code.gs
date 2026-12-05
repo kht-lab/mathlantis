@@ -992,11 +992,12 @@ function saveDaily(r) {
 /* =====================================================================
  * Class Storm（全級自適應 Boss，2026年12月）
  * 每片海、每一級（例如 S4-CH2 嘅 S4 同 S5）各自計一條「Storm 能量」：
- *   能量 = 呢級學生喺呢片海累積嘅錯答案（Log + Daily），夠 STORM.need 次；而且至少 STORM.half 嘅學生玩過。
- * 解鎖之後，學生要過咗一半島（有星）先可以打。題目揀全級最多人「仲未清」嘅概念（最後一次做嗰個島答啱率 < 80%）。
- * 老師頁可以改 need、或者強制開 / 關（Script Properties: STORM_SET）。
+ *   （2026-12 改）錯題唔再決定幾時出現，只決定問咩：
+ *   開啟 = 認真玩過（stormHonest_）嘅學生之中，STORM.effort（60%）已經過咗一半島，而且至少 STORM.minActive（8）人有效數據。
+ *   概念 = 每個學生每個島只算一票（最近一次認真作答 < 80% = 未清），至少 STORM.minVotes 人做過、未清比例 ≥ weakShare，揀最高 4 個。
+ * 解鎖之後，學生要過咗一半島（有星）先可以打。老師頁可以強制開 / 關（Script Properties: STORM_SET）。
  * ===================================================================== */
-const STORM = { need: 60, half: 0.5, concepts: 4, clearPct: 0.8, xp: 60, coins: 40, xpAgain: 10 };
+const STORM = { concepts: 4, clearPct: 0.8, effort: 0.6, minActive: 8, minVotes: 5, weakShare: 0.25, minSec: 4, xp: 60, coins: 40, xpAgain: 10 };
 let STORM_SET_ = null;
 function stormSet_() {
   if (STORM_SET_) return STORM_SET_;
@@ -1005,7 +1006,7 @@ function stormSet_() {
 }
 function stormConf_(sea, lv) {
   const o = stormSet_()[sea + '|' + lv] || {};
-  return { need: Math.max(1, Math.round(Number(o.need) || STORM.need)), mode: o.mode === 'on' || o.mode === 'off' ? o.mode : 'auto' };
+  return { mode: o.mode === 'on' || o.mode === 'off' ? o.mode : 'auto' };
 }
 /** The last Storm rows: [time ms, email, sea, level, concepts [0-based], 1st try, questions, xp, coins, id, by [[isl, f, q]]] */
 function stormRows_(max) {
@@ -1023,27 +1024,23 @@ function wrongCount_(cell) { if (!cell) return 0; try { const w = JSON.parse(cel
  * { sea, level, need, mode, wrongs, players, students, half, pct (0–100), open, concepts: [isl], islands: [{ isl, name, tries, acc, uncleared, players, stormQ, stormF }], tries, done }
  */
 function stormStats_(sea, lv, fresh) {
-  const cache = CacheService.getScriptCache(), ck = 'storm_' + sea + '_' + lv;
+  const cache = CacheService.getScriptCache(), ck = 'storm2_' + sea + '_' + lv;
   if (!fresh) { try { const hit = cache.get(ck); if (hit) return JSON.parse(hit); } catch (e) { } }
   const conf = SEAS[sea], n = conf.islands.length, cf = stormConf_(sea, lv), src = stormSrc_(), st = src.st, lg = src.lg;
   let students = 0;
   for (let i = 1; i < st.length; i++) { const e = String(st[i][0]).trim().toLowerCase(); if (e && !isTeacherEmail_(e) && levelOf_(st[i][1]) === lv) students++; }
-  let wrongs = 0;
-  const players = {}, last = {}, isl = [];                      // last[email|island] = [time, f, q]
+  const active = {}, last = {}, isl = [];                      // last[email|island] = [time, f, q] — latest HONEST round only
   for (let k = 0; k < n; k++) isl.push({ isl: k, name: conf.islands[k], tries: 0, f: 0, q: 0, uncleared: 0, players: 0, stormQ: 0, stormF: 0 });
-  const seenP = {};
+  let junk = 0;
   lg.forEach(function (r) {
     if (String(r[5]) !== sea || levelOf_(r[2]) !== lv) return;
     const e = String(r[1]).trim().toLowerCase(); if (!e || isTeacherEmail_(e)) return;
-    players[e] = 1;
     const k = (Number(r[6]) || 1) - 1; if (k < 0 || k >= n) return;
-    const f = Number(r[9]) || 0, q = Number(r[10]) || 0, t = ms_(r[0]), x = isl[k];
-    x.tries++; x.f += f; x.q += q; if (!seenP[e + '|' + k]) { seenP[e + '|' + k] = 1; x.players++; }
-    wrongs += wrongCount_(r[18]);
+    const f = Number(r[9]) || 0, q = Number(r[10]) || 0, t = ms_(r[0]);
+    if (!stormHonest_(f, q, Number(r[14]) || 0)) { junk++; return; }      // too fast / random tapping: not evidence
+    active[e] = 1;
+    const x = isl[k]; x.tries++; x.f += f; x.q += q;
     const key = e + '|' + k; if (!last[key] || last[key][0] <= t) last[key] = [t, f, q];
-  });
-  src.daily.forEach(function (r) {
-    if (String(r[6]) === sea && levelOf_(r[3]) === lv && !isTeacherEmail_(String(r[2]).trim().toLowerCase())) wrongs += wrongCount_(r[15]);
   });
   let tries = 0; const doneBy = {};
   src.storm.forEach(function (s) {
@@ -1052,23 +1049,37 @@ function stormStats_(sea, lv, fresh) {
     s[10].forEach(function (b) {
       if (b[0] < 0 || b[0] >= n) return;
       isl[b[0]].stormQ += b[2]; isl[b[0]].stormF += b[1];
-      const key = s[1] + '|' + b[0]; if (!last[key] || last[key][0] <= s[0]) last[key] = [s[0], b[1], b[2]];   // a Storm answer also counts as the latest try
+      const key = s[1] + '|' + b[0]; if (!last[key] || last[key][0] <= s[0]) last[key] = [s[0], b[1], b[2]];   // a Kraken answer also counts as the latest try
     });
   });
-  Object.keys(last).forEach(function (key) { const v = last[key], k = Number(key.split('|').pop()); if (v[2] && v[1] / v[2] < STORM.clearPct) isl[k].uncleared++; });
-  const half = Math.max(1, Math.ceil(students * STORM.half));
-  const nPlayers = Object.keys(players).length;
-  const pct = Math.floor(100 * Math.min(1, wrongs / cf.need, nPlayers / half));
+  // one vote per student per island: "uncleared" = that student's latest honest try is under clearPct
+  Object.keys(last).forEach(function (key) { const v = last[key], k = Number(key.split('|').pop()); isl[k].players++; if (v[2] && v[1] / v[2] < STORM.clearPct) isl[k].uncleared++; });
+  // effort gate: active students who have cleared half the islands (stars), not wrong answers
+  const needIsl = stormNeedIslands_(sea), act = Object.keys(active);
+  const halfDone = act.filter(function (e) { const pg = src.prog[e + '|' + sea]; return pg && pg.stars.filter(function (x, k) { return x >= 1 && !isBossName_(conf.islands[k]); }).length >= needIsl; }).length;
+  const goal = Math.max(1, Math.ceil(act.length * STORM.effort));
+  const pct = Math.floor(100 * Math.min(1, halfDone / goal, act.length / STORM.minActive));
   const open = cf.mode === 'on' ? true : cf.mode === 'off' ? false : pct >= 100;
-  const cand = isl.filter(function (x) { return !isBossName_(x.name) && x.q > 0; });
-  cand.sort(function (a, b) { return b.uncleared - a.uncleared || (a.f / a.q) - (b.f / b.q) || a.isl - b.isl; });
+  // concepts: share of students (≥ minVotes of them) whose latest try is uncleared; top STORM.concepts
+  const share = x => x.players ? x.uncleared / x.players : 0;
+  let cand = isl.filter(function (x) { return !isBossName_(x.name) && x.players >= STORM.minVotes && share(x) >= STORM.weakShare; });
+  if (cand.length < 2) cand = isl.filter(function (x) { return !isBossName_(x.name) && x.players > 0; });
+  cand.sort(function (a, b) { return share(b) - share(a) || b.uncleared - a.uncleared || a.isl - b.isl; });
   let concepts = cand.slice(0, STORM.concepts).map(function (x) { return x.isl; });
   if (concepts.length < 2) concepts = isl.filter(function (x) { return !isBossName_(x.name); }).slice(0, STORM.concepts).map(function (x) { return x.isl; });   // hardly any data yet (teacher opened it early)
-  const out = { sea: sea, level: lv, need: cf.need, mode: cf.mode, wrongs: wrongs, players: nPlayers, students: students, half: half, pct: pct, open: open,
+  const out = { sea: sea, level: lv, mode: cf.mode, active: act.length, students: students, halfDone: halfDone, goal: goal, minActive: STORM.minActive, junk: junk, pct: pct, open: open,
     concepts: concepts.sort(function (a, b) { return a - b; }), tries: tries, done: Object.keys(doneBy).length,
     islands: isl.map(function (x) { return { isl: x.isl, name: x.name, tries: x.tries, acc: x.q ? Math.round(x.f / x.q * 100) : null, uncleared: x.uncleared, players: x.players, stormQ: x.stormQ, stormF: x.stormF }; }) };
   try { cache.put(ck, JSON.stringify(out), 300); } catch (e) { }
   return out;
+}
+/** A round counts as evidence only if it was not rushed: ≥ STORM.minSec seconds a question, and not "fast and mostly wrong" (random tapping). Old rows without seconds count. */
+function stormHonest_(f, q, sec) {
+  if (!q) return false;
+  if (!sec) return true;
+  if (sec < STORM.minSec * q) return false;
+  if (f / q < 0.35 && sec < 2 * STORM.minSec * q) return false;
+  return true;
 }
 /** The tables a Class Storm needs, read once per call (the Teacher page asks for every sea at once). */
 let STORM_SRC_ = null;
@@ -1077,7 +1088,13 @@ function stormSrc_() {
   const lgSh = sh_('Log'), lgLast = lgSh.getLastRow(), lgCols = Math.min(Math.max(15, lgSh.getLastColumn()), 19);
   const dsh = sh_('Daily'), dl = dsh ? dsh.getLastRow() : 0;
   STORM_SRC_ = { st: table_('Students').v, lg: lgLast >= 2 ? lgSh.getRange(2, 1, lgLast - 1, lgCols).getValues() : [],
-    daily: dl >= 2 && dsh.getLastColumn() >= 16 ? dsh.getRange(2, 1, dl - 1, 16).getValues() : [], storm: stormRows_() };
+    daily: dl >= 2 && dsh.getLastColumn() >= 16 ? dsh.getRange(2, 1, dl - 1, 16).getValues() : [], storm: stormRows_(), prog: {} };
+  const pr = table_('Progress').v;
+  for (let i = 1; i < pr.length; i++) {
+    const e = String(pr[i][0]).trim().toLowerCase(), sea = String(pr[i][1]);
+    if (!SEAS[sea]) continue;
+    try { STORM_SRC_.prog[e + '|' + sea] = cleanState_(JSON.parse(pr[i][COL_STATE]), SEAS[sea].islands.length); } catch (err) { }
+  }
   return STORM_SRC_;
 }
 /** Islands with at least one star (Boss island not counted) and how many are needed to fight the Storm. */
@@ -1096,7 +1113,7 @@ function getStorm(sea) {
   const cleared = mine ? mine.stars.filter(function (x, k) { return x >= 1 && !isBossName_(conf.islands[k]); }).length : 0;
   let best = null, tries = 0, rewarded = false;
   stormRows_().forEach(function (r) { if (r[1] === email && r[2] === sea) { tries++; if (r[8] > 0) rewarded = true; if (!best || r[5] / (r[6] || 1) > best.f / (best.q || 1)) best = { f: r[5], q: r[6] }; } });
-  return { sea: sea, level: lv, pct: s.pct, open: !!s.open, teacher: teacher, wrongs: s.wrongs, need: s.need, players: s.players, half: s.half, students: s.students,
+  return { sea: sea, level: lv, pct: s.pct, open: !!s.open, teacher: teacher, active: s.active, halfDone: s.halfDone, goal: s.goal, minActive: s.minActive, students: s.students,
     concepts: s.concepts, names: s.concepts.map(function (k) { return conf.islands[k]; }),
     cleared: cleared, needIslands: stormNeedIslands_(sea), canFight: teacher || (s.open && cleared >= stormNeedIslands_(sea)),
     tries: tries, best: best, firstReward: !rewarded, reward: { xp: STORM.xp, coins: STORM.coins, xpAgain: STORM.xpAgain } };
@@ -1160,7 +1177,6 @@ function setStorm(sea, level, o) {
     const props = PropertiesService.getScriptProperties();
     let m = {}; try { m = JSON.parse(props.getProperty('STORM_SET') || '{}') || {}; } catch (e) { }
     const k = sea + '|' + level, cur = m[k] || {};
-    if (o.need !== undefined) cur.need = Math.max(5, Math.min(1000, Math.round(Number(o.need) || STORM.need)));
     if (o.mode !== undefined) cur.mode = o.mode === 'on' || o.mode === 'off' ? o.mode : 'auto';
     m[k] = cur; props.setProperty('STORM_SET', JSON.stringify(m)); STORM_SET_ = m;
     return stormStats_(sea, level, true);
