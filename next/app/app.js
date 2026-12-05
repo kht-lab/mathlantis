@@ -67,8 +67,11 @@
     for (let t = 0; ; t++) {
       let r;
       try {
-        const res = await fetch(C.API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body), cache: 'no-store' });
-        r = await res.json();
+        const ac = window.AbortController ? new AbortController() : null, tm = ac ? setTimeout(() => ac.abort(), 25000) : 0;   // a stuck call is tried again, not waited on for ever
+        try {
+          const res = await fetch(C.API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body), cache: 'no-store', signal: ac ? ac.signal : undefined });
+          r = await res.json();
+        } finally { clearTimeout(tm); }
       } catch (e) {
         if (t < tries) { await pause(t); continue; }
         const err = new Error('Cannot connect. Check the internet.'); err.code = 'network'; throw err;
@@ -81,7 +84,7 @@
   function api(fn, args) {
     const p = getPass();
     if (!p) { signIn(); return Promise.reject(Object.assign(new Error('Please sign in again.'), { code: 'expired' })); }
-    return post({ fn, args: args || [], pass: p.pass }, 2).then(data => {
+    return post({ fn, args: args || [], pass: p.pass }, /^(get|load)/i.test(fn) ? 3 : 2).then(data => {
       if (fn === 'getMe' && data && data.ok) ready = true;
       return data;
     }, err => {
@@ -228,6 +231,11 @@
   function swReady() {
     if (!('serviceWorker' in navigator)) return Promise.resolve();
     return Promise.resolve();                       // test version (/next/): never installs a service worker
+    if (!navigator.serviceWorker.controller) {                    // first visit: show the app first, keep the app files a little later (school Wi-Fi)
+      const later = () => setTimeout(() => navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).catch(() => { }), 6000 + Math.random() * 6000);
+      if (document.readyState === 'complete') later(); else addEventListener('load', later, { once: true });
+      return Promise.resolve();
+    }
     return navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(reg => {
       if (!navigator.serviceWorker.controller) return;            // first visit: nothing old to replace
       const swap = w => new Promise(res => {                      // switch to the new version and reload once
