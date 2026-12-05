@@ -876,11 +876,11 @@ html.calm .krk .krk-t.cut{animation:none;opacity:0}
 html.mx-phone .boss .storm.kraken{transform:scale(.8);margin:-14px 0 -18px}
 
 /* Kraken battle band */
-#gameScreen:not(.storm) .krk-band{display:none}
-#gameScreen.storm:not([hidden]){grid-template-rows:auto 210px minmax(0,1fr) auto auto minmax(0,1fr);grid-template-areas:"hud hud" "band band" "stage ." "stage tip" "stage ammo" "stage ."}
-.mx-port #gameScreen.storm:not([hidden]){grid-template-rows:auto 230px minmax(0,1fr) auto auto minmax(0,.15fr);grid-template-areas:"hud" "band" "stage" "tip" "ammo" "."}
-html.mx-phone #gameScreen.storm:not([hidden]){grid-template-rows:auto 136px minmax(0,1fr) auto auto !important;grid-template-areas:"hud" "band" "stage" "tip" "ammo" !important}
-#gameScreen.storm #boss{display:none}
+#gameScreen:not(.storm):not(.gband) .krk-band{display:none}
+#gameScreen.storm:not([hidden]),#gameScreen.gband:not([hidden]){grid-template-rows:auto 210px minmax(0,1fr) auto auto minmax(0,1fr);grid-template-areas:"hud hud" "band band" "stage ." "stage tip" "stage ammo" "stage ."}
+.mx-port #gameScreen.storm:not([hidden]),.mx-port #gameScreen.gband:not([hidden]){grid-template-rows:auto 230px minmax(0,1fr) auto auto minmax(0,.15fr);grid-template-areas:"hud" "band" "stage" "tip" "ammo" "."}
+html.mx-phone #gameScreen.storm:not([hidden]),html.mx-phone #gameScreen.gband:not([hidden]){grid-template-rows:auto 136px minmax(0,1fr) auto auto !important;grid-template-areas:"hud" "band" "stage" "tip" "ammo" !important}
+#gameScreen.storm #boss,#gameScreen.gband #boss{display:none}
 .krk-band{grid-area:band;position:relative;overflow:hidden;margin:0 0 14px;border-radius:20px;border:3px solid #0A1726;box-shadow:0 5px 0 #0A1726;background:#17263F}
 html.mx-phone .krk-band{margin-bottom:8px;border-radius:14px}
 .kb-sky{position:absolute;inset:0;background:radial-gradient(120% 90% at 70% 0%,#24375A 0,#17263F 60%)}
@@ -897,8 +897,8 @@ html.mx-phone .krk-band{margin-bottom:8px;border-radius:14px}
 @keyframes kbHit{30%{transform:translateX(-50%) translate(6px,-4px) rotate(4deg);filter:brightness(1.8)}}
 .kb-t{position:absolute;z-index:1;transform:translateX(-50%) scaleX(var(--f));transform-origin:50% 100%;animation:kbWig 2.6s ease-in-out infinite alternate}
 @keyframes kbWig{to{transform:translateX(-50%) scaleX(var(--f)) rotate(calc(var(--f) * 6deg))}}
-.kb-t.cut{animation:kbCut .7s cubic-bezier(.55,0,1,.45) forwards}
-@keyframes kbCut{0%{filter:brightness(2.4)}30%{transform:translateX(-50%) scaleX(var(--f)) rotate(calc(var(--f) * -14deg))}100%{transform:translateX(-50%) scaleX(var(--f)) translateY(110%) rotate(calc(var(--f) * -30deg));opacity:0}}
+.kb-t.cut{animation:kbCut 1.1s ease-in forwards}
+@keyframes kbCut{0%{filter:brightness(2.4)}10%{transform:translateX(-50%) scaleX(var(--f)) rotate(calc(var(--f) * -10deg))}20%{transform:translateX(-50%) scaleX(var(--f)) rotate(calc(var(--f) * 10deg))}30%{transform:translateX(-50%) scaleX(var(--f)) rotate(calc(var(--f) * -10deg))}40%{transform:translateX(-50%) scaleX(var(--f)) rotate(calc(var(--f) * 10deg));filter:brightness(1.3)}50%{transform:translateX(-50%) scaleX(var(--f)) rotate(0deg);opacity:1}100%{transform:translateX(-50%) scaleX(var(--f)) translateY(115%);opacity:0}}
 .kb-slash{position:absolute;z-index:5;width:70px;height:8px;margin-left:-35px;border-radius:4px;background:#FFF4DC;box-shadow:0 0 0 3px #0A1726;transform:rotate(-30deg) scaleX(0);animation:kbSlash .5s ease-out forwards}
 @keyframes kbSlash{40%{transform:rotate(-30deg) scaleX(1)}100%{transform:rotate(-30deg) scaleX(1.2);opacity:0}}
 .kb-say{position:absolute;left:52%;top:4%;transform:translateX(-50%) scale(.8);opacity:0;z-index:5;padding:4px 12px;border-radius:12px;background:#F5B82E;border:3px solid #0A1726;font:800 16px Fredoka,Nunito,sans-serif;color:#0A1726;white-space:nowrap;transition:all .25s}
@@ -935,6 +935,26 @@ html.mx-phone .kb-wave{width:36px;height:60px}
 .kr-hl{margin-top:2px}
 html.calm .kb-hrt.lost,html.calm .kb-finn.ouch,html.calm .kr-stars i.on{animation:none}
 @media (prefers-reduced-motion:reduce){.kb-hrt.lost,.kb-finn.ouch,.kr-stars i.on{animation:none}}
+.vstorm .vs-ic.img{display:grid;place-items:center;border-radius:12px;background:#24375A;border:2px solid #0A1726;overflow:hidden}
+.vstorm .vs-ic.img img{width:118%;height:118%;object-fit:cover;object-position:50% 22%}
+.vstorm:not(.open) .vs-ic.img img{filter:brightness(.6) saturate(.6)}
+
+/* Temple Guardian battle band */
+.kb-sky.gd{background:radial-gradient(120% 90% at 70% 0%,#3B4E6E 0,#1E2D47 60%)}
+.kb-gwrap{position:absolute;right:8%;bottom:0;width:40%;height:100%;z-index:2}
+.kb-gd{position:absolute;left:50%;bottom:4%;height:92%;transform:translateX(-50%);filter:drop-shadow(0 4px 0 rgba(6,17,28,.5));transition:transform .9s ease,opacity .9s ease}
+.kb-gd.hit{animation:kbGHit .6s ease}
+@keyframes kbGHit{0%{filter:brightness(2.2)}15%{transform:translateX(-50%) translateX(8px) rotate(3deg)}30%{transform:translateX(-50%) translateX(-8px) rotate(-3deg)}45%{transform:translateX(-50%) translateX(8px) rotate(3deg)}60%{transform:translateX(-50%) translateX(-8px) rotate(-3deg)}100%{transform:translateX(-50%)}}
+.kb-ghp{position:absolute;right:-16%;top:5%;z-index:5;display:flex;flex-direction:column;align-items:center;gap:3px;padding:4px 10px 6px;border-radius:10px;background:rgba(10,23,38,.6)}
+.kb-ghp b{font:700 12px var(--title,'Cinzel'),serif;letter-spacing:1px;color:#FFF4DC;white-space:nowrap}
+.kb-ghp span{display:flex;gap:3px}
+.kb-ghp i{display:block;width:16px;height:10px;border-radius:3px;background:#E9504F;border:2px solid #0A1726;transition:background .3s,transform .3s}
+.kb-ghp i.gone{background:#4A5568;transform:scale(.8)}
+.krk-band.down .kb-gd{transform:translateX(-50%) translateY(70%) rotate(-10deg);opacity:.15}
+html.mx-phone .kb-ghp b{font-size:9px}
+html.mx-phone .kb-ghp i{width:9px;height:7px;border-width:1.5px}
+html.calm .kb-gd.hit{animation:none}
+@media (prefers-reduced-motion:reduce){.kb-gd.hit{animation:none}}
 </style>
 </head>
 <body class="tabs">
@@ -2896,7 +2916,7 @@ html.calm .kb-hrt.lost,html.calm .kb-finn.ouch,html.calm .kr-stars i.on{animatio
       setGator(st.flip ? 'spin' : ''); await sleep(30);
       $('#gGator .gator').classList.add('chomp'); SFX.right(); setTimeout(SFX.chomp, 120);
       const wl = $('#work .wl:last-child'); if (wl) wl.classList.add('ok');
-      if ((G.level === BOSS || stormOn()) && !G.q.review && (!G.daily || stormOn())) zapBoss();
+      if (stormOn() ? !G.mistake : (G.level === BOSS && !G.q.review && !G.daily)) zapBoss();
       
       if (!G.mistake) {
         if (!G.q.review) G.first++; G.combo++; G.best = Math.max(G.best, G.combo); G.res[G.qi] = 'r';
@@ -3135,7 +3155,7 @@ html.calm .kb-hrt.lost,html.calm .kb-finn.ouch,html.calm .kr-stars i.on{animatio
     b.hidden = false;
     b.className = 'vstorm' + (I.open ? ' open' : '') + (ready ? ' ready' : '');
     b.setAttribute('aria-label', 'The Kraken ' + I.pct + '%');
-    b.innerHTML = '<span class="vs-ic">' + krakenMark(!I.open) + '</span><span class="vs-t"><b>THE KRAKEN</b>' +
+    b.innerHTML = '<span class="vs-ic' + (PIC('boss-kraken') ? ' img' : '') + '">' + (PIC('boss-kraken') ? '<img src="' + PIC('boss-kraken') + '" alt="">' : krakenMark(!I.open)) + '</span><span class="vs-t"><b>THE KRAKEN</b>' +
       (ready ? '<em>FIGHT!</em>' : I.open ? '<em class="lk">' + ICON.lock + ' ' + I.cleared + ' / ' + I.needIslands + ' islands</em>'
         : '<span class="vs-bar"><i style="width:' + Math.max(4, I.pct) + '%"></i></span>') +
       '</span>' + (I.open ? '' : '<span class="vs-pc">' + I.pct + '%</span>');
@@ -3149,14 +3169,15 @@ html.calm .kb-hrt.lost,html.calm .kb-finn.ouch,html.calm .kr-stars i.on{animatio
     if (!I.open) body =
       '<p class="sm-big"><b>' + I.pct + '%</b></p><div class="sm-bar"><i style="width:' + Math.max(3, I.pct) + '%"></i></div>' +
       '<p class="sm-say">Your class\'s wrong answers wake the Kraken.<br>Keep playing!</p>' +
-      row('Wrong answers found', I.wrongs, I.need) + row('Classmates playing', I.players, I.half);
+      row('Wrong answers found', I.wrongs, I.need) + row('Classmates playing', I.players, I.half) +
+      (I.teacher ? '<p class="sm-lock">Teacher: students can not fight yet. You can test it.</p>' : '');
     else body =
       '<p class="sm-say">The Kraken attacks what <b>your class</b> finds hard:</p><div class="sm-chips">' + chipsH + '</div>' +
       '<p class="sm-say sm-s">' + (I.concepts.length * 2) + ' tentacles + the body · no steps · find the wrong line</p>' +
       (I.canFight ? '' : '<p class="sm-lock">' + ICON.lock + ' Clear <b>' + I.needIslands + '</b> islands first · you: <b>' + I.cleared + '</b></p>') +
       '<p class="sm-rew">' + (I.firstReward ? 'First win' : 'Again') + ': <b>' + rew + '</b>' + (I.best ? ' · Best ' + I.best.f + '/' + I.best.q : '') + '</p>';
     modal('<div class="stormcard' + (I.open ? ' open' : '') + '"><div class="sm-art">' + stormIcon(I.open ? 'awake' : 'sleep') + '</div><h2>The Kraken</h2>' + body +
-      '<div class="sm-btns"><button class="tbtn alt" id="smClose">Close</button>' + (I.open && I.canFight ? '<button class="tbtn" id="smGo">Fight! ›</button>' : '') + '</div></div>',
+      '<div class="sm-btns"><button class="tbtn alt" id="smClose">Close</button>' + (I.open && I.canFight ? '<button class="tbtn" id="smGo">Fight! ›</button>' : I.teacher && I.canFight && (I.concepts || []).length ? '<button class="tbtn" id="smGo">Test fight ›</button>' : '') + '</div></div>',
     sh => {
       $('#smClose', sh).addEventListener('click', closeModal);
       const go = $('#smGo', sh); if (go) go.addEventListener('click', () => { closeModal(); startStorm(); });
@@ -3359,7 +3380,7 @@ html.calm .kb-hrt.lost,html.calm .kb-finn.ouch,html.calm .kr-stars i.on{animatio
       '<path class="sweat" d="M118,52 l5,9 -4,7 6,8 M104,88 l8,6 -2,8 M150,70 l-6,10 5,7" stroke="#0A1726" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>';
   }
   stormInner = guardianPic;
-  const KT = [[0, 0, 92, -12, 1], [74, 0, 92, 12, -1], [10, 30, 80, -26, 1], [66, 30, 80, 26, -1], [-6, 36, 66, -40, 1], [82, 36, 66, 40, -1], [22, 48, 66, -8, 1], [56, 48, 66, 8, -1]];
+  const KT = [[22, 6, 96, -6, 1], [58, 6, 96, 6, -1], [11, 5, 86, -12, -1], [70, 5, 86, 12, 1], [1, 4, 74, -18, 1], [80, 4, 74, 18, -1], [-8, 3, 62, -24, -1], [89, 3, 62, 24, 1]];   // all stand in the sea
   function krakenPic(n, mode) {                                  // mode: '' fight · 'sleep' · 'down'
     const head = PIC('boss-kraken'); if (!head) return '';
     let t = '';
@@ -3369,18 +3390,65 @@ html.calm .kb-hrt.lost,html.calm .kb-finn.ouch,html.calm .kr-stars i.on{animatio
     }
     return '<div class="krk' + (mode ? ' ' + mode : '') + '">' + t + '<img class="krk-h" src="' + head + '" alt="">' + (mode === 'sleep' ? '<b class="krk-z">z<i>z</i></b>' : '') + (mode === 'down' ? '<i class="krk-pool"></i>' : '') + '<i class="krk-sea"></i></div>';
   }
+  /* Temple Guardian (end-of-sea Boss) uses the same battle band: Finn on the left, the Guardian on the right with an HP bar. */
+  const bossLv = () => (typeof isBoss === 'function' ? isBoss(G.level) : typeof BOSS !== 'undefined' && G.level === BOSS);
+  const gOn = () => !stormOn() && !G.daily && bossLv() && !!PIC('boss-guardian');
+  function guardianBand(n) {
+    return '<div class="kb-sky gd"></div><div class="kb-sea"></div>' +
+      '<div class="kb-finn">' + gator('happy') + '</div>' +
+      '<div class="kb-gwrap"><div class="kb-ghp"><b>TEMPLE GUARDIAN</b><span>' + Array.from({ length: n }, () => '<i></i>').join('') + '</span></div>' +
+      '<img class="kb-gd" src="' + PIC('boss-guardian') + '" alt=""></div>' +
+      '<div class="kb-front"></div><div class="kb-win"><b>GUARDIAN DOWN!</b></div>';
+  }
   renderBoss = (orig => function () {
     orig.apply(this, arguments);
-    if (!stormOn() || !PIC('boss-kraken')) return;
-    const b = $('#boss'), n = G.qs.length;
-    b.innerHTML = '<div class="bname">THE KRAKEN</div><div class="storm kraken">' + krakenPic(n, '') + '</div><div class="sunwin">' + sunSVG() + '<b>KRAKEN DEFEATED!</b></div>' +
-      '<div class="hpseg krk-hp">' + G.qs.map(() => '<i></i>').join('') + '</div>';
+    const gs = $('#gameScreen'), K = stormOn() && !!PIC('boss-kraken'), GD = !K && gOn();
+    gs.classList.toggle('gband', GD);
+    let band = $('#krkBand');
+    if (!K && !GD) { if (band) band.innerHTML = ''; return; }
+    if (!band) { band = document.createElement('div'); band.id = 'krkBand'; gs.appendChild(band); }
+    band.className = 'krk-band' + (GD ? ' guard' : '');
+    band.innerHTML = K ? krakenBand(G.qs.length) : guardianBand(G.qs.length); G.hearts = K ? 5 : undefined;
+    $('#boss').hidden = true; $('#stage').classList.remove('bossStage');
+    requestAnimationFrame(() => { if (typeof fitStage === 'function') fitStage(); });
   })(renderBoss);
+  const bandOn = () => { const b = $('#krkBand'); return b && b.firstChild && (stormOn() || gOn()) ? b : null; };
+  zapBoss = (orig => function () {
+    const band = bandOn();
+    if (!band) return orig.apply(this, arguments);
+    const f = $('.kb-finn', band); if (f) { f.classList.remove('lunge', 'ouch'); void f.offsetWidth; f.classList.add('lunge'); }
+    tone([[880, 0.06, 'square', .06], [1320, 0.08, 'square', .06]]);
+    setTimeout(() => { if ($('#krkBand') === band) slashWave(band); }, 110);
+    setTimeout(hitBoss, 400);
+  })(zapBoss);
   hitBoss = (orig => function () {
-    orig.apply(this, arguments);
-    if (!stormOn()) return;
-    $$('#boss .krk-t').forEach(t => { if (+t.dataset.i >= G.hp && !t.classList.contains('cut')) t.classList.add('cut'); });
+    const band = bandOn();
+    if (!band) return orig.apply(this, arguments);
+    G.hp = Math.max(0, G.hp - 1);
+    const seg = $$('#boss .hpseg i')[G.hp]; if (seg) seg.classList.add('gone');
+    tone([[110, 0.16, 'sawtooth', .12], [70, 0.22, 'sawtooth', .1]]);
+    if (band.classList.contains('guard')) {                     // the Guardian: one HP block breaks, it shakes twice
+      const hs = $$('.kb-ghp span i', band), gi = hs[G.hp]; if (gi) gi.classList.add('gone');
+      const g = $('.kb-gd', band); g.classList.remove('hit'); void g.offsetWidth; g.classList.add('hit');
+      if (!G.hp) setTimeout(() => { band.classList.add('down'); SFX.star(); confetti(); }, 350);
+      return;
+    }
+    $$('.kb-t', band).forEach(t => {                            // the Kraken: one tentacle shakes twice, then sinks
+      if (+t.dataset.i >= G.hp - 1 && !t.classList.contains('cut')) {
+        t.classList.add('cut');
+        const sl = document.createElement('i'); sl.className = 'kb-slash'; sl.style.left = t.style.left; sl.style.bottom = 'calc(' + t.style.bottom + ' + ' + (parseFloat(t.style.height) * .45) + '%)';
+        $('.kb-kr', band).appendChild(sl); setTimeout(() => sl.remove(), 700);
+      }
+    });
+    const h = $('.kb-head', band); h.classList.remove('hit'); void h.offsetWidth; h.classList.add('hit');
+    if (G.hp === 1) band.classList.add('bare');
+    if (!G.hp) { band.classList.remove('bare'); setTimeout(() => { band.classList.add('down'); SFX.star(); confetti(); }, 350); }
   })(hitBoss);
+  /* Kraken: a question answered wrong does not hurt it; the question comes back (new numbers) until it is right the first time */
+  queueReview = (orig => function () {
+    if (!stormOn() || !G.q || !G.q.review || G.q.queued) return orig.apply(this, arguments);
+    G.q.review = false; try { orig.apply(this, arguments); } finally { G.q.review = true; }
+  })(queueReview);
 
   /* ===== Kraken battle band (Dec 2026): a wide sea across the top — Finn on the left, the Kraken on the right.
      The tentacles are its HP: each right answer cuts one; when all are gone the last question hits the body. ===== */
@@ -3402,7 +3470,7 @@ html.calm .kb-hrt.lost,html.calm .kb-finn.ouch,html.calm .kr-stars i.on{animatio
   function slashWave(band) {
     if (typeof calm === 'function' && calm()) return;
     const B = band.getBoundingClientRect(), fin = $('.kb-finn', band).getBoundingClientRect();
-    const live = $$('.kb-t:not(.cut)', band), tg = G.hp > 1 && live.length ? live.reduce((a, b) => (+b.dataset.i > +a.dataset.i ? b : a)) : $('.kb-head', band);
+    const live = $$('.kb-t:not(.cut)', band), tg = $('.kb-gd', band) || (G.hp > 1 && live.length ? live.reduce((a, b) => (+b.dataset.i > +a.dataset.i ? b : a)) : $('.kb-head', band));
     const T = tg.getBoundingClientRect(), z = B.width / band.offsetWidth || 1;
     const x0 = (fin.right - B.left) / z - 10, y0 = (fin.top + fin.height * .45 - B.top) / z, x1 = (T.left + T.width / 2 - B.left) / z, y1 = (T.top + T.height * .45 - B.top) / z;
     const w = document.createElement('i'); w.className = 'kb-wave'; w.innerHTML = SLASH; w.style.left = x0 + 'px'; w.style.top = y0 + 'px';

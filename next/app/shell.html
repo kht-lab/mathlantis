@@ -1329,8 +1329,6 @@ html.mx-phone .mxu .tp-stab{font-size:13px}
 html.mx-phone .mxu .tp-stab th,html.mx-phone .mxu .tp-stab td{padding:5px 4px}
 html.mx-phone .mxu .tp-sbar{width:80px}
 /* art direction (Dec 2026): top 3 ranks get a gold / silver-blue / bronze edge (their bought plate colour stays); level = small navy badge; phone stats 2 x 2 */
-.mxu .mx-lbrow.rk1,.mxu .mx-lbrow.rk2,.mxu .mx-lbrow.rk3{box-shadow:inset 10px 0 0 var(--rkc),0 0 0 3px var(--rkc)}
-.mxu .mx-lbrow.rk1{--rkc:#F5B82E}.mxu .mx-lbrow.rk2{--rkc:#9DB8D6}.mxu .mx-lbrow.rk3{--rkc:#C98A55}
 .mxu .np-lv{background:#1B2A4A !important;color:#FFF4DC !important;border-color:#0A1726 !important}
 .mxu .np-lv i{color:#F5B82E !important}
 html.mx-phone .mxu .home .stats4{grid-template-columns:repeat(2,minmax(0,1fr)) !important}
@@ -1365,6 +1363,8 @@ html.mx-phone .mxu .tp-wb{width:40px}
 .mxu .a2-ic svg{width:32px;height:32px}
 .mxu .a2-t{font-weight:700;font-size:16px;line-height:1.3;color:var(--ink)}
 html.mx-phone .mxu .a2-t{font-size:14px}
+/* Dec 2026: no Map tab (the map opens from Home) */
+.mxu-tab[data-tab="map"]{display:none !important}
 /* ===================== WORD REEF (Dec 2026) ===================== */
 .mxu .wordsbtn{display:flex;align-items:center;justify-content:center;gap:10px;height:56px;font-size:18px}
 .mxu .wordsbtn small{font:800 14px Nunito,sans-serif;color:#4A5A70}

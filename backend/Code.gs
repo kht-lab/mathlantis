@@ -1087,7 +1087,7 @@ function getStorm(sea) {
   const cleared = mine ? mine.stars.filter(function (x, k) { return x >= 1 && !isBossName_(conf.islands[k]); }).length : 0;
   let best = null, tries = 0, rewarded = false;
   stormRows_().forEach(function (r) { if (r[1] === email && r[2] === sea) { tries++; if (r[8] > 0) rewarded = true; if (!best || r[5] / (r[6] || 1) > best.f / (best.q || 1)) best = { f: r[5], q: r[6] }; } });
-  return { sea: sea, level: lv, pct: s.pct, open: s.open || teacher, wrongs: s.wrongs, need: s.need, players: s.players, half: s.half, students: s.students,
+  return { sea: sea, level: lv, pct: s.pct, open: !!s.open, teacher: teacher, wrongs: s.wrongs, need: s.need, players: s.players, half: s.half, students: s.students,
     concepts: s.concepts, names: s.concepts.map(function (k) { return conf.islands[k]; }),
     cleared: cleared, needIslands: stormNeedIslands_(sea), canFight: teacher || (s.open && cleared >= stormNeedIslands_(sea)),
     tries: tries, best: best, firstReward: !rewarded, reward: { xp: STORM.xp, coins: STORM.coins, xpAgain: STORM.xpAgain } };
