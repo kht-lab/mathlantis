@@ -1,23 +1,13 @@
 /* Mathlantis service worker: keeps the app files on the iPad so it opens fast.
  * Every release: change VERSION (and add any new file to FILES). Calls to the back end are never cached. */
-const VERSION = 'mx-2.8.1';
+const VERSION = 'mx-2.9.0';
+/* Only the small core is kept at install; seas and pictures are kept the first time they are used (first visit = much less to download). */
 const FILES = [
   './', 'index.html', 'manifest.webmanifest',
-  'app/config.js', 'app/app.js', 'app/shell.html',
-  'app/pics/a-captain.png', 'app/pics/a-cook.png', 'app/pics/a-deckhand.png', 'app/pics/a-diver.png',
-  'app/pics/a-helmsman.png', 'app/pics/a-lookout.png', 'app/pics/a-mapmaker.png', 'app/pics/a-navigator.png',
-  'app/pics/a-sailor.png', 'app/pics/a-scholar.png', 'app/pics/a-shipwright.png', 'app/pics/a-storm.png',
-  'app/pics/cmb-a.png', 'app/pics/cmb-b.png', 'app/pics/cmb-c.png', 'app/pics/cmb-d.png',
-  'app/pics/cmb-e.png', 'app/pics/cmb-f.png', 'app/pics/cmb-g.png', 'app/pics/cmb-h.png',
-  'app/pics/finn-h.png', 'app/pics/finn-o.png', 'app/pics/finn-s.png', 'app/pics/finn.png',
-  'app/pics/fr-coral.png', 'app/pics/fr-gold.png', 'app/pics/fr-rope.png', 'app/pics/fr-shell.png',
-  'app/pics/fr-silver.png', 'app/pics/fr-trident.png', 'app/pics/isl-long.png', 'app/pics/isl-round.png',
-  'app/pics/isl-wide.png', 'app/pics/logo-s.png', 'app/pics/logo.png', 'app/pics/pics.js',
-  'app/pics/sea.jpg', 'app/pics/word-bar.png', 'app/pics/word.png', 'app/pics/waves.png', 'app/pics/key-gold.png',
-  'app/pics/finn-think.webp', 'app/pics/finn-cheer.webp', 'app/pics/finn-wave.webp', 'app/pics/finn-happy.webp', 'app/pics/finn-combo.webp', 'app/pics/finn-oops.webp', 'app/pics/boss-guardian.png', 'app/pics/boss-kraken.png', 'app/pics/kraken-t1.png', 'app/pics/kraken-t2.png', 'app/pics/kraken-t3.png', 'app/pics/kraken-t4.png', 'app/pics/kraken-t5.png', 'app/pics/kraken-t6.png', 'app/pics/kraken-t7.png', 'app/pics/kraken-t8.png', 'app/pics/word-scroll.webp', 'app/pics/wsc-new.webp', 'app/pics/wsc-fix.webp', 'app/pics/wsc-got.webp',
-  'seas/harbour.html', 'seas/s3ch4.html', 'seas/s3ch6.html', 'seas/s4ch2.html', 'seas/s4ch3.html', 'seas/s4ch4.html',
-  'seas/s4ch5.html', 'seas/s5ch2.html', 'seas/s5ch6.html',
-  'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'
+  'app/config.js', 'app/app.js', 'app/shell.html', 'app/pics/pics.js',
+  'app/pics/logo-s.webp', 'app/pics/waves.png', 'app/pics/key-gold.png', 'app/pics/finn-wave.webp',
+  'seas/harbour.html',
+  'icons/icon-192.png', 'icons/apple-touch-icon.png'
 ];
 
 self.addEventListener('install', e => {
@@ -38,5 +28,9 @@ self.addEventListener('fetch', e => {
     return;
   }
   if (req.mode === 'navigate') return;                                         // other pages: not part of the app
-  e.respondWith(caches.match(req, { ignoreSearch: true }).then(r => r || fetch(req)));
+  if (url.pathname.indexOf(scope + 'next/') === 0) return;                    // the test version is never kept
+  e.respondWith(caches.match(req, { ignoreSearch: true }).then(r => r || fetch(req).then(res => {
+    if (res && res.ok && res.type === 'basic') { const copy = res.clone(); caches.open(VERSION).then(c => c.put(req, copy)).catch(() => { }); }
+    return res;
+  })));
 });
