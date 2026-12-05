@@ -3144,7 +3144,7 @@ window.MXS = (() => {
   }
   /* the spelling ticks of one chapter (Unticked words are only matched and filled in.) */
   function tpSpellInner(id, O) {
-    const M = O.spell || {}, set = WORD_SETS[id] || [], L = Array.isArray(M[id]) ? M[id] : set.map(o => o.w);
+    const M = O.spell || {}, set = WORD_SETS[id] || [], L = Array.isArray(M[id]) ? M[id] : wSpellDef(id);
     const n = set.filter(o => L.indexOf(o.w) >= 0).length;
     return '<h3>Spelling words · ' + n + ' / ' + set.length + ' ticked</h3>' +
       '<div class="tp-spbtns"><button class="tp-spall" data-sea="' + esc(id) + '" data-all="1">Tick all</button><button class="tp-spall" data-sea="' + esc(id) + '" data-all="0">Untick all</button></div>' +
@@ -3414,7 +3414,7 @@ window.MXS = (() => {
     $('.tp-back', R).addEventListener('click', () => { TP.rep = null; show('set'); });
     $$('.tp-op:not(.own)', R).forEach(b => b.addEventListener('click', () => tpOpenSet(b.dataset.sea, b.dataset.lv, !b.classList.contains('on'))));
     $$('.tp-spw', R).forEach(b => b.addEventListener('click', () => {
-      const id = b.dataset.sea, set = (WORD_SETS[id] || []).map(o => o.w), M = (TP.open && TP.open.spell) || {}, cur = Array.isArray(M[id]) ? M[id] : set.slice(), w = b.dataset.w;
+      const id = b.dataset.sea, set = (WORD_SETS[id] || []).map(o => o.w), M = (TP.open && TP.open.spell) || {}, cur = Array.isArray(M[id]) ? M[id] : wSpellDef(id), w = b.dataset.w;
       tpSpellSet(id, set.filter(x => x === w ? cur.indexOf(x) < 0 : cur.indexOf(x) >= 0));
     }));
     $$('.tp-wo', R).forEach(b => b.addEventListener('click', () => tpWordOpenSet(b.dataset.ch, b.dataset.lv, !b.classList.contains('on'))));
@@ -3500,42 +3500,26 @@ window.MXS = (() => {
   };
   const WORD_SETS = {
     'S3-CH6': [
-      { w: 'measure of central tendency', zh: '集中趨勢的度量', pic: WI(W_L(10, 60, 110, 60, '#0A1726', 3) + [22, 40, 50, 56, 64, 72, 98].map(x => W_D(x, 60)).join('') + '<path d="M58 14V80" stroke="#E0567A" stroke-width="3" stroke-dasharray="5 4"/>' + W_T(84, 30, 'centre', 12, '#B23A52')),
-        cl: 'The mean, the median and the mode are each a ___.', ex: 'Which <b>measure of central tendency</b> is the most suitable?' },
-      { w: 'mean', zh: '平均數', pic: W_BOX2('2 + 3 + 3 + 5 + 7', '÷ 5 = 4', 13, 15),
+      { w: 'mean', sp: 1, zh: '平均數', pic: W_BOX2('2 + 3 + 3 + 5 + 7', '÷ 5 = 4', 13, 15),
         cl: 'Add all the data and divide by the number of data to get the ___.', ex: 'Find the <b>mean</b> of the data.' },
-      { w: 'median', zh: '中位數', pic: W_ROW(['2', '3', '3', '5', '7'], [2], true),
+      { w: 'median', sp: 1, zh: '中位數', pic: W_ROW(['2', '3', '3', '5', '7'], [2], true),
         cl: 'Arrange the data in order. The middle datum is the ___.', ex: 'Find the <b>median</b> of the data.' },
-      { w: 'mode', zh: '眾數（出現次數最多的數）', pic: W_ROW(['2', '3', '3', '5', '7'], [1, 2]),
+      { w: 'mode', sp: 1, zh: '眾數（出現次數最多的數）', pic: W_ROW(['2', '3', '3', '5', '7'], [1, 2]),
         cl: 'The datum that appears the most times is the ___.', ex: 'Find the <b>mode</b> of the data.' },
-      { w: 'datum', zh: '數據（單數）', pic: W_F(W_PK('7'), 26),
-        cl: 'One piece of data is called a ___.', ex: 'A new <b>datum</b> 100 is added to the data.' },
-      { w: 'data', zh: '數據（複數）', pic: W_F('3, 5, 8, 9, 12', 17),
+      { w: 'data', sp: 1, zh: '數據（複數）', pic: W_F('3, 5, 8, 9, 12', 17),
         cl: '3, 5, 8 and 9 are the ___ of the survey.', ex: 'The following <b>data</b> show the ages of 7 students.' },
       { w: 'frequency', zh: '頻數（出現次數）', pic: WI('<rect x="10" y="20" width="100" height="50" rx="6" fill="#fff" stroke="#0A1726" stroke-width="2.5"/><path d="M44 20V70" stroke="#0A1726" stroke-width="2"/>' + W_T(27, 51, '60', 15) +
           '<path d="M54 34v22M60 34v22M66 34v22M72 34v22M50 52l26-14" stroke="#0A1726" stroke-width="2.5" stroke-linecap="round"/>' + W_T(96, 51, '5', 18, '#B23A52')),
         cl: '5 students got 60 marks. The ___ of 60 is 5.', ex: 'Complete the <b>frequency</b> column of the table.' },
-      { w: 'frequency distribution table', zh: '頻數分佈表', pic: W_TAB(['Score', 'f'], [['1', '3'], ['2', '5'], ['3', '2']]),
-        cl: 'A ___ shows each value and its frequency.', ex: 'Complete the <b>frequency distribution table</b>.' },
       { w: 'stem-and-leaf diagram', zh: '幹葉圖', pic: WI('<path d="M14 32H106M46 14V82" stroke="#0A1726" stroke-width="2.5"/>' + W_T(30, 27, 'Stem', 11) + W_T(76, 27, 'Leaf', 11) +
           W_T(30, 52, '1', 14) + W_T(76, 52, '6  8  9', 14) + W_T(30, 74, '2', 14) + W_T(76, 74, '0  2  5', 14)),
         cl: 'In a ___, 2 | 5 means 25.', ex: 'The <b>stem-and-leaf diagram</b> shows the ages of the members.' },
-      { w: 'ungrouped data', zh: '不分組數據', pic: W_F('3, 5, 5, 8, 9', 17),
-        cl: 'Data listed one by one, like 3, 5, 5, 8, are ___.', ex: 'Find the mean of the <b>ungrouped data</b>.' },
-      { w: 'grouped data', zh: '分組數據', pic: W_TAB(['Marks', 'f'], [['11 – 20', '4'], ['21 – 30', '7']]),
-        cl: 'Data put into classes, like 11 – 20 and 21 – 30, are ___.', ex: 'Find the mean of the <b>grouped data</b>.' },
       { w: 'class interval', zh: '組區間', pic: W_F(W_PK('11 – 20'), 22),
         cl: '11 – 20 is a ___.', ex: 'Which <b>class interval</b> has the highest frequency?' },
       { w: 'class boundary', zh: '組界', pic: W_NL('#E0567A', '#0A1726'),
         cl: 'For the class 11 – 20, the lower ___ is 10.5.', ex: 'Write down the <b>class boundaries</b> of each class interval.' },
       { w: 'class mark', zh: '組中點（組區間的平均值）', pic: W_NL('#0A1726', '#E0567A'),
         cl: 'The ___ of the class 11 – 20 is 15.5.', ex: 'Find the <b>class mark</b> of each class interval.' },
-      { w: 'modal class', zh: '眾數組（頻數最高的組區間）', pic: WI(W_AX + [[34, 50], [52, 30], [70, 14], [88, 38]].map(([x, y], i) => '<rect x="' + x + '" y="' + y + '" width="18" height="' + (74 - y) + '" fill="' + (i === 2 ? '#E0567A' : '#7FB6E8') + '" stroke="#0A1726" stroke-width="2"/>').join('')),
-        cl: 'The class with the highest frequency is the ___.', ex: 'Write down the <b>modal class</b>.' },
-      { w: 'cumulative frequency polygon', zh: '累積頻數多邊形', pic: WI(W_AX + '<path d="M28 74L48 66L68 46L88 24L108 16" stroke="#2C6FB7" stroke-width="3.5" fill="none" stroke-linejoin="round"/>' + W_D(48, 66) + W_D(68, 46) + W_D(88, 24) + W_D(108, 16)),
-        cl: 'Join the points with straight lines to draw a ___.', ex: 'The <b>cumulative frequency polygon</b> shows the marks of 40 students.' },
-      { w: 'cumulative frequency curve', zh: '累積頻數曲線', pic: WI(W_AX + '<path d="M28 74C52 72 58 50 68 40S92 16 108 14" stroke="#2C6FB7" stroke-width="3.5" fill="none"/>' + W_D(48, 68) + W_D(68, 40) + W_D(88, 20)),
-        cl: 'Join the points with a smooth curve to draw a ___.', ex: 'Draw a <b>cumulative frequency curve</b>.' },
       { w: 'percentile', zh: '百分位數（x% 數據小於 Px）', pic: WI('<rect x="10" y="34" width="100" height="20" rx="4" fill="#fff" stroke="#0A1726" stroke-width="2.5"/><rect x="10" y="34" width="30" height="20" rx="4" fill="#F4A3B8" stroke="#0A1726" stroke-width="2.5"/>' +
           '<path d="M40 28V60" stroke="#E0567A" stroke-width="3"/>' + W_T(40, 22, 'P₃₀', 14, '#B23A52') + W_T(25, 76, '30%', 12)),
         cl: '30% of the data are less than P₃₀. P₃₀ is the 30th ___.', ex: 'Find the 30th <b>percentile</b> of the marks.' },
@@ -3551,7 +3535,7 @@ window.MXS = (() => {
         cl: '2, 5, 8, 11 are in ___.', ex: 'Arrange the data in <b>ascending order</b>.' },
       { w: 'descending order', zh: '由大至細排列', pic: W_BARS([58, 44, 30, 16], ['11', '8', '5', '2']),
         cl: '11, 8, 5, 2 are in ___.', ex: 'Arrange the data in <b>descending order</b>.' },
-      { w: 'extreme data', zh: '極端數據（特別大或特別細）', pic: W_ROW(['3', '4', '5', '4', '98'], [4]),
+      { w: 'extreme data', sp: 1, zh: '極端數據（特別大或特別細）', pic: W_ROW(['3', '4', '5', '4', '98'], [4]),
         cl: 'In 3, 4, 5, 4, 98, the datum 98 is one of the ___.', ex: 'There are <b>extreme data</b> in the set of data.' },
       { w: 'suitable', zh: '合適的（= appropriate）', pic: WI('<rect x="22" y="12" width="76" height="66" rx="12" fill="#fff" stroke="#0A1726" stroke-width="2.5"/><path d="M40 46l14 14 26-28" stroke="#1E9E6A" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'),
         cl: 'There are extreme data, so the mean is not ___.', ex: 'Is the mean a <b>suitable</b> (appropriate) measure? Explain your answer.' },
@@ -3560,13 +3544,13 @@ window.MXS = (() => {
         cl: 'The mean is pulled up by one extreme datum, so it is ___.', ex: 'Explain why the mean is <b>misleading</b>.' }
     ],
     'S4-CH2': [
-      { w: 'slope', zh: '斜率', pic: WI(W_AX + W_L(36, 66, 104, 16) + '<path d="M50 56H86V30" stroke="#E0567A" stroke-width="2.5" stroke-dasharray="5 4" fill="none"/>' + W_T(68, 70, 'run', 12, '#B23A52') + W_T(98, 46, 'rise', 12, '#B23A52')),
+      { w: 'slope', sp: 1, zh: '斜率', pic: WI(W_AX + W_L(36, 66, 104, 16) + '<path d="M50 56H86V30" stroke="#E0567A" stroke-width="2.5" stroke-dasharray="5 4" fill="none"/>' + W_T(68, 70, 'run', 12, '#B23A52') + W_T(98, 46, 'rise', 12, '#B23A52')),
         cl: 'The ___ of AB is 2.', ex: 'Find the <b>slope</b> (gradient) of the straight line passing through A(1, 2) and B(3, 6).' },
       { w: 'mid-point', zh: '中點', pic: WI(W_L(16, 72, 104, 18, '#0A1726', 3) + W_D(16, 72) + W_D(104, 18) + W_D(60, 45, '#1E9E6A') + W_T(14, 88, 'A') + W_T(110, 14, 'B') + W_T(62, 34, 'M', 15, '#1E9E6A')),
         cl: 'M is the ___ of AB.', ex: 'Find the <b>mid-point</b> of AB.' },
-      { w: 'parallel', zh: '平行', pic: WI(W_L(14, 70, 82, 18) + W_L(40, 82, 108, 30) + '<path d="M44 42l6 6M50 38l6 6" stroke="#0A1726" stroke-width="2.5"/>'),
+      { w: 'parallel', sp: 1, zh: '平行', pic: WI(W_L(14, 70, 82, 18) + W_L(40, 82, 108, 30) + '<path d="M44 42l6 6M50 38l6 6" stroke="#0A1726" stroke-width="2.5"/>'),
         cl: 'L₁ // L₂ means L₁ is ___ to L₂.', ex: 'L₁ is <b>parallel</b> to L₂. Find the slope of L₂.' },
-      { w: 'perpendicular', zh: '垂直', pic: WI(W_L(14, 70, 100, 16) + W_L(36, 18, 86, 82, '#E0567A') + '<path d="M50 44l7 11 11-7" stroke="#0A1726" stroke-width="2.5" fill="none"/>'),
+      { w: 'perpendicular', sp: 1, zh: '垂直', pic: WI(W_L(14, 70, 100, 16) + W_L(36, 18, 86, 82, '#E0567A') + '<path d="M50 44l7 11 11-7" stroke="#0A1726" stroke-width="2.5" fill="none"/>'),
         cl: 'L₁ ⊥ L₂ means L₁ is ___ to L₂.', ex: 'L₁ is <b>perpendicular</b> to L₂. Find the slope of L₂.' },
       { w: 'y-intercept', zh: 'y 截距（代 x = 0）', pic: WI(W_AX + W_L(6, 70, 110, 14) + W_D(28, 58, '#E0567A') + W_T(52, 66, '(0, c)', 12)),
         cl: 'The line cuts the y-axis at (0, 3). Its ___ is 3.', ex: 'Find the <b>y-intercept</b> of the straight line.' },
@@ -3584,40 +3568,26 @@ window.MXS = (() => {
         cl: 'Ax + By + C = 0 is the ___ of the equation.', ex: 'Write the equation of L in <b>general form</b>.' },
       { w: 'intersection', zh: '交點（解聯立方程）', pic: WI(W_L(10, 76, 108, 14) + W_L(10, 20, 108, 70, '#E0567A') + W_D(56, 45)),
         cl: 'L₁ and L₂ meet at the point of ___.', ex: 'Find the coordinates of the point of <b>intersection</b> of L₁ and L₂.' },
-      { w: 'coordinates', zh: '坐標', pic: WI(W_AX + '<path d="M28 34H84V74" stroke="#4A5A70" stroke-width="2" stroke-dasharray="5 4" fill="none"/>' + W_D(84, 34) + W_T(94, 24, 'P(3, 4)', 12)),
+      { w: 'coordinates', sp: 1, zh: '坐標', pic: WI(W_AX + '<path d="M28 34H84V74" stroke="#4A5A70" stroke-width="2" stroke-dasharray="5 4" fill="none"/>' + W_D(84, 34) + W_T(94, 24, 'P(3, 4)', 12)),
         cl: 'The ___ of P are (3, 4).', ex: 'Find the <b>coordinates</b> of the mid-point M.' },
       { w: 'origin', zh: '原點', pic: WI(W_AX + W_D(28, 74, '#E0567A') + W_T(16, 88, 'O', 15)),
         cl: 'O(0, 0) is the ___.', ex: 'The line passes through the <b>origin</b> O.' },
-      { w: 'undefined', zh: '未有定義', pic: WI(W_AX + W_L(76, 8, 76, 86) + W_T(100, 50, 'm = ?', 13, '#B23A52')),
-        cl: 'The slope of a vertical line is ___.', ex: 'The slope of a vertical line is <b>undefined</b>.' },
       { w: 'collinear', zh: '共線（三點在同一直線上）', pic: WI(W_L(10, 78, 110, 12, '#0A1726', 3) + W_D(28, 66) + W_D(60, 45) + W_D(92, 24) + W_T(22, 86, 'A') + W_T(56, 64, 'B') + W_T(88, 44, 'C')),
         cl: 'A, B and C lie on the same straight line. They are ___.', ex: 'Are A, B and C <b>collinear</b>? Explain your answer.' },
-      { w: 'slope-intercept form', zh: '斜截式', pic: W_F('y = mx + c', 18),
-        cl: 'y = mx + c is the ___.', ex: 'Write the equation of L in <b>slope-intercept form</b>.' },
-      { w: 'distance', zh: '距離', pic: WI('<path d="M22 70L98 22" stroke="#E0567A" stroke-width="3" stroke-dasharray="6 4"/>' + W_D(22, 70) + W_D(98, 22) + W_T(14, 86, 'A') + W_T(108, 16, 'B') + W_T(76, 64, 'AB = ?', 13, '#B23A52')),
+      { w: 'distance', sp: 1, zh: '距離', pic: WI('<path d="M22 70L98 22" stroke="#E0567A" stroke-width="3" stroke-dasharray="6 4"/>' + W_D(22, 70) + W_D(98, 22) + W_T(14, 86, 'A') + W_T(108, 16, 'B') + W_T(76, 64, 'AB = ?', 13, '#B23A52')),
         cl: 'The ___ between A and B is 5.', ex: 'Find the <b>distance</b> between A and B.' },
       { w: 'perpendicular bisector', zh: '垂直平分線（過中點且垂直）', pic: WI(W_L(14, 58, 106, 58, '#0A1726', 3) + W_L(60, 8, 60, 86, '#E0567A') + '<path d="M60 48h10v10M37 52v12M83 52v12" stroke="#0A1726" stroke-width="2.2" fill="none"/>' + W_D(14, 58) + W_D(106, 58) + W_T(10, 78, 'A') + W_T(110, 78, 'B')),
         cl: 'This line cuts AB into two equal parts at 90°. It is the ___ of AB.', ex: 'Find the equation of the <b>perpendicular bisector</b> of AB.' },
-      { w: 'median', zh: '中線（頂點連至對邊中點）', pic: WI('<path d="M60 10L14 78H106Z" fill="#fff" stroke="#0A1726" stroke-width="2.5" stroke-linejoin="round"/>' + W_L(60, 10, 60, 78, '#E0567A') + '<path d="M37 72v12M83 72v12" stroke="#0A1726" stroke-width="2.2"/>' + W_T(46, 18, 'A', 13) + W_T(8, 86, 'B', 13) + W_T(112, 86, 'C', 13) + W_T(68, 72, 'M', 12, '#B23A52')),
-        cl: 'AM joins A to the mid-point of BC. AM is a ___ of △ABC.', ex: 'Find the equation of the <b>median</b> AM of △ABC.' },
       { w: 'respectively', zh: '分別地（按次序）', pic: W_RESP,
         cl: 'The slopes of L₁ and L₂ are 2 and 3 ___.', ex: 'The x-intercept and the y-intercept of L are 4 and 6 <b>respectively</b>.' },
       { w: 'passes through', zh: '通過', pic: WI(W_L(10, 80, 110, 12, '#E0567A', 5) + W_D(60, 46, '#fff') + W_T(74, 62, 'P') + W_T(100, 40, 'L', 15, '#B23A52')),
         cl: 'The line L ___ the point P(2, 3).', ex: 'L <b>passes through</b> A(1, 2) and B(3, 6).' },
       { w: 'lies on', zh: '位於……上', pic: WI(W_L(10, 80, 110, 12, '#0A1726', 3) + '<circle cx="60" cy="46" r="8" fill="#E0567A" stroke="#0A1726" stroke-width="2.5"/>' + W_T(76, 66, 'P', 15, '#B23A52') + W_T(104, 40, 'L')),
-        cl: 'The point P(2, 3) ___ the line L.', ex: 'The point P(k, 5) <b>lies on</b> L. Find k.' },
-      { w: 'cuts', zh: '與……相交（與 x 軸：y = 0）', pic: WI(W_AX + W_L(54, 88, 106, 14) + W_D(64, 74, '#E0567A') + W_T(84, 88, '(4, 0)', 12)),
-        cl: 'L ___ the x-axis at (4, 0).', ex: 'L <b>cuts</b> the x-axis at A and the y-axis at B.' },
-      { w: 'equidistant', zh: '等距', pic: WI('<path d="M60 16L20 72M60 16L100 72" stroke="#2C6FB7" stroke-width="3" stroke-dasharray="6 4"/><path d="M34 40l8 6M78 46l8-6" stroke="#0A1726" stroke-width="2.5"/>' + W_D(60, 16, '#E0567A') + W_D(20, 72) + W_D(100, 72) + W_T(74, 18, 'P', 13) + W_T(12, 88, 'Q', 13) + W_T(108, 88, 'R', 13) + W_T(60, 86, 'QP = RP', 12)),
-        cl: 'QP = RP. P is ___ from Q and R.', ex: 'P is <b>equidistant</b> from Q and R.' },
-      { w: 'explain your answer', zh: '解釋答案（須寫比較及結論）', pic: WI('<rect x="10" y="10" width="100" height="70" rx="10" fill="#fff" stroke="#0A1726" stroke-width="2.5"/>' + W_T(54, 38, 'Because …', 14) + W_T(46, 64, 'so …', 14) + '<path d="M84 60l6 6 12-14" stroke="#1E9E6A" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'),
-        cl: 'Is L₁ ⊥ L₂? ___.', ex: 'Are A, B and C collinear? <b>Explain your answer</b>.' }
+        cl: 'The point P(2, 3) ___ the line L.', ex: 'The point P(k, 5) <b>lies on</b> L. Find k.' }
     ],
     'S4-CH6': [
       { w: 'polynomial', zh: '多項式', pic: W_F('3x³ + 2x − 5', 16),
         cl: '2x³ − x + 4 is a ___.', ex: 'Let f(x) be a <b>polynomial</b>.' },
-      { w: 'degree', zh: '次數（x 的最高次方）', pic: W_F('x' + W_PK('³') + ' + 2x − 1', 18),
-        cl: 'The highest power of x in x³ + 2x − 1 is 3. Its ___ is 3.', ex: 'Find the <b>degree</b> of the polynomial.' },
       { w: 'linear', zh: '一次', pic: W_F('2' + W_PK('x') + ' + 1', 20),
         cl: '2x + 1 is a ___ polynomial.', ex: 'f(x) is a <b>linear</b> polynomial.' },
       { w: 'quadratic', zh: '二次', pic: W_F(W_PK('x²') + ' + 3x + 1', 18),
@@ -3649,7 +3619,7 @@ window.MXS = (() => {
         cl: '___ x² − 9 to get (x + 3)(x − 3).', ex: 'Hence <b>factorize</b> f(x).' },
       { w: 'respectively', zh: '分別地（按次序）', pic: W_RESP,
         cl: 'When f(x) is divided by x − 1 and x + 1, the remainders are 3 and 5 ___.', ex: 'The remainders are 2 and −4 <b>respectively</b>.' },
-      { w: 'real roots', zh: '實根', pic: W_F('x = √2', 20),
+      { w: 'real roots', sp: 1, zh: '實根', pic: W_F('x = √2', 20),
         cl: 'Roots like x = √2 are ___, but not rational roots.', ex: 'Find all the <b>real roots</b> of f(x) = 0.' },
       { w: 'rational roots', zh: '有理根', pic: WI('<rect x="4" y="12" width="112" height="66" rx="10" fill="#fff" stroke="#0A1726" stroke-width="2.5"/>' + W_T(46, 51, 'x =', 18) + W_T(80, 39, '2', 16) + '<path d="M70 45H90" stroke="#0A1726" stroke-width="2"/>' + W_T(80, 64, '3', 16)),
         cl: 'Roots that can be written as fractions are called ___.', ex: 'Find the <b>rational roots</b> of f(x) = 0.' },
@@ -3775,8 +3745,9 @@ window.MXS = (() => {
   /* ---------- a round: 8 tasks, the words to fix first ---------- */
   const wShuf = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   const wCanSpell = w => /^[a-z]+(-[a-z]+)?$/.test(w) && w.replace('-', '').length <= 13;
-  const wSpellList = sea => { const m = WR.data && WR.data.spell; return m && Array.isArray(m[sea]) ? m[sea] : null; };   // teacher's ticks; none = every word
-  const wSpellOk = (sea, w) => { const L = wSpellList(sea); return !L || L.indexOf(w) >= 0; };
+  const wSpellDef = sea => (WORD_SETS[sea] || []).filter(o => o.sp).map(o => o.w);      // sp: 1 in WORD_SETS = a spelling word until the teacher changes the ticks
+  const wSpellList = sea => { const m = WR.data && WR.data.spell; return m && Array.isArray(m[sea]) ? m[sea] : wSpellDef(sea); };   // teacher's ticks
+  const wSpellOk = (sea, w) => wSpellList(sea).indexOf(w) >= 0;
   function wPrio(sea, set) {
     const pr = o => { const s = wStat(sea, o.w); return (s[0] - s[1]) * 3 + (!s[0] ? 2 : 0) + (s[2] ? -2 : 2) + (s[3] ? -2 : 0) + Math.random() * 2.5; };
     return set.map(o => [pr(o), o]).sort((a, b) => b[0] - a[0]).map(x => x[1]);
