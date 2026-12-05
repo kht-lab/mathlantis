@@ -1513,9 +1513,6 @@ html.mx-phone .mxu .wr-q:has(.wr-sent){padding:22px 14px}
 html.mx-phone .wr-endf .sc-art{width:130px}
 html.mx-phone .wr-endr{flex-direction:column}
 html.mx-phone .wr-endc .rc-xp{width:100%}
-.mxu #mxWordsBtn{width:364px;align-self:center;height:56px;margin-top:6px}
-.mx-port .mxu #mxWordsBtn{width:500px;height:62px}
-html.mx-phone .mxu #mxWordsBtn{width:min(340px, calc(var(--app-w) - 2 * var(--pad) - 56px));height:52px}
 /* Word Scrolls entry on Home: a parchment scroll between two wooden rods, with a wax seal */
 .mxu .scrollbtn{position:relative;display:flex;align-items:stretch;padding:0;border:0;background:none;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;filter:drop-shadow(0 4px 0 var(--ink))}
 .mxu .scrollbtn:active{transform:translateY(3px);filter:drop-shadow(0 1px 0 var(--ink))}
@@ -1529,6 +1526,38 @@ html.mx-phone .mxu #mxWordsBtn{width:min(340px, calc(var(--app-w) - 2 * var(--pa
 html.mx-phone .mxu .scrollbtn b{font-size:16px;letter-spacing:1px}
 html.mx-phone .mxu .scrollbtn small{font-size:12px}
 html.mx-phone .mxu .scrollbtn .sc-seal{width:30px;height:30px;font-size:13px}
+
+/* Home: Word Scrolls card next to Daily Review (Dec 2026 layout) */
+.mxu .home{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.mxu .dw{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:stretch}
+.mxu .dw.one{grid-template-columns:minmax(0,1fr)}
+.mxu .dw > .card{height:auto;min-width:0}
+.mxu .wcard{padding:12px 14px 14px;display:flex;flex-direction:column;gap:10px}
+.mxu .wcard .dh{display:flex;align-items:center;gap:8px}
+.mxu .wcard .dh .seal{width:28px;height:28px;flex:none}
+.mxu .wcard h2.cz{margin:0;font-size:17px;letter-spacing:2px;white-space:nowrap}
+.mxu .wc-b{display:flex;align-items:center;gap:10px;min-width:0}
+.mxu .wc-b .sc-art{width:64px;height:auto;flex:none}
+.mxu .wc-t{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.1}
+.mxu .wc-t b{font:900 24px Nunito,sans-serif}
+.mxu .wc-t b small{font-size:15px;color:#4A5A70}
+.mxu .wc-t span{font:800 13px Nunito,sans-serif;color:#4A5A70}
+.mxu .wc-b .btn{flex:none}
+.mxu .wc-f{display:flex;gap:6px;flex-wrap:wrap}
+.mxu .wc-f span{display:inline-flex;align-items:center;gap:3px;padding:2px 8px 2px 3px;border-radius:10px;border:2px solid var(--ink);font:900 13px Nunito,sans-serif}
+.mxu .wc-f .seal{width:18px;height:18px}
+.mxu .wc-f .new{background:#DCEEF6}.mxu .wc-f .fix{background:#FBDCD4}.mxu .wc-f .got{background:#FFF1C9}
+.mxu .dw .dly .dch .dnm{min-width:0;white-space:normal;line-height:1.15}
+html.mx-phone .mxu .dw{grid-template-columns:minmax(0,1fr)}
+html.mx-phone .mxu .wcard{flex-direction:row;flex-wrap:wrap;align-items:center;padding:10px 12px}
+html.mx-phone .mxu .wcard .dh{flex:1 1 100%}
+html.mx-phone .mxu .wc-b{flex:1}
+html.mx-phone .mxu .wc-b .sc-art{width:52px}
+
+.mxu .wc-b .wgo{flex:none;width:auto;height:52px;padding:0 20px;font-size:19px;border-radius:14px}
+.mxu .wc-t b{white-space:nowrap}
+html.mx-phone .mxu .wc-b .wgo{height:46px;padding:0 16px;font-size:17px}
+html.mx-phone .mxu .wcard{gap:8px}
 </style>
 
 <header class="mx-top mxu" id="mxTop">
@@ -2498,7 +2527,6 @@ window.MXS = (() => {
         '<h2 class="h-sec">Continue your voyage</h2>' +
         '<div class="carousel" id="mxCar">' + card + (L.length > 1 ? '<button class="icon l" data-d="-1" aria-label="Previous sea">' + ARROW('l') + '</button><button class="icon r" data-d="1" aria-label="Next sea">' + ARROW('r') + '</button>' : '') + '</div>' +
         (x ? '<button class="btn play" id="mxPlay">PLAY ›<i class="shine" aria-hidden="true"></i></button>' : '') +
-        (wordSeas().length ? '<button class="scrollbtn" id="mxWordsBtn" aria-label="Word Scrolls"><i class="sc-rod"></i><span class="sc-paper"><span class="sc-seal">Aa</span><b>WORD SCROLLS</b><small>' + wordsGot() + '</small></span><i class="sc-rod"></i></button>' : '') +
       '</section>' +
       '<section id="mxHomeR" style="display:flex;flex-direction:column;gap:14px;min-width:0">' + homeRight() + '</section></main>';
     function homeRight() {
@@ -2516,7 +2544,7 @@ window.MXS = (() => {
           goal = me.rk === 1 ? 'You are #1!' : above ? ((above.xp || 0) - (me.xp || 0) + 1) + ' XP to pass #' + above.rk : '';
         }
       }
-      return dailyCard() + '<div class="stats4">' + stat(lvRing(LL, 40), 'Lv ' + LL.level, 'Level') + stat(COIN, coinsLeft().toLocaleString('en'), 'Coins') +
+      return '<div class="dw' + (wordSeas().length ? '' : ' one') + '">' + wordsCard() + dailyCard() + '</div><div class="stats4">' + stat(lvRing(LL, 40), 'Lv ' + LL.level, 'Level') + stat(COIN, coinsLeft().toLocaleString('en'), 'Coins') +
           stat(STAR, T.stars + '<small>/' + T.max + '</small>', 'Stars') + stat(TROPHY, rk, 'in ' + esc(myLevelTag())) + '</div>' +
         '<div class="card voy"><h2 class="cz" style="margin:0;font-size:17px;letter-spacing:2px">TOP VOYAGERS</h2>' + voy + (goal ? '<span class="goal">' + goal + '</span>' : '') + '</div>';
     }
@@ -2528,7 +2556,6 @@ window.MXS = (() => {
       if (x.id === OPTS.sea) { close(); if (OPTS.openMap) OPTS.openMap(); return; }
       const u = seaUrl(x.id); if (u) location.href = u; else toast('Coming soon', 'info');
     });
-    const wb = $('#mxWordsBtn'); if (wb) wb.addEventListener('click', () => openWords((L[homeIdx] || {}).id));
     wLoad();
     loadHomeRanks();
     loadDaily();
@@ -3319,6 +3346,17 @@ window.MXS = (() => {
     WR.view = 'play'; WR.g = null;
     show('words');
   }
+  /* Home: the Word Scrolls card sits beside Daily Review */
+  function wordsCard() {
+    if (!wordSeas().length) return '';
+    wLoad();
+    let n = 0; const c = { new: 0, fix: 0, got: 0 };
+    wordSeas().forEach(x => (WORD_SETS[x.id] || []).forEach(o => { n++; c[wState(x.id, o.w)]++; }));
+    return '<div class="card wcard"><div class="dh">' + SEAL.got + '<h2 class="cz">WORD SCROLLS</h2></div>' +
+      '<div class="wc-b">' + SCROLL_ART() + '<div class="wc-t"><b>' + c.got + '<small>/' + n + '</small></b><span>got it</span></div><button class="btn wgo" id="mxWordsBtn">Open</button></div>' +
+      '<div class="dfoot wc-f"><span class="new">' + SEAL.new + c.new + '</span><span class="fix">' + SEAL.fix + c.fix + '</span><span class="got">' + SEAL.got + c.got + '</span></div></div>';
+  }
+  document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('#mxWordsBtn'); if (b) openWords(null); });
   function wordsGot() { wLoad(); let g = 0, n = 0; wordSeas().forEach(x => (WORD_SETS[x.id] || []).forEach(o => { n++; if (wState(x.id, o.w) === 'got') g++; })); return g + ' / ' + n + ' words'; }
   function wordsBack() {
     WR.g = null;
