@@ -1955,7 +1955,7 @@ window.MXS = (() => {
      finnSay(mood, text) — mood: wave · happy · combo · oops · think · cheer. Pictures: pics keys finn-<mood> (one strip of frames). ===== */
   (function () {
     if (window.finnSay) return;
-    const ANIM = { wave: ['wave', 5, 150], happy: ['happy', 6, 110], combo: ['combo', 6, 120], oops: ['oops', 5, 170], think: ['oops', 2, 260], cheer: ['combo', 6, 130] };
+    const ANIM = { wave: ['wave', 5, 150], happy: ['happy', 6, 110], combo: ['combo', 6, 120], oops: ['oops', 5, 170], think: ['think', 5, 200], cheer: ['cheer', 6, 140] };
     let el = null, tA = 0, tH = 0, tF = 0;
     const calmNow = () => document.documentElement.classList.contains('calm') || matchMedia('(prefers-reduced-motion: reduce)').matches;
     function build() {
@@ -1981,7 +1981,7 @@ window.MXS = (() => {
       const tb = document.getElementById('mxTabbar'), r = tb && tb.offsetParent ? tb.getBoundingClientRect() : null;
       el.style.setProperty('--fc-b', (r && r.top > innerHeight / 2 ? Math.round(innerHeight - r.top + 6) : 10) + 'px');
     }
-    const FULL = { wave: 5, happy: 6, combo: 6, oops: 5 };
+    const FULL = { wave: 5, happy: 6, combo: 6, oops: 5, think: 5, cheer: 6 };
     /* play one reaction on any .fc-spr box; it stays on its last frame (hold = true: go back to the still pose after a while) */
     window.finnPlay = function (spr, mood, hold) {
       const P = window.MX_PICS || {}, a = ANIM[mood] || ANIM.happy, src = P['finn-' + a[0]];

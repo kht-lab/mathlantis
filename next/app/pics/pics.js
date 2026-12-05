@@ -1,5 +1,7 @@
 /* Pictures on this site (made from the old base64 files). key → file */
 window.MX_PICS = {
+ "finn-think": "../app/pics/finn-think.webp",
+ "finn-cheer": "../app/pics/finn-cheer.webp",
  "finn-wave": "../app/pics/finn-wave.webp",
  "finn-happy": "../app/pics/finn-happy.webp",
  "finn-combo": "../app/pics/finn-combo.webp",
