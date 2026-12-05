@@ -3485,15 +3485,16 @@ html.calm .kmts .kmt.sink{animation:none !important;opacity:0}
   function mapTentacles() {
     const svg = $('#mapSvg'), I = STORMI; if (!svg || !I || !PIC('kraken-t1') || typeof LEVELS === 'undefined') return;
     const old = svg.querySelector('.kmts'); if (old) old.remove();
-    const W = (typeof VM !== 'undefined' && VM.VW) || 800, isl = LEVELS.map(L => [L.x, L.y, (geo(L).W || 180) * .62 + 46]);
+    const W = Math.max(VM.worldW || 0, VM.VW || 800), H = Math.max(VM.worldH || 0, VM.VH || 600), yMax = H - (VM.land ? 140 : 40), isl = LEVELS.map(L => [L.x, L.y, (geo(L).W || 180) * .62 + 46]);
     let seed = 7; for (const ch of String(SEA_ID)) seed = (seed * 31 + ch.charCodeAt(0)) % 9973;
     const rnd = () => (seed = (seed * 4057 + 13) % 9973) / 9973;
     const spots = []; let side = 1, i = 1 + Math.floor(rnd() * 2);       // one tentacle every 2–3 islands (same places every visit)
     while (i < LEVELS.length) {
       const A = LEVELS[i - 1], B = LEVELS[i], dx = B.x - A.x, dy = B.y - A.y, len = Math.hypot(dx, dy) || 1, mx = (A.x + B.x) / 2, my = (A.y + B.y) / 2;
       found: for (const sd of [side, -side]) for (const d of [150, 190, 230, 270, 120]) {
-        const x = Math.max(50, Math.min(W - 50, mx - dy / len * d * sd)), y = my + dx / len * d * sd;
-        if (isl.every(c => Math.hypot(c[0] - x, c[1] - y) > c[2]) && spots.every(p => Math.hypot(p[0] - x, p[1] - y) > 170)) { spots.push([x, y, sd]); break found; }
+        const x = mx - dy / len * d * sd, y = my + dx / len * d * sd;
+        if (x < 60 || x > W - 60 || y > yMax || y - 120 < 10) continue;
+        if (isl.every(c => Math.hypot(c[0] - x, c[1] - y) > c[2]) && spots.every(p => Math.hypot(p[0] - x, p[1] - y) > 280)) { spots.push([x, y, sd]); break found; }
       }
       side = -side; i += 2 + Math.floor(rnd() * 2);
     }
