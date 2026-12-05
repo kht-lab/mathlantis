@@ -3443,6 +3443,21 @@ window.MXS = (() => {
   /* number line 10.5 … 20.5 with 15.5 in the middle: e = colour of the ends, m = colour of the middle */
   const W_NL = (e, m) => WI(W_L(14, 50, 106, 50, '#0A1726', 3) + '<path d="M14 40V60M106 40V60" stroke="' + e + '" stroke-width="4"/>' + W_D(60, 50, m === '#0A1726' ? '#fff' : m) +
     W_T(14, 76, '10.5', 13, e === '#0A1726' ? '#0A1726' : '#B23A52') + W_T(106, 76, '20.5', 13, e === '#0A1726' ? '#0A1726' : '#B23A52') + W_T(60, 32, m === '#0A1726' ? '11 – 20' : '15.5', 13, m === '#0A1726' ? '#0A1726' : '#B23A52'));
+  /* two lines in a white box */
+  const W_BOX2 = (a, b, sa, sb) => WI('<rect x="4" y="12" width="112" height="66" rx="10" fill="#fff" stroke="#0A1726" stroke-width="2.5"/>' + W_T(60, 40, a, sa || 14) + W_T(60, 64, b, sb || 14, '#B23A52'));
+  /* a row of numbers; the ones in pk are pink (and boxed); arrow = a pink arrow under the first pink one */
+  const W_ROW = (a, pk, arrow) => { const x = i => 14 + i * (92 / (a.length - 1));
+    return WI('<rect x="4" y="18" width="112" height="54" rx="10" fill="#fff" stroke="#0A1726" stroke-width="2.5"/>' + pk.map(i => '<rect x="' + (x(i) - 10) + '" y="30" width="20" height="28" rx="5" fill="#FBD9E2" stroke="#D2456A" stroke-width="2"/>').join('') +
+      a.map((t, i) => W_T(x(i), 51, t, 16, pk.indexOf(i) >= 0 ? '#B23A52' : '#0A1726')).join('') + (arrow ? '<path d="M' + x(pk[0]) + ' 86V76" stroke="#E0567A" stroke-width="3"/><path d="M' + x(pk[0]) + ' 70l-5 8h10z" fill="#E0567A"/>' : '')); };
+  /* a small two-column table: h = headings, r = rows */
+  const W_TAB = (h, r) => { const rh = 62 / (r.length + 1);
+    return WI('<rect x="10" y="12" width="100" height="66" rx="6" fill="#fff" stroke="#0A1726" stroke-width="2.5"/><path d="M64 12V78M10 ' + (12 + rh) + 'H110" stroke="#0A1726" stroke-width="2"/>' +
+      [h].concat(r).map((row, k) => W_T(37, 12 + rh * k + rh / 2 + 4.5, row[0], 12) + W_T(87, 12 + rh * k + rh / 2 + 4.5, row[1], 12, k ? '#0A1726' : '#0A1726')).join('')); };
+  /* a bar cut into 4 equal parts; k = which Q is pink (-1 = all) */
+  const W_QB = k => WI('<rect x="10" y="36" width="100" height="20" rx="4" fill="#fff" stroke="#0A1726" stroke-width="2.5"/>' +
+    [0, 1, 2].map(i => { const x = 35 + i * 25, on = k < 0 || k === i, c = on ? '#E0567A' : '#0A1726';
+      return '<path d="M' + x + ' 30V62" stroke="' + c + '" stroke-width="' + (on ? 3.5 : 2) + '"/>' + W_T(x, 24, 'Q' + '₁₂₃'[i], 13, on ? '#B23A52' : '#0A1726'); }).join('') +
+    [0, 1, 2, 3].map(i => W_T(22.5 + i * 25, 76, '25%', 10, '#4A5A70')).join(''));
   /* A, B → 2, 5 in the same order */
   const W_RESP = WI(W_T(34, 30, 'A', 18) + W_T(86, 30, 'B', 18) + W_T(34, 80, '2', 18) + W_T(86, 80, '5', 18) +
     '<path d="M34 38V58M86 38V58" stroke="#E0567A" stroke-width="3"/><path d="M34 64l-5-8h10zM86 64l-5-8h10z" fill="#E0567A"/>');
@@ -3458,24 +3473,64 @@ window.MXS = (() => {
   };
   const WORD_SETS = {
     'S3-CH6': [
-      { w: 'ascending order', zh: '遞增（小 → 大）', pic: W_BARS([16, 30, 44, 58], ['2', '5', '8', '11']),
-        cl: '2, 5, 8, 11 are in ___.', ex: 'Arrange the data in <b>ascending order</b>.' },
-      { w: 'descending order', zh: '遞減（大 → 小）', pic: W_BARS([58, 44, 30, 16], ['11', '8', '5', '2']),
-        cl: '11, 8, 5, 2 are in ___.', ex: 'Arrange the data in <b>descending order</b>.' },
-      { w: 'frequency', zh: '頻數', pic: WI('<rect x="10" y="20" width="100" height="50" rx="6" fill="#fff" stroke="#0A1726" stroke-width="2.5"/><path d="M44 20V70" stroke="#0A1726" stroke-width="2"/>' + W_T(27, 51, '60', 15) +
+      { w: 'measure of central tendency', zh: '集中趨勢的度量', pic: WI(W_L(10, 60, 110, 60, '#0A1726', 3) + [22, 40, 50, 56, 64, 72, 98].map(x => W_D(x, 60)).join('') + '<path d="M58 14V80" stroke="#E0567A" stroke-width="3" stroke-dasharray="5 4"/>' + W_T(84, 30, 'centre', 12, '#B23A52')),
+        cl: 'The mean, the median and the mode are each a ___.', ex: 'Which <b>measure of central tendency</b> is the most suitable?' },
+      { w: 'mean', zh: '平均數', pic: W_BOX2('2 + 3 + 3 + 5 + 7', '÷ 5 = 4', 13, 15),
+        cl: 'Add all the data and divide by the number of data to get the ___.', ex: 'Find the <b>mean</b> of the data.' },
+      { w: 'median', zh: '中位數', pic: W_ROW(['2', '3', '3', '5', '7'], [2], true),
+        cl: 'Arrange the data in order. The middle datum is the ___.', ex: 'Find the <b>median</b> of the data.' },
+      { w: 'mode', zh: '眾數（出現次數最多的數）', pic: W_ROW(['2', '3', '3', '5', '7'], [1, 2]),
+        cl: 'The datum that appears the most times is the ___.', ex: 'Find the <b>mode</b> of the data.' },
+      { w: 'datum', zh: '數據（單數）', pic: W_F(W_PK('7'), 26),
+        cl: 'One piece of data is called a ___.', ex: 'A new <b>datum</b> 100 is added to the data.' },
+      { w: 'data', zh: '數據（複數）', pic: W_F('3, 5, 8, 9, 12', 17),
+        cl: '3, 5, 8 and 9 are the ___ of the survey.', ex: 'The following <b>data</b> show the ages of 7 students.' },
+      { w: 'frequency', zh: '頻數（出現次數）', pic: WI('<rect x="10" y="20" width="100" height="50" rx="6" fill="#fff" stroke="#0A1726" stroke-width="2.5"/><path d="M44 20V70" stroke="#0A1726" stroke-width="2"/>' + W_T(27, 51, '60', 15) +
           '<path d="M54 34v22M60 34v22M66 34v22M72 34v22M50 52l26-14" stroke="#0A1726" stroke-width="2.5" stroke-linecap="round"/>' + W_T(96, 51, '5', 18, '#B23A52')),
-        cl: '5 students got 60 marks. The ___ of 60 is 5.', ex: 'Complete the <b>frequency</b> distribution table.' },
-      { w: 'class mark', zh: '組中點', pic: W_NL('#0A1726', '#E0567A'),
-        cl: 'The ___ of the class 11 – 20 is 15.5.', ex: 'Find the <b>class mark</b> of each class interval.' },
-      { w: 'class boundary', zh: '組界', pic: W_NL('#E0567A', '#0A1726'),
-        cl: 'For the class 11 – 20, the lower ___ is 10.5.', ex: 'Write down the <b>class boundaries</b> of each class interval.' },
-      { w: 'cumulative frequency', zh: '累積頻數', pic: WI(W_AX + '<path d="M28 74L48 66L68 46L88 24L108 16" stroke="#2C6FB7" stroke-width="3.5" fill="none" stroke-linejoin="round"/>' + W_D(48, 66) + W_D(68, 46) + W_D(88, 24) + W_D(108, 16)),
-        cl: 'Add the frequencies one by one to get the ___.', ex: 'Construct a <b>cumulative frequency</b> table.' },
+        cl: '5 students got 60 marks. The ___ of 60 is 5.', ex: 'Complete the <b>frequency</b> column of the table.' },
+      { w: 'frequency distribution table', zh: '頻數分佈表', pic: W_TAB(['Score', 'f'], [['1', '3'], ['2', '5'], ['3', '2']]),
+        cl: 'A ___ shows each value and its frequency.', ex: 'Complete the <b>frequency distribution table</b>.' },
       { w: 'stem-and-leaf diagram', zh: '幹葉圖', pic: WI('<path d="M14 32H106M46 14V82" stroke="#0A1726" stroke-width="2.5"/>' + W_T(30, 27, 'Stem', 11) + W_T(76, 27, 'Leaf', 11) +
           W_T(30, 52, '1', 14) + W_T(76, 52, '6  8  9', 14) + W_T(30, 74, '2', 14) + W_T(76, 74, '0  2  5', 14)),
         cl: 'In a ___, 2 | 5 means 25.', ex: 'The <b>stem-and-leaf diagram</b> shows the ages of the members.' },
-      { w: 'histogram', zh: '組織圖', pic: WI(W_AX + [[34, 50], [52, 30], [70, 14], [88, 38]].map(([x, y]) => '<rect x="' + x + '" y="' + y + '" width="18" height="' + (74 - y) + '" fill="#7FB6E8" stroke="#0A1726" stroke-width="2"/>').join('')),
-        cl: 'A ___ has bars with no gaps between them.', ex: 'The <b>histogram</b> shows the time spent on reading.' }
+      { w: 'ungrouped data', zh: '不分組數據', pic: W_F('3, 5, 5, 8, 9', 17),
+        cl: 'Data listed one by one, like 3, 5, 5, 8, are ___.', ex: 'Find the mean of the <b>ungrouped data</b>.' },
+      { w: 'grouped data', zh: '分組數據', pic: W_TAB(['Marks', 'f'], [['11 – 20', '4'], ['21 – 30', '7']]),
+        cl: 'Data put into classes, like 11 – 20 and 21 – 30, are ___.', ex: 'Find the mean of the <b>grouped data</b>.' },
+      { w: 'class interval', zh: '組區間', pic: W_F(W_PK('11 – 20'), 22),
+        cl: '11 – 20 is a ___.', ex: 'Which <b>class interval</b> has the highest frequency?' },
+      { w: 'class boundary', zh: '組界', pic: W_NL('#E0567A', '#0A1726'),
+        cl: 'For the class 11 – 20, the lower ___ is 10.5.', ex: 'Write down the <b>class boundaries</b> of each class interval.' },
+      { w: 'class mark', zh: '組中點（組區間的平均值）', pic: W_NL('#0A1726', '#E0567A'),
+        cl: 'The ___ of the class 11 – 20 is 15.5.', ex: 'Find the <b>class mark</b> of each class interval.' },
+      { w: 'modal class', zh: '眾數組（頻數最高的組區間）', pic: WI(W_AX + [[34, 50], [52, 30], [70, 14], [88, 38]].map(([x, y], i) => '<rect x="' + x + '" y="' + y + '" width="18" height="' + (74 - y) + '" fill="' + (i === 2 ? '#E0567A' : '#7FB6E8') + '" stroke="#0A1726" stroke-width="2"/>').join('')),
+        cl: 'The class with the highest frequency is the ___.', ex: 'Write down the <b>modal class</b>.' },
+      { w: 'cumulative frequency polygon', zh: '累積頻數多邊形', pic: WI(W_AX + '<path d="M28 74L48 66L68 46L88 24L108 16" stroke="#2C6FB7" stroke-width="3.5" fill="none" stroke-linejoin="round"/>' + W_D(48, 66) + W_D(68, 46) + W_D(88, 24) + W_D(108, 16)),
+        cl: 'Join the points with straight lines to draw a ___.', ex: 'The <b>cumulative frequency polygon</b> shows the marks of 40 students.' },
+      { w: 'cumulative frequency curve', zh: '累積頻數曲線', pic: WI(W_AX + '<path d="M28 74C52 72 58 50 68 40S92 16 108 14" stroke="#2C6FB7" stroke-width="3.5" fill="none"/>' + W_D(48, 68) + W_D(68, 40) + W_D(88, 20)),
+        cl: 'Join the points with a smooth curve to draw a ___.', ex: 'Draw a <b>cumulative frequency curve</b>.' },
+      { w: 'percentile', zh: '百分位數（x% 數據小於 Px）', pic: WI('<rect x="10" y="34" width="100" height="20" rx="4" fill="#fff" stroke="#0A1726" stroke-width="2.5"/><rect x="10" y="34" width="30" height="20" rx="4" fill="#F4A3B8" stroke="#0A1726" stroke-width="2.5"/>' +
+          '<path d="M40 28V60" stroke="#E0567A" stroke-width="3"/>' + W_T(40, 22, 'P₃₀', 14, '#B23A52') + W_T(25, 76, '30%', 12)),
+        cl: '30% of the data are less than P₃₀. P₃₀ is the 30th ___.', ex: 'Find the 30th <b>percentile</b> of the marks.' },
+      { w: 'quartile', zh: '四分位數（將數據分 4 等份）', pic: W_QB(-1),
+        cl: 'Q₁, Q₂ and Q₃ cut the data into 4 equal parts. Each one is a ___.', ex: 'Find the <b>quartiles</b> of the data.' },
+      { w: 'lower quartile', zh: '下四分位數 (Q₁)', pic: W_QB(0),
+        cl: 'Q₁ is the ___.', ex: 'Find the <b>lower quartile</b> of the marks.' },
+      { w: 'upper quartile', zh: '上四分位數 (Q₃)', pic: W_QB(2),
+        cl: 'Q₃ is the ___.', ex: 'Find the <b>upper quartile</b> of the marks.' },
+      { w: 'weighted mean', zh: '加權平均數', pic: W_BOX2('80 × 2 + 70 × 1', '÷ (2 + 1)', 13, 14),
+        cl: 'The test counts 2 times and the quiz counts 1 time. Find the ___ of the marks.', ex: 'Find the <b>weighted mean</b> of the marks.' },
+      { w: 'ascending order', zh: '由細至大排列', pic: W_BARS([16, 30, 44, 58], ['2', '5', '8', '11']),
+        cl: '2, 5, 8, 11 are in ___.', ex: 'Arrange the data in <b>ascending order</b>.' },
+      { w: 'descending order', zh: '由大至細排列', pic: W_BARS([58, 44, 30, 16], ['11', '8', '5', '2']),
+        cl: '11, 8, 5, 2 are in ___.', ex: 'Arrange the data in <b>descending order</b>.' },
+      { w: 'extreme data', zh: '極端數據（特別大或特別細）', pic: W_ROW(['3', '4', '5', '4', '98'], [4]),
+        cl: 'In 3, 4, 5, 4, 98, the datum 98 is one of the ___.', ex: 'There are <b>extreme data</b> in the set of data.' },
+      { w: 'suitable', zh: '合適的（= appropriate）', pic: WI('<rect x="22" y="12" width="76" height="66" rx="12" fill="#fff" stroke="#0A1726" stroke-width="2.5"/><path d="M40 46l14 14 26-28" stroke="#1E9E6A" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'),
+        cl: 'There are extreme data, so the mean is not ___.', ex: 'Is the mean a <b>suitable</b> (appropriate) measure? Explain your answer.' },
+      { w: 'misleading', zh: '誤導性的', pic: WI('<path d="M14 78H106" stroke="#0A1726" stroke-width="2.5"/><rect x="30" y="60" width="22" height="18" fill="#7FB6E8" stroke="#0A1726" stroke-width="2"/><rect x="68" y="14" width="22" height="64" fill="#7FB6E8" stroke="#0A1726" stroke-width="2"/>' +
+          W_T(41, 54, '50', 12) + W_T(104, 30, '52', 12) + W_T(18, 30, '!', 26, '#B23A52')),
+        cl: 'The mean is pulled up by one extreme datum, so it is ___.', ex: 'Explain why the mean is <b>misleading</b>.' }
     ],
     'S4-CH2': [
       { w: 'slope', zh: '斜率', pic: WI(W_AX + W_L(36, 66, 104, 16) + '<path d="M50 56H86V30" stroke="#E0567A" stroke-width="2.5" stroke-dasharray="5 4" fill="none"/>' + W_T(68, 70, 'run', 12, '#B23A52') + W_T(98, 46, 'rise', 12, '#B23A52')),
