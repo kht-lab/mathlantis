@@ -1398,6 +1398,17 @@ html.calm .mxu .hello .bubble>*{animation:none}
 .mx-port .mxu .hello .bubble{margin-bottom:12px}
 html.mx-phone .mxu .hello .bubble{margin-bottom:10px}
 html.mx-phone .mxu .hello .bubble small{margin-top:4px;padding-top:4px}
+.mxu .chtag{--cs:46px;flex:none;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;width:var(--cs);height:var(--cs);border:2.5px solid var(--ink);border-radius:12px;box-shadow:0 3px 0 var(--chapD,#1B5E7A);color:#fff;line-height:1;text-shadow:0 1.5px 0 rgba(10,23,38,.35);margin-right:10px}
+.mxu .chtag small{font:900 calc(var(--cs) * .26) "Nunito",sans-serif;opacity:.95}
+.mxu .chtag b{font:900 calc(var(--cs) * .32) "Nunito",sans-serif;white-space:nowrap}
+.mxu .navbtn .chtag{--cs:44px}
+.mxu .lv-ch{display:flex;align-items:center;gap:2px;margin:12px 0 2px;font:900 17px "Nunito",sans-serif;color:var(--ink)}
+.mxu .lv-ch:first-child{margin-top:0}
+.mxu .meplate{padding:8px 10px 10px}.mxu .meplate .mx-mycard{margin:4px 0 2px}
+.mxu .mp-cls{display:block;margin:4px 6px 0;font-weight:800;font-size:15px;color:#4A5563}
+/* a 5-character Chinese name always fits on the name plate (shop preview, Progress) */
+.mxu .mx-mycard .mx-who b{flex-wrap:wrap;row-gap:2px}
+.mxu .mx-mycard .mx-who .nm{flex:none;max-width:none;overflow:visible;text-overflow:clip;white-space:nowrap}
 /* ===================== WORD REEF (Dec 2026) ===================== */
 .mxu .wordsbtn{display:flex;align-items:center;justify-content:center;gap:10px;height:56px;font-size:18px}
 .mxu .wordsbtn small{font:800 14px Nunito,sans-serif;color:#4A5A70}
@@ -2077,6 +2088,12 @@ window.MXS = (() => {
       el.classList.remove('out'); if (!el.classList.contains('on')) { void el.offsetWidth; el.classList.add('on'); }
       tH = setTimeout(() => { el.classList.add('out'); tH = setTimeout(() => el.classList.remove('on', 'out'), 520); }, ms || 2400);
     };
+    /* once per screen visit (gap ms) — Ranks, Shop, Progress, Word Scrolls */
+    const seen = {};
+    window.finnOnce = function (key, mood, text, gap) {
+      const now = Date.now(); if (seen[key] && now - seen[key] < (gap || 120000)) return;
+      seen[key] = now; setTimeout(() => window.finnSay(mood, Array.isArray(text) ? text[Math.floor(Math.random() * text.length)] : text, 2600), 500);
+    };
     window.finnHide = () => { if (el) { clearTimeout(tH); el.classList.remove('on'); } };
   })();
   /* ===================== 2.0 UI: popups, toasts ===================== */
@@ -2250,6 +2267,12 @@ window.MXS = (() => {
     const c = bookColor(title);
     return c ? 'background:' + c.p + ';--chapD:' + c.d : 'background:' + esc(fallback || '#2E86AB');
   }
+  /* chapter tag in the book colour, e.g. 4A / Ch 2 (instead of the round sea emblem) */
+  function chapTag(x, size) {
+    const m = String((x && x.title) || '').match(/^(\d[A-Z])\s*Ch\s*(\d+)/i), c = bookColor(x && x.title);
+    if (!m) return '<span class="emb"' + (size ? ' style="width:' + size + 'px;height:' + size + 'px"' : '') + '>' + emblem((x && x.icon) || '?', x && x.color) + '</span>';
+    return '<span class="chtag" style="background:' + (c ? c.p : '#2E86AB') + ';--chapD:' + (c ? c.d : '#1B5E7A') + (size ? ';--cs:' + size + 'px' : '') + '"><small>' + esc(m[1]) + '</small><b>Ch ' + esc(m[2]) + '</b></span>';
+  }
   let paintCoins = null;
   function paint() {
     const t = totals(), L = myLevel(), c = ME ? coinsLeft() : t.coins, el = $('#mxCoinNum');
@@ -2360,8 +2383,10 @@ window.MXS = (() => {
     const L = seas(), LL = myLevel();
     let rows = '';
     L.forEach(x => {
+      let head = false;
       x.islands.forEach((nm, i) => {
         if (!x.unlocked[i] || x.stars[i] >= 3) return;
+        if (!head) { head = true; rows += '<p class="lv-ch">' + chapTag(x, 40) + '<b>' + esc(x.name) + '</b></p>'; }
         const inner = '<span class="no">' + (i + 1) + '</span><span class="nm">' + esc(nm) + '</span><span class="stz">' + [0, 1, 2].map(k => smallStar(k < x.stars[i])).join('') + '</span>';
         if (x.id === OPTS.sea) rows += '<button class="irow" data-i="' + i + '" style="width:100%;cursor:pointer;font:inherit">' + inner + '</button>';
         else { const u = seaUrl(x.id, i + 1); rows += u ? '<a class="irow" href="' + esc(u) + '" target="_top" style="text-decoration:none">' + inner + '</a>' : '<div class="irow">' + inner + '</div>'; }
@@ -2482,6 +2507,7 @@ window.MXS = (() => {
   const lvLocked = it => !!(it && it.lv && !(ME && ME.teacher) && myLevel().level < it.lv);
   const swatch = (it, view, big) => it.type === 'avatar' ? avatar((ME.profile || {}).name, it.id) : it.type === 'frame' ? miniPlate(it.id, view.color) : it.type === 'color' ? miniPlate(view.frame, it.id) : '<span class="mx-ttl ' + safeId(it.id) + '">' + esc(it.name) + '</span>';
   function renderShop() {
+    if (window.finnOnce) finnOnce('shop', 'wave', ['Treasure time!', 'Pick something cool!']);
     const sd = shopData(), left = coinsLeft(), pr = ME.profile || {};
     const view = {}; SHOP_TYPES.forEach(t => { view[t] = shopSel[t] || usingId(t); });
     const selId = view[shopCat], sel = shopItem(selId);
@@ -2511,7 +2537,7 @@ window.MXS = (() => {
       '<section style="display:flex;flex-direction:column;gap:16px;min-width:0;min-height:0"><div class="seg" role="tablist" aria-label="Shop" style="align-self:flex-start">' +
       SHOP_TYPES.map(t => '<button role="tab" data-c="' + t + '"' + (t === shopCat ? ' class="on"' : '') + '>' + CAT_NAME[t] + '</button>').join('') + '</div>' + grid + '</section></main>';
     $$('#mxShop .seg button').forEach(b => b.addEventListener('click', () => { shopCat = b.dataset.c; renderShop(); }));
-    $$('#mxShop .mx-item').forEach(b => b.addEventListener('click', () => { shopSel[shopCat] = b.dataset.id; renderShop(); }));
+    $$('#mxShop .mx-item').forEach(b => b.addEventListener('click', () => { shopSel[shopCat] = b.dataset.id; renderShop(); if (window.finnOnce) finnOnce('shopPick', 'happy', ['Looks great!', 'Nice choice!', 'So cool!', 'I like it!'], 6000); }));
     const bb = $('#mxBuy');
     if (bb && bb.dataset.act === 'buy') {        // H6: hold the button until it fills, then it is bought
       let ha = null, done = false;
@@ -2541,7 +2567,7 @@ window.MXS = (() => {
       const act = bb.dataset.act;
       if (act === 'use') useIt(sel);
       else if (act === 'buy') return;
-      else if (act === 'poor') toast('Not enough coins. Play more!', 'bad');
+      else if (act === 'poor') { toast('Not enough coins. Play more!', 'bad'); if (window.finnSay) finnSay('think', 'Play more to get coins!', 2400); }
       else if (act === 'lv') toast('Reach Lv ' + sel.lv + ' first!', 'info');
     });
   }
@@ -2559,6 +2585,8 @@ window.MXS = (() => {
       body: '<div class="mx-mycard">' + plate({ name: pr.name || 'You', lv: myLevel().level, a: u.avatar, f: u.frame, c: u.color, t: u.title }, { noRank: true, val: STAR + totals().stars }) + '</div>' +
         '<p>' + esc(it.name) + ' is on your name plate now.</p>', acts: [{ t: 'OK', id: 'ok' }] });
   }
+
+  buyIt = (orig => function (it) { const r = orig.apply(this, arguments); setTimeout(() => { if (window.finnSay && it && owns(it.id)) finnSay('cheer', 'It suits you!', 2600); }, 900); return r; })(buyIt);
   
   const shopMerge = (base, s) => Object.assign({}, base, s, { items: (s.items && s.items.length ? s.items : base.items) });
   function setShop(s) { if (s) ME.shop = shopMerge(ME.shop, s); }
@@ -2841,6 +2869,7 @@ window.MXS = (() => {
     else if (cr.right > rr.right) row.scrollLeft += cr.right - rr.right + 8;
   }
   function renderBoard() {
+    if (window.finnOnce) finnOnce('ranks', 'wave', ['Who is the best sailor?', 'Can you reach the top 3?', 'Climb up the ranks!']);
     if (lbTab === 'coins') lbTab = 'stars';        // Dec 2026: no coin ranking (coins are for spending)
     const sl = boardSeas();
     if (lbScope !== 'ALL' && !sl.some(x => x.id === lbScope)) lbScope = 'ALL';
@@ -2854,7 +2883,7 @@ window.MXS = (() => {
     if (ME.teacher) aside += '<div class="navlist row" id="mxLbLevels" style="flex-direction:row;flex-wrap:wrap"></div>';
     if (!isLv) aside += '<p class="label">Sea</p><div class="navlist row" id="mxLbScope">' +
       '<button class="navbtn' + (lbScope === 'ALL' ? ' on' : '') + '" data-s="ALL"><span class="emb">' + ALLEMB + '</span>All seas<span class="n">' + my(null) + '</span></button>' +
-      sl.map(x => '<button class="navbtn' + (lbScope === x.id ? ' on' : '') + '" data-s="' + esc(x.id) + '"><span class="emb">' + emblem(x.icon || '?', x.color) + '</span>' + esc(x.name) + '<span class="n">' + my(x) + '</span></button>').join('') + '</div>';
+      sl.map(x => '<button class="navbtn' + (lbScope === x.id ? ' on' : '') + '" data-s="' + esc(x.id) + '">' + chapTag(x) + '' + esc(x.name) + '<span class="n">' + my(x) + '</span></button>').join('') + '</div>';
     let list = '', goal = '';
     if (!lbData) list = '<div class="empty">Loading…</div>';
     else if (lbData.error) list = '<div class="empty">Ranks need the internet. Try again later.</div>';
@@ -2880,12 +2909,13 @@ window.MXS = (() => {
    
   let meIdx = -1;
   function renderMe() {
+    if (window.finnOnce) finnOnce('me', 'happy', ['Look how far you sailed!', 'Great work so far!']);
     const pr = ME.profile || {}, t = totals(), L = seas(), LL = myLevel();
     if (meIdx < 0 || meIdx >= L.length) meIdx = Math.max(0, L.findIndex(x => x.id === OPTS.sea));
     const tile = (ic, v, label) => '<div class="tile">' + ic + '<div><b>' + v + '</b><span>' + label + '</span></div></div>';
     const aside = '<aside class="measide" style="display:flex;flex-direction:column;gap:14px;min-width:0">' +
-      '<div class="card" style="display:flex;align-items:center;gap:12px;padding:12px 14px">' + avatar(pr.name || 'Me', usingId('avatar')).replace('class="mx-av', 'style="width:56px;height:56px" class="mx-av') +
-        '<div style="min-width:0"><b style="display:block;font-size:19px">' + esc(pr.name || (API ? '' : 'Preview')) + '</b><span style="display:block;font-weight:800;font-size:15px;color:#4A5563">' + (pr.cls ? esc(pr.cls) + (pr.no ? ' · No. ' + esc(pr.no) : '') : '') + '</span></div></div>' +
+      '<div class="card meplate"><div class="mx-mycard">' + plate({ name: pr.name || (API ? 'You' : 'Preview'), lv: LL.level, a: usingId('avatar'), f: usingId('frame'), c: usingId('color'), t: usingId('title') }, { noRank: true, val: STAR + t.stars }) + '</div>' +
+        (pr.cls ? '<span class="mp-cls">' + esc(pr.cls) + (pr.no ? ' · ' + esc(String(pr.no)) : '') + '</span>' : '') + '</div>' +
       '<div class="card" style="display:flex;align-items:center;gap:12px;padding:12px 14px">' + lvRing(LL, 54) +
         '<div style="flex:1;min-width:0"><b style="display:block;font-size:19px">Level ' + LL.level + '</b>' +
         '<div class="xptrack" style="flex:none;margin:6px 0 4px"><div class="xpfill" style="width:' + (LL.need ? LL.into / LL.need * 100 : 0).toFixed(1) + '%"></div><em>' + LL.into + ' / ' + LL.need + ' XP</em></div>' +
@@ -2899,7 +2929,7 @@ window.MXS = (() => {
       const rows = Math.ceil(x.islands.length / 2);
       sec = '<div class="card" style="display:flex;align-items:center;gap:12px;padding:10px 12px">' +
         '<button class="icon" data-d="-1" aria-label="Previous sea"' + (L.length < 2 ? ' style="display:none"' : meIdx > 0 ? '' : ' style="visibility:hidden"') + '>' + ARROW('l') + '</button>' +
-        '<span class="emb" style="width:46px;height:46px">' + emblem(x.icon || '?', x.color) + '</span>' +
+        chapTag(x, 50) +
         '<div style="flex:1;min-width:0"><b class="cz" style="display:block;font-size:22px;line-height:1.1">' + esc(x.name) + '</b>' +
         '<div style="display:flex;align-items:center;gap:10px;margin-top:6px"><div class="bar" style="flex:1"><i style="width:' + pct + '%"></i></div><b style="font-size:16px;white-space:nowrap">★ ' + x.total + ' / ' + x.max + '</b></div></div>' +
         '<button class="icon" data-d="1" aria-label="Next sea"' + (L.length < 2 ? ' style="display:none"' : meIdx < L.length - 1 ? '' : ' style="visibility:hidden"') + '>' + ARROW('r') + '</button></div>' +
@@ -3710,6 +3740,7 @@ window.MXS = (() => {
     }, () => { });
   }
   function openWords(sea) {
+    if (window.finnOnce) finnOnce('words', 'think', ['Let\'s learn some words!', 'Words help you read questions!']);
     const L = wordSeas();
     if (!L.length) { toast('Words coming soon', 'info'); return; }
     const cur = (seas()[homeIdx] || {}).id;
@@ -3969,6 +4000,7 @@ window.MXS = (() => {
     wPaintSpell(T); fxShake($('#wrSlots'));
   }
   function wFinish() {
+    if (window.finnSay) setTimeout(() => finnSay('cheer', 'Word master!', 2600), 700);
     const G = WR.g, R = $('#mxWords'), sec = Math.round((Date.now() - G.t0) / 1000);
     const left = WR.data ? WR.data.coinRoundsLeft : 3, predXp = 10 + 2 * G.right, predCoins = left > 0 ? 2 * G.right : 0;
     const bad = G.items.filter(x => !x[2]).map(x => x[0]).filter((w, k, a) => a.indexOf(w) === k);

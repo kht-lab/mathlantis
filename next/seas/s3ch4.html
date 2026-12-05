@@ -977,15 +977,17 @@ html.calm .kb-gd.hit{animation:none}
 .krk .krk-t.cut{animation-delay:0s !important}
 .kb-finn .kb-fs{width:100%;height:100%;background-repeat:no-repeat}
 
-/* map: Kraken tentacles rising out of the sea */
-.krk-mapt{position:absolute;inset:0;pointer-events:none;z-index:0;overflow:hidden}
-.krk-mapt .mt{position:absolute;transform-origin:50% 100%;transform:translate(-50%,-100%) scaleX(var(--f)) rotate(var(--r));filter:drop-shadow(0 3px 0 rgba(6,17,28,.35)) brightness(.8) saturate(.8);opacity:.85;animation:mtRise .8s cubic-bezier(.34,1.4,.64,1) both,mtSway 3.2s ease-in-out .8s infinite;-webkit-mask-image:linear-gradient(#000 78%,transparent);mask-image:linear-gradient(#000 78%,transparent)}
-.krk-mapt .mt.awake{filter:drop-shadow(0 3px 0 rgba(6,17,28,.35));opacity:1}
-@keyframes mtRise{from{transform:translate(-50%,-30%) scaleX(var(--f)) rotate(var(--r)) scaleY(.2);opacity:0}}
-@keyframes mtSway{50%{transform:translate(-50%,-100%) scaleX(var(--f)) rotate(calc(var(--r) + 7deg))}}
-html.mx-phone .krk-mapt .mt{height:calc(var(--h,50px) * .7)}
-html.calm .krk-mapt .mt{animation:none}
-@media (prefers-reduced-motion:reduce){.krk-mapt .mt{animation:none}}
+/* map: Kraken tentacles beside the route (inside the map, they scroll with it) */
+.kmts{pointer-events:none}
+.kmts .kmt{animation:kmtRise .9s cubic-bezier(.34,1.4,.64,1) both,kmtSway 3.4s ease-in-out .9s infinite;transform-box:view-box}
+.kmts:not(.awake) .kmt image{filter:brightness(.78) saturate(.75)}
+@keyframes kmtRise{from{transform:translateY(40px) scaleY(.3);opacity:0}}
+@keyframes kmtSway{50%{transform:rotate(5deg)}}
+html.calm .kmts .kmt{animation:none}
+@media (prefers-reduced-motion:reduce){.kmts .kmt{animation:none}}
+/* the Boss island keeps its normal colours; no Guardian floating over it */
+.base.dark{filter:none !important}
+.mapstorm{display:none !important}
 </style>
 </head>
 <body class="tabs">
@@ -3308,6 +3310,12 @@ html.calm .krk-mapt .mt{animation:none}
       el.classList.remove('out'); if (!el.classList.contains('on')) { void el.offsetWidth; el.classList.add('on'); }
       tH = setTimeout(() => { el.classList.add('out'); tH = setTimeout(() => el.classList.remove('on', 'out'), 520); }, ms || 2400);
     };
+    /* once per screen visit (gap ms) — Ranks, Shop, Progress, Word Scrolls */
+    const seen = {};
+    window.finnOnce = function (key, mood, text, gap) {
+      const now = Date.now(); if (seen[key] && now - seen[key] < (gap || 120000)) return;
+      seen[key] = now; setTimeout(() => window.finnSay(mood, Array.isArray(text) ? text[Math.floor(Math.random() * text.length)] : text, 2600), 500);
+    };
     window.finnHide = () => { if (el) { clearTimeout(tH); el.classList.remove('on'); } };
   })();
 
@@ -3325,15 +3333,52 @@ html.calm .krk-mapt .mt{animation:none}
     }, () => { stormAt = 0; });
   }
   const stormIcon = st => (PIC('boss-kraken') ? krakenPic(8, st === 'awake' ? '' : st) : '<svg viewBox="0 0 250 170" aria-hidden="true">' + krakenInner(st) + '</svg>');
-  /* the map sea: a few Kraken tentacles rise as the class gets closer (pct), all of them when it is awake */
-  const MAPT = [[6, 74, 64, -10, 1], [93, 64, 58, 12, -1], [10, 24, 50, -16, -1], [89, 18, 54, 14, 1], [50, 90, 46, 4, 1]];
+  /* the map: Kraken tentacles rise in the water beside the route (between islands, not too close), more as the class gets closer */
   function mapTentacles() {
-    const sea = $('#vSea'), I = STORMI; if (!sea || !I || !PIC('kraken-t1')) return;
-    let L = $('#krkMapT', sea); if (!L) { L = document.createElement('div'); L.id = 'krkMapT'; L.className = 'krk-mapt'; sea.insertBefore(L, $('.vscroll', sea) || sea.firstChild); }
-    const n = I.open ? MAPT.length : Math.min(MAPT.length - 1, Math.floor((I.pct || 0) / 100 * (MAPT.length - 1) + .5));
-    if (+L.dataset.n === n) return; L.dataset.n = n;
-    L.innerHTML = MAPT.slice(0, n).map((t, i) => '<img class="mt' + (I.open ? ' awake' : '') + '" src="' + PIC('kraken-t' + (i % 8 + 1)) + '" alt="" style="left:' + t[0] + '%;top:' + t[1] + '%;height:' + t[2] + 'px;--r:' + t[3] + 'deg;--f:' + t[4] + ';animation-delay:-' + (i * .7).toFixed(1) + 's">').join('');
+    const svg = $('#mapSvg'), I = STORMI; if (!svg || !I || !PIC('kraken-t1') || typeof LEVELS === 'undefined') return;
+    const old = svg.querySelector('.kmts'); if (old) old.remove();
+    const W = (typeof VM !== 'undefined' && VM.VW) || 800, isl = LEVELS.map(L => [L.x, L.y, (geo(L).W || 180) * .62 + 46]);
+    const spots = []; let side = 1;
+    for (let i = 1; i < LEVELS.length; i++) {
+      const A = LEVELS[i - 1], B = LEVELS[i], dx = B.x - A.x, dy = B.y - A.y, len = Math.hypot(dx, dy) || 1, mx = (A.x + B.x) / 2, my = (A.y + B.y) / 2;
+      for (const sd of [side, -side]) {
+        const x = Math.max(50, Math.min(W - 50, mx - dy / len * 150 * sd)), y = my + dx / len * 150 * sd;
+        if (isl.every(c => Math.hypot(c[0] - x, c[1] - y) > c[2]) && spots.every(p => Math.hypot(p[0] - x, p[1] - y) > 190)) { spots.push([x, y, sd]); break; }
+      }
+      side = -side;
+    }
+    if (!spots.length) return;
+    const K = Math.min(6, spots.length), pick = [...Array(K)].map((_, k) => spots[Math.round(k * (spots.length - 1) / Math.max(1, K - 1))]);
+    const n = I.open ? K : Math.min(K - 1, Math.round((I.pct || 0) / 100 * (K - 1)));
+    let g = '<g class="kmts' + (I.open ? ' awake' : '') + '">';
+    pick.slice(0, n).forEach((p, k) => {
+      const h = 96 + (k % 3) * 12, x = p[0], y = p[1];
+      g += '<g class="kmt" style="transform-origin:' + x.toFixed(0) + 'px ' + y.toFixed(0) + 'px;animation-delay:-' + (k * .8).toFixed(1) + 's">' +
+        '<image href="' + PIC('kraken-t' + (k % 8 + 1)) + '" x="' + (x - h / 2).toFixed(0) + '" y="' + (y - h).toFixed(0) + '" width="' + h + '" height="' + h + '" preserveAspectRatio="xMidYMax meet"' + (p[2] < 0 ? ' transform="translate(' + (2 * x).toFixed(0) + ',0) scale(-1,1)"' : '') + '/>' +
+        '<path d="M' + (x - 34) + ',' + (y - 2) + ' q9,-6 17,0 t17,0 t17,0 t17,0" fill="none" stroke="#8EC5FF" stroke-width="3" stroke-opacity=".7" stroke-linecap="round"/></g>';
+    });
+    svg.insertAdjacentHTML('beforeend', g + '</g>');
   }
+  /* the end-of-sea Boss island: a grand ruined temple (no floating Guardian over it) */
+  if (typeof LMK !== 'undefined') LMK.temple = function (x, y, mark) {
+    const col = (dx, h, broken) => {
+      const px = x + dx, top = y - 22 - h;
+      return (broken ? '<path d="M' + (px - 7) + ',' + (y - 22) + ' V' + (top + 6) + ' l4,-6 l3,4 l4,-7 l3,5 V' + (y - 22) + 'z" fill="' + STN.hi + '" ' + S2W + '/>'
+        : '<rect x="' + (px - 7) + '" y="' + top + '" width="14" height="' + h + '" fill="' + STN.hi + '" ' + S2W + '/><rect x="' + (px - 9) + '" y="' + (top - 5) + '" width="18" height="6" rx="1.5" fill="' + STN.st + '" ' + S2W + '/>') +
+        '<path d="M' + (px - 2.5) + ',' + (top + 4) + ' V' + (y - 25) + ' M' + (px + 2.5) + ',' + (top + 4) + ' V' + (y - 25) + '" stroke="' + STN.mid + '" stroke-width="1.5" stroke-linecap="round"/>';
+    };
+    const fire = fx => '<rect x="' + (fx - 6) + '" y="' + (y - 34) + '" width="12" height="14" fill="' + STN.mid + '" ' + S2W + '/><path class="sparkle" d="M' + fx + ',' + (y - 52) + ' q8,8 4,14 q-4,4 -8,0 q-4,-6 4,-14z" fill="#F4B63F" ' + S2W + '/>';
+    return '<path d="M' + (x - 78) + ',' + (y + 2) + ' h156 v-8 h-156z" fill="' + STN.mid + '" ' + S2W + '/>' +
+      '<path d="M' + (x - 70) + ',' + (y - 6) + ' h140 v-8 h-140z" fill="' + STN.st + '" ' + S2W + '/>' +
+      '<path d="M' + (x - 62) + ',' + (y - 14) + ' h124 v-8 h-124z" fill="' + STN.hi + '" ' + S2W + '/>' +
+      col(-50, 60) + col(-30, 60) + col(-10, 60) + col(10, 60) + col(30, 34, true) + col(50, 60) +
+      '<path d="M' + (x - 62) + ',' + (y - 87) + ' h96 v-10 h-96z" fill="' + STN.st + '" ' + S3W + '/>' +
+      '<path d="M' + (x + 44) + ',' + (y - 87) + ' h18 v-10 h-14 l-3,4z" fill="' + STN.st + '" ' + S3W + '/>' +
+      '<path d="M' + (x - 60) + ',' + (y - 92) + ' h92" stroke="#F4B63F" stroke-width="2.6" stroke-linecap="round"/>' +
+      '<path d="M' + (x - 64) + ',' + (y - 97) + ' L' + (x - 6) + ',' + (y - 128) + ' L' + (x + 8) + ',' + (y - 121) + ' l-6,8 l10,4 l-4,12 z" fill="' + STN.hi + '" ' + S3W + '/>' +
+      '<circle cx="' + (x - 18) + '" cy="' + (y - 108) + '" r="6.5" fill="#F4B63F" ' + S2W + '/>' +
+      fire(x - 74) + fire(x + 74) + rubble(x + 40, y - 20, 8) + vine(x - 58, y - 92, 26, 10);
+  };
   function pillBox() {                                        // top-right corner of the map: Words + Class Storm
     const sea = $('#vSea'); if (!sea) return null;
     let c = $('#vPills'); if (!c) { c = document.createElement('div'); c.className = 'vpills'; c.id = 'vPills'; sea.appendChild(c); }
