@@ -42,15 +42,6 @@
   .mx-l .retry{min-height:64px;font:900 22px "Nunito",sans-serif;background:#F4B63F;color:#0A1726;border:3px solid #0A1726;border-radius:16px;box-shadow:0 5px 0 #0A1726;padding:0 34px}
   .mx-l .retry[hidden]{display:none}
   #mxSplash{grid-template-columns:minmax(0,1fr);justify-items:center;align-content:center;gap:14px}   /* minmax(0,…): the bar can never push the column wider (it was off-centre on phones) */
-  /* "Add to Home Screen" card */
-  .mx-homehint{position:fixed;left:0;right:0;margin:0 auto;bottom:calc(24px + env(safe-area-inset-bottom,0px));z-index:55;width:min(92%,460px);box-sizing:border-box;
-    display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center;background:#F6EBD0;color:#0A1726;border:3px solid #0A1726;border-radius:16px;
-    box-shadow:0 4px 0 #0A1726;padding:12px 14px;font-family:"Nunito","Arial Rounded MT Bold",system-ui,sans-serif;font-size:17px;font-weight:800}
-  .mx-port .mx-homehint{bottom:calc(var(--nvh,78px) + 16px + env(safe-area-inset-bottom,0px))}
-  .mx-homehint span{grid-column:1}
-  .mx-homehint button{grid-row:1 / span 2;grid-column:2;width:56px;height:56px;border-radius:14px;border:3px solid #0A1726;background:#fff;font-size:20px;font-weight:900;color:#0A1726}
-  .mx-homehint .shr{display:inline-block;width:16px;height:18px;vertical-align:-3px;border:2.5px solid #2E86AB;border-top:0;border-radius:0 0 4px 4px;position:relative;margin:0 2px}
-  .mx-homehint .shr::after{content:"↑";position:absolute;left:50%;top:-9px;transform:translateX(-50%);color:#2E86AB;font-weight:900;font-size:14px}
 </style>
 </head>
 <body>

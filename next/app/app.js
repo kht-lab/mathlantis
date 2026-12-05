@@ -11,7 +11,7 @@
   'use strict';
   const C = window.MX_CONFIG || {};
   const PASS_KEY = 'mathlantis-pass-2',   // v2: also keeps the Google name (everyone signs in once more)
-        LAST_KEY = 'mathlantis-last-sea', HINT_KEY = 'mathlantis-hint-home';
+        LAST_KEY = 'mathlantis-last-sea';
   const qs = new URLSearchParams(location.search);
   const base = location.pathname.replace(/[^/]*$/, '');           // e.g. /mathlantis/
   const $ = s => document.querySelector(s);
@@ -214,18 +214,6 @@
     /* a long press must never select text (it stops scrolling on the iPad) */
     'html,body,body *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}' +
     'input,textarea,select,[contenteditable]{-webkit-user-select:text;user-select:text}';
-
-  /* ---------- "Add to Home Screen" card (Safari tab only, until closed) ---------- */
-  function homeHint() {
-    let seen = false;
-    try { seen = !!localStorage.getItem(HINT_KEY); } catch (e) { }
-    if (seen || standalone() || !window.matchMedia('(pointer: coarse)').matches) return;
-    const el = document.createElement('div');
-    el.className = 'mx-homehint';
-    el.innerHTML = '<b>Make it an app!</b><span>Tap <i class="shr"></i> Share, then <b>Add to Home Screen</b>.</span><button aria-label="Close">✕</button>';
-    el.querySelector('button').addEventListener('click', () => { el.remove(); try { localStorage.setItem(HINT_KEY, '1'); } catch (e) { } });
-    document.body.appendChild(el);
-  }
 
   /* ---------- new version: use it the next time a page opens (never in the middle of a round) ---------- */
   function swReady() {

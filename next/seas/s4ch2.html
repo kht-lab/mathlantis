@@ -2030,8 +2030,6 @@ html.calm .kmts .kmt.sink .kmb{animation:none;transform:translateY(130px)}
     return [A + 0, B + 0, C + 0];
   }
   const gTxt = (A, B, C) => ex([[A, 'x'], [B, 'y'], [C, '']]) + ' = 0';
-  const gH = (A, B, C) => gTxt.apply(null, gnorm(A, B, C));
-  const lineMP = (m, x1, y1) => [m.n, -m.d, m.d * y1 - m.n * x1];            
   const minusV = (v, k) => v + (k > 0 ? ' ' + MINUS + ' ' + k : k < 0 ? ' + ' + (-k) : '');   
   const times = (k, body) => (k === 1 ? body : (k === -1 ? MINUS : num(k)) + '(' + body + ')');
   const SLOPE_F = V('m') + ' = ' + frac(YV + '<sub>2</sub> ' + MINUS + ' ' + YV + '<sub>1</sub>', XV + '<sub>2</sub> ' + MINUS + ' ' + XV + '<sub>1</sub>');
