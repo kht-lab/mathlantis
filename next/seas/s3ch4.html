@@ -902,7 +902,7 @@ html.mx-phone .krk-band{margin-bottom:8px;border-radius:14px}
 @keyframes kbHit{30%{transform:translateX(-50%) translate(6px,-4px) rotate(4deg);filter:brightness(1.8)}}
 .kb-t{position:absolute;z-index:1;transform:translateX(-50%) scaleX(var(--f));transform-origin:50% 100%;animation:kbWig 2.6s ease-in-out infinite alternate}
 @keyframes kbWig{to{transform:translateX(-50%) scaleX(var(--f)) rotate(calc(var(--f) * 6deg))}}
-.kb-t.cut{animation:kbCut 1.1s ease-in forwards}
+.kb-t.cut{animation:kbCut 1.1s ease-in forwards;animation-delay:0s !important}
 @keyframes kbCut{0%{filter:brightness(2.4)}10%{transform:translateX(-50%) scaleX(var(--f)) rotate(calc(var(--f) * -10deg))}20%{transform:translateX(-50%) scaleX(var(--f)) rotate(calc(var(--f) * 10deg))}30%{transform:translateX(-50%) scaleX(var(--f)) rotate(calc(var(--f) * -10deg))}40%{transform:translateX(-50%) scaleX(var(--f)) rotate(calc(var(--f) * 10deg));filter:brightness(1.3)}50%{transform:translateX(-50%) scaleX(var(--f)) rotate(0deg);opacity:1}100%{transform:translateX(-50%) scaleX(var(--f)) translateY(115%);opacity:0}}
 .kb-slash{position:absolute;z-index:5;width:70px;height:8px;margin-left:-35px;border-radius:4px;background:#FFF4DC;box-shadow:0 0 0 3px #0A1726;transform:rotate(-30deg) scaleX(0);animation:kbSlash .5s ease-out forwards}
 @keyframes kbSlash{40%{transform:rotate(-30deg) scaleX(1)}100%{transform:rotate(-30deg) scaleX(1.2);opacity:0}}
@@ -973,6 +973,9 @@ html.calm .kb-gd.hit{animation:none}
 .rstage .rf{display:none !important}
 .rstage::after{content:'★';position:absolute;left:50%;top:50%;transform:translate(-50%,-55%);font-size:110px;line-height:1;color:#F5B82E;-webkit-text-stroke:5px #0A1726;text-shadow:0 6px 0 #0A1726;z-index:2}
 .rstage:empty::after{content:none}
+
+.krk .krk-t.cut{animation-delay:0s !important}
+.kb-finn .kb-fs{width:100%;height:100%;background-repeat:no-repeat}
 </style>
 </head>
 <body class="tabs">
@@ -3236,37 +3239,54 @@ html.calm .kb-gd.hit{animation:none}
     const calmNow = () => document.documentElement.classList.contains('calm') || matchMedia('(prefers-reduced-motion: reduce)').matches;
     function build() {
       el = document.createElement('div'); el.className = 'finnc'; el.setAttribute('aria-live', 'polite');
-      el.innerHTML = '<div class="fc-say"><span></span></div><div class="fc-spr"></div>';
+      el.innerHTML = '<div class="fc-say"><span></span></div><div class="fc-spr fc-c"></div>';
       document.body.appendChild(el);
       const st = document.createElement('style');
-      st.textContent = '.finnc{position:fixed;right:10px;bottom:var(--fc-b,10px);z-index:9000;display:flex;align-items:flex-end;gap:4px;pointer-events:none;transform:translateY(120%);opacity:0;transition:transform .32s cubic-bezier(.23,1,.32,1),opacity .2s}' +
-        '.finnc.on{transform:none;opacity:1}' +
+      st.textContent = '.finnc{position:fixed;right:10px;bottom:var(--fc-b,10px);z-index:9000;display:flex;align-items:flex-end;gap:4px;pointer-events:none;visibility:hidden}' +
+        '.finnc.on{visibility:visible}.finnc.on .fc-c{animation:fcIn .5s cubic-bezier(.34,1.4,.64,1) both,fcIdle 2.4s .5s ease-in-out infinite}' +
+        '.finnc.out .fc-c{animation:fcOut .5s cubic-bezier(.5,0,.75,0) both}.finnc.out .fc-say{opacity:0 !important;transform:scale(.7) !important;transition-delay:0s !important}' +
+        '@keyframes fcIn{0%{transform:translateY(105%) scaleY(1.1)}70%{transform:translateY(-4%) scaleY(.96)}100%{transform:none}}' +
+        '@keyframes fcIdle{50%{transform:translateY(-3px) scaleY(1.02)}}' +
+        '@keyframes fcOut{0%{transform:none}25%{transform:translateY(4%) scaleY(.9)}45%{transform:translateY(-6%) scaleY(1.04)}100%{transform:translateY(110%) scaleY(1)}}' +
+        '.fc-spr{background-repeat:no-repeat;transform-origin:50% 100%}' +
         '.finnc .fc-spr{width:var(--fc,140px);height:var(--fc,140px);background-repeat:no-repeat;filter:drop-shadow(0 4px 0 rgba(6,17,28,.35))}' +
         '.finnc .fc-say{margin-bottom:calc(var(--fc,140px) * .55);max-width:220px;padding:8px 14px;border:3px solid #0A1726;border-radius:16px 16px 4px 16px;background:#FFF8E7;box-shadow:0 4px 0 #0A1726;font:800 18px/1.2 Nunito,Fredoka,sans-serif;color:#0A1726;transform:scale(.85);opacity:0;transform-origin:100% 100%;transition:transform .2s .12s,opacity .2s .12s}' +
         '.finnc.on .fc-say.has{transform:none;opacity:1}.finnc .fc-say:not(.has){visibility:hidden}' +
         'html.mx-phone .finnc{--fc:92px}html.mx-phone .finnc .fc-say{font-size:15px;max-width:170px;padding:6px 10px}' +
-        'html.calm .finnc,html.calm .finnc .fc-say{transition:opacity .2s}';
+        'html.calm .finnc .fc-c{animation:none !important}html.calm .finnc .fc-say{transition:opacity .2s}';
       document.head.appendChild(st);
     }
     function place() {                                       // sit above a bottom tab bar when there is one
       const tb = document.getElementById('mxTabbar'), r = tb && tb.offsetParent ? tb.getBoundingClientRect() : null;
       el.style.setProperty('--fc-b', (r && r.top > innerHeight / 2 ? Math.round(innerHeight - r.top + 6) : 10) + 'px');
     }
-    window.finnSay = function (mood, text, ms) {
+    const FULL = { wave: 5, happy: 6, combo: 6, oops: 5 };
+    /* play one reaction on any .fc-spr box; it stays on its last frame (hold = true: go back to the still pose after a while) */
+    window.finnPlay = function (spr, mood, hold) {
       const P = window.MX_PICS || {}, a = ANIM[mood] || ANIM.happy, src = P['finn-' + a[0]];
-      if (!src) return;
-      if (!el) build();
-      place();
-      const spr = el.querySelector('.fc-spr'), say = el.querySelector('.fc-say'), n = a[1], full = a[0] === 'oops' ? 5 : a[0] === 'wave' ? 5 : 6;
+      if (!spr || !src) return false;
+      const n = a[1], full = FULL[a[0]] || 6;
+      clearTimeout(spr.__t); clearTimeout(spr.__h);
       spr.style.backgroundImage = 'url(' + src + ')';
       spr.style.backgroundSize = (full * 100) + '% 100%';
-      say.querySelector('span').textContent = text || ''; say.classList.toggle('has', !!text);
-      clearTimeout(tA); clearTimeout(tH); clearTimeout(tF);
       const frame = i => { spr.style.backgroundPosition = (full > 1 ? i / (full - 1) * 100 : 0) + '% 0'; };
-      el.classList.remove('on'); void el.offsetWidth; el.classList.add('on');
       if (calmNow()) frame(n - 1);
-      else { let i = 0; frame(0); const step = () => { i++; if (i >= n) return; frame(i); tA = setTimeout(step, a[2]); }; tA = setTimeout(step, a[2]); }
-      tH = setTimeout(() => el.classList.remove('on'), ms || 2400);
+      else { let i = 0; frame(0); const step = () => { i++; if (i >= n) return; frame(i); spr.__t = setTimeout(step, a[2]); }; spr.__t = setTimeout(step, a[2]); }
+      if (hold) spr.__h = setTimeout(() => { spr.style.backgroundImage = 'url(' + P['finn-wave'] + ')'; spr.style.backgroundSize = '500% 100%'; spr.style.backgroundPosition = '0 0'; }, n * a[2] + 1400);
+      return true;
+    };
+    window.finnSay = function (mood, text, ms) {
+      const bs = document.querySelector('#krkBand .fc-spr');           // in a boss fight Finn is already on screen: he reacts there
+      if (bs && bs.offsetParent) { finnPlay(bs, mood, true); return; }
+      if (!(window.MX_PICS || {})['finn-wave']) return;
+      if (!el) build();
+      place();
+      const spr = el.querySelector('.fc-spr'), say = el.querySelector('.fc-say');
+      say.querySelector('span').textContent = text || ''; say.classList.toggle('has', !!text);
+      clearTimeout(tH);
+      finnPlay(spr, mood);
+      el.classList.remove('out'); if (!el.classList.contains('on')) { void el.offsetWidth; el.classList.add('on'); }
+      tH = setTimeout(() => { el.classList.add('out'); tH = setTimeout(() => el.classList.remove('on', 'out'), 520); }, ms || 2400);
     };
     window.finnHide = () => { if (el) { clearTimeout(tH); el.classList.remove('on'); } };
   })();
@@ -3543,7 +3563,7 @@ html.calm .kb-gd.hit{animation:none}
   const gOn = () => !stormOn() && !G.daily && bossLv() && !!PIC('boss-guardian');
   function guardianBand(n) {
     return '<div class="kb-sky gd"' + (PIC('bg-guardian') ? ' style="background:url(' + PIC('bg-guardian') + ') center/cover"' : '') + '></div><div class="kb-ground"></div>' +
-      '<div class="kb-finn">' + gator('happy') + '</div>' +
+      '<div class="kb-finn">' + finnBox() + '</div>' +
       '<div class="kb-gwrap"><div class="kb-ghp"><b>TEMPLE GUARDIAN</b><span>' + Array.from({ length: n }, () => '<i></i>').join('') + '</span></div>' +
       '<img class="kb-gd" src="' + PIC('boss-guardian') + '" alt=""></div>' +
       '<div class="kb-front"></div><div class="kb-win"><b>GUARDIAN DOWN!</b></div>';
@@ -3557,6 +3577,7 @@ html.calm .kb-gd.hit{animation:none}
     if (!band) { band = document.createElement('div'); band.id = 'krkBand'; gs.appendChild(band); }
     band.className = 'krk-band' + (GD ? ' guard' : '');
     band.innerHTML = K ? krakenBand(G.qs.length) : guardianBand(G.qs.length); G.hearts = K ? 5 : undefined;
+    if (window.finnPlay) setTimeout(() => finnPlay($('.kb-fs', band), 'wave'), 300);
     $('#boss').hidden = true; $('#stage').classList.remove('bossStage');
     requestAnimationFrame(() => { if (typeof fitStage === 'function') fitStage(); });
   })(renderBoss);
@@ -3641,7 +3662,7 @@ html.calm .kb-gd.hit{animation:none}
     for (let i = 0; i < T; i++) { const [x, b, h, f] = KB[i]; t += '<img class="kb-t" data-i="' + i + '" src="' + PIC('kraken-t' + (i + 1)) + '" alt="" style="left:' + x + '%;bottom:' + b + '%;height:' + h + '%;--f:' + f + ';animation-delay:' + (-i * .41).toFixed(2) + 's">'; }
     return '<div class="kb-sky"></div><div class="kb-sea"></div>' +
       '<div class="kb-hearts" aria-label="5 hearts">' + [0, 1, 2, 3, 4].map(i => '<i class="kb-hrt" data-i="' + i + '">' + HEART + '</i>').join('') + '</div>' +
-      '<div class="kb-finn">' + gator('happy') + '</div>' +
+      '<div class="kb-finn">' + finnBox() + '</div>' +
       '<div class="kb-kr">' + t + '<img class="kb-head" src="' + PIC('boss-kraken') + '" alt=""><span class="kb-say">Now the body!</span></div>' +
       '<div class="kb-front"></div><div class="kb-win"><b>KRAKEN DEFEATED!</b></div>';
   }
@@ -3681,6 +3702,7 @@ html.calm .kb-gd.hit{animation:none}
   })(hitBoss);
 
   /* ===== Finn in the corner (Dec 2026) replaces the feedback Finn on the question screen and the big Finn on round-end cards ===== */
+  const finnBox = () => (window.MX_PICS || {})['finn-wave'] ? '<div class="fc-spr kb-fs" style="background-image:url(' + window.MX_PICS['finn-wave'] + ');background-size:500% 100%"></div>' : gator('happy');
   const FC_R = ['Nice!', 'Great!', 'Yes!', 'You got it!', 'Well done!'], FC_W = ['Look again!', 'Almost!', 'Try the tip!', 'No worries!'];
   const fcPick = a => a[Math.floor(Math.random() * a.length)];
   setGator = (orig => function (cls) {
@@ -3691,10 +3713,6 @@ html.calm .kb-gd.hit{animation:none}
     if (/\bno\b/.test(cls)) finnSay('oops', fcPick(FC_W), 2200);
     else if (!cls.trim()) finnSay('happy', fcPick(FC_R), 1500);
   })(setGator);
-  comboFx = (orig => function () {
-    orig.apply(this, arguments);
-    if (window.finnSay) finnSay('combo', G.combo + ' in a row!', 2200);
-  })(comboFx);
   roundEndFx = (orig => function (sh, stars) {
     orig.apply(this, arguments);
     if (window.finnSay) setTimeout(() => finnSay('cheer', stars >= 3 ? 'Amazing!' : stars === 2 ? 'Well done!' : 'Good try!', 3200), 500);
