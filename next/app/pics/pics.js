@@ -1,5 +1,15 @@
 /* Pictures on this site (made from the old base64 files). key → file */
 window.MX_PICS = {
+ "boss-guardian": "../app/pics/boss-guardian.png",
+ "boss-kraken": "../app/pics/boss-kraken.png",
+ "kraken-t1": "../app/pics/kraken-t1.png",
+ "kraken-t2": "../app/pics/kraken-t2.png",
+ "kraken-t3": "../app/pics/kraken-t3.png",
+ "kraken-t4": "../app/pics/kraken-t4.png",
+ "kraken-t5": "../app/pics/kraken-t5.png",
+ "kraken-t6": "../app/pics/kraken-t6.png",
+ "kraken-t7": "../app/pics/kraken-t7.png",
+ "kraken-t8": "../app/pics/kraken-t8.png",
  "a-captain": "../app/pics/a-captain.png",
  "a-cook": "../app/pics/a-cook.png",
  "a-deckhand": "../app/pics/a-deckhand.png",

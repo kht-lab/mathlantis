@@ -768,6 +768,34 @@ html.mx-phone .spotw .spl{font-size:16px;padding:5px 8px}
 .spotw .spl .spfix::before{content:'✓ ';font-weight:900}
 html:not(.mx-phone) .spotq{zoom:1.15}
 html.mx-phone .vstorm .vs-t b{font-size:max(13px, var(--fs-min,11px))}
+
+/* Kraken picture: head + tentacles (the tentacles are its HP) */
+.krk{position:relative;width:260px;height:180px;margin:0 auto}
+.krk .krk-h{position:absolute;left:50%;bottom:-2%;width:64%;transform:translateX(-50%);z-index:2;filter:drop-shadow(0 4px 0 rgba(6,17,28,.55))}
+.krk .krk-t{position:absolute;z-index:1;transform-origin:50% 100%;transform:rotate(var(--r)) scaleX(var(--f));animation:krkWig 2.8s ease-in-out infinite alternate}
+@keyframes krkWig{to{transform:rotate(calc(var(--r) + 7deg)) scaleX(var(--f))}}
+.krk .krk-t.cut{animation:krkCut .7s cubic-bezier(.55,0,1,.45) forwards}
+@keyframes krkCut{0%{transform:rotate(var(--r)) scaleX(var(--f));filter:brightness(2.2);opacity:1}35%{transform:rotate(calc(var(--r) * 2)) scaleX(var(--f)) translateY(-6px);filter:brightness(1.4)}100%{transform:rotate(calc(var(--r) * 2.5)) scaleX(var(--f)) translateY(90px);opacity:0}}
+.krk .krk-sea{position:absolute;left:0;right:0;bottom:0;height:26px;z-index:3;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 26'%3E%3Cpath d='M0 9 Q10 1 20 9 T40 9 V26 H0Z' fill='%232E86AB' stroke='%230A1726' stroke-width='3'/%3E%3C/svg%3E") repeat-x 0 0 / 40px 26px}
+.krk.sleep,.krk.down{overflow:hidden}
+.krk.sleep .krk-h{bottom:-30%;filter:brightness(.55) saturate(.7)}
+.krk.sleep .krk-t{bottom:-20% !important;filter:brightness(.55) saturate(.7);animation-duration:6s}
+.krk-z{position:absolute;right:14%;top:42%;z-index:4;font:700 30px Fredoka,sans-serif;color:#FFF4DC;-webkit-text-stroke:2px #0A1726}
+.krk-z i{font-style:normal;font-size:20px;vertical-align:super}
+.krk.down .krk-h{bottom:-36%;transform:translateX(-50%) rotate(-14deg);filter:saturate(.6)}
+.krk.down .krk-t{display:none}
+.krk .krk-pool{position:absolute;left:20%;right:20%;bottom:2px;height:22px;z-index:4;border:3px solid #BDE6FF;border-radius:50%;border-left-color:transparent;border-bottom-color:transparent}
+.boss .storm.kraken{width:260px;animation:bob 2.4s ease-in-out infinite}
+.boss .krk-hp{display:none}
+html.calm .krk .krk-t{animation:none}
+html.calm .krk .krk-t.cut{animation:none;opacity:0}
+@media (prefers-reduced-motion:reduce){.krk .krk-t{animation:none}.krk .krk-t.cut{animation:none;opacity:0}}
+.stormcard .sm-art{width:208px;height:144px;margin:0 auto}
+.stormcard .sm-art .krk{transform:scale(.8);transform-origin:0 0;margin:0}
+.rc.storm .kr-end{width:143px;height:99px;margin:0 auto 6px}
+.rc.storm .kr-end .krk{transform:scale(.55);transform-origin:0 0;margin:0}
+.boss .bname{position:relative;z-index:6}
+html.mx-phone .boss .storm.kraken{transform:scale(.8);margin:-14px 0 -18px}
 </style>
 </head>
 <body class="tabs">
@@ -2815,7 +2843,7 @@ html.mx-phone .vstorm .vs-t b{font-size:max(13px, var(--fs-min,11px))}
       stormPill();
     }, () => { stormAt = 0; });
   }
-  const stormIcon = st => '<svg viewBox="0 0 250 170" aria-hidden="true">' + krakenInner(st) + '</svg>';
+  const stormIcon = st => (PIC('boss-kraken') ? krakenPic(8, st === 'awake' ? '' : st) : '<svg viewBox="0 0 250 170" aria-hidden="true">' + krakenInner(st) + '</svg>');
   function pillBox() {                                        // top-right corner of the map: Words + Class Storm
     const sea = $('#vSea'); if (!sea) return null;
     let c = $('#vPills'); if (!c) { c = document.createElement('div'); c.className = 'vpills'; c.id = 'vPills'; sea.appendChild(c); }
@@ -3044,6 +3072,39 @@ html.mx-phone .vstorm .vs-t b{font-size:max(13px, var(--fs-min,11px))}
     '<circle cx="34" cy="28" r="9" fill="' + (sleep ? '#8870C8' : '#F5B82E') + '" stroke="#0A1726" stroke-width="3"/>' + (sleep ? '<path d="M29,29 q5,4 10,0" stroke="#0A1726" stroke-width="2.6" fill="none" stroke-linecap="round"/>' : '<ellipse cx="35" cy="29" rx="2.2" ry="4.4" fill="#0A1726"/>') +
     '<path d="M2,40 q6,-5 11,0 t11,0 t11,0 t11,0 V48 H2 Z" fill="#2E86AB" stroke="#0A1726" stroke-width="2.6" stroke-linejoin="round"/></svg>';
   stormInner = guardianInner;                                   // the old end-of-sea Boss: map, Learn page and fight
+
+  /* ===== real pictures (Dec 2026, from ChatGPT): Temple Guardian + Kraken head + 8 tentacles. The tentacles are the Kraken's HP:
+     every right answer cuts one off. Falls back to the drawn placeholders when a picture is missing. ===== */
+  const PIC = k => (window.MX_PICS || {})[k] || '';
+  const guardianSvg0 = guardianInner;
+  function guardianPic() {
+    const u = PIC('boss-guardian'); if (!u) return guardianSvg0();
+    return '<g class="sb"><image href="' + u + '" x="59" y="0" width="131" height="170"/>' +
+      '<path class="sweat" d="M118,52 l5,9 -4,7 6,8 M104,88 l8,6 -2,8 M150,70 l-6,10 5,7" stroke="#0A1726" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>';
+  }
+  stormInner = guardianPic;
+  const KT = [[0, 0, 92, -12, 1], [74, 0, 92, 12, -1], [10, 30, 80, -26, 1], [66, 30, 80, 26, -1], [-6, 36, 66, -40, 1], [82, 36, 66, 40, -1], [22, 48, 66, -8, 1], [56, 48, 66, 8, -1]];
+  function krakenPic(n, mode) {                                  // mode: '' fight · 'sleep' · 'down'
+    const head = PIC('boss-kraken'); if (!head) return '';
+    let t = '';
+    for (let i = 0; i < Math.min(n, 8); i++) {
+      const [x, b, h, r, f] = KT[i], src = PIC('kraken-t' + (i + 1)); if (!src) continue;
+      t += '<img class="krk-t" data-i="' + i + '" src="' + src + '" alt="" style="left:' + x + '%;bottom:' + b + '%;height:' + h + 'px;--r:' + r + 'deg;--f:' + f + ';animation-delay:' + (-i * .37).toFixed(2) + 's">';
+    }
+    return '<div class="krk' + (mode ? ' ' + mode : '') + '">' + t + '<img class="krk-h" src="' + head + '" alt="">' + (mode === 'sleep' ? '<b class="krk-z">z<i>z</i></b>' : '') + (mode === 'down' ? '<i class="krk-pool"></i>' : '') + '<i class="krk-sea"></i></div>';
+  }
+  renderBoss = (orig => function () {
+    orig.apply(this, arguments);
+    if (!stormOn() || !PIC('boss-kraken')) return;
+    const b = $('#boss'), n = G.qs.length;
+    b.innerHTML = '<div class="bname">THE KRAKEN</div><div class="storm kraken">' + krakenPic(n, '') + '</div><div class="sunwin">' + sunSVG() + '<b>KRAKEN DEFEATED!</b></div>' +
+      '<div class="hpseg krk-hp">' + G.qs.map(() => '<i></i>').join('') + '</div>';
+  })(renderBoss);
+  hitBoss = (orig => function () {
+    orig.apply(this, arguments);
+    if (!stormOn()) return;
+    $$('#boss .krk-t').forEach(t => { if (+t.dataset.i >= G.hp && !t.classList.contains('cut')) t.classList.add('cut'); });
+  })(hitBoss);
   /*STORM-END*/
   boot();
   
