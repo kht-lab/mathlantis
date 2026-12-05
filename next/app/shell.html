@@ -1347,6 +1347,24 @@ html.mx-phone .mxu .home .stats4{grid-template-columns:repeat(2,minmax(0,1fr)) !
 .mxu .tp-wb{display:inline-block;vertical-align:middle;width:70px;height:10px;margin-right:8px;border-radius:6px;border:2px solid var(--ink);background:#E9DDBD;overflow:hidden}
 .mxu .tp-wb i{display:block;height:100%;background:#E98270}
 html.mx-phone .mxu .tp-wb{width:40px}
+/* teacher: spelling-word ticks (Dec 2026) */
+.mxu .tp-spbtns{display:flex;gap:8px;margin:6px 0 10px}
+.mxu .tp-spall{padding:6px 12px;border:2px solid var(--ink);border-radius:10px;background:#FFF8E7;font-weight:800;font-size:13px;color:var(--ink);box-shadow:0 2px 0 var(--ink);cursor:pointer}
+.mxu .tp-spl{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px}
+.mxu .tp-spw{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto;column-gap:8px;align-items:center;text-align:left;min-height:48px;padding:6px 10px;border:2px solid var(--ink);border-radius:12px;background:#FFF8E7;box-shadow:0 2px 0 var(--ink);color:var(--ink);cursor:pointer}
+.mxu .tp-spw i{grid-row:1 / 3;display:grid;place-items:center;width:26px;height:26px;border-radius:8px;border:2px solid var(--ink);background:#fff;font-style:normal;font-weight:900;color:#fff}
+.mxu .tp-spw b{font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mxu .tp-spw span{font-size:12px;font-weight:700;color:#8A93A0}
+.mxu .tp-spw.on{background:#E6F4EA;border-color:#1E7A49;box-shadow:0 2px 0 #1E7A49}
+.mxu .tp-spw.on i{background:#1E9E6A;border-color:#1E7A49}
+.mxu .tp-spw:active,.mxu .tp-spall:active{transform:translateY(2px);box-shadow:none}
+.mxu .a2-steps{list-style:none;margin:4px 0 6px;padding:0;display:grid;gap:10px}
+.mxu .a2-st{display:grid;grid-template-columns:30px 52px minmax(0,1fr);align-items:center;gap:10px;padding:8px 12px;border:2px solid var(--ink);border-radius:14px;background:#FFF8E7;box-shadow:0 2px 0 var(--ink);text-align:left}
+.mxu .a2-n{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--navy);color:#F5B82E;font-weight:900}
+.mxu .a2-ic{display:grid;place-items:center;width:52px;height:52px;border-radius:14px;border:2px solid var(--ink);background:#fff}
+.mxu .a2-ic svg{width:32px;height:32px}
+.mxu .a2-t{font-weight:700;font-size:16px;line-height:1.3;color:var(--ink)}
+html.mx-phone .mxu .a2-t{font-size:14px}
 /* ===================== WORD REEF (Dec 2026) ===================== */
 .mxu .wordsbtn{display:flex;align-items:center;justify-content:center;gap:10px;height:56px;font-size:18px}
 .mxu .wordsbtn small{font:800 14px Nunito,sans-serif;color:#4A5A70}
@@ -2568,7 +2586,7 @@ window.MXS = (() => {
   function homeCarousel(L, hello, onPick) {
     const car = $('#mxCar'); if (!car || !L.length) return;
     // side cards peek out a little behind the middle one (Dec 2026: narrower); 3+ seas go round and round
-    const cards = $$('.seacard', car), n = L.length, W0 = cards[0] ? cards[0].offsetWidth : 360, GAP = Math.round(W0 * (document.documentElement.classList.contains('mx-phone') ? .74 : .58));
+    const cards = $$('.seacard', car), n = L.length, W0 = cards[0] ? cards[0].offsetWidth : 360, GAP = Math.round(W0 * (document.documentElement.classList.contains('mx-phone') ? .40 : .31));
     const loop = n >= 3, mod = x => ((x % n) + n) % n, wrap = d => loop ? mod(d + n / 2) - n / 2 : d;
     if (HC && HC.stop) HC.stop();
     HC = { p: homeIdx, stop: null, drag: null, k: homeIdx };
@@ -2750,6 +2768,23 @@ window.MXS = (() => {
     $$('#mxMe [data-d]').forEach(b => b.addEventListener('click', () => { meIdx += +b.dataset.d; renderMe(); }));
   }
 
+  /* "Add to Home Screen": a short picture guide (it used to be a card at the bottom of Home) */
+  const A2HS = {
+    home: '<svg viewBox="0 0 24 24" fill="none" stroke="#F5B82E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2.5" width="14" height="19" rx="3"/><path d="M12 8.5v7M8.5 12h7"/></svg>',
+    share: '<svg viewBox="0 0 24 24" fill="none" stroke="#2F7BE0" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 9H6a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V10a1 1 0 0 0-1-1h-2"/><path d="M12 15V3M8 6.5L12 2.5l4 4"/></svg>',
+    add: '<svg viewBox="0 0 24 24" fill="none" stroke="#0A1726" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path d="M12 8v8M8 12h8"/></svg>',
+    tap: '<svg viewBox="0 0 24 24" fill="none" stroke="#1E9E6A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>'
+  };
+  function a2hsHelp() {
+    const done = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+    const step = (n, ic, t) => '<li class="a2-st"><b class="a2-n">' + n + '</b><span class="a2-ic">' + ic + '</span><span class="a2-t">' + t + '</span></li>';
+    pop({ title: done ? 'You have the app!' : 'Make it an app', finn: 'happy', mark: done ? 'ok' : '',
+      body: done ? '<p>You opened Mathlantis from your Home Screen. Well done!</p>' :
+        '<ol class="a2-steps">' + step(1, A2HS.share, 'Tap <b>Share</b> at the top of Safari.') + step(2, A2HS.add, 'Tap <b>Add to Home Screen</b>.') +
+        step(3, A2HS.tap, 'Tap <b>Add</b>. Then open Mathlantis from your Home Screen.') + '</ol>',
+      acts: [{ t: 'OK', id: 'ok' }] });
+  }
+
   const tUrl = () => (APP ? APP.teacherUrl || '' : ME.teacherUrl || '');
   function renderSet() {
     const pr = ME.profile || {}, sw = on => '<span class="switch' + (on ? ' on' : '') + '" aria-hidden="true"></span>';
@@ -2762,7 +2797,8 @@ window.MXS = (() => {
       row(ICON.board, 'Class', '<span class="sv">' + esc(pr.cls ? pr.cls + (pr.no ? ' · No. ' + pr.no : '') : MINUS) + '</span>') +
       (API && ME.email && ME.email !== 'local' ? row(ICON.qs, 'Account', '<span class="sv">' + esc(ME.email) + '</span>') : '') + '</div></section>';
     let right = '<section style="display:flex;flex-direction:column;gap:10px;min-width:0">';
-    if (APP && APP.signOut) right += '<p class="label">This iPad</p><div class="group"><button class="srow" id="mxSignOut">' + sic(ICON.user) + '<span class="sl">Sign out</span>' + CHEV + '</button></div>';
+    right += '<p class="label">This iPad</p><div class="group"><button class="srow" id="mxA2hs">' + sic(A2HS.home) + '<span class="sl">Add to Home Screen<small class="ssub">Use Mathlantis like an app</small></span>' + CHEV + '</button>' +
+      (APP && APP.signOut ? '<button class="srow" id="mxSignOut">' + sic(ICON.user) + '<span class="sl">Sign out</span>' + CHEV + '</button>' : '') + '</div>';
     if (ME.teacher) right += '<p class="label" style="margin-top:8px;display:flex;align-items:center;gap:8px">Teacher <span class="tchip">Only teachers see this</span></p><div class="group" style="border-style:dashed;box-shadow:none">' +
       '<button class="srow" id="mxTeachBtn">' + sic(ICON.chart) + '<span class="sl">Teacher page<small class="ssub">Unlock islands · class progress</small></span>' + CHEV + '</button>' +
       (OPTS.unlockAll ? '<button class="srow" id="mxUnlockAll">' + sic(ICON.key) + '<span class="sl">Unlock all islands</span>' + CHEV + '</button>' : '') + '</div>';
@@ -2773,6 +2809,7 @@ window.MXS = (() => {
     $('#mxSwMotion').addEventListener('click', e => { prefs.calm = !prefs.calm; savePrefs(); flip(e.currentTarget, () => { applyPrefs(); renderSet(); }); });
     const ub = $('#mxUnlockAll'); if (ub) ub.addEventListener('click', () => OPTS.unlockAll());
     const tb = $('#mxTeachBtn'); if (tb) tb.addEventListener('click', openTeacher);
+    $('#mxA2hs').addEventListener('click', a2hsHelp);
     const so = $('#mxSignOut'); if (so) so.addEventListener('click', () => pop({ title: 'Sign out?', finn: 'calm', body: '<p>Only sign out if this is not your iPad.</p>',
       acts: [{ t: 'Cancel', cls: 'cream', id: 'no' }, { t: 'Sign out', id: 'yes' }], on: { yes: () => APP.signOut() } }));
   }
@@ -2982,7 +3019,28 @@ window.MXS = (() => {
         O.seas.map(x => { const own = x.level === lv, on = own || x.open.indexOf(lv) >= 0, bc = bookColor(x.title);
           return '<button class="tp-op' + (on ? ' on' : '') + (own ? ' own' : '') + '" data-sea="' + esc(x.id) + '" data-lv="' + esc(lv) + '"' + (own ? ' disabled' : '') + ' style="--bc:' + (bc ? bc.p : '#3E8EDE') + '">' +
             '<b>' + esc(tpChap(x.title)) + '</b><span>' + esc(x.name) + '</span><i>' + (own ? 'Own level' : on ? 'Open' : 'Closed') + '</i></button>'; }).join('') +
-        '</div></section>').join('');
+        '</div></section>').join('') + tpSpellCards(O);
+  }
+  /* Word Scrolls: the teacher ticks the words students must spell (Build the word / Spelling). Unticked words are only matched and filled in. */
+  function tpSpellCards(O) {
+    const M = O.spell || {};
+    return Object.keys(WORD_SETS).map(id => {
+      const x = O.seas.find(s => s.id === id), set = WORD_SETS[id] || [], L = Array.isArray(M[id]) ? M[id] : set.map(o => o.w);
+      if (!x || !set.length) return '';
+      const n = set.filter(o => L.indexOf(o.w) >= 0).length;
+      return '<section class="tp-card tp-spell"><h2>Spelling words · ' + esc(tpChap(x.title)) + '<span class="tp-sub2">' + n + ' / ' + set.length + ' ticked</span></h2>' +
+        '<p class="tp-foot">Ticked words come in <b>Build the word</b> and <b>Spelling</b>. The others are only matched and filled in.</p>' +
+        '<div class="tp-spbtns"><button class="tp-spall" data-sea="' + esc(id) + '" data-all="1">Tick all</button><button class="tp-spall" data-sea="' + esc(id) + '" data-all="0">Untick all</button></div>' +
+        '<div class="tp-spl">' + set.map(o => { const on = L.indexOf(o.w) >= 0;
+          return '<button class="tp-spw' + (on ? ' on' : '') + '" data-sea="' + esc(id) + '" data-w="' + esc(o.w) + '"><i>' + (on ? '✓' : '') + '</i><b>' + esc(o.w) + '</b><span>' + esc(o.zh || '') + '</span></button>'; }).join('') +
+        '</div></section>';
+    }).join('');
+  }
+  function tpSpellSet(sea, list) {
+    if (!TP.open) return;
+    const m = TP.open.spell || (TP.open.spell = {}); m[sea] = list; renderTeach();        // show it at once
+    call('setWordSpell', sea, list).then(r => { if (TP.open) TP.open.spell = r; toast('Spelling words saved'); if (screen === 'teach') renderTeach(); },
+      () => toast('Not saved — needs the internet (and the new Code.gs).'));
   }
   function tpOpenLoad() {
     TP.openBusy = true; TP.openErr = '';
@@ -3234,6 +3292,11 @@ window.MXS = (() => {
   function tpWire(R, D) {
     $('.tp-back', R).addEventListener('click', () => { TP.rep = null; show('set'); });
     $$('.tp-op:not(.own)', R).forEach(b => b.addEventListener('click', () => tpOpenSet(b.dataset.sea, b.dataset.lv, !b.classList.contains('on'))));
+    $$('.tp-spw', R).forEach(b => b.addEventListener('click', () => {
+      const id = b.dataset.sea, set = (WORD_SETS[id] || []).map(o => o.w), M = (TP.open && TP.open.spell) || {}, cur = Array.isArray(M[id]) ? M[id] : set.slice(), w = b.dataset.w;
+      tpSpellSet(id, set.filter(x => x === w ? cur.indexOf(x) < 0 : cur.indexOf(x) >= 0));
+    }));
+    $$('.tp-spall', R).forEach(b => b.addEventListener('click', () => tpSpellSet(b.dataset.sea, b.dataset.all === '1' ? (WORD_SETS[b.dataset.sea] || []).map(o => o.w) : [])));
     $$('.tp-seg button', R).forEach(b => b.addEventListener('click', () => { if (TP.page === b.dataset.p) return; TP.page = b.dataset.p; TP.rep = null; renderTeach(); $('.tp-main', R).scrollTop = 0; if (TP.page === 'progress') tpLoad('', true); }));
     const ref = $('.tp-ref', R); if (ref) ref.addEventListener('click', () => tpLoad(TP.lv, true));
     const rt = $('.tp-retry', R); if (rt) rt.addEventListener('click', () => tpLoad(TP.lv));
@@ -3328,7 +3391,7 @@ window.MXS = (() => {
     new: '<svg class="seal" viewBox="0 0 40 40" aria-hidden="true"><rect x="6" y="12" width="28" height="16" rx="8" fill="#F3E2B8" stroke="' + SC_O + '" stroke-width="2.6"/><rect x="17" y="10" width="6" height="20" fill="#2E86AB" stroke="' + SC_O + '" stroke-width="2.2"/></svg>'
   };
   const WR = { sea: '', view: 'play', filter: 'all', data: null, asked: false, g: null };
-  window.__WR = WR;
+  window.__WR = WR; window.__wStartTest = () => wStart();
   const wKey = () => 'mx-words:' + String(BOOT.email || '').toLowerCase();
   function wordSeas() { return seas().filter(x => hasWords(x.id)); }
   function wStat(sea, w) { const d = WR.data && WR.data.seas && WR.data.seas[sea]; return (d && d[w]) || [0, 0, 0, 0]; }   // [tries, right, last right, two last right]
@@ -3418,6 +3481,8 @@ window.MXS = (() => {
   /* ---------- a round: 8 tasks, the words to fix first ---------- */
   const wShuf = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   const wCanSpell = w => /^[a-z]+(-[a-z]+)?$/.test(w) && w.replace('-', '').length <= 13;
+  const wSpellList = sea => { const m = WR.data && WR.data.spell; return m && Array.isArray(m[sea]) ? m[sea] : null; };   // teacher's ticks; none = every word
+  const wSpellOk = (sea, w) => { const L = wSpellList(sea); return !L || L.indexOf(w) >= 0; };
   function wPrio(sea, set) {
     const pr = o => { const s = wStat(sea, o.w); return (s[0] - s[1]) * 3 + (!s[0] ? 2 : 0) + (s[2] ? -2 : 2) + (s[3] ? -2 : 0) + Math.random() * 2.5; };
     return set.map(o => [pr(o), o]).sort((a, b) => b[0] - a[0]).map(x => x[1]);
@@ -3425,13 +3490,14 @@ window.MXS = (() => {
   function wStart() {
     const sea = WR.sea, set = WORD_SETS[sea] || []; if (set.length < 4) return;
     const P = wPrio(sea, set), take = (n, ok) => { const out = []; for (const o of P) { if (out.length >= n) break; if (!ok || ok(o)) out.push(o); } return out; };
-    const top = take(6), sp = take(2, o => wCanSpell(o.w));
+    const top = take(6), pk = take(4, o => wSpellOk(sea, o.w)), bd = take(2, o => wSpellOk(sea, o.w) && wCanSpell(o.w)), cz = take(6, o => !!o.cl);
+    const spellT = (m, o, alt) => o ? { m, o } : { m: 'cloze', o: alt };      // no spelling word left -> fill the gap instead
     const tasks = [
       { m: 'match', k: 'pic', words: wShuf(take(4)) },
-      { m: 'cloze', o: top[0] }, { m: 'spell', o: sp[0] || top[1] }, { m: 'pick', o: top[1] },
+      { m: 'cloze', o: top[0] }, spellT('spell', bd[0], cz[3] || top[1]), spellT('pick', pk[0], cz[4] || top[1]),
       { m: 'match', k: 'zh', words: wShuf(P.slice(2, 6).length === 4 ? P.slice(2, 6) : take(4)) },
-      { m: 'cloze', o: top[2] }, { m: 'spell', o: sp[1] || top[3] }, { m: 'pick', o: top[3] }
-    ].map(t => (t.m === 'spell' && !wCanSpell(t.o.w) ? Object.assign(t, { m: 'pick' }) : t));
+      { m: 'cloze', o: top[2] }, spellT('spell', bd[1] || bd[0], cz[5] || top[3]), spellT('pick', pk[2] || pk[1] || pk[0], cz[2] || top[3])
+    ];
     WR.g = { sea, tasks, i: 0, items: [], right: 0, n: 0, t0: Date.now(), id: Date.now().toString(36) + Math.random().toString(36).slice(2, 8) };
     wRenderTask();
   }

@@ -224,7 +224,7 @@ function api(pass, fn, args) {
   const fns = { getMe: getMe, register: register, saveProgress: saveProgress, getLeaderboard: getLeaderboard, getTeacherData: getTeacherData,
     buyItem: buyItem, useItem: useItem, grantIslands: grantIslands, getAnalytics: getAnalytics,
     getDaily: getDaily, saveDaily: saveDaily, getOpenSeas: getOpenSeas, setOpenSea: setOpenSea,
-    getStorm: getStorm, saveStorm: saveStorm, setStorm: setStorm, getWords: getWords, saveWords: saveWords };
+    getStorm: getStorm, saveStorm: saveStorm, setStorm: setStorm, getWords: getWords, saveWords: saveWords, setWordSpell: setWordSpell };
   if (!fns[fn]) throw new Error('Unknown call: ' + fn);
   PASS_EMAIL_ = ''; STORM_SRC_ = null; STORM_SET_ = null;
   if (pass) {
@@ -391,7 +391,7 @@ function seasFor_(lv) { return Object.keys(SEAS).filter(function (id) { return s
 /** Teacher page → Seas: every sea with the levels it is open to. */
 function getOpenSeas() {
   if (!isTeacher_()) throw new Error('Teachers only.');
-  return { levels: levels_(), seas: Object.keys(SEAS).map(function (id) { return { id: id, name: SEAS[id].name, title: SEAS[id].title, level: SEAS[id].level, open: seaLevels_(id) }; }) };
+  return { levels: levels_(), seas: Object.keys(SEAS).map(function (id) { return { id: id, name: SEAS[id].name, title: SEAS[id].title, level: SEAS[id].level, open: seaLevels_(id) }; }), spell: wordSpell_() };
 }
 /** Teacher: open (on = true) or close one sea for one more level. A sea's own level can not be closed. */
 function setOpenSea(sea, level, on) {
@@ -1185,7 +1185,22 @@ function getWords() {
     x[0]++; x[1] += w[6]; x[3] = x[2] && w[6] ? 1 : 0; x[2] = w[6];
     if (w[1] === day && !ids[w[8]]) { ids[w[8]] = 1; roundsToday++; }
   });
-  return { seas: out, coinRoundsLeft: Math.max(0, WORDS.coinRounds - roundsToday), reward: { xp: WORDS.xp, xpRight: WORDS.xpRight, coin: WORDS.coin, coinRounds: WORDS.coinRounds } };
+  return { seas: out, spell: wordSpell_(), coinRoundsLeft: Math.max(0, WORDS.coinRounds - roundsToday), reward: { xp: WORDS.xp, xpRight: WORDS.xpRight, coin: WORDS.coin, coinRounds: WORDS.coinRounds } };
+}
+/** Which words students must spell (Build the word / Spelling), per sea: { seaId: [word, …] }. A sea not listed = every word. */
+function wordSpell_() {
+  try { return JSON.parse(PropertiesService.getScriptProperties().getProperty('WORD_SPELL') || '{}') || {}; } catch (e) { return {}; }
+}
+/** Teacher: set the spelling words of one sea. words = [word, …] (may be empty = no spelling). Returns the whole map. */
+function setWordSpell(sea, words) {
+  if (!isTeacher_()) throw new Error('Teachers only.');
+  sea = String(sea || ''); if (!SEAS[sea]) throw new Error('Unknown sea: ' + sea);
+  const list = (Array.isArray(words) ? words : []).map(function (w) { return String(w || '').trim().toLowerCase().slice(0, 40); }).filter(function (w, i, a) { return w && a.indexOf(w) === i; }).slice(0, 200);
+  return withLock_(function () {
+    const props = PropertiesService.getScriptProperties(), m = wordSpell_();
+    m[sea] = list; props.setProperty('WORD_SPELL', JSON.stringify(m));
+    return m;
+  });
 }
 /** A finished word round: r = { sea, id, sec, items: [[word, mode, right 1/0, picked], …] }. Returns { ok, award, level, state }. */
 function saveWords(r) {

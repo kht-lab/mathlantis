@@ -170,7 +170,7 @@
     window.MX_APP = { api, seaUrl, harbourUrl, signIn, signOut, lastSea, prefetch, googleName: () => (getPass() || {}).name || '', teacherUrl: C.TEACHER_URL || '' };
     if (sea) { try { localStorage.setItem(LAST_KEY, sea); } catch (e) { } }
     mount(shell, page);
-    if (!sea) homeHint();                           // only at the Harbour, never over a question
+    /* the "Add to Home Screen" card moved to Settings (Dec 2026) */
   }
   function mount(shellHtml, pageHtml) {
     const parse = h => new DOMParser().parseFromString(h, 'text/html');
