@@ -2086,7 +2086,8 @@ window.MXS = (() => {
       clearTimeout(tH);
       finnPlay(spr, mood);
       el.classList.remove('out'); if (!el.classList.contains('on')) { void el.offsetWidth; el.classList.add('on'); }
-      tH = setTimeout(() => { el.classList.add('out'); tH = setTimeout(() => el.classList.remove('on', 'out'), 520); }, ms || 2400);
+      document.documentElement.classList.add('fc-on');
+      tH = setTimeout(() => { el.classList.add('out'); tH = setTimeout(() => { el.classList.remove('on', 'out'); document.documentElement.classList.remove('fc-on'); }, 520); }, ms || 2400);
     };
     /* once per screen visit (gap ms) — Ranks, Shop, Progress, Word Scrolls */
     const seen = {};
@@ -2696,8 +2697,9 @@ window.MXS = (() => {
     };
     const card = L.length ? '<div class="ctrack">' + L.map((_, k) => cardOf(k)).join('') + '</div>' : '<div class="empty">No seas yet.</div>';
     const nm = pr.name ? String(pr.name).trim().split(/\s+/).slice(-2).join(' ') : '';
-    const hello = k => { const y = L[k], n = y ? nextIsland(y) : 0; return '<i class="hi-tag">FINN</i>' + (nm ? '<b class="hi-n">Hi, ' + esc(nm) + '!</b> ' : '') + '<span class="hi-q">Ready to sail?</span>' + (y ? '<small>' + (chap(k).book ? chap(k).book + ' Ch ' + chap(k).ch + ' · ' : '') + '<span class="hl">Island ' + (n + 1) + '</span> is waiting for you.</small>' : ''); };
-    setTimeout(() => { const hf = document.getElementById('mxHomeFinn'); if (!hf || !window.finnPlay) return; finnLoop(hf, 'wave', 1600); hf.onclick = () => finnPlay(hf, 'happy', true); }, 400);
+    if (window.__fcAway === undefined) { let last = 0; try { last = +localStorage.getItem('mx-lastseen') || 0; localStorage.setItem('mx-lastseen', Date.now()); } catch (e) { } window.__fcAway = !!last && Date.now() - last > 3 * 864e5; }
+    const hello = k => { const y = L[k], n = y ? nextIsland(y) : 0; return '<i class="hi-tag">FINN</i>' + (nm ? '<b class="hi-n">Hi, ' + esc(nm) + '!</b> ' : '') + '<span class="hi-q">' + (window.__fcAway ? 'I missed you!' : 'Ready to sail?') + '</span>' + (y ? '<small>' + (chap(k).book ? chap(k).book + ' Ch ' + chap(k).ch + ' · ' : '') + '<span class="hl">Island ' + (n + 1) + '</span> is waiting for you.</small>' : ''); };
+    setTimeout(() => { const hf = document.getElementById('mxHomeFinn'); if (!hf || !window.finnPlay) return; if (window.__fcAway && !window.__fcAwayDone) { window.__fcAwayDone = 1; finnPlay(hf, 'happy'); setTimeout(() => hf.isConnected && finnLoop(hf, 'wave', 1600), 2200); } else finnLoop(hf, 'wave', 1600); hf.onclick = () => finnPlay(hf, 'happy', true); }, 400);
     const dailyCard = () => {
       const d = homeDaily, k = d && d.sea ? L.findIndex(y => y.id === d.sea) : -1;
       let body;
@@ -2894,6 +2896,8 @@ window.MXS = (() => {
       list = top.length ? '<div class="lgrid">' + top.map(row).join('') + '</div>' : '<div class="empty">Be the first!</div>';
       if (meRaw && !top.some(r => r.me)) list += (top.length ? '<div class="lgap" aria-hidden="true">• • •</div>' : '') + '<div class="lme">' + row(me || meRaw) + '</div>';
       const unit = lbTab === 'stars' ? ' ★' : lbTab === 'coins' ? ' coins' : ' XP', key = isLv ? 'xp' : lbTab;
+      if (me && me.rk) { const rk = 'mx-rk:' + lbTab + ':' + lbScope; let was = 0; try { was = +localStorage.getItem(rk) || 0; localStorage.setItem(rk, me.rk); } catch (e) { }
+        if (was && me.rk < was && window.finnSay) setTimeout(() => finnSay('combo', 'You moved up! #' + me.rk, 2800), 700); }
       if (me && me.rk === 1) goal = 'You are #1!';
       else if (me) { const above = all.filter(r => r.rk < me.rk).pop(); if (above) goal = ((above[key] || 0) - (me[key] || 0) + 1) + unit + ' to pass #' + above.rk; }
       else if (meRaw) goal = 'Get 1' + unit + ' to join!';

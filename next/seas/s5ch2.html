@@ -928,6 +928,9 @@ html.calm .kmts .kmt{animation:none}
 /* the Boss island keeps its normal colours; no Guardian floating over it */
 .base.dark{filter:none !important}
 .mapstorm{display:none !important}
+
+html.fc-on #mapSvg .mascot{opacity:0;transition:opacity .2s}
+#mapSvg .mascot{transition:opacity .3s}
 </style>
 </head>
 <body class="tabs">
@@ -3447,7 +3450,8 @@ html.calm .kmts .kmt{animation:none}
       clearTimeout(tH);
       finnPlay(spr, mood);
       el.classList.remove('out'); if (!el.classList.contains('on')) { void el.offsetWidth; el.classList.add('on'); }
-      tH = setTimeout(() => { el.classList.add('out'); tH = setTimeout(() => el.classList.remove('on', 'out'), 520); }, ms || 2400);
+      document.documentElement.classList.add('fc-on');
+      tH = setTimeout(() => { el.classList.add('out'); tH = setTimeout(() => { el.classList.remove('on', 'out'); document.documentElement.classList.remove('fc-on'); }, 520); }, ms || 2400);
     };
     /* once per screen visit (gap ms) — Ranks, Shop, Progress, Word Scrolls */
     const seen = {};
@@ -3468,7 +3472,7 @@ html.calm .kmts .kmt{animation:none}
     call('getStorm', SEA_ID).then(r => {
       if (!r || r.sea !== SEA_ID) return;
       STORMI = r; try { localStorage.setItem('mx-storm:' + SEA_ID, JSON.stringify(r)); } catch (e) { }
-      stormPill(); mapTentacles();
+      stormPill(); mapTentacles(); krakenHere();
     }, () => { stormAt = 0; });
   }
   const stormIcon = st => (PIC('boss-kraken') ? krakenPic(8, st === 'awake' ? '' : st) : '<svg viewBox="0 0 250 170" aria-hidden="true">' + krakenInner(st) + '</svg>');
@@ -3926,10 +3930,17 @@ html.calm .kmts .kmt{animation:none}
     if (/\bno\b/.test(cls)) { if ((G.wrongN || 0) >= 2) finnSay('think', 'Tap the green one!', 2600); else finnSay('oops', fcPick(FC_W), 2200); }
     else if (!cls.trim()) finnSay('happy', fcPick(FC_R), 1500);
   })(setGator);
+  const once = k => { try { if (localStorage.getItem(k)) return false; localStorage.setItem(k, '1'); } catch (e) { } return true; };
   roundEndFx = (orig => function (sh, stars) {
     orig.apply(this, arguments);
-    if (window.finnSay) setTimeout(() => finnSay('cheer', stars >= 3 ? 'Amazing!' : stars === 2 ? 'Well done!' : 'Good try!', 3200), 500);
+    if (!window.finnSay) return;
+    const all = typeof S !== 'undefined' && S.stars && S.stars.every(x => x >= 3);
+    const line = G.daily && !G.daily.storm ? 'See you tomorrow!' : all && once('mx-allstars:' + SEA_ID) ? 'All stars! You are a legend!' : stars >= 3 ? 'Amazing!' : stars === 2 ? 'Well done!' : 'Good try!';
+    setTimeout(() => finnSay('cheer', line, 3400), 500);
   })(roundEndFx);
+  /* first visit of a sea, and the first time the Kraken is awake */
+  setTimeout(() => { if (window.finnSay && typeof S !== 'undefined' && S.stars && S.stars.every(x => !x) && once('mx-seasea:' + SEA_ID)) finnSay('wave', 'A new sea! Let\'s explore!', 3000); }, 1500);
+  const krakenHere = () => { const I = STORMI; if (I && I.open && window.finnSay && once('mx-krakenseen:' + SEA_ID + ':' + I.level)) setTimeout(() => finnSay('combo', 'The Kraken is here!', 3000), 900); };
   document.addEventListener('click', e => { if (e.target.closest && e.target.closest('#helpBtn') && window.finnSay) finnSay('think', 'Let me show you!', 2400); }, true);
   /*STORM-END*/
   boot();
