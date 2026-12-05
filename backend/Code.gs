@@ -224,7 +224,7 @@ function api(pass, fn, args) {
   const fns = { getMe: getMe, register: register, saveProgress: saveProgress, getLeaderboard: getLeaderboard, getTeacherData: getTeacherData,
     buyItem: buyItem, useItem: useItem, grantIslands: grantIslands, getAnalytics: getAnalytics,
     getDaily: getDaily, saveDaily: saveDaily, getOpenSeas: getOpenSeas, setOpenSea: setOpenSea,
-    getStorm: getStorm, saveStorm: saveStorm, setStorm: setStorm, getWords: getWords, saveWords: saveWords, setWordSpell: setWordSpell };
+    getStorm: getStorm, saveStorm: saveStorm, setStorm: setStorm, getWords: getWords, saveWords: saveWords, setWordSpell: setWordSpell, setWordOpen: setWordOpen };
   if (!fns[fn]) throw new Error('Unknown call: ' + fn);
   PASS_EMAIL_ = ''; STORM_SRC_ = null; STORM_SET_ = null;
   if (pass) {
@@ -391,7 +391,7 @@ function seasFor_(lv) { return Object.keys(SEAS).filter(function (id) { return s
 /** Teacher page → Seas: every sea with the levels it is open to. */
 function getOpenSeas() {
   if (!isTeacher_()) throw new Error('Teachers only.');
-  return { levels: levels_(), seas: Object.keys(SEAS).map(function (id) { return { id: id, name: SEAS[id].name, title: SEAS[id].title, level: SEAS[id].level, open: seaLevels_(id) }; }), spell: wordSpell_() };
+  return { levels: levels_(), seas: Object.keys(SEAS).map(function (id) { return { id: id, name: SEAS[id].name, title: SEAS[id].title, level: SEAS[id].level, open: seaLevels_(id) }; }), spell: wordSpell_(), words: wordChapters_(true, '') };
 }
 /** Teacher: open (on = true) or close one sea for one more level. A sea's own level can not be closed. */
 function setOpenSea(sea, level, on) {
@@ -414,6 +414,12 @@ function setOpenSea(sea, level, on) {
 }
 
 /** This player's saved progress in every sea: { seaId: state }. */
+/** Coins this player earned in Word Scrolls (the WORDS row of Progress). */
+function wordCoins_(email, pr) {
+  pr = pr || table_('Progress').v;
+  const j = findRow_(pr, email, WORD_COIN_ROW);
+  return j > 0 ? Number(pr[j][3]) || 0 : 0;
+}
 function progressOf_(pr, email) {
   const out = {};
   for (let i = 1; i < pr.length; i++) {
@@ -577,7 +583,9 @@ function earnedOf_(email, teacher, lv) {
   let c = 0;
   for (let i = 0; i < pr.length; i++) {
     const sea = String(pr[i][1]);
-    if (String(pr[i][0]).trim().toLowerCase() !== email || !SEAS[sea]) continue;
+    if (String(pr[i][0]).trim().toLowerCase() !== email) continue;
+    if (sea === WORD_COIN_ROW) { c += Number(pr[i][3]) || 0; continue; }   // Word Scrolls coins always count
+    if (!SEAS[sea]) continue;
     if (!teacher && !seaOpen_(sea, lv)) continue;
     c += Number(pr[i][3]) || 0;
   }
@@ -623,14 +631,15 @@ function getMe(sea) {
   if (!profile && ONLY_ROSTER && !teacher) return { ok: false, error: 'roster', email: email, url: url };
   if (SEAS[sea] && profile && !teacher && !seaOpen_(sea, levelOf_(profile.cls))) return { ok: false, error: 'level', email: email, cls: profile.cls, url: url };
   if (i > 0 && Date.now() - ms_(st.v[i][5]) > 10 * 60000) st.sh.getRange(i + 1, 6).setValue(new Date());   // Last seen: at most every 10 minutes (a write is slow)
-  const mine = progressOf_(table_('Progress').v, email);
+  const prv = table_('Progress').v, mine = progressOf_(prv, email);
   return {
     ok: true, email: email, teacher: teacher, profile: profile, classes: CLASSES,
     state: SEAS[sea] && mine[sea] ? mine[sea] : null,
     seas: seaList_(teacher, profile, mine), url: url,
     teacherUrl: teacher ? url + '?page=teacher' : '',
     shop: shopFor_(i > 0 ? st.v[i] : null),
-    level: levelInfo_(i > 0 ? st.v[i][COL_XP] : 0)
+    level: levelInfo_(i > 0 ? st.v[i][COL_XP] : 0),
+    wordCoins: wordCoins_(email, prv)
   };
 }
 
@@ -1163,6 +1172,43 @@ function setStorm(sea, level, o) {
  * 獎勵：每輪 XP = WORDS.xp + 每個答啱 WORDS.xpRight；金幣每個答啱 WORDS.coin，每日頭 WORDS.coinRounds 輪先有。
  * ===================================================================== */
 const WORDS = { xp: 10, xpRight: 2, coin: 2, coinRounds: 3, modes: ['match', 'cloze', 'spell', 'pick'] };
+/** Word Scrolls chapters（字表本身喺 app/shell.html 嘅 WORD_SETS）。同海分開：冇海嘅 chapter 都可以有字。
+ *  open = 老師未改之前邊啲級見到：[] = 關住；'sea' = 跟返同名嗰片海開俾邊啲級。老師喺 Teacher → Glossary 改。 */
+const WORD_CH = {
+  'S3-CH6': { level: 'S3', title: '3B Ch6 · Measures of Central Tendency', open: [] },
+  'S4-CH2': { level: 'S4', title: '4A Ch2 · Equations of Straight Lines', open: 'sea' },
+  'S4-CH6': { level: 'S4', title: '4A Ch6 · More about Polynomials', open: [] }
+};
+const WORD_COIN_ROW = 'WORDS';   // Word Scrolls 賺嘅金幣入 Progress 表呢一行（Sea 欄 = WORDS），總金幣照計埋
+function wordOpenMap_() {
+  try { return JSON.parse(PropertiesService.getScriptProperties().getProperty('WORD_OPEN') || '{}') || {}; } catch (e) { return {}; }
+}
+/** Which levels can play this word chapter. */
+function wordLevels_(id, m) {
+  const c = WORD_CH[id]; if (!c) return [];
+  const L = levels_(), set = (m || wordOpenMap_())[id];
+  const list = Array.isArray(set) ? set : c.open === 'sea' ? (SEAS[id] ? seaLevels_(id) : [c.level]) : (c.open || []);
+  return L.filter(function (l) { return list.indexOf(l) >= 0; });
+}
+function wordChapters_(teacher, lv) {
+  const m = wordOpenMap_();
+  return Object.keys(WORD_CH).filter(function (id) { return teacher || (!!lv && wordLevels_(id, m).indexOf(lv) >= 0); })
+    .map(function (id) { return { id: id, title: WORD_CH[id].title, level: WORD_CH[id].level, open: wordLevels_(id, m) }; });
+}
+/** Teacher: open / close one word chapter for one level. Returns the same as getOpenSeas. */
+function setWordOpen(id, level, on) {
+  if (!isTeacher_()) throw new Error('Teachers only.');
+  id = String(id || ''); level = String(level || '');
+  if (!WORD_CH[id]) throw new Error('Unknown chapter: ' + id);
+  if (levels_().indexOf(level) < 0) throw new Error('Unknown level: ' + level);
+  return withLock_(function () {
+    const props = PropertiesService.getScriptProperties(), m = wordOpenMap_();
+    const list = wordLevels_(id, m).filter(function (l) { return l !== level; });
+    if (on) list.push(level);
+    m[id] = list.sort(); props.setProperty('WORD_OPEN', JSON.stringify(m));
+    return getOpenSeas();
+  });
+}
 /** Words rows: [time ms, day, email, sea, word, mode, right 1/0, picked, id] */
 function wordRows_(max) {
   const sh = sh_('Words'), last = sh ? sh.getLastRow() : 0;
@@ -1177,7 +1223,8 @@ function getWords() {
   const email = email_();
   if (!email) throw new Error('Please sign in with your school Google account.');
   ensureSheets_();
-  const out = {}, day = hkDay_(new Date()), ids = {};
+  const out = {}, day = hkDay_(new Date()), ids = {}, teacher = isTeacher_();
+  const st = table_('Students'), si = findRow_(st.v, email), lv = si > 0 ? levelOf_(st.v[si][1]) : '';
   let roundsToday = 0;
   wordRows_().forEach(function (w) {
     if (w[2] !== email) return;
@@ -1185,7 +1232,7 @@ function getWords() {
     x[0]++; x[1] += w[6]; x[3] = x[2] && w[6] ? 1 : 0; x[2] = w[6];
     if (w[1] === day && !ids[w[8]]) { ids[w[8]] = 1; roundsToday++; }
   });
-  return { seas: out, spell: wordSpell_(), coinRoundsLeft: Math.max(0, WORDS.coinRounds - roundsToday), reward: { xp: WORDS.xp, xpRight: WORDS.xpRight, coin: WORDS.coin, coinRounds: WORDS.coinRounds } };
+  return { seas: out, chapters: wordChapters_(teacher, lv), spell: wordSpell_(), coinRoundsLeft: Math.max(0, WORDS.coinRounds - roundsToday), reward: { xp: WORDS.xp, xpRight: WORDS.xpRight, coin: WORDS.coin, coinRounds: WORDS.coinRounds } };
 }
 /** Which words students must spell (Build the word / Spelling), per sea: { seaId: [word, …] }. A sea not listed = every word. */
 function wordSpell_() {
@@ -1194,7 +1241,7 @@ function wordSpell_() {
 /** Teacher: set the spelling words of one sea. words = [word, …] (may be empty = no spelling). Returns the whole map. */
 function setWordSpell(sea, words) {
   if (!isTeacher_()) throw new Error('Teachers only.');
-  sea = String(sea || ''); if (!SEAS[sea]) throw new Error('Unknown sea: ' + sea);
+  sea = String(sea || ''); if (!WORD_CH[sea]) throw new Error('Unknown chapter: ' + sea);
   const list = (Array.isArray(words) ? words : []).map(function (w) { return String(w || '').trim().toLowerCase().slice(0, 40); }).filter(function (w, i, a) { return w && a.indexOf(w) === i; }).slice(0, 200);
   return withLock_(function () {
     const props = PropertiesService.getScriptProperties(), m = wordSpell_();
@@ -1207,13 +1254,14 @@ function saveWords(r) {
   const email = email_();
   if (!email) throw new Error('Please sign in with your school Google account.');
   r = r || {};
-  const sea = String(r.sea || ''), conf = SEAS[sea];
-  if (!conf) throw new Error('Unknown sea: ' + sea);
-  if (!levelOk_(sea, email)) throw new Error('This sea is not for your class.');
+  const sea = String(r.sea || '');
+  if (!WORD_CH[sea]) throw new Error('Unknown chapter: ' + sea);
   ensureSheets_();
   const id = String(r.id || '').slice(0, 40), cache = CacheService.getScriptCache();
   return withLock_(function () {
     const st = table_('Students'), si = findRow_(st.v, email), profile = si > 0 ? profileFrom_(st.v[si]) || {} : {};
+    const lv = levelOf_(profile.cls);
+    if (!isTeacherEmail_(email) && lv && wordLevels_(sea).indexOf(lv) < 0) throw new Error('These words are not open to your class.');
     const day = hkDay_(new Date()), rows = wordRows_(8000);
     if (id && (cache.get('w_' + id) || rows.some(function (w) { return w[8] === id; }))) return { ok: true, repeat: true };
     const items = (Array.isArray(r.items) ? r.items : []).slice(0, 40).map(function (x) {
@@ -1223,7 +1271,7 @@ function saveWords(r) {
     const ids = {}; rows.forEach(function (w) { if (w[2] === email && w[1] === day) ids[w[8]] = 1; });
     const right = items.filter(function (x) { return x[2]; }).length, coinOk = Object.keys(ids).length < WORDS.coinRounds;
     const award = { xp: WORDS.xp + WORDS.xpRight * right, coins: coinOk ? WORDS.coin * right : 0, levelCoins: 0, words: true, coinRoundsLeft: Math.max(0, WORDS.coinRounds - Object.keys(ids).length - 1) };
-    let level = levelInfo_(si > 0 ? st.v[si][COL_XP] : 0), state = null;
+    let level = levelInfo_(si > 0 ? st.v[si][COL_XP] : 0), wordCoins = null;
     if (si > 0) {
       const xp0 = Math.max(0, Number(st.v[si][COL_XP]) || 0), a = levelInfo_(xp0), b = levelInfo_(xp0 + award.xp);
       st.sh.getRange(si + 1, COL_XP + 1).setValue(xp0 + award.xp);
@@ -1231,20 +1279,20 @@ function saveWords(r) {
       level = b;
     }
     if (award.coins + award.levelCoins) {
-      const n = conf.islands.length, pr = table_('Progress'), j = findRow_(pr.v, email, sea), prev = j > 0 ? pr.v[j] : null;
+      const pr = table_('Progress'), j = findRow_(pr.v, email, WORD_COIN_ROW), prev = j > 0 ? pr.v[j] : null;
       let s = null;
-      if (prev) { try { s = cleanState_(JSON.parse(prev[COL_STATE]), n); } catch (e) { s = null; } }
-      if (!s) s = cleanState_({}, n);
+      if (prev) { try { s = cleanState_(JSON.parse(prev[COL_STATE]), 1); } catch (e) { s = null; } }
+      if (!s) s = cleanState_({}, 1);
       s.coins += award.coins + award.levelCoins;
-      const row = progressRow_(email, sea, s, prev ? prev[COL_SA] : '', Date.now());
+      const row = progressRow_(email, WORD_COIN_ROW, s, prev ? prev[COL_SA] : '', Date.now());
       if (j > 0) pr.sh.getRange(j + 1, 1, 1, row.length).setValues([row]); else pr.sh.appendRow(row);
-      state = s;
+      wordCoins = s.coins;
     }
     const now = new Date(), out = items.map(function (x) { return [now, email, profile.cls || '', profile.no || '', profile.name || '', sea, safeCell_(x[0]), x[1], x[2], safeCell_(x[3]), id]; });
     const sh = sh_('Words'); sh.getRange(sh.getLastRow() + 1, 1, out.length, out[0].length).setValues(out);
     if (id) cache.put('w_' + id, '1', 21600);
     clearBoards_(levelOf_(profile.cls));
-    return { ok: true, award: award, level: level, state: state };
+    return { ok: true, award: award, level: level, wordCoins: wordCoins };
   });
 }
 

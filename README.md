@@ -17,7 +17,7 @@ This repository is public. It holds code, question generators and pictures only.
 | `index.html` | The address students open: sign-in screen, then loads the app |
 | `app/app.js` | Sign-in, canvas scaling, loads the Shell and one sea |
 | `app/config.js` | Public settings: back-end URL, Client ID, which seas are on the site |
-| `app/shell.html` | Top bar, Home, Ranks, Shop, Progress, Settings, Teacher page (Unlock + Progress analysis) |
+| `app/shell.html` | Top bar, Home, Ranks, Shop, Progress, Settings, Teacher page (Unlock, Progress analysis, Seas, Glossary) |
 | `app/pics/` | Pictures (logo, Finn, map, avatars, name-plate frames) |
 | `seas/` | One file per sea (`harbour.html` is the blank page used by Home) |
 | `next/` | Test version: new changes go here first (/mathlantis/next/), then are copied to the live site once approved. It has its own home-screen app (`next/manifest.webmanifest`, name "MX Test"); when copying `next/index.html` to the live site, keep the live `manifest.webmanifest` link and the title "Mathlantis" |
