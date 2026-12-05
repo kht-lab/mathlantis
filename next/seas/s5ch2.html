@@ -3411,8 +3411,18 @@ html.calm .kb-gd.hit{animation:none}
       const frame = i => { spr.style.backgroundPosition = (full > 1 ? i / (full - 1) * 100 : 0) + '% 0'; };
       if (calmNow()) frame(n - 1);
       else { let i = 0; frame(0); const step = () => { i++; if (i >= n) return; frame(i); spr.__t = setTimeout(step, a[2]); }; spr.__t = setTimeout(step, a[2]); }
+      if (spr.__loop && hold) { spr.__h = setTimeout(() => finnLoop(spr, spr.__loop, spr.__gap), n * a[2] + 900); return true; }
       if (hold) spr.__h = setTimeout(() => { spr.style.backgroundImage = 'url(' + P['finn-wave'] + ')'; spr.style.backgroundSize = '500% 100%'; spr.style.backgroundPosition = '0 0'; }, n * a[2] + 1400);
       return true;
+    };
+    /* play a reaction again and again (a short rest between) — Home and the boss band */
+    window.finnLoop = function (spr, mood, gap) {
+      if (!spr) return;
+      spr.__loop = mood; spr.__gap = gap || 1500;
+      const a = ANIM[mood] || ANIM.happy;
+      if (!finnPlay(spr, mood)) return;
+      if (calmNow()) return;
+      clearTimeout(spr.__h); spr.__h = setTimeout(() => { if (spr.isConnected && spr.__loop === mood) finnLoop(spr, mood, gap); }, a[1] * a[2] + spr.__gap);
     };
     window.finnSay = function (mood, text, ms) {
       const bs = document.querySelector('#krkBand .fc-spr');           // in a boss fight Finn is already on screen: he reacts there
@@ -3716,7 +3726,7 @@ html.calm .kb-gd.hit{animation:none}
     if (!band) { band = document.createElement('div'); band.id = 'krkBand'; gs.appendChild(band); }
     band.className = 'krk-band' + (GD ? ' guard' : '');
     band.innerHTML = K ? krakenBand(G.qs.length) : guardianBand(G.qs.length); G.hearts = K ? 5 : undefined;
-    if (window.finnPlay) setTimeout(() => finnPlay($('.kb-fs', band), 'wave'), 300);
+    if (window.finnLoop) setTimeout(() => finnLoop($('.kb-fs', band), 'happy', 1200), 300);
     $('#boss').hidden = true; $('#stage').classList.remove('bossStage');
     requestAnimationFrame(() => { if (typeof fitStage === 'function') fitStage(); });
   })(renderBoss);

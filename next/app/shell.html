@@ -1381,6 +1381,23 @@ html.mx-phone .mxu .tp-wo small{display:none}
 html.mx-phone .mxu .a2-t{font-size:14px}
 /* Dec 2026: no Map tab (the map opens from Home) */
 .mxu-tab[data-tab="map"]{display:none !important}
+.mxu .hello .bubble{border-radius:22px;padding:18px 20px 14px;background:linear-gradient(#FFFDF6,#FFF4DC);box-shadow:0 5px 0 var(--ink),inset 0 -4px 0 rgba(201,143,28,.12);overflow:visible}
+.mxu .hello .bubble::before{content:'';position:absolute;left:-17px;bottom:16px;width:22px;height:22px;background:#FFF6E2;border-left:3px solid var(--ink);border-bottom:3px solid var(--ink);transform:skewY(-28deg) rotate(18deg);border-radius:0 0 0 6px}
+.mxu .hello .bubble .hi-tag{position:absolute;left:16px;top:-14px;padding:2px 10px;border:2.5px solid var(--ink);border-radius:999px;background:var(--navy,#14263F);color:#F5B82E;font:900 12px "Nunito",sans-serif;font-style:normal;letter-spacing:1.5px;box-shadow:0 2px 0 var(--ink)}
+.mxu .hello .bubble .hi-n{display:block;font:900 15px "Nunito",sans-serif;color:#2E86AB;letter-spacing:.2px}
+.mxu .hello .bubble .hi-q{display:block;font:900 24px "Nunito",sans-serif;line-height:1.15}
+.mxu .hello .bubble small{margin-top:6px;padding-top:6px;border-top:2px dashed rgba(10,23,38,.15)}
+.mxu .hello .bubble>*{animation:hiIn .35s cubic-bezier(.23,1,.32,1) both}.mxu .hello .bubble .hi-q{animation-delay:.08s}.mxu .hello .bubble small{animation-delay:.16s}
+@keyframes hiIn{from{opacity:0;transform:translateY(6px)}}
+html.mx-phone .mxu .hello .bubble{padding:14px 12px 8px}
+html.mx-phone .mxu .hello .bubble .hi-q{font-size:18px}
+html.mx-phone .mxu .hello .bubble .hi-n{font-size:13px}
+html.mx-phone .mxu .hello .bubble::before{left:-14px;bottom:10px;width:16px;height:16px}
+html.calm .mxu .hello .bubble>*{animation:none}
+.mx-port .mxu .hello,html.mx-phone .mxu .hello{height:auto !important;min-height:100px;align-items:flex-end;padding-top:16px}
+.mx-port .mxu .hello .bubble{margin-bottom:12px}
+html.mx-phone .mxu .hello .bubble{margin-bottom:10px}
+html.mx-phone .mxu .hello .bubble small{margin-top:4px;padding-top:4px}
 /* ===================== WORD REEF (Dec 2026) ===================== */
 .mxu .wordsbtn{display:flex;align-items:center;justify-content:center;gap:10px;height:56px;font-size:18px}
 .mxu .wordsbtn small{font:800 14px Nunito,sans-serif;color:#4A5A70}
@@ -1993,8 +2010,18 @@ window.MXS = (() => {
       const frame = i => { spr.style.backgroundPosition = (full > 1 ? i / (full - 1) * 100 : 0) + '% 0'; };
       if (calmNow()) frame(n - 1);
       else { let i = 0; frame(0); const step = () => { i++; if (i >= n) return; frame(i); spr.__t = setTimeout(step, a[2]); }; spr.__t = setTimeout(step, a[2]); }
+      if (spr.__loop && hold) { spr.__h = setTimeout(() => finnLoop(spr, spr.__loop, spr.__gap), n * a[2] + 900); return true; }
       if (hold) spr.__h = setTimeout(() => { spr.style.backgroundImage = 'url(' + P['finn-wave'] + ')'; spr.style.backgroundSize = '500% 100%'; spr.style.backgroundPosition = '0 0'; }, n * a[2] + 1400);
       return true;
+    };
+    /* play a reaction again and again (a short rest between) — Home and the boss band */
+    window.finnLoop = function (spr, mood, gap) {
+      if (!spr) return;
+      spr.__loop = mood; spr.__gap = gap || 1500;
+      const a = ANIM[mood] || ANIM.happy;
+      if (!finnPlay(spr, mood)) return;
+      if (calmNow()) return;
+      clearTimeout(spr.__h); spr.__h = setTimeout(() => { if (spr.isConnected && spr.__loop === mood) finnLoop(spr, mood, gap); }, a[1] * a[2] + spr.__gap);
     };
     window.finnSay = function (mood, text, ms) {
       const bs = document.querySelector('#krkBand .fc-spr');           // in a boss fight Finn is already on screen: he reacts there
@@ -2600,8 +2627,8 @@ window.MXS = (() => {
     };
     const card = L.length ? '<div class="ctrack">' + L.map((_, k) => cardOf(k)).join('') + '</div>' : '<div class="empty">No seas yet.</div>';
     const nm = pr.name ? String(pr.name).trim().split(/\s+/).slice(-2).join(' ') : '';
-    const hello = k => { const y = L[k], n = y ? nextIsland(y) : 0; return (nm ? 'Hi, ' + esc(nm) + '! ' : '') + 'Ready to sail?' + (y ? '<small>' + (chap(k).book ? chap(k).book + ' Ch ' + chap(k).ch + ' · ' : '') + '<span class="hl">Island ' + (n + 1) + '</span> is waiting for you.</small>' : ''); };
-    setTimeout(() => { const hf = document.getElementById('mxHomeFinn'); if (!hf || !window.finnPlay) return; if (!window.__fcHi) { window.__fcHi = 1; finnPlay(hf, 'wave'); } hf.onclick = () => finnPlay(hf, 'happy', true); }, 400);
+    const hello = k => { const y = L[k], n = y ? nextIsland(y) : 0; return '<i class="hi-tag">FINN</i>' + (nm ? '<b class="hi-n">Hi, ' + esc(nm) + '!</b> ' : '') + '<span class="hi-q">Ready to sail?</span>' + (y ? '<small>' + (chap(k).book ? chap(k).book + ' Ch ' + chap(k).ch + ' · ' : '') + '<span class="hl">Island ' + (n + 1) + '</span> is waiting for you.</small>' : ''); };
+    setTimeout(() => { const hf = document.getElementById('mxHomeFinn'); if (!hf || !window.finnPlay) return; finnLoop(hf, 'wave', 1600); hf.onclick = () => finnPlay(hf, 'happy', true); }, 400);
     const dailyCard = () => {
       const d = homeDaily, k = d && d.sea ? L.findIndex(y => y.id === d.sea) : -1;
       let body;
