@@ -1431,7 +1431,28 @@ html.mx-phone .mxu .hello .bubble small{margin-top:4px;padding-top:4px}
 .wr-rew{margin:0;text-align:center;font:700 15px Nunito,sans-serif;color:#4A5A70;display:flex;align-items:center;justify-content:center;gap:4px;flex-wrap:wrap}
 .wr-rew svg{width:18px;height:18px}
 /* glossary */
-.wr-gl{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px}
+.wr-gl{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px}
+/* My scrolls (Dec 2026): every tile is the same size — picture, word, status; tap for the rest */
+.mxu .wr-tile{height:auto !important;min-height:0;width:100% !important;max-width:none !important;min-width:0;box-sizing:border-box;display:flex;flex-direction:column;align-items:stretch;gap:8px;padding:10px;border:3px solid var(--ink);border-radius:16px;background:#FFF8E7;box-shadow:0 5px 0 var(--ink);color:var(--ink);text-align:center;cursor:pointer}
+.mxu .wr-tile:active{transform:translateY(3px);box-shadow:0 2px 0 var(--ink)}
+.mxu .wr-tile .wr-tp{flex:none;width:100%;box-sizing:border-box;aspect-ratio:4/3;display:grid;place-items:center;background:#fff;border:2px solid var(--ink);border-radius:12px;overflow:hidden}
+.mxu .wr-tile .wr-tp .wpic{width:100%;height:100%}
+.mxu .wr-tile b{flex:none;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;height:2.5em;line-height:1.25em;font:900 17px/1.25 Nunito,sans-serif;word-break:break-word}
+.mxu .wr-tile .wr-ts{flex:none;height:26px}
+.mxu .wr-tile.fix{border-color:#C25A48;box-shadow:0 5px 0 #C25A48}
+.mxu .wr-tile.got{background:#FFF1C9;border-color:#8A6420;box-shadow:0 5px 0 #8A6420}
+.wr-pill{display:inline-flex;align-items:center;justify-content:center;gap:5px;height:26px;padding:0 10px;border-radius:13px;border:2px solid var(--ink);font:900 13px Nunito,sans-serif;white-space:nowrap}
+.wr-pill.new{background:#DCEEF6;color:#1D5D78}
+.wr-pill.fix{background:#FBDCD4;color:#8E3322}
+.wr-pill.got{background:#D5F1E6;color:#145C43}
+.wr-pill.wrn{background:#fff;color:#8E2238;border-style:dashed}
+.wr-pop{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
+.wr-pop .wr-pp{width:min(260px,70vw);background:#fff;border:3px solid var(--ink);border-radius:14px;padding:4px}
+.wr-pop .wr-gw{justify-content:center}
+.wr-pop .wr-gw b{font:900 26px Nunito,sans-serif}
+.wr-pop .wr-zh{font-size:22px}
+.wr-pop .wr-ex{font-size:16px}
+.wr-pop .wr-st{justify-content:center}
 .mxu .wr-gc{position:relative;display:flex;gap:12px;padding:12px;align-items:flex-start}
 .mxu .wr-gc.new{background:#FFF4DC;border-left:8px solid #2E86AB}
 .mxu .wr-gc.fix{border-color:#E98270;box-shadow:0 5px 0 #C25A48}
@@ -1543,7 +1564,8 @@ html.mx-phone .mxu .wr-band .wr-seg button{flex:1;min-height:var(--tap);font-siz
 html.mx-phone .wr-game{padding:10px var(--pad) 18px;gap:10px}
 html.mx-phone .wr-head{font-size:19px}
 html.mx-phone .wr-modes{grid-template-columns:repeat(2,minmax(0,1fr))}
-html.mx-phone .wr-gl{grid-template-columns:minmax(0,1fr)}
+html.mx-phone .wr-gl{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+html.mx-phone .mxu .wr-tile b{font-size:15px}
 html.mx-phone .wr-gpic{width:80px}
 html.mx-phone .wr-sent{font-size:19px}
 html.mx-phone .wr-qpic{width:110px}
@@ -1595,7 +1617,7 @@ html.mx-phone .mxu .scrollbtn .sc-seal{width:30px;height:30px;font-size:13px}
 .mxu .wc-t span{font:800 13px Nunito,sans-serif;color:#4A5A70}
 .mxu .wc-b .btn{flex:none}
 .mxu .wc-f{display:flex;gap:6px;flex-wrap:wrap}
-.mxu .wc-f span{display:inline-flex;align-items:center;gap:3px;padding:2px 8px 2px 3px;border-radius:10px;border:2px solid var(--ink);font:900 13px Nunito,sans-serif}
+.mxu .wc-f span{display:inline-flex;align-items:center;gap:3px;padding:2px 8px;border-radius:10px;border:2px solid var(--ink);font:900 13px Nunito,sans-serif}
 .mxu .wc-f .seal{width:18px;height:18px}
 .mxu .wc-f .new{background:#DCEEF6}.mxu .wc-f .fix{background:#FBDCD4}.mxu .wc-f .got{background:#FFF1C9}
 .mxu .dw .dly .dch .dnm{min-width:0;white-space:normal;line-height:1.15}
@@ -3637,8 +3659,8 @@ window.MXS = (() => {
     [24, 176].map(x => '<rect x="' + (x - 10) + '" y="14" width="20" height="124" rx="10" fill="#9A6A3A" stroke="' + SC_O + '" stroke-width="4"/><rect x="' + (x - 14) + '" y="6" width="28" height="12" rx="5" fill="#F5B82E" stroke="' + SC_O + '" stroke-width="3.5"/><rect x="' + (x - 14) + '" y="134" width="28" height="12" rx="5" fill="#F5B82E" stroke="' + SC_O + '" stroke-width="3.5"/>').join('') +
     (inner || '<circle cx="140" cy="108" r="20" fill="#B23A52" stroke="' + SC_O + '" stroke-width="4"/><text x="140" y="115" font-family="Noto Serif,serif" font-weight="700" font-size="17" fill="#FFF4DC" text-anchor="middle">Aa</text>') + '</svg>';
   const SEAL = {
-    got: '<svg class="seal" viewBox="0 0 40 40" aria-hidden="true"><path d="M20,3 l4,4 5,-1 2,5 5,2 -1,5 4,4 -4,4 1,5 -5,2 -2,5 -5,-1 -4,4 -4,-4 -5,1 -2,-5 -5,-2 1,-5 -4,-4 4,-4 -1,-5 5,-2 2,-5 5,1z" fill="#F5B82E" stroke="' + SC_O + '" stroke-width="2.6" stroke-linejoin="round"/><path d="M13,20 l5,5 9,-10" stroke="#1E7A5A" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>',
-    fix: '<svg class="seal" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="15" fill="#B23A52" stroke="' + SC_O + '" stroke-width="2.6"/><path d="M18,5 l3,9 -5,6 6,6 -3,9" stroke="' + SC_O + '" stroke-width="2.6" fill="none" stroke-linejoin="round"/></svg>',
+    got: '<svg class="seal" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="16" fill="#2FAE7E" stroke="' + SC_O + '" stroke-width="2.6"/><path d="M12,20.5 l5.5,5.5 10.5,-11" stroke="#fff" stroke-width="4.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    fix: '<svg class="seal" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="16" fill="#E98270" stroke="' + SC_O + '" stroke-width="2.6"/><path d="M20,11 v11" stroke="#fff" stroke-width="4.4" stroke-linecap="round"/><circle cx="20" cy="28.5" r="2.6" fill="#fff"/></svg>',
     new: '<svg class="seal" viewBox="0 0 40 40" aria-hidden="true"><rect x="6" y="12" width="28" height="16" rx="8" fill="#F3E2B8" stroke="' + SC_O + '" stroke-width="2.6"/><rect x="17" y="10" width="6" height="20" fill="#2E86AB" stroke="' + SC_O + '" stroke-width="2.2"/></svg>'
   };
   const WR = { sea: '', view: 'play', filter: 'all', data: null, asked: false, g: null };
@@ -3678,9 +3700,9 @@ window.MXS = (() => {
     if (!wordSeas().length) return '';
     let n = 0; const c = { new: 0, fix: 0, got: 0 };
     wordSeas().forEach(x => (WORD_SETS[x.id] || []).forEach(o => { n++; c[wState(x.id, o.w)]++; }));
-    return '<div class="card wcard"><div class="dh">' + SEAL.got + '<h2 class="cz">WORD SCROLLS</h2></div>' +
+    return '<div class="card wcard"><div class="dh"><h2 class="cz">WORD SCROLLS</h2></div>' +
       '<div class="wc-b">' + SCROLL_ART() + '<div class="wc-t"><b>' + c.got + '<small>/' + n + '</small></b><span>got it</span></div><button class="btn wgo" id="mxWordsBtn">Open</button></div>' +
-      '<div class="dfoot wc-f"><span class="new">' + SEAL.new + c.new + '</span><span class="fix">' + SEAL.fix + c.fix + '</span><span class="got">' + SEAL.got + c.got + '</span></div></div>';
+      '<div class="dfoot wc-f">' + wPills(c) + '</div></div>';
   }
   document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('#mxWordsBtn'); if (b) openWords(null); });
   function wordsGot() { wLoad(); let g = 0, n = 0; wordSeas().forEach(x => (WORD_SETS[x.id] || []).forEach(o => { n++; if (wState(x.id, o.w) === 'got') g++; })); return g + ' / ' + n + ' words'; }
@@ -3713,18 +3735,15 @@ window.MXS = (() => {
     let body;
     if (WR.view === 'play') body =
       '<div class="card wr-play"><div class="wr-ph">' + SCROLL_ART() + '<div class="wr-pt"><h2>WORD SCROLLS</h2><p class="wr-pn">' + (m ? esc(m[1] + ' Ch ' + m[2]) + ' · ' : '') + set.length + ' words</p>' +
-        '<div class="wr-cnt"><span class="new">' + SEAL.new + cnt.new + ' New</span><span class="fix">' + SEAL.fix + cnt.fix + ' To fix</span><span class="got">' + SEAL.got + cnt.got + ' Got it</span></div></div></div>' +
+        '<div class="wr-cnt">' + wPills(cnt) + '</div></div></div>' +
         '<div class="wr-modes"><span>' + wModeIc('match') + 'Match</span><span>' + wModeIc('cloze') + 'Fill the gap</span><span>' + wModeIc('spell') + 'Build the word</span><span>' + wModeIc('pick') + 'Spelling</span></div>' +
         '<button class="btn play wr-go" id="wrGo">PLAY ›<i class="shine" aria-hidden="true"></i></button>' +
         '<p class="wr-rew">8 tasks · +XP' + (left > 0 ? ' · ' + COIN + ' coins: ' + left + ' more round' + (left > 1 ? 's' : '') + ' today' : ' · coins again tomorrow') + '</p></div>';
     else {
       const f = WR.filter, list = set.filter(o => f === 'all' || wState(sea, o.w) === f);
       body = '<div class="wr-filt">' + [['all', 'All ' + set.length], ['fix', 'To fix ' + cnt.fix], ['got', 'Got it ' + cnt.got], ['new', 'New ' + cnt.new]].map(([k, l]) => '<button class="wr-f' + (f === k ? ' on' : '') + '" data-f="' + k + '">' + l + '</button>').join('') + '</div>' +
-        (list.length ? '<div class="wr-gl">' + list.map(o => {
-          const s = wStat(sea, o.w), st = wState(sea, o.w), wrong = s[0] - s[1];
-          return '<div class="card wr-gc ' + st + '"><span class="wr-gseal">' + SEAL[st] + '</span><div class="wr-gpic">' + o.pic + '</div><div class="wr-gt"><div class="wr-gw"><b>' + esc(o.w) + '</b>' + (canSay() ? '<button class="wr-say" data-say="' + esc(o.w) + '" aria-label="Say it">' + SPK + '</button>' : '') + '</div>' +
-            '<div class="wr-zh">' + esc(o.zh) + '</div><p class="wr-ex">' + o.ex + '</p>' +
-            '<div class="wr-st">' + (st === 'got' ? '<span class="got">✓ Got it</span>' : st === 'fix' ? '<span class="fix">To fix</span>' : '<span class="new">New</span>') + (wrong > 0 ? '<span class="wrn">wrong ' + wrong + '×</span>' : '') + '</div></div></div>';
+        (list.length ? '<div class="wr-gl">' + list.map(o => { const st = wState(sea, o.w);
+          return '<button class="wr-tile ' + st + '" data-w="' + esc(o.w) + '"><span class="wr-tp">' + o.pic + '</span><b>' + esc(o.w) + '</b><span class="wr-ts">' + wPill(st) + '</span></button>';
         }).join('') + '</div>' : '<div class="empty">' + (f === 'fix' ? 'Nothing to fix. Great!' : 'No words here yet.') + '</div>');
     }
     R.innerHTML = '<div class="band wr-band"><button class="icon tp-back" id="wrBack" aria-label="Back">' + ARROW('l') + '</button><h1 class="cz">WORD SCROLLS</h1>' +
@@ -3735,7 +3754,20 @@ window.MXS = (() => {
     $$('.wr-sea', R).forEach(b => b.addEventListener('click', () => { WR.sea = b.dataset.sea; renderWords(); }));
     $$('.wr-f', R).forEach(b => b.addEventListener('click', () => { WR.filter = b.dataset.f; renderWords(); }));
     $$('.wr-say', R).forEach(b => b.addEventListener('click', () => say(b.dataset.say)));
+    $$('.wr-tile', R).forEach(b => b.addEventListener('click', () => wCardPop(sea, b.dataset.w)));
     const go = $('#wrGo', R); if (go) go.addEventListener('click', wStart);
+  }
+  /* New / To fix / Got it as words (no icons): c = counts, or one state */
+  const WPL = { new: 'New', fix: 'To fix', got: 'Got it' };
+  const wPill = (st, n) => '<span class="wr-pill ' + st + '">' + WPL[st] + (n == null ? '' : ' ' + n) + '</span>';
+  const wPills = c => ['new', 'fix', 'got'].map(k => '<span class="' + k + '">' + WPL[k] + ' ' + c[k] + '</span>').join('');
+  /* tap a tile: the whole card */
+  function wCardPop(sea, w) {
+    const o = (WORD_SETS[sea] || []).find(x => x.w === w); if (!o) return;
+    const s = wStat(sea, w), st = wState(sea, w), wrong = s[0] - s[1];
+    pop({ title: 'My scroll', body: '<div class="wr-pop"><div class="wr-pp">' + o.pic + '</div><div class="wr-gw"><b>' + esc(o.w) + '</b>' + (canSay() ? '<button class="wr-say" data-say="' + esc(o.w) + '" aria-label="Say it">' + SPK + '</button>' : '') + '</div>' +
+      '<div class="wr-zh">' + esc(o.zh) + '</div><p class="wr-ex">' + o.ex + '</p><div class="wr-st">' + wPill(st) + (wrong > 0 ? '<span class="wr-pill wrn">Wrong ' + wrong + '×</span>' : '') + '</div></div>' },
+      sh => { $$('.wr-say', sh).forEach(b => b.addEventListener('click', () => say(b.dataset.say))); });
   }
   function wModeIc(m) {
     const p = { match: '<path d="M4 7h6M14 17h6M10 7l4 10" stroke="#0A1726" stroke-width="2.4" stroke-linecap="round" fill="none"/>', cloze: '<path d="M3 15h5M16 15h5" stroke="#0A1726" stroke-width="2.4" stroke-linecap="round"/><rect x="9" y="11" width="6" height="7" rx="1.5" fill="#F4B63F" stroke="#0A1726" stroke-width="2"/>',
