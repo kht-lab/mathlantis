@@ -1038,6 +1038,11 @@ html.calm .kb-gd.hit{animation:none}
 .krk-band.guard .kb-finn{bottom:16%}
 .krk-band.guard .kb-gd{bottom:18%;height:80%}
 .krk-band.guard.down .kb-gd{transform:translateX(-50%) rotate(-8deg) translateY(20%);opacity:.25;filter:grayscale(1)}
+/* Finn in the corner: no feedback Finn by the tip, no big Finn on round-end cards (rays + a star instead) */
+#fbFinn{display:none !important}
+.rstage .rf{display:none !important}
+.rstage::after{content:'★';position:absolute;left:50%;top:50%;transform:translate(-50%,-55%);font-size:110px;line-height:1;color:#F5B82E;-webkit-text-stroke:5px #0A1726;text-shadow:0 6px 0 #0A1726;z-index:2}
+.rstage:empty::after{content:none}
 </style>
 </head>
 <body class="tabs">
@@ -3468,7 +3473,50 @@ html.calm .kb-gd.hit{animation:none}
       }
     });
   }
-  /*STORM-BEGIN*/
+  /*STORM-BEGIN*/  /* ===== Finn in the corner (Dec 2026): he pops up bottom-right, plays one reaction and says a few words, then goes down.
+     finnSay(mood, text) — mood: wave · happy · combo · oops · think · cheer. Pictures: pics keys finn-<mood> (one strip of frames). ===== */
+  (function () {
+    if (window.finnSay) return;
+    const ANIM = { wave: ['wave', 5, 150], happy: ['happy', 6, 110], combo: ['combo', 6, 120], oops: ['oops', 5, 170], think: ['oops', 2, 260], cheer: ['combo', 6, 130] };
+    let el = null, tA = 0, tH = 0, tF = 0;
+    const calmNow = () => document.documentElement.classList.contains('calm') || matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function build() {
+      el = document.createElement('div'); el.className = 'finnc'; el.setAttribute('aria-live', 'polite');
+      el.innerHTML = '<div class="fc-say"><span></span></div><div class="fc-spr"></div>';
+      document.body.appendChild(el);
+      const st = document.createElement('style');
+      st.textContent = '.finnc{position:fixed;right:10px;bottom:var(--fc-b,10px);z-index:9000;display:flex;align-items:flex-end;gap:4px;pointer-events:none;transform:translateY(120%);opacity:0;transition:transform .32s cubic-bezier(.23,1,.32,1),opacity .2s}' +
+        '.finnc.on{transform:none;opacity:1}' +
+        '.finnc .fc-spr{width:var(--fc,140px);height:var(--fc,140px);background-repeat:no-repeat;filter:drop-shadow(0 4px 0 rgba(6,17,28,.35))}' +
+        '.finnc .fc-say{margin-bottom:calc(var(--fc,140px) * .55);max-width:220px;padding:8px 14px;border:3px solid #0A1726;border-radius:16px 16px 4px 16px;background:#FFF8E7;box-shadow:0 4px 0 #0A1726;font:800 18px/1.2 Nunito,Fredoka,sans-serif;color:#0A1726;transform:scale(.85);opacity:0;transform-origin:100% 100%;transition:transform .2s .12s,opacity .2s .12s}' +
+        '.finnc.on .fc-say.has{transform:none;opacity:1}.finnc .fc-say:not(.has){visibility:hidden}' +
+        'html.mx-phone .finnc{--fc:92px}html.mx-phone .finnc .fc-say{font-size:15px;max-width:170px;padding:6px 10px}' +
+        'html.calm .finnc,html.calm .finnc .fc-say{transition:opacity .2s}';
+      document.head.appendChild(st);
+    }
+    function place() {                                       // sit above a bottom tab bar when there is one
+      const tb = document.getElementById('mxTabbar'), r = tb && tb.offsetParent ? tb.getBoundingClientRect() : null;
+      el.style.setProperty('--fc-b', (r && r.top > innerHeight / 2 ? Math.round(innerHeight - r.top + 6) : 10) + 'px');
+    }
+    window.finnSay = function (mood, text, ms) {
+      const P = window.MX_PICS || {}, a = ANIM[mood] || ANIM.happy, src = P['finn-' + a[0]];
+      if (!src) return;
+      if (!el) build();
+      place();
+      const spr = el.querySelector('.fc-spr'), say = el.querySelector('.fc-say'), n = a[1], full = a[0] === 'oops' ? 5 : a[0] === 'wave' ? 5 : 6;
+      spr.style.backgroundImage = 'url(' + src + ')';
+      spr.style.backgroundSize = (full * 100) + '% 100%';
+      say.querySelector('span').textContent = text || ''; say.classList.toggle('has', !!text);
+      clearTimeout(tA); clearTimeout(tH); clearTimeout(tF);
+      const frame = i => { spr.style.backgroundPosition = (full > 1 ? i / (full - 1) * 100 : 0) + '% 0'; };
+      el.classList.remove('on'); void el.offsetWidth; el.classList.add('on');
+      if (calmNow()) frame(n - 1);
+      else { let i = 0; frame(0); const step = () => { i++; if (i >= n) return; frame(i); tA = setTimeout(step, a[2]); }; tA = setTimeout(step, a[2]); }
+      tH = setTimeout(() => el.classList.remove('on'), ms || 2400);
+    };
+    window.finnHide = () => { if (el) { clearTimeout(tH); el.classList.remove('on'); } };
+  })();
+
   /* ===== Class Storm (Dec 2026): a whole-level Boss. Opens when the class has made enough mistakes in this sea;
      asks the concepts most students have not fixed yet, as whole questions (no steps) and "which line is wrong?" ===== */
   let STORMI = null, stormAt = 0;
@@ -3877,6 +3925,26 @@ html.calm .kb-gd.hit{animation:none}
     if (G.hp === 1) band.classList.add('bare');
     if (!G.hp) { band.classList.remove('bare'); setTimeout(() => { band.classList.add('down'); SFX.star(); confetti(); }, 350); }
   })(hitBoss);
+
+  /* ===== Finn in the corner (Dec 2026) replaces the feedback Finn on the question screen and the big Finn on round-end cards ===== */
+  const FC_R = ['Nice!', 'Great!', 'Yes!', 'You got it!', 'Well done!'], FC_W = ['Look again!', 'Almost!', 'Try the tip!', 'No worries!'];
+  const fcPick = a => a[Math.floor(Math.random() * a.length)];
+  setGator = (orig => function (cls) {
+    orig.apply(this, arguments);
+    if (!window.finnSay) return;
+    cls = cls || '';
+    if (/\blook\b/.test(cls)) return;
+    if (/\bno\b/.test(cls)) finnSay('oops', fcPick(FC_W), 2200);
+    else if (!cls.trim()) finnSay('happy', fcPick(FC_R), 1500);
+  })(setGator);
+  comboFx = (orig => function () {
+    orig.apply(this, arguments);
+    if (window.finnSay) finnSay('combo', G.combo + ' in a row!', 2200);
+  })(comboFx);
+  roundEndFx = (orig => function (sh, stars) {
+    orig.apply(this, arguments);
+    if (window.finnSay) setTimeout(() => finnSay('cheer', stars >= 3 ? 'Amazing!' : stars === 2 ? 'Well done!' : 'Good try!', 3200), 500);
+  })(roundEndFx);
   /*STORM-END*/
   boot();
   

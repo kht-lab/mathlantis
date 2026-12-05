@@ -1935,6 +1935,49 @@ window.MXS = (() => {
     (last || fxNoop()).onfinish = () => { el.textContent = sb; };
   }
   const fx = { A: fxA, EZ, calm: fxCalm, spring: fxSpring, tween: fxTween, at: fxAt, burst: fxBurst, ring: fxRing, fly: fxFly, count: fxCount, roll: fxRoll };
+  /* ===== Finn in the corner (Dec 2026): he pops up bottom-right, plays one reaction and says a few words, then goes down.
+     finnSay(mood, text) — mood: wave · happy · combo · oops · think · cheer. Pictures: pics keys finn-<mood> (one strip of frames). ===== */
+  (function () {
+    if (window.finnSay) return;
+    const ANIM = { wave: ['wave', 5, 150], happy: ['happy', 6, 110], combo: ['combo', 6, 120], oops: ['oops', 5, 170], think: ['oops', 2, 260], cheer: ['combo', 6, 130] };
+    let el = null, tA = 0, tH = 0, tF = 0;
+    const calmNow = () => document.documentElement.classList.contains('calm') || matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function build() {
+      el = document.createElement('div'); el.className = 'finnc'; el.setAttribute('aria-live', 'polite');
+      el.innerHTML = '<div class="fc-say"><span></span></div><div class="fc-spr"></div>';
+      document.body.appendChild(el);
+      const st = document.createElement('style');
+      st.textContent = '.finnc{position:fixed;right:10px;bottom:var(--fc-b,10px);z-index:9000;display:flex;align-items:flex-end;gap:4px;pointer-events:none;transform:translateY(120%);opacity:0;transition:transform .32s cubic-bezier(.23,1,.32,1),opacity .2s}' +
+        '.finnc.on{transform:none;opacity:1}' +
+        '.finnc .fc-spr{width:var(--fc,140px);height:var(--fc,140px);background-repeat:no-repeat;filter:drop-shadow(0 4px 0 rgba(6,17,28,.35))}' +
+        '.finnc .fc-say{margin-bottom:calc(var(--fc,140px) * .55);max-width:220px;padding:8px 14px;border:3px solid #0A1726;border-radius:16px 16px 4px 16px;background:#FFF8E7;box-shadow:0 4px 0 #0A1726;font:800 18px/1.2 Nunito,Fredoka,sans-serif;color:#0A1726;transform:scale(.85);opacity:0;transform-origin:100% 100%;transition:transform .2s .12s,opacity .2s .12s}' +
+        '.finnc.on .fc-say.has{transform:none;opacity:1}.finnc .fc-say:not(.has){visibility:hidden}' +
+        'html.mx-phone .finnc{--fc:92px}html.mx-phone .finnc .fc-say{font-size:15px;max-width:170px;padding:6px 10px}' +
+        'html.calm .finnc,html.calm .finnc .fc-say{transition:opacity .2s}';
+      document.head.appendChild(st);
+    }
+    function place() {                                       // sit above a bottom tab bar when there is one
+      const tb = document.getElementById('mxTabbar'), r = tb && tb.offsetParent ? tb.getBoundingClientRect() : null;
+      el.style.setProperty('--fc-b', (r && r.top > innerHeight / 2 ? Math.round(innerHeight - r.top + 6) : 10) + 'px');
+    }
+    window.finnSay = function (mood, text, ms) {
+      const P = window.MX_PICS || {}, a = ANIM[mood] || ANIM.happy, src = P['finn-' + a[0]];
+      if (!src) return;
+      if (!el) build();
+      place();
+      const spr = el.querySelector('.fc-spr'), say = el.querySelector('.fc-say'), n = a[1], full = a[0] === 'oops' ? 5 : a[0] === 'wave' ? 5 : 6;
+      spr.style.backgroundImage = 'url(' + src + ')';
+      spr.style.backgroundSize = (full * 100) + '% 100%';
+      say.querySelector('span').textContent = text || ''; say.classList.toggle('has', !!text);
+      clearTimeout(tA); clearTimeout(tH); clearTimeout(tF);
+      const frame = i => { spr.style.backgroundPosition = (full > 1 ? i / (full - 1) * 100 : 0) + '% 0'; };
+      el.classList.remove('on'); void el.offsetWidth; el.classList.add('on');
+      if (calmNow()) frame(n - 1);
+      else { let i = 0; frame(0); const step = () => { i++; if (i >= n) return; frame(i); tA = setTimeout(step, a[2]); }; tA = setTimeout(step, a[2]); }
+      tH = setTimeout(() => el.classList.remove('on'), ms || 2400);
+    };
+    window.finnHide = () => { if (el) { clearTimeout(tH); el.classList.remove('on'); } };
+  })();
   /* ===================== 2.0 UI: popups, toasts ===================== */
   const XSVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="#F6EBD0" stroke-width="3.4" stroke-linecap="round"/></svg>';
   const CHEV = '<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="#4A5563" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -1965,7 +2008,7 @@ window.MXS = (() => {
   /* one popup system: navy title, Finn, cream content, cream secondary (left), gold primary (right) */
   function pop(o, onMount) {
     const root = $('#mxModal');
-    const finn = o.finn ? '<span class="finn">' + gator({ calm: '', happy: 'happy', worried: 'no', wave: 'wave' }[o.finn] || '') + '</span>' : '';
+    const finn = false ? '<span class="finn">' + gator({ calm: '', happy: 'happy', worried: 'no', wave: 'wave' }[o.finn] || '') + '</span>' : '';
     const mark = o.mark ? '<span class="mk ' + o.mark + '" aria-hidden="true">' + ({ ok: '✓', bad: '!', info: 'i' }[o.mark]) + '</span>' : '';
     const acts = (o.acts || []).map(a => '<button class="btn' + (a.cls ? ' ' + a.cls : '') + '" data-a="' + a.id + '">' + a.t + '</button>').join('');
     root.innerHTML = '<div class="mxu-pop mxu" role="dialog" aria-modal="true"><div class="modal"><div class="mhead' + (finn ? '' : ' nofinn') + '">' + finn + '<h2>' + o.title + '</h2>' + mark +
@@ -2171,13 +2214,14 @@ window.MXS = (() => {
   function levelUp(L, coins) {
     const el = document.createElement('div');
     el.className = 'mxu-lvup'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', 'Level up');
-    el.innerHTML = '<i class="pil"></i><div class="in">' + gator('happy') + '<h2>Level up!</h2>' +
+    el.innerHTML = '<i class="pil"></i><div class="in"><h2>Level up!</h2>' +
       '<div class="n"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="none" stroke="#0A1726" stroke-width="9"/><circle class="rf" cx="50" cy="50" r="46" fill="none" stroke="#F4B63F" stroke-width="7" stroke-linecap="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"/></svg><b>' + Math.max(1, L.level - 1) + '</b></div>' +
       (coins ? '<div class="c">' + COIN + '+' + coins + ' coins</div>' : '') + '<div class="k">Tap to continue</div></div>';
     $$('.in>*', el).forEach((n, i) => { n.style.animationDelay = (i * 0.12).toFixed(2) + 's'; });
     let ready = false; setTimeout(() => { ready = true; }, fxCalm() ? 0 : 900);
     el.addEventListener('click', () => { if (!ready) return; fxA(el, [{ opacity: 1 }, { opacity: 0 }], { d: 220, f: 'forwards' }).onfinish = () => el.remove(); });
     document.body.appendChild(el);
+    if (window.finnSay) setTimeout(() => finnSay('cheer', 'Level up!', 3200), 300);
     try { if (OPTS.onLevelUp) OPTS.onLevelUp(L); } catch (e) { }
     const n = $('.n', el), num = $('.n b', el), rf = $('.rf', el), c = $('.c', el);
     if (fxCalm()) { rf.style.strokeDashoffset = 0; num.textContent = L.level; return; }
@@ -2524,6 +2568,7 @@ window.MXS = (() => {
     const card = L.length ? '<div class="ctrack">' + L.map((_, k) => cardOf(k)).join('') + '</div>' : '<div class="empty">No seas yet.</div>';
     const nm = pr.name ? String(pr.name).trim().split(/\s+/).slice(-2).join(' ') : '';
     const hello = k => { const y = L[k], n = y ? nextIsland(y) : 0; return (nm ? 'Hi, ' + esc(nm) + '! ' : '') + 'Ready to sail?' + (y ? '<small>' + (chap(k).book ? chap(k).book + ' Ch ' + chap(k).ch + ' · ' : '') + '<span class="hl">Island ' + (n + 1) + '</span> is waiting for you.</small>' : ''); };
+    if (!window.__fcHi && nm && window.finnSay) { window.__fcHi = 1; setTimeout(() => finnSay('wave', 'Hi ' + nm + '!', 2600), 600); }
     const dailyCard = () => {
       const d = homeDaily, k = d && d.sea ? L.findIndex(y => y.id === d.sea) : -1;
       let body;
@@ -2541,7 +2586,7 @@ window.MXS = (() => {
       [12, 28, 55, 70, 91].map((x, i) => '<i class="du" style="left:' + x + '%;top:' + (15 + (i * 17) % 60) + '%;animation-delay:' + (i * .7).toFixed(1) + 's"></i>').join('') + '</div>';
     $('#mxHome').innerHTML = amb + '<main class="page home">' +
       '<section style="display:flex;flex-direction:column;gap:10px;min-width:0">' +
-        '<div class="hello">' + gator('look') + '<div class="bubble">' + hello(homeIdx) + '</div></div>' +
+        '<div class="hello nofinn"><div class="bubble">' + hello(homeIdx) + '</div></div>' +
         '<h2 class="h-sec">Continue your voyage</h2>' +
         '<div class="carousel" id="mxCar">' + card + (L.length > 1 ? '<button class="icon l" data-d="-1" aria-label="Previous sea">' + ARROW('l') + '</button><button class="icon r" data-d="1" aria-label="Next sea">' + ARROW('r') + '</button>' : '') + '</div>' +
         (x ? '<button class="btn play" id="mxPlay">PLAY ›<i class="shine" aria-hidden="true"></i></button>' : '') +
