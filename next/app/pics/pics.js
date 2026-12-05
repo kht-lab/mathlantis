@@ -53,5 +53,9 @@ window.MX_PICS = {
  "logo-s": "../app/pics/logo-s.png",
  "sea": "../app/pics/sea.jpg",
  "word": "../app/pics/word.png",
- "word-bar": "../app/pics/word-bar.png"
+ "word-bar": "../app/pics/word-bar.png",
+ "word-scroll": "../app/pics/word-scroll.webp",
+ "wsc-new": "../app/pics/wsc-new.webp",
+ "wsc-fix": "../app/pics/wsc-fix.webp",
+ "wsc-got": "../app/pics/wsc-got.webp"
 };
