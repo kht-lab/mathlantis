@@ -1139,6 +1139,7 @@ html.calm .kmts .kmt.sink .kmb{animation:none;transform:translateY(130px)}
   
 /*@SEA:levels*/
   const BOSS = LEVELS.length - 1;
+  const isBoss = i => !!(LEVELS[i] && LEVELS[i].boss);   // a sea may have a Boss in the middle too (S4-CH3)
   let SCENE = null;   
   const SHAPES = { wide: { W: 172, ar: 190 / 380, cy: .33 }, round: { W: 142, ar: 255 / 320, cy: .33 }, long: { W: 188, ar: 137 / 400, cy: .32 } };
   
@@ -1972,10 +1973,12 @@ html.calm .kmts .kmt.sink .kmb{animation:none;transform:translateY(130px)}
     size = size || 17;
     const f = 'font-family="Cambria,Georgia,serif" font-weight="700" fill="' + col + '" text-anchor="middle"';
     if (r.d === 1 || r.dec) return '<text x="' + x + '" y="' + y + '" ' + f + ' font-size="' + size + '">' + num(qv(r)) + '</text>';
-    const s = size * 0.78, w = String(Math.max(Math.abs(r.n), r.d)).length * s * 0.55 + 4;
-    return '<text x="' + x + '" y="' + (y - 9) + '" ' + f + ' font-size="' + s + '">' + Math.abs(r.n) + '</text>' +
-      '<line x1="' + (x - w / 2) + '" y1="' + (y - 5) + '" x2="' + (x + w / 2) + '" y2="' + (y - 5) + '" stroke="' + col + '" stroke-width="1.6"/>' +
-      '<text x="' + x + '" y="' + (y + 9) + '" ' + f + ' font-size="' + s + '">' + r.d + '</text>';
+    const s = size * 0.78, w = String(Math.max(Math.abs(r.n), r.d)).length * s * 0.55 + 4, neg = r.n < 0;
+    const cx = x + (neg ? 5 : 0);
+    return (neg ? '<text x="' + (cx - w / 2 - 6) + '" y="' + (y - 2) + '" ' + f + ' font-size="' + s + '">' + MINUS + '</text>' : '') +
+      '<text x="' + cx + '" y="' + (y - 9) + '" ' + f + ' font-size="' + s + '">' + Math.abs(r.n) + '</text>' +
+      '<line x1="' + (cx - w / 2) + '" y1="' + (y - 5) + '" x2="' + (cx + w / 2) + '" y2="' + (y - 5) + '" stroke="' + col + '" stroke-width="1.6"/>' +
+      '<text x="' + cx + '" y="' + (y + 9) + '" ' + f + ' font-size="' + s + '">' + r.d + '</text>';
   }
   
   function dealer(list) { let pool = []; return () => { if (!pool.length) pool = shuffle(list.slice()); return pool.pop(); }; }
@@ -2034,7 +2037,8 @@ html.calm .kmts .kmt.sink .kmb{animation:none;transform:translateY(130px)}
      Tag = sea + question type (+ the kind of question, when the type has kinds). */
   const tagSkill0 = (gen, skill) => function () {
     const q = gen.apply(null, arguments), a = arguments[0];
-    if (q && typeof q === 'object') q.skill = SEA_ID + '.' + skill + (typeof a === 'string' && /^[A-Za-z0-9-]{1,12}$/.test(a) ? '.' + a.toLowerCase() : '');
+    if (q && typeof q === 'object') q.skill = SEA_ID + '.' + (typeof skill === 'function' ? skill.apply(null, arguments)       // the tag worked out from the question's arguments (S3-CH4)
+      : skill + (typeof SKILL_KIND === 'undefined' && typeof a === 'string' && /^[A-Za-z0-9-]{1,12}$/.test(a) ? '.' + a.toLowerCase() : ''));   // SKILL_KIND = false: no .kind (S3-CH4, as before)
     return q;
   };
   const tagSkill = (gen, skill) => { const t = tagSkill0(gen, skill); return function () { const args = Array.prototype.slice.call(arguments), q = t.apply(null, args); if (q && typeof q === 'object') q.regen = () => t.apply(null, args); return q; }; };   // a question can be made again with new numbers
@@ -2152,6 +2156,7 @@ html.calm .kmts .kmt.sink .kmb{animation:none;transform:translateY(130px)}
     requestAnimationFrame(tick);
   }
   const step = () => G.q.steps[G.si];
+  const SHELL_CLS = Object.assign({ tf: ' tf', four: ' sm', three: ' sm', num3: ' num', pic3: ' pic' }, typeof SEA_SHELLS === 'undefined' ? {} : SEA_SHELLS);   // answer button look per layout; a sea can add its own
   function showQ() {
     clearTimeout(G.timer); G.fxMs = 0; cmbEnd(false);
     const q = G.q = G.qs[G.qi];
@@ -2184,7 +2189,7 @@ html.calm .kmts .kmt.sink .kmb{animation:none;transform:translateY(130px)}
       return;
     }
     am.className = 'ammo ' + st.layout + (st.wide ? ' wide' : '');
-    am.innerHTML = st.opts.map((o, k) => '<button class="shell' + (st.layout === 'tf' ? ' tf' : st.layout === 'four' || st.layout === 'three' ? ' sm' : '') + '" data-o="' + o.o + '"><span class="k">' + (o.key || (k + 1)) + '</span><span class="oh">' + o.html + '</span></button>').join('');
+    am.innerHTML = st.opts.map((o, k) => '<button class="shell' + (SHELL_CLS[st.layout] || '') + '" data-o="' + o.o + '"><span class="k">' + (o.key || (k + 1)) + '</span><span class="oh">' + o.html + '</span></button>').join('');
     $$('#ammo .shell').forEach(b => b.addEventListener('click', () => choose(b.dataset.o, b))); tagLong();
   }
   
@@ -2240,7 +2245,7 @@ html.calm .kmts .kmt.sink .kmb{animation:none;transform:translateY(130px)}
       if (st.tap) { G.tapOn = false; $$(st.tap.sel + '.sel', $('#bwrap')).forEach(x => { x.classList.remove('sel'); x.classList.add('on'); }); if (st.right) st.right(o); }
       else if (st.right) st.right(o);
       else if (st.append !== undefined) appendWork(st.append);
-      else if ($('#slot') && !st.stamp) { const s = $('#slot'); s.innerHTML = st.fill || HS(o); s.classList.add('ok'); }
+      else if ($('#slot') && !st.stamp) { const s = $('#slot'); s.innerHTML = '<span>' + (st.fill || HS(o)) + '</span>'; s.classList.add('ok'); }   // one <span>: the spaces stay (a wide slot is a flex box)
       
       $('#explain').hidden = true;
       if (st.flip) { const wl = $('#work .wl:last-child'); if (wl) wl.classList.add('flipped'); setTimeout(() => floatAt('FLIP!', fx, fy + 30, 'flip'), 100); }
@@ -2255,7 +2260,7 @@ html.calm .kmts .kmt.sink .kmb{animation:none;transform:translateY(130px)}
       setGator(st.flip ? 'spin' : ''); await sleep(30);
       $('#gGator .gator').classList.add('chomp'); SFX.right(); setTimeout(SFX.chomp, 120);
       const wl = $('#work .wl:last-child'); if (wl) wl.classList.add('ok');
-      if (stormOn() ? !G.mistake : (G.level === BOSS && !G.q.review && !G.daily)) zapBoss();
+      if (stormOn() ? !G.mistake : (isBoss(G.level) && !G.q.review && !G.daily)) zapBoss();
       
       if (!G.mistake) {
         if (!G.q.review) G.first++; G.combo++; G.best = Math.max(G.best, G.combo); G.res[G.qi] = 'r';
@@ -2274,7 +2279,7 @@ html.calm .kmts .kmt.sink .kmb{animation:none;transform:translateY(130px)}
         $('#ammo').className = 'nextwrap';
         $('#ammo').innerHTML = '<button class="tbtn" id="nextBtn">Next →</button>';
         $('#nextBtn').addEventListener('click', nextQ);
-      } else G.timer = setTimeout(nextQ, Math.max(G.level === BOSS && G.qi === G.qs.length - 1 ? 2600 : 1300, G.fxMs || 0));
+      } else G.timer = setTimeout(nextQ, Math.max(isBoss(G.level) && G.qi === G.qs.length - 1 ? 2600 : 1300, G.fxMs || 0));
       return;
     }
     
@@ -2290,11 +2295,11 @@ html.calm .kmts .kmt.sink .kmb{animation:none;transform:translateY(130px)}
   }
   function renderBoss() {
     const b = $('#boss');
-    $('#stage').classList.toggle('bossStage', G.level === BOSS);
-    b.hidden = G.level !== BOSS;
+    $('#stage').classList.toggle('bossStage', isBoss(G.level));
+    b.hidden = !isBoss(G.level);
     b.className = 'boss';
     if (b.hidden) return;
-    b.innerHTML = '<div class="bname">TEMPLE GUARDIAN</div>' + stormSVG() + '<div class="sunwin">' + sunSVG() + '<b>GUARDIAN DOWN!</b></div>' +
+    b.innerHTML = '<div class="bname">TEMPLE GUARDIAN' + (LEVELS[G.level].mark ? ' ' + LEVELS[G.level].mark : '') + '</div>' + stormSVG() + '<div class="sunwin">' + sunSVG() + '<b>GUARDIAN DOWN!</b></div>' +
       '<div class="hpseg">' + G.qs.map(() => '<i></i>').join('') + '</div>';
   }
   function zapBoss() {
@@ -2359,7 +2364,7 @@ html.calm .kmts .kmt.sink .kmb{animation:none;transform:translateY(130px)}
       $$('.bigstars .s', sh).forEach((s, k) => setTimeout(() => { s.classList.add('in'); if (k < stars) starFx(s); if (k < stars) tone([[660 + k * 220, 0.12]]); }, 300 + k * 380));
       if (stars === 3) setTimeout(() => { confetti(); SFX.star(); }, 1400);
       $('#rMap', sh).addEventListener('click', () => { closeModal(); goMap(); });
-      if (lv === BOSS) confetti();
+      if (isBoss(lv)) confetti();
       $('#rAgain', sh).addEventListener('click', () => { closeModal(); startLevel(lv); });
     });
     if (P.api) { const pa = predictRound(old, stars, G.first, n); showAward(G.roundId, pa); if (MXS.previewXp) MXS.previewXp(pa.xp); }   // rewards at once; the server's answer only corrects them

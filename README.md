@@ -20,7 +20,7 @@ This repository is public. It holds code, question generators and pictures only.
 | `app/shell.html` | Top bar, Home, Ranks, Shop, Progress, Settings, Teacher page (Unlock, Progress analysis, Seas, Glossary) |
 | `app/pics/` | Pictures (logo, Finn, map, avatars, name-plate frames) |
 | `seas/` | One file per sea (`harbour.html` is the blank page used by Home) |
-| `next/seas/core.html` | Test version only: the engine all seas share. A sea in the new form (now `next/seas/s4ch4.html`) holds only its own parts (`<!--@css-->`, `<!--@config-->`, `<!--@levels-->`, `<!--@landmarks-->`, `<!--@content-->`, `<!--@learn-->`, `<!--@tags-->`, `<!--@rounds-->`, `<!--@debug-->`); `app/app.js` puts each part in place of its `/*@SEA:name*/` line in the core |
+| `next/seas/core.html` | Test version only: the engine all seas share. Every sea file in `next/seas/` holds only its own parts (`<!--@css-->`, `<!--@config-->`, `<!--@levels-->`, `<!--@landmarks-->`, `<!--@content-->`, `<!--@learn-->`, `<!--@tags-->`, `<!--@rounds-->`, `<!--@debug-->`); `app/app.js` puts each part in place of its `/*@SEA:name*/` line in the core |
 | `next/` | Test version: new changes go here first (/mathlantis/next/), then are copied to the live site once approved. It has its own home-screen app (`next/manifest.webmanifest`, name "MX Test"); when copying `next/index.html` to the live site, keep the live `manifest.webmanifest` link and the title "Mathlantis" |
 | `backend/` | Copy of the Apps Script back end (`Code.gs`, the only file in the Apps Script project) |
 | `sw.js`, `manifest.webmanifest`, `icons/` | iPad home-screen app; change `VERSION` in `sw.js` on every live release |
