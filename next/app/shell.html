@@ -2501,7 +2501,6 @@ window.MXS = (() => {
   const lvLocked = it => !!(it && it.lv && !(ME && ME.teacher) && myLevel().level < it.lv);
   const swatch = (it, view, big) => it.type === 'avatar' ? avatar((ME.profile || {}).name, it.id) : it.type === 'frame' ? miniPlate(it.id, view.color) : it.type === 'color' ? miniPlate(view.frame, it.id) : '<span class="mx-ttl ' + safeId(it.id) + '">' + esc(it.name) + '</span>';
   function renderShop() {
-    if (window.finnOnce) finnOnce('shop', 'wave', ['Treasure time!', 'Pick something cool!']);
     const sd = shopData(), left = coinsLeft(), pr = ME.profile || {};
     const view = {}; SHOP_TYPES.forEach(t => { view[t] = shopSel[t] || usingId(t); });
     const selId = view[shopCat], sel = shopItem(selId);
@@ -2846,7 +2845,6 @@ window.MXS = (() => {
     return list;
   }
   function renderBoard() {
-    if (window.finnOnce) finnOnce('ranks', 'wave', ['Who is the best sailor?', 'Can you reach the top 3?', 'Climb up the ranks!']);
     if (lbTab === 'coins') lbTab = 'stars';        // Dec 2026: no coin ranking (coins are for spending)
     const sl = boardSeas();
     if (lbScope !== 'ALL' && !sl.some(x => x.id === lbScope)) lbScope = 'ALL';

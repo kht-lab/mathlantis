@@ -1363,6 +1363,12 @@ html.calm .kmts .kmt.sink .kmb{animation:none;transform:translateY(130px)}
     const fs = 96, fx = side > 0 ? L.x + g.W / 2 - 12 : L.x - g.W / 2 - fs + 12, wy = g.wl + 6;
     if (FINN) {
       const fy = wy - Math.round(fs * 0.8);
+      const SW = (window.MX_PICS || {})['finn-swim'];
+      if (SW) {                                  // Finn swims beside the island: a 6-frame strip that loops (finnSwimTick)
+        const z = 124, sx = side > 0 ? L.x + g.W / 2 - 30 : L.x - g.W / 2 - z + 30, sy = wy - Math.round(z * .70);
+        s += '<defs><clipPath id="finnWater"><rect x="' + (sx - 10) + '" y="' + (sy - 10) + '" width="' + (z + 20) + '" height="' + Math.round(z * .76 + 10) + '"/></clipPath></defs>' +
+          '<g class="mswim"><g class="mascot"><g clip-path="url(#finnWater)"><svg class="fsw" x="' + sx + '" y="' + sy + '" width="' + z + '" height="' + z + '" viewBox="0 0 240 240"' + (side < 0 ? ' style="transform:scaleX(-1);transform-box:fill-box;transform-origin:center"' : '') + '><image href="' + SW + '" width="1440" height="240"/></svg></g></g></g>';
+      } else
       s += '<defs><clipPath id="finnWater"><rect x="' + (fx - 20) + '" y="' + (fy - 20) + '" width="' + (fs + 40) + '" height="' + (wy - fy + 22) + '"/></clipPath></defs>' +
         '<g class="mswim"><g class="bob mascot"><g clip-path="url(#finnWater)">' + gator('').replace('<svg ', '<svg x="' + fx + '" y="' + fy + '" width="' + fs + '" height="' + fs + '" ') + '</g>' +
         '<path class="wl1" d="M' + (fx + 2) + ',' + wy + ' q12,-7 24,0 t24,0 t24,0 t24,0" fill="none" stroke="#8EC5FF" stroke-width="3" stroke-opacity=".75" stroke-linecap="round"/>' +
@@ -2862,6 +2868,13 @@ html.calm .kmts .kmt.sink .kmb{animation:none;transform:translateY(130px)}
   /* ===== real pictures (Dec 2026, from ChatGPT): Temple Guardian + Kraken head + 8 tentacles. The tentacles are the Kraken's HP:
      every right answer cuts one off. Falls back to the drawn placeholders when a picture is missing. ===== */
   const PIC = k => (window.MX_PICS || {})[k] || '';
+  (function finnSwimTick() {                       // map Finn: step the swim frames (still in calm mode)
+    let f = 0;
+    setInterval(() => {
+      if (document.hidden || document.documentElement.classList.contains('calm') || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      f = (f + 1) % 6; document.querySelectorAll('#mapSvg .fsw').forEach(v => v.setAttribute('viewBox', (f * 240) + ' 0 240 240'));
+    }, 170);
+  })();
   const guardianSvg0 = guardianInner;
   function guardianPic() {
     const u = PIC('boss-guardian'); if (!u) return guardianSvg0();
