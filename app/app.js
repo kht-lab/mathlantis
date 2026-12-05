@@ -152,7 +152,7 @@
     const files = ['seas/harbour.html'].concat((ids || []).map(id => C.SEAS[id]).filter(Boolean));
     files.forEach((f, k) => setTimeout(() => { fetch(f).catch(() => { }); }, k * 300));
   }
-  const getText = url => fetch(url).then(r => { if (!r.ok) throw new Error(url + ' ' + r.status); return r.text(); });
+  const getText = url => fetch(url, { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error(url + ' ' + r.status); return r.text(); });
   async function start() {
     const sea = pickSea();
     const pageFile = sea ? C.SEAS[sea] : 'seas/harbour.html';
@@ -170,7 +170,7 @@
     window.MX_APP = { api, seaUrl, harbourUrl, signIn, signOut, lastSea, prefetch, googleName: () => (getPass() || {}).name || '', teacherUrl: C.TEACHER_URL || '' };
     if (sea) { try { localStorage.setItem(LAST_KEY, sea); } catch (e) { } }
     mount(shell, page);
-    if (!sea) homeHint();                           // only at the Harbour, never over a question
+    /* the "Add to Home Screen" card moved to Settings (Dec 2026) */
   }
   function mount(shellHtml, pageHtml) {
     const parse = h => new DOMParser().parseFromString(h, 'text/html');

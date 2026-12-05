@@ -1309,6 +1309,358 @@ html.mx-phone .mxu .tp-meta{font-size:12px;gap:6px}
 html.mx-phone .mxu .tp-main{padding:12px var(--pad) 20px;overflow-x:hidden}
 html.mx-phone .mxu .tp-ops{grid-template-columns:minmax(0,1fr)}
 html.mx-phone .mxu .tp-card{padding:12px}
+/* teacher: Class Storm + Word Reef cards (Dec 2026) */
+.mxu .tp-srow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;margin:4px 0 10px}
+.mxu .tp-sline{display:flex;align-items:center;gap:8px;font-weight:800;font-size:14px}
+.mxu .tp-sbar{width:120px;height:12px;border-radius:8px;border:2px solid var(--ink);background:#E9DDBD;overflow:hidden}
+.mxu .tp-sbar i{display:block;height:100%;background:#4FB6E8}
+.mxu .tp-sctl{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:10px;font-weight:800;font-size:14px}
+.mxu .tp-sctl > span{margin:0 2px 0 8px}
+.mxu .tp-sctl > span:first-child{margin-left:0}
+.mxu .tp-sm,.mxu .tp-sn{min-height:40px;padding:0 12px;border-radius:12px;border:2px solid var(--ink);background:var(--cream-2);font:800 14px Nunito,sans-serif;cursor:pointer}
+.mxu .tp-sm.on,.mxu .tp-sn.on{background:var(--gold)}
+.mxu .tp-stab{width:100%;border-collapse:collapse;font-size:14px}
+.mxu .tp-stab th{text-align:left;font-weight:900;padding:6px 8px;border-bottom:2px solid var(--ink)}
+.mxu .tp-stab td{padding:7px 8px;border-bottom:1px solid #D9CBA8;vertical-align:middle}
+.mxu .tp-stab td .tp-in{margin-right:6px}
+.mxu .tp-stab b.up{color:#1E7A50}
+.mxu .tp-stab b.dn{color:#B23A52}
+html.mx-phone .mxu .tp-stab{font-size:13px}
+html.mx-phone .mxu .tp-stab th,html.mx-phone .mxu .tp-stab td{padding:5px 4px}
+html.mx-phone .mxu .tp-sbar{width:80px}
+/* art direction (Dec 2026): top 3 ranks get a gold / silver-blue / bronze edge (their bought plate colour stays); level = small navy badge; phone stats 2 x 2 */
+.mxu .np-lv{background:#1B2A4A !important;color:#FFF4DC !important;border-color:#0A1726 !important}
+.mxu .np-lv i{color:#F5B82E !important}
+html.mx-phone .mxu .home .stats4{grid-template-columns:repeat(2,minmax(0,1fr)) !important}
+/* teacher (art direction): each common mistake in its own cream card; Word Scrolls error bars */
+.mxu .tp-mist .tp-mi{border-top:0;padding:8px 0 4px}
+.mxu .tp-mr{display:block;padding:10px 12px;margin:8px 0;background:#FFF8E7;border:2px solid var(--ink);border-radius:12px;box-shadow:0 3px 0 var(--ink)}
+.mxu .tp-mh{display:flex;align-items:flex-start;gap:10px}
+.mxu .tp-mr .tp-mq{flex:1;font:900 15px "Nunito",sans-serif;color:var(--ink)}
+.mxu .tp-mr .tp-mn{margin-left:auto;flex:none}
+.mxu .tp-mp{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.mxu .tp-mr .tp-pill.bad,.mxu .tp-pill.wbad{color:#7A2A1C;background:#F7CFC6;border:2px solid #E98270}
+.mxu .tp-mr .tp-pill.good{color:#145C43;background:#D5F1E6;border:2px solid #48B99A}
+.mxu .tp-words .tp-stab td,.mxu .tp-words .tp-stab th{padding:8px 14px}
+.mxu .tp-wb{display:inline-block;vertical-align:middle;width:70px;height:10px;margin-right:8px;border-radius:6px;border:2px solid var(--ink);background:#E9DDBD;overflow:hidden}
+.mxu .tp-wb i{display:block;height:100%;background:#E98270}
+html.mx-phone .mxu .tp-wb{width:40px}
+/* teacher: spelling-word ticks (Dec 2026) */
+.mxu .tp-spbtns{display:flex;gap:8px;margin:6px 0 10px}
+.mxu .tp-spall{padding:6px 12px;border:2px solid var(--ink);border-radius:10px;background:#FFF8E7;font-weight:800;font-size:13px;color:var(--ink);box-shadow:0 2px 0 var(--ink);cursor:pointer}
+.mxu .tp-spl{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px}
+.mxu .tp-spw{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto;column-gap:8px;align-items:center;text-align:left;min-height:48px;padding:6px 10px;border:2px solid var(--ink);border-radius:12px;background:#FFF8E7;box-shadow:0 2px 0 var(--ink);color:var(--ink);cursor:pointer}
+.mxu .tp-spw i{grid-row:1 / 3;display:grid;place-items:center;width:26px;height:26px;border-radius:8px;border:2px solid var(--ink);background:#fff;font-style:normal;font-weight:900;color:#fff}
+.mxu .tp-spw b{font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mxu .tp-spw span{font-size:12px;font-weight:700;color:#8A93A0}
+.mxu .tp-spw.on{background:#E6F4EA;border-color:#1E7A49;box-shadow:0 2px 0 #1E7A49}
+.mxu .tp-spw.on i{background:#1E9E6A;border-color:#1E7A49}
+.mxu .tp-spw:active,.mxu .tp-spall:active{transform:translateY(2px);box-shadow:none}
+/* teacher: Glossary tab — which levels see each chapter's words */
+.mxu .tp-gl h2 b{background:var(--bc,#4A5A6E);color:#fff;border:2px solid var(--ink);border-radius:8px;padding:2px 8px;font-size:15px}
+.mxu .tp-glo{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:2px 0 12px}
+.mxu .tp-glo .tp-lab2{font:900 14px "Nunito",sans-serif;color:#5B6675;margin-right:2px}
+.mxu .tp-wo{display:inline-flex;align-items:center;gap:8px;height:46px;min-width:96px;padding:0 14px 0 10px;border:3px solid var(--ink);border-radius:12px;background:#FFF8E7;box-shadow:0 3px 0 var(--ink);color:var(--ink);font:900 17px "Nunito",sans-serif;cursor:pointer}
+.mxu .tp-wo i{display:grid;place-items:center;width:24px;height:24px;border-radius:7px;border:2px solid var(--ink);background:#fff;font-style:normal;font-size:14px;color:#fff}
+.mxu .tp-wo small{font:800 12px "Nunito",sans-serif;color:#8A93A0}
+.mxu .tp-wo.on{background:#E6F4EA;border-color:#1E7A49;box-shadow:0 3px 0 #1E7A49}
+.mxu .tp-wo.on i{background:#1E9E6A;border-color:#1E7A49}
+.mxu .tp-wo.on small{color:#1E7A49}
+.mxu .tp-wo:active{transform:translateY(2px);box-shadow:0 1px 0 var(--ink)}
+.mxu .tp-gl h3{margin:4px 0 2px}
+.mxu .tp-gl h2 b{flex:none;white-space:nowrap}
+.mxu .tp-gl h2 .tp-sub2{flex:none;white-space:nowrap;margin-left:auto}
+html.mx-phone .mxu .tp-wo{flex:1 1 0;min-width:0;justify-content:center;padding:0 6px}
+html.mx-phone .mxu .tp-wo small{display:none}
+.mxu .a2-steps{list-style:none;margin:4px 0 6px;padding:0;display:grid;gap:10px}
+.mxu .a2-st{display:grid;grid-template-columns:30px 52px minmax(0,1fr);align-items:center;gap:10px;padding:8px 12px;border:2px solid var(--ink);border-radius:14px;background:#FFF8E7;box-shadow:0 2px 0 var(--ink);text-align:left}
+.mxu .a2-n{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--navy);color:#F5B82E;font-weight:900}
+.mxu .a2-ic{display:grid;place-items:center;width:52px;height:52px;border-radius:14px;border:2px solid var(--ink);background:#fff}
+.mxu .a2-ic svg{width:32px;height:32px}
+.mxu .a2-t{font-weight:700;font-size:16px;line-height:1.3;color:var(--ink)}
+html.mx-phone .mxu .a2-t{font-size:14px}
+/* Dec 2026: no Map tab (the map opens from Home) */
+.mxu-tab[data-tab="map"]{display:none !important}
+.mxu .hello .bubble{border-radius:22px;padding:18px 20px 14px;background:linear-gradient(#FFFDF6,#FFF4DC);box-shadow:0 5px 0 var(--ink),inset 0 -4px 0 rgba(201,143,28,.12);overflow:visible}
+.mxu .hello .bubble::before{content:'';position:absolute;left:-17px;bottom:16px;width:22px;height:22px;background:#FFF6E2;border-left:3px solid var(--ink);border-bottom:3px solid var(--ink);transform:skewY(-28deg) rotate(18deg);border-radius:0 0 0 6px}
+.mxu .hello .bubble .hi-tag{position:absolute;left:16px;top:-14px;padding:2px 10px;border:2.5px solid var(--ink);border-radius:999px;background:var(--navy,#14263F);color:#F5B82E;font:900 12px "Nunito",sans-serif;font-style:normal;letter-spacing:1.5px;box-shadow:0 2px 0 var(--ink)}
+.mxu .hello .bubble .hi-n{display:block;font:900 15px "Nunito",sans-serif;color:#2E86AB;letter-spacing:.2px}
+.mxu .hello .bubble .hi-q{display:block;font:900 24px "Nunito",sans-serif;line-height:1.15}
+.mxu .hello .bubble small{margin-top:6px;padding-top:6px;border-top:2px dashed rgba(10,23,38,.15)}
+.mxu .hello .bubble>*{animation:hiIn .35s cubic-bezier(.23,1,.32,1) both}.mxu .hello .bubble .hi-q{animation-delay:.08s}.mxu .hello .bubble small{animation-delay:.16s}
+@keyframes hiIn{from{opacity:0;transform:translateY(6px)}}
+html.mx-phone .mxu .hello .bubble{padding:14px 12px 8px}
+html.mx-phone .mxu .hello .bubble .hi-q{font-size:18px}
+html.mx-phone .mxu .hello .bubble .hi-n{font-size:13px}
+html.mx-phone .mxu .hello .bubble::before{left:-14px;bottom:10px;width:16px;height:16px}
+html.calm .mxu .hello .bubble>*{animation:none}
+.mx-port .mxu .hello,html.mx-phone .mxu .hello{height:auto !important;min-height:100px;align-items:flex-end;padding-top:16px}
+.mx-port .mxu .hello .bubble{margin-bottom:12px}
+html.mx-phone .mxu .hello .bubble{margin-bottom:10px}
+html.mx-phone .mxu .hello .bubble small{margin-top:4px;padding-top:4px}
+.mxu .chtag{--cs:46px;flex:none;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;width:var(--cs);height:var(--cs);border:2.5px solid var(--ink);border-radius:12px;box-shadow:0 3px 0 var(--chapD,#1B5E7A);color:#fff;line-height:1;text-shadow:0 1.5px 0 rgba(10,23,38,.35);margin-right:10px}
+.mxu .chtag small{font:900 calc(var(--cs) * .26) "Nunito",sans-serif;opacity:.95}
+.mxu .chtag b{font:900 calc(var(--cs) * .32) "Nunito",sans-serif;white-space:nowrap}
+.mxu .navbtn .chtag{--cs:44px}
+.mxu .lv-ch{display:flex;align-items:center;gap:2px;margin:12px 0 2px;font:900 17px "Nunito",sans-serif;color:var(--ink)}
+.mxu .lv-ch:first-child{margin-top:0}
+.mxu .meplate{padding:8px 10px 10px}.mxu .meplate .mx-mycard{margin:4px 0 2px}
+.mxu .mp-cls{display:block;margin:4px 6px 0;font-weight:800;font-size:15px;color:#4A5563}
+/* a 5-character Chinese name always fits on the name plate (shop preview, Progress) */
+.mxu .mx-mycard .mx-who b{flex-wrap:wrap;row-gap:2px}
+.mxu .mx-mycard .mx-who .nm{flex:none;max-width:none;overflow:visible;text-overflow:clip;white-space:nowrap}
+/* ===================== WORD REEF (Dec 2026) ===================== */
+.mxu .wordsbtn{display:flex;align-items:center;justify-content:center;gap:10px;height:56px;font-size:18px}
+.mxu .wordsbtn small{font:800 14px Nunito,sans-serif;color:#4A5A70}
+.vw-ic{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:9px;background:var(--navy);color:var(--gold);font:700 16px/1 'Noto Serif',serif;flex:none}
+#mxWords{display:flex;flex-direction:column;min-height:100%}
+#mxWords[hidden]{display:none}
+.mxu .wr-band h1{flex:1;min-width:0}
+.mxu .wr-band .wr-seg{margin-left:auto}
+.mxu .wr-main{display:flex;flex-direction:column;gap:16px;max-width:980px;width:100%;margin:0 auto;box-sizing:border-box}
+.wr-seas{display:flex;flex-wrap:wrap;gap:8px}
+.wr-f{min-height:44px;padding:0 16px;border-radius:14px;border:3px solid var(--ink);background:var(--navy-2);color:var(--cream);font:800 16px Nunito,sans-serif;cursor:pointer}
+.wr-f.on{background:var(--gold);color:var(--ink)}
+/* chapter chips: the book's colour, big; the chosen one has a gold ring */
+.wr-sea{display:inline-flex;align-items:center;gap:6px;min-height:58px;padding:0 20px;border-radius:16px;border:3px solid var(--ink);background:var(--bc,#3E8EDE);color:#fff;font:900 22px Nunito,sans-serif;box-shadow:0 4px 0 var(--ink);cursor:pointer}
+.wr-sea small{font:900 15px Nunito,sans-serif;opacity:.9}
+.wr-sea.on{opacity:1;outline:4px solid var(--gold);outline-offset:3px;transform:translateY(-1px)}
+.wr-sea:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+.wr-f{display:inline-flex;align-items:center;gap:6px;min-height:52px;font-size:17px}
+.wr-f .wsc{width:30px;height:30px;object-fit:contain;margin-left:-6px}
+.wr-pill .wsc,.wr-cnt .wsc,.wc-f .wsc{width:22px;height:22px;object-fit:contain;margin-left:-6px}
+.mxu .wr-main{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain}
+.wr-filt{display:flex;flex-wrap:wrap;gap:8px}
+.mxu .wr-play{padding:22px;display:flex;flex-direction:column;gap:18px;max-width:640px;width:100%;margin:0 auto;box-sizing:border-box}
+.wr-ph{display:flex;align-items:center;gap:18px}
+.wr-ph .sc-art{width:170px;height:auto;flex:none}
+.wr-ph .sc-img{width:130px;height:auto;max-width:none;object-fit:contain}
+.mxu .wc-b .sc-img{width:56px;height:auto;max-width:none;object-fit:contain}
+.wr-pt{min-width:0}
+.wr-ph h2{margin:0;font:900 26px "Cinzel",Georgia,serif;letter-spacing:2px}
+.wr-pn{margin:2px 0 10px;font:800 17px Nunito,sans-serif;color:#4A5A70}
+.wr-cnt{display:flex;flex-wrap:wrap;gap:8px}
+.wr-cnt span,.wr-st span{display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:10px;font:800 14px Nunito,sans-serif;border:2px solid var(--ink)}
+.wr-cnt svg,.wr-st svg{width:14px;height:14px}
+.wr-cnt .got,.wr-st .got{background:#D5F1E6;color:#145C43}
+.wr-cnt .fix,.wr-st .fix{background:#FBDCD4;color:#8E3322}
+.wr-cnt .new,.wr-st .new{background:#DCEEF6;color:#1D5D78}
+.wr-cnt .seal{width:20px;height:20px}
+.wr-st .wrn{background:#fff;color:#8E2238;border-style:dashed}
+.wr-modes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.wr-modes span{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 4px;border-radius:12px;background:var(--cream-2);border:2px solid var(--ink);font:800 13px Nunito,sans-serif;text-align:center}
+.wmi{width:28px;height:28px}
+.wr-rew{margin:0;text-align:center;font:700 15px Nunito,sans-serif;color:#4A5A70;display:flex;align-items:center;justify-content:center;gap:4px;flex-wrap:wrap}
+.wr-rew svg{width:18px;height:18px}
+/* glossary */
+.wr-gl{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:24px 18px;padding:12px 10px 8px 0}
+/* My scrolls (Dec 2026): every tile is the same size — picture, word, status; tap for the rest */
+.mxu .wr-tile{position:relative;height:auto !important;min-height:0;width:100% !important;max-width:none !important;min-width:0;box-sizing:border-box;display:flex;flex-direction:column;align-items:stretch;gap:8px;padding:10px;border:3px solid var(--ink);border-radius:16px;background:#FFF8E7;box-shadow:0 5px 0 var(--ink);color:var(--ink);text-align:center;cursor:pointer}
+.mxu .wr-tile:active{transform:translateY(3px);box-shadow:0 2px 0 var(--ink)}
+.mxu .wr-tile .wr-tp{flex:none;width:100%;box-sizing:border-box;aspect-ratio:4/3;display:grid;place-items:center;background:#fff;border:2px solid var(--ink);border-radius:12px;overflow:hidden}
+.mxu .wr-tile .wr-tp .wpic{width:100%;height:100%}
+.mxu .wr-tile b{flex:none;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;height:2.5em;line-height:1.25em;font:900 17px/1.25 Nunito,sans-serif;word-break:break-word}
+.mxu .wr-tile .wr-ts{flex:none;height:26px}
+.mxu .wr-tile.new{background:#F4F7FA;border-color:#4A6A88;box-shadow:0 5px 0 #4A6A88}
+.mxu .wr-tile.fix{background:#FFE2DA;border-color:#C25A48;box-shadow:0 5px 0 #C25A48}
+.mxu .wr-tile.got{background:linear-gradient(180deg,#FFE79A,#F5C54A);border-color:#8A6420;box-shadow:0 5px 0 #8A6420}
+.mxu .wr-tc{position:absolute;top:-12px;right:-10px;width:54px;height:58px;z-index:2;pointer-events:none}
+.mxu .wr-tc .wsc{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 2px 0 rgba(10,23,38,.45))}
+.mxu .wr-tile .wr-pill{font-size:14px}
+html.mx-phone .mxu .wr-tc{width:44px;height:48px;top:-10px;right:-8px}
+html.mx-phone .wr-sea{min-height:52px;padding:0 16px;font-size:19px}
+.wr-pill{display:inline-flex;align-items:center;justify-content:center;gap:5px;height:26px;padding:0 10px;border-radius:13px;border:2px solid var(--ink);font:900 13px Nunito,sans-serif;white-space:nowrap}
+.wr-pill.new{background:#DCEEF6;color:#1D5D78}
+.wr-pill.fix{background:#FBDCD4;color:#8E3322}
+.wr-pill.got{background:#D5F1E6;color:#145C43}
+.wr-pill.wrn{background:#fff;color:#8E2238;border-style:dashed}
+.wr-pop{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
+.wr-pop .wr-pp{width:min(260px,70vw);background:#fff;border:3px solid var(--ink);border-radius:14px;padding:4px}
+.wr-pop .wr-gw{justify-content:center}
+.wr-pop .wr-gw b{font:900 26px Nunito,sans-serif}
+.wr-pop .wr-zh{font-size:22px}
+.wr-pop .wr-ex{font-size:16px}
+.wr-pop .wr-st{justify-content:center}
+.mxu .wr-gc{position:relative;display:flex;gap:12px;padding:12px;align-items:flex-start}
+.mxu .wr-gc.new{background:#FFF4DC;border-left:8px solid #2E86AB}
+.mxu .wr-gc.fix{border-color:#E98270;box-shadow:0 5px 0 #C25A48}
+.mxu .wr-gc.got{background:linear-gradient(180deg,#FFF6DA,#F6E4B4);border-color:#B8862F;box-shadow:0 5px 0 #8A6420,inset 0 0 0 3px #F5D98A}
+.wr-gseal{position:absolute;top:8px;right:8px;width:40px;height:40px;z-index:1}
+.wr-gseal .seal{width:100%;height:100%;filter:drop-shadow(0 2px 0 rgba(10,23,38,.6))}
+.mxu .wr-gc .wr-gw{padding-right:40px}
+.wr-gpic{width:96px;flex:none;background:#fff;border:2px solid var(--ink);border-radius:12px;padding:2px}
+.wpic{width:100%;height:auto;display:block}
+.wr-gt{min-width:0;flex:1;display:flex;flex-direction:column;gap:4px}
+.wr-gw{display:flex;align-items:center;gap:8px}
+.wr-gw b{font:900 20px Nunito,sans-serif;word-break:break-word}
+.wr-zh{font:800 17px "Noto Sans TC","PingFang HK",sans-serif;color:#24405E}
+.wr-zh.big{font-size:22px}
+.wr-ex{margin:0;font:600 14px/1.35 Nunito,sans-serif;color:#33445A}
+.wr-ex b{color:var(--ink);background:linear-gradient(transparent 60%,#F4D58A 60%)}
+.wr-st{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+.wr-say{width:36px;height:36px;border-radius:10px;border:2px solid var(--ink);background:var(--gold);display:inline-grid;place-items:center;padding:0;cursor:pointer;flex:none;vertical-align:middle}
+.wr-say svg{width:20px;height:20px}
+/* the game */
+.wr-game{display:flex;flex-direction:column;gap:14px;padding:16px 24px 24px;max-width:860px;width:100%;margin:0 auto;box-sizing:border-box;min-height:100%}
+.wr-gtop{display:flex;align-items:center;gap:14px}
+.wr-gtop .icon svg{width:22px;height:22px}
+.wr-pips{flex:1;display:flex;gap:6px}
+.wr-pips i{flex:1;height:14px;border-radius:8px;background:var(--navy-3);border:2px solid var(--ink)}
+.wr-pips i.d{background:var(--gold)}
+.wr-pips i.c{background:var(--cream)}
+.wr-head{margin:0;text-align:center;font:900 24px Nunito,sans-serif;color:var(--cream)}
+.wr-area{display:flex;flex-direction:column;gap:14px;flex:1}
+.mxu .wr-q{padding:18px;text-align:center}
+.wr-sent{margin:0;font:800 28px/1.6 Nunito,sans-serif}
+.mxu .wr-q:has(.wr-sent){padding:34px 22px}
+.wr-gap{display:inline-block;min-width:150px;padding:0 12px;border:3px dashed var(--ink);border-radius:12px;background:#FFF8E7;color:#6B4FD8;line-height:1.4}
+.wr-gap.ok{color:#0A1726;background:#48B99A;border-style:solid}
+.mxu .wr-qp{display:flex;align-items:center;justify-content:center;gap:18px}
+.wr-qpic{width:150px;background:#fff;border:2px solid var(--ink);border-radius:12px;padding:4px}
+.wr-opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.wr-ob,.wr-mb,.wr-tile,.wr-sl{border:3px solid var(--ink);background:var(--cream-2);color:var(--ink);border-radius:16px;box-shadow:0 4px 0 var(--ink);font:900 20px Nunito,sans-serif;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.wr-ob{min-height:64px;padding:8px 12px}
+.wr-ob.sp{font-family:"Noto Serif",serif;font-weight:700;letter-spacing:.02em}
+.wr-ob:active,.wr-mb:active,.wr-tile:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+.wr-ob.ok,.wr-mb.ok,.wr-sl.ok{background:#48B99A}
+.wr-ob.no{background:#F4C1B7;opacity:.8}
+.wr-ob.show{background:#48B99A;animation:wrPulse 1.2s ease-in-out infinite}
+.wr-ob.off{opacity:.45}
+@keyframes wrPulse{50%{box-shadow:0 4px 0 var(--ink),0 0 0 6px rgba(86,217,164,.45)}}
+html.calm .wr-ob.show{animation:none}
+.wr-match{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.wr-col{display:flex;flex-direction:column;gap:10px}
+.wr-mb{min-height:64px;padding:6px 10px;display:flex;align-items:center;justify-content:center}
+.wr-mb.p{padding:4px;background:#fff}
+.wr-mb.p .wpic{max-height:78px;width:auto;max-width:100%}
+.wr-mb.sel{background:var(--gold);transform:translateY(2px);box-shadow:0 2px 0 var(--ink)}
+.wr-mb.p.sel{background:#FFE7A8}
+.wr-mb.ok{cursor:default;box-shadow:0 2px 0 var(--ink)}
+.wr-mb.p.ok{background:#DDF3EA;border-color:#2C8F72}
+.wr-slots{display:flex;flex-wrap:nowrap;justify-content:center;gap:5px}
+.wr-sl{flex:0 1 44px;min-width:0;width:44px;height:54px;padding:0;font-family:"Noto Serif",serif;font-weight:700;font-size:24px;background:#fff;border-style:dashed;box-shadow:none}
+.wr-sl.f{border-style:solid;background:var(--cream-2);box-shadow:0 3px 0 var(--ink)}
+.wr-sl.bad{background:#E98270}
+.wr-sl.good{background:#48B99A}
+.wr-sl.fx{display:grid;place-items:center;border:0;background:transparent;box-shadow:none;color:var(--cream);cursor:default}
+.wr-tiles{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.wr-tile{width:52px;height:56px;padding:0;font-family:"Noto Serif",serif;font-weight:700;font-size:26px;background:var(--gold)}
+.wr-tile.used{background:transparent;color:transparent;border:3px dashed #4A6480;box-shadow:none}
+.wr-show{flex-basis:100%;max-width:220px;margin-top:6px;height:52px}
+.wr-fb{min-height:0}
+.wr-fbin{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:18px;border:3px solid var(--ink);box-shadow:0 5px 0 var(--ink)}
+.wr-fbin.ok{background:#DDF3EA}
+.wr-fbin.no{background:#FBE3DC}
+.wr-fbic{flex:none;width:44px;height:44px}
+.wr-fbic .seal{width:100%;height:100%}
+.wr-fbt{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px;color:var(--ink)}
+.wr-fbt > b{font:900 22px Nunito,sans-serif}
+.wr-fbw{font:800 16px Nunito,sans-serif;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.mxu .wr-next{height:60px;min-width:140px;font-size:22px}
+/* end card */
+.wr-end{justify-content:center}
+.mxu .wr-endc{padding:22px;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;max-width:520px;width:100%;margin:0 auto;box-sizing:border-box}
+.wr-endf .sc-art{width:180px;height:auto}
+.wr-seals{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.wr-seals span{display:inline-flex;align-items:center;gap:4px;padding:3px 10px 3px 4px;border-radius:12px;border:2px solid var(--ink);font:800 14px Nunito,sans-serif}
+.wr-seals span.got{background:#FFF1C9}
+.wr-seals span.fix{background:#FBDCD4}
+.wr-seals .seal{width:24px;height:24px}
+.wr-endc h2{margin:0;font:900 30px Nunito,sans-serif}
+.wr-endc .dscore{display:flex;align-items:baseline;gap:6px}
+.wr-endc .dscore b{font:900 54px/1 Nunito,sans-serif}
+.wr-endc .dscore span{font:900 24px Nunito,sans-serif;color:#4A5A70}
+.wr-endc .rc-sub{margin:0;font:700 15px Nunito,sans-serif;color:#4A5A70}
+.wr-tofix{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center;font:800 15px Nunito,sans-serif}
+.wr-tofix b{padding:3px 10px;border-radius:10px;background:#F9D3DB;border:2px solid var(--ink)}
+.wr-endr{display:flex;align-items:center;gap:12px;width:100%}
+.wr-endr .drw{display:flex;align-items:center;gap:6px;font:900 22px Nunito,sans-serif;flex:none}
+.wr-endr .drw svg{width:30px;height:30px}
+.wr-endc .rc-xp{flex:1;height:72px;box-sizing:border-box;padding:10px 16px;border:3px solid var(--ink);border-radius:16px;background:#FFF8E7;text-align:left}
+.wr-endc .rc-xp .r{display:flex;justify-content:space-between;align-items:baseline;height:22px;margin-bottom:8px;font:900 17px Nunito,sans-serif;white-space:nowrap}
+.wr-endc .rc-xp .gain{color:#6B4FD8}
+.wr-endc .rc-xp .rc-bar{position:relative;height:16px;border-radius:999px;background:#E9DDBD;border:2px solid var(--ink);overflow:hidden}
+.wr-endc .rc-xp .rc-bar i{display:block;height:100%;width:0;background:linear-gradient(#A794FF,#6B4FD8);transition:width .9s cubic-bezier(.23,1,.32,1)}
+.wr-endc .rc-xp .shn{position:absolute;top:0;bottom:0;left:-100px;width:60px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.8),transparent)}
+.wr-endb{display:flex;gap:10px;width:100%}
+.wr-endb .btn{flex:1;height:60px;font-size:19px}
+/* phone */
+html.mx-phone .mxu .wr-band{flex-wrap:wrap;row-gap:8px}
+html.mx-phone .mxu .wr-band h1{font-size:22px}
+html.mx-phone .mxu .wr-band .wr-seg{order:3;flex:1 0 100%;margin-left:0}
+html.mx-phone .mxu .wr-band .wr-seg button{flex:1;min-height:var(--tap);font-size:16px}
+html.mx-phone .wr-game{padding:10px var(--pad) 18px;gap:10px}
+html.mx-phone .wr-head{font-size:19px}
+html.mx-phone .wr-modes{grid-template-columns:repeat(2,minmax(0,1fr))}
+html.mx-phone .wr-gl{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 12px;padding:10px 8px 6px 0}
+html.mx-phone .mxu .wr-tile b{font-size:15px}
+html.mx-phone .wr-gpic{width:80px}
+html.mx-phone .wr-sent{font-size:19px}
+html.mx-phone .wr-qpic{width:110px}
+html.mx-phone .wr-ob{min-height:56px;font-size:17px}
+html.mx-phone .wr-mb{min-height:58px;font-size:16px}
+html.mx-phone .wr-mb.p .wpic{max-height:60px}
+html.mx-phone .wr-slots{gap:3px}
+html.mx-phone .wr-sl{height:46px;font-size:20px;border-radius:10px}
+html.mx-phone .wr-tile{width:46px;height:50px;font-size:22px}
+html.mx-phone .wr-fbin{flex-wrap:wrap}
+html.mx-phone .mxu .wr-next{flex:1 0 100%;height:54px}
+html.mx-phone .wr-ph .sc-art{width:110px}
+html.mx-phone .wr-ph h2{font-size:19px;letter-spacing:1px}
+html.mx-phone .wr-pn{font-size:15px}
+html.mx-phone .wr-sent{font-size:21px}
+html.mx-phone .wr-gap{min-width:100px}
+html.mx-phone .mxu .wr-q:has(.wr-sent){padding:22px 14px}
+html.mx-phone .wr-endf .sc-art{width:130px}
+html.mx-phone .wr-endr{flex-direction:column}
+html.mx-phone .wr-endc .rc-xp{width:100%}
+/* Word Scrolls entry on Home: a parchment scroll between two wooden rods, with a wax seal */
+.mxu .scrollbtn{position:relative;display:flex;align-items:stretch;padding:0;border:0;background:none;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;filter:drop-shadow(0 4px 0 var(--ink))}
+.mxu .scrollbtn:active{transform:translateY(3px);filter:drop-shadow(0 1px 0 var(--ink))}
+.mxu .scrollbtn .sc-rod{flex:none;width:16px;margin:-6px 0;border:3px solid var(--ink);border-radius:9px;background:linear-gradient(90deg,#6E4524,#B07A44 45%,#7A4E2A);position:relative;z-index:1}
+.mxu .scrollbtn .sc-rod::before,.mxu .scrollbtn .sc-rod::after{content:'';position:absolute;left:-6px;right:-6px;height:9px;border:3px solid var(--ink);border-radius:5px;background:var(--gold)}
+.mxu .scrollbtn .sc-rod::before{top:-9px}.mxu .scrollbtn .sc-rod::after{bottom:-9px}
+.mxu .scrollbtn .sc-paper{flex:1;min-width:0;display:flex;align-items:center;justify-content:center;gap:12px;margin:0 -3px;padding:0 14px;border-top:3px solid var(--ink);border-bottom:3px solid var(--ink);background:linear-gradient(180deg,#F8EBC8,#EBD39E 55%,#E2C68C);color:var(--ink)}
+.mxu .scrollbtn b{font:900 19px "Cinzel",Georgia,serif;letter-spacing:2px;white-space:nowrap}
+.mxu .scrollbtn small{font:800 14px Nunito,sans-serif;color:#6B5232;white-space:nowrap}
+.mxu .scrollbtn .sc-seal{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#D45A72,#9E2D45);border:3px solid var(--ink);color:#FFF8E7;font:700 15px/1 "Noto Serif",serif;box-shadow:inset 0 0 0 3px rgba(255,255,255,.18)}
+html.mx-phone .mxu .scrollbtn b{font-size:16px;letter-spacing:1px}
+html.mx-phone .mxu .scrollbtn small{font-size:12px}
+html.mx-phone .mxu .scrollbtn .sc-seal{width:30px;height:30px;font-size:13px}
+
+/* Home: Word Scrolls card next to Daily Review (Dec 2026 layout) */
+.mxu .home{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.mxu .dw{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:stretch}
+.mxu .dw.one{grid-template-columns:minmax(0,1fr)}
+.mxu .dw > .card{height:auto;min-width:0}
+.mxu .wcard{padding:12px 14px 14px;display:flex;flex-direction:column;gap:10px}
+.mxu .wcard .dh{display:flex;align-items:center;gap:8px}
+.mxu .wcard .dh .seal{width:28px;height:28px;flex:none}
+.mxu .wcard h2.cz{margin:0;font-size:17px;letter-spacing:2px;white-space:nowrap}
+.mxu .wc-b{display:flex;align-items:center;gap:10px;min-width:0}
+.mxu .wc-b .sc-art{width:64px;height:auto;flex:none}
+.mxu .wc-t{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.1}
+.mxu .wc-t b{font:900 24px Nunito,sans-serif}
+.mxu .wc-t b small{font-size:15px;color:#4A5A70}
+.mxu .wc-t span{font:800 13px Nunito,sans-serif;color:#4A5A70}
+.mxu .wc-b .btn{flex:none}
+.mxu .wc-f{display:flex;gap:5px;flex-wrap:nowrap}
+.mxu .wc-f span{flex:1 1 auto;min-width:0;justify-content:center;white-space:nowrap;display:inline-flex;align-items:center;gap:2px;padding:2px 5px;border-radius:10px;border:2px solid var(--ink);font:900 12px Nunito,sans-serif}
+.mxu .wc-f .wsc{width:18px;height:18px;margin-left:-2px;flex:none}
+html.mx-phone .mxu .wc-f{flex:1 1 100%}
+.mxu .wc-f .seal{width:18px;height:18px}
+.mxu .wc-f .new{background:#DCEEF6}.mxu .wc-f .fix{background:#FBDCD4}.mxu .wc-f .got{background:#FFF1C9}
+.mxu .dw .dly .dch .dnm{min-width:0;white-space:normal;line-height:1.15}
+html.mx-phone .mxu .dw{grid-template-columns:minmax(0,1fr)}
+html.mx-phone .mxu .wcard{flex-direction:row;flex-wrap:wrap;align-items:center;padding:10px 12px}
+html.mx-phone .mxu .wcard .dh{flex:1 1 100%}
+html.mx-phone .mxu .wc-b{flex:1}
+html.mx-phone .mxu .wc-b .sc-art{width:52px}
+
+.mxu .wc-b .wgo{flex:none;width:auto;height:52px;padding:0 20px;font-size:19px;border-radius:14px}
+.mxu .wc-t b{white-space:nowrap}
+html.mx-phone .mxu .wc-b .wgo{height:46px;padding:0 16px;font-size:17px}
+html.mx-phone .mxu .wcard{gap:8px}
 </style>
 
 <header class="mx-top mxu" id="mxTop">
@@ -1337,6 +1689,7 @@ html.mx-phone .mxu .tp-card{padding:12px}
   <section class="mx-scr" id="mxMe" hidden></section>
   <section class="mx-scr" id="mxSet" hidden></section>
   <section class="mx-scr" id="mxTeach" hidden></section>
+  <section class="mx-scr" id="mxWords" hidden></section>
 </div>
 
 <div id="mxModal"></div>
@@ -1565,7 +1918,7 @@ window.MXS = (() => {
     const args = [].slice.call(arguments, 1);
     return new Promise((res, rej) => {
       if (!API) { rej(new Error('offline')); return; }
-      const ok = r => { if (fn === 'saveProgress' || fn === 'saveDaily') { try { onSaved(r); } catch (e) { } } res(r); };
+      const ok = r => { if (fn === 'saveProgress' || fn === 'saveDaily' || fn === 'saveStorm' || fn === 'saveWords') { try { onSaved(r); } catch (e) { } } res(r); };
       if (APP && APP.api) { APP.api(fn, args).then(ok, rej); return; }
       const run = google.script.run.withSuccessHandler(ok).withFailureHandler(rej);
       if (BOOT.pass) run.api(BOOT.pass, fn, args);          
@@ -1667,6 +2020,83 @@ window.MXS = (() => {
     (last || fxNoop()).onfinish = () => { el.textContent = sb; };
   }
   const fx = { A: fxA, EZ, calm: fxCalm, spring: fxSpring, tween: fxTween, at: fxAt, burst: fxBurst, ring: fxRing, fly: fxFly, count: fxCount, roll: fxRoll };
+  /* ===== Finn in the corner (Dec 2026): he pops up bottom-right, plays one reaction and says a few words, then goes down.
+     finnSay(mood, text) — mood: wave · happy · combo · oops · think · cheer. Pictures: pics keys finn-<mood> (one strip of frames). ===== */
+  (function () {
+    if (window.finnSay) return;
+    const ANIM = { wave: ['wave', 5, 150], happy: ['happy', 6, 110], combo: ['combo', 6, 120], oops: ['oops', 5, 170], think: ['think', 5, 200], cheer: ['cheer', 6, 140] };
+    let el = null, tA = 0, tH = 0, tF = 0;
+    const calmNow = () => document.documentElement.classList.contains('calm') || matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function build() {
+      el = document.createElement('div'); el.className = 'finnc'; el.setAttribute('aria-live', 'polite');
+      el.innerHTML = '<div class="fc-say"><span></span></div><div class="fc-spr fc-c"></div>';
+      document.body.appendChild(el);
+      const st = document.createElement('style');
+      st.textContent = '.finnc{position:fixed;right:10px;bottom:var(--fc-b,10px);z-index:9000;display:flex;align-items:flex-end;gap:4px;pointer-events:none;visibility:hidden}' +
+        '.finnc.on{visibility:visible}.finnc.on .fc-c{animation:fcIn .5s cubic-bezier(.34,1.4,.64,1) both,fcIdle 2.4s .5s ease-in-out infinite}' +
+        '.finnc.out .fc-c{animation:fcOut .5s cubic-bezier(.5,0,.75,0) both}.finnc.out .fc-say{opacity:0 !important;transform:scale(.7) !important;transition-delay:0s !important}' +
+        '@keyframes fcIn{0%{transform:translateY(105%) scaleY(1.1)}70%{transform:translateY(-4%) scaleY(.96)}100%{transform:none}}' +
+        '@keyframes fcIdle{50%{transform:translateY(-3px) scaleY(1.02)}}' +
+        '@keyframes fcOut{0%{transform:none}25%{transform:translateY(4%) scaleY(.9)}45%{transform:translateY(-6%) scaleY(1.04)}100%{transform:translateY(110%) scaleY(1)}}' +
+        '.fc-spr{background-repeat:no-repeat;transform-origin:50% 100%}' +
+        '.finnc .fc-spr{width:var(--fc,140px);height:var(--fc,140px);background-repeat:no-repeat;filter:drop-shadow(0 4px 0 rgba(6,17,28,.35))}' +
+        '.finnc .fc-say{margin-bottom:calc(var(--fc,140px) * .55);max-width:220px;padding:8px 14px;border:3px solid #0A1726;border-radius:16px 16px 4px 16px;background:#FFF8E7;box-shadow:0 4px 0 #0A1726;font:800 18px/1.2 Nunito,Fredoka,sans-serif;color:#0A1726;transform:scale(.85);opacity:0;transform-origin:100% 100%;transition:transform .2s .12s,opacity .2s .12s}' +
+        '.finnc.on .fc-say.has{transform:none;opacity:1}.finnc .fc-say:not(.has){visibility:hidden}' +
+        'html.mx-phone .finnc{--fc:92px}html.mx-phone .finnc .fc-say{font-size:15px;max-width:170px;padding:6px 10px}' +
+        'html.calm .finnc .fc-c{animation:none !important}html.calm .finnc .fc-say{transition:opacity .2s}';
+      document.head.appendChild(st);
+    }
+    function place() {                                       // sit above a bottom tab bar when there is one
+      const tb = document.getElementById('mxTabbar'), r = tb && tb.offsetParent ? tb.getBoundingClientRect() : null;
+      el.style.setProperty('--fc-b', (r && r.top > innerHeight / 2 ? Math.round(innerHeight - r.top + 6) : 10) + 'px');
+    }
+    const FULL = { wave: 5, happy: 6, combo: 6, oops: 5, think: 5, cheer: 6 };
+    /* play one reaction on any .fc-spr box; it stays on its last frame (hold = true: go back to the still pose after a while) */
+    window.finnPlay = function (spr, mood, hold) {
+      const P = window.MX_PICS || {}, a = ANIM[mood] || ANIM.happy, src = P['finn-' + a[0]];
+      if (!spr || !src) return false;
+      const n = a[1], full = FULL[a[0]] || 6;
+      clearTimeout(spr.__t); clearTimeout(spr.__h);
+      spr.style.backgroundImage = 'url(' + src + ')';
+      spr.style.backgroundSize = (full * 100) + '% 100%';
+      const frame = i => { spr.style.backgroundPosition = (full > 1 ? i / (full - 1) * 100 : 0) + '% 0'; };
+      if (calmNow()) frame(n - 1);
+      else { let i = 0; frame(0); const step = () => { i++; if (i >= n) return; frame(i); spr.__t = setTimeout(step, a[2]); }; spr.__t = setTimeout(step, a[2]); }
+      if (spr.__loop && hold) { spr.__h = setTimeout(() => finnLoop(spr, spr.__loop, spr.__gap), n * a[2] + 900); return true; }
+      if (hold) spr.__h = setTimeout(() => { spr.style.backgroundImage = 'url(' + P['finn-wave'] + ')'; spr.style.backgroundSize = '500% 100%'; spr.style.backgroundPosition = '0 0'; }, n * a[2] + 1400);
+      return true;
+    };
+    /* play a reaction again and again (a short rest between) — Home and the boss band */
+    window.finnLoop = function (spr, mood, gap) {
+      if (!spr) return;
+      spr.__loop = mood; spr.__gap = gap || 1500;
+      const a = ANIM[mood] || ANIM.happy;
+      if (!finnPlay(spr, mood)) return;
+      if (calmNow()) return;
+      clearTimeout(spr.__h); spr.__h = setTimeout(() => { if (spr.isConnected && spr.__loop === mood) finnLoop(spr, mood, gap); }, a[1] * a[2] + spr.__gap);
+    };
+    window.finnSay = function (mood, text, ms) {
+      const bs = document.querySelector('#krkBand .fc-spr');           // in a boss fight Finn is already on screen: he reacts there
+      if (bs && bs.offsetParent) { finnPlay(bs, mood, true); return; }
+      if (!(window.MX_PICS || {})['finn-wave']) return;
+      if (!el) build();
+      place();
+      const spr = el.querySelector('.fc-spr'), say = el.querySelector('.fc-say');
+      say.querySelector('span').textContent = text || ''; say.classList.toggle('has', !!text);
+      clearTimeout(tH);
+      finnPlay(spr, mood);
+      el.classList.remove('out'); if (!el.classList.contains('on')) { void el.offsetWidth; el.classList.add('on'); }
+      document.documentElement.classList.add('fc-on');
+      tH = setTimeout(() => { el.classList.add('out'); tH = setTimeout(() => { el.classList.remove('on', 'out'); document.documentElement.classList.remove('fc-on'); }, 520); }, ms || 2400);
+    };
+    /* once per screen visit (gap ms) — Ranks, Shop, Progress, Word Scrolls */
+    const seen = {};
+    window.finnOnce = function (key, mood, text, gap) {
+      const now = Date.now(); if (seen[key] && now - seen[key] < (gap || 120000)) return;
+      seen[key] = now; setTimeout(() => window.finnSay(mood, Array.isArray(text) ? text[Math.floor(Math.random() * text.length)] : text, 2600), 500);
+    };
+    window.finnHide = () => { if (el) { clearTimeout(tH); el.classList.remove('on'); } };
+  })();
   /* ===================== 2.0 UI: popups, toasts ===================== */
   const XSVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="#F6EBD0" stroke-width="3.4" stroke-linecap="round"/></svg>';
   const CHEV = '<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="#4A5563" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -1697,7 +2127,7 @@ window.MXS = (() => {
   /* one popup system: navy title, Finn, cream content, cream secondary (left), gold primary (right) */
   function pop(o, onMount) {
     const root = $('#mxModal');
-    const finn = o.finn ? '<span class="finn">' + gator({ calm: '', happy: 'happy', worried: 'no', wave: 'wave' }[o.finn] || '') + '</span>' : '';
+    const finn = false ? '<span class="finn">' + gator({ calm: '', happy: 'happy', worried: 'no', wave: 'wave' }[o.finn] || '') + '</span>' : '';
     const mark = o.mark ? '<span class="mk ' + o.mark + '" aria-hidden="true">' + ({ ok: '✓', bad: '!', info: 'i' }[o.mark]) + '</span>' : '';
     const acts = (o.acts || []).map(a => '<button class="btn' + (a.cls ? ' ' + a.cls : '') + '" data-a="' + a.id + '">' + a.t + '</button>').join('');
     root.innerHTML = '<div class="mxu-pop mxu" role="dialog" aria-modal="true"><div class="modal"><div class="mhead' + (finn ? '' : ' nofinn') + '">' + finn + '<h2>' + o.title + '</h2>' + mark +
@@ -1801,7 +2231,7 @@ window.MXS = (() => {
   
   const usingId = t => (t === 'avatar' ? (safeId(shopData().using.avatar) || autoAvatar(ME && ME.profile && ME.profile.name)) : shopData().using[t]);
   const owns = id => { const it = shopItem(id); return !!it && (!it.price || shopData().owned.indexOf(id) >= 0); };
-  const earned = () => totals().coins + (API ? 0 : PREVIEW_COINS);
+  const earned = () => totals().coins + ((ME && Number(ME.wordCoins)) || 0) + (API ? 0 : PREVIEW_COINS);   // + Word Scrolls coins (their own row in Code.gs)
   const coinsLeft = () => Math.max(0, earned() - (Number(shopData().spent) || 0));
 
    
@@ -1837,6 +2267,12 @@ window.MXS = (() => {
   function chapStyle(title, fallback) {
     const c = bookColor(title);
     return c ? 'background:' + c.p + ';--chapD:' + c.d : 'background:' + esc(fallback || '#2E86AB');
+  }
+  /* chapter tag in the book colour, e.g. 4A / Ch 2 (instead of the round sea emblem) */
+  function chapTag(x, size) {
+    const m = String((x && x.title) || '').match(/^(\d[A-Z])\s*Ch\s*(\d+)/i), c = bookColor(x && x.title);
+    if (!m) return '<span class="emb"' + (size ? ' style="width:' + size + 'px;height:' + size + 'px"' : '') + '>' + emblem((x && x.icon) || '?', x && x.color) + '</span>';
+    return '<span class="chtag" style="background:' + (c ? c.p : '#2E86AB') + ';--chapD:' + (c ? c.d : '#1B5E7A') + (size ? ';--cs:' + size + 'px' : '') + '"><small>' + esc(m[1]) + '</small><b>Ch ' + esc(m[2]) + '</b></span>';
   }
   let paintCoins = null;
   function paint() {
@@ -1903,13 +2339,14 @@ window.MXS = (() => {
   function levelUp(L, coins) {
     const el = document.createElement('div');
     el.className = 'mxu-lvup'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', 'Level up');
-    el.innerHTML = '<i class="pil"></i><div class="in">' + gator('happy') + '<h2>Level up!</h2>' +
+    el.innerHTML = '<i class="pil"></i><div class="in"><h2>Level up!</h2>' +
       '<div class="n"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="none" stroke="#0A1726" stroke-width="9"/><circle class="rf" cx="50" cy="50" r="46" fill="none" stroke="#F4B63F" stroke-width="7" stroke-linecap="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"/></svg><b>' + Math.max(1, L.level - 1) + '</b></div>' +
       (coins ? '<div class="c">' + COIN + '+' + coins + ' coins</div>' : '') + '<div class="k">Tap to continue</div></div>';
     $$('.in>*', el).forEach((n, i) => { n.style.animationDelay = (i * 0.12).toFixed(2) + 's'; });
     let ready = false; setTimeout(() => { ready = true; }, fxCalm() ? 0 : 900);
     el.addEventListener('click', () => { if (!ready) return; fxA(el, [{ opacity: 1 }, { opacity: 0 }], { d: 220, f: 'forwards' }).onfinish = () => el.remove(); });
     document.body.appendChild(el);
+    if (window.finnSay) setTimeout(() => finnSay('cheer', 'Level up!', 3200), 300);
     try { if (OPTS.onLevelUp) OPTS.onLevelUp(L); } catch (e) { }
     const n = $('.n', el), num = $('.n b', el), rf = $('.rf', el), c = $('.c', el);
     if (fxCalm()) { rf.style.strokeDashoffset = 0; num.textContent = L.level; return; }
@@ -1947,8 +2384,10 @@ window.MXS = (() => {
     const L = seas(), LL = myLevel();
     let rows = '';
     L.forEach(x => {
+      let head = false;
       x.islands.forEach((nm, i) => {
         if (!x.unlocked[i] || x.stars[i] >= 3) return;
+        if (!head) { head = true; rows += '<p class="lv-ch">' + chapTag(x, 40) + '<b>' + esc(x.name) + '</b></p>'; }
         const inner = '<span class="no">' + (i + 1) + '</span><span class="nm">' + esc(nm) + '</span><span class="stz">' + [0, 1, 2].map(k => smallStar(k < x.stars[i])).join('') + '</span>';
         if (x.id === OPTS.sea) rows += '<button class="irow" data-i="' + i + '" style="width:100%;cursor:pointer;font:inherit">' + inner + '</button>';
         else { const u = seaUrl(x.id, i + 1); rows += u ? '<a class="irow" href="' + esc(u) + '" target="_top" style="text-decoration:none">' + inner + '</a>' : '<div class="irow">' + inner + '</div>'; }
@@ -1974,7 +2413,7 @@ window.MXS = (() => {
     me: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="12" width="4.5" height="8.5" fill="#F4B63F" stroke="#0A1726" stroke-width="2"/><rect x="9.75" y="7" width="4.5" height="13.5" fill="#56D9A4" stroke="#0A1726" stroke-width="2"/><rect x="16" y="3.5" width="4.5" height="17" fill="#8EC5FF" stroke="#0A1726" stroke-width="2"/></svg>',
     gear: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="#C9A7FF" stroke="#0A1726" stroke-width="2" stroke-dasharray="4 2.3"/><circle cx="12" cy="12" r="3.2" fill="#F6EBD0" stroke="#0A1726" stroke-width="2"/></svg>'
   };
-  const SCR = { home: 'mxHome', shop: 'mxShop', board: 'mxBoard', me: 'mxMe', set: 'mxSet', teach: 'mxTeach' };
+  const SCR = { home: 'mxHome', shop: 'mxShop', board: 'mxBoard', me: 'mxMe', set: 'mxSet', teach: 'mxTeach', words: 'mxWords' };
   let tabInd = null, tabStop = null, tabX = null, tabW = null;
   function setTab(tab) {
     $$('#mxTabbar .mxu-tab').forEach(b => { b.classList.toggle('on', b.dataset.tab === tab); b.setAttribute('aria-current', b.dataset.tab === tab ? 'page' : 'false'); });
@@ -1997,7 +2436,7 @@ window.MXS = (() => {
     tabStop = fxSpring({ from: 0, to: 1, k: 300, c: 26, set: t => put(x0 + (x1 - x0) * t, w0 + (w1 - w0) * t) });
   }
   window.addEventListener('resize', () => { tabX = null; const on = $('#mxTabbar .mxu-tab.on'); setTimeout(() => moveTabInd(on && on.dataset.tab), 60); });
-  const TAB_ORDER = ['home', 'map', 'board', 'shop', 'me', 'set', 'teach'];
+  const TAB_ORDER = ['home', 'words', 'map', 'board', 'shop', 'me', 'set', 'teach'];
   function show(name) {
     if (!ME) return;
     if (name === 'harbour') name = 'home';
@@ -2010,8 +2449,8 @@ window.MXS = (() => {
     screen = name;
     document.documentElement.classList.toggle('mx-onhome', name === 'home');   // the Add-to-Home-Screen card only shows on Home
     document.body.className = 'tabs';
-    setTab(name === 'teach' ? 'set' : name);
-    if (name === 'home') renderHome(); else if (name === 'board') openBoard(); else if (name === 'me') renderMe(); else if (name === 'shop') renderShop(); else if (name === 'teach') renderTeach(); else renderSet();
+    setTab(name === 'teach' ? 'set' : name === 'words' ? (OPTS.sea ? 'map' : 'home') : name);
+    if (name === 'home') renderHome(); else if (name === 'board') openBoard(); else if (name === 'me') renderMe(); else if (name === 'shop') renderShop(); else if (name === 'teach') renderTeach(); else if (name === 'words') renderWords(); else renderSet();
     window.scrollTo(0, 0);
     if (prev && prev !== name) pageIn($('#' + SCR[name]), TAB_ORDER.indexOf(name) > TAB_ORDER.indexOf(prev) ? 1 : -1);
   }
@@ -2069,6 +2508,7 @@ window.MXS = (() => {
   const lvLocked = it => !!(it && it.lv && !(ME && ME.teacher) && myLevel().level < it.lv);
   const swatch = (it, view, big) => it.type === 'avatar' ? avatar((ME.profile || {}).name, it.id) : it.type === 'frame' ? miniPlate(it.id, view.color) : it.type === 'color' ? miniPlate(view.frame, it.id) : '<span class="mx-ttl ' + safeId(it.id) + '">' + esc(it.name) + '</span>';
   function renderShop() {
+    if (window.finnOnce) finnOnce('shop', 'wave', ['Treasure time!', 'Pick something cool!']);
     const sd = shopData(), left = coinsLeft(), pr = ME.profile || {};
     const view = {}; SHOP_TYPES.forEach(t => { view[t] = shopSel[t] || usingId(t); });
     const selId = view[shopCat], sel = shopItem(selId);
@@ -2098,7 +2538,7 @@ window.MXS = (() => {
       '<section style="display:flex;flex-direction:column;gap:16px;min-width:0;min-height:0"><div class="seg" role="tablist" aria-label="Shop" style="align-self:flex-start">' +
       SHOP_TYPES.map(t => '<button role="tab" data-c="' + t + '"' + (t === shopCat ? ' class="on"' : '') + '>' + CAT_NAME[t] + '</button>').join('') + '</div>' + grid + '</section></main>';
     $$('#mxShop .seg button').forEach(b => b.addEventListener('click', () => { shopCat = b.dataset.c; renderShop(); }));
-    $$('#mxShop .mx-item').forEach(b => b.addEventListener('click', () => { shopSel[shopCat] = b.dataset.id; renderShop(); }));
+    $$('#mxShop .mx-item').forEach(b => b.addEventListener('click', () => { shopSel[shopCat] = b.dataset.id; renderShop(); if (window.finnOnce) finnOnce('shopPick', 'happy', ['Looks great!', 'Nice choice!', 'So cool!', 'I like it!'], 6000); }));
     const bb = $('#mxBuy');
     if (bb && bb.dataset.act === 'buy') {        // H6: hold the button until it fills, then it is bought
       let ha = null, done = false;
@@ -2128,7 +2568,7 @@ window.MXS = (() => {
       const act = bb.dataset.act;
       if (act === 'use') useIt(sel);
       else if (act === 'buy') return;
-      else if (act === 'poor') toast('Not enough coins. Play more!', 'bad');
+      else if (act === 'poor') { toast('Not enough coins. Play more!', 'bad'); if (window.finnSay) finnSay('think', 'Play more to get coins!', 2400); }
       else if (act === 'lv') toast('Reach Lv ' + sel.lv + ' first!', 'info');
     });
   }
@@ -2146,6 +2586,8 @@ window.MXS = (() => {
       body: '<div class="mx-mycard">' + plate({ name: pr.name || 'You', lv: myLevel().level, a: u.avatar, f: u.frame, c: u.color, t: u.title }, { noRank: true, val: STAR + totals().stars }) + '</div>' +
         '<p>' + esc(it.name) + ' is on your name plate now.</p>', acts: [{ t: 'OK', id: 'ok' }] });
   }
+
+  buyIt = (orig => function (it) { const r = orig.apply(this, arguments); setTimeout(() => { if (window.finnSay && it && owns(it.id)) finnSay('cheer', 'It suits you!', 2600); }, 900); return r; })(buyIt);
   
   const shopMerge = (base, s) => Object.assign({}, base, s, { items: (s.items && s.items.length ? s.items : base.items) });
   function setShop(s) { if (s) ME.shop = shopMerge(ME.shop, s); }
@@ -2255,7 +2697,9 @@ window.MXS = (() => {
     };
     const card = L.length ? '<div class="ctrack">' + L.map((_, k) => cardOf(k)).join('') + '</div>' : '<div class="empty">No seas yet.</div>';
     const nm = pr.name ? String(pr.name).trim().split(/\s+/).slice(-2).join(' ') : '';
-    const hello = k => { const y = L[k], n = y ? nextIsland(y) : 0; return (nm ? 'Hi, ' + esc(nm) + '! ' : '') + 'Ready to sail?' + (y ? '<small>' + (chap(k).book ? chap(k).book + ' Ch ' + chap(k).ch + ' · ' : '') + '<span class="hl">Island ' + (n + 1) + '</span> is waiting for you.</small>' : ''); };
+    if (window.__fcAway === undefined) { let last = 0; try { last = +localStorage.getItem('mx-lastseen') || 0; localStorage.setItem('mx-lastseen', Date.now()); } catch (e) { } window.__fcAway = !!last && Date.now() - last > 3 * 864e5; }
+    const hello = k => { const y = L[k], n = y ? nextIsland(y) : 0; return '<i class="hi-tag">FINN</i>' + (nm ? '<b class="hi-n">Hi, ' + esc(nm) + '!</b> ' : '') + '<span class="hi-q">' + (window.__fcAway ? 'I missed you!' : 'Ready to sail?') + '</span>' + (y ? '<small>' + (chap(k).book ? chap(k).book + ' Ch ' + chap(k).ch + ' · ' : '') + '<span class="hl">Island ' + (n + 1) + '</span> is waiting for you.</small>' : ''); };
+    setTimeout(() => { const hf = document.getElementById('mxHomeFinn'); if (!hf || !window.finnPlay) return; if (window.__fcAway && !window.__fcAwayDone) { window.__fcAwayDone = 1; finnPlay(hf, 'happy'); setTimeout(() => hf.isConnected && finnLoop(hf, 'wave', 1600), 2200); } else finnLoop(hf, 'wave', 1600); hf.onclick = () => finnPlay(hf, 'happy', true); }, 400);
     const dailyCard = () => {
       const d = homeDaily, k = d && d.sea ? L.findIndex(y => y.id === d.sea) : -1;
       let body;
@@ -2273,7 +2717,7 @@ window.MXS = (() => {
       [12, 28, 55, 70, 91].map((x, i) => '<i class="du" style="left:' + x + '%;top:' + (15 + (i * 17) % 60) + '%;animation-delay:' + (i * .7).toFixed(1) + 's"></i>').join('') + '</div>';
     $('#mxHome').innerHTML = amb + '<main class="page home">' +
       '<section style="display:flex;flex-direction:column;gap:10px;min-width:0">' +
-        '<div class="hello">' + gator('look') + '<div class="bubble">' + hello(homeIdx) + '</div></div>' +
+        '<div class="hello">' + ((window.MX_PICS || {})['finn-wave'] ? '<div class="gator fc-spr" id="mxHomeFinn" style="background-image:url(' + window.MX_PICS['finn-wave'] + ');background-size:500% 100%;background-repeat:no-repeat"></div>' : gator('look')) + '<div class="bubble">' + hello(homeIdx) + '</div></div>' +
         '<h2 class="h-sec">Continue your voyage</h2>' +
         '<div class="carousel" id="mxCar">' + card + (L.length > 1 ? '<button class="icon l" data-d="-1" aria-label="Previous sea">' + ARROW('l') + '</button><button class="icon r" data-d="1" aria-label="Next sea">' + ARROW('r') + '</button>' : '') + '</div>' +
         (x ? '<button class="btn play" id="mxPlay">PLAY ›<i class="shine" aria-hidden="true"></i></button>' : '') +
@@ -2294,7 +2738,7 @@ window.MXS = (() => {
           goal = me.rk === 1 ? 'You are #1!' : above ? ((above.xp || 0) - (me.xp || 0) + 1) + ' XP to pass #' + above.rk : '';
         }
       }
-      return dailyCard() + '<div class="stats4">' + stat(lvRing(LL, 40), 'Lv ' + LL.level, 'Level') + stat(COIN, coinsLeft().toLocaleString('en'), 'Coins') +
+      return '<div class="dw' + (wordSeas().length ? '' : ' one') + '">' + wordsCard() + dailyCard() + '</div><div class="stats4">' + stat(lvRing(LL, 40), 'Lv ' + LL.level, 'Level') + stat(COIN, coinsLeft().toLocaleString('en'), 'Coins') +
           stat(STAR, T.stars + '<small>/' + T.max + '</small>', 'Stars') + stat(TROPHY, rk, 'in ' + esc(myLevelTag())) + '</div>' +
         '<div class="card voy"><h2 class="cz" style="margin:0;font-size:17px;letter-spacing:2px">TOP VOYAGERS</h2>' + voy + (goal ? '<span class="goal">' + goal + '</span>' : '') + '</div>';
     }
@@ -2306,6 +2750,7 @@ window.MXS = (() => {
       if (x.id === OPTS.sea) { close(); if (OPTS.openMap) OPTS.openMap(); return; }
       const u = seaUrl(x.id); if (u) location.href = u; else toast('Coming soon', 'info');
     });
+    wLoad();
     loadHomeRanks();
     loadDaily();
     const hr = $('#mxHomeR');
@@ -2317,15 +2762,15 @@ window.MXS = (() => {
   function homeCarousel(L, hello, onPick) {
     const car = $('#mxCar'); if (!car || !L.length) return;
     // side cards peek out a little behind the middle one (Dec 2026: narrower); 3+ seas go round and round
-    const cards = $$('.seacard', car), n = L.length, W0 = cards[0] ? cards[0].offsetWidth : 360, GAP = Math.round(W0 * (document.documentElement.classList.contains('mx-phone') ? .74 : .64));
+    const cards = $$('.seacard', car), n = L.length, W0 = cards[0] ? cards[0].offsetWidth : 360, GAP = Math.round(W0 * (document.documentElement.classList.contains('mx-phone') ? .40 : .31));
     const loop = n >= 3, mod = x => ((x % n) + n) % n, wrap = d => loop ? mod(d + n / 2) - n / 2 : d;
     if (HC && HC.stop) HC.stop();
     HC = { p: homeIdx, stop: null, drag: null, k: homeIdx };
     const render = () => {
       cards.forEach((c, i) => {
         const d = wrap(i - HC.p), ad = Math.abs(d);
-        c.style.transform = 'translate(-50%,-50%) translateX(' + (d * GAP).toFixed(1) + 'px) rotateY(' + Math.max(-44, Math.min(44, -d * 40)).toFixed(1) + 'deg) scale(' + Math.max(.62, 1 - ad * .24).toFixed(3) + ')';
-        c.style.opacity = Math.max(0, Math.min(1, 1.35 - ad * .7)).toFixed(3);
+        c.style.transform = 'translate(-50%,-50%) translateX(' + (d * GAP).toFixed(1) + 'px) rotateY(' + Math.max(-44, Math.min(44, -d * 40)).toFixed(1) + 'deg) scale(' + Math.max(.7, 1 - ad * .12).toFixed(3) + ')';
+        c.style.opacity = (ad <= 1 ? 1 - ad * .35 : Math.max(0, .65 - (ad - 1) * .9)).toFixed(3);   // side cards .65 (art direction)
         c.style.zIndex = 20 - Math.round(ad * 4);
         c.style.visibility = ad > 2.2 ? 'hidden' : '';
         const t = $('.top', c); if (t) t.style.transform = 'translateX(' + (-d * 20).toFixed(1) + 'px)';   // depth: content drifts a little, the card background stays
@@ -2426,6 +2871,7 @@ window.MXS = (() => {
     else if (cr.right > rr.right) row.scrollLeft += cr.right - rr.right + 8;
   }
   function renderBoard() {
+    if (window.finnOnce) finnOnce('ranks', 'wave', ['Who is the best sailor?', 'Can you reach the top 3?', 'Climb up the ranks!']);
     if (lbTab === 'coins') lbTab = 'stars';        // Dec 2026: no coin ranking (coins are for spending)
     const sl = boardSeas();
     if (lbScope !== 'ALL' && !sl.some(x => x.id === lbScope)) lbScope = 'ALL';
@@ -2439,17 +2885,19 @@ window.MXS = (() => {
     if (ME.teacher) aside += '<div class="navlist row" id="mxLbLevels" style="flex-direction:row;flex-wrap:wrap"></div>';
     if (!isLv) aside += '<p class="label">Sea</p><div class="navlist row" id="mxLbScope">' +
       '<button class="navbtn' + (lbScope === 'ALL' ? ' on' : '') + '" data-s="ALL"><span class="emb">' + ALLEMB + '</span>All seas<span class="n">' + my(null) + '</span></button>' +
-      sl.map(x => '<button class="navbtn' + (lbScope === x.id ? ' on' : '') + '" data-s="' + esc(x.id) + '"><span class="emb">' + emblem(x.icon || '?', x.color) + '</span>' + esc(x.name) + '<span class="n">' + my(x) + '</span></button>').join('') + '</div>';
+      sl.map(x => '<button class="navbtn' + (lbScope === x.id ? ' on' : '') + '" data-s="' + esc(x.id) + '">' + chapTag(x) + '' + esc(x.name) + '<span class="n">' + my(x) + '</span></button>').join('') + '</div>';
     let list = '', goal = '';
     if (!lbData) list = '<div class="empty">Loading…</div>';
     else if (lbData.error) list = '<div class="empty">Ranks need the internet. Try again later.</div>';
     else {
       const all = ranked(lbData, lbTab), ic = lbTab === 'stars' ? STAR : lbTab === 'coins' ? COIN : '';
-      const row = r => plate(r, { rank: r.rk, val: isLv ? (r.xp || 0).toLocaleString('en') + ' XP' : ic + (r[lbTab] || 0) });
+      const row = r => { const h = plate(r, { rank: r.rk, val: isLv ? (r.xp || 0).toLocaleString('en') + ' XP' : ic + (r[lbTab] || 0) }); return r.rk <= 3 ? h.replace('class="mx-lbrow np ', 'class="mx-lbrow np rk' + r.rk + ' ') : h; };
       const top = all.filter(r => r.rk <= TOP_N), me = all.find(r => r.me), meRaw = lbData.find(r => r.me);
       list = top.length ? '<div class="lgrid">' + top.map(row).join('') + '</div>' : '<div class="empty">Be the first!</div>';
       if (meRaw && !top.some(r => r.me)) list += (top.length ? '<div class="lgap" aria-hidden="true">• • •</div>' : '') + '<div class="lme">' + row(me || meRaw) + '</div>';
       const unit = lbTab === 'stars' ? ' ★' : lbTab === 'coins' ? ' coins' : ' XP', key = isLv ? 'xp' : lbTab;
+      if (me && me.rk) { const rk = 'mx-rk:' + lbTab + ':' + lbScope; let was = 0; try { was = +localStorage.getItem(rk) || 0; localStorage.setItem(rk, me.rk); } catch (e) { }
+        if (was && me.rk < was && window.finnSay) setTimeout(() => finnSay('combo', 'You moved up! #' + me.rk, 2800), 700); }
       if (me && me.rk === 1) goal = 'You are #1!';
       else if (me) { const above = all.filter(r => r.rk < me.rk).pop(); if (above) goal = ((above[key] || 0) - (me[key] || 0) + 1) + unit + ' to pass #' + above.rk; }
       else if (meRaw) goal = 'Get 1' + unit + ' to join!';
@@ -2465,12 +2913,13 @@ window.MXS = (() => {
    
   let meIdx = -1;
   function renderMe() {
+    if (window.finnOnce) finnOnce('me', 'happy', ['Look how far you sailed!', 'Great work so far!']);
     const pr = ME.profile || {}, t = totals(), L = seas(), LL = myLevel();
     if (meIdx < 0 || meIdx >= L.length) meIdx = Math.max(0, L.findIndex(x => x.id === OPTS.sea));
     const tile = (ic, v, label) => '<div class="tile">' + ic + '<div><b>' + v + '</b><span>' + label + '</span></div></div>';
     const aside = '<aside class="measide" style="display:flex;flex-direction:column;gap:14px;min-width:0">' +
-      '<div class="card" style="display:flex;align-items:center;gap:12px;padding:12px 14px">' + avatar(pr.name || 'Me', usingId('avatar')).replace('class="mx-av', 'style="width:56px;height:56px" class="mx-av') +
-        '<div style="min-width:0"><b style="display:block;font-size:19px">' + esc(pr.name || (API ? '' : 'Preview')) + '</b><span style="display:block;font-weight:800;font-size:15px;color:#4A5563">' + (pr.cls ? esc(pr.cls) + (pr.no ? ' · No. ' + esc(pr.no) : '') : '') + '</span></div></div>' +
+      '<div class="card meplate"><div class="mx-mycard">' + plate({ name: pr.name || (API ? 'You' : 'Preview'), lv: LL.level, a: usingId('avatar'), f: usingId('frame'), c: usingId('color'), t: usingId('title') }, { noRank: true, val: STAR + t.stars }) + '</div>' +
+        (pr.cls ? '<span class="mp-cls">' + esc(pr.cls) + (pr.no ? ' · ' + esc(String(pr.no)) : '') + '</span>' : '') + '</div>' +
       '<div class="card" style="display:flex;align-items:center;gap:12px;padding:12px 14px">' + lvRing(LL, 54) +
         '<div style="flex:1;min-width:0"><b style="display:block;font-size:19px">Level ' + LL.level + '</b>' +
         '<div class="xptrack" style="flex:none;margin:6px 0 4px"><div class="xpfill" style="width:' + (LL.need ? LL.into / LL.need * 100 : 0).toFixed(1) + '%"></div><em>' + LL.into + ' / ' + LL.need + ' XP</em></div>' +
@@ -2484,7 +2933,7 @@ window.MXS = (() => {
       const rows = Math.ceil(x.islands.length / 2);
       sec = '<div class="card" style="display:flex;align-items:center;gap:12px;padding:10px 12px">' +
         '<button class="icon" data-d="-1" aria-label="Previous sea"' + (L.length < 2 ? ' style="display:none"' : meIdx > 0 ? '' : ' style="visibility:hidden"') + '>' + ARROW('l') + '</button>' +
-        '<span class="emb" style="width:46px;height:46px">' + emblem(x.icon || '?', x.color) + '</span>' +
+        chapTag(x, 50) +
         '<div style="flex:1;min-width:0"><b class="cz" style="display:block;font-size:22px;line-height:1.1">' + esc(x.name) + '</b>' +
         '<div style="display:flex;align-items:center;gap:10px;margin-top:6px"><div class="bar" style="flex:1"><i style="width:' + pct + '%"></i></div><b style="font-size:16px;white-space:nowrap">★ ' + x.total + ' / ' + x.max + '</b></div></div>' +
         '<button class="icon" data-d="1" aria-label="Next sea"' + (L.length < 2 ? ' style="display:none"' : meIdx < L.length - 1 ? '' : ' style="visibility:hidden"') + '>' + ARROW('r') + '</button></div>' +
@@ -2499,6 +2948,23 @@ window.MXS = (() => {
     $$('#mxMe [data-d]').forEach(b => b.addEventListener('click', () => { meIdx += +b.dataset.d; renderMe(); }));
   }
 
+  /* "Add to Home Screen": a short picture guide (it used to be a card at the bottom of Home) */
+  const A2HS = {
+    home: '<svg viewBox="0 0 24 24" fill="none" stroke="#F5B82E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2.5" width="14" height="19" rx="3"/><path d="M12 8.5v7M8.5 12h7"/></svg>',
+    share: '<svg viewBox="0 0 24 24" fill="none" stroke="#2F7BE0" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 9H6a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V10a1 1 0 0 0-1-1h-2"/><path d="M12 15V3M8 6.5L12 2.5l4 4"/></svg>',
+    add: '<svg viewBox="0 0 24 24" fill="none" stroke="#0A1726" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path d="M12 8v8M8 12h8"/></svg>',
+    tap: '<svg viewBox="0 0 24 24" fill="none" stroke="#1E9E6A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>'
+  };
+  function a2hsHelp() {
+    const done = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+    const step = (n, ic, t) => '<li class="a2-st"><b class="a2-n">' + n + '</b><span class="a2-ic">' + ic + '</span><span class="a2-t">' + t + '</span></li>';
+    pop({ title: done ? 'You have the app!' : 'Make it an app', finn: 'happy', mark: done ? 'ok' : '',
+      body: done ? '<p>You opened Mathlantis from your Home Screen. Well done!</p>' :
+        '<ol class="a2-steps">' + step(1, A2HS.share, 'Tap <b>Share</b> at the top of Safari.') + step(2, A2HS.add, 'Tap <b>Add to Home Screen</b>.') +
+        step(3, A2HS.tap, 'Tap <b>Add</b>. Then open Mathlantis from your Home Screen.') + '</ol>',
+      acts: [{ t: 'OK', id: 'ok' }] });
+  }
+
   const tUrl = () => (APP ? APP.teacherUrl || '' : ME.teacherUrl || '');
   function renderSet() {
     const pr = ME.profile || {}, sw = on => '<span class="switch' + (on ? ' on' : '') + '" aria-hidden="true"></span>';
@@ -2511,7 +2977,8 @@ window.MXS = (() => {
       row(ICON.board, 'Class', '<span class="sv">' + esc(pr.cls ? pr.cls + (pr.no ? ' · No. ' + pr.no : '') : MINUS) + '</span>') +
       (API && ME.email && ME.email !== 'local' ? row(ICON.qs, 'Account', '<span class="sv">' + esc(ME.email) + '</span>') : '') + '</div></section>';
     let right = '<section style="display:flex;flex-direction:column;gap:10px;min-width:0">';
-    if (APP && APP.signOut) right += '<p class="label">This iPad</p><div class="group"><button class="srow" id="mxSignOut">' + sic(ICON.user) + '<span class="sl">Sign out</span>' + CHEV + '</button></div>';
+    right += '<p class="label">This iPad</p><div class="group"><button class="srow" id="mxA2hs">' + sic(A2HS.home) + '<span class="sl">Add to Home Screen<small class="ssub">Use Mathlantis like an app</small></span>' + CHEV + '</button>' +
+      (APP && APP.signOut ? '<button class="srow" id="mxSignOut">' + sic(ICON.user) + '<span class="sl">Sign out</span>' + CHEV + '</button>' : '') + '</div>';
     if (ME.teacher) right += '<p class="label" style="margin-top:8px;display:flex;align-items:center;gap:8px">Teacher <span class="tchip">Only teachers see this</span></p><div class="group" style="border-style:dashed;box-shadow:none">' +
       '<button class="srow" id="mxTeachBtn">' + sic(ICON.chart) + '<span class="sl">Teacher page<small class="ssub">Unlock islands · class progress</small></span>' + CHEV + '</button>' +
       (OPTS.unlockAll ? '<button class="srow" id="mxUnlockAll">' + sic(ICON.key) + '<span class="sl">Unlock all islands</span>' + CHEV + '</button>' : '') + '</div>';
@@ -2522,6 +2989,7 @@ window.MXS = (() => {
     $('#mxSwMotion').addEventListener('click', e => { prefs.calm = !prefs.calm; savePrefs(); flip(e.currentTarget, () => { applyPrefs(); renderSet(); }); });
     const ub = $('#mxUnlockAll'); if (ub) ub.addEventListener('click', () => OPTS.unlockAll());
     const tb = $('#mxTeachBtn'); if (tb) tb.addEventListener('click', openTeacher);
+    $('#mxA2hs').addEventListener('click', a2hsHelp);
     const so = $('#mxSignOut'); if (so) so.addEventListener('click', () => pop({ title: 'Sign out?', finn: 'calm', body: '<p>Only sign out if this is not your iPad.</p>',
       acts: [{ t: 'Cancel', cls: 'cream', id: 'no' }, { t: 'Sign out', id: 'yes' }], on: { yes: () => APP.signOut() } }));
   }
@@ -2653,11 +3121,12 @@ window.MXS = (() => {
     if (!TP.levels.length && !TP.busy) { const c = lsGet(tpKey()); if (c && c.d && c.d.parts) { tpApply(c.d, c.at || 0); tpLoad('', true); } }   // last copy first, then the new one
     const R = $('#mxTeach'), D = TP.data[TP.lv];
     const keep = { main: R.querySelector('.tp-main') ? R.querySelector('.tp-main').scrollTop : 0, rep: R.querySelector('.tp-rep .tp-rb') ? R.querySelector('.tp-rep .tp-rb').scrollTop : 0 };
-    const seg = '<div class="tp-seg" role="tablist">' + ['unlock', 'progress', 'seas'].map(p => '<button role="tab" data-p="' + p + '" aria-selected="' + (TP.page === p) + '"' + (TP.page === p ? ' class="on"' : '') + '>' + (p === 'unlock' ? 'Unlock' : p === 'seas' ? 'Seas' : 'Progress') + '</button>').join('') + '</div>';
+    const seg = '<div class="tp-seg" role="tablist">' + ['unlock', 'progress', 'seas', 'gloss'].map(p => '<button role="tab" data-p="' + p + '" aria-selected="' + (TP.page === p) + '"' + (TP.page === p ? ' class="on"' : '') + '>' + ({ unlock: 'Unlock', seas: 'Seas', gloss: 'Glossary' }[p] || 'Progress') + '</button>').join('') + '</div>';
     const meta = TP.page === 'progress' && D ? '<span class="tp-meta">' + TP_ICON.live + 'Live · updated ' + new Date(TP.at[TP.lv]).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', second: '2-digit' }) +
       '<button class="tp-ref" aria-label="Refresh">' + TP_ICON.ref + '</button></span>' : '';
     let body;
     if (TP.page === 'seas') body = tpSeasPage();
+    else if (TP.page === 'gloss') body = tpGlossPage();
     else if (!D) body = '<div class="empty tp-empty">' + esc(TP.err || 'Loading…') + (TP.err ? '<button class="btn tp-retry">Try again</button>' : '') + '</div>';
     else {
       if (TP.sea[TP.lv] == null) { const R0 = tpModel(D).R; TP.sea[TP.lv] = R0.length ? R0[R0.length - 1].k : 0; }   // start on the chapter played last
@@ -2684,9 +3153,43 @@ window.MXS = (() => {
     if (!all.length) return head + '<p class="tp-foot">No wrong answers kept yet. They are kept from rounds played on the new version.</p></section>';
     const isl = [...new Set(all.map(m => m[1]))].sort((a, b) => a - b);
     return head + isl.map(j => '<div class="tp-mi"><h3><span class="tp-in">' + (j + 1) + '</span>' + esc(sea.islands[j] || '') + '</h3>' +
-      all.filter(m => m[1] === j).map(m => '<div class="tp-mr"><span class="tp-mq">' + esc(m[2] || 'Question') + '</span>' +
-        '<span class="tp-pill bad">' + TP_ICON.bad + 'Picked ' + esc(m[3]) + '</span>' + (m[4] ? '<span class="tp-pill good">Right ' + esc(m[4]) + '</span>' : '') +
-        '<b class="tp-mn" data-tip="' + esc(tpN(m[6], 'student') + ', ' + tpN(m[5], 'time')) + '">' + tpN(m[6], 'student') + '</b></div>').join('') + '</div>').join('') + '</section>';
+      all.filter(m => m[1] === j).map(m => '<div class="tp-mr"><div class="tp-mh"><b class="tp-mq">' + esc(m[2] || 'Question') + '</b>' +
+        '<b class="tp-mn" data-tip="' + esc(tpN(m[6], 'student') + ', ' + tpN(m[5], 'time')) + '">' + tpN(m[6], 'student') + '</b></div><div class="tp-mp">' +
+        '<span class="tp-pill bad">' + TP_ICON.bad + 'Picked ' + esc(m[3]) + '</span>' + (m[4] ? '<span class="tp-pill good">Right ' + esc(m[4]) + '</span>' : '') + '</div></div>').join('') + '</div>').join('') + '</section>';
+  }
+
+  /* ---------- Class Storm of one sea for this level (Dec 2026) ---------- */
+  function tpStorm(D, k) {
+    const x = (D.storm || []).find(s => s.k === k), sea = D.seas[k];
+    const head = '<section class="tp-card tp-storm"><h2>The Kraken<span class="tp-sub2">the whole-level Boss · wakes when the class has sailed far</span></h2>';
+    if (!x) return head + '<p class="tp-foot">Needs the new Code.gs.</p></section>';
+    const bar = (a, b) => '<span class="tp-sbar"><i style="width:' + Math.min(100, Math.round(a / Math.max(1, b) * 100)) + '%"></i></span>';
+    const status = x.open ? '<span class="tp-pill good">Open</span>' : '<span class="tp-pill">' + x.pct + '%</span>';
+    const modes = [['auto', 'Auto'], ['on', 'Open now'], ['off', 'Closed']].map(([m, l]) => '<button class="tp-sm' + (x.mode === m ? ' on' : '') + '" data-mode="' + m + '" data-k="' + k + '">' + l + '</button>').join('');
+    const rows = x.concepts.map(j => { const i = x.islands[j] || {}, sa = i.stormQ ? Math.round(i.stormF / i.stormQ * 100) : null;
+      return '<tr><td><span class="tp-in">' + (j + 1) + '</span>' + esc(sea.islands[j] || '') + '</td><td>' + (i.acc == null ? '–' : i.acc + '%') + '</td><td>' + (sa == null ? '–' : '<b class="' + (i.acc != null && sa > i.acc ? 'up' : 'dn') + '">' + sa + '%</b>') + '</td><td>' + (i.uncleared || 0) + ' / ' + (i.players || 0) + '</td></tr>'; }).join('');
+    if (x.halfDone === undefined) return head + '<p class="tp-foot">Needs the new Code.gs (Kraken: effort rule).</p></section>';
+    return head + '<div class="tp-srow">' + status + '<div class="tp-sline" data-tip="60% of the students with good data have cleared half of the islands"><span>Cleared half the islands</span>' + bar(x.halfDone, x.goal) + '<b>' + Math.min(x.halfDone, x.goal) + ' / ' + x.goal + '</b></div>' +
+      '<div class="tp-sline" data-tip="students who played without rushing or random tapping; at least ' + x.minActive + ' needed"><span>Good data</span>' + bar(x.active, x.minActive) + '<b>' + x.active + ' of ' + x.students + '</b></div></div>' +
+      '<div class="tp-sctl"><span>Open:</span>' + modes + '</div>' +
+      (x.junk ? '<p class="tp-foot">' + tpN(x.junk, 'rushed round') + ' not counted (too fast or random taps).</p>' : '') +
+      '<table class="tp-stab"><thead><tr><th>Kraken asks (not fixed yet)</th><th data-tip="1st-try accuracy in the islands">Before</th><th data-tip="1st-try accuracy when fighting the Kraken">In Kraken</th><th data-tip="students whose last good try was under 80% / students who tried">Not fixed</th></tr></thead><tbody>' + rows + '</tbody></table>' +
+      '<p class="tp-foot">' + tpN(x.tries, 'Kraken fight') + ' · ' + tpN(x.done, 'student') + ' fought it. Students need half of the islands cleared to fight.</p></section>';
+  }
+  function tpStormSet(k, o) {
+    const D = TP.data[TP.lv], x = D && (D.storm || []).find(s => s.k === k); if (!x) return;
+    Object.assign(x, o.mode ? { mode: o.mode } : {}, o.need ? { need: o.need } : {}); renderTeach();
+    call('setStorm', x.sea, TP.lv, o).then(r => { Object.assign(x, r, { k }); renderTeach(); toast('Saved'); }, () => toast('Not saved. Check the internet.'));
+  }
+  /* ---------- Word Reef: the words this level gets wrong ---------- */
+  function tpWords(D, k) {
+    const all = (D.words || []).filter(w => w[0] === k);
+    if (!all.length) return '';
+    const MN = { match: 'Match', cloze: 'Fill gap', spell: 'Build', pick: 'Spelling' };
+    return '<section class="tp-card tp-words"><h2>Word Scrolls<span class="tp-sub2">words most often wrong</span></h2><table class="tp-stab"><thead><tr><th>Word</th><th>Wrong</th><th>Where</th><th>Picked instead</th></tr></thead><tbody>' +
+      all.slice(0, 12).map(w => '<tr><td><b>' + esc(w[1]) + '</b></td><td data-tip="' + esc(tpN(w[2], 'try') + ' · ' + tpN(w[4], 'student')) + '"><span class="tp-wb"><i style="width:' + Math.round(w[3] / w[2] * 100) + '%"></i></span>' + Math.round(w[3] / w[2] * 100) + '%</td><td>' +
+        Object.keys(w[5]).map(m => esc(MN[m] || m) + ' ' + w[5][m]).join(' · ') + '</td><td>' + (w[6] || []).map(p => '<span class="tp-pill wbad">' + esc(p[0]) + ' ×' + p[1] + '</span>').join(' ') + '</td></tr>').join('') +
+      '</tbody></table></section>';
   }
 
   /* ---------- Seas: which seas each level can play (a sea is always open to its own level) ---------- */
@@ -2699,6 +3202,42 @@ window.MXS = (() => {
           return '<button class="tp-op' + (on ? ' on' : '') + (own ? ' own' : '') + '" data-sea="' + esc(x.id) + '" data-lv="' + esc(lv) + '"' + (own ? ' disabled' : '') + ' style="--bc:' + (bc ? bc.p : '#3E8EDE') + '">' +
             '<b>' + esc(tpChap(x.title)) + '</b><span>' + esc(x.name) + '</span><i>' + (own ? 'Own level' : on ? 'Open' : 'Closed') + '</i></button>'; }).join('') +
         '</div></section>').join('');
+  }
+  /* ---------- Glossary (Dec 2026): for each chapter, which levels play its words in Word Scrolls, and which words students must spell ---------- */
+  function tpGlossPage() {
+    if (!TP.open) { if (!TP.openBusy) tpOpenLoad(); return '<div class="empty tp-empty">' + esc(TP.openErr || 'Loading…') + '</div>'; }
+    const O = TP.open, W = Array.isArray(O.words) ? O.words : null, lvs = O.levels || [];
+    return '<p class="tp-foot tp-seas-intro">Open each chapter\'s words to the levels that should play them in Word Scrolls. Ticked words come in <b>Build the word</b> and <b>Spelling</b>; the others are only matched and filled in.</p>' +
+      (W ? '' : '<div class="empty tp-empty">Opening chapters needs the new Code.gs.</div>') +
+      Object.keys(WORD_SETS).map(id => {
+        const set = WORD_SETS[id] || [], c = (W && W.find(x => x.id === id)) || null, title = (c && c.title) || (WORD_CH[id] || {}).title || id, bc = bookColor(title);
+        if (!set.length) return '';
+        const open = c ? c.open || [] : [];
+        const lvH = W ? '<div class="tp-glo"><span class="tp-lab2">Open to</span>' + lvs.map(lv => { const on = open.indexOf(lv) >= 0;
+          return '<button class="tp-wo' + (on ? ' on' : '') + '" data-ch="' + esc(id) + '" data-lv="' + esc(lv) + '" aria-pressed="' + on + '"><i>' + (on ? '✓' : '') + '</i>' + esc(lv) + '<small>' + (on ? 'Open' : 'Closed') + '</small></button>'; }).join('') + '</div>' : '';
+        return '<section class="tp-card tp-gl tp-spell" style="--bc:' + (bc ? bc.p : '#3E8EDE') + '"><h2><b>' + esc(tpChap(title)) + '</b>' + esc(title.replace(/^.*·\s*/, '')) + '<span class="tp-sub2">' + set.length + ' words</span></h2>' + lvH + tpSpellInner(id, O) + '</section>';
+      }).join('');
+  }
+  /* the spelling ticks of one chapter (Unticked words are only matched and filled in.) */
+  function tpSpellInner(id, O) {
+    const M = O.spell || {}, set = WORD_SETS[id] || [], L = Array.isArray(M[id]) ? M[id] : wSpellDef(id);
+    const n = set.filter(o => L.indexOf(o.w) >= 0).length;
+    return '<h3>Spelling words · ' + n + ' / ' + set.length + ' ticked</h3>' +
+      '<div class="tp-spbtns"><button class="tp-spall" data-sea="' + esc(id) + '" data-all="1">Tick all</button><button class="tp-spall" data-sea="' + esc(id) + '" data-all="0">Untick all</button></div>' +
+      '<div class="tp-spl">' + set.map(o => { const on = L.indexOf(o.w) >= 0;
+        return '<button class="tp-spw' + (on ? ' on' : '') + '" data-sea="' + esc(id) + '" data-w="' + esc(o.w) + '"><i>' + (on ? '✓' : '') + '</i><b>' + esc(o.w) + '</b><span>' + esc(o.zh || '') + '</span></button>'; }).join('') + '</div>';
+  }
+  function tpWordOpenSet(id, lv, on) {
+    const c = TP.open && Array.isArray(TP.open.words) && TP.open.words.find(x => x.id === id); if (!c) return;
+    c.open = on ? (c.open || []).concat(lv) : (c.open || []).filter(l => l !== lv); renderTeach();        // show it at once
+    call('setWordOpen', id, lv, on).then(r => { TP.open = r; WR.asked = false; toast((on ? 'Opened ' : 'Closed ') + tpChap(c.title) + ' words for ' + lv); if (screen === 'teach') renderTeach(); },
+      () => { TP.open = null; toast('Not saved. Check the internet (and the new Code.gs).'); if (screen === 'teach') renderTeach(); });
+  }
+  function tpSpellSet(sea, list) {
+    if (!TP.open) return;
+    const m = TP.open.spell || (TP.open.spell = {}); m[sea] = list; renderTeach();        // show it at once
+    call('setWordSpell', sea, list).then(r => { if (TP.open) TP.open.spell = r; toast('Spelling words saved'); if (screen === 'teach') renderTeach(); },
+      () => toast('Not saved — needs the internet (and the new Code.gs).'));
   }
   function tpOpenLoad() {
     TP.openBusy = true; TP.openErr = '';
@@ -2810,7 +3349,7 @@ window.MXS = (() => {
       '</tbody></table></div><p class="tp-foot">The thin line in each bar is the chapter average (' + tpPct(all) + ').' +
       (hard ? ' Hardest island: <b>' + (hard.j + 1) + ' ' + esc(hard.nm) + '</b> (' + tpPct(hard.acc) + ').' : '') + (bott ? ' Most students stuck on <b>Island ' + (bott.j + 1) + '</b>.' : '') + '</p></section>';
     const attn = []; X.forEach(x => tpFlags(x, D, med, now, false).forEach(f => attn.push({ s: x.s, f })));
-    return kpis + '<div class="tp-two">' + tpAttn(attn, now) + tpLive(D, rs, now) + '</div>' + itab + tpMist(D, k) + tpTable(D, X, k, now, med);
+    return kpis + '<div class="tp-two">' + tpAttn(attn, now) + tpLive(D, rs, now) + '</div>' + itab + tpMist(D, k) + tpStorm(D, k) + tpWords(D, k) + tpTable(D, X, k, now, med);
   }
   /* sortable student table; tap a row for the report */
   function tpTable(D, X, k, now, med) {
@@ -2950,6 +3489,12 @@ window.MXS = (() => {
   function tpWire(R, D) {
     $('.tp-back', R).addEventListener('click', () => { TP.rep = null; show('set'); });
     $$('.tp-op:not(.own)', R).forEach(b => b.addEventListener('click', () => tpOpenSet(b.dataset.sea, b.dataset.lv, !b.classList.contains('on'))));
+    $$('.tp-spw', R).forEach(b => b.addEventListener('click', () => {
+      const id = b.dataset.sea, set = (WORD_SETS[id] || []).map(o => o.w), M = (TP.open && TP.open.spell) || {}, cur = Array.isArray(M[id]) ? M[id] : wSpellDef(id), w = b.dataset.w;
+      tpSpellSet(id, set.filter(x => x === w ? cur.indexOf(x) < 0 : cur.indexOf(x) >= 0));
+    }));
+    $$('.tp-wo', R).forEach(b => b.addEventListener('click', () => tpWordOpenSet(b.dataset.ch, b.dataset.lv, !b.classList.contains('on'))));
+    $$('.tp-spall', R).forEach(b => b.addEventListener('click', () => tpSpellSet(b.dataset.sea, b.dataset.all === '1' ? (WORD_SETS[b.dataset.sea] || []).map(o => o.w) : [])));
     $$('.tp-seg button', R).forEach(b => b.addEventListener('click', () => { if (TP.page === b.dataset.p) return; TP.page = b.dataset.p; TP.rep = null; renderTeach(); $('.tp-main', R).scrollTop = 0; if (TP.page === 'progress') tpLoad('', true); }));
     const ref = $('.tp-ref', R); if (ref) ref.addEventListener('click', () => tpLoad(TP.lv, true));
     const rt = $('.tp-retry', R); if (rt) rt.addEventListener('click', () => tpLoad(TP.lv));
@@ -2966,6 +3511,8 @@ window.MXS = (() => {
       renderTeach();
     });
     const go = $('.tp-open', R); if (go) go.addEventListener('click', () => tpGrant(D, k));
+    $$('.tp-sm', R).forEach(b => b.addEventListener('click', () => tpStormSet(+b.dataset.k, { mode: b.dataset.mode })));
+    $$('.tp-sn', R).forEach(b => b.addEventListener('click', () => tpStormSet(+b.dataset.k, { need: +b.dataset.need })));
     $$('.tp-sort', R).forEach(h => h.addEventListener('click', () => { const s = h.dataset.sort; if (TP.sort === s) TP.dir = -TP.dir; else { TP.sort = s; TP.dir = s === 'no' || s === 'name' ? 1 : -1; } renderTeach(); }));
     $$('[data-s]', R).forEach(b => b.addEventListener('click', () => { TP.rep = +b.dataset.s; renderTeach(); }));
     const x = $('.tp-x', R); if (x) x.addEventListener('click', () => { TP.rep = null; renderTeach(); });
@@ -2985,6 +3532,513 @@ window.MXS = (() => {
     document.addEventListener('pointerdown', e => { const el = e.target.closest && e.target.closest('#mxTeach [data-tip]'); if (el) put(el, e); else if (tip) tip.hidden = true; }, true);
     document.addEventListener('scroll', () => { if (tip) tip.hidden = true; }, true);
   })();
+  /* ===================== WORD SCROLLS (Dec 2026): maths words — match, fill the gap, build the word, pick the spelling; my glossary ===================== */
+  const WI = (inner, vb) => '<svg class="wpic" viewBox="' + (vb || '0 0 120 90') + '" aria-hidden="true">' + inner + '</svg>';
+  const W_AX = '<path d="M8 74H114M28 86V6" stroke="#0A1726" stroke-width="2.5" fill="none"/><path d="M114 74l-6-3.5v7zM28 6l-3.5 6h7z" fill="#0A1726"/>';
+  const W_L = (x1, y1, x2, y2, c, w) => '<path d="M' + x1 + ' ' + y1 + 'L' + x2 + ' ' + y2 + '" stroke="' + (c || '#2C6FB7') + '" stroke-width="' + (w || 4) + '" stroke-linecap="round" fill="none"/>';
+  const W_D = (x, y, c) => '<circle cx="' + x + '" cy="' + y + '" r="5.5" fill="' + (c || '#F4B63F') + '" stroke="#0A1726" stroke-width="2.2"/>';
+  const W_T = (x, y, t, s, c) => '<text x="' + x + '" y="' + y + '" font-family="Noto Serif,serif" font-style="italic" font-weight="700" font-size="' + (s || 14) + '" fill="' + (c || '#0A1726') + '" text-anchor="middle">' + t + '</text>';
+  const W_F = (t, s) => WI('<rect x="4" y="18" width="112" height="54" rx="10" fill="#fff" stroke="#0A1726" stroke-width="2.5"/>' + W_T(60, 52, t, s || 17));
+  const W_PK = t => '<tspan fill="#D2456A">' + t + '</tspan>';      // pink part inside a W_T / W_F text
+  /* four bars with numbers under them (ascending / descending order) */
+  const W_BARS = (h, n) => WI('<path d="M8 74H112" stroke="#0A1726" stroke-width="2.5"/>' + h.map((v, i) => '<rect x="' + (16 + i * 24) + '" y="' + (74 - v) + '" width="18" height="' + v + '" rx="2" fill="#7FB6E8" stroke="#0A1726" stroke-width="2"/>' + W_T(25 + i * 24, 88, n[i], 12)).join('') +
+    '<path d="M' + (h[0] < h[3] ? '20 12L96 12' : '100 12L24 12') + '" stroke="#E0567A" stroke-width="3"/><path d="' + (h[0] < h[3] ? 'M104 12l-9-5v10z' : 'M16 12l9-5v10z') + '" fill="#E0567A"/>');
+  /* number line 10.5 … 20.5 with 15.5 in the middle: e = colour of the ends, m = colour of the middle */
+  const W_NL = (e, m) => WI(W_L(14, 50, 106, 50, '#0A1726', 3) + '<path d="M14 40V60M106 40V60" stroke="' + e + '" stroke-width="4"/>' + W_D(60, 50, m === '#0A1726' ? '#fff' : m) +
+    W_T(14, 76, '10.5', 13, e === '#0A1726' ? '#0A1726' : '#B23A52') + W_T(106, 76, '20.5', 13, e === '#0A1726' ? '#0A1726' : '#B23A52') + W_T(60, 32, m === '#0A1726' ? '11 – 20' : '15.5', 13, m === '#0A1726' ? '#0A1726' : '#B23A52'));
+  /* two lines in a white box */
+  const W_BOX2 = (a, b, sa, sb) => WI('<rect x="4" y="12" width="112" height="66" rx="10" fill="#fff" stroke="#0A1726" stroke-width="2.5"/>' + W_T(60, 40, a, sa || 14) + W_T(60, 64, b, sb || 14, '#B23A52'));
+  /* a row of numbers; the ones in pk are pink (and boxed); arrow = a pink arrow under the first pink one */
+  const W_ROW = (a, pk, arrow) => { const x = i => 14 + i * (92 / (a.length - 1));
+    return WI('<rect x="4" y="18" width="112" height="54" rx="10" fill="#fff" stroke="#0A1726" stroke-width="2.5"/>' + pk.map(i => '<rect x="' + (x(i) - 10) + '" y="30" width="20" height="28" rx="5" fill="#FBD9E2" stroke="#D2456A" stroke-width="2"/>').join('') +
+      a.map((t, i) => W_T(x(i), 51, t, 16, pk.indexOf(i) >= 0 ? '#B23A52' : '#0A1726')).join('') + (arrow ? '<path d="M' + x(pk[0]) + ' 86V76" stroke="#E0567A" stroke-width="3"/><path d="M' + x(pk[0]) + ' 70l-5 8h10z" fill="#E0567A"/>' : '')); };
+  /* a small two-column table: h = headings, r = rows */
+  const W_TAB = (h, r) => { const rh = 62 / (r.length + 1);
+    return WI('<rect x="10" y="12" width="100" height="66" rx="6" fill="#fff" stroke="#0A1726" stroke-width="2.5"/><path d="M64 12V78M10 ' + (12 + rh) + 'H110" stroke="#0A1726" stroke-width="2"/>' +
+      [h].concat(r).map((row, k) => W_T(37, 12 + rh * k + rh / 2 + 4.5, row[0], 12) + W_T(87, 12 + rh * k + rh / 2 + 4.5, row[1], 12, k ? '#0A1726' : '#0A1726')).join('')); };
+  /* a bar cut into 4 equal parts; k = which Q is pink (-1 = all) */
+  const W_QB = k => WI('<rect x="10" y="36" width="100" height="20" rx="4" fill="#fff" stroke="#0A1726" stroke-width="2.5"/>' +
+    [0, 1, 2].map(i => { const x = 35 + i * 25, on = k < 0 || k === i, c = on ? '#E0567A' : '#0A1726';
+      return '<path d="M' + x + ' 30V62" stroke="' + c + '" stroke-width="' + (on ? 3.5 : 2) + '"/>' + W_T(x, 24, 'Q' + '₁₂₃'[i], 13, on ? '#B23A52' : '#0A1726'); }).join('') +
+    [0, 1, 2, 3].map(i => W_T(22.5 + i * 25, 76, '25%', 10, '#4A5A70')).join(''));
+  /* A, B → 2, 5 in the same order */
+  const W_RESP = WI(W_T(34, 30, 'A', 18) + W_T(86, 30, 'B', 18) + W_T(34, 80, '2', 18) + W_T(86, 80, '5', 18) +
+    '<path d="M34 38V58M86 38V58" stroke="#E0567A" stroke-width="3"/><path d="M34 64l-5-8h10zM86 64l-5-8h10z" fill="#E0567A"/>');
+  /* f(x) = g(x) × Q(x) + R(x) with one part in pink */
+  const W_DIV = k => { const p = ['f(x)', 'g(x)', 'Q(x)', 'R(x)'].map((t, i) => i === k ? W_PK(t) : t);
+    return WI('<rect x="4" y="12" width="112" height="66" rx="10" fill="#fff" stroke="#0A1726" stroke-width="2.5"/>' + W_T(60, 40, p[0] + ' = ' + p[1] + ' × ' + p[2], 13) + W_T(60, 64, '+ ' + p[3], 15)); };
+  /* one list per chapter (not per sea: a chapter may have words but no sea): w = the word, zh = Chinese, cl = a sentence with ___ for the word, ex = a sentence in exam English.
+     Students only see the chapters the teacher opened to their level (Teacher → Glossary; Code.gs WORD_CH). Never rename a word: its record is kept by the word. */
+  const WORD_CH = {                 // label of each chapter (same as Code.gs WORD_CH); old: true = shown with its sea before the new Code.gs answers
+    'S3-CH6': { level: 'S3', title: '3B Ch6 · Measures of Central Tendency' },
+    'S4-CH2': { level: 'S4', title: '4A Ch2 · Equations of Straight Lines', old: true },
+    'S4-CH6': { level: 'S4', title: '4A Ch6 · More about Polynomials' }
+  };
+  const WORD_SETS = {
+    'S3-CH6': [
+      { w: 'mean', sp: 1, zh: '平均數', pic: W_BOX2('2 + 3 + 3 + 5 + 7', '÷ 5 = 4', 13, 15),
+        cl: 'Add all the data and divide by the number of data to get the ___.', ex: 'Find the <b>mean</b> of the data.' },
+      { w: 'median', sp: 1, zh: '中位數', pic: W_ROW(['2', '3', '3', '5', '7'], [2], true),
+        cl: 'Arrange the data in order. The middle datum is the ___.', ex: 'Find the <b>median</b> of the data.' },
+      { w: 'mode', sp: 1, zh: '眾數（出現次數最多的數）', pic: W_ROW(['2', '3', '3', '5', '7'], [1, 2]),
+        cl: 'The datum that appears the most times is the ___.', ex: 'Find the <b>mode</b> of the data.' },
+      { w: 'data', sp: 1, zh: '數據（複數）', pic: W_F('3, 5, 8, 9, 12', 17),
+        cl: '3, 5, 8 and 9 are the ___ of the survey.', ex: 'The following <b>data</b> show the ages of 7 students.' },
+      { w: 'frequency', zh: '頻數（出現次數）', pic: WI('<rect x="10" y="20" width="100" height="50" rx="6" fill="#fff" stroke="#0A1726" stroke-width="2.5"/><path d="M44 20V70" stroke="#0A1726" stroke-width="2"/>' + W_T(27, 51, '60', 15) +
+          '<path d="M54 34v22M60 34v22M66 34v22M72 34v22M50 52l26-14" stroke="#0A1726" stroke-width="2.5" stroke-linecap="round"/>' + W_T(96, 51, '5', 18, '#B23A52')),
+        cl: '5 students got 60 marks. The ___ of 60 is 5.', ex: 'Complete the <b>frequency</b> column of the table.' },
+      { w: 'stem-and-leaf diagram', zh: '幹葉圖', pic: WI('<path d="M14 32H106M46 14V82" stroke="#0A1726" stroke-width="2.5"/>' + W_T(30, 27, 'Stem', 11) + W_T(76, 27, 'Leaf', 11) +
+          W_T(30, 52, '1', 14) + W_T(76, 52, '6  8  9', 14) + W_T(30, 74, '2', 14) + W_T(76, 74, '0  2  5', 14)),
+        cl: 'In a ___, 2 | 5 means 25.', ex: 'The <b>stem-and-leaf diagram</b> shows the ages of the members.' },
+      { w: 'class interval', zh: '組區間', pic: W_F(W_PK('11 – 20'), 22),
+        cl: '11 – 20 is a ___.', ex: 'Which <b>class interval</b> has the highest frequency?' },
+      { w: 'class boundary', zh: '組界', pic: W_NL('#E0567A', '#0A1726'),
+        cl: 'For the class 11 – 20, the lower ___ is 10.5.', ex: 'Write down the <b>class boundaries</b> of each class interval.' },
+      { w: 'class mark', zh: '組中點（組區間的平均值）', pic: W_NL('#0A1726', '#E0567A'),
+        cl: 'The ___ of the class 11 – 20 is 15.5.', ex: 'Find the <b>class mark</b> of each class interval.' },
+      { w: 'percentile', zh: '百分位數（x% 數據小於 Px）', pic: WI('<rect x="10" y="34" width="100" height="20" rx="4" fill="#fff" stroke="#0A1726" stroke-width="2.5"/><rect x="10" y="34" width="30" height="20" rx="4" fill="#F4A3B8" stroke="#0A1726" stroke-width="2.5"/>' +
+          '<path d="M40 28V60" stroke="#E0567A" stroke-width="3"/>' + W_T(40, 22, 'P₃₀', 14, '#B23A52') + W_T(25, 76, '30%', 12)),
+        cl: '30% of the data are less than P₃₀. P₃₀ is the 30th ___.', ex: 'Find the 30th <b>percentile</b> of the marks.' },
+      { w: 'quartile', zh: '四分位數（將數據分 4 等份）', pic: W_QB(-1),
+        cl: 'Q₁, Q₂ and Q₃ cut the data into 4 equal parts. Each one is a ___.', ex: 'Find the <b>quartiles</b> of the data.' },
+      { w: 'lower quartile', zh: '下四分位數 (Q₁)', pic: W_QB(0),
+        cl: 'Q₁ is the ___.', ex: 'Find the <b>lower quartile</b> of the marks.' },
+      { w: 'upper quartile', zh: '上四分位數 (Q₃)', pic: W_QB(2),
+        cl: 'Q₃ is the ___.', ex: 'Find the <b>upper quartile</b> of the marks.' },
+      { w: 'weighted mean', zh: '加權平均數', pic: W_BOX2('80 × 2 + 70 × 1', '÷ (2 + 1)', 13, 14),
+        cl: 'The test counts 2 times and the quiz counts 1 time. Find the ___ of the marks.', ex: 'Find the <b>weighted mean</b> of the marks.' },
+      { w: 'ascending order', zh: '由細至大排列', pic: W_BARS([16, 30, 44, 58], ['2', '5', '8', '11']),
+        cl: '2, 5, 8, 11 are in ___.', ex: 'Arrange the data in <b>ascending order</b>.' },
+      { w: 'descending order', zh: '由大至細排列', pic: W_BARS([58, 44, 30, 16], ['11', '8', '5', '2']),
+        cl: '11, 8, 5, 2 are in ___.', ex: 'Arrange the data in <b>descending order</b>.' },
+      { w: 'extreme data', sp: 1, zh: '極端數據（特別大或特別細）', pic: W_ROW(['3', '4', '5', '4', '98'], [4]),
+        cl: 'In 3, 4, 5, 4, 98, the datum 98 is one of the ___.', ex: 'There are <b>extreme data</b> in the set of data.' },
+      { w: 'suitable', zh: '合適的（= appropriate）', pic: WI('<rect x="22" y="12" width="76" height="66" rx="12" fill="#fff" stroke="#0A1726" stroke-width="2.5"/><path d="M40 46l14 14 26-28" stroke="#1E9E6A" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'),
+        cl: 'There are extreme data, so the mean is not ___.', ex: 'Is the mean a <b>suitable</b> (appropriate) measure? Explain your answer.' },
+      { w: 'misleading', zh: '誤導性的', pic: WI('<path d="M14 78H106" stroke="#0A1726" stroke-width="2.5"/><rect x="30" y="60" width="22" height="18" fill="#7FB6E8" stroke="#0A1726" stroke-width="2"/><rect x="68" y="14" width="22" height="64" fill="#7FB6E8" stroke="#0A1726" stroke-width="2"/>' +
+          W_T(41, 54, '50', 12) + W_T(104, 30, '52', 12) + W_T(18, 30, '!', 26, '#B23A52')),
+        cl: 'The mean is pulled up by one extreme datum, so it is ___.', ex: 'Explain why the mean is <b>misleading</b>.' }
+    ],
+    'S4-CH2': [
+      { w: 'slope', sp: 1, zh: '斜率', pic: WI(W_AX + W_L(36, 66, 104, 16) + '<path d="M50 56H86V30" stroke="#E0567A" stroke-width="2.5" stroke-dasharray="5 4" fill="none"/>' + W_T(68, 70, 'run', 12, '#B23A52') + W_T(98, 46, 'rise', 12, '#B23A52')),
+        cl: 'The ___ of AB is 2.', ex: 'Find the <b>slope</b> (gradient) of the straight line passing through A(1, 2) and B(3, 6).' },
+      { w: 'mid-point', zh: '中點', pic: WI(W_L(16, 72, 104, 18, '#0A1726', 3) + W_D(16, 72) + W_D(104, 18) + W_D(60, 45, '#1E9E6A') + W_T(14, 88, 'A') + W_T(110, 14, 'B') + W_T(62, 34, 'M', 15, '#1E9E6A')),
+        cl: 'M is the ___ of AB.', ex: 'Find the <b>mid-point</b> of AB.' },
+      { w: 'parallel', sp: 1, zh: '平行', pic: WI(W_L(14, 70, 82, 18) + W_L(40, 82, 108, 30) + '<path d="M44 42l6 6M50 38l6 6" stroke="#0A1726" stroke-width="2.5"/>'),
+        cl: 'L₁ // L₂ means L₁ is ___ to L₂.', ex: 'L₁ is <b>parallel</b> to L₂. Find the slope of L₂.' },
+      { w: 'perpendicular', sp: 1, zh: '垂直', pic: WI(W_L(14, 70, 100, 16) + W_L(36, 18, 86, 82, '#E0567A') + '<path d="M50 44l7 11 11-7" stroke="#0A1726" stroke-width="2.5" fill="none"/>'),
+        cl: 'L₁ ⊥ L₂ means L₁ is ___ to L₂.', ex: 'L₁ is <b>perpendicular</b> to L₂. Find the slope of L₂.' },
+      { w: 'y-intercept', zh: 'y 截距（代 x = 0）', pic: WI(W_AX + W_L(6, 70, 110, 14) + W_D(28, 58, '#E0567A') + W_T(52, 66, '(0, c)', 12)),
+        cl: 'The line cuts the y-axis at (0, 3). Its ___ is 3.', ex: 'Find the <b>y-intercept</b> of the straight line.' },
+      { w: 'x-intercept', zh: 'x 截距（代 y = 0）', pic: WI(W_AX + W_L(40, 86, 100, 10) + W_D(50, 74, '#E0567A') + W_T(66, 88, '(a, 0)', 12)),
+        cl: 'The line cuts the x-axis at (5, 0). Its ___ is 5.', ex: 'Find the <b>x-intercept</b> of the straight line.' },
+      { w: 'horizontal', zh: '水平線（y = k）', pic: WI(W_AX + W_L(10, 40, 112, 40) + W_T(96, 32, 'y = 3', 12)),
+        cl: 'y = 3 is a ___ line.', ex: 'L is a <b>horizontal</b> line passing through (2, 3).' },
+      { w: 'vertical', zh: '鉛垂線（x = h）', pic: WI(W_AX + W_L(76, 8, 76, 86) + W_T(98, 24, 'x = 4', 12)),
+        cl: 'x = 4 is a ___ line.', ex: 'L is a <b>vertical</b> line passing through (4, 1).' },
+      { w: 'equation', zh: '方程', pic: W_F('y = 2x + 1'),
+        cl: 'The ___ of L is y = 2x + 1.', ex: 'Find the <b>equation</b> of the straight line L.' },
+      { w: 'point-slope form', zh: '點斜式', pic: WI('<rect x="4" y="12" width="112" height="66" rx="10" fill="#fff" stroke="#0A1726" stroke-width="2.5"/>' + W_T(42, 38, 'y − y₁', 13) + '<path d="M18 44H66" stroke="#0A1726" stroke-width="2"/>' + W_T(42, 62, 'x − x₁', 13) + W_T(88, 50, '= m', 15)),
+        cl: 'Use the ___ to write the equation from a point and the slope.', ex: 'Use the <b>point-slope form</b> to find the equation of L.' },
+      { w: 'general form', zh: '一般式（Ax + By + C = 0）', pic: W_F('Ax + By + C = 0', 14),
+        cl: 'Ax + By + C = 0 is the ___ of the equation.', ex: 'Write the equation of L in <b>general form</b>.' },
+      { w: 'intersection', zh: '交點（解聯立方程）', pic: WI(W_L(10, 76, 108, 14) + W_L(10, 20, 108, 70, '#E0567A') + W_D(56, 45)),
+        cl: 'L₁ and L₂ meet at the point of ___.', ex: 'Find the coordinates of the point of <b>intersection</b> of L₁ and L₂.' },
+      { w: 'coordinates', sp: 1, zh: '坐標', pic: WI(W_AX + '<path d="M28 34H84V74" stroke="#4A5A70" stroke-width="2" stroke-dasharray="5 4" fill="none"/>' + W_D(84, 34) + W_T(94, 24, 'P(3, 4)', 12)),
+        cl: 'The ___ of P are (3, 4).', ex: 'Find the <b>coordinates</b> of the mid-point M.' },
+      { w: 'origin', zh: '原點', pic: WI(W_AX + W_D(28, 74, '#E0567A') + W_T(16, 88, 'O', 15)),
+        cl: 'O(0, 0) is the ___.', ex: 'The line passes through the <b>origin</b> O.' },
+      { w: 'collinear', zh: '共線（三點在同一直線上）', pic: WI(W_L(10, 78, 110, 12, '#0A1726', 3) + W_D(28, 66) + W_D(60, 45) + W_D(92, 24) + W_T(22, 86, 'A') + W_T(56, 64, 'B') + W_T(88, 44, 'C')),
+        cl: 'A, B and C lie on the same straight line. They are ___.', ex: 'Are A, B and C <b>collinear</b>? Explain your answer.' },
+      { w: 'distance', sp: 1, zh: '距離', pic: WI('<path d="M22 70L98 22" stroke="#E0567A" stroke-width="3" stroke-dasharray="6 4"/>' + W_D(22, 70) + W_D(98, 22) + W_T(14, 86, 'A') + W_T(108, 16, 'B') + W_T(76, 64, 'AB = ?', 13, '#B23A52')),
+        cl: 'The ___ between A and B is 5.', ex: 'Find the <b>distance</b> between A and B.' },
+      { w: 'perpendicular bisector', zh: '垂直平分線（過中點且垂直）', pic: WI(W_L(14, 58, 106, 58, '#0A1726', 3) + W_L(60, 8, 60, 86, '#E0567A') + '<path d="M60 48h10v10M37 52v12M83 52v12" stroke="#0A1726" stroke-width="2.2" fill="none"/>' + W_D(14, 58) + W_D(106, 58) + W_T(10, 78, 'A') + W_T(110, 78, 'B')),
+        cl: 'This line cuts AB into two equal parts at 90°. It is the ___ of AB.', ex: 'Find the equation of the <b>perpendicular bisector</b> of AB.' },
+      { w: 'respectively', zh: '分別地（按次序）', pic: W_RESP,
+        cl: 'The slopes of L₁ and L₂ are 2 and 3 ___.', ex: 'The x-intercept and the y-intercept of L are 4 and 6 <b>respectively</b>.' },
+      { w: 'passes through', zh: '通過', pic: WI(W_L(10, 80, 110, 12, '#E0567A', 5) + W_D(60, 46, '#fff') + W_T(74, 62, 'P') + W_T(100, 40, 'L', 15, '#B23A52')),
+        cl: 'The line L ___ the point P(2, 3).', ex: 'L <b>passes through</b> A(1, 2) and B(3, 6).' },
+      { w: 'lies on', zh: '位於……上', pic: WI(W_L(10, 80, 110, 12, '#0A1726', 3) + '<circle cx="60" cy="46" r="8" fill="#E0567A" stroke="#0A1726" stroke-width="2.5"/>' + W_T(76, 66, 'P', 15, '#B23A52') + W_T(104, 40, 'L')),
+        cl: 'The point P(2, 3) ___ the line L.', ex: 'The point P(k, 5) <b>lies on</b> L. Find k.' }
+    ],
+    'S4-CH6': [
+      { w: 'polynomial', zh: '多項式', pic: W_F('3x³ + 2x − 5', 16),
+        cl: '2x³ − x + 4 is a ___.', ex: 'Let f(x) be a <b>polynomial</b>.' },
+      { w: 'linear', zh: '一次', pic: W_F('2' + W_PK('x') + ' + 1', 20),
+        cl: '2x + 1 is a ___ polynomial.', ex: 'f(x) is a <b>linear</b> polynomial.' },
+      { w: 'quadratic', zh: '二次', pic: W_F(W_PK('x²') + ' + 3x + 1', 18),
+        cl: 'x² + 3x + 1 is a ___ polynomial.', ex: 'f(x) is a <b>quadratic</b> polynomial.' },
+      { w: 'cubic', zh: '三次', pic: W_F(W_PK('x³') + ' − 2', 20),
+        cl: 'x³ − 2 is a ___ polynomial.', ex: 'f(x) is a <b>cubic</b> polynomial.' },
+      { w: 'coefficient', zh: '係數', pic: W_F(W_PK('5') + 'x²', 24),
+        cl: 'In 5x², the ___ of x² is 5.', ex: 'Find the <b>coefficient</b> of x² in f(x).' },
+      { w: 'constant term', zh: '常數項', pic: W_F('x² + 3x ' + W_PK('− 7'), 18),
+        cl: 'In x² + 3x − 7, the ___ is −7.', ex: 'The <b>constant term</b> of f(x) is 6.' },
+      { w: 'descending powers', zh: '降冪排列（大至細）', pic: WI('<rect x="4" y="12" width="112" height="66" rx="10" fill="#fff" stroke="#0A1726" stroke-width="2.5"/>' + W_T(60, 40, 'x³ + x² + x + 1', 15) +
+          '<path d="M24 58H92" stroke="#E0567A" stroke-width="3"/><path d="M98 58l-8-4.5v9z" fill="#E0567A"/>' + W_T(24, 72, '3', 11, '#B23A52') + W_T(92, 72, '0', 11, '#B23A52')),
+        cl: 'x³ + 2x² − x + 5 is in ___ of x.', ex: 'Arrange f(x) in <b>descending powers</b> of x.' },
+      { w: 'divided by', zh: '除以（A divided by B = A ÷ B）', pic: W_F('f(x) ' + W_PK('÷') + ' (x − 2)', 16),
+        cl: 'f(x) ÷ (x − 2) means f(x) ___ x − 2.', ex: 'Find the remainder when f(x) is <b>divided by</b> x − 2.' },
+      { w: 'dividend', zh: '被除式 f(x)', pic: W_DIV(0),
+        cl: 'In f(x) = g(x) × Q(x) + R(x), f(x) is the ___.', ex: 'The <b>dividend</b> is f(x) = x³ + 2x − 1.' },
+      { w: 'divisor', zh: '除式 g(x)', pic: W_DIV(1),
+        cl: 'In f(x) = g(x) × Q(x) + R(x), g(x) is the ___.', ex: 'The <b>divisor</b> is x − 3.' },
+      { w: 'quotient', zh: '商式 Q(x)', pic: W_DIV(2),
+        cl: 'In f(x) = g(x) × Q(x) + R(x), Q(x) is the ___.', ex: 'Find the <b>quotient</b> when f(x) is divided by x + 1.' },
+      { w: 'remainder', zh: '餘式 / 餘數 R(x)', pic: W_DIV(3),
+        cl: 'In f(x) = g(x) × Q(x) + R(x), R(x) is the ___.', ex: 'Find the <b>remainder</b> when f(x) is divided by x − 2.' },
+      { w: 'divisible by', zh: '可被……整除（餘數 = 0）', pic: WI('<rect x="4" y="12" width="112" height="66" rx="10" fill="#fff" stroke="#0A1726" stroke-width="2.5"/>' + W_T(60, 38, 'f(x) ÷ (x − 1)', 14) + W_T(60, 64, 'R = 0 ✓', 16, '#1E7A5A')),
+        cl: 'The remainder is 0, so f(x) is ___ x − 1.', ex: 'Show that f(x) is <b>divisible by</b> x + 2.' },
+      { w: 'factor', zh: '因式（f(a) = 0）', pic: WI('<rect x="4" y="12" width="112" height="66" rx="10" fill="#fff" stroke="#0A1726" stroke-width="2.5"/>' + W_T(60, 38, 'f(2) = 0', 15) + W_T(60, 64, '(x − 2) ✓', 16, '#B23A52')),
+        cl: 'f(1) = 0, so x − 1 is a ___ of f(x).', ex: 'Show that x − 3 is a <b>factor</b> of f(x).' },
+      { w: 'factorize', zh: '因式分解', pic: WI('<rect x="4" y="12" width="112" height="66" rx="10" fill="#fff" stroke="#0A1726" stroke-width="2.5"/>' + W_T(60, 38, 'x² − 9', 15) + W_T(60, 64, '= (x + 3)(x − 3)', 13, '#B23A52')),
+        cl: '___ x² − 9 to get (x + 3)(x − 3).', ex: 'Hence <b>factorize</b> f(x).' },
+      { w: 'respectively', zh: '分別地（按次序）', pic: W_RESP,
+        cl: 'When f(x) is divided by x − 1 and x + 1, the remainders are 3 and 5 ___.', ex: 'The remainders are 2 and −4 <b>respectively</b>.' },
+      { w: 'real roots', sp: 1, zh: '實根', pic: W_F('x = √2', 20),
+        cl: 'Roots like x = √2 are ___, but not rational roots.', ex: 'Find all the <b>real roots</b> of f(x) = 0.' },
+      { w: 'rational roots', zh: '有理根', pic: WI('<rect x="4" y="12" width="112" height="66" rx="10" fill="#fff" stroke="#0A1726" stroke-width="2.5"/>' + W_T(46, 51, 'x =', 18) + W_T(80, 39, '2', 16) + '<path d="M70 45H90" stroke="#0A1726" stroke-width="2"/>' + W_T(80, 64, '3', 16)),
+        cl: 'Roots that can be written as fractions are called ___.', ex: 'Find the <b>rational roots</b> of f(x) = 0.' },
+      { w: 'integral roots', zh: '整數根', pic: W_F('x = −5', 20),
+        cl: 'Roots that are integers are called ___.', ex: 'Does f(x) = 0 have <b>integral roots</b>?' }
+    ]
+  };
+  const hasWords = id => !!WORD_SETS[id];
+  /* scroll art (Dec 2026 art direction): big scroll, and three small marks — new (rolled, blue ribbon), to fix (cracked red seal), got it (gold seal + check) */
+  const SC_O = '#0A1726';
+  /* ChatGPT art (Dec 2026): the big Aa scroll, and one scroll per state (new / to fix / got it) */
+  const WPIC = (k, cls) => { const P = window.MX_PICS || {}; return P[k] ? '<img class="' + (cls || 'wsc') + '" src="' + P[k] + '" alt="" draggable="false">' : ''; };
+  const SCROLL_ART = (inner) => (!inner && WPIC('word-scroll', 'sc-art sc-img')) || SCROLL_SVG(inner);
+  const SCROLL_SVG = (inner) => '<svg class="sc-art" viewBox="0 0 200 150" aria-hidden="true">' +
+    '<rect x="30" y="24" width="140" height="104" fill="#06111C" transform="translate(5,5)"/>' +
+    '<rect x="30" y="24" width="140" height="104" fill="#F3E2B8" stroke="' + SC_O + '" stroke-width="4"/>' +
+    '<path d="M44,50 h96 M44,66 h112 M44,82 h80 M44,98 h104" stroke="#C9A96A" stroke-width="5" stroke-linecap="round"/>' +
+    [24, 176].map(x => '<rect x="' + (x - 10) + '" y="14" width="20" height="124" rx="10" fill="#9A6A3A" stroke="' + SC_O + '" stroke-width="4"/><rect x="' + (x - 14) + '" y="6" width="28" height="12" rx="5" fill="#F5B82E" stroke="' + SC_O + '" stroke-width="3.5"/><rect x="' + (x - 14) + '" y="134" width="28" height="12" rx="5" fill="#F5B82E" stroke="' + SC_O + '" stroke-width="3.5"/>').join('') +
+    (inner || '<circle cx="140" cy="108" r="20" fill="#B23A52" stroke="' + SC_O + '" stroke-width="4"/><text x="140" y="115" font-family="Noto Serif,serif" font-weight="700" font-size="17" fill="#FFF4DC" text-anchor="middle">Aa</text>') + '</svg>';
+  const SEAL = {
+    got: '<svg class="seal" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="16" fill="#2FAE7E" stroke="' + SC_O + '" stroke-width="2.6"/><path d="M12,20.5 l5.5,5.5 10.5,-11" stroke="#fff" stroke-width="4.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    fix: '<svg class="seal" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="16" fill="#E98270" stroke="' + SC_O + '" stroke-width="2.6"/><path d="M20,11 v11" stroke="#fff" stroke-width="4.4" stroke-linecap="round"/><circle cx="20" cy="28.5" r="2.6" fill="#fff"/></svg>',
+    new: '<svg class="seal" viewBox="0 0 40 40" aria-hidden="true"><rect x="6" y="12" width="28" height="16" rx="8" fill="#F3E2B8" stroke="' + SC_O + '" stroke-width="2.6"/><rect x="17" y="10" width="6" height="20" fill="#2E86AB" stroke="' + SC_O + '" stroke-width="2.2"/></svg>'
+  };
+  const WR = { sea: '', view: 'play', filter: 'all', data: null, asked: false, g: null };
+  window.__WR = WR; window.__wStartTest = () => wStart();
+  const wKey = () => 'mx-words:' + String(BOOT.email || '').toLowerCase();
+  const wChap = (id, title) => { const t = String(title || (WORD_CH[id] || {}).title || id); return { id, title: t, name: t.replace(/^.*·\s*/, '') }; };
+  /* the chapters this player can play: from Code.gs (the teacher opens them per level); an older Code.gs: only the old chapters, with their seas */
+  function wordSeas() {
+    const C = WR.data && Array.isArray(WR.data.chapters) ? WR.data.chapters : null;
+    if (C) return C.filter(c => hasWords(c.id)).map(c => wChap(c.id, c.title));
+    return seas().filter(x => WORD_CH[x.id] && WORD_CH[x.id].old && hasWords(x.id)).map(x => wChap(x.id, x.title));
+  }
+  function wStat(sea, w) { const d = WR.data && WR.data.seas && WR.data.seas[sea]; return (d && d[w]) || [0, 0, 0, 0]; }   // [tries, right, last right, two last right]
+  const wState = (sea, w) => { const s = wStat(sea, w); return !s[0] ? 'new' : s[2] ? 'got' : 'fix'; };   // got = the last try was right
+  function wLoad(force) {
+    if (!WR.data) WR.data = lsGet(wKey()) || { seas: {}, coinRoundsLeft: 3 };
+    if (!API || (WR.asked && !force)) return;
+    WR.asked = true;
+    call('getWords').then(d => {
+      const before = wordSeas().map(x => x.id).join();
+      WR.data = d; lsSet(wKey(), d);
+      if (screen === 'words' && !WR.g) { if (!wordSeas().length) wordsBack(); else renderWords(); }
+      else if (screen === 'home' && before !== wordSeas().map(x => x.id).join()) renderHome();   // a chapter was opened / closed
+    }, () => { });
+  }
+  function openWords(sea) {
+    if (window.finnOnce) finnOnce('words', 'think', ['Let\'s learn some words!', 'Words help you read questions!']);
+    const L = wordSeas();
+    if (!L.length) { toast('Words coming soon', 'info'); return; }
+    const cur = (seas()[homeIdx] || {}).id;
+    WR.sea = L.some(x => x.id === sea) ? sea : (L.find(x => x.id === cur) || L[0]).id;
+    WR.view = 'play'; WR.g = null;
+    show('words');
+  }
+  /* Home: the Word Scrolls card sits beside Daily Review */
+  function wordsCard() {
+    wLoad();
+    if (!wordSeas().length) return '';
+    let n = 0; const c = { new: 0, fix: 0, got: 0 };
+    wordSeas().forEach(x => (WORD_SETS[x.id] || []).forEach(o => { n++; c[wState(x.id, o.w)]++; }));
+    return '<div class="card wcard"><div class="dh"><h2 class="cz">WORD SCROLLS</h2></div>' +
+      '<div class="wc-b">' + SCROLL_ART() + '<div class="wc-t"><b>' + c.got + '<small>/' + n + '</small></b><span>got it</span></div><button class="btn wgo" id="mxWordsBtn">Open</button></div>' +
+      '<div class="dfoot wc-f">' + wPills(c) + '</div></div>';
+  }
+  document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('#mxWordsBtn'); if (b) openWords(null); });
+  function wordsGot() { wLoad(); let g = 0, n = 0; wordSeas().forEach(x => (WORD_SETS[x.id] || []).forEach(o => { n++; if (wState(x.id, o.w) === 'got') g++; })); return g + ' / ' + n + ' words'; }
+  function wordsBack() {
+    WR.g = null;
+    if (OPTS.sea) { close(); if (OPTS.openMap) OPTS.openMap(); } else show('home');
+  }
+  /* tiny sounds (the app shell has no sound of its own) */
+  let wAC = null;
+  function wTone(notes) {
+    try { if (document.documentElement.classList.contains('mute')) return; wAC = wAC || new (window.AudioContext || window.webkitAudioContext)(); let t = wAC.currentTime;
+      notes.forEach(([f, d]) => { const o = wAC.createOscillator(), g = wAC.createGain(); o.type = 'triangle'; o.frequency.value = f; g.gain.setValueAtTime(.08, t); g.gain.exponentialRampToValueAtTime(.001, t + d); o.connect(g); g.connect(wAC.destination); o.start(t); o.stop(t + d); t += d * .8; }); } catch (e) { }
+  }
+  const wOk = () => wTone([[660, .09], [990, .16]]), wNo = () => wTone([[220, .14], [180, .18]]);
+  function say(w) { try { const u = new SpeechSynthesisUtterance(w.replace(/-/g, ' ')); u.lang = 'en-GB'; u.rate = .85; speechSynthesis.cancel(); speechSynthesis.speak(u); } catch (e) { } }
+  const SPK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#F6EBD0" stroke="#0A1726" stroke-width="2" stroke-linejoin="round"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11" stroke="#0A1726" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
+  const canSay = () => 'speechSynthesis' in window;
+  /* ---------- the Word Scrolls page: Play + My glossary ---------- */
+  function renderWords() {
+    wLoad();
+    const R = $('#mxWords'); if (!R) return;
+    if (WR.g && WR.g.done) return;                          // the end card stays until a button is pressed
+    if (WR.g) { wRenderTask(); return; }
+    const L = wordSeas(); if (L.length && !L.some(y => y.id === WR.sea)) WR.sea = L[0].id;     // that chapter was closed
+    const sea = WR.sea, set = WORD_SETS[sea] || [], x = L.find(y => y.id === sea) || {};
+    const cnt = { new: 0, got: 0, fix: 0 }; set.forEach(o => cnt[wState(sea, o.w)]++);
+    const t = String(x.title || ''), m = t.match(/^(\w+)\s+Ch\s*(\d+)/i);
+    const chipsH = L.length > 1 ? '<div class="wr-seas">' + L.map(y => { const mm = String(y.title || '').match(/^(\w+)\s+Ch\s*(\d+)/i); const bc = bookColor(y.title); return '<button class="wr-sea' + (y.id === sea ? ' on' : '') + '" data-sea="' + y.id + '"' + (bc ? ' style="--bc:' + bc.p + '"' : '') + '>' + (mm ? '<small>' + esc(mm[1]) + '</small>' + esc('Ch ' + mm[2]) : esc(y.name)) + '</button>'; }).join('') + '</div>' : '';
+    const left = WR.data ? WR.data.coinRoundsLeft : 3;
+    let body;
+    if (WR.view === 'play') body =
+      '<div class="card wr-play"><div class="wr-ph">' + SCROLL_ART() + '<div class="wr-pt"><h2>WORD SCROLLS</h2><p class="wr-pn">' + (m ? esc(m[1] + ' Ch ' + m[2]) + ' · ' : '') + set.length + ' words</p>' +
+        '<div class="wr-cnt">' + wPills(cnt) + '</div></div></div>' +
+        '<div class="wr-modes"><span>' + wModeIc('match') + 'Match</span><span>' + wModeIc('cloze') + 'Fill the gap</span><span>' + wModeIc('spell') + 'Build the word</span><span>' + wModeIc('pick') + 'Spelling</span></div>' +
+        '<button class="btn play wr-go" id="wrGo">PLAY ›<i class="shine" aria-hidden="true"></i></button>' +
+        '<p class="wr-rew">8 tasks · +XP' + (left > 0 ? ' · ' + COIN + ' coins: ' + left + ' more round' + (left > 1 ? 's' : '') + ' today' : ' · coins again tomorrow') + '</p></div>';
+    else {
+      const f = WR.filter, list = set.filter(o => f === 'all' || wState(sea, o.w) === f);
+      body = '<div class="wr-filt">' + [['all', 'All ' + set.length], ['new', 'New ' + cnt.new], ['fix', 'To fix ' + cnt.fix], ['got', 'Got it ' + cnt.got]].map(([k, l]) => '<button class="wr-f f-' + k + (f === k ? ' on' : '') + '" data-f="' + k + '">' + (k === 'all' ? '' : WPIC('wsc-' + k)) + l + '</button>').join('') + '</div>' +
+        (list.length ? '<div class="wr-gl">' + list.map(o => { const st = wState(sea, o.w);
+          return '<button class="wr-tile ' + st + '" data-w="' + esc(o.w) + '"><span class="wr-tc">' + WPIC('wsc-' + st) + '</span><span class="wr-tp">' + o.pic + '</span><b>' + esc(o.w) + '</b><span class="wr-ts"><span class="wr-pill ' + st + '">' + WPL[st] + '</span></span></button>';
+        }).join('') + '</div>' : '<div class="empty">' + (f === 'fix' ? 'Nothing to fix. Great!' : 'No words here yet.') + '</div>');
+    }
+    R.innerHTML = '<div class="band wr-band"><button class="icon tp-back" id="wrBack" aria-label="Back">' + ARROW('l') + '</button><h1 class="cz">WORD SCROLLS</h1>' +
+      '<div class="seg wr-seg" role="tablist"><button role="tab" data-v="play"' + (WR.view === 'play' ? ' class="on"' : '') + '>Play</button><button role="tab" data-v="gloss"' + (WR.view === 'gloss' ? ' class="on"' : '') + '>My scrolls</button></div></div>' +
+      '<main class="page wr-main">' + chipsH + body + '</main>';
+    $('#wrBack', R).addEventListener('click', wordsBack);
+    $$('.wr-seg button', R).forEach(b => b.addEventListener('click', () => { WR.view = b.dataset.v; renderWords(); }));
+    $$('.wr-sea', R).forEach(b => b.addEventListener('click', () => { WR.sea = b.dataset.sea; renderWords(); }));
+    $$('.wr-f', R).forEach(b => b.addEventListener('click', () => { WR.filter = b.dataset.f; renderWords(); }));
+    $$('.wr-say', R).forEach(b => b.addEventListener('click', () => say(b.dataset.say)));
+    $$('.wr-tile', R).forEach(b => b.addEventListener('click', () => wCardPop(sea, b.dataset.w)));
+    const go = $('#wrGo', R); if (go) go.addEventListener('click', wStart);
+  }
+  /* New / To fix / Got it as words (no icons): c = counts, or one state */
+  const WPL = { new: 'New', fix: 'To fix', got: 'Got it' };
+  const wPill = (st, n) => '<span class="wr-pill ' + st + '">' + WPIC('wsc-' + st) + WPL[st] + (n == null ? '' : ' ' + n) + '</span>';
+  const wPills = c => ['new', 'fix', 'got'].map(k => '<span class="' + k + '">' + WPIC('wsc-' + k) + WPL[k] + ' ' + c[k] + '</span>').join('');
+  /* tap a tile: the whole card */
+  function wCardPop(sea, w) {
+    const o = (WORD_SETS[sea] || []).find(x => x.w === w); if (!o) return;
+    const s = wStat(sea, w), st = wState(sea, w), wrong = s[0] - s[1];
+    pop({ title: 'My scroll', body: '<div class="wr-pop"><div class="wr-pp">' + o.pic + '</div><div class="wr-gw"><b>' + esc(o.w) + '</b>' + (canSay() ? '<button class="wr-say" data-say="' + esc(o.w) + '" aria-label="Say it">' + SPK + '</button>' : '') + '</div>' +
+      '<div class="wr-zh">' + esc(o.zh) + '</div><p class="wr-ex">' + o.ex + '</p><div class="wr-st">' + wPill(st) + (wrong > 0 ? '<span class="wr-pill wrn">Wrong ' + wrong + '×</span>' : '') + '</div></div>' },
+      sh => { $$('.wr-say', sh).forEach(b => b.addEventListener('click', () => say(b.dataset.say))); });
+  }
+  function wModeIc(m) {
+    const p = { match: '<path d="M4 7h6M14 17h6M10 7l4 10" stroke="#0A1726" stroke-width="2.4" stroke-linecap="round" fill="none"/>', cloze: '<path d="M3 15h5M16 15h5" stroke="#0A1726" stroke-width="2.4" stroke-linecap="round"/><rect x="9" y="11" width="6" height="7" rx="1.5" fill="#F4B63F" stroke="#0A1726" stroke-width="2"/>',
+      spell: '<rect x="3" y="7" width="8" height="10" rx="2" fill="#F6EBD0" stroke="#0A1726" stroke-width="2"/><rect x="13" y="7" width="8" height="10" rx="2" fill="#F4B63F" stroke="#0A1726" stroke-width="2"/>', pick: '<path d="M5 12l4 4 10-10" stroke="#1E9E6A" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>' }[m];
+    return '<svg class="wmi" viewBox="0 0 24 24" aria-hidden="true">' + p + '</svg>';
+  }
+  /* ---------- a round: 8 tasks, the words to fix first ---------- */
+  const wShuf = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const wCanSpell = w => /^[a-z]+(-[a-z]+)?$/.test(w) && w.replace('-', '').length <= 13;
+  const wSpellDef = sea => (WORD_SETS[sea] || []).filter(o => o.sp).map(o => o.w);      // sp: 1 in WORD_SETS = a spelling word until the teacher changes the ticks
+  const wSpellList = sea => { const m = WR.data && WR.data.spell; return m && Array.isArray(m[sea]) ? m[sea] : wSpellDef(sea); };   // teacher's ticks
+  const wSpellOk = (sea, w) => wSpellList(sea).indexOf(w) >= 0;
+  function wPrio(sea, set) {
+    const pr = o => { const s = wStat(sea, o.w); return (s[0] - s[1]) * 3 + (!s[0] ? 2 : 0) + (s[2] ? -2 : 2) + (s[3] ? -2 : 0) + Math.random() * 2.5; };
+    return set.map(o => [pr(o), o]).sort((a, b) => b[0] - a[0]).map(x => x[1]);
+  }
+  function wStart() {
+    const sea = WR.sea, set = WORD_SETS[sea] || []; if (set.length < 4) return;
+    const P = wPrio(sea, set), take = (n, ok) => { const out = []; for (const o of P) { if (out.length >= n) break; if (!ok || ok(o)) out.push(o); } return out; };
+    const top = take(6), pk = take(4, o => wSpellOk(sea, o.w)), bd = take(2, o => wSpellOk(sea, o.w) && wCanSpell(o.w)), cz = take(6, o => !!o.cl);
+    const spellT = (m, o, alt) => o ? { m, o } : { m: 'cloze', o: alt };      // no spelling word left -> fill the gap instead
+    const tasks = [
+      { m: 'match', k: 'pic', words: wShuf(take(4)) },
+      { m: 'cloze', o: top[0] }, spellT('spell', bd[0], cz[3] || top[1]), spellT('pick', pk[0], cz[4] || top[1]),
+      { m: 'match', k: 'zh', words: wShuf(P.slice(2, 6).length === 4 ? P.slice(2, 6) : take(4)) },
+      { m: 'cloze', o: top[2] }, spellT('spell', bd[1] || bd[0], cz[5] || top[3]), spellT('pick', pk[2] || pk[1] || pk[0], cz[2] || top[3])
+    ];
+    WR.g = { sea, tasks, i: 0, items: [], right: 0, n: 0, t0: Date.now(), id: Date.now().toString(36) + Math.random().toString(36).slice(2, 8) };
+    wRenderTask();
+  }
+  function wMis(w) {                                          // three believable wrong spellings
+    const out = new Set(), V = { a: 'e', e: 'a', i: 'e', o: 'u', u: 'o' }, letters = w.split('');
+    const idx = () => { let i; do { i = Math.floor(Math.random() * letters.length); } while (!/[a-z]/.test(letters[i])); return i; };
+    for (let tries = 0; out.size < 3 && tries < 80; tries++) {
+      const a = letters.slice(), r = Math.random(), i = idx();
+      if (r < .3 && i < a.length - 1 && /[a-z]/.test(a[i + 1]) && a[i] !== a[i + 1]) [a[i], a[i + 1]] = [a[i + 1], a[i]];
+      else if (r < .55 && V[a[i]]) a[i] = V[a[i]];
+      else if (r < .75 && i > 0 && a[i] === a[i - 1]) a.splice(i, 1);
+      else if (r < .9 && !/[aeiou]/.test(a[i]) && a[i] !== a[i + 1]) a.splice(i, 0, a[i]);
+      else if (a.length > 4) a.splice(i, 1);
+      const s = a.join(''); if (s !== w && /[a-z]/.test(s)) out.add(s);
+    }
+    return [...out];
+  }
+  function wLog(o, mode, ok, picked) { const G = WR.g; G.items.push([o.w, mode, ok ? 1 : 0, picked || '']); G.n++; if (ok) G.right++; }
+  function wRenderTask() {
+    const G = WR.g, R = $('#mxWords'); if (!G || !G.tasks || !R) return;
+    if (G.i >= G.tasks.length) { wFinish(); return; }
+    const T = G.tasks[G.i], set = WORD_SETS[G.sea];
+    const pips = '<div class="wr-pips">' + G.tasks.map((_, k) => '<i class="' + (k < G.i ? 'd' : k === G.i ? 'c' : '') + '"></i>').join('') + '</div>';
+    let head = '', inner = '';
+    T.tries = 0; T.done = false;
+    if (T.m === 'match') {
+      head = T.k === 'pic' ? 'Match the word and the picture' : 'Match the word and the Chinese';
+      const right = wShuf(T.words);
+      inner = '<div class="wr-match"><div class="wr-col">' + T.words.map(o => '<button class="wr-mb w" data-w="' + esc(o.w) + '">' + esc(o.w) + '</button>').join('') + '</div>' +
+        '<div class="wr-col">' + right.map(o => '<button class="wr-mb ' + (T.k === 'pic' ? 'p' : 'z') + '" data-w="' + esc(o.w) + '">' + (T.k === 'pic' ? o.pic : '<span class="wr-zh">' + esc(o.zh) + '</span>') + '</button>').join('') + '</div></div>';
+      T.bad = {};
+    } else if (T.m === 'cloze') {
+      head = 'Fill the gap';
+      const opts = wShuf([T.o].concat(wShuf(set.filter(o => o !== T.o)).slice(0, 3)));
+      inner = '<div class="card wr-q"><p class="wr-sent">' + esc(T.o.cl).replace('___', '<span class="wr-gap" id="wrGap">?</span>') + '</p></div>' +
+        '<div class="wr-opts">' + opts.map(o => '<button class="wr-ob" data-w="' + esc(o.w) + '">' + esc(o.w) + '</button>').join('') + '</div>';
+    } else if (T.m === 'pick') {
+      head = 'Which spelling is right?';
+      const opts = wShuf([T.o.w].concat(wMis(T.o.w)));
+      inner = '<div class="card wr-q wr-qp"><div class="wr-qpic">' + T.o.pic + '</div><div class="wr-zh big">' + esc(T.o.zh) + '</div></div>' +
+        '<div class="wr-opts">' + opts.map(s => '<button class="wr-ob sp" data-w="' + esc(s) + '">' + esc(s) + '</button>').join('') + '</div>';
+    } else {
+      head = 'Build the word';
+      const w = T.o.w, letters = w.replace('-', '').split(''), ab = 'abcdefghijklmnoprstuvy';
+      const decoy = []; while (decoy.length < 3) { const c = ab[Math.floor(Math.random() * ab.length)]; if (letters.indexOf(c) < 0 && decoy.indexOf(c) < 0) decoy.push(c); }
+      T.tiles = wShuf(letters.concat(decoy)).map((c, k) => ({ c, k, used: false })); T.slots = w.split('').map(c => (c === '-' ? { fixed: '-' } : { t: null }));
+      inner = '<div class="card wr-q wr-qp"><div class="wr-qpic">' + T.o.pic + '</div><div class="wr-zh big">' + esc(T.o.zh) + '</div></div>' +
+        '<div class="wr-slots" id="wrSlots"></div><div class="wr-tiles" id="wrTiles"></div>';
+    }
+    R.innerHTML = '<div class="wr-game"><div class="wr-gtop"><button class="icon tp-back" id="wrQuit" aria-label="Stop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="#0A1726" stroke-width="3.2" stroke-linecap="round"/></svg></button>' + pips + '</div>' +
+      '<h2 class="wr-head">' + head + '</h2><div class="wr-area">' + inner + '</div><div class="wr-fb" id="wrFb"></div></div>';
+    $('#wrQuit', R).addEventListener('click', () => { WR.g = null; renderWords(); });
+    if (T.m === 'match') wWireMatch(T);
+    else if (T.m === 'spell') { wPaintSpell(T); }
+    else $$('.wr-ob', R).forEach(b => b.addEventListener('click', () => wChoose(T, b)));
+  }
+  function wFeedback(T, ok, extra) {
+    const fb = $('#wrFb'); if (!fb) return;
+    T.done = true;
+    const o = T.o || {};
+    fb.innerHTML = '<div class="wr-fbin ' + (ok ? 'ok' : 'no') + '"><span class="wr-fbic">' + SEAL[ok ? 'got' : 'fix'] + '</span><div class="wr-fbt"><b>' + (ok ? pickOne(['Great!', 'Nice!', 'Yes!', 'Super!']) : 'Remember:') + '</b>' +
+      (o.w ? '<span class="wr-fbw">' + esc(o.w) + ' · ' + esc(o.zh) + (canSay() ? ' <button class="wr-say" data-say="' + esc(o.w) + '" aria-label="Say it">' + SPK + '</button>' : '') + '</span>' : '') + (extra || '') + '</div>' +
+      '<button class="btn wr-next" id="wrNext">NEXT ›</button></div>';
+    const n = $('#wrNext', fb); n.addEventListener('click', () => { WR.g.i++; wRenderTask(); }); n.focus({ preventScroll: true });
+    const s = $('.wr-say', fb); if (s) s.addEventListener('click', () => say(s.dataset.say));
+    if (o.w && ok) say(o.w);
+  }
+  const pickOne = a => a[Math.floor(Math.random() * a.length)];
+  function wChoose(T, b) {
+    if (T.done || b.disabled) return;
+    const right = T.m === 'pick' ? T.o.w : T.o.w, ok = b.dataset.w === right;
+    if (ok) {
+      b.classList.add('ok'); wOk();
+      if (!T.tries) wLog(T.o, T.m, true);
+      if (T.m === 'cloze') { const g = $('#wrGap'); if (g) { g.textContent = T.o.w; g.classList.add('ok'); } }
+      $$('.wr-ob').forEach(x => { if (x !== b) x.disabled = true; });
+      wFeedback(T, !T.tries);
+      return;
+    }
+    wNo(); b.classList.add('no'); b.disabled = true; fxShake(b);
+    if (!T.tries) wLog(T.o, T.m, false, b.dataset.w);
+    T.tries++;
+    if (T.tries >= 2) {                                       // show it: tap the green one
+      $$('.wr-ob').forEach(x => { if (x.dataset.w === right) x.classList.add('show'); else x.classList.add('off'); });
+    }
+  }
+  function fxShake(el) { if (el && el.animate && !document.documentElement.classList.contains('calm')) el.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(-7px)' }, { transform: 'translateX(7px)' }, { transform: 'translateX(0)' }], { duration: 260 }); }
+  function wWireMatch(T) {
+    let selL = null, selR = null, left = T.words.length;
+    const tryPair = () => {
+      if (!selL || !selR) return;
+      const a = selL, b = selR; selL = selR = null;
+      $$('.wr-mb.sel').forEach(x => x.classList.remove('sel'));
+      const w = a.dataset.w, o = T.words.find(x => x.w === w);
+      if (b.dataset.w === w) {
+        a.classList.add('ok'); b.classList.add('ok'); a.disabled = b.disabled = true; wOk();
+        if (!T.bad[w]) wLog(o, 'match', true);
+        if (T.k === 'pic' && canSay()) say(w);
+        if (--left === 0) wFeedback(T, !Object.keys(T.bad).length, '<span class="wr-fbw">' + T.words.length + ' words matched</span>');
+      } else {
+        wNo(); fxShake(a); fxShake(b);
+        if (!T.bad[w]) { T.bad[w] = 1; const p = T.words.find(x => x.w === b.dataset.w); wLog(o, 'match', false, T.k === 'pic' ? b.dataset.w : (p ? p.zh : '')); }
+      }
+    };
+    $$('.wr-mb').forEach(b => b.addEventListener('click', () => {
+      if (b.disabled || T.done) return;
+      const isL = b.classList.contains('w');
+      $$('.wr-mb.' + (isL ? 'w' : 'p,.wr-mb.z')).forEach(x => x.classList.remove('sel'));
+      b.classList.add('sel');
+      if (isL) selL = b; else selR = b;
+      tryPair();
+    }));
+  }
+  function wPaintSpell(T) {
+    const S = $('#wrSlots'), Tl = $('#wrTiles'); if (!S || !Tl) return;
+    S.innerHTML = T.slots.map((s, k) => s.fixed ? '<span class="wr-sl fx">' + s.fixed + '</span>' : '<button class="wr-sl' + (s.t ? ' f' : '') + (s.bad ? ' bad' : '') + (s.good ? ' good' : '') + '" data-k="' + k + '">' + (s.t ? s.t.c : '') + '</button>').join('');
+    Tl.innerHTML = T.tiles.map(t => '<button class="wr-tile' + (t.used ? ' used' : '') + '" data-k="' + t.k + '"' + (t.used ? ' disabled' : '') + '>' + t.c + '</button>').join('') +
+      (T.tries >= 2 && !T.done ? '<button class="btn cream wr-show" id="wrShow">Show me</button>' : '');
+    $$('.wr-tile', Tl).forEach(b => b.addEventListener('click', () => {
+      if (T.done) return;
+      const t = T.tiles.find(x => x.k === +b.dataset.k), s = T.slots.find(x => !x.fixed && !x.t); if (!t || !s || t.used) return;
+      s.t = t; t.used = true; T.slots.forEach(x => { delete x.bad; delete x.good; });
+      wPaintSpell(T);
+      if (!T.slots.some(x => !x.fixed && !x.t)) wCheckSpell(T);
+    }));
+    $$('.wr-sl[data-k]', S).forEach(b => b.addEventListener('click', () => {
+      if (T.done) return;
+      const s = T.slots[+b.dataset.k]; if (!s || !s.t) return;
+      s.t.used = false; s.t = null; T.slots.forEach(x => { delete x.bad; delete x.good; }); wPaintSpell(T);
+    }));
+    const sh = $('#wrShow'); if (sh) sh.addEventListener('click', () => {
+      T.slots.forEach(s => { if (s.t) s.t.used = false; s.t = null; });
+      T.o.w.split('').forEach((c, k) => { const s = T.slots[k]; if (s.fixed) return; const t = T.tiles.find(x => x.c === c && !x.used); if (t) { t.used = true; s.t = t; } });
+      T.done = true; wPaintSpell(T); $$('#wrSlots .wr-sl').forEach(x => x.classList.add('ok'));
+      wFeedback(T, false);
+    });
+  }
+  function wCheckSpell(T) {
+    const got = T.slots.map(s => s.fixed || s.t.c).join('');
+    if (got === T.o.w) {
+      wOk(); if (!T.tries) wLog(T.o, 'spell', true);
+      T.done = true; $$('#wrSlots .wr-sl').forEach(x => x.classList.add('ok')); $$('#wrTiles .wr-tile').forEach(x => { x.disabled = true; });
+      wFeedback(T, !T.tries);
+      return;
+    }
+    wNo(); if (!T.tries) wLog(T.o, 'spell', false, got);
+    T.tries++;
+    T.slots.forEach((s, k) => { if (!s.fixed) { if (s.t.c !== T.o.w[k]) s.bad = true; else s.good = true; } });
+    wPaintSpell(T); fxShake($('#wrSlots'));
+  }
+  function wFinish() {
+    if (window.finnSay) setTimeout(() => finnSay('cheer', 'Word master!', 2600), 700);
+    const G = WR.g, R = $('#mxWords'), sec = Math.round((Date.now() - G.t0) / 1000);
+    const left = WR.data ? WR.data.coinRoundsLeft : 3, predXp = 10 + 2 * G.right, predCoins = left > 0 ? 2 * G.right : 0;
+    const bad = G.items.filter(x => !x[2]).map(x => x[0]).filter((w, k, a) => a.indexOf(w) === k);
+    const seen = G.items.map(x => x[0]).filter((w, k, a) => a.indexOf(w) === k);
+    R.innerHTML = '<div class="wr-game wr-end"><div class="card wr-endc"><div class="wr-endf">' + SCROLL_ART('<circle cx="140" cy="108" r="20" fill="#F5B82E" stroke="' + SC_O + '" stroke-width="4"/><path d="M131,108 l6,6 11,-12" stroke="#1E7A5A" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>') + '</div><h2>' + (G.right === G.n ? 'Perfect!' : G.right >= G.n * .7 ? 'Well done!' : 'Good try!') + '</h2>' +
+      '<div class="dscore"><b>' + G.right + '</b><span>/ ' + G.n + '</span></div><p class="rc-sub">words right the first time</p>' +
+      '<div class="wr-seals">' + seen.map(w => '<span class="' + (bad.indexOf(w) < 0 ? 'got' : 'fix') + '">' + SEAL[bad.indexOf(w) < 0 ? 'got' : 'fix'] + esc(w) + '</span>').join('') + '</div>' +
+      '<div class="wr-endr"><span class="drw">' + COIN + ' <b id="wrCoins">+' + predCoins + '</b></span>' +
+      '<div class="rc-xp" id="rXp"><div class="r"><b class="lv">Level</b><span class="gain">+' + predXp + ' XP</span></div><div class="rc-bar"><i></i><b class="shn"></b></div></div></div>' +
+      '<div class="wr-endb"><button class="btn cream" id="wrGl">My scrolls</button><button class="btn" id="wrAgain">Play again</button></div></div></div>';
+    if (G.right === G.n) wTone([[523, .1], [659, .1], [784, .1], [1047, .25]]);
+    $('#wrGl', R).addEventListener('click', () => { WR.g = null; WR.view = 'gloss'; WR.filter = bad.length ? 'fix' : 'all'; renderWords(); });
+    $('#wrAgain', R).addEventListener('click', () => { WR.g = null; wStart(); });
+    if (previewXp) { try { previewXp(predXp); } catch (e) { } }
+    // my glossary changes at once, before the server answers
+    const d = WR.data || (WR.data = { seas: {}, coinRoundsLeft: 3 }), m = d.seas[G.sea] || (d.seas[G.sea] = {});
+    G.items.forEach(x => { const s = m[x[0]] || (m[x[0]] = [0, 0, 0, 0]); s[0]++; s[1] += x[2]; s[3] = s[2] && x[2] ? 1 : 0; s[2] = x[2]; });
+    d.coinRoundsLeft = Math.max(0, left - 1); lsSet(wKey(), d);
+    const body = { sea: G.sea, id: G.id, sec, items: G.items };
+    WR.g = { done: true, sea: G.sea };
+    if (!API) return;
+    call('saveWords', body).then(r => {
+      const a = r && r.award, c = $('#wrCoins');
+      if (a && c) c.textContent = '+' + ((a.coins || 0) + (a.levelCoins || 0));
+      if (r && typeof r.wordCoins === 'number') { ME.wordCoins = r.wordCoins; paint(); }
+      else if (r && r.state) {                              // older Code.gs: the coins went into the sea's own row
+        const x = (ME.seas || []).find(y => y.id === G.sea); if (x) x.coins = r.state.coins;
+        if (OPTS.sea === G.sea && OPTS.onFresh) OPTS.onFresh({ state: r.state });
+        paint();
+      }
+      if (a && typeof a.coinRoundsLeft === 'number') { d.coinRoundsLeft = a.coinRoundsLeft; lsSet(wKey(), d); }
+      WR.asked = false; wLoad(true);
+    }, () => { const c = $('#wrCoins'); if (c) c.textContent = 'not saved'; });
+  }
    
   const LORE = [
     'Long ago, the city of Mathlantis sank into the sea.',
@@ -3059,6 +4113,14 @@ window.MXS = (() => {
   }
 
    
+  // Dec 2026: students see only the Chinese name ("3A 01 CHAN TAI MING 陳大明 26-27" → 陳大明); same rule as schoolName_ in Code.gs
+  function dispName(n) {
+    n = String(n || '').replace(/\s+/g, ' ').trim().slice(0, 40);
+    if (!n) return '';
+    const han = n.match(/[㐀-鿿豈-﫿\u{20000}-\u{2FA1F}]+(?:[·・][㐀-鿿]+)*/gu);
+    if (han) return han.join('');
+    return n.replace(/^\d[A-Za-z]\s*\d{0,2}\s+/, '').replace(/\s+\d{2}\s*[-–]\s*\d{2}$/, '').trim() || n;
+  }
   function openRegister(done) {
     let cls = '';
     const gname = (window.MX_APP && MX_APP.googleName && MX_APP.googleName()) || '';
@@ -3066,7 +4128,7 @@ window.MXS = (() => {
     pop({ title: 'Welcome!', finn: 'wave', close: false, sticky: true,
       body: '<p class="lbl">1 · Your class</p><div class="choices">' + (ME.classes || []).map(c => '<button class="choice mx-clsbtn" data-c="' + esc(c) + '">' + esc(c) + '</button>').join('') + '</div>' +
         '<p class="lbl">2 · Class number</p><select class="field" id="mxRegNo"><option value="">–</option>' + nos + '</select>' +
-        (gname ? '<p class="lbl">3 · Your name</p><div class="field mx-gname">' + esc(gname) + '</div>'
+        (gname ? '<p class="lbl">3 · Your name</p><div class="field mx-gname">' + esc(dispName(gname)) + '</div>'
           : '<p class="lbl">3 · Full name</p><input class="field" id="mxRegName" maxlength="40" placeholder="e.g. Chan Tai Man" autocomplete="off">') +
         '<p class="msg" id="mxRegMsg"></p>',
       acts: [{ t: 'Start!', id: 'go' }],
@@ -3153,14 +4215,14 @@ window.MXS = (() => {
   function fresh(me) {
     const prev = ME;
     ME = me;
-    if (!ME.profile) ME.profile = prev && prev.profile && !me.teacher ? prev.profile : { cls: '', no: '', name: ME.teacher ? ((window.MX_APP && MX_APP.googleName && MX_APP.googleName()) || 'Teacher') : '' };
+    if (!ME.profile) ME.profile = prev && prev.profile && !me.teacher ? prev.profile : { cls: '', no: '', name: ME.teacher ? (dispName(window.MX_APP && MX_APP.googleName && MX_APP.googleName()) || 'Teacher') : '' };
     paint();
     if (OPTS.onFresh) { try { OPTS.onFresh(me); } catch (e) { } }
     if (screen === 'home') renderHome(); else if (screen === 'me') renderMe(); else if (screen === 'set') renderSet();
   }
 
   return {
-    start, show, close, setTab, paint, status, toast, pop, closeModal, levelUp, previewXp, bookColor, fx, gator, onFinn, onCombo, onScene, call, seaUrl, harbourUrl, boot: BOOT, api: API,
+    start, show, close, setTab, paint, status, toast, pop, closeModal, levelUp, previewXp, bookColor, fx, openWords, hasWords, gator, onFinn, onCombo, onScene, call, seaUrl, harbourUrl, boot: BOOT, api: API,
     soundOn: () => prefs.sound !== false,
     me: () => ME, screen: () => screen,
     

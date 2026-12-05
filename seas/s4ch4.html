@@ -540,7 +540,7 @@ html.calm #gameScreen .fbfinn,html.calm #gameScreen .tip{transition:none}
 .mx-port #gameScreen:not([hidden]){grid-template-rows:auto minmax(0,1fr) auto auto minmax(0,.15fr);grid-template-areas:"hud" "stage" "tip" "ammo" "."}
 .mx-port #gameScreen .stage{align-self:end;width:100%;max-height:var(--stmax,780px);height:100%}
 /* after the tries: the right answer turns green, the student taps it */
-#gameScreen .ammo .shell.show{background:#DDF3E4 !important;border-color:#2E9E5B !important;box-shadow:0 0 0 3px #2E9E5B,0 4px 0 var(--ol) !important}
+#gameScreen .ammo .shell.show{background:#DDF3EA !important;border-color:#48B99A !important;box-shadow:0 0 0 3px #48B99A,0 4px 0 var(--ol) !important}
 #gameScreen .ammo .shell.off[disabled]{background:#EFE7D2 !important;border-color:#B9AE95 !important;color:#8A8270 !important;opacity:.6 !important;transform:none}
 /* ===== 2.0 round-end card: one fixed size, nothing moves ===== */
 .modal .sheet.rcsheet{width:880px;max-width:calc(var(--app-vw,1180px) - 40px);height:560px;max-height:none;padding:0;overflow:hidden;text-align:left;border-radius:22px;box-shadow:0 8px 0 var(--ol)}
@@ -636,6 +636,240 @@ html.calm .vwater,html.calm .vamb{display:none}
 .rc.daily .dscore span{font:900 30px "Nunito",sans-serif;color:#BFD0E0}
 .rc.daily .rc-isl{flex:none;margin:6px 0 0;font-weight:800;font-size:14px;color:#8FA8C0}
 #gameScreen.daily .pbar::before{content:'DAILY';flex:none;align-self:center;margin-right:4px;padding:2px 8px;border-radius:999px;background:#F4B63F;color:#0A1726;border:2px solid #0A1726;font:900 12px/1.2 "Nunito",sans-serif;letter-spacing:.06em}
+</style>
+<style id="stormcss">
+/* ===== Class Storm + Words pills on the map (Dec 2026) ===== */
+.vpills{position:absolute;top:12px;right:14px;z-index:6;display:flex;flex-direction:row-reverse;align-items:flex-start;gap:8px;max-width:calc(100% - 28px)}
+.vstorm,.vwords{position:relative;display:flex;align-items:center;gap:8px;min-height:var(--tap,48px);padding:6px 12px 6px 8px;border-radius:16px;
+  background:#F6EBD0;color:#0A1726;border:3px solid #0A1726;box-shadow:0 4px 0 #0A1726;font:600 14px/1.1 Fredoka,Nunito,sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.vstorm{min-width:0;order:0}
+.vwords{order:1}
+.vstorm:active,.vwords:active{transform:translateY(3px);box-shadow:0 1px 0 #0A1726}
+.vstorm[hidden]{display:none}
+.vstorm .vs-ic{width:40px;height:40px;flex:none}
+.vstorm .vs-ic svg{width:100%;height:100%;display:block}
+.vstorm .vs-t{display:flex;flex-direction:column;gap:4px;min-width:0}
+.vstorm .vs-t b{font-size:12px;letter-spacing:.08em;white-space:nowrap}
+.vstorm .vs-bar{display:block;width:96px;height:10px;border-radius:6px;background:#D9CBA8;border:2px solid #0A1726;overflow:hidden}
+.vstorm .vs-bar i{display:block;height:100%;background:#8870C8}
+.vstorm .vs-pc{font:700 18px/1 Fredoka,Nunito,sans-serif}
+.vstorm em{font-style:normal;font-size:13px;color:#4A5A70;white-space:nowrap;display:flex;align-items:center;gap:4px}
+.vstorm em svg{width:14px;height:14px}
+.vstorm.open{background:#4B3A75;color:#F6EBD0}
+.vstorm.open em{color:#BFD3EA}
+.vstorm.ready{background:#F4B63F;color:#0A1726;animation:vsPulse 1.6s ease-in-out infinite}
+.vstorm.ready em{color:#0A1726;font-size:17px;font-weight:700;letter-spacing:.06em}
+@keyframes vsPulse{50%{box-shadow:0 4px 0 #0A1726,0 0 0 6px rgba(244,182,63,.35)}}
+html.calm .vstorm.ready{animation:none}
+@media (prefers-reduced-motion:reduce){.vstorm.ready{animation:none}}
+.vwords .vw-ic{display:grid;place-items:center;width:30px;height:30px;border-radius:9px;background:#0F2438;color:#F4B63F;font:700 15px/1 'Noto Serif',serif}
+.vwords b{font-size:13px;letter-spacing:.08em}
+html.mx-phone .vpills{top:8px;right:8px;gap:6px}
+html.mx-phone .vstorm{padding:4px 10px 4px 6px;gap:6px}
+html.mx-phone .vstorm .vs-ic{width:34px;height:34px}
+html.mx-phone .vstorm .vs-bar{width:70px}
+html.mx-phone .vwords{padding:4px 7px}
+html.mx-phone .vwords b{display:none}
+
+/* storm card (modal) */
+.stormcard{text-align:center;padding:6px 6px 2px;color:#0A1726;max-width:460px;margin:0 auto}
+.stormcard .sm-art{width:150px;height:102px;margin:0 auto -4px}
+.stormcard .sm-art svg{width:100%;height:100%}
+.stormcard h2{font:700 30px/1.1 'Cinzel',Fredoka,serif;margin:4px 0 8px;letter-spacing:.04em}
+.stormcard .sm-big{margin:0;font:700 40px/1 Fredoka,sans-serif}
+.stormcard .sm-bar{height:18px;border-radius:10px;border:3px solid #0A1726;background:#E6D9B8;overflow:hidden;margin:8px 0 10px}
+.stormcard .sm-bar i{display:block;height:100%;background:#8870C8}
+.stormcard .sm-say{font:600 17px/1.35 Nunito,sans-serif;margin:6px 0 10px}
+.stormcard .sm-s{font-size:14px;color:#4A5A70}
+.stormcard .sm-row{display:grid;grid-template-columns:minmax(0,1fr) 90px auto;align-items:center;gap:10px;text-align:left;font:600 15px/1.2 Nunito,sans-serif;margin:6px 0}
+.stormcard .sm-b{height:10px;border-radius:6px;border:2px solid #0A1726;background:#E6D9B8;overflow:hidden}
+.stormcard .sm-b i{display:block;height:100%;background:#8870C8}
+.sm-chips,.sm-res{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.sm-chip{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:12px;background:#0F2438;color:#F6EBD0;border:2px solid #0A1726;font:600 15px/1.1 Fredoka,sans-serif}
+.sm-chip.ok{background:#48B99A;color:#0A1726}
+.sm-chip .sm-ck{font-style:normal;display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#FFF4DC;color:#1E7A5A;border:2px solid #0A1726;font-size:12px;font-weight:900}
+.sm-chip.no{background:#E98270;color:#0A1726}
+.sm-chip b{font-weight:700}
+.stormcard .sm-lock{display:flex;align-items:center;justify-content:center;gap:6px;font:600 16px/1.2 Nunito,sans-serif;background:#F1E3BF;border:2px dashed #8A7A55;border-radius:12px;padding:10px;margin:10px 0}
+.stormcard .sm-lock svg{width:18px;height:18px}
+.stormcard .sm-rew{font:600 14px/1.3 Nunito,sans-serif;color:#4A5A70;margin:8px 0 4px}
+.stormcard .sm-btns{display:flex;gap:10px;justify-content:center;margin-top:12px}
+.stormcard .sm-btns .tbtn{min-width:120px}
+.rc.storm .sm-res{margin:6px 0 2px}
+
+/* "Which line is wrong?" */
+.spotq .expr:has(.slot),.spotq #work,.spotq .work{display:none}
+.spotw{display:flex;flex-direction:column;gap:6px;margin:8px auto 2px;max-width:460px;text-align:left}
+.spotw .spl{display:flex;align-items:center;gap:10px;padding:6px 10px;border-radius:10px;background:#fff;border:2px solid #0A1726;font:600 18px/1.3 'Noto Serif',serif}
+.spotw .spl > b{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#0F2438;color:#F4B63F;font:700 15px/1 Fredoka,sans-serif}
+.spotw .spt{font:600 14px/1.2 Nunito,sans-serif;color:#4A5A70}
+html.mx-phone .spotw .spl{font-size:16px;padding:5px 8px}
+#gameScreen.storm .boss .bname{background:#4B3A75}
+#gameScreen.daily.storm .pbar::before{content:'KRAKEN';background:#B39BE6}
+
+.rc.storm .kr-end{flex:none;width:130px;height:88px;margin:0 auto 8px}
+.rc.storm .kr-end svg{width:100%;height:100%}
+.spotw .spl{border-left:6px solid #2E86AB}
+.spotw .spl.bad{border-color:#E98270;background:#FDE8E3;flex-wrap:wrap}
+.spotw .spl.bad > b{background:#E98270;color:#0A1726}
+.spotw .spl .spfix{flex-basis:100%;font-style:normal;font-size:15px;color:#1E7A5A;padding-left:38px}
+.spotw .spl .spfix::before{content:'✓ ';font-weight:900}
+html:not(.mx-phone) .spotq{zoom:1.15}
+html.mx-phone .vstorm .vs-t b{font-size:max(13px, var(--fs-min,11px))}
+
+/* Kraken picture: head + tentacles (the tentacles are its HP) */
+.krk{position:relative;width:260px;height:180px;margin:0 auto}
+.krk .krk-h{position:absolute;left:50%;bottom:-2%;width:64%;transform:translateX(-50%);z-index:2;filter:drop-shadow(0 4px 0 rgba(6,17,28,.55))}
+.krk .krk-t{position:absolute;z-index:1;transform-origin:50% 100%;transform:rotate(var(--r)) scaleX(var(--f));animation:krkWig 2.8s ease-in-out infinite alternate}
+@keyframes krkWig{to{transform:rotate(calc(var(--r) + 7deg)) scaleX(var(--f))}}
+.krk .krk-t.cut{animation:krkCut .7s cubic-bezier(.55,0,1,.45) forwards}
+@keyframes krkCut{0%{transform:rotate(var(--r)) scaleX(var(--f));filter:brightness(2.2);opacity:1}35%{transform:rotate(calc(var(--r) * 2)) scaleX(var(--f)) translateY(-6px);filter:brightness(1.4)}100%{transform:rotate(calc(var(--r) * 2.5)) scaleX(var(--f)) translateY(90px);opacity:0}}
+.krk .krk-sea{position:absolute;left:0;right:0;bottom:0;height:26px;z-index:3;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 26'%3E%3Cpath d='M0 9 Q10 1 20 9 T40 9 V26 H0Z' fill='%232E86AB' stroke='%230A1726' stroke-width='3'/%3E%3C/svg%3E") repeat-x 0 0 / 40px 26px}
+.krk.sleep,.krk.down{overflow:hidden}
+.krk.sleep .krk-h{bottom:-30%;filter:brightness(.55) saturate(.7)}
+.krk.sleep .krk-t{bottom:-20% !important;filter:brightness(.55) saturate(.7);animation-duration:6s}
+.krk-z{position:absolute;right:14%;top:42%;z-index:4;font:700 30px Fredoka,sans-serif;color:#FFF4DC;-webkit-text-stroke:2px #0A1726}
+.krk-z i{font-style:normal;font-size:20px;vertical-align:super}
+.krk.down .krk-h{bottom:-36%;transform:translateX(-50%) rotate(-14deg);filter:saturate(.6)}
+.krk.down .krk-t{display:none}
+.krk .krk-pool{position:absolute;left:20%;right:20%;bottom:2px;height:22px;z-index:4;border:3px solid #BDE6FF;border-radius:50%;border-left-color:transparent;border-bottom-color:transparent}
+.boss .storm.kraken{width:260px;animation:bob 2.4s ease-in-out infinite}
+.boss .krk-hp{display:none}
+html.calm .krk .krk-t{animation:none}
+html.calm .krk .krk-t.cut{animation:none;opacity:0}
+@media (prefers-reduced-motion:reduce){.krk .krk-t{animation:none}.krk .krk-t.cut{animation:none;opacity:0}}
+.stormcard .sm-art{width:208px;height:144px;margin:0 auto}
+.stormcard .sm-art .krk{transform:scale(.8);transform-origin:0 0;margin:0}
+.rc.storm .kr-end{width:143px;height:99px;margin:0 auto 6px}
+.rc.storm .kr-end .krk{transform:scale(.55);transform-origin:0 0;margin:0}
+.boss .bname{position:relative;z-index:6}
+html.mx-phone .boss .storm.kraken{transform:scale(.8);margin:-14px 0 -18px}
+
+/* Kraken battle band */
+#gameScreen:not(.storm):not(.gband) .krk-band{display:none}
+#gameScreen.storm:not([hidden]),#gameScreen.gband:not([hidden]){grid-template-rows:auto 210px minmax(0,1fr) auto auto minmax(0,1fr);grid-template-areas:"hud hud" "band band" "stage ." "stage tip" "stage ammo" "stage ."}
+.mx-port #gameScreen.storm:not([hidden]),.mx-port #gameScreen.gband:not([hidden]){grid-template-rows:auto 230px minmax(0,1fr) auto auto minmax(0,.15fr);grid-template-areas:"hud" "band" "stage" "tip" "ammo" "."}
+html.mx-phone #gameScreen.storm:not([hidden]),html.mx-phone #gameScreen.gband:not([hidden]){grid-template-rows:auto 136px minmax(0,1fr) auto auto !important;grid-template-areas:"hud" "band" "stage" "tip" "ammo" !important}
+#gameScreen.storm #boss,#gameScreen.gband #boss{display:none}
+.krk-band{grid-area:band;position:relative;overflow:hidden;margin:0 0 14px;border-radius:20px;border:3px solid #0A1726;box-shadow:0 5px 0 #0A1726;background:#17263F}
+html.mx-phone .krk-band{margin-bottom:8px;border-radius:14px}
+.kb-sky{position:absolute;inset:0;background:radial-gradient(120% 90% at 70% 0%,#24375A 0,#17263F 60%)}
+.kb-sea{position:absolute;left:0;right:0;bottom:0;height:52%;background:linear-gradient(#9CC4EC,#6F9FD8 55%,#5A86C6);border-top:3px solid #CFE4F7}
+.kb-sea::after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(176deg,transparent 0 16px,rgba(255,255,255,.18) 16px 18px,transparent 18px 34px)}
+.kb-front{position:absolute;left:0;right:0;bottom:0;height:17%;z-index:3;background:linear-gradient(rgba(122,166,222,.92),#5A86C6);border-top:3px solid rgba(207,228,247,.9)}
+.kb-finn{position:absolute;left:5%;bottom:10%;height:76%;aspect-ratio:1;z-index:4;transition:transform .2s}
+.kb-finn .gator{width:100%;height:100%}
+.kb-finn.lunge{animation:kbLunge .45s ease}
+@keyframes kbLunge{40%{transform:translateX(28%) rotate(6deg)}100%{transform:none}}
+.kb-kr{position:absolute;right:3%;bottom:0;width:64%;height:100%;z-index:2}
+.kb-head{position:absolute;left:52%;bottom:8%;height:88%;transform:translateX(-50%);z-index:2;filter:drop-shadow(0 4px 0 rgba(6,17,28,.5));transition:transform .9s ease,opacity .9s ease}
+.kb-head.hit{animation:kbHit .45s ease}
+@keyframes kbHit{30%{transform:translateX(-50%) translate(6px,-4px) rotate(4deg);filter:brightness(1.8)}}
+.kb-t{position:absolute;z-index:1;transform:translateX(-50%) scaleX(var(--f));transform-origin:50% 100%;animation:kbWig 2.6s ease-in-out infinite alternate}
+@keyframes kbWig{to{transform:translateX(-50%) scaleX(var(--f)) rotate(calc(var(--f) * 6deg))}}
+.kb-t.cut{animation:kbCut 1.1s ease-in forwards;animation-delay:0s !important}
+@keyframes kbCut{0%{filter:brightness(2.4)}10%{transform:translateX(-50%) scaleX(var(--f)) rotate(calc(var(--f) * -10deg))}20%{transform:translateX(-50%) scaleX(var(--f)) rotate(calc(var(--f) * 10deg))}30%{transform:translateX(-50%) scaleX(var(--f)) rotate(calc(var(--f) * -10deg))}40%{transform:translateX(-50%) scaleX(var(--f)) rotate(calc(var(--f) * 10deg));filter:brightness(1.3)}50%{transform:translateX(-50%) scaleX(var(--f)) rotate(0deg);opacity:1}100%{transform:translateX(-50%) scaleX(var(--f)) translateY(115%);opacity:0}}
+.kb-slash{position:absolute;z-index:5;width:70px;height:8px;margin-left:-35px;border-radius:4px;background:#FFF4DC;box-shadow:0 0 0 3px #0A1726;transform:rotate(-30deg) scaleX(0);animation:kbSlash .5s ease-out forwards}
+@keyframes kbSlash{40%{transform:rotate(-30deg) scaleX(1)}100%{transform:rotate(-30deg) scaleX(1.2);opacity:0}}
+.kb-say{position:absolute;left:52%;top:4%;transform:translateX(-50%) scale(.8);opacity:0;z-index:5;padding:4px 12px;border-radius:12px;background:#F5B82E;border:3px solid #0A1726;font:800 16px Fredoka,Nunito,sans-serif;color:#0A1726;white-space:nowrap;transition:all .25s}
+.krk-band.bare .kb-say{opacity:1;transform:translateX(-50%) scale(1)}
+.krk-band.down .kb-head{transform:translateX(-50%) translateY(70%) rotate(-14deg);opacity:.15}
+.kb-win{position:absolute;inset:0;z-index:6;display:grid;place-items:center;pointer-events:none;opacity:0;transition:opacity .5s .5s}
+.kb-win b{font:700 30px var(--title,'Cinzel'),serif;color:#FFF4DC;-webkit-text-stroke:2px #0A1726;letter-spacing:2px}
+.krk-band.down .kb-win{opacity:1}
+html.mx-phone .kb-say{font-size:13px;padding:2px 8px}
+html.mx-phone .kb-win b{font-size:20px}
+html.calm .kb-t,html.calm .kb-finn.lunge,html.calm .kb-head.hit{animation:none}
+html.calm .kb-t.cut{animation:none;opacity:0}
+@media (prefers-reduced-motion:reduce){.kb-t{animation:none}.kb-t.cut{animation:none;opacity:0}}
+
+/* Finn's 5 hearts + the forward slash (Dec 2026) */
+.kb-hearts{position:absolute;left:3%;top:5%;z-index:5;display:flex;gap:4px;padding:4px 7px;border-radius:10px;background:rgba(10,23,38,.55)}
+.kb-hrt{display:block;width:24px;height:22px}
+.kb-hrt svg{display:block;width:100%;height:100%;image-rendering:pixelated}
+.kb-hrt.lost .hf{fill:#5B6475}.kb-hrt.lost .hs{fill:#7C8596}
+.kb-hrt.lost{animation:kbHeart .5s ease}
+@keyframes kbHeart{0%{transform:scale(1)}30%{transform:scale(1.45) rotate(-10deg)}60%{transform:scale(.85) rotate(6deg)}100%{transform:scale(1)}}
+.kb-finn.ouch{animation:kbOuch .4s ease}
+@keyframes kbOuch{20%{transform:translateX(-7%)}45%{transform:translateX(5%)}70%{transform:translateX(-3%)}}
+.kb-wave{position:absolute;z-index:6;width:62px;height:104px;pointer-events:none;filter:drop-shadow(0 0 8px rgba(143,227,255,.9));transform:translate(-50%,-50%);opacity:0}
+.kb-wave svg{display:block;width:100%;height:100%}
+.kb-wave.tr{filter:none}
+html.mx-phone .kb-hrt{width:16px;height:15px}
+html.mx-phone .kb-hearts{gap:2px;padding:3px 5px;top:4%}
+html.mx-phone .kb-wave{width:36px;height:60px}
+.kr-stars{display:flex;justify-content:center;gap:6px;margin:6px 0 2px}
+.kr-stars i{font-style:normal;font-size:38px;line-height:1;color:#3A4A66;-webkit-text-stroke:2px #0A1726}
+.kr-stars i.on{color:#F5B82E;animation:krStar .45s var(--d) both}
+@keyframes krStar{0%{transform:scale(.4);opacity:0}60%{transform:scale(1.3)}100%{transform:scale(1);opacity:1}}
+.kr-hl{margin-top:2px}
+html.calm .kb-hrt.lost,html.calm .kb-finn.ouch,html.calm .kr-stars i.on{animation:none}
+@media (prefers-reduced-motion:reduce){.kb-hrt.lost,.kb-finn.ouch,.kr-stars i.on{animation:none}}
+.vstorm .vs-ic.img{display:grid;place-items:center;border-radius:12px;background:#24375A;border:2px solid #0A1726;overflow:hidden}
+.vstorm .vs-ic.img img{width:118%;height:118%;object-fit:cover;object-position:50% 22%}
+.vstorm:not(.open) .vs-ic.img img{filter:brightness(.6) saturate(.6)}
+
+/* Temple Guardian battle band */
+.kb-sky.gd{background:radial-gradient(120% 90% at 70% 0%,#3B4E6E 0,#1E2D47 60%)}
+.kb-gwrap{position:absolute;right:8%;bottom:0;width:40%;height:100%;z-index:2}
+.kb-gd{position:absolute;left:50%;bottom:4%;height:92%;transform:translateX(-50%);filter:drop-shadow(0 4px 0 rgba(6,17,28,.5));transition:transform .9s ease,opacity .9s ease}
+.kb-gd.hit{animation:kbGHit .6s ease}
+@keyframes kbGHit{0%{filter:brightness(2.2)}15%{transform:translateX(-50%) translateX(8px) rotate(3deg)}30%{transform:translateX(-50%) translateX(-8px) rotate(-3deg)}45%{transform:translateX(-50%) translateX(8px) rotate(3deg)}60%{transform:translateX(-50%) translateX(-8px) rotate(-3deg)}100%{transform:translateX(-50%)}}
+.kb-ghp{position:absolute;right:-16%;top:5%;z-index:5;display:flex;flex-direction:column;align-items:center;gap:3px;padding:4px 10px 6px;border-radius:10px;background:rgba(10,23,38,.6)}
+.kb-ghp b{font:700 12px var(--title,'Cinzel'),serif;letter-spacing:1px;color:#FFF4DC;white-space:nowrap}
+.kb-ghp span{display:flex;gap:3px}
+.kb-ghp i{display:block;width:16px;height:10px;border-radius:3px;background:#E9504F;border:2px solid #0A1726;transition:background .3s,transform .3s}
+.kb-ghp i.gone{background:#4A5568;transform:scale(.8)}
+.krk-band.down .kb-gd{transform:translateX(-50%) translateY(70%) rotate(-10deg);opacity:.15}
+html.mx-phone .kb-ghp b{font-size:9px}
+html.mx-phone .kb-ghp i{width:9px;height:7px;border-width:1.5px}
+html.calm .kb-gd.hit{animation:none}
+@media (prefers-reduced-motion:reduce){.kb-gd.hit{animation:none}}
+/* Guardian: a temple floor, not the sea (a painted background can come later as pics key bg-guardian) */
+.kb-sky.gd{background:radial-gradient(90% 70% at 50% 30%,#3E6B4A 0,#22402F 55%,#14261C 100%)}
+.krk-band.guard .kb-ground{position:absolute;left:0;right:0;bottom:0;height:30%;background:linear-gradient(#4E6B3A,#33492A);border-top:3px solid #0A1726;box-shadow:inset 0 6px 0 rgba(255,255,255,.08)}
+.krk-band.guard .kb-ground::after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 58px,rgba(10,23,38,.25) 58px 61px)}
+.krk-band.guard .kb-front{display:none}
+.krk-band.guard .kb-finn{bottom:16%}
+.krk-band.guard .kb-gd{bottom:18%;height:80%}
+.krk-band.guard.down .kb-gd{transform:translateX(-50%) rotate(-8deg) translateY(20%);opacity:.25;filter:grayscale(1)}
+/* Finn in the corner: no feedback Finn by the tip, no big Finn on round-end cards (rays + a star instead) */
+#fbFinn{display:none !important}
+.rstage .rf{display:none !important}
+.rstage::after{content:'★';position:absolute;left:50%;top:50%;transform:translate(-50%,-55%);font-size:110px;line-height:1;color:#F5B82E;-webkit-text-stroke:5px #0A1726;text-shadow:0 6px 0 #0A1726;z-index:2}
+.rstage:empty::after{content:none}
+
+.krk .krk-t.cut{animation-delay:0s !important}
+.kb-finn .kb-fs{width:100%;height:100%;background-repeat:no-repeat}
+
+/* map: Kraken tentacles beside the route (inside the map, they scroll with it) */
+.kmts .kmt{cursor:pointer}
+.kmts .kmt{animation:kmtRise .9s cubic-bezier(.34,1.4,.64,1) both,kmtSway 3.4s ease-in-out .9s infinite;transform-box:view-box}
+.kmts:not(.awake) .kmt image{filter:brightness(.78) saturate(.75)}
+@keyframes kmtRise{from{transform:translateY(40px) scaleY(.3);opacity:0}}
+@keyframes kmtSway{50%{transform:rotate(5deg)}}
+html.calm .kmts .kmt{animation:none}
+@media (prefers-reduced-motion:reduce){.kmts .kmt{animation:none}}
+/* the Boss island keeps its normal colours; no Guardian floating over it */
+.base.dark{filter:none !important}
+.mapstorm{display:none !important}
+
+html.fc-on #mapSvg .mascot{opacity:0;transition:opacity .2s}
+#mapSvg .mascot{transition:opacity .3s}
+
+
+
+.kmts.still .kmt{animation:kmtSway 3.4s ease-in-out infinite}
+.kmts .kms{opacity:0}
+/* tapped: shakes twice, then goes down into the water (clipped at the water line) with a splash ring */
+.kmts .kmt.sink{animation:none !important;pointer-events:none}
+.kmts .kmt.sink .kmb{animation:kmbSink 1.3s ease-in forwards}
+.kmts .kmt.sink .kms{animation:kmsRing .9s .75s ease-out forwards}
+@keyframes kmbSink{0%{filter:brightness(1.9)}10%{transform:rotate(-9deg)}20%{transform:rotate(9deg)}30%{transform:rotate(-9deg)}40%{transform:rotate(9deg)}52%{transform:none}100%{transform:translateY(130px)}}
+@keyframes kmsRing{0%{opacity:.9;transform:scale(.6)}100%{opacity:0;transform:scale(1.8)}}
+.kmts .kms{transform-box:fill-box;transform-origin:center}
+html.calm .kmts .kmt.sink .kmb{animation:none;transform:translateY(130px)}
+.kmts .kmb{transform-box:view-box}
 </style>
 </head>
 <body class="tabs">
@@ -2013,7 +2247,7 @@ html.calm .vwater,html.calm .vamb{display:none}
     ],
     [ 
       c => {
-        c.innerHTML = '<div class="bossdemo">' + stormSVG() + '</div><p class="lcap">The <b>Exam Storm</b> is here!</p>' +
+        c.innerHTML = '<div class="bossdemo">' + stormSVG() + '</div><p class="lcap">The <b>Temple Guardian</b> is here!</p>' +
           '<div class="bosslist"><span>' + fc('f', '3') + '</span><span>' + FN('f') + ' and ' + FN('g') + '</span><span>' + fc('f', '3' + V('a')) + '</span><span>Find ' + LK + '</span></div>' +
           '<p class="lsub">Every right answer = <b>one ZAP</b> ⚡</p>';
       }
@@ -2047,7 +2281,7 @@ html.calm .vwater,html.calm .vamb{display:none}
   function startLevel(i) {
     G.level = i;
     if (!S.seen[i] && !G.daily) { openLearn(i, true); return; }
-    G.wrongs = []; G.qs = G.daily ? dailyQs() : makeRound(i); G.base = G.qs.length; G.qi = 0; G.combo = 0; G.first = 0; G.coins = 0; G.best = 0; G.res = []; G.start = Date.now(); const hcb = $('#hCoin b'); if (hcb) hcb.textContent = '+0';
+    G.wrongs = []; G.qs = G.daily ? (G.daily.storm ? stormQs() : dailyQs()) : makeRound(i); G.base = G.qs.length; G.qi = 0; G.combo = 0; G.first = 0; G.coins = 0; G.best = 0; G.res = []; G.start = Date.now(); const hcb = $('#hCoin b'); if (hcb) hcb.textContent = '+0';
     $('#gameScreen').dataset.lv = i; G.hp = G.qs.length; $('#boss').classList.remove('down', 'hit'); renderBoss();
     show('gameScreen'); showQ();
   }
@@ -2222,7 +2456,7 @@ html.calm .vwater,html.calm .vamb{display:none}
       setGator(''); await sleep(30);
       $('#gGator .gator').classList.add('chomp'); SFX.right(); setTimeout(SFX.chomp, 120);
       const wl = $('#work .wl:last-child'); if (wl) wl.classList.add('ok');
-      if (isBoss(G.level) && !G.q.review && !G.daily) zapBoss();
+      if (stormOn() ? !G.mistake : (isBoss(G.level) && !G.q.review && !G.daily)) zapBoss();
       
       if (!G.mistake) {
         if (!G.q.review) G.first++; G.combo++; G.best = Math.max(G.best, G.combo); G.res[G.qi] = 'r';
@@ -2262,7 +2496,7 @@ html.calm .vwater,html.calm .vamb{display:none}
     b.className = 'boss';
     if (b.hidden) return;
     const mk = LEVELS[G.level].mark;
-    b.innerHTML = '<div class="bname">EXAM STORM' + (mk ? ' ' + mk : '') + '</div>' + stormSVG() + '<div class="sunwin">' + sunSVG() + '<b>STORM CLEARED!</b></div>' +
+    b.innerHTML = '<div class="bname">TEMPLE GUARDIAN' + (mk ? ' ' + mk : '') + '</div>' + stormSVG() + '<div class="sunwin">' + sunSVG() + '<b>GUARDIAN DOWN!</b></div>' +
       '<div class="hpseg">' + G.qs.map(() => '<i></i>').join('') + '</div>';
   }
   function zapBoss() {
@@ -2294,7 +2528,7 @@ html.calm .vwater,html.calm .vamb{display:none}
     finishRound();
   }
   function finishRound() {
-    if (G.daily) { dailyDone(); return; }
+    if (G.daily) { if (G.daily.storm) stormDone(); else dailyDone(); return; }
     G.locked = true;
     const lv = G.level, n = G.base, miss = n - G.first, ok3 = Math.max(1, Math.floor(n * 0.1)), ok2 = Math.ceil(n * 0.3);
     const stars = miss <= ok3 ? 3 : miss <= ok2 ? 2 : 1, old = S.stars[lv];
@@ -2353,7 +2587,7 @@ html.calm .vwater,html.calm .vamb{display:none}
     w.textContent = parts.join(' · ');
     w.classList.add('got');
   }
-  function goMap() { if (G.daily) { G.daily = null; $('#gameScreen').classList.remove('daily'); } clearTimeout(G.timer); G.locked = true; lclear(); renderMap(); show('mapScreen'); requestAnimationFrame(scrollToCurrent); }
+  function goMap() { if (G.daily) { G.daily = null; $('#gameScreen').classList.remove('daily', 'storm'); } clearTimeout(G.timer); G.locked = true; lclear(); renderMap(); show('mapScreen'); requestAnimationFrame(scrollToCurrent); }
 
   function openLearn(lv, thenPlay) { L.lv = lv; L.i = 0; L.play = thenPlay; show('learnScreen'); renderSlide(); }
   function renderSlide() {
@@ -2428,6 +2662,586 @@ html.calm .vwater,html.calm .vamb{display:none}
       }
     });
   }
+  /*STORM-BEGIN*/  /* ===== Finn in the corner (Dec 2026): he pops up bottom-right, plays one reaction and says a few words, then goes down.
+     finnSay(mood, text) — mood: wave · happy · combo · oops · think · cheer. Pictures: pics keys finn-<mood> (one strip of frames). ===== */
+  (function () {
+    if (window.finnSay) return;
+    const ANIM = { wave: ['wave', 5, 150], happy: ['happy', 6, 110], combo: ['combo', 6, 120], oops: ['oops', 5, 170], think: ['think', 5, 200], cheer: ['cheer', 6, 140] };
+    let el = null, tA = 0, tH = 0, tF = 0;
+    const calmNow = () => document.documentElement.classList.contains('calm') || matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function build() {
+      el = document.createElement('div'); el.className = 'finnc'; el.setAttribute('aria-live', 'polite');
+      el.innerHTML = '<div class="fc-say"><span></span></div><div class="fc-spr fc-c"></div>';
+      document.body.appendChild(el);
+      const st = document.createElement('style');
+      st.textContent = '.finnc{position:fixed;right:10px;bottom:var(--fc-b,10px);z-index:9000;display:flex;align-items:flex-end;gap:4px;pointer-events:none;visibility:hidden}' +
+        '.finnc.on{visibility:visible}.finnc.on .fc-c{animation:fcIn .5s cubic-bezier(.34,1.4,.64,1) both,fcIdle 2.4s .5s ease-in-out infinite}' +
+        '.finnc.out .fc-c{animation:fcOut .5s cubic-bezier(.5,0,.75,0) both}.finnc.out .fc-say{opacity:0 !important;transform:scale(.7) !important;transition-delay:0s !important}' +
+        '@keyframes fcIn{0%{transform:translateY(105%) scaleY(1.1)}70%{transform:translateY(-4%) scaleY(.96)}100%{transform:none}}' +
+        '@keyframes fcIdle{50%{transform:translateY(-3px) scaleY(1.02)}}' +
+        '@keyframes fcOut{0%{transform:none}25%{transform:translateY(4%) scaleY(.9)}45%{transform:translateY(-6%) scaleY(1.04)}100%{transform:translateY(110%) scaleY(1)}}' +
+        '.fc-spr{background-repeat:no-repeat;transform-origin:50% 100%}' +
+        '.finnc .fc-spr{width:var(--fc,140px);height:var(--fc,140px);background-repeat:no-repeat;filter:drop-shadow(0 4px 0 rgba(6,17,28,.35))}' +
+        '.finnc .fc-say{margin-bottom:calc(var(--fc,140px) * .55);max-width:220px;padding:8px 14px;border:3px solid #0A1726;border-radius:16px 16px 4px 16px;background:#FFF8E7;box-shadow:0 4px 0 #0A1726;font:800 18px/1.2 Nunito,Fredoka,sans-serif;color:#0A1726;transform:scale(.85);opacity:0;transform-origin:100% 100%;transition:transform .2s .12s,opacity .2s .12s}' +
+        '.finnc.on .fc-say.has{transform:none;opacity:1}.finnc .fc-say:not(.has){visibility:hidden}' +
+        'html.mx-phone .finnc{--fc:92px}html.mx-phone .finnc .fc-say{font-size:15px;max-width:170px;padding:6px 10px}' +
+        'html.calm .finnc .fc-c{animation:none !important}html.calm .finnc .fc-say{transition:opacity .2s}';
+      document.head.appendChild(st);
+    }
+    function place() {                                       // sit above a bottom tab bar when there is one
+      const tb = document.getElementById('mxTabbar'), r = tb && tb.offsetParent ? tb.getBoundingClientRect() : null;
+      el.style.setProperty('--fc-b', (r && r.top > innerHeight / 2 ? Math.round(innerHeight - r.top + 6) : 10) + 'px');
+    }
+    const FULL = { wave: 5, happy: 6, combo: 6, oops: 5, think: 5, cheer: 6 };
+    /* play one reaction on any .fc-spr box; it stays on its last frame (hold = true: go back to the still pose after a while) */
+    window.finnPlay = function (spr, mood, hold) {
+      const P = window.MX_PICS || {}, a = ANIM[mood] || ANIM.happy, src = P['finn-' + a[0]];
+      if (!spr || !src) return false;
+      const n = a[1], full = FULL[a[0]] || 6;
+      clearTimeout(spr.__t); clearTimeout(spr.__h);
+      spr.style.backgroundImage = 'url(' + src + ')';
+      spr.style.backgroundSize = (full * 100) + '% 100%';
+      const frame = i => { spr.style.backgroundPosition = (full > 1 ? i / (full - 1) * 100 : 0) + '% 0'; };
+      if (calmNow()) frame(n - 1);
+      else { let i = 0; frame(0); const step = () => { i++; if (i >= n) return; frame(i); spr.__t = setTimeout(step, a[2]); }; spr.__t = setTimeout(step, a[2]); }
+      if (spr.__loop && hold) { spr.__h = setTimeout(() => finnLoop(spr, spr.__loop, spr.__gap), n * a[2] + 900); return true; }
+      if (hold) spr.__h = setTimeout(() => { spr.style.backgroundImage = 'url(' + P['finn-wave'] + ')'; spr.style.backgroundSize = '500% 100%'; spr.style.backgroundPosition = '0 0'; }, n * a[2] + 1400);
+      return true;
+    };
+    /* play a reaction again and again (a short rest between) — Home and the boss band */
+    window.finnLoop = function (spr, mood, gap) {
+      if (!spr) return;
+      spr.__loop = mood; spr.__gap = gap || 1500;
+      const a = ANIM[mood] || ANIM.happy;
+      if (!finnPlay(spr, mood)) return;
+      if (calmNow()) return;
+      clearTimeout(spr.__h); spr.__h = setTimeout(() => { if (spr.isConnected && spr.__loop === mood) finnLoop(spr, mood, gap); }, a[1] * a[2] + spr.__gap);
+    };
+    window.finnSay = function (mood, text, ms) {
+      const bs = document.querySelector('#krkBand .fc-spr');           // in a boss fight Finn is already on screen: he reacts there
+      if (bs && bs.offsetParent) { finnPlay(bs, mood, true); return; }
+      if (!(window.MX_PICS || {})['finn-wave']) return;
+      if (!el) build();
+      place();
+      const spr = el.querySelector('.fc-spr'), say = el.querySelector('.fc-say');
+      say.querySelector('span').textContent = text || ''; say.classList.toggle('has', !!text);
+      clearTimeout(tH);
+      finnPlay(spr, mood);
+      el.classList.remove('out'); if (!el.classList.contains('on')) { void el.offsetWidth; el.classList.add('on'); }
+      document.documentElement.classList.add('fc-on');
+      tH = setTimeout(() => { el.classList.add('out'); tH = setTimeout(() => { el.classList.remove('on', 'out'); document.documentElement.classList.remove('fc-on'); }, 520); }, ms || 2400);
+    };
+    /* once per screen visit (gap ms) — Ranks, Shop, Progress, Word Scrolls */
+    const seen = {};
+    window.finnOnce = function (key, mood, text, gap) {
+      const now = Date.now(); if (seen[key] && now - seen[key] < (gap || 120000)) return;
+      seen[key] = now; setTimeout(() => window.finnSay(mood, Array.isArray(text) ? text[Math.floor(Math.random() * text.length)] : text, 2600), 500);
+    };
+    window.finnHide = () => { if (el) { clearTimeout(tH); el.classList.remove('on'); } };
+  })();
+
+  /* ===== Class Storm (Dec 2026): a whole-level Boss. Opens when the class has made enough mistakes in this sea;
+     asks the concepts most students have not fixed yet, as whole questions (no steps) and "which line is wrong?" ===== */
+  let STORMI = null, stormAt = 0;
+  try { STORMI = JSON.parse(localStorage.getItem('mx-storm:' + SEA_ID) || 'null'); } catch (e) { }
+  function stormLoad(force) {
+    if (!P.api || (!force && Date.now() - stormAt < 60000)) return;
+    stormAt = Date.now();
+    call('getStorm', SEA_ID).then(r => {
+      if (!r || r.sea !== SEA_ID) return;
+      STORMI = r; try { localStorage.setItem('mx-storm:' + SEA_ID, JSON.stringify(r)); } catch (e) { }
+      stormPill(); mapTentacles(); krakenHere();
+    }, () => { stormAt = 0; });
+  }
+  const stormIcon = st => (PIC('boss-kraken') ? krakenPic(8, st === 'awake' ? '' : st) : '<svg viewBox="0 0 250 170" aria-hidden="true">' + krakenInner(st) + '</svg>');
+  /* the map: Kraken tentacles rise in the water beside the route (between islands, not too close), more as the class gets closer */
+  const KMT_SUNK = {};
+  function mapTentacles() {
+    const svg = $('#mapSvg'), I = STORMI; if (!svg || !I || !PIC('kraken-t1') || typeof LEVELS === 'undefined') return;
+    const W = Math.max(VM.worldW || 0, VM.VW || 800), H = Math.max(VM.worldH || 0, VM.VH || 600), yMax = H - (VM.land ? 140 : 40), isl = LEVELS.map(L => [L.x, L.y, (geo(L).W || 180) * .62 + 46]);
+    let seed = 7; for (const ch of String(SEA_ID)) seed = (seed * 31 + ch.charCodeAt(0)) % 9973;
+    const seed0 = seed;
+    const rnd = () => (seed = (seed * 4057 + 13) % 9973) / 9973;
+    let spots = [];
+    for (const strict of [1, 0]) {
+      spots = []; seed = seed0;
+      let side = 1, i = 1 + Math.floor(rnd() * 2);       // one tentacle every 3–4 islands (same places every visit)
+    while (i < LEVELS.length) {
+      const A = LEVELS[i - 1], B = LEVELS[i], dx = B.x - A.x, dy = B.y - A.y, len = Math.hypot(dx, dy) || 1, mx = (A.x + B.x) / 2, my = (A.y + B.y) / 2;
+      found: for (const sd of [side, -side]) for (const d of [150, 190, 230, 270, 120]) {
+        const x = mx - dy / len * d * sd, y = my + dx / len * d * sd;
+        if (x < 60 || x > W - 60 || y > yMax || y - 120 < 10) continue;
+        if (isl.every(c => Math.hypot(c[0] - x, c[1] - y) > c[2] && (!strict || Math.hypot(c[0] - x, c[1] + 60 - (y - 55)) > c[2] * .85)) && spots.every(p => Math.hypot(p[0] - x, p[1] - y) > 280)) { spots.push([x, y, sd]); break found; }
+      }
+      side = -side; i += 3 + Math.floor(rnd() * 2);
+    }
+      if (spots.length) break;
+    }
+    if (!spots.length) return;
+    const sig = spots.map(p => p[0].toFixed(0) + ',' + p[1].toFixed(0)).join(';'), old = svg.querySelector('.kmts');
+    if (old && old.dataset.sig === sig) { old.classList.toggle('awake', !!I.open); return; }      // already there: no second rise
+    if (old) old.remove();
+    const firstTime = !window.__kmtShown; window.__kmtShown = 1;
+    let g = '<g class="kmts' + (I.open ? ' awake' : '') + (firstTime ? '' : ' still') + '" data-sig="' + sig + '">';
+    spots.forEach((p, k) => {
+      if (KMT_SUNK[k]) return;                                         // tapped away: stays under water until the map is opened again
+      const h = Math.round((96 + (k % 3) * 12) * .8), x = p[0], y = p[1];
+      g += '<g class="kmt" data-k="' + k + '" style="transform-origin:' + x.toFixed(0) + 'px ' + y.toFixed(0) + 'px;animation-delay:-' + (k * .8).toFixed(1) + 's">' +
+        '<clipPath id="kmc' + k + '"><rect x="' + (x - h).toFixed(0) + '" y="' + (y - h - 40).toFixed(0) + '" width="' + (2 * h) + '" height="' + (h + 42) + '"/></clipPath>' +
+        '<rect x="' + (x - h * .4).toFixed(0) + '" y="' + (y - h).toFixed(0) + '" width="' + (h * .8).toFixed(0) + '" height="' + h + '" fill="transparent"/>' +
+        '<g clip-path="url(#kmc' + k + ')"><g class="kmb" style="transform-origin:' + x.toFixed(0) + 'px ' + y.toFixed(0) + 'px"><image href="' + PIC('kraken-t' + (k % 8 + 1)) + '" x="' + (x - h / 2).toFixed(0) + '" y="' + (y - h).toFixed(0) + '" width="' + h + '" height="' + h + '" preserveAspectRatio="xMidYMax meet"' + (p[2] < 0 ? ' transform="translate(' + (2 * x).toFixed(0) + ',0) scale(-1,1)"' : '') + '/></g></g>' +
+        '<ellipse class="kms" cx="' + x.toFixed(0) + '" cy="' + y.toFixed(0) + '" rx="30" ry="8" fill="none" stroke="#BFE3FF" stroke-width="3"/>' +
+        '<path d="M' + (x - 34) + ',' + (y - 2) + ' q9,-6 17,0 t17,0 t17,0 t17,0" fill="none" stroke="#8EC5FF" stroke-width="3" stroke-opacity=".7" stroke-linecap="round"/></g>';
+    });
+    svg.insertAdjacentHTML('beforeend', g + '</g>');
+    $$('.kmt', svg).forEach(t => t.addEventListener('click', e => {       // tap: it shakes, then sinks; it comes back later
+      e.stopPropagation(); if (t.classList.contains('sink')) return;
+      KMT_SUNK[t.dataset.k] = 1;
+      t.classList.add('sink'); if (typeof tone === 'function') tone([[160, 0.12, 'sawtooth', .07], [90, 0.18, 'sine', .07]]);
+      setTimeout(() => t.remove(), 1600);
+    }));
+  }
+  /* the end-of-sea Boss island: a grand ruined temple (no floating Guardian over it) */
+  if (typeof LMK !== 'undefined') LMK.temple = function (x, y, mark) {
+    const col = (dx, h, broken) => {
+      const px = x + dx, top = y - 22 - h;
+      return (broken ? '<path d="M' + (px - 7) + ',' + (y - 22) + ' V' + (top + 6) + ' l4,-6 l3,4 l4,-7 l3,5 V' + (y - 22) + 'z" fill="' + STN.hi + '" ' + S2W + '/>'
+        : '<rect x="' + (px - 7) + '" y="' + top + '" width="14" height="' + h + '" fill="' + STN.hi + '" ' + S2W + '/><rect x="' + (px - 9) + '" y="' + (top - 5) + '" width="18" height="6" rx="1.5" fill="' + STN.st + '" ' + S2W + '/>') +
+        '<path d="M' + (px - 2.5) + ',' + (top + 4) + ' V' + (y - 25) + ' M' + (px + 2.5) + ',' + (top + 4) + ' V' + (y - 25) + '" stroke="' + STN.mid + '" stroke-width="1.5" stroke-linecap="round"/>';
+    };
+    const fire = fx => '<rect x="' + (fx - 6) + '" y="' + (y - 34) + '" width="12" height="14" fill="' + STN.mid + '" ' + S2W + '/><path class="sparkle" d="M' + fx + ',' + (y - 52) + ' q8,8 4,14 q-4,4 -8,0 q-4,-6 4,-14z" fill="#F4B63F" ' + S2W + '/>';
+    return '<path d="M' + (x - 78) + ',' + (y + 2) + ' h156 v-8 h-156z" fill="' + STN.mid + '" ' + S2W + '/>' +
+      '<path d="M' + (x - 70) + ',' + (y - 6) + ' h140 v-8 h-140z" fill="' + STN.st + '" ' + S2W + '/>' +
+      '<path d="M' + (x - 62) + ',' + (y - 14) + ' h124 v-8 h-124z" fill="' + STN.hi + '" ' + S2W + '/>' +
+      col(-50, 60) + col(-30, 60) + col(-10, 60) + col(10, 60) + col(30, 34, true) + col(50, 60) +
+      '<path d="M' + (x - 62) + ',' + (y - 87) + ' h96 v-10 h-96z" fill="' + STN.st + '" ' + S3W + '/>' +
+      '<path d="M' + (x + 44) + ',' + (y - 87) + ' h18 v-10 h-14 l-3,4z" fill="' + STN.st + '" ' + S3W + '/>' +
+      '<path d="M' + (x - 60) + ',' + (y - 92) + ' h92" stroke="#F4B63F" stroke-width="2.6" stroke-linecap="round"/>' +
+      '<path d="M' + (x - 64) + ',' + (y - 97) + ' L' + (x - 6) + ',' + (y - 128) + ' L' + (x + 8) + ',' + (y - 121) + ' l-6,8 l10,4 l-4,12 z" fill="' + STN.hi + '" ' + S3W + '/>' +
+      '<circle cx="' + (x - 18) + '" cy="' + (y - 108) + '" r="6.5" fill="#F4B63F" ' + S2W + '/>' +
+      fire(x - 74) + fire(x + 74) + rubble(x + 40, y - 20, 8) + vine(x - 58, y - 92, 26, 10);
+  };
+  function pillBox() {                                        // top-right corner of the map: Words + Class Storm
+    const sea = $('#vSea'); if (!sea) return null;
+    let c = $('#vPills'); if (!c) { c = document.createElement('div'); c.className = 'vpills'; c.id = 'vPills'; sea.appendChild(c); }
+    return c;
+  }
+  function stormPill() {
+    const sea = pillBox(); if (!sea) return;
+    let b = $('#vStorm');
+    if (!P.api || !STORMI) { if (b) b.hidden = true; return; }
+    if (!b) {
+      b = document.createElement('button'); b.className = 'vstorm'; b.id = 'vStorm'; b.type = 'button';
+      b.addEventListener('click', stormModal);
+      sea.appendChild(b);
+    }
+    const I = STORMI, ready = I.open && I.canFight;
+    b.hidden = false;
+    b.className = 'vstorm' + (I.open ? ' open' : '') + (ready ? ' ready' : '');
+    b.setAttribute('aria-label', 'The Kraken ' + I.pct + '%');
+    b.innerHTML = '<span class="vs-ic' + (PIC('boss-kraken') ? ' img' : '') + '">' + (PIC('boss-kraken') ? '<img src="' + PIC('boss-kraken') + '" alt="">' : krakenMark(!I.open)) + '</span><span class="vs-t"><b>THE KRAKEN</b>' +
+      (ready ? '<em>FIGHT!</em>' : I.open ? '<em class="lk">' + ICON.lock + ' ' + I.cleared + ' / ' + I.needIslands + ' islands</em>'
+        : '<span class="vs-bar"><i style="width:' + Math.max(4, I.pct) + '%"></i></span>') +
+      '</span>' + (I.open ? '' : '<span class="vs-pc">' + I.pct + '%</span>');
+  }
+  function stormModal() {
+    const I = STORMI; if (!I) return;
+    const row = (lbl, a, b) => '<div class="sm-row"><span>' + lbl + '</span><span class="sm-b"><i style="width:' + Math.min(100, Math.round(a / Math.max(1, b) * 100)) + '%"></i></span><b>' + Math.min(a, b) + ' / ' + b + '</b></div>';
+    const chipsH = (I.names || []).map(n => '<span class="sm-chip">' + n + '</span>').join('');
+    const rew = I.firstReward ? '+' + I.reward.xp + ' XP · +' + I.reward.coins + ' coins' : '+' + I.reward.xpAgain + ' XP';
+    let body;
+    if (!I.open) body =
+      '<p class="sm-big"><b>' + I.pct + '%</b></p><div class="sm-bar"><i style="width:' + Math.max(3, I.pct) + '%"></i></div>' +
+      '<p class="sm-say">The Kraken is waking up…<br>Sail far with your class!</p>' +
+      (I.teacher ? row('Clear half the islands', I.halfDone || 0, I.goal || 1) + row('Students with good data', I.active || 0, I.minActive || 8) +
+        '<p class="sm-lock">Teacher: students can not fight yet. You can test it.</p>' : '');
+    else body =
+      '<p class="sm-say">The Kraken attacks what <b>your class</b> finds hard:</p><div class="sm-chips">' + chipsH + '</div>' +
+      '<p class="sm-say sm-s">' + (I.concepts.length * 2) + ' tentacles + the body · no steps · find the wrong line</p>' +
+      (I.canFight ? '' : '<p class="sm-lock">' + ICON.lock + ' Clear <b>' + I.needIslands + '</b> islands first · you: <b>' + I.cleared + '</b></p>') +
+      '<p class="sm-rew">' + (I.firstReward ? 'First win' : 'Again') + ': <b>' + rew + '</b>' + (I.best ? ' · Best ' + I.best.f + '/' + I.best.q : '') + '</p>';
+    modal('<div class="stormcard' + (I.open ? ' open' : '') + '"><div class="sm-art">' + stormIcon(I.open ? 'awake' : 'sleep') + '</div><h2>The Kraken</h2>' + body +
+      '<div class="sm-btns"><button class="tbtn alt" id="smClose">Close</button>' + (I.open && I.canFight ? '<button class="tbtn" id="smGo">Fight! ›</button>' : I.teacher && I.canFight && (I.concepts || []).length ? '<button class="tbtn" id="smGo">Test fight ›</button>' : '') + '</div></div>',
+    sh => {
+      $('#smClose', sh).addEventListener('click', closeModal);
+      const go = $('#smGo', sh); if (go) go.addEventListener('click', () => { closeModal(); startStorm(); });
+    });
+  }
+  function startStorm() {
+    const I = STORMI; if (!I || !I.concepts || !I.concepts.length) return;
+    const items = I.concepts.filter(k => k >= 0 && k < LEVELS.length && !LEVELS[k].boss).map(k => [k, 2]);
+    if (!items.length) return;
+    G.daily = { storm: true, day: '', items, n: items.length * 2 + 1 };          // 2 per concept (the tentacles) + 1 for the body
+    $('#gameScreen').classList.add('daily', 'storm');
+    S.seen = S.seen || [];
+    startLevel(items[0][0]);
+  }
+  /* a whole question: only its last step, so the student decides how to start (help comes after a wrong answer) */
+  function stormFull(q) {
+    if (!q || !q.steps || !q.steps.length) return q;
+    const q2 = Object.assign({}, q), st = Object.assign({}, q.steps[q.steps.length - 1]);
+    q2.steps = [st];
+    q2.explain = si => q2.steps[si].explain || '';
+    q2.hint = si => (q2.steps[si].hint !== undefined ? q2.steps[si].hint : q2.steps[si].explain) || '';
+    q2.__full = true;
+    return q2;
+  }
+  const stormRight = s => { const o = (s.opts || []).find(x => x.o === s.ans); return o && o.html; };
+  const stormOkHtml = h => typeof h === 'string' && h && h.length < 160 && !/<svg|<img|<canvas/i.test(h);
+  const stormVal = s => typeof s.append === 'string' && s.append ? null : typeof s.fill === 'string' && s.fill ? s.fill : stormRight(s);
+  const stormLineOf = s => {
+    if (s.layout === 'tf' || !s.tip) return '';
+    if (typeof s.append === 'string' && s.append) return stormOkHtml(s.append) ? s.append : '';
+    const v = stormVal(s);
+    return stormOkHtml(v) ? '<span class="spt">' + s.tip.replace(/[?…]+$/, '') + ':</span> ' + v : '';
+  };
+  /* "Which line is wrong?": the right working of a question, with one line swapped for a wrong answer someone could pick */
+  function stormSpot(q) {
+    if (!q || !q.steps || q.steps.length < 2) return null;
+    const lines = q.steps.map(stormLineOf);
+    if (lines.some(l => !l)) return null;
+    const cand = q.steps.map((s, i) => ({ i, w: (s.opts || []).filter(o => o.o !== s.ans && stormOkHtml(o.html) && o.html !== (s.append || stormVal(s))) })).filter(c => c.w.length);
+    if (!cand.length) return null;
+    const c = pick(cand), w = pick(c.w), s = q.steps[c.i];
+    const bad = typeof s.append === 'string' && s.append ? w.html : '<span class="spt">' + s.tip.replace(/[?…]+$/, '') + ':</span> ' + w.html;
+    const shown = lines.map((l, i) => i === c.i ? bad : l);
+    const work = '<div class="spotw">' + shown.map((l, i) => '<div class="spl"><b>' + (i + 1) + '</b><span>' + l + '</span></div>').join('') + '</div>';
+    const fix = '<div class="exl sml"><b>Line ' + (c.i + 1) + '</b> <span class="ar">→</span> ' + lines[c.i] + '</div>';
+    const st = { tip: 'Which line is wrong?', layout: 'four', ans: 'R', target: '.spotw', right: () => { const l = $$('.spotw .spl')[c.i]; if (l) { l.classList.add('bad'); l.insertAdjacentHTML('beforeend', '<em class="spfix">' + lines[c.i] + '</em>'); } },
+      opts: fourOpts(shown.map((_, i) => ['<span class="word">Line ' + (i + 1) + '</span>', i === c.i ? 'R' : 'W' + i])).sort((a, b) => a.html < b.html ? -1 : 1).map((o, k) => Object.assign(o, { key: LETTERS[k] })),
+      explain: fix, hint: chips([chip('check each line'), chip('one line has a mistake')]) };
+    return Object.assign({}, q, { board: '<div class="spotq">' + q.board + '</div>' + work, steps: [st], explain: () => st.explain, hint: () => st.hint, __spot: true });
+  }
+  function stormQs() {
+    const out = [];
+    G.daily.items.forEach(it => {
+      const isl = it[0], r = makeRound(isl);
+      if (!r.length) return;
+      const hard = r.slice(Math.floor(r.length / 3));                   // from the harder part of the round
+      let spot = null;
+      for (const q of shuffle(r.slice())) { spot = stormSpot(q); if (spot) break; }
+      const h2 = shuffle(hard.slice()), a = stormFull(h2[0]), b = spot || stormFull(h2[1] || r[0]);
+      [a, b].forEach(q => { q.__isl = isl; out.push(q); });
+    });
+    const sh = shuffle(out), it = pick(G.daily.items), r2 = makeRound(it[0]);     // the last question hits the body
+    if (r2.length) { const q = stormFull(pick(r2.slice(Math.floor(r2.length / 3)))); q.__isl = it[0]; q.__body = true; sh.push(q); }
+    return sh;
+  }
+  function stormDone() {
+    G.locked = true; clearTimeout(G.timer);
+    const D = G.daily, f = G.first, n = G.base, sec = Math.round((Date.now() - (G.start || Date.now())) / 1000), I = STORMI || {};
+    const by = D.items.map(it => { const k = it[0]; let ff = 0, qq = 0; G.qs.forEach((q, i) => { if (q.__isl === k && !q.review && i < n) { qq++; if (G.res[i] === 'r') ff++; } }); return [k, ff, qq]; });
+    const hearts = $('#krkBand') && G.hearts !== undefined ? G.hearts : -1;
+    const body = { sea: SEA_ID, concepts: D.items.map(x => x[0]), first: f, n, sec, id: newId(), wrongs: G.wrongs || [], by, hearts };
+    const hstars = hearts < 0 ? '' : '<div class="kr-stars" aria-label="' + hearts + ' of 5 stars">' + [0, 1, 2, 3, 4].map(i => '<i class="' + (i < hearts ? 'on' : '') + '" style="--d:' + (i * .18 + .5).toFixed(2) + 's">★</i>').join('') + '</div><p class="rc-sub kr-hl">' + hearts + ' ' + (hearts === 1 ? 'heart' : 'hearts') + ' left</p>';
+    G.roundId = body.id;
+    const win = f >= Math.ceil(n * 0.6);
+    const res = by.map(b => '<span class="sm-chip ' + (b[1] === b[2] ? 'ok' : 'no') + '">' + (b[1] === b[2] ? '<i class="sm-ck">✓</i>' : '') + LEVELS[b[0]].name + ' <b>' + b[1] + '/' + b[2] + '</b></span>').join('');
+    modal('<div class="rc daily storm' + (f === n ? ' gold' : '') + '">' +
+      '<div class="rc-l"><div class="kr-end">' + stormIcon(win ? 'down' : 'awake') + '</div><h2>' + (win ? 'KRAKEN DEFEATED!' : 'Kraken still here!').split(' ').map(w => '<span class="w">' + w + '</span>').join(' ') + '</h2>' +
+        (FINN ? '<div class="rstage" id="rStage"><i class="rglow"></i>' + RAYS + '<div class="rf">' + gator(win ? 'happy' : 'look') + '</div></div>' : '<div class="rstage"></div>') +
+        (hstars || '<div class="dscore"><b>' + f + '</b><span>/ ' + n + '</span></div><p class="rc-sub">right the first time</p>') +
+      '</div>' +
+      '<div class="rc-r"><p class="rc-lbl">Rewards</p>' +
+        '<div class="rc-coins">' + RI.coin + '<div class="t"><p class="big"><b id="rCoins">' + (P.api ? '+ …' : '–') + '</b> coins</p><p class="award" id="rAward">' + (P.api ? 'Counting…' : 'Rewards come when you sign in') + '</p></div></div>' +
+        '<div class="rc-xp" id="rXp"><div class="r"><b class="lv">Level</b><span class="gain">' + (P.api ? '+ … XP' : '') + '</span></div><div class="rc-bar"><i></i><b class="shn"></b></div></div>' +
+        '<div class="rc-next sm-res">' + res + '</div>' +
+        '<div class="rc-btns"><button class="tbtn alt" id="rMap">Map</button><button class="tbtn" id="rHome">Home ›</button></div>' +
+      '</div></div>',
+    (sh, m) => {
+      m.dataset.sticky = '1'; sh.classList.add('rcsheet'); roundEndFx(sh, f === n ? 3 : win ? 2 : 1);
+      endFx($('#rStage', sh), win ? 3 : 1);
+      if (f === n) setTimeout(() => { confetti(); SFX.star(); }, 900);
+      $('#rHome', sh).addEventListener('click', dailyHome);
+      $('#rMap', sh).addEventListener('click', () => { closeModal(); goMap(); });
+    });
+    const show = (coins, text) => {
+      const c = $('#rCoins'), w = $('#rAward'); if (!c || !w) return;
+      w.textContent = text; w.classList.toggle('got', coins > 0);
+      if (c.dataset.v === String(coins)) return; c.dataset.v = coins;
+      if (coins && FX) FX.count(c, 0, coins, 900, k => '+' + k); else c.textContent = '+' + coins;
+    };
+    if (P.api && I.reward) {
+      if (I.firstReward) { show(I.reward.coins, 'First Kraken win +' + I.reward.coins); if (MXS.previewXp) MXS.previewXp(I.reward.xp); }
+      else { show(0, 'Coins: first win only'); if (MXS.previewXp) MXS.previewXp(I.reward.xpAgain); }
+    }
+    call('saveStorm', body).then(r => {
+      if (r && r.state) { mergeState(r.state); save(); paintTop(); }
+      const a = r && r.award;
+      if (a && a.coins) show(a.coins + (a.levelCoins || 0), 'First Kraken win +' + a.coins + (a.levelCoins ? ' · Level up +' + a.levelCoins : ''));
+      else if (a) show(a.levelCoins || 0, a.levelCoins ? 'Level up +' + a.levelCoins : 'Coins: first win only');
+      if (STORMI) { STORMI.tries = (STORMI.tries || 0) + 1; if (a && a.coins) STORMI.firstReward = false; if (!STORMI.best || f / n > STORMI.best.f / (STORMI.best.q || 1)) STORMI.best = { f, q: n }; }
+      stormLoad(true);
+    }, () => {
+      const w = $('#rAward'); if (w) w.textContent = 'No internet. Not saved.';
+      const g = $('#rXp .gain'); if (g) g.textContent = '';
+    });
+  }
+  /* Word Reef shortcut on the map (the word game lives in the app shell) */
+  function wordsPill() {
+    if (!MXS.openWords || !(MXS.hasWords && MXS.hasWords(SEA_ID)) || $('#vWords')) return;
+    const sea = pillBox(); if (!sea) return;
+    const b = document.createElement('button'); b.className = 'vwords'; b.id = 'vWords'; b.type = 'button'; b.setAttribute('aria-label', 'Words');
+    b.innerHTML = '<span class="vw-ic">Aa</span><b>WORDS</b>';
+    b.addEventListener('click', () => MXS.openWords(SEA_ID));
+    sea.appendChild(b);
+  }
+  renderMap = (orig => function () { const r = orig.apply(this, arguments); stormPill(); mapTentacles(); stormLoad(); return r; })(renderMap);   // the word game opens from Home only
+  const stormOn = () => !!(G.daily && G.daily.storm);
+  renderBoss = (orig => function () {
+    orig.apply(this, arguments);
+    if (!stormOn()) return;
+    const b = $('#boss');
+    $('#stage').classList.add('bossStage');
+    b.hidden = false; b.className = 'boss';
+    b.innerHTML = '<div class="bname">THE KRAKEN</div><svg class="storm kraken" viewBox="0 0 250 170" aria-hidden="true">' + krakenInner('awake') + '</svg><div class="sunwin">' + sunSVG() + '<b>KRAKEN DEFEATED!</b></div>' +
+      '<div class="hpseg">' + G.qs.map(() => '<i></i>').join('') + '</div>';
+  })(renderBoss);
+  /* ===== Boss looks (Dec 2026, until the ChatGPT pictures come): the old end-of-sea Boss is the Temple Guardian (a stone statue),
+     the whole-level Boss is The Kraken. Both keep the class names the old Storm animations use (sb, brow, pup, sweat, b1, b2, rain). ===== */
+  function guardianInner() {
+    const O = '#0A1726';
+    return '<g transform="translate(10,12) scale(.92)"><g class="rain">' + [70, 96, 150, 178].map((x, i) => '<line x1="' + x + '" y1="150" x2="' + (x - 2) + '" y2="158" stroke="#A79FAD" stroke-width="4" stroke-linecap="round" style="animation-delay:' + (i * 0.2) + 's"/>').join('') + '</g>' +
+      '<g class="bolts"><path class="b1" d="M50,52 l4,10 l10,4 l-10,4 l-4,10 l-4,-10 l-10,-4 l10,-4z" fill="#F4B63F" stroke="' + O + '" stroke-width="2.5"/><path class="b2" d="M200,46 l3,8 l8,3 l-8,3 l-3,8 l-3,-8 l-8,-3 l8,-3z" fill="#F4B63F" stroke="' + O + '" stroke-width="2.5"/></g>' +
+      '<g class="sb">' +
+      '<path d="M78,170 L90,114 Q125,100 160,114 L172,170 Z" fill="#06111C" transform="translate(6,6)"/>' +
+      '<path d="M78,170 L90,114 Q125,100 160,114 L172,170 Z" fill="#A79FAD" stroke="' + O + '" stroke-width="4" stroke-linejoin="round"/>' +
+      '<path d="M104,124 h42 M98,142 h54 M95,158 h60" stroke="#8E879A" stroke-width="3"/>' +
+      '<circle cx="88" cy="118" r="16" fill="#8E879A" stroke="' + O + '" stroke-width="4"/><circle cx="162" cy="118" r="16" fill="#8E879A" stroke="' + O + '" stroke-width="4"/>' +
+      '<rect x="96" y="44" width="58" height="64" rx="22" fill="#C2BCC8" stroke="' + O + '" stroke-width="4"/>' +
+      '<path d="M104,30 Q125,-2 150,30 Q138,20 125,20 Q112,20 104,30 Z" fill="#B23A52" stroke="' + O + '" stroke-width="3.5" stroke-linejoin="round"/>' +
+      '<path d="M90,74 Q90,30 125,28 Q160,30 160,74 L150,74 Q150,46 125,44 Q100,46 100,74 Z" fill="#F4B63F" stroke="' + O + '" stroke-width="3.5" stroke-linejoin="round"/>' +
+      '<g class="face"><path class="brow" d="M102,66 l18,6" stroke="' + O + '" stroke-width="6" stroke-linecap="round"/><path class="brow" d="M148,66 l-18,6" stroke="' + O + '" stroke-width="6" stroke-linecap="round"/>' +
+      '<ellipse cx="111" cy="80" rx="9" ry="6.5" fill="#F4B63F" stroke="' + O + '" stroke-width="3"/><ellipse cx="139" cy="80" rx="9" ry="6.5" fill="#F4B63F" stroke="' + O + '" stroke-width="3"/>' +
+      '<circle class="pup" cx="112" cy="81" r="3" fill="' + O + '"/><circle class="pup" cx="138" cy="81" r="3" fill="' + O + '"/>' +
+      '<path d="M114,96 h22" stroke="' + O + '" stroke-width="4" stroke-linecap="round"/>' +
+      '<path class="sweat" d="M118,48 l6,10 l-5,8 l7,9 M150,132 l-8,12 l6,10 M98,120 l8,8" stroke="' + O + '" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>' +
+      '<circle cx="66" cy="140" r="24" fill="#F4B63F" stroke="' + O + '" stroke-width="4"/><circle cx="66" cy="140" r="13" fill="#C98F1C" stroke="' + O + '" stroke-width="3"/><path d="M60,140 h12 M66,134 v12" stroke="' + O + '" stroke-width="3"/>' +
+      '</g></g>';
+  }
+  /* The Kraken: purple + teal, big yellow eyes. state: 'sleep' | 'awake' | 'down' */
+  function krakenInner(state) {
+    if (state === true) state = 'sleep'; else if (!state) state = 'awake';
+    const O = '#0A1726', B = '#8870C8', L = '#B3A1E6', T = '#3FB6B0', Y = '#F5B82E', down = state === 'down', sleep = state === 'sleep';
+    const ten = d => '<path d="' + d + '" stroke="' + O + '" stroke-width="19" fill="none" stroke-linecap="round"/><path d="' + d + '" stroke="' + B + '" stroke-width="12" fill="none" stroke-linecap="round"/>';
+    const lift = sleep ? 26 : down ? 30 : 0;                    // asleep / beaten: mostly under the water
+    return '<g class="rain">' + [40, 210].map((x, i) => '<circle cx="' + x + '" cy="' + (130 - i * 10) + '" r="5" fill="none" stroke="#8EC5FF" stroke-width="2.5"/>').join('') + '</g>' +
+      '<g class="bolts"><circle class="b1" cx="58" cy="40" r="6" fill="none" stroke="#8EC5FF" stroke-width="3"/><circle class="b2" cx="196" cy="34" r="5" fill="none" stroke="#8EC5FF" stroke-width="3"/></g>' +
+      '<g class="sb"><g transform="translate(0,' + lift + ')">' +
+      (down ? ten('M84,140 C60,140 50,128 56,118') + ten('M166,140 C190,140 200,128 194,118')
+        : ten('M84,140 C46,124 34,92 56,70 C68,60 80,74 68,84') + ten('M166,140 C204,124 216,92 194,70 C182,60 170,74 182,84') +
+          ten('M100,150 C88,126 74,116 62,124') + ten('M150,150 C162,126 176,116 188,124') +
+          '<circle cx="50" cy="96" r="3.5" fill="' + T + '"/><circle cx="200" cy="96" r="3.5" fill="' + T + '"/>') +
+      '<path d="M82,146 C80,72 102,40 125,40 C148,40 170,72 168,146 Z" fill="#06111C" transform="translate(6,5)"/>' +
+      '<path d="M82,146 C80,72 102,40 125,40 C148,40 170,72 168,146 Z" fill="' + B + '" stroke="' + O + '" stroke-width="4" stroke-linejoin="round"/>' +
+      '<circle cx="104" cy="62" r="7" fill="' + T + '" stroke="' + O + '" stroke-width="2"/><circle cx="148" cy="58" r="5" fill="' + T + '" stroke="' + O + '" stroke-width="2"/><circle cx="126" cy="50" r="4" fill="' + L + '"/>' +
+      '<g class="face">' + (sleep
+        ? '<path d="M98,100 q10,8 20,0 M132,100 q10,8 20,0" stroke="' + O + '" stroke-width="4" fill="none" stroke-linecap="round"/><text x="176" y="58" font-family="Fredoka,sans-serif" font-weight="700" font-size="20" fill="#F6EBD0" stroke="' + O + '" stroke-width="1">z</text><text x="190" y="40" font-family="Fredoka,sans-serif" font-weight="700" font-size="15" fill="#F6EBD0">z</text>'
+        : down ? '<path d="M100,94 l14,14 M114,94 l-14,14 M136,94 l14,14 M150,94 l-14,14" stroke="' + O + '" stroke-width="4.5" stroke-linecap="round"/>'
+        : '<path class="brow" d="M94,80 l24,8" stroke="' + O + '" stroke-width="7" stroke-linecap="round"/><path class="brow" d="M156,80 l-24,8" stroke="' + O + '" stroke-width="7" stroke-linecap="round"/>' +
+          '<ellipse cx="108" cy="102" rx="12" ry="14" fill="' + Y + '" stroke="' + O + '" stroke-width="3.5"/><ellipse cx="142" cy="102" rx="12" ry="14" fill="' + Y + '" stroke="' + O + '" stroke-width="3.5"/>' +
+          '<ellipse class="pup" cx="110" cy="105" rx="3.5" ry="7" fill="' + O + '"/><ellipse class="pup" cx="140" cy="105" rx="3.5" ry="7" fill="' + O + '"/>' +
+          '<path class="sweat" d="M168,78 q-8,12 0,16 q8,-4 0,-16z" fill="#8EC5FF" stroke="' + O + '" stroke-width="2.5"/>') +
+      '<path d="M116,126 q9,' + (down ? '-6' : '8') + ' 18,0" stroke="' + O + '" stroke-width="4" fill="none" stroke-linecap="round"/></g>' +
+      '</g></g>' +
+      (down ? '<path d="M80,154 a45,9 0 1,0 90,0 a32,6 0 1,0 -64,0 a18,3.5 0 1,0 36,0" fill="none" stroke="#BDE6FF" stroke-width="3" stroke-linecap="round"/>' : '') +
+      '<path d="M0,150 q20,-8 40,0 t40,0 t40,0 t40,0 t40,0 t40,0 t40,0 V170 H0 Z" fill="#2E86AB" stroke="' + O + '" stroke-width="3"/>';
+  }
+  /* map button: one tentacle, one yellow eye, a wave (reads at 40px) */
+  const krakenMark = sleep => '<svg viewBox="0 0 48 48" aria-hidden="true">' +
+    '<path d="M14,38 C6,30 8,18 18,14 C26,11 30,18 25,22" stroke="#0A1726" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M14,38 C6,30 8,18 18,14 C26,11 30,18 25,22" stroke="#8870C8" stroke-width="5" fill="none" stroke-linecap="round"/>' +
+    '<circle cx="34" cy="28" r="9" fill="' + (sleep ? '#8870C8' : '#F5B82E') + '" stroke="#0A1726" stroke-width="3"/>' + (sleep ? '<path d="M29,29 q5,4 10,0" stroke="#0A1726" stroke-width="2.6" fill="none" stroke-linecap="round"/>' : '<ellipse cx="35" cy="29" rx="2.2" ry="4.4" fill="#0A1726"/>') +
+    '<path d="M2,40 q6,-5 11,0 t11,0 t11,0 t11,0 V48 H2 Z" fill="#2E86AB" stroke="#0A1726" stroke-width="2.6" stroke-linejoin="round"/></svg>';
+  stormInner = guardianInner;                                   // the old end-of-sea Boss: map, Learn page and fight
+
+  /* ===== real pictures (Dec 2026, from ChatGPT): Temple Guardian + Kraken head + 8 tentacles. The tentacles are the Kraken's HP:
+     every right answer cuts one off. Falls back to the drawn placeholders when a picture is missing. ===== */
+  const PIC = k => (window.MX_PICS || {})[k] || '';
+  const guardianSvg0 = guardianInner;
+  function guardianPic() {
+    const u = PIC('boss-guardian'); if (!u) return guardianSvg0();
+    return '<g class="sb"><image href="' + u + '" x="59" y="0" width="131" height="170"/>' +
+      '<path class="sweat" d="M118,52 l5,9 -4,7 6,8 M104,88 l8,6 -2,8 M150,70 l-6,10 5,7" stroke="#0A1726" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>';
+  }
+  stormInner = guardianPic;
+  const KT = [[22, 6, 96, -6, 1], [58, 6, 96, 6, -1], [11, 5, 86, -12, -1], [70, 5, 86, 12, 1], [1, 4, 74, -18, 1], [80, 4, 74, 18, -1], [-8, 3, 62, -24, -1], [89, 3, 62, 24, 1]];   // all stand in the sea
+  function krakenPic(n, mode) {                                  // mode: '' fight · 'sleep' · 'down'
+    const head = PIC('boss-kraken'); if (!head) return '';
+    let t = '';
+    for (let i = 0; i < Math.min(n, 8); i++) {
+      const [x, b, h, r, f] = KT[i], src = PIC('kraken-t' + (i + 1)); if (!src) continue;
+      t += '<img class="krk-t" data-i="' + i + '" src="' + src + '" alt="" style="left:' + x + '%;bottom:' + b + '%;height:' + h + 'px;--r:' + r + 'deg;--f:' + f + ';animation-delay:' + (-i * .37).toFixed(2) + 's">';
+    }
+    return '<div class="krk' + (mode ? ' ' + mode : '') + '">' + t + '<img class="krk-h" src="' + head + '" alt="">' + (mode === 'sleep' ? '<b class="krk-z">z<i>z</i></b>' : '') + (mode === 'down' ? '<i class="krk-pool"></i>' : '') + '<i class="krk-sea"></i></div>';
+  }
+  /* Temple Guardian (end-of-sea Boss) uses the same battle band: Finn on the left, the Guardian on the right with an HP bar. */
+  const bossLv = () => (typeof isBoss === 'function' ? isBoss(G.level) : typeof BOSS !== 'undefined' && G.level === BOSS);
+  const gOn = () => !stormOn() && !G.daily && bossLv() && !!PIC('boss-guardian');
+  function guardianBand(n) {
+    return '<div class="kb-sky gd"' + (PIC('bg-guardian') ? ' style="background:url(' + PIC('bg-guardian') + ') center/cover"' : '') + '></div><div class="kb-ground"></div>' +
+      '<div class="kb-finn">' + finnBox() + '</div>' +
+      '<div class="kb-gwrap"><div class="kb-ghp"><b>TEMPLE GUARDIAN</b><span>' + Array.from({ length: n }, () => '<i></i>').join('') + '</span></div>' +
+      '<img class="kb-gd" src="' + PIC('boss-guardian') + '" alt=""></div>' +
+      '<div class="kb-front"></div><div class="kb-win"><b>GUARDIAN DOWN!</b></div>';
+  }
+  renderBoss = (orig => function () {
+    orig.apply(this, arguments);
+    const gs = $('#gameScreen'), K = stormOn() && !!PIC('boss-kraken'), GD = !K && gOn();
+    gs.classList.toggle('gband', GD);
+    let band = $('#krkBand');
+    if (!K && !GD) { if (band) band.innerHTML = ''; return; }
+    if (!band) { band = document.createElement('div'); band.id = 'krkBand'; gs.appendChild(band); }
+    band.className = 'krk-band' + (GD ? ' guard' : '');
+    band.innerHTML = K ? krakenBand(G.qs.length) : guardianBand(G.qs.length); G.hearts = K ? 5 : undefined;
+    if (window.finnLoop) setTimeout(() => finnLoop($('.kb-fs', band), 'happy', 1200), 300);
+    $('#boss').hidden = true; $('#stage').classList.remove('bossStage');
+    requestAnimationFrame(() => { if (typeof fitStage === 'function') fitStage(); });
+  })(renderBoss);
+  const bandOn = () => { const b = $('#krkBand'); return b && b.firstChild && (stormOn() || gOn()) ? b : null; };
+  zapBoss = (orig => function () {
+    const band = bandOn();
+    if (!band) return orig.apply(this, arguments);
+    const f = $('.kb-finn', band); if (f) { f.classList.remove('lunge', 'ouch'); void f.offsetWidth; f.classList.add('lunge'); }
+    tone([[880, 0.06, 'square', .06], [1320, 0.08, 'square', .06]]);
+    setTimeout(() => { if ($('#krkBand') === band) slashWave(band); }, 110);
+    setTimeout(hitBoss, 400);
+  })(zapBoss);
+  hitBoss = (orig => function () {
+    const band = bandOn();
+    if (!band) return orig.apply(this, arguments);
+    G.hp = Math.max(0, G.hp - 1);
+    const seg = $$('#boss .hpseg i')[G.hp]; if (seg) seg.classList.add('gone');
+    tone([[110, 0.16, 'sawtooth', .12], [70, 0.22, 'sawtooth', .1]]);
+    if (band.classList.contains('guard')) {                     // the Guardian: one HP block breaks, it shakes twice
+      const hs = $$('.kb-ghp span i', band), gi = hs[G.hp]; if (gi) gi.classList.add('gone');
+      const g = $('.kb-gd', band); g.classList.remove('hit'); void g.offsetWidth; g.classList.add('hit');
+      if (!G.hp) setTimeout(() => { band.classList.add('down'); SFX.star(); confetti(); }, 350);
+      return;
+    }
+    $$('.kb-t', band).forEach(t => {                            // the Kraken: one tentacle shakes twice, then sinks
+      if (+t.dataset.i >= G.hp - 1 && !t.classList.contains('cut')) {
+        t.classList.add('cut');
+        const sl = document.createElement('i'); sl.className = 'kb-slash'; sl.style.left = t.style.left; sl.style.bottom = 'calc(' + t.style.bottom + ' + ' + (parseFloat(t.style.height) * .45) + '%)';
+        $('.kb-kr', band).appendChild(sl); setTimeout(() => sl.remove(), 700);
+      }
+    });
+    const h = $('.kb-head', band); h.classList.remove('hit'); void h.offsetWidth; h.classList.add('hit');
+    if (G.hp === 1) band.classList.add('bare');
+    if (!G.hp) { band.classList.remove('bare'); setTimeout(() => { band.classList.add('down'); SFX.star(); confetti(); }, 350); }
+  })(hitBoss);
+  /* Kraken: a question answered wrong does not hurt it; the question comes back (new numbers) until it is right the first time */
+  queueReview = (orig => function () {
+    if (!stormOn() || !G.q || !G.q.review || G.q.queued) return orig.apply(this, arguments);
+    G.q.review = false; try { orig.apply(this, arguments); } finally { G.q.review = true; }
+  })(queueReview);
+
+  /* ===== Kraken battle band (Dec 2026): a wide sea across the top — Finn on the left, the Kraken on the right.
+     The tentacles are its HP: each right answer cuts one; when all are gone the last question hits the body. ===== */
+  const HEART = '<svg viewBox="0 0 12 11" shape-rendering="crispEdges"><path fill="#0A1726" d="M1 0h4v1h2V0h4v1h1v5h-1v1h-1v1H9v1H8v1H7v1H5v-1H4V9H3V8H2V7H1V6H0V1h1z"/><path class="hf" fill="#E9504F" d="M1 1h4v1h2V1h4v5h-1v1H9v1H8v1H7v1H5V9H4V8H3V7H2V6H1z"/><path class="hs" fill="#FFB3AE" d="M2 2h2v1H3v1H2z"/></svg>';
+  const SLASH = '<svg viewBox="0 0 60 100"><path d="M8 4C44 22 52 76 10 96C30 70 30 30 8 4Z" fill="#FFF4DC" stroke="#0A1726" stroke-width="5" stroke-linejoin="round"/><path d="M14 16C34 34 38 66 16 86" fill="none" stroke="#8FE3FF" stroke-width="5" stroke-linecap="round"/></svg>';
+  /* Finn's 5 hearts: the first wrong answer of a question breaks one. The game goes on even with 0; hearts left = stars at the end. */
+  function loseHeart() {
+    const band = $('#krkBand'); if (!band || !(G.hearts > 0)) return;
+    G.hearts--;
+    const h = $('.kb-hrt[data-i="' + G.hearts + '"]', band); if (h) h.classList.add('lost');
+    const f = $('.kb-finn', band); if (f) { f.classList.remove('ouch', 'lunge'); void f.offsetWidth; f.classList.add('ouch'); }
+  }
+  afterWrong = (orig => function () {
+    const r = orig.apply(this, arguments);
+    if (stormOn() && G.wrongN === 1) loseHeart();
+    return r;
+  })(afterWrong);
+  /* the forward slash: a crescent flies from Finn's trident to the tentacle (or the body) */
+  function slashWave(band) {
+    if (typeof calm === 'function' && calm()) return;
+    const B = band.getBoundingClientRect(), fin = $('.kb-finn', band).getBoundingClientRect();
+    const live = $$('.kb-t:not(.cut)', band), tg = $('.kb-gd', band) || (G.hp > 1 && live.length ? live.reduce((a, b) => (+b.dataset.i > +a.dataset.i ? b : a)) : $('.kb-head', band));
+    const T = tg.getBoundingClientRect(), z = B.width / band.offsetWidth || 1;
+    const x0 = (fin.right - B.left) / z - 10, y0 = (fin.top + fin.height * .45 - B.top) / z, x1 = (T.left + T.width / 2 - B.left) / z, y1 = (T.top + T.height * .45 - B.top) / z;
+    const w = document.createElement('i'); w.className = 'kb-wave'; w.innerHTML = SLASH; w.style.left = x0 + 'px'; w.style.top = y0 + 'px';
+    band.appendChild(w);
+    const dx = x1 - x0, dy = y1 - y0;
+    const a = w.animate([{ transform: 'translate(-50%,-50%) scale(.55)', opacity: 0 }, { transform: 'translate(-50%,-50%) translate(' + dx * .15 + 'px,' + dy * .15 + 'px) scale(1)', opacity: 1, offset: .2 },
+      { transform: 'translate(-50%,-50%) translate(' + dx + 'px,' + dy + 'px) scale(1.15)', opacity: 1, offset: .9 }, { transform: 'translate(-50%,-50%) translate(' + dx + 'px,' + dy + 'px) scale(1.5)', opacity: 0 }],
+      { duration: 300, easing: 'cubic-bezier(.4,0,.6,1)' });
+    for (let k = 1; k <= 3; k++) {                        // a short trail behind it
+      const t = w.cloneNode(true); t.className = 'kb-wave tr'; band.appendChild(t);
+      t.animate([{ transform: 'translate(-50%,-50%) scale(.5)', opacity: 0 }, { transform: 'translate(-50%,-50%) translate(' + dx * .9 + 'px,' + dy * .9 + 'px) scale(1)', opacity: .5 - k * .12 }],
+        { duration: 300, delay: k * 35, easing: 'cubic-bezier(.4,0,.6,1)' }).onfinish = () => t.remove();
+    }
+    a.onfinish = () => w.remove();
+  }
+  const KB = [[33, 10, 62, 1], [71, 10, 62, -1], [20, 2, 60, -1], [84, 4, 62, 1], [10, 14, 52, 1], [93, 12, 52, -1], [3, 0, 58, -1], [98, 0, 56, 1]];
+  function krakenBand(n) {
+    const T = Math.max(0, Math.min(8, n - 1));
+    let t = '';
+    for (let i = 0; i < T; i++) { const [x, b, h, f] = KB[i]; t += '<img class="kb-t" data-i="' + i + '" src="' + PIC('kraken-t' + (i + 1)) + '" alt="" style="left:' + x + '%;bottom:' + b + '%;height:' + h + '%;--f:' + f + ';animation-delay:' + (-i * .41).toFixed(2) + 's">'; }
+    return '<div class="kb-sky"></div><div class="kb-sea"></div>' +
+      '<div class="kb-hearts" aria-label="5 hearts">' + [0, 1, 2, 3, 4].map(i => '<i class="kb-hrt" data-i="' + i + '">' + HEART + '</i>').join('') + '</div>' +
+      '<div class="kb-finn">' + finnBox() + '</div>' +
+      '<div class="kb-kr">' + t + '<img class="kb-head" src="' + PIC('boss-kraken') + '" alt=""><span class="kb-say">Now the body!</span></div>' +
+      '<div class="kb-front"></div><div class="kb-win"><b>KRAKEN DEFEATED!</b></div>';
+  }
+  renderBoss = (orig => function () {
+    orig.apply(this, arguments);
+    if (!stormOn() || !PIC('boss-kraken')) return;
+    const gs = $('#gameScreen'); let band = $('#krkBand');
+    if (!band) { band = document.createElement('div'); band.id = 'krkBand'; band.className = 'krk-band'; gs.appendChild(band); }
+    band.className = 'krk-band'; band.innerHTML = krakenBand(G.qs.length); G.hearts = 5;
+    $('#boss').hidden = true; $('#stage').classList.remove('bossStage');
+    requestAnimationFrame(() => { if (typeof fitStage === 'function') fitStage(); });
+  })(renderBoss);
+  zapBoss = (orig => function () {
+    const band = $('#krkBand');
+    if (!stormOn() || !band) return orig.apply(this, arguments);
+    const f = $('.kb-finn', band); if (f) { f.classList.remove('lunge', 'ouch'); void f.offsetWidth; f.classList.add('lunge'); }
+    tone([[880, 0.06, 'square', .06], [1320, 0.08, 'square', .06]]);
+    setTimeout(() => { if ($('#krkBand') === band) slashWave(band); }, 110);
+    setTimeout(hitBoss, 400);
+  })(zapBoss);
+  hitBoss = (orig => function () {
+    const band = $('#krkBand');
+    if (!stormOn() || !band) return orig.apply(this, arguments);
+    G.hp = Math.max(0, G.hp - 1);
+    const seg = $$('#boss .hpseg i')[G.hp]; if (seg) seg.classList.add('gone');
+    $$('.kb-t', band).forEach(t => {
+      if (+t.dataset.i >= G.hp - 1 && !t.classList.contains('cut')) {
+        t.classList.add('cut');
+        const sl = document.createElement('i'); sl.className = 'kb-slash'; sl.style.left = t.style.left; sl.style.bottom = 'calc(' + t.style.bottom + ' + ' + (parseFloat(t.style.height) * .45) + '%)';
+        $('.kb-kr', band).appendChild(sl); setTimeout(() => sl.remove(), 700);
+      }
+    });
+    const h = $('.kb-head', band); h.classList.remove('hit'); void h.offsetWidth; h.classList.add('hit');
+    tone([[110, 0.16, 'sawtooth', .12], [70, 0.22, 'sawtooth', .1]]);
+    if (G.hp === 1) band.classList.add('bare');
+    if (!G.hp) { band.classList.remove('bare'); setTimeout(() => { band.classList.add('down'); SFX.star(); confetti(); }, 350); }
+  })(hitBoss);
+
+  /* ===== Finn in the corner (Dec 2026) replaces the feedback Finn on the question screen and the big Finn on round-end cards ===== */
+  const finnBox = () => (window.MX_PICS || {})['finn-wave'] ? '<div class="fc-spr kb-fs" style="background-image:url(' + window.MX_PICS['finn-wave'] + ');background-size:500% 100%"></div>' : gator('happy');
+  const FC_R = ['Nice!', 'Great!', 'Yes!', 'You got it!', 'Well done!'], FC_W = ['Look again!', 'Almost!', 'Try the tip!', 'No worries!'];
+  const fcPick = a => a[Math.floor(Math.random() * a.length)];
+  setGator = (orig => function (cls) {
+    orig.apply(this, arguments);
+    if (!window.finnSay) return;
+    cls = cls || '';
+    if (/\blook\b/.test(cls)) return;
+    if (/\bno\b/.test(cls)) { if ((G.wrongN || 0) >= 2) finnSay('think', 'Tap the green one!', 2600); else finnSay('oops', fcPick(FC_W), 2200); }
+    else if (!cls.trim()) finnSay('happy', fcPick(FC_R), 1500);
+  })(setGator);
+  const once = k => { try { if (localStorage.getItem(k)) return false; localStorage.setItem(k, '1'); } catch (e) { } return true; };
+  roundEndFx = (orig => function (sh, stars) {
+    orig.apply(this, arguments);
+    if (!window.finnSay) return;
+    const all = typeof S !== 'undefined' && S.stars && S.stars.every(x => x >= 3);
+    const line = G.daily && !G.daily.storm ? 'See you tomorrow!' : all && once('mx-allstars:' + SEA_ID) ? 'All stars! You are a legend!' : stars >= 3 ? 'Amazing!' : stars === 2 ? 'Well done!' : 'Good try!';
+    setTimeout(() => finnSay('cheer', line, 3400), 500);
+  })(roundEndFx);
+  /* first visit of a sea, and the first time the Kraken is awake */
+  setTimeout(() => { if (window.finnSay && typeof S !== 'undefined' && S.stars && S.stars.every(x => !x) && once('mx-seasea:' + SEA_ID)) finnSay('wave', 'A new sea! Let\'s explore!', 3000); }, 1500);
+  const krakenHere = () => { const I = STORMI; if (I && I.open && window.finnSay && once('mx-krakenseen:' + SEA_ID + ':' + I.level)) setTimeout(() => finnSay('combo', 'The Kraken is here!', 3000), 900); };
+  document.addEventListener('click', e => { if (e.target.closest && e.target.closest('#helpBtn') && window.finnSay) finnSay('think', 'Let me show you!', 2400); }, true);
+  /*STORM-END*/
   boot();
   
   window.__G = { S, G, P, makeRound, LEVELS, choose, sync, qGet, curIsland, startLevel, renderMap, genVal, genLet, genK };
