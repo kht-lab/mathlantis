@@ -3079,7 +3079,7 @@ html.calm .kmts .kmt.sink .kmb{animation:none;transform:translateY(130px)}
     let g = '<g class="kmts' + (I.open ? ' awake' : '') + (firstTime ? '' : ' still') + '" data-sig="' + sig + '">';
     spots.forEach((p, k) => {
       if (KMT_SUNK[k]) return;                                         // tapped away: stays under water until the map is opened again
-      const h = 96 + (k % 3) * 12, x = p[0], y = p[1];
+      const h = Math.round((96 + (k % 3) * 12) * .8), x = p[0], y = p[1];
       g += '<g class="kmt" data-k="' + k + '" style="transform-origin:' + x.toFixed(0) + 'px ' + y.toFixed(0) + 'px;animation-delay:-' + (k * .8).toFixed(1) + 's">' +
         '<clipPath id="kmc' + k + '"><rect x="' + (x - h).toFixed(0) + '" y="' + (y - h - 40).toFixed(0) + '" width="' + (2 * h) + '" height="' + (h + 42) + '"/></clipPath>' +
         '<rect x="' + (x - h * .4).toFixed(0) + '" y="' + (y - h).toFixed(0) + '" width="' + (h * .8).toFixed(0) + '" height="' + h + '" fill="transparent"/>' +
