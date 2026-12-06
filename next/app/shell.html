@@ -1667,6 +1667,17 @@ html.mx-phone .mxu #wrTiles .wr-tile{width:46px !important;height:46px !importan
 /* fix (Dec 2026): shop cards — the picture keeps its own room so the name never covers it (iPad Safari) */
 .mx-item .sw{flex:none;min-height:78px}
 .mx-item{height:auto}
+/* Safari / smaller iPads (Dec 2026) */
+.mxu .mx-item{min-height:180px;justify-content:flex-start}
+html.mx-phone .mxu .mx-item{min-height:166px}
+.mx-item .ist{flex:none;margin-top:auto}
+.mxu .wr-tile b{display:block;height:auto;min-height:2.5em;overflow:visible;-webkit-line-clamp:unset;hyphens:auto;-webkit-hyphens:auto;overflow-wrap:anywhere}
+.mxu .wr-tile b.long{font-size:14px}
+.mxu .dly .dfoot{flex-wrap:wrap;row-gap:6px}
+.mxu .dw .dly .dnm{display:none}
+.mxu .dw .dly .dgo{padding:0 18px}
+.mxu .dw .dly .dq{font-size:14px}
+.mxu .dw.one .dly .dnm{display:-webkit-box}
 </style>
 
 <header class="mx-top mxu" id="mxTop">
@@ -3205,7 +3216,7 @@ window.MXS = (() => {
     return '<h3>Spelling words · ' + n + ' / ' + set.length + ' ticked</h3>' +
       '<div class="tp-spbtns"><button class="tp-spall" data-sea="' + esc(id) + '" data-all="1">Tick all</button><button class="tp-spall" data-sea="' + esc(id) + '" data-all="0">Untick all</button></div>' +
       '<div class="tp-spl">' + set.map(o => { const on = L.indexOf(o.w) >= 0;
-        return '<button class="tp-spw' + (on ? ' on' : '') + '" data-sea="' + esc(id) + '" data-w="' + esc(o.w) + '"><i>' + (on ? '✓' : '') + '</i><b>' + esc(o.w) + '</b><span>' + esc(o.zh || '') + '</span></button>'; }).join('') + '</div>';
+        return '<button class="tp-spw' + (on ? ' on' : '') + '" data-sea="' + esc(id) + '" data-w="' + esc(o.w) + '"><i>' + (on ? '✓' : '') + '</i><b' + (o.w.length > 12 ? ' class="long"' : '') + '>' + esc(o.w) + '</b><span>' + esc(o.zh || '') + '</span></button>'; }).join('') + '</div>';
   }
   function tpWordOpenSet(id, lv, on) {
     const c = TP.open && Array.isArray(TP.open.words) && TP.open.words.find(x => x.id === id); if (!c) return;
