@@ -1678,6 +1678,31 @@ html.mx-phone .mxu .mx-item{min-height:166px}
 .mxu .dw .dly .dgo{padding:0 18px}
 .mxu .dw .dly .dq{font-size:14px}
 .mxu .dw.one .dly .dnm{display:-webkit-box}
+/* Home: Word Scrolls + Daily Review — one sturdy layout for every width (Dec 2026)
+   each card = title · info row · full-width button · small pills (wrap). No side-by-side squeezing. */
+.mxu .dw{display:grid !important;grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:12px;align-items:stretch}
+.mxu .dw.one{grid-template-columns:minmax(0,1fr) !important}
+html.mx-phone .mxu .dw{grid-template-columns:minmax(0,1fr) !important}
+.mxu .dw > .card{display:flex !important;flex-direction:column !important;flex-wrap:nowrap !important;align-items:stretch !important;gap:10px !important;padding:12px 14px 14px !important;min-width:0;height:auto}
+.mxu .dw > .card .dh{flex:none;display:flex;align-items:center;gap:8px;min-width:0}
+.mxu .dw > .card h2.cz{margin:0;font-size:16px;letter-spacing:1.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+/* info row */
+.mxu .dw .wc-b,.mxu .dw .dly .dch{display:grid !important;grid-template-columns:auto minmax(0,1fr);align-items:center;column-gap:12px;row-gap:10px;min-width:0}
+.mxu .dw .wc-b > :first-child{width:60px;height:auto;max-height:64px}
+.mxu .dw .wc-t{min-width:0;display:flex;flex-direction:column;line-height:1.05}
+.mxu .dw .wc-t b{font:900 30px "Nunito",sans-serif;white-space:nowrap}
+.mxu .dw .wc-t b small{font-size:17px;color:#4A5563}
+.mxu .dw .wc-t span{font:800 14px "Nunito",sans-serif;color:#4A5563}
+.mxu .dw .dly .dnm{display:block !important;min-width:0;font:900 16px/1.2 "Nunito",sans-serif;color:var(--ink);overflow:hidden;max-height:2.4em;white-space:normal;-webkit-line-clamp:unset}
+/* full-width button on its own line */
+.mxu .dw .wgo,.mxu .dw .dly .dgo{grid-column:1 / -1;width:100% !important;margin:0 !important;height:48px !important;padding:0 12px !important;font-size:19px !important;min-width:0}
+/* pills */
+.mxu .dw .dfoot{display:flex !important;flex-wrap:wrap !important;align-items:center;gap:6px !important;min-width:0}
+.mxu .dw .dfoot > *{flex:none;max-width:100%}
+.mxu .dw .dly .dq{font-size:14px;white-space:nowrap}
+.mxu .dw .dly .drw{height:28px;padding:0 9px;font-size:13px}
+.mxu .dw .dly .dagain{margin-left:0 !important;width:100%;height:44px}
+.mxu .dw .dly .ddone{flex-wrap:wrap}
 </style>
 
 <header class="mx-top mxu" id="mxTop">
