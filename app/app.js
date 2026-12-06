@@ -11,7 +11,7 @@
   'use strict';
   const C = window.MX_CONFIG || {};
   const PASS_KEY = 'mathlantis-pass-2',   // v2: also keeps the Google name (everyone signs in once more)
-        LAST_KEY = 'mathlantis-last-sea', HINT_KEY = 'mathlantis-hint-home';
+        LAST_KEY = 'mathlantis-last-sea';
   const qs = new URLSearchParams(location.search);
   const base = location.pathname.replace(/[^/]*$/, '');           // e.g. /mathlantis/
   const $ = s => document.querySelector(s);
@@ -152,16 +152,33 @@
   let prefetched = false;
   function prefetch(ids) {
     if (prefetched) return; prefetched = true;
-    const files = ['seas/harbour.html'].concat((ids || []).map(id => C.SEAS[id]).filter(Boolean));
+    const files = ['seas/harbour.html', CORE].concat((ids || []).map(id => C.SEAS[id]).filter(Boolean));
     files.forEach((f, k) => setTimeout(() => { fetch(f).catch(() => { }); }, k * 300));
   }
   const getText = url => fetch(url, { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error(url + ' ' + r.status); return r.text(); });
+  /* A sea file holds only its own parts (<!--@name--> … ); the engine every sea shares is seas/core.html.
+     Each "@SEA:name" mark line of the core is replaced by that part. Old-style seas (a whole page) are used as they are. */
+  const CORE = 'seas/core.html';
+  const isParts = t => t.indexOf('<!--@config-->') >= 0;
+  function seaParts(t) {
+    const parts = {}; let cur = null, buf = [];
+    t.split('\n').forEach(line => {
+      const m = /^<!--@([a-z]+)-->\r?$/.exec(line);
+      if (m) { if (cur) parts[cur] = buf.join('\n'); cur = m[1]; buf = []; }
+      else if (cur) buf.push(line);
+    });
+    if (cur) { if (buf.length && buf[buf.length - 1] === '') buf.pop(); parts[cur] = buf.join('\n'); }
+    return parts;
+  }
+  const joinSea = (core, t) => { const p = seaParts(t); return core.replace(/^\/\*@SEA:([a-z]+)\*\/\r?$/gm, (m, k) => p[k] || ''); };
   async function start() {
     const sea = pickSea();
     const pageFile = sea ? C.SEAS[sea] : 'seas/harbour.html';
     let shell, page;
     try {
-      [shell, page] = await Promise.all([getText('app/shell.html'), getText(pageFile)]);
+      let core;
+      [shell, page, core] = await Promise.all([getText('app/shell.html'), getText(pageFile), sea ? getText(CORE).catch(() => '') : '']);
+      if (isParts(page)) { if (!core) core = await getText(CORE); page = joinSea(core, page); }
     } catch (e) {
       $('#mxSplashMsg').textContent = 'Cannot load Mathlantis. Check the internet, then try again.';
       $('#mxSplashRetry').hidden = false;
@@ -214,18 +231,6 @@
     /* a long press must never select text (it stops scrolling on the iPad) */
     'html,body,body *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}' +
     'input,textarea,select,[contenteditable]{-webkit-user-select:text;user-select:text}';
-
-  /* ---------- "Add to Home Screen" card (Safari tab only, until closed) ---------- */
-  function homeHint() {
-    let seen = false;
-    try { seen = !!localStorage.getItem(HINT_KEY); } catch (e) { }
-    if (seen || standalone() || !window.matchMedia('(pointer: coarse)').matches) return;
-    const el = document.createElement('div');
-    el.className = 'mx-homehint';
-    el.innerHTML = '<b>Make it an app!</b><span>Tap <i class="shr"></i> Share, then <b>Add to Home Screen</b>.</span><button aria-label="Close">✕</button>';
-    el.querySelector('button').addEventListener('click', () => { el.remove(); try { localStorage.setItem(HINT_KEY, '1'); } catch (e) { } });
-    document.body.appendChild(el);
-  }
 
   /* ---------- new version: use it the next time a page opens (never in the middle of a round) ---------- */
   function swReady() {

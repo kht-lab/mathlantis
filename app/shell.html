@@ -931,7 +931,6 @@ html.calm .mxu .tp-dot{animation:none}
 .tp-tip[hidden]{display:none}
 .mx-port .mxu .tp-who{grid-template-columns:30px 60px minmax(0,1fr) auto 118px}
 .mx-port .mxu .tp-meta{font-size:0;gap:6px}
-html:not(.mx-onhome) .mx-homehint{display:none !important}
 .mx-port .mxu .tp-kpis{grid-template-columns:repeat(3,minmax(0,1fr))}
 .mx-port .mxu .tp-svg{max-width:560px;margin:0 auto}
 .mx-port .mxu .tp-stab .tp-rnd{display:none}
@@ -1102,7 +1101,6 @@ html.mx-phone .mxu .goal{font-size:13px}
 html.mx-phone .mxu .voy .empty{min-height:90px !important;font-size:var(--fs-m)}
 
 /* Add-to-Home card: above the tab bar, never wider than the screen */
-html.mx-phone .mx-homehint{width:calc(100% - 2 * var(--pad)) !important}
 
 /* ================= every other screen on a phone ================= */
 /* pages: one column, never wider than the screen, scroll down when long */
@@ -1661,6 +1659,46 @@ html.mx-phone .mxu .wc-b .sc-art{width:52px}
 .mxu .wc-t b{white-space:nowrap}
 html.mx-phone .mxu .wc-b .wgo{height:46px;padding:0 16px;font-size:17px}
 html.mx-phone .mxu .wcard{gap:8px}
+/* fix (Dec 2026): the glossary cards also use .wr-tile — keep the spelling letter tiles small squares */
+.mxu #wrTiles .wr-tile{width:56px !important;height:56px !important;min-width:0;max-width:none !important;display:grid !important;place-items:center;padding:0;gap:0;border-radius:14px;background:var(--cream-2,#FFF8E7);border:3px solid var(--ink);box-shadow:0 4px 0 var(--ink);font:900 24px Nunito,sans-serif;text-transform:none}
+.mxu #wrTiles .wr-tile.used{background:transparent;color:transparent;border:3px dashed #4A6480;box-shadow:none}
+html.mx-phone .mxu #wrTiles .wr-tile{width:46px !important;height:46px !important;font-size:20px}
+.mxu #wrTiles{max-width:520px;margin:6px auto 0}
+/* fix (Dec 2026): shop cards — the picture keeps its own room so the name never covers it (iPad Safari) */
+.mx-item .sw{flex:none;min-height:78px}
+.mx-item{height:auto}
+/* Safari / smaller iPads (Dec 2026) */
+.mxu .mx-item{min-height:180px;justify-content:flex-start}
+html.mx-phone .mxu .mx-item{min-height:166px}
+.mx-item .ist{flex:none;margin-top:auto}
+.mxu .wr-tile b{display:block;height:auto;min-height:2.5em;overflow:visible;-webkit-line-clamp:unset;hyphens:auto;-webkit-hyphens:auto;overflow-wrap:anywhere}
+.mxu .wr-tile b.long{font-size:14px}
+/* Home: Word Scrolls + Daily Review (Dec 2026) — drawn at ONE fixed size, then the whole block is zoomed to the screen
+   (fitDw): nothing wraps, everything just gets smaller or bigger together. */
+.mxu .dw{display:grid !important;grid-template-columns:repeat(2,300px) !important;gap:12px;width:612px;align-items:stretch;transform-origin:0 0}
+.mxu .dw.one{grid-template-columns:612px !important}
+html.mx-phone .mxu .dw{grid-template-columns:340px !important;width:340px}
+.mxu .dw > .card{display:flex !important;flex-direction:column !important;flex-wrap:nowrap !important;gap:10px !important;padding:12px 14px 14px !important;min-width:0;height:auto;box-sizing:border-box}
+.mxu .dw > .card .dh{display:flex;align-items:center;gap:8px;white-space:nowrap}
+.mxu .dw > .card h2.cz{margin:0;font-size:17px;letter-spacing:2px;white-space:nowrap}
+.mxu .dw .wc-b,.mxu .dw .dly .dch{display:flex !important;flex-wrap:nowrap !important;align-items:center;gap:10px;min-width:0}
+.mxu .dw .wc-b > :first-child{flex:none;width:58px;height:auto;max-height:64px}
+.mxu .dw .wc-t{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;line-height:1.05;white-space:nowrap}
+.mxu .dw .wc-t b{font:900 28px "Nunito",sans-serif}
+.mxu .dw .wc-t b small{font-size:16px;color:#4A5563}
+.mxu .dw .wc-t span{font:800 14px "Nunito",sans-serif;color:#4A5563}
+.mxu .dw .dly .chap{flex:none;width:56px;height:56px}
+.mxu .dw .dly .dch .dnm{display:block !important;flex:1 1 auto;min-width:0;font:900 16px/1.2 "Nunito",sans-serif;white-space:nowrap !important;overflow:hidden;text-overflow:ellipsis;-webkit-line-clamp:unset}
+.mxu .dw .wgo,.mxu .dw .dly .dgo{flex:none;margin:0 0 0 auto !important;width:104px !important;height:50px !important;padding:0 !important;font-size:19px !important}
+.mxu .dw .dfoot{display:flex !important;flex-wrap:nowrap !important;align-items:center;gap:6px !important;white-space:nowrap;min-width:0}
+.mxu .dw .dfoot > *{flex:none}
+.mxu .dw .wc-f .wr-pill,.mxu .dw .wc-f > *{font-size:12px}
+.mxu .dw .dly .dq{font:800 14px "Nunito",sans-serif;color:#4A5563}
+.mxu .dw .dly .drw{height:28px;padding:0 9px;font-size:13px}
+.mxu .dw .dly .ddone{display:flex;flex-wrap:nowrap;align-items:center;gap:10px}
+.mxu .dw .dly .dagain{margin-left:auto !important;height:44px}
+/* one-line controls never wrap: fitText() shrinks the words instead (Dec 2026) */
+.mxu .btn:not(.play),.mxu .ist,.mxu .mx-ttl:not(.t-legend),.mxu .drw,.mxu .wc-f > span,.mxu .lb,.mxu .inm,.mxu h2.cz,.mxu .hi-tag,.mxu .wr-pill,.mxu .tp-sn,.mxu .np-lv,.mxu .mx-tab,.mxu .seg button,.mxu .wr-gseal,.mxu .dq{white-space:nowrap}
 </style>
 
 <header class="mx-top mxu" id="mxTop">
@@ -1908,10 +1946,6 @@ window.MXS = (() => {
   
   function onScene(f) { sceneWaiters.push(f); if (SCENE) f(SCENE); }
   
-  function seaPic(x, k) {
-    if (!SCENE) return '<span class="emb">' + emblem(x.icon || '?', x.color) + '</span>';
-    return '<span class="emb pic"><img src="' + [SCENE.wide, SCENE.round, SCENE.long][k % 3] + '" alt=""><b style="background:' + esc(x.color || '#3E8EDE') + '">' + esc(x.icon || '?') + '</b></span>';
-  }
 
    
   function call(fn) {
@@ -2127,7 +2161,7 @@ window.MXS = (() => {
   /* one popup system: navy title, Finn, cream content, cream secondary (left), gold primary (right) */
   function pop(o, onMount) {
     const root = $('#mxModal');
-    const finn = false ? '<span class="finn">' + gator({ calm: '', happy: 'happy', worried: 'no', wave: 'wave' }[o.finn] || '') + '</span>' : '';
+    const finn = '';
     const mark = o.mark ? '<span class="mk ' + o.mark + '" aria-hidden="true">' + ({ ok: '✓', bad: '!', info: 'i' }[o.mark]) + '</span>' : '';
     const acts = (o.acts || []).map(a => '<button class="btn' + (a.cls ? ' ' + a.cls : '') + '" data-a="' + a.id + '">' + a.t + '</button>').join('');
     root.innerHTML = '<div class="mxu-pop mxu" role="dialog" aria-modal="true"><div class="modal"><div class="mhead' + (finn ? '' : ' nofinn') + '">' + finn + '<h2>' + o.title + '</h2>' + mark +
@@ -2251,7 +2285,6 @@ window.MXS = (() => {
       '<circle cx="18" cy="18" r="15" fill="none" stroke="#F4B63F" stroke-width="5" stroke-dasharray="' + (c * f).toFixed(1) + ' ' + c.toFixed(1) + '" transform="rotate(-90 18 18)"/><circle cx="18" cy="18" r="17.4" fill="none" stroke="#0A1726" stroke-width="1.2"/></svg>' +
       '<b style="font-size:' + Math.max(14, Math.round(px / 2.6)) + 'px">' + L.level + '</b></span>';
   }
-  function lvBadge(L) { return lvRing(L, 36).replace(/^<span class="mx-lv"[^>]*>/, '').replace(/<\/span>$/, ''); }
   /* Oxford book colours: S1-S3 six colours, S4-S6 three colours, by chapter */
   const BOOK_COLORS = {
     junior: [{ p: '#E65572', l: '#F497A9', d: '#B83B54' }, { p: '#EA8200', l: '#F8B659', d: '#BD6500' }, { p: '#8DC21F', l: '#BEE072', d: '#699612' },
@@ -2508,7 +2541,6 @@ window.MXS = (() => {
   const lvLocked = it => !!(it && it.lv && !(ME && ME.teacher) && myLevel().level < it.lv);
   const swatch = (it, view, big) => it.type === 'avatar' ? avatar((ME.profile || {}).name, it.id) : it.type === 'frame' ? miniPlate(it.id, view.color) : it.type === 'color' ? miniPlate(view.frame, it.id) : '<span class="mx-ttl ' + safeId(it.id) + '">' + esc(it.name) + '</span>';
   function renderShop() {
-    if (window.finnOnce) finnOnce('shop', 'wave', ['Treasure time!', 'Pick something cool!']);
     const sd = shopData(), left = coinsLeft(), pr = ME.profile || {};
     const view = {}; SHOP_TYPES.forEach(t => { view[t] = shopSel[t] || usingId(t); });
     const selId = view[shopCat], sel = shopItem(selId);
@@ -2572,14 +2604,6 @@ window.MXS = (() => {
       else if (act === 'lv') toast('Reach Lv ' + sel.lv + ' first!', 'info');
     });
   }
-  function confirmBuy(it, view) {
-    const pr = ME.profile || {}, v = Object.assign({}, view), left = coinsLeft();
-    pop({ title: 'Buy ' + esc(it.name) + '?', finn: 'calm',
-      body: '<div class="mx-mycard">' + plate({ name: pr.name || 'You', lv: myLevel().level, a: v.avatar, f: v.frame, c: v.color, t: v.title }, { noRank: true, val: STAR + totals().stars }) + '</div>' +
-        facts([['Price', COIN + it.price], ['You have', COIN + left], ['Left after', COIN + (left - it.price)]]),
-      acts: [{ t: 'Cancel', cls: 'cream', id: 'no' }, { t: 'Buy ' + COIN + it.price, id: 'yes' }],
-      on: { yes: () => { closeModal(); buyIt(it); } } });
-  }
   function bought(it) {
     const pr = ME.profile || {}, u = {}; SHOP_TYPES.forEach(t => { u[t] = usingId(t); });
     pop({ title: 'New ' + TYPE_NAME[it.type].toLowerCase() + '!', finn: 'happy', mark: 'ok', close: false,
@@ -2590,7 +2614,6 @@ window.MXS = (() => {
   buyIt = (orig => function (it) { const r = orig.apply(this, arguments); setTimeout(() => { if (window.finnSay && it && owns(it.id)) finnSay('cheer', 'It suits you!', 2600); }, 900); return r; })(buyIt);
   
   const shopMerge = (base, s) => Object.assign({}, base, s, { items: (s.items && s.items.length ? s.items : base.items) });
-  function setShop(s) { if (s) ME.shop = shopMerge(ME.shop, s); }
   function afterShop(msg) { shopSel = {}; paint(); if (screen === 'shop') renderShop(); if (msg) toast(msg); }
   
   
@@ -2861,17 +2884,7 @@ window.MXS = (() => {
     list.forEach((r, k) => { if (r[key] !== prev) { rank = k + 1; prev = r[key]; } r.rk = rank; });
     return list;
   }
-  /* Show the chosen chip by scrolling only the chip row sideways.
-     (scrollIntoView also moves the page on iPad Safari, which pushed the bottom tab bar up.) */
-  function chipInView(sel) {
-    const row = $(sel), on = row && $('.mx-chip.on', row);
-    if (!on) return;
-    const rr = row.getBoundingClientRect(), cr = on.getBoundingClientRect();
-    if (cr.left < rr.left) row.scrollLeft += cr.left - rr.left - 8;
-    else if (cr.right > rr.right) row.scrollLeft += cr.right - rr.right + 8;
-  }
   function renderBoard() {
-    if (window.finnOnce) finnOnce('ranks', 'wave', ['Who is the best sailor?', 'Can you reach the top 3?', 'Climb up the ranks!']);
     if (lbTab === 'coins') lbTab = 'stars';        // Dec 2026: no coin ranking (coins are for spending)
     const sl = boardSeas();
     if (lbScope !== 'ALL' && !sl.some(x => x.id === lbScope)) lbScope = 'ALL';
@@ -2965,7 +2978,6 @@ window.MXS = (() => {
       acts: [{ t: 'OK', id: 'ok' }] });
   }
 
-  const tUrl = () => (APP ? APP.teacherUrl || '' : ME.teacherUrl || '');
   function renderSet() {
     const pr = ME.profile || {}, sw = on => '<span class="switch' + (on ? ' on' : '') + '" aria-hidden="true"></span>';
     const sic = ic => '<span class="sic">' + ic + '</span>';
@@ -3225,7 +3237,7 @@ window.MXS = (() => {
     return '<h3>Spelling words · ' + n + ' / ' + set.length + ' ticked</h3>' +
       '<div class="tp-spbtns"><button class="tp-spall" data-sea="' + esc(id) + '" data-all="1">Tick all</button><button class="tp-spall" data-sea="' + esc(id) + '" data-all="0">Untick all</button></div>' +
       '<div class="tp-spl">' + set.map(o => { const on = L.indexOf(o.w) >= 0;
-        return '<button class="tp-spw' + (on ? ' on' : '') + '" data-sea="' + esc(id) + '" data-w="' + esc(o.w) + '"><i>' + (on ? '✓' : '') + '</i><b>' + esc(o.w) + '</b><span>' + esc(o.zh || '') + '</span></button>'; }).join('') + '</div>';
+        return '<button class="tp-spw' + (on ? ' on' : '') + '" data-sea="' + esc(id) + '" data-w="' + esc(o.w) + '"><i>' + (on ? '✓' : '') + '</i><b' + (o.w.length > 12 ? ' class="long"' : '') + '>' + esc(o.w) + '</b><span>' + esc(o.zh || '') + '</span></button>'; }).join('') + '</div>';
   }
   function tpWordOpenSet(id, lv, on) {
     const c = TP.open && Array.isArray(TP.open.words) && TP.open.words.find(x => x.id === id); if (!c) return;
@@ -3552,10 +3564,6 @@ window.MXS = (() => {
   const W_ROW = (a, pk, arrow) => { const x = i => 14 + i * (92 / (a.length - 1));
     return WI('<rect x="4" y="18" width="112" height="54" rx="10" fill="#fff" stroke="#0A1726" stroke-width="2.5"/>' + pk.map(i => '<rect x="' + (x(i) - 10) + '" y="30" width="20" height="28" rx="5" fill="#FBD9E2" stroke="#D2456A" stroke-width="2"/>').join('') +
       a.map((t, i) => W_T(x(i), 51, t, 16, pk.indexOf(i) >= 0 ? '#B23A52' : '#0A1726')).join('') + (arrow ? '<path d="M' + x(pk[0]) + ' 86V76" stroke="#E0567A" stroke-width="3"/><path d="M' + x(pk[0]) + ' 70l-5 8h10z" fill="#E0567A"/>' : '')); };
-  /* a small two-column table: h = headings, r = rows */
-  const W_TAB = (h, r) => { const rh = 62 / (r.length + 1);
-    return WI('<rect x="10" y="12" width="100" height="66" rx="6" fill="#fff" stroke="#0A1726" stroke-width="2.5"/><path d="M64 12V78M10 ' + (12 + rh) + 'H110" stroke="#0A1726" stroke-width="2"/>' +
-      [h].concat(r).map((row, k) => W_T(37, 12 + rh * k + rh / 2 + 4.5, row[0], 12) + W_T(87, 12 + rh * k + rh / 2 + 4.5, row[1], 12, k ? '#0A1726' : '#0A1726')).join('')); };
   /* a bar cut into 4 equal parts; k = which Q is pink (-1 = all) */
   const W_QB = k => WI('<rect x="10" y="36" width="100" height="20" rx="4" fill="#fff" stroke="#0A1726" stroke-width="2.5"/>' +
     [0, 1, 2].map(i => { const x = 35 + i * 25, on = k < 0 || k === i, c = on ? '#E0567A' : '#0A1726';
@@ -3760,10 +3768,9 @@ window.MXS = (() => {
     wordSeas().forEach(x => (WORD_SETS[x.id] || []).forEach(o => { n++; c[wState(x.id, o.w)]++; }));
     return '<div class="card wcard"><div class="dh"><h2 class="cz">WORD SCROLLS</h2></div>' +
       '<div class="wc-b">' + SCROLL_ART() + '<div class="wc-t"><b>' + c.got + '<small>/' + n + '</small></b><span>got it</span></div><button class="btn wgo" id="mxWordsBtn">Open</button></div>' +
-      '<div class="dfoot wc-f">' + wPills(c) + '</div></div>';
+      '<div class="dfoot wc-f">' + wPills(c, true) + '</div></div>';
   }
   document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('#mxWordsBtn'); if (b) openWords(null); });
-  function wordsGot() { wLoad(); let g = 0, n = 0; wordSeas().forEach(x => (WORD_SETS[x.id] || []).forEach(o => { n++; if (wState(x.id, o.w) === 'got') g++; })); return g + ' / ' + n + ' words'; }
   function wordsBack() {
     WR.g = null;
     if (OPTS.sea) { close(); if (OPTS.openMap) OPTS.openMap(); } else show('home');
@@ -3818,7 +3825,7 @@ window.MXS = (() => {
   /* New / To fix / Got it as words (no icons): c = counts, or one state */
   const WPL = { new: 'New', fix: 'To fix', got: 'Got it' };
   const wPill = (st, n) => '<span class="wr-pill ' + st + '">' + WPIC('wsc-' + st) + WPL[st] + (n == null ? '' : ' ' + n) + '</span>';
-  const wPills = c => ['new', 'fix', 'got'].map(k => '<span class="' + k + '">' + WPIC('wsc-' + k) + WPL[k] + ' ' + c[k] + '</span>').join('');
+  const wPills = (c, short) => ['new', 'fix', 'got'].map(k => '<span class="' + k + '">' + WPIC('wsc-' + k) + (short && k !== 'new' ? '' : WPL[k] + ' ') + c[k] + '</span>').join('');   // short: Home card — only New has a word
   /* tap a tile: the whole card */
   function wCardPop(sea, w) {
     const o = (WORD_SETS[sea] || []).find(x => x.w === w); if (!o) return;
@@ -4228,5 +4235,42 @@ window.MXS = (() => {
     
     _t: { seas, totals, ranked, openStars, renderHome: () => renderHome(), renderBoard: () => renderBoard(), setLb: (s, t) => { lbScope = s; lbTab = t; }, coinsLeft, shopData, renderShop: () => renderShop() }
   };
+})();
+
+/* zoom the Home Word Scrolls + Daily Review block to the space it has (same look on every iPad / phone) */
+(function () {
+  const fit = () => document.querySelectorAll('.mxu .dw').forEach(d => {
+    const base = document.documentElement.classList.contains('mx-phone') ? 340 : 612, sib = d.nextElementSibling, w = sib && sib.clientWidth ? sib.clientWidth : (d.parentElement ? d.parentElement.clientWidth : base);
+    if (!w) return;
+    const z = Math.max(.5, Math.min(1.35, w / base));
+    if (Math.abs((parseFloat(d.style.zoom) || 1) - z) > .005) d.style.zoom = z;
+  });
+  try { new ResizeObserver(fit).observe(document.documentElement); } catch (e) { addEventListener('resize', fit); }
+  try { new MutationObserver(() => { if (document.querySelector('.mxu .dw')) requestAnimationFrame(fit); }).observe(document.body, { childList: true, subtree: true }); } catch (e) { setInterval(fit, 1000); }
+  addEventListener('orientationchange', () => setTimeout(fit, 300));
+})();
+
+/* fitText: buttons, pills and titles stay on ONE line; if the words do not fit, the font gets smaller (down to 55%) */
+(function () {
+  const SEL = '.mxu .btn:not(.play),.mxu .ist,.mxu .mx-ttl:not(.t-legend),.mxu .drw,.mxu .wc-f > span,.mxu .lb,.mxu .inm,.mxu h2.cz,.mxu .hi-tag,.mxu .wr-pill,.mxu .tp-sn,.mxu .np-lv,.mxu .mx-tab,.mxu .seg button,.mxu .wr-gseal,.mxu .dq';
+  let busy = 0;
+  const run = () => {
+    busy = 0;
+    document.querySelectorAll(SEL).forEach(el => {
+      if (!el.offsetParent || !el.clientWidth) return;
+      if (el.dataset.fz) { el.style.fontSize = ''; delete el.dataset.fz; }
+      const over = el.scrollWidth - el.clientWidth;
+      if (over <= 1) return;
+      const fs = parseFloat(getComputedStyle(el).fontSize) || 16;
+      let k = Math.max(.55, (el.clientWidth - 2) / el.scrollWidth);
+      el.style.fontSize = (fs * k).toFixed(1) + 'px'; el.dataset.fz = 1;
+      if (el.scrollWidth - el.clientWidth > 1 && k > .55) el.style.fontSize = (fs * Math.max(.55, k * .9)).toFixed(1) + 'px';
+    });
+  };
+  const soon = () => { if (!busy) { busy = 1; requestAnimationFrame(() => requestAnimationFrame(run)); } };
+  try { new MutationObserver(soon).observe(document.body, { childList: true, subtree: true }); } catch (e) { setInterval(run, 1200); }
+  addEventListener('resize', soon); addEventListener('orientationchange', () => setTimeout(run, 300));
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(soon);
+  window.fitText = run;
 })();
 </script>
