@@ -1673,36 +1673,30 @@ html.mx-phone .mxu .mx-item{min-height:166px}
 .mx-item .ist{flex:none;margin-top:auto}
 .mxu .wr-tile b{display:block;height:auto;min-height:2.5em;overflow:visible;-webkit-line-clamp:unset;hyphens:auto;-webkit-hyphens:auto;overflow-wrap:anywhere}
 .mxu .wr-tile b.long{font-size:14px}
-.mxu .dly .dfoot{flex-wrap:wrap;row-gap:6px}
-.mxu .dw .dly .dnm{display:none}
-.mxu .dw .dly .dgo{padding:0 18px}
-.mxu .dw .dly .dq{font-size:14px}
-.mxu .dw.one .dly .dnm{display:-webkit-box}
-/* Home: Word Scrolls + Daily Review — one sturdy layout for every width (Dec 2026)
-   each card = title · info row · full-width button · small pills (wrap). No side-by-side squeezing. */
-.mxu .dw{display:grid !important;grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:12px;align-items:stretch}
-.mxu .dw.one{grid-template-columns:minmax(0,1fr) !important}
-html.mx-phone .mxu .dw{grid-template-columns:minmax(0,1fr) !important}
-.mxu .dw > .card{display:flex !important;flex-direction:column !important;flex-wrap:nowrap !important;align-items:stretch !important;gap:10px !important;padding:12px 14px 14px !important;min-width:0;height:auto}
-.mxu .dw > .card .dh{flex:none;display:flex;align-items:center;gap:8px;min-width:0}
-.mxu .dw > .card h2.cz{margin:0;font-size:16px;letter-spacing:1.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
-/* info row */
-.mxu .dw .wc-b,.mxu .dw .dly .dch{display:grid !important;grid-template-columns:auto minmax(0,1fr);align-items:center;column-gap:12px;row-gap:10px;min-width:0}
-.mxu .dw .wc-b > :first-child{width:60px;height:auto;max-height:64px}
-.mxu .dw .wc-t{min-width:0;display:flex;flex-direction:column;line-height:1.05}
-.mxu .dw .wc-t b{font:900 30px "Nunito",sans-serif;white-space:nowrap}
-.mxu .dw .wc-t b small{font-size:17px;color:#4A5563}
+/* Home: Word Scrolls + Daily Review (Dec 2026) — drawn at ONE fixed size, then the whole block is zoomed to the screen
+   (fitDw): nothing wraps, everything just gets smaller or bigger together. */
+.mxu .dw{display:grid !important;grid-template-columns:repeat(2,300px) !important;gap:12px;width:612px;align-items:stretch;transform-origin:0 0}
+.mxu .dw.one{grid-template-columns:612px !important}
+html.mx-phone .mxu .dw{grid-template-columns:340px !important;width:340px}
+.mxu .dw > .card{display:flex !important;flex-direction:column !important;flex-wrap:nowrap !important;gap:10px !important;padding:12px 14px 14px !important;min-width:0;height:auto;box-sizing:border-box}
+.mxu .dw > .card .dh{display:flex;align-items:center;gap:8px;white-space:nowrap}
+.mxu .dw > .card h2.cz{margin:0;font-size:17px;letter-spacing:2px;white-space:nowrap}
+.mxu .dw .wc-b,.mxu .dw .dly .dch{display:flex !important;flex-wrap:nowrap !important;align-items:center;gap:10px;min-width:0}
+.mxu .dw .wc-b > :first-child{flex:none;width:58px;height:auto;max-height:64px}
+.mxu .dw .wc-t{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;line-height:1.05;white-space:nowrap}
+.mxu .dw .wc-t b{font:900 28px "Nunito",sans-serif}
+.mxu .dw .wc-t b small{font-size:16px;color:#4A5563}
 .mxu .dw .wc-t span{font:800 14px "Nunito",sans-serif;color:#4A5563}
-.mxu .dw .dly .dnm{display:block !important;min-width:0;font:900 16px/1.2 "Nunito",sans-serif;color:var(--ink);overflow:hidden;max-height:2.4em;white-space:normal;-webkit-line-clamp:unset}
-/* full-width button on its own line */
-.mxu .dw .wgo,.mxu .dw .dly .dgo{grid-column:1 / -1;width:100% !important;margin:0 !important;height:48px !important;padding:0 12px !important;font-size:19px !important;min-width:0}
-/* pills */
-.mxu .dw .dfoot{display:flex !important;flex-wrap:wrap !important;align-items:center;gap:6px !important;min-width:0}
-.mxu .dw .dfoot > *{flex:none;max-width:100%}
-.mxu .dw .dly .dq{font-size:14px;white-space:nowrap}
+.mxu .dw .dly .chap{flex:none;width:56px;height:56px}
+.mxu .dw .dly .dch .dnm{display:block !important;flex:1 1 auto;min-width:0;font:900 16px/1.2 "Nunito",sans-serif;white-space:nowrap !important;overflow:hidden;text-overflow:ellipsis;-webkit-line-clamp:unset}
+.mxu .dw .wgo,.mxu .dw .dly .dgo{flex:none;margin:0 0 0 auto !important;width:104px !important;height:50px !important;padding:0 !important;font-size:19px !important}
+.mxu .dw .dfoot{display:flex !important;flex-wrap:nowrap !important;align-items:center;gap:6px !important;white-space:nowrap;min-width:0}
+.mxu .dw .dfoot > *{flex:none}
+.mxu .dw .wc-f .wr-pill,.mxu .dw .wc-f > *{font-size:12px}
+.mxu .dw .dly .dq{font:800 14px "Nunito",sans-serif;color:#4A5563}
 .mxu .dw .dly .drw{height:28px;padding:0 9px;font-size:13px}
-.mxu .dw .dly .dagain{margin-left:0 !important;width:100%;height:44px}
-.mxu .dw .dly .ddone{flex-wrap:wrap}
+.mxu .dw .dly .ddone{display:flex;flex-wrap:nowrap;align-items:center;gap:10px}
+.mxu .dw .dly .dagain{margin-left:auto !important;height:44px}
 </style>
 
 <header class="mx-top mxu" id="mxTop">
@@ -4239,5 +4233,18 @@ window.MXS = (() => {
     
     _t: { seas, totals, ranked, openStars, renderHome: () => renderHome(), renderBoard: () => renderBoard(), setLb: (s, t) => { lbScope = s; lbTab = t; }, coinsLeft, shopData, renderShop: () => renderShop() }
   };
+})();
+
+/* zoom the Home Word Scrolls + Daily Review block to the space it has (same look on every iPad / phone) */
+(function () {
+  const fit = () => document.querySelectorAll('.mxu .dw').forEach(d => {
+    const base = document.documentElement.classList.contains('mx-phone') ? 340 : 612, sib = d.nextElementSibling, w = sib && sib.clientWidth ? sib.clientWidth : (d.parentElement ? d.parentElement.clientWidth : base);
+    if (!w) return;
+    const z = Math.max(.5, Math.min(1.35, w / base));
+    if (Math.abs((parseFloat(d.style.zoom) || 1) - z) > .005) d.style.zoom = z;
+  });
+  try { new ResizeObserver(fit).observe(document.documentElement); } catch (e) { addEventListener('resize', fit); }
+  try { new MutationObserver(() => { if (document.querySelector('.mxu .dw')) requestAnimationFrame(fit); }).observe(document.body, { childList: true, subtree: true }); } catch (e) { setInterval(fit, 1000); }
+  addEventListener('orientationchange', () => setTimeout(fit, 300));
 })();
 </script>
