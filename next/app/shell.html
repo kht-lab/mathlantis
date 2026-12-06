@@ -1697,6 +1697,8 @@ html.mx-phone .mxu .dw{grid-template-columns:340px !important;width:340px}
 .mxu .dw .dly .drw{height:28px;padding:0 9px;font-size:13px}
 .mxu .dw .dly .ddone{display:flex;flex-wrap:nowrap;align-items:center;gap:10px}
 .mxu .dw .dly .dagain{margin-left:auto !important;height:44px}
+/* one-line controls never wrap: fitText() shrinks the words instead (Dec 2026) */
+.mxu .btn:not(.play),.mxu .ist,.mxu .mx-ttl:not(.t-legend),.mxu .drw,.mxu .wc-f > span,.mxu .lb,.mxu .inm,.mxu h2.cz,.mxu .hi-tag,.mxu .wr-pill,.mxu .tp-sn,.mxu .np-lv,.mxu .mx-tab,.mxu .seg button,.mxu .wr-gseal,.mxu .dq{white-space:nowrap}
 </style>
 
 <header class="mx-top mxu" id="mxTop">
@@ -3766,7 +3768,7 @@ window.MXS = (() => {
     wordSeas().forEach(x => (WORD_SETS[x.id] || []).forEach(o => { n++; c[wState(x.id, o.w)]++; }));
     return '<div class="card wcard"><div class="dh"><h2 class="cz">WORD SCROLLS</h2></div>' +
       '<div class="wc-b">' + SCROLL_ART() + '<div class="wc-t"><b>' + c.got + '<small>/' + n + '</small></b><span>got it</span></div><button class="btn wgo" id="mxWordsBtn">Open</button></div>' +
-      '<div class="dfoot wc-f">' + wPills(c) + '</div></div>';
+      '<div class="dfoot wc-f">' + wPills(c, true) + '</div></div>';
   }
   document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('#mxWordsBtn'); if (b) openWords(null); });
   function wordsBack() {
@@ -3823,7 +3825,7 @@ window.MXS = (() => {
   /* New / To fix / Got it as words (no icons): c = counts, or one state */
   const WPL = { new: 'New', fix: 'To fix', got: 'Got it' };
   const wPill = (st, n) => '<span class="wr-pill ' + st + '">' + WPIC('wsc-' + st) + WPL[st] + (n == null ? '' : ' ' + n) + '</span>';
-  const wPills = c => ['new', 'fix', 'got'].map(k => '<span class="' + k + '">' + WPIC('wsc-' + k) + WPL[k] + ' ' + c[k] + '</span>').join('');
+  const wPills = (c, short) => ['new', 'fix', 'got'].map(k => '<span class="' + k + '">' + WPIC('wsc-' + k) + (short && k !== 'new' ? '' : WPL[k] + ' ') + c[k] + '</span>').join('');   // short: Home card — only New has a word
   /* tap a tile: the whole card */
   function wCardPop(sea, w) {
     const o = (WORD_SETS[sea] || []).find(x => x.w === w); if (!o) return;
@@ -4246,5 +4248,29 @@ window.MXS = (() => {
   try { new ResizeObserver(fit).observe(document.documentElement); } catch (e) { addEventListener('resize', fit); }
   try { new MutationObserver(() => { if (document.querySelector('.mxu .dw')) requestAnimationFrame(fit); }).observe(document.body, { childList: true, subtree: true }); } catch (e) { setInterval(fit, 1000); }
   addEventListener('orientationchange', () => setTimeout(fit, 300));
+})();
+
+/* fitText: buttons, pills and titles stay on ONE line; if the words do not fit, the font gets smaller (down to 55%) */
+(function () {
+  const SEL = '.mxu .btn:not(.play),.mxu .ist,.mxu .mx-ttl:not(.t-legend),.mxu .drw,.mxu .wc-f > span,.mxu .lb,.mxu .inm,.mxu h2.cz,.mxu .hi-tag,.mxu .wr-pill,.mxu .tp-sn,.mxu .np-lv,.mxu .mx-tab,.mxu .seg button,.mxu .wr-gseal,.mxu .dq';
+  let busy = 0;
+  const run = () => {
+    busy = 0;
+    document.querySelectorAll(SEL).forEach(el => {
+      if (!el.offsetParent || !el.clientWidth) return;
+      if (el.dataset.fz) { el.style.fontSize = ''; delete el.dataset.fz; }
+      const over = el.scrollWidth - el.clientWidth;
+      if (over <= 1) return;
+      const fs = parseFloat(getComputedStyle(el).fontSize) || 16;
+      let k = Math.max(.55, (el.clientWidth - 2) / el.scrollWidth);
+      el.style.fontSize = (fs * k).toFixed(1) + 'px'; el.dataset.fz = 1;
+      if (el.scrollWidth - el.clientWidth > 1 && k > .55) el.style.fontSize = (fs * Math.max(.55, k * .9)).toFixed(1) + 'px';
+    });
+  };
+  const soon = () => { if (!busy) { busy = 1; requestAnimationFrame(() => requestAnimationFrame(run)); } };
+  try { new MutationObserver(soon).observe(document.body, { childList: true, subtree: true }); } catch (e) { setInterval(run, 1200); }
+  addEventListener('resize', soon); addEventListener('orientationchange', () => setTimeout(run, 300));
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(soon);
+  window.fitText = run;
 })();
 </script>
