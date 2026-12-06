@@ -1659,6 +1659,14 @@ html.mx-phone .mxu .wc-b .sc-art{width:52px}
 .mxu .wc-t b{white-space:nowrap}
 html.mx-phone .mxu .wc-b .wgo{height:46px;padding:0 16px;font-size:17px}
 html.mx-phone .mxu .wcard{gap:8px}
+/* fix (Dec 2026): the glossary cards also use .wr-tile — keep the spelling letter tiles small squares */
+.mxu #wrTiles .wr-tile{width:56px !important;height:56px !important;min-width:0;max-width:none !important;display:grid !important;place-items:center;padding:0;gap:0;border-radius:14px;background:var(--cream-2,#FFF8E7);border:3px solid var(--ink);box-shadow:0 4px 0 var(--ink);font:900 24px Nunito,sans-serif;text-transform:none}
+.mxu #wrTiles .wr-tile.used{background:transparent;color:transparent;border:3px dashed #4A6480;box-shadow:none}
+html.mx-phone .mxu #wrTiles .wr-tile{width:46px !important;height:46px !important;font-size:20px}
+.mxu #wrTiles{max-width:520px;margin:6px auto 0}
+/* fix (Dec 2026): shop cards — the picture keeps its own room so the name never covers it (iPad Safari) */
+.mx-item .sw{flex:none;min-height:78px}
+.mx-item{height:auto}
 </style>
 
 <header class="mx-top mxu" id="mxTop">
