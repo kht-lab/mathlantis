@@ -825,6 +825,9 @@ html.calm .mxu .tp-dot{animation:none}
 .mxu .tp-who .tp-cn{font:800 14px "Nunito",sans-serif;color:#5B6675}
 .mxu .tp-nm,.mxu .tp-nmc{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .mxu .tp-dots{display:flex;gap:3px}
+.tp-kc{text-align:center}
+.tp-kst{display:inline-flex;align-items:center;gap:1px;font-weight:900;color:#8A5A00}
+.tp-kst i{font-style:normal;color:#F5B82E;-webkit-text-stroke:1px #0A1726}
 .mxu .tp-dots i,.mxu .tp-key i{display:inline-block;width:14px;height:14px;border-radius:4px;border:1.5px solid var(--ink);box-sizing:border-box}
 .mxu .tp-sub{font:700 13px "Nunito",sans-serif;color:#5B6675;text-align:right}
 .mxu .tp-key{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:10px;font:700 13px "Nunito",sans-serif;color:#5B6675}
@@ -3364,20 +3367,23 @@ window.MXS = (() => {
     return kpis + '<div class="tp-two">' + tpAttn(attn, now) + tpLive(D, rs, now) + '</div>' + itab + tpMist(D, k) + tpStorm(D, k) + tpWords(D, k) + tpTable(D, X, k, now, med);
   }
   /* sortable student table; tap a row for the report */
+  /* Kraken: a student's best stars in one chapter (hearts left, 0–5); −1 = never fought (needs the new Code.gs) */
+  const tpKst = (D, s, k) => { const v = (D.kstars || {})[s.i + '_' + k]; return v == null ? -1 : v; };
   function tpTable(D, X, k, now, med) {
-    const key = TP.sort, dir = TP.dir, val = x => key === 'name' ? String(x.s.name) : key === 'stars' ? x.stars : key === 'acc' ? (x.acc == null ? -1 : x.acc) : key === 'rounds' ? x.rk.length : key === 'time' ? x.time : key === 'last' ? x.last : key === 'daily' ? tpDaily7(x.s, now) : null;
+    const key = TP.sort, dir = TP.dir, val = x => key === 'name' ? String(x.s.name) : key === 'stars' ? x.stars : key === 'acc' ? (x.acc == null ? -1 : x.acc) : key === 'rounds' ? x.rk.length : key === 'time' ? x.time : key === 'last' ? x.last : key === 'daily' ? tpDaily7(x.s, now) : key === 'kraken' ? tpKst(D, x.s, k) : null;
     const list = X.slice();
     if (key !== 'no') list.sort((a, b) => { const p = val(a), q = val(b); return (typeof p === 'string' ? p.localeCompare(q) : p - q) * dir; });
     else if (dir < 0) list.reverse();
     const th = (id, t, cls) => '<th class="tp-sort' + (cls ? ' ' + cls : '') + (key === id ? ' on' : '') + '" data-sort="' + id + '" aria-sort="' + (key === id ? (dir > 0 ? 'ascending' : 'descending') : 'none') + '">' + t + (key === id ? '<i>' + (dir > 0 ? '▲' : '▼') + '</i>' : '') + '</th>';
     const isAll = k === 'all';
-    const cols = isAll ? D.seas.map(x => '<th class="tp-ch-h">' + esc(tpChap(x.title)) + '</th>').join('') : D.seas[k].islands.map((nm, j) => '<th class="tp-ih" title="' + esc(nm) + '">' + (j + 1) + '</th>').join('');
+    const cols = isAll ? D.seas.map(x => '<th class="tp-ch-h">' + esc(tpChap(x.title)) + '</th>').join('') : D.seas[k].islands.map((nm, j) => '<th class="tp-ih" title="' + esc(nm) + '">' + (j + 1) + '</th>').join('') + th('kraken', 'Kraken', 'tp-kh');
     const rows = list.map(x => {
       let cells;
       if (isAll) cells = x.per.map(p => { const f = p.max ? p.stars / p.max : 0; return '<td class="tp-chc" data-tip="' + esc(tpChap(D.seas[p.k].title) + ': ' + p.stars + '/' + p.max + ' stars · ' + tpN(p.rk.length, 'round') + ' · ' + tpPct(p.acc) + ' first try') + '"><span class="tp-mb"><i style="width:' + Math.round(f * 100) + '%"></i></span><span class="v">' + (p.started ? Math.round(f * 100) + '%' : '–') + '</span></td>'; }).join('');
       else cells = x.st.u.map((u, j) => { const rj = x.rk.filter(r => r.isl === j), sj = x.st.s[j];
         const c = !u ? 'lk' : sj ? 's' + sj : rj.length ? 's0' : 'op';
         return '<td class="tp-hc"><span class="tp-h ' + c + '" data-tip="' + esc('Island ' + (j + 1) + ' ' + D.seas[k].islands[j] + ' · ' + (!u ? 'locked' : sj + '★ · ' + tpN(rj.length, 'round') + (rj.length ? ' · ' + tpPct(tpAcc(rj)) + ' first try' : ''))) + '">' + (c === 'lk' ? '' : c === 'op' ? '' : sj) + '</span></td>'; }).join('');
+      if (!isAll) { const ks = tpKst(D, x.s, k); cells += '<td class="tp-kc">' + (ks < 0 ? '<span class="tp-mut">–</span>' : '<span class="tp-kst" data-tip="' + esc('Kraken: best ' + ks + ' of 5 stars') + '">' + ks + '<small>/5</small><i>★</i></span>') + '</td>'; }
       const old = x.last && now - x.last >= 7 * TPD;
       return '<tr class="tp-sr" data-s="' + x.s.i + '"><td class="tp-cn">' + esc(x.s.cls) + (x.s.no !== '' ? ' · ' + esc(x.s.no) : '') + '</td><td class="l tp-nmc">' + esc(x.s.name) + '</td>' + cells +
         '<td><b>' + x.stars + '</b><small>/' + x.max + '</small></td><td>' + tpPct(x.acc) + '</td><td class="tp-rnd">' + x.rk.length + '</td><td class="tp-time">' + (x.time ? tpMins(x.time) : '–') + '</td><td>' + (tpDaily7(x.s, now) ? tpDaily7(x.s, now) + '<small>/7</small>' : '<span class="tp-mut">–</span>') + '</td><td class="' + (old ? 'tp-old' : '') + '">' + (old ? TP_ICON.warn : '') + tpAgo(x.last, now, true) + '</td></tr>';

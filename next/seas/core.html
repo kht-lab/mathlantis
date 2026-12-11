@@ -783,6 +783,11 @@ html.calm .vwater,html.calm .vamb{display:none}
 .vstorm .vs-ic svg{width:100%;height:100%;display:block}
 .vstorm .vs-t{display:flex;flex-direction:column;gap:4px;min-width:0}
 .vstorm .vs-t b{font-size:12px;letter-spacing:.08em;white-space:nowrap}
+.kst{display:inline-flex;gap:1px;font-style:normal;line-height:1;white-space:nowrap}
+.kst i{font-style:normal;color:#3A4A66;-webkit-text-stroke:1px #0A1726}
+.kst i.on{color:#F5B82E}
+.vstorm .kst{font-size:13px}
+.stormcard .kst{font-size:20px;vertical-align:-3px;margin-left:4px}
 .vstorm .vs-bar{display:block;width:96px;height:10px;border-radius:6px;background:#D9CBA8;border:2px solid #0A1726;overflow:hidden}
 .vstorm .vs-bar i{display:block;height:100%;background:#8870C8}
 .vstorm .vs-pc{font:700 18px/1 Fredoka,Nunito,sans-serif}
@@ -2670,10 +2675,13 @@ html.calm .kmts .kmt.sink .kmb{animation:none;transform:translateY(130px)}
     b.className = 'vstorm' + (I.open ? ' open' : '') + (ready ? ' ready' : '');
     b.setAttribute('aria-label', 'The Kraken ' + I.pct + '%');
     b.innerHTML = '<span class="vs-ic' + (PIC('boss-kraken') ? ' img' : '') + '">' + (PIC('boss-kraken') ? '<img src="' + PIC('boss-kraken') + '" alt="">' : krakenMark(!I.open)) + '</span><span class="vs-t"><b>THE KRAKEN</b>' +
+      (I.bestStars >= 0 ? krStars(I.bestStars) : '') +
       (ready ? '<em>FIGHT!</em>' : I.open ? '<em class="lk">' + ICON.lock + ' ' + I.cleared + ' / ' + I.needIslands + ' islands</em>'
         : '<span class="vs-bar"><i style="width:' + Math.max(4, I.pct) + '%"></i></span>') +
       '</span>' + (I.open ? '' : '<span class="vs-pc">' + I.pct + '%</span>');
   }
+  /* Kraken stars (Dec 2026): hearts left at the end of a fight, best one kept (0–5) */
+  const krStars = n => '<span class="kst" aria-label="' + n + ' of 5 stars">' + [0, 1, 2, 3, 4].map(i => '<i class="' + (i < n ? 'on' : '') + '">★</i>').join('') + '</span>';
   function stormModal() {
     const I = STORMI; if (!I) return;
     const row = (lbl, a, b) => '<div class="sm-row"><span>' + lbl + '</span><span class="sm-b"><i style="width:' + Math.min(100, Math.round(a / Math.max(1, b) * 100)) + '%"></i></span><b>' + Math.min(a, b) + ' / ' + b + '</b></div>';
@@ -2689,7 +2697,8 @@ html.calm .kmts .kmt.sink .kmb{animation:none;transform:translateY(130px)}
       '<p class="sm-say">The Kraken attacks what <b>your class</b> finds hard:</p><div class="sm-chips">' + chipsH + '</div>' +
       '<p class="sm-say sm-s">' + (I.concepts.length * 2) + ' tentacles + the body · no steps · find the wrong line</p>' +
       (I.canFight ? '' : '<p class="sm-lock">' + ICON.lock + ' Clear <b>' + I.needIslands + '</b> islands first · you: <b>' + I.cleared + '</b></p>') +
-      '<p class="sm-rew">' + (I.firstReward ? 'First win' : 'Again') + ': <b>' + rew + '</b>' + (I.best ? ' · Best ' + I.best.f + '/' + I.best.q : '') + '</p>';
+      '<p class="sm-rew">' + (I.firstReward ? 'First win' : 'Again') + ': <b>' + rew + '</b>' + (I.best ? ' · Best ' + I.best.f + '/' + I.best.q : '') + '</p>' +
+      (I.bestStars >= 0 ? '<p class="sm-rew">Your best: ' + krStars(I.bestStars) + '</p>' : '');
     modal('<div class="stormcard' + (I.open ? ' open' : '') + '"><div class="sm-art">' + stormIcon(I.open ? 'awake' : 'sleep') + '</div><h2>The Kraken</h2>' + body +
       '<div class="sm-btns"><button class="tbtn alt" id="smClose">Close</button>' + (I.open && I.canFight ? '<button class="tbtn" id="smGo">Fight! ›</button>' : I.teacher && I.canFight && (I.concepts || []).length ? '<button class="tbtn" id="smGo">Test fight ›</button>' : '') + '</div></div>',
     sh => {
@@ -2800,7 +2809,7 @@ html.calm .kmts .kmt.sink .kmb{animation:none;transform:translateY(130px)}
       const a = r && r.award;
       if (a && a.coins) show(a.coins + (a.levelCoins || 0), 'First Kraken win +' + a.coins + (a.levelCoins ? ' · Level up +' + a.levelCoins : ''));
       else if (a) show(a.levelCoins || 0, a.levelCoins ? 'Level up +' + a.levelCoins : 'Coins: first win only');
-      if (STORMI) { STORMI.tries = (STORMI.tries || 0) + 1; if (a && a.coins) STORMI.firstReward = false; if (!STORMI.best || f / n > STORMI.best.f / (STORMI.best.q || 1)) STORMI.best = { f, q: n }; }
+      if (STORMI) { STORMI.tries = (STORMI.tries || 0) + 1; if (a && a.coins) STORMI.firstReward = false; if (!STORMI.best || f / n > STORMI.best.f / (STORMI.best.q || 1)) STORMI.best = { f, q: n }; if (hearts >= 0) STORMI.bestStars = Math.max(STORMI.bestStars == null ? -1 : STORMI.bestStars, hearts); }
       stormLoad(true);
     }, () => {
       const w = $('#rAward'); if (w) w.textContent = 'No internet. Not saved.';
