@@ -942,9 +942,11 @@ html.calm .kb-hrt.lost,html.calm .kb-finn.ouch,html.calm .kr-stars i.on{animatio
 .vstorm .vs-ic.img img{width:118%;height:118%;object-fit:cover;object-position:50% 22%}
 .vstorm:not(.open) .vs-ic.img img{filter:brightness(.6) saturate(.6)}
 
+.krk-band.guard.bgimg .kb-finn{bottom:var(--fl,9%) !important;height:min(62%,calc(100% - var(--fl,0px) - 14px)) !important}
+.krk-band.guard.bgimg .kb-gd{bottom:calc(var(--fl,7%) - 4px) !important;height:min(84%,calc(100% - var(--fl,0px) - 6px)) !important}
 /* Temple Guardian arena v2 (Dec 2026): dark underwater temple, stone floor, bigger characters, clear HUD */
 .krk-band.guard{background:#102C45}
-.krk-band.guard .kb-sky.gd{background:radial-gradient(80% 90% at 55% 15%,#1A4766 0,#123553 45%,#102C45 100%) !important}
+.krk-band.guard:not(.bgimg) .kb-sky.gd{background:radial-gradient(80% 90% at 55% 15%,#1A4766 0,#123553 45%,#102C45 100%) !important}
 .krk-band.guard .kb-temple{position:absolute;left:0;right:0;bottom:16%;width:100%;height:92%;pointer-events:none}
 .krk-band.guard .kb-ground{position:absolute;left:0;right:0;bottom:0;height:20%;background:linear-gradient(#1E4C48,#143A37) !important;border-top:3px solid #0A1726;box-shadow:inset 0 5px 0 rgba(255,255,255,.06) !important}
 .krk-band.guard .kb-ground::after{content:'';position:absolute;inset:0;background:linear-gradient(transparent 48%,rgba(10,23,38,.22) 48%,rgba(10,23,38,.22) 52%,transparent 52%),repeating-linear-gradient(90deg,transparent 0 118px,rgba(10,23,38,.18) 118px 120px) !important;background-size:auto,240px 100% !important}
@@ -2915,6 +2917,9 @@ html.calm .kmts .kmt.sink .kmb{animation:none;transform:translateY(130px)}
   /* Temple Guardian (end-of-sea Boss) uses the same battle band: Finn on the left, the Guardian on the right with an HP bar. */
   const bossLv = () => (typeof isBoss === 'function' ? isBoss(G.level) : typeof BOSS !== 'undefined' && G.level === BOSS);
   const gOn = () => !stormOn() && !G.daily && bossLv() && !!PIC('boss-guardian');
+  /* painted arena: the picture is pinned to the bottom and scaled to the width, so the floor line is a share of the width */
+  function guardFloor() { const b = $('#krkBand'); if (b && b.classList.contains('bgimg') && b.clientWidth) b.style.setProperty('--fl', Math.round(b.clientWidth * .052) + 'px'); }
+  addEventListener('resize', guardFloor);
   function guardianBand(n) {
     const col = (x, h, w) => '<rect x="' + x + '" y="' + (300 - h) + '" width="' + w + '" height="' + h + '" rx="3"/><rect x="' + (x - 5) + '" y="' + (294 - h) + '" width="' + (w + 10) + '" height="9" rx="2"/>';
     const temple = PIC('bg-guardian') ? '' : '<svg class="kb-temple" viewBox="0 0 1000 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">' +
@@ -2922,7 +2927,7 @@ html.calm .kmts .kmt.sink .kmb{animation:none;transform:translateY(130px)}
       '<g fill="#174B46" opacity=".55"><path d="M120 300V150a70 70 0 0 1 140 0v150h-26V158a44 44 0 0 0-88 0v142z"/><path d="M640 300V140a80 80 0 0 1 160 0v160h-28V150a52 52 0 0 0-104 0v150z"/></g>' +
       '<g fill="#174B46" opacity=".8">' + col(40, 210, 30) + col(330, 180, 26) + col(420, 120, 26) + col(530, 196, 28) + col(905, 220, 32) + '<path d="M300 104h270l-135-46z" opacity=".7"/></g>' +
       '<g class="kb-rays"><path d="M180 0h70L330 300H250z" fill="url(#gdRay)"/><path d="M470 0h46L590 300H530z" fill="url(#gdRay)"/><path d="M760 0h60L880 300H800z" fill="url(#gdRay)"/></g></svg>';
-    return '<div class="kb-sky gd"' + (PIC('bg-guardian') ? ' style="background:url(' + PIC('bg-guardian') + ') center/cover"' : '') + '></div>' + temple + '<div class="kb-ground"></div>' +
+    return '<div class="kb-sky gd"' + (PIC('bg-guardian') ? ' style="background:#0F3050 url(' + PIC('bg-guardian') + ') center bottom/cover no-repeat"' : '') + '></div>' + temple + (PIC('bg-guardian') ? '' : '<div class="kb-ground"></div>') +
       '<div class="kb-finn">' + finnBox() + '</div>' +
       '<div class="kb-ghp"><b>TEMPLE GUARDIAN</b><span>' + Array.from({ length: n }, () => '<i></i>').join('') + '</span></div><div class="kb-gwrap">' +
       '<img class="kb-gd" src="' + PIC('boss-guardian') + '" alt=""></div>' +
@@ -2935,7 +2940,8 @@ html.calm .kmts .kmt.sink .kmb{animation:none;transform:translateY(130px)}
     let band = $('#krkBand');
     if (!K && !GD) { if (band) band.innerHTML = ''; return; }
     if (!band) { band = document.createElement('div'); band.id = 'krkBand'; gs.appendChild(band); }
-    band.className = 'krk-band' + (GD ? ' guard' : ''); if (window.finnHide) finnHide();
+    band.className = 'krk-band' + (GD ? ' guard' + (PIC('bg-guardian') ? ' bgimg' : '') : ''); if (window.finnHide) finnHide();
+    guardFloor(); requestAnimationFrame(guardFloor); setTimeout(guardFloor, 250);
     band.innerHTML = K ? krakenBand(G.qs.length) : guardianBand(G.qs.length); G.hearts = K ? 5 : undefined;
     if (window.finnLoop) setTimeout(() => finnLoop($('.kb-fs', band), 'happy', 1200), 300);
     $('#boss').hidden = true; $('#stage').classList.remove('bossStage');
