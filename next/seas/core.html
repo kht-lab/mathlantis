@@ -988,11 +988,8 @@ html.calm .kb-gd.hit{animation:none}
 /* Guardian: a temple floor, not the sea (a painted background can come later as pics key bg-guardian) */
 .krk-band.guard .kb-front{display:none}
 .krk-band.guard.down .kb-gd{transform:translateX(-50%) rotate(-8deg) translateY(20%);opacity:.25;filter:grayscale(1)}
-/* Finn in the corner: no feedback Finn by the tip, no big Finn on round-end cards (rays + a star instead) */
+/* Finn in the corner: no feedback Finn by the tip. Round-end cards keep the big Finn in the rays (Dec 2026: no corner pop-up there) */
 #fbFinn{display:none !important}
-.rstage .rf{display:none !important}
-.rstage::after{content:'★';position:absolute;left:50%;top:50%;transform:translate(-50%,-55%);font-size:110px;line-height:1;color:#F5B82E;-webkit-text-stroke:5px #0A1726;text-shadow:0 6px 0 #0A1726;z-index:2}
-.rstage:empty::after{content:none}
 
 .krk .krk-t.cut{animation-delay:0s !important}
 .kb-finn .kb-fs{width:100%;height:100%;background-repeat:no-repeat}
@@ -3104,9 +3101,8 @@ html.calm .kmts .kmt.sink .kmb{animation:none;transform:translateY(130px)}
   roundEndFx = (orig => function (sh, stars) {
     orig.apply(this, arguments);
     if (!window.finnSay) return;
-    const all = typeof S !== 'undefined' && S.stars && S.stars.every(x => x >= 3);
-    const line = G.daily && !G.daily.storm ? 'See you tomorrow!' : all && once('mx-allstars:' + SEA_ID) ? 'All stars! You are a legend!' : stars >= 3 ? 'Amazing!' : stars === 2 ? 'Well done!' : 'Good try!';
-    setTimeout(() => finnSay('cheer', line, 3400), 500);
+    if (typeof S !== 'undefined' && S.stars && S.stars.every(x => x >= 3)) once('mx-allstars:' + SEA_ID);   // Finn now cheers inside the card, not in the corner
+    if (window.finnHide) finnHide();
   })(roundEndFx);
   /* first visit of a sea, and the first time the Kraken is awake */
   setTimeout(() => { if (window.finnSay && typeof S !== 'undefined' && S.stars && S.stars.every(x => !x) && once('mx-seasea:' + SEA_ID)) finnSay('wave', 'A new sea! Let\'s explore!', 3000); }, 1500);
