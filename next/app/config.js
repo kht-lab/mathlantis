@@ -14,6 +14,7 @@ window.MX_CONFIG = {
     'S4-CH3': 'seas/s4ch3.html',
     'S4-CH4': 'seas/s4ch4.html',
     'S4-CH5': 'seas/s4ch5.html',
+    'S4-CH6': 'seas/s4ch6.html',
     'S5-CH2': 'seas/s5ch2.html',
     'S5-CH6': 'seas/s5ch6.html'
   },

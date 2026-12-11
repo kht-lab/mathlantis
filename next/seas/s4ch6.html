@@ -1,0 +1,622 @@
+<!-- Mathlantis sea S4-CH6: only this sea's own parts. app/app.js puts each part into seas/core.html (the engine all seas share). -->
+<!--@css-->
+/* ===== S4-CH6 More about Polynomials: long division picture, italic letters ===== */
+.expr i,.sent i,.signrow i,.lhead i,.lsub i,.exl i,.chip i,.wl i,.lcap i,.shell i,.ld i,.given i{font-family:var(--serif);font-style:italic}
+.word{font-family:var(--round);font-weight:900;font-style:normal}
+sub{font-size:.62em}
+.defs{line-height:1.25}
+.defs>div{margin:2px 0}
+.signrow .big.s{font-size:1.2rem}
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;font-size:.76em;line-height:1.05;margin:0 .12em}
+.fr>span{padding:0 .18em}
+.fr>span:first-child{border-bottom:2px solid currentColor}
+.shell .fr,.lcap .fr,.exl .fr,.signrow .fr,.given .fr{font-size:.86em}
+.ammo.two{grid-template-columns:1fr 1fr}
+.cD{color:#2872C2;font-weight:900}
+.cQ{color:#158458;font-weight:900}
+.cR{color:#C84650;font-weight:900}
+.sent.sml .cD,.sent.sml .cQ,.sent.sml .cR{white-space:nowrap}
+/* long division */
+.ldw{display:flex;justify-content:center;margin:2px auto 4px;max-width:100%;overflow:hidden}
+.ld{border-collapse:separate;border-spacing:0;font-family:var(--serif);font-weight:700;font-size:clamp(1.05rem,4.6vw,1.32rem);line-height:1.15;color:var(--ol)}
+.ld td{padding:2px 5px;text-align:right;white-space:nowrap;min-width:1.9em;height:1.45em;position:relative}
+.ld td.dvs{padding-right:7px;text-align:right}
+.ld td.dd{border-top:3px solid var(--ol)}
+.ld td.dd.first{border-left:3px solid var(--ol);border-top-left-radius:12px}
+.ld td.ul{border-bottom:2.5px solid var(--ol)}
+.ld tr.qr td{color:#158458}
+.ld td.hid,.ld tr.qr td.hid{color:transparent}
+.ld td.hid *{color:transparent}
+.ld td.hid{border-bottom-color:transparent}
+.ld td.emp.gap{background:none;box-shadow:none}
+.ld td.gap,.ld tr.qr td.gap{color:transparent;background:#FFF4DC;box-shadow:inset 0 0 0 2px #C98A3A}
+.ld td.gap *{color:transparent}
+.ld td.gap.g1::after{content:'?';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#C98A3A;font-family:var(--round);font-weight:900}
+.ld td.new{animation:ldin .45s ease-out}
+.ld td.cur{background:#FFE7A3}
+.ld td.hl{background:#FFE07A;box-shadow:inset 0 0 0 2px #C98A3A}
+@keyframes ldin{from{transform:translateY(-6px);opacity:0}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.ld td.new{animation:none}}
+.boxq{display:inline-flex;flex-direction:column;gap:4px;padding:8px 14px;border:3px solid var(--ol);border-radius:14px;background:#FFFDF6;font-family:var(--serif);font-weight:700;font-size:clamp(1.05rem,4.6vw,1.3rem)}
+.boxq .lb{font-family:var(--round);font-weight:900;font-size:.8em;color:#4A5563;margin-right:6px}
+<!--@config-->
+  const SEA_ID = 'S4-CH6';
+  const SEA = { name: 'Sea of Factors', title: '4A Ch6 · More about Polynomials', level: 'S4', icon: '÷', color: '#29A329' };
+  const SECTIONS = [
+    { id: '6.1', name: 'Division', from: 0, to: 1, color: '#29A329', dark: '#005A00' },
+    { id: '6.2', name: 'Remainder Theorem', from: 2, to: 3, color: '#6392C7', dark: '#215E96' },
+    { id: '6.3', name: 'Factor Theorem', from: 4, to: 5, color: '#D9531E', dark: '#9E0B0F' }
+  ];
+  const SAVE_KEY = 'mathlantis-s4ch6-v1';
+  const CLEAR_TEXT = 'CH6 CLEAR!';
+  const PASS_STARS = 1;
+  const SECRET_TAPS = 7;
+  const SEA_SHELLS = { two: ' sm' };
+  const FAST_SEC = 9;
+<!--@levels-->
+  const LEVELS = [
+    { name: 'Divide', lm: 'divide', shape: 'wide', lmx: -6, tree: [56, 6, .64] },
+    { name: 'Shape', lm: 'equal', shape: 'round', rub: [50, 12] },
+    { name: 'Remainder', lm: 'machine', shape: 'long', ruin: [-66, 6, 22, true] },
+    { name: 'Find k', lm: 'pyramid', mark: 'k', shape: 'wide', tree: [-58, 6, .6] },
+    { name: 'Factor?', lm: 'arch', shape: 'round', rub: [-48, 14] },
+    { name: 'Boss', lm: 'temple', shape: 'wide', W: 224, boss: true }
+  ];
+<!--@landmarks-->
+  const LM_H = { divide: 64, equal: 60, machine: 66, pyramid: 64, arch: 66, temple: 72 };
+  const LMK = {
+    divide(x, y) {   /* a stone tablet with the long-division sign */
+      return block(x - 34, y - 52, 68, 53, STN.st) +
+        '<path d="M' + (x - 38) + ',' + (y - 52) + ' h76 v-6 h-76z" fill="' + STN.hi + '" ' + S2W + '/>' +
+        '<path d="M' + (x - 16) + ',' + (y - 10) + ' Q' + (x - 6) + ',' + (y - 25) + ' ' + (x - 16) + ',' + (y - 40) + ' H' + (x + 24) + '" fill="none" stroke="' + STN.bronze + '" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>' +
+        '<circle cx="' + (x + 6) + '" cy="' + (y - 24) + '" r="4" fill="#F4B63F" stroke="' + OL + '" stroke-width="1.8"/>' +
+        '<circle cx="' + (x + 44) + '" cy="' + (y - 6) + '" r="4" fill="#F4B63F" stroke="' + OL + '" stroke-width="1.8"/>' +
+        vine(x - 30, y - 56, 22, 13);
+    },
+    equal(x, y) {   /* two stone slabs like "=" on a pedestal */
+      return block(x - 22, y - 16, 44, 17, STN.mid) +
+        block(x - 34, y - 36, 68, 13, STN.hi) + block(x - 34, y - 56, 68, 13, STN.hi) +
+        '<path d="M' + (x - 26) + ',' + (y - 30) + ' h52 M' + (x - 26) + ',' + (y - 50) + ' h52" stroke="#F4B63F" stroke-width="2.5" stroke-linecap="round"/>' +
+        vine(x + 26, y - 58, 20, 19);
+    },
+    machine(x, y) {   /* the f(a) machine */
+      return '<path d="M' + (x + 28) + ',' + (y - 20) + ' h18 l4,8 h-22z" fill="' + STN.mid + '" ' + S2W + '/>' +
+        block(x - 30, y - 46, 60, 47, STN.st) +
+        '<path d="M' + (x - 34) + ',' + (y - 46) + ' h68 v-6 h-68z" fill="' + STN.hi + '" ' + S2W + '/>' +
+        '<path d="M' + (x - 20) + ',' + (y - 66) + ' h40 l-12,14 h-16z" fill="' + STN.bronze + '" ' + S2W + '/>' +
+        '<circle cx="' + x + '" cy="' + (y - 24) + '" r="12" fill="#FFF8E6" stroke="' + STN.bronze + '" stroke-width="3"/>' +
+        '<text x="' + x + '" y="' + (y - 18.5) + '" text-anchor="middle" ' + SERIF + ' font-style="italic" font-size="17" fill="' + STN.bronze + '">f</text>' +
+        '<circle cx="' + (x - 21) + '" cy="' + (y - 12) + '" r="3" fill="#F4B63F" stroke="' + OL + '" stroke-width="1.6"/><circle cx="' + (x + 21) + '" cy="' + (y - 12) + '" r="3" fill="#F4B63F" stroke="' + OL + '" stroke-width="1.6"/>' +
+        vine(x - 26, y - 50, 22, 17);
+    },
+    pyramid(x, y, mark) {
+      return '<path d="M' + (x - 42) + ',' + (y + 1) + ' L' + x + ',' + (y - 58) + ' L' + (x + 42) + ',' + (y + 1) + 'z" fill="' + STN.hi + '" ' + S3W + '/>' +
+        '<path d="M' + x + ',' + (y - 58) + ' L' + (x + 42) + ',' + (y + 1) + ' L' + (x + 14) + ',' + (y + 1) + 'z" fill="' + STN.mid + '" opacity=".7"/>' +
+        '<path d="M' + (x - 42) + ',' + (y + 1) + ' L' + x + ',' + (y - 58) + ' L' + (x + 42) + ',' + (y + 1) + 'z" fill="none" ' + S3W + '/>' +
+        '<path d="M' + (x - 28) + ',' + (y - 19) + ' h56 M' + (x - 14) + ',' + (y - 39) + ' h28" stroke="' + STN.dk + '" stroke-width="1.8" stroke-linecap="round" opacity=".6"/>' +
+        '<path d="M' + (x - 9) + ',' + (y - 45) + ' L' + x + ',' + (y - 58) + ' L' + (x + 9) + ',' + (y - 45) + 'z" fill="#F4B63F" ' + S2W + '/>' +
+        (mark ? '<text x="' + x + '" y="' + (y - 4) + '" text-anchor="middle" ' + SERIF + ' font-style="italic" font-size="17" fill="' + STN.bronze + '" stroke="' + OL + '" stroke-width=".6">' + mark + '</text>' : '');
+    },
+    arch(x, y) {   /* a stone gate with 0 on the keystone */
+      return '<path d="M' + (x - 36) + ',' + (y + 1) + ' V' + (y - 34) + ' Q' + (x - 36) + ',' + (y - 62) + ' ' + x + ',' + (y - 62) + ' Q' + (x + 36) + ',' + (y - 62) + ' ' + (x + 36) + ',' + (y - 34) + ' V' + (y + 1) + ' H' + (x + 20) + ' V' + (y - 32) + ' Q' + (x + 20) + ',' + (y - 46) + ' ' + x + ',' + (y - 46) + ' Q' + (x - 20) + ',' + (y - 46) + ' ' + (x - 20) + ',' + (y - 32) + ' V' + (y + 1) + 'z" fill="' + STN.hi + '" ' + S3W + '/>' +
+        '<path d="M' + (x - 36) + ',' + (y - 20) + ' h16 M' + (x + 20) + ',' + (y - 20) + ' h16" stroke="' + STN.dk + '" stroke-width="1.8" stroke-linecap="round" opacity=".6"/>' +
+        '<path d="M' + (x - 9) + ',' + (y - 64) + ' h18 l-3,16 h-12z" fill="#F4B63F" ' + S2W + '/>' +
+        '<text x="' + x + '" y="' + (y - 51) + '" text-anchor="middle" ' + SERIF + ' font-size="12" fill="' + OL + '">0</text>' +
+        vine(x - 34, y - 40, 20, 23);
+    },
+    temple(x, y, mark) {
+      const pil = (dx, h, broken) => {
+        const px = x + dx, top = y - 12 - h;
+        return (broken ? '<path d="M' + (px - 6) + ',' + (y - 12) + ' V' + (top + 4) + ' l3,-4 l3,3 l3,-5 l3,4 V' + (y - 12) + 'z" fill="' + STN.hi + '" ' + S2W + '/>'
+          : '<rect x="' + (px - 6) + '" y="' + top + '" width="12" height="' + h + '" fill="' + STN.hi + '" ' + S2W + '/>') +
+          '<path d="M' + (px - 2) + ',' + (top + 5) + ' V' + (y - 15) + ' M' + (px + 2) + ',' + (top + 5) + ' V' + (y - 15) + '" stroke="' + STN.mid + '" stroke-width="1.5" stroke-linecap="round"/>';
+      };
+      return '<path d="M' + (x - 54) + ',' + (y + 1) + ' h108 v-7 h-108z" fill="' + STN.mid + '" ' + S2W + '/>' +
+        '<path d="M' + (x - 50) + ',' + (y - 6) + ' h100 v-6 h-100z" fill="' + STN.st + '" ' + S2W + '/>' +
+        pil(-36, 40) + pil(-12, 40) + pil(12, 22, true) + pil(36, 40) +
+        '<path d="M' + (x - 46) + ',' + (y - 52) + ' h56 l-6,-10 l-8,4 l-16,-14 z" fill="' + STN.st + '" ' + S3W + '/>' +
+        '<path d="M' + (x - 44) + ',' + (y - 54) + ' h48" stroke="#F4B63F" stroke-width="2.5" stroke-linecap="round"/>' +
+        block(x + 24, y - 20, 14, 8, STN.st) + rubble(x + 4, y - 8, 7) +
+        (mark ? '<text x="' + (x - 18) + '" y="' + (y - 55) + '" text-anchor="middle" ' + SERIF + ' font-size="13" fill="' + STN.bronze + '" stroke="' + OL + '" stroke-width=".7">' + mark + '</text>' : '') +
+        vine(x - 40, y - 52, 24, 9);
+    }
+  };
+<!--@content-->
+  /* ---------- small helpers ---------- */
+  const V = v => '<i>' + v + '</i>';
+  const XV = V('x');
+  const FN = n => '<i>' + n + '</i>';
+  const fc = (n, arg) => FN(n) + '(' + arg + ')';
+  const FXF = fc('f', XV);
+  const NZ = (lo, hi) => { let v; do { v = ri(lo, hi); } while (!v); return v; };
+  const sgnN = k => (k < 0 ? ' ' + MINUS + ' ' : ' + ') + num(Math.abs(k));
+  const coefL = (k, L) => (k === 1 ? '' : k === -1 ? MINUS : num(k)) + L;
+  const say = t => '<div class="sent sml">' + t + '</div>';
+  const big = h => '<div class="expr sm qtop">' + h + '</div>';
+  const ask = h => '<div class="expr sm">' + h + '</div>';
+  const ok = h => '<span class="okc">' + h + '</span>';
+  const W_ = t => '<span class="word">' + t + '</span>';
+  const cD = h => '<span class="cD">' + h + '</span>', cQ = h => '<span class="cQ">' + h + '</span>', cR = h => '<span class="cR">' + h + '</span>';
+  const xpow = p => (p === 0 ? '' : p === 1 ? XV : XV + '<sup>' + p + '</sup>');
+  const tBody = (c, p) => { const a = Math.abs(c); return p === 0 ? num(a) : (a === 1 ? '' : num(a)) + xpow(p); };
+  /* polynomial from a map {power: coefficient}; zeros: show 0x² terms (never a 0 constant) */
+  function PH(m, zeros) {
+    let out = '';
+    Object.keys(m).map(Number).sort((a, b) => b - a).forEach(p => {
+      const c = m[p];
+      if (!c && !(zeros && p > 0)) return;
+      const body = c === 0 ? '0' + xpow(p) : tBody(c, p);
+      out += !out ? (c < 0 ? MINUS : '') + body : (c < 0 ? ' ' + MINUS + ' ' : ' + ') + body;
+    });
+    return out || '0';
+  }
+  const lin = (a, b) => PH({ 1: a, 0: b });
+  const evalM = (m, v) => Object.keys(m).reduce((s, p) => s + m[p] * Math.pow(v, +p), 0);
+  const fracH = (n, d) => (n * d < 0 ? MINUS : '') + frac(Math.abs(n), Math.abs(d));
+  const vH = (n, d) => (d === 1 ? num(n) : fracH(n, d));       // a value: whole number or fraction
+  /* at least `k` wrong numbers, all different and not the right one */
+  function wrongN(right, list, k) {
+    const out = [];
+    list.concat([right + 1, right - 1, right + 2, right - 3, -right, right + 4]).forEach(x => { if (Number.isFinite(x) && x !== right && out.indexOf(x) < 0 && Math.abs(x) < 400) out.push(x); });
+    return out.slice(0, k || 4);
+  }
+  const stp = (tip, right, wrong, explain, hint, extra) => Object.assign({ tip, layout: 'four', wide: true, opts: lineOpts(right, wrong), ans: 'R', explain, hint }, extra || {});
+  /* two fixed answers (Continue / Stop, Yes / No) — always in the same order */
+  function twoStep(tip, labels, rightIdx, explain, hint, extra) {
+    return Object.assign({ tip, layout: 'two', ans: 'R', explain, hint,
+      opts: labels.map((t, i) => ({ o: i === rightIdx ? 'R' : 'W' + i, html: W_(t), fly: '★', key: LETTERS[i] })) }, extra || {});
+  }
+  const divH = v => lin(1, -v);                 // the divisor x − v
+  const work = '<div class="work" id="work"></div>';
+  function appendWork(html, cls) {
+    const w = $('#work'); if (!w) return;
+    $$('.wl', w).forEach(l => l.classList.add('old'));
+    w.insertAdjacentHTML('beforeend', '<div class="wl new' + (cls ? ' ' + cls : '') + '">' + html + '</div>');
+  }
+  const onWork = line => ({ target: '#work', append: line });
+  const sP = c => (c < 0 ? MINUS + ' ' : '+ ');
+  const sT = (c, p) => (c < 0 ? MINUS : '') + tBody(c, p);                          // a term with its own sign
+  const pT = (c, p) => (c < 0 ? '(' + MINUS + tBody(c, p) + ')' : tBody(c, p));     // a term in ( ) when negative
+
+  /* ---------- the long division picture ----------
+     Every part of the picture has a group name (data-g): q1, q0 (quotient terms), dd (dividend), r1 … r4 (rows under it).
+     A group can be shown, hidden ('hid') or a '?' box ('gap'); reveal(g) shows it when the answer is right. */
+  function ldTable(o) {
+    const cols = o.cols, st = o.state || {}, cls = g => (st[g] === 'show' || !g ? '' : st[g] === 'gap' ? ' gap' : ' hid');
+    const cellsOf = m => {   // power -> html with its sign
+      const out = {}; let first = true;
+      cols.forEach(p => {
+        if (!(p in m)) return;
+        const c = m[p], body = c === 0 ? (p ? '0' + xpow(p) : '0') : tBody(c, p);
+        out[p] = first ? (c < 0 ? MINUS : '') + body : (c < 0 ? MINUS + ' ' : '+ ') + body;
+        first = false;
+      });
+      return out;
+    };
+    const gapMark = {}, mark = g => { if (st[g] !== 'gap' || gapMark[g]) return ''; gapMark[g] = 1; return ' g1'; };
+    // quotient row: one group per term
+    const qc = cellsOf(o.q || {});
+    let h = '<tr class="qr"><td></td>' + cols.map(p => p in qc ? '<td class="' + ('q' + p) + cls('q' + p) + mark('q' + p) + '" data-g="q' + p + '" data-r="Q">' + qc[p] + '</td>' : '<td></td>').join('') + '</tr>';
+    const dc = cellsOf(o.dd);
+    h += '<tr><td class="dvs" data-r="D">' + o.div + '</td>' + cols.map((p, i) => '<td class="dd' + (i ? '' : ' first') + (p in dc ? cls('dd') + mark('dd') : '') + '"' + (p in dc ? ' data-g="dd" data-r="F"' : '') + '>' + (dc[p] || '') + '</td>').join('') + '</tr>';
+    (o.rows || []).forEach((r, k) => {
+      const g = 'r' + (k + 1), rc = cellsOf(r.m), top = Math.max.apply(null, Object.keys(r.m).map(Number));
+      h += '<tr><td></td>' + cols.map(p => {
+        const ul = r.ul && p <= top ? ' ul' : '';
+        return p in rc ? '<td class="' + g + ul + cls(g) + mark(g) + '" data-g="' + g + '"' + (r.role ? ' data-r="' + r.role + '"' : '') + '>' + rc[p] + '</td>' : ul ? '<td class="emp ul' + cls(g) + '" data-g="' + g + '"></td>' : '<td></td>';
+      }).join('') + '</tr>';
+    });
+    return '<div class="ldw"><table class="ld">' + h + '</table></div>';
+  }
+  function reveal(g, root) {
+    $$('[data-g="' + g + '"]', root || $('#gameScreen')).forEach(td => { td.classList.remove('hid', 'gap', 'g1', 'cur'); td.classList.remove('new'); void td.offsetWidth; td.classList.add('new'); });
+  }
+  const markCur = g => $$('#gameScreen [data-g="' + g + '"]').forEach(td => td.classList.add('cur'));
+
+  /* a division (a x² + c1 x + c0) ÷ (x + d) = (a x + b), remainder r */
+  function mkLD(noZeroR) {
+    for (let t = 0; t < 500; t++) {
+      const d = pick([1, 2, 3, 4, -1, -2, -3]), a = pick([1, 1, 2, 2, 3]), b = NZ(-5, 6), r = noZeroR ? NZ(-5, 9) : ri(-5, 9);
+      const c1 = a * d + b, c0 = b * d + r;
+      if (!c1 || !c0 || Math.abs(c1) > 15 || Math.abs(c0) > 20 || c1 === a * d * 2 || (a === 1 && b === d) || b * d === 0) continue;
+      return { d, a, b, r, c1, c0 };
+    }
+    return { d: 2, a: 2, b: 1, r: 4, c1: 5, c0: 6 };
+  }
+  const ldOf = (P, state) => ldTable({
+    cols: [2, 1, 0], div: lin(1, P.d), dd: { 2: P.a, 1: P.c1, 0: P.c0 }, q: { 1: P.a, 0: P.b },
+    rows: [{ m: { 2: P.a, 1: P.a * P.d }, ul: true }, { m: { 1: P.b, 0: P.c0 } }, { m: { 1: P.b, 0: P.b * P.d }, ul: true }, { m: { 0: P.r }, role: 'R' }], state
+  });
+
+  /* ===== Island 1: Divide ===== */
+  const H_FIRST = () => chips([chip('first term ÷ first term', true), chip(XV + '<sup>2</sup> ÷ ' + XV + ' = ' + XV, true)]);
+  const H_MUL = () => chips([chip('times the WHOLE divisor', true), chip('write it under the same powers')]);
+  const H_SUB = () => chips([chip('subtract: change the signs, then add'), chip('bring down the next term')]);
+  function genDiv(kind) {
+    kind = kind || pick(['first', 'second', 'zero', 'stop']);
+    if (kind === 'first' || kind === 'second') {
+      const P = mkLD(), D = lin(1, P.d), aX = tBody(P.a, 1);
+      const qOf = (a, b) => lin(a, b);
+      if (kind === 'first') {
+        const board = say('Long division') + ldOf(P, { dd: 'show', q1: 'gap', r1: 'gap', r2: 'gap' });
+        return mq(board, [
+          stp('First term of the quotient?', aX, [tBody(P.a, 2), num(P.a), tBody(P.a + 1, 1), XV],
+            exl(tBody(P.a, 2) + ' ÷ ' + XV + ' = ' + ok(aX)), H_FIRST(), { target: '.ld', right: () => reveal('q1') }),
+          stp('Multiply. What do we write under?', PH({ 2: P.a, 1: P.a * P.d }), [PH({ 2: P.a, 1: P.d }), PH({ 2: P.a, 1: -P.a * P.d }), PH({ 1: P.a, 0: P.a * P.d }), PH({ 2: P.a, 1: P.c1 }), PH({ 2: P.a, 0: P.a * P.d })],
+            exl(aX + '(' + D + ') = ' + ok(PH({ 2: P.a, 1: P.a * P.d }))), H_MUL(), { target: '.ld', right: () => reveal('r1') }),
+          stp('Subtract. What do we get?', PH({ 1: P.b, 0: P.c0 }), [PH({ 1: P.c1 + P.a * P.d, 0: P.c0 }), PH({ 1: -P.b, 0: P.c0 }), PH({ 1: P.b, 0: -P.c0 }), PH({ 1: P.c1, 0: P.c0 })],
+            exl(sT(P.c1, 1) + ' ' + MINUS + ' ' + pT(P.a * P.d, 1) + ' = ' + ok(sT(P.b, 1))) + exl('bring down ' + sgnN(P.c0).trim()), H_SUB(), { target: '.ld', right: () => reveal('r2') })
+        ], { meta: { kind: 'div', type: 'first', P } });
+      }
+      const board = say('Long division') + ldOf(P, { dd: 'show', q1: 'show', r1: 'show', r2: 'show', q0: 'gap', r3: 'gap', r4: 'gap' });
+      const Qh = qOf(P.a, P.b);
+      const sumOpt = (q, r) => W_('quotient') + ' ' + cQ(q) + ',&nbsp; ' + W_('remainder') + ' ' + cR(r);
+      return mq(board, [
+        stp('Next term of the quotient?', sgnN(P.b).trim(), [sP(P.b) + tBody(P.b, 1), sgnN(-P.b).trim(), sgnN(P.c0).trim(), sgnN(P.b + (P.b > 0 ? 1 : -1)).trim()],
+          exl(sT(P.b, 1) + ' ÷ ' + XV + ' = ' + ok(num(P.b))), chips([chip('first term ÷ ' + XV, true), chip('keep the sign')]), { target: '.ld', right: () => reveal('q0') }),
+        stp('Multiply. What do we write under?', PH({ 1: P.b, 0: P.b * P.d }), [PH({ 1: P.b, 0: P.d }), PH({ 1: P.b, 0: -P.b * P.d }), PH({ 1: P.b, 0: P.c0 }), PH({ 1: P.b, 0: P.b + P.d }), PH({ 2: P.b, 1: P.b * P.d })],
+          exl(num(P.b) + '(' + D + ') = ' + ok(PH({ 1: P.b, 0: P.b * P.d }))), H_MUL(), { target: '.ld', right: () => reveal('r3') }),
+        stp('Subtract. Remainder = ?', num(P.r), wrongN(P.r, [P.c0 + P.b * P.d, -P.r, P.c0, P.b * P.d]).map(num),
+          exl(num(P.c0) + ' ' + MINUS + ' ' + (P.b * P.d < 0 ? '(' + num(P.b * P.d) + ')' : num(P.b * P.d)) + ' = ' + ok(num(P.r))), chips([chip(XV + ' is gone, so stop'), chip('subtract the numbers')]), { target: '.ld', right: () => reveal('r4') }),
+        stp('So the answer is…', sumOpt(Qh, num(P.r)), [sumOpt(D, num(P.r)), sumOpt(num(P.r), Qh), sumOpt(Qh, PH({ 1: P.b, 0: P.c0 })), sumOpt(PH({ 2: P.a, 1: P.a * P.d }), num(P.r))],
+          exl(W_('quotient') + ' = ' + ok(Qh)) + exl(W_('remainder') + ' = ' + ok(num(P.r))), chips([chip('quotient: the top line'), chip('remainder: the last line')]), { target: '.ld' })
+      ], { meta: { kind: 'div', type: 'second', P } });
+    }
+    if (kind === 'zero') {      /* missing terms: put 0x² / 0x in */
+      let m, wrong, d;
+      for (let t = 0; t < 200; t++) {
+        d = pick([1, 2, 3, -1, -2]);
+        const type = pick(['A', 'B', 'C']);
+        if (type === 'A') { const e = pick([-27, -8, -64, 8, 27, -1, 1, -5, 7]); m = { 3: 1, 2: 0, 1: 0, 0: e }; wrong = [PH(m), PH({ 3: 1, 2: 0, 0: e }, true), PH({ 3: 1, 1: 0, 0: e }, true)]; }
+        else if (type === 'B') { const a = pick([1, 2, 3]), b = NZ(-9, 11), e = NZ(-9, 9); m = { 3: a, 2: b, 1: 0, 0: e }; wrong = [PH(m), PH({ 3: a, 2: 0, 1: b, 0: e }, true), PH({ 3: a, 2: b, 0: e }) + ' + 0' + XV]; }
+        else { const a = pick([1, 2, 3]), c = NZ(-9, 9), e = NZ(-9, 9); m = { 3: a, 2: 0, 1: c, 0: e }; wrong = [PH(m), PH({ 3: a, 2: c, 1: 0, 0: e }, true), PH({ 3: a, 1: c, 0: e }) + ' + 0' + xpow(2)]; }
+        if (Math.abs(evalM(m, d)) < 200) break;
+      }
+      const right = PH(m, true), a = m[3];
+      const board = ask('(' + PH(m) + ') ÷ (' + divH(d) + ')') + ldTable({ cols: [3, 2, 1, 0], div: divH(d), dd: m, q: { 2: a }, state: { dd: 'gap', q2: 'gap' } });
+      return mq(board, [
+        stp('First, write the dividend as…', right, wrong,
+          exl(ok(right)) + chips([chip('every power of ' + XV + ' must be there', true)]), chips([chip('every power of ' + XV + ' must be there', true), chip('missing power' + ' <span class="ar">→</span> 0', true)]), { target: '.ld', right: () => reveal('dd') }),
+        stp('First term of the quotient?', tBody(a, 2), [tBody(a, 3), tBody(a, 1), num(a), tBody(-a, 2)],
+          exl(tBody(a, 3) + ' ÷ ' + XV + ' = ' + ok(tBody(a, 2))), H_FIRST(), { target: '.ld', right: () => reveal('q2') })
+      ], { meta: { kind: 'div', type: 'zero', m, d } });
+    }
+    /* stop or continue? */
+    const lab = ['Continue', 'Stop'];
+    if (Math.random() < .55) {
+      const P = mkLD(), go = Math.random() < .5;
+      const board = say('Long division') + ldOf(P, go ? { dd: 'show', q1: 'show', r1: 'show', r2: 'show' } : { dd: 'show', q1: 'show', q0: 'show', r1: 'show', r2: 'show', r3: 'show', r4: 'show' }) + say('What do we do now?');
+      return mq(board, [twoStep('Continue or stop?', lab, go ? 0 : 1,
+        exl(go ? PH({ 1: P.b, 0: P.c0 }) + ' still has ' + XV + ' <span class="ar">→</span> ' + ok('continue') : num(P.r) + ' has no ' + XV + ' <span class="ar">→</span> ' + ok('stop')),
+        chips([chip('can the last line still be ÷ ' + XV + '?', true)]), { target: '.ld', right: () => markCur(go ? 'r2' : 'r4') })], { meta: { kind: 'div', type: 'stop', go } });
+    }
+    const k = pick([1, 2, 3, 4, 5]), dv = PH({ 2: 1, 0: k }), go = Math.random() < .5;
+    const left = go ? PH({ 2: NZ(-3, 3), 1: Math.random() < .5 ? NZ(-5, 5) : 0, 0: NZ(-9, 9) }) : Math.random() < .5 ? PH({ 1: NZ(-6, 6), 0: NZ(-9, 9) }) : num(NZ(-12, 12));
+    const board = '<div class="boxq"><div><span class="lb">Divisor</span>' + dv + '</div><div><span class="lb">Last line</span>' + left + '</div></div>' + say('What do we do now?');
+    return mq(board, [twoStep('Continue or stop?', lab, go ? 0 : 1,
+      exl(go ? left + ' still has ' + XV + '<sup>2</sup> <span class="ar">→</span> ' + ok('continue') : left + ' has no ' + XV + '<sup>2</sup> <span class="ar">→</span> ' + ok('stop')),
+      chips([chip('can the last line still be ÷ ' + XV + '<sup>2</sup>?', true)]), { target: '.boxq' })], { meta: { kind: 'div', type: 'stop2', go } });
+  }
+  function round1() { return [genDiv('first'), genDiv('first'), genDiv('zero'), genDiv('second'), genDiv('first'), genDiv('second'), genDiv('stop'), genDiv('zero')]; }
+
+  /* ===== Island 2: Shape (dividend = divisor × quotient + remainder) ===== */
+  const H_ALG = () => chips([chip(W_('dividend') + ' = ' + cD('divisor') + ' × ' + cQ('quotient') + ' + ' + cR('remainder'), true)]);
+  const rTail = R => (typeof R === 'number' ? sgnN(R) : ' + (' + R + ')');
+  const rWord = R => (typeof R === 'number' ? num(R) : R);
+  const rFlip = R => (typeof R === 'number' ? sgnN(-R) : ' ' + MINUS + ' (' + R + ')');
+  function genShape(kind) {
+    kind = kind || pick(['dividend', 'divisor', 'name']);
+    if (kind === 'dividend') {
+      const t = pick(['lin', 'lin', 'mx', 'quad']);
+      let D, Q, R;
+      if (t === 'lin') { D = divH(NZ(-6, 6)); Q = Math.random() < .6 ? PH({ 2: pick([1, 2, 3]), 1: NZ(-7, 7), 0: NZ(-9, 9) }) : lin(pick([1, 2, 3, 5]), NZ(-9, 9)); R = NZ(-12, 12); }
+      else if (t === 'mx') { D = lin(pick([2, 3]), NZ(-3, 3)); Q = PH({ 2: 1, 1: NZ(-5, 5), 0: NZ(-6, 6) }); R = NZ(-9, 9); }
+      else { D = PH({ 2: 1, 1: pick([0, 0, 1, -2]), 0: NZ(-5, 5) }); Q = lin(pick([1, 2, 3]), NZ(-7, 7)); R = Math.random() < .5 ? lin(pick([1, 2, 3]), NZ(-9, 9)) : NZ(-9, 9); }
+      const pre = FXF + ' = ';
+      const right = pre + '(' + cD(D) + ')(' + cQ(Q) + ')' + cR(rTail(R));
+      const wrong = [pre + '(' + cD(D) + ')(' + cQ(Q) + ')' + cR(rFlip(R)), pre + '(' + cD(D) + ')(' + cR(rWord(R)) + ') + ' + cQ(Q), pre + '(' + cD(D) + ') + (' + cQ(Q) + ')' + cR(rTail(R)), pre + '(' + cQ(Q) + ')' + cR(rTail(R))];
+      const board = say('When ' + FXF + ' is divided by ' + cD(D) + ', the quotient is ' + cQ(Q) + ' and the remainder is ' + cR(rWord(R)) + '.') + ask(FXF + ' = ?');
+      return mq(board, [stp('Which is right?', right, shuffle(wrong),
+        exl(W_('dividend') + ' = ' + cD('divisor') + ' × ' + cQ('quotient') + ' + ' + cR('remainder')) + exl(ok(right)), H_ALG())], { meta: { kind: 'shape', type: 'dividend', D, Q, R } });
+    }
+    if (kind === 'divisor') {
+      let e, f, a, R;
+      do { e = NZ(-6, 6); f = NZ(-6, 6); a = pick([1, 1, 2]); R = NZ(-12, 25); } while (Math.abs(a * e * f + R) > 40 || a * f + e === 0);
+      /* hidden g(x) = x + e;  quotient = a x + f;  P = (x + e)(a x + f) + R */
+      const Pm = { 2: a, 1: a * e + f, 0: e * f + R }, P = PH(Pm), Q = lin(a, f), G = FN('g') + '(' + XV + ')';
+      const right = P + ' = ' + cD(G) + '(' + cQ(Q) + ')' + cR(sgnN(R));
+      const wrong = [cD(G) + ' = (' + P + ')(' + cQ(Q) + ')' + cR(sgnN(R)), P + ' = (' + cQ(Q) + ')' + cR(sgnN(R)) + cD(G), P + ' = ' + cD(G) + '(' + cQ(Q) + ')' + cR(sgnN(-R)), P + ' = ' + cD(G) + '(' + cR(num(R)) + ') + ' + cQ(Q)];
+      const board = say('When ' + P + ' is divided by ' + cD(G) + ', the quotient is ' + cQ(Q) + ' and the remainder is ' + cR(num(R)) + '.') + say('Which is right?');
+      return mq(board, [stp('Which is right?', right, shuffle(wrong),
+        exl(W_('dividend') + ' = ' + cD('divisor') + ' × ' + cQ('quotient') + ' + ' + cR('remainder')) + exl(ok(right)), chips([chip(P + ' is the dividend', true), chip(G + ' is the divisor', true)]))], { meta: { kind: 'shape', type: 'divisor', Pm, e, a, f, R } });
+    }
+    /* name the parts of a finished long division, then write the dividend */
+    const P = mkLD(true), D = lin(1, P.d), Qh = lin(P.a, P.b), F = PH({ 2: P.a, 1: P.c1, 0: P.c0 }), Rh = num(P.r);
+    const role = pick(['quotient', 'remainder', 'divisor']), map = { quotient: [Qh, 'Q'], remainder: [Rh, 'R'], divisor: [D, 'D'] };
+    const parts = [Qh, Rh, D, F].filter(x => x !== map[role][0]);
+    const board = ldOf(P, { dd: 'show', q1: 'show', q0: 'show', r1: 'show', r2: 'show', r3: 'show', r4: 'show' });
+    const right2 = F + ' = (' + cD(D) + ')(' + cQ(Qh) + ')' + cR(sgnN(P.r));
+    return mq(board, [
+      stp('Which is the ' + role + '?', map[role][0], parts,
+        exl(W_(role) + ' = ' + ok(map[role][0])), chips(role === 'quotient' ? [chip('on top of the division', true)] : role === 'remainder' ? [chip('what is left at the end', true)] : [chip('we divide BY it', true)]),
+        { target: '.ld', right: () => $$('#gameScreen [data-r="' + map[role][1] + '"]').forEach(td => td.classList.add('hl')) }),
+      stp('So ' + F + ' = ?', right2, [F + ' = (' + cD(D) + ')(' + cQ(Qh) + ')' + cR(sgnN(-P.r)), F + ' = (' + cD(D) + ') + (' + cQ(Qh) + ')' + cR(sgnN(P.r)), F + ' = (' + cD(D) + ')(' + cR(Rh) + ') + ' + cQ(Qh), F + ' = (' + cQ(Qh) + ')(' + cR(Rh) + ')' + sgnN(P.d)],
+        exl(W_('dividend') + ' = ' + cD('divisor') + ' × ' + cQ('quotient') + ' + ' + cR('remainder')) + exl(ok(right2)), H_ALG(), { target: '.ld' })
+    ], { meta: { kind: 'shape', type: 'name', P, role } });
+  }
+  function round2() { return [genShape('dividend'), genShape('name'), genShape('dividend'), genShape('divisor'), genShape('name'), genShape('dividend'), genShape('divisor'), genShape('divisor')]; }
+
+  /* ===== Island 3: Remainder theorem ===== */
+  const fv = h => fc('f', h);
+  const H_ZERO = () => chips([chip('divisor = 0', true), chip('solve it for ' + XV, true)]);
+  function remWhich(n, d, divHtml) {   /* divisor whose zero is n/d → f(n/d) */
+    const right = fv(vH(n, d));
+    const wrong = d === 1 ? [fv(num(-n)), fv('0'), n && Math.abs(n) !== 1 ? fv(fracH(1, n)) : fv(num(2 * n)), fv(num(n + 2))] : [fv(vH(-n, d)), Math.abs(n) !== 1 ? fv(fracH(d, n)) : fv(num(d * Math.sign(n))), fv(num(n))];
+    if (n === 0) { wrong.length = 0; wrong.push(fv('1'), fv(MINUS + '1'), fv(XV)); }
+    return stp('Remainder = ?', right, wrong,
+      exl(divHtml + ' = 0 <span class="ar">→</span> ' + XV + ' = ' + vH(n, d)) + exl(W_('remainder') + ' = ' + ok(right)), H_ZERO());
+  }
+  /* (2)³ − 2(2)² + (2) + 1 */
+  function subP(m, vh) {
+    let out = '';
+    Object.keys(m).map(Number).sort((a, b) => b - a).forEach(p => {
+      const c = m[p]; if (!c) return;
+      const a = Math.abs(c), body = p === 0 ? num(a) : (a === 1 ? '' : num(a)) + '(' + vh + ')' + (p > 1 ? '<sup>' + p + '</sup>' : '');
+      out += !out ? (c < 0 ? MINUS : '') + body : (c < 0 ? ' ' + MINUS + ' ' : ' + ') + body;
+    });
+    return out || '0';
+  }
+  const valLine = (m, v) => Object.keys(m).map(Number).sort((a, b) => b - a).filter(p => m[p]).map(p => m[p] * Math.pow(v, p)).map((t, i) => (!i ? num(t) : (t < 0 ? ' ' + MINUS + ' ' : ' + ') + num(Math.abs(t)))).join('');
+  function pickCubic(vals) {
+    for (let t = 0; t < 800; t++) {
+      const v = pick(vals), big3 = Math.abs(v) <= 1;
+      const m = { 3: big3 ? pick([1, 2, 3, -1]) : 1, 2: Math.random() < .25 ? 0 : NZ(-4, 4), 1: Math.random() < .2 ? 0 : NZ(-6, 6), 0: NZ(-9, 9) };
+      const val = evalM(m, v);
+      if (Math.abs(val) > 30 || val === evalM(m, -v)) continue;
+      return { m, v, val };
+    }
+    return { m: { 3: 1, 2: -2, 1: 1, 0: 1 }, v: 2, val: 3 };
+  }
+  function genRem(kind) {
+    kind = kind || pick(['pm', 'odd', 'mx', 'calc']);
+    if (kind === 'pm') {
+      const v = NZ(-9, 9), D = divH(v);
+      return mq(say(FXF + ' is divided by ' + D + '.') + ask(W_('remainder') + ' = ?'), [Object.assign(remWhich(v, 1, D), { tip: 'Remainder = ?' })], { meta: { kind: 'rem', type: 'pm', v } });
+    }
+    if (kind === 'odd') {
+      const t = pick(['x', 'kx', 'ax']);
+      let D, n;
+      if (t === 'x') { D = XV; n = 0; }
+      else if (t === 'kx') { const k = pick([2, 3, 4, 5]); D = num(k) + XV; n = 0; }
+      else { n = pick([1, 2, 3, 4, 5]); D = num(n) + ' ' + MINUS + ' ' + XV; }
+      return mq(say(FXF + ' is divided by ' + D + '.') + ask(W_('remainder') + ' = ?'), [remWhich(n, 1, D)], { meta: { kind: 'rem', type: 'odd', D: t, n } });
+    }
+    if (kind === 'mx') {
+      let m, n;
+      do { m = pick([2, 3, 4, 5]); n = NZ(-5, 5); } while (gcd(m, n) !== 1);
+      const D = lin(m, -n);
+      return mq(say(FXF + ' is divided by ' + D + '.') + ask(W_('remainder') + ' = ?'), [remWhich(n, m, D)], { meta: { kind: 'rem', type: 'mx', m, n } });
+    }
+    const { m, v, val } = pickCubic([1, -1, 2, -2]), D = divH(v);
+    const working = exl(fv(num(v)) + ' = ' + subP(m, num(v))) + exl('= ' + valLine(m, v)) + exl('= ' + ok(num(val)));
+    return mq(big(FXF + ' = ' + PH(m)) + say('Find the remainder when ' + FXF + ' is divided by ' + D + '.') + work, [
+      Object.assign(remWhich(v, 1, D), { tip: 'Which value?' }, onWork(W_('remainder') + ' = ' + fv(num(v)))),
+      stp('Remainder = ?', num(val), wrongN(val, [evalM(m, -v), -val, val + 2, val - 2]).map(num), working,
+        chips([chip('put ' + XV + ' = ' + num(v) + ' in ( )', true), chip('( )<sup>3</sup>, ( )<sup>2</sup> first')]), onWork(fv(num(v)) + ' = ' + valLine(m, v) + ' = ' + num(val)))
+    ], { meta: { kind: 'rem', type: 'calc', m, v, val } });
+  }
+  function round3() { return [genRem('pm'), genRem('pm'), genRem('odd'), genRem('mx'), genRem('mx'), genRem('calc'), genRem('calc'), genRem('calc')]; }
+
+  /* ===== Island 4: Find k (and the k questions of Factor?) =====
+     terms: [[coef, power]]; coef can be { L: 'k', s: ±1 } (the unknown) */
+  const isU = c => typeof c === 'object';
+  function polyU(terms) {
+    let out = '';
+    terms.forEach(([c, p]) => {
+      if (!isU(c) && !c) return;
+      const s = isU(c) ? c.s : Math.sign(c), body = isU(c) ? V(c.L) + xpow(p) : tBody(c, p);
+      out += !out ? (s < 0 ? MINUS : '') + body : (s < 0 ? ' ' + MINUS + ' ' : ' + ') + body;
+    });
+    return out;
+  }
+  function subU(terms, vh, o) {
+    o = o || {}; let out = '';
+    terms.forEach(([c, p]) => {
+      if (!isU(c) && !c) return;
+      const s = isU(c) ? c.s : Math.sign(c), a = isU(c) ? 1 : Math.abs(c);
+      let body;
+      if (p === 0 || (o.bare && isU(c))) body = isU(c) ? V(c.L) : num(a);
+      else if (o.sq2 && p > 1 && !isU(c)) body = num(a * p) + '(' + vh + ')';
+      else body = (isU(c) ? V(c.L) : a === 1 ? '' : num(a)) + '(' + vh + ')' + (p > 1 ? '<sup>' + p + '</sup>' : '');
+      out += !out ? (s < 0 ? MINUS : '') + body : (s < 0 ? ' ' + MINUS + ' ' : ' + ') + body;
+    });
+    return out;
+  }
+  function kProblem(kind) {
+    const L = pick(['k', 'k', 'p', 'a']);
+    for (let t = 0; t < 1500; t++) {
+      let terms, v, K = NZ(-8, 9);
+      if (kind === 'c') { v = pick([1, 2, 3, -1, -2]); terms = [[1, 2], [NZ(-5, 5), 1], [{ L, s: pick([1, -1]) }, 0]]; }
+      else if (kind === 'p') { v = pick([1, 2, 3, -1, -2, -3]); terms = [[1, 2], [{ L, s: 1 }, 1], [NZ(-9, 9), 0]]; }
+      else if (kind === 'lead') { v = pick([1, -1, 2, -2]); terms = [[{ L, s: 1 }, 2], [NZ(-6, 6), 1], [NZ(-9, 9), 0]]; }
+      else { v = pick([1, -1, 2, 2]); terms = [[1, 3], [{ L, s: 1 }, 2], [NZ(-7, 7), 1], [NZ(-9, 9), 0]]; }
+      let known = 0, mU = 0;
+      terms.forEach(([c, p]) => { if (isU(c)) mU = c.s * Math.pow(v, p); else known += c * Math.pow(v, p); });
+      const r = kind === 'fac' ? 0 : known + mU * K;
+      if (kind === 'fac') {   /* x³ + b x² + K x + c, divisible by x − v: choose K, then c */
+        v = pick([1, 2, -1, -2]); const b = NZ(-5, 5); K = NZ(-8, 8);
+        const c = -(Math.pow(v, 3) + b * v * v + K * v);
+        if (!c || Math.abs(c) > 40) continue;
+        terms = [[1, 3], [b, 2], [{ L, s: 1 }, 1], [c, 0]];
+        known = Math.pow(v, 3) + b * v * v + c; mU = v;
+        return { terms, v, K, r: 0, known, mU, L };
+      }
+      if (!mU || !r || Math.abs(r) > 30 || Math.abs(known) > 30 || r === known) continue;
+      return { terms, v, K, r, known, mU, L };
+    }
+    return { terms: [[1, 2], [2, 1], [{ L: 'k', s: -1 }, 0]], v: 2, K: 7, r: 1, known: 8, mU: -1, L: 'k' };
+  }
+  function kSteps(Pr, factor) {
+    const { terms, v, K, r, known, mU, L } = Pr, U = V(L), vh = num(v), pre = '';
+    const eqR = fv(vh) + ' = ' + num(r);
+    const eqWrong = [fv(num(-v)) + ' = ' + num(r), r ? fv(vh) + ' = 0' : fv(vh) + ' = ' + vh, fv('0') + ' = ' + (r ? num(r) : vh), r ? fv(num(r)) + ' = ' + vh : fv(num(-v)) + ' = ' + vh];
+    const line = (lhs, rhs) => pre + lhs + ' = ' + num(rhs);
+    const subR = line(subU(terms, vh), r);
+    const subW = [line(subU(terms, num(-v)), r), r ? line(subU(terms, vh), 0) : line(subU(terms, vh), v), terms.some(([c, p]) => p > 1 && !isU(c) && c) && Math.abs(v) !== 2 ? line(subU(terms, vh, { sq2: 1 }), r) : line(subU(terms, num(-v)), -r), line(subU(terms, vh), -r), line(subU(terms, vh, { bare: 1 }), r)];
+    const tidy = coefL(mU, U) + (known ? sgnN(known) : '') + ' = ' + num(r);
+    const ansW = wrongN(K, [-K, Number.isInteger((r + known) / mU) ? (r + known) / mU : K + 3, r - known, K + 1]);
+    const divWords = factor ? pick([divH(v) + ' is a factor of ' + FXF + '.', FXF + ' is divisible by ' + divH(v) + '.']) : 'When ' + FXF + ' is divided by ' + divH(v) + ', the remainder is ' + num(r) + '.';
+    const board = big(FXF + ' = ' + polyU(terms)) + say(divWords) + ask('Find ' + U + '.') + work;
+    return mq(board, [
+      stp('Which equation?', eqR, eqWrong, exl(divH(v) + ' = 0 <span class="ar">→</span> ' + XV + ' = ' + vh) + exl(ok(eqR)),
+        factor ? chips([chip('factor <span class="ar">→</span> remainder is 0', true), chip('divisor = 0, solve for ' + XV)]) : H_ZERO(), onWork(eqR)),
+      stp('Put in ' + XV + ' = ' + vh, subR, subW, exl(ok(subR)), chips([chip('every ' + XV + ' becomes (' + vh + ')', true), chip('the right side: ' + num(r))]), onWork(subR)),
+      stp('So ' + U + ' = ?', U + ' = ' + num(K), ansW.map(x => U + ' = ' + num(x)),
+        exl(subR) + exl(tidy) + exl(U + ' = ' + ok(num(K))), chips([chip('work out the numbers first'), chip('move them to the other side, then ÷', true)]), onWork(tidy + ' <span class="ar">→</span> ' + U + ' = ' + num(K)))
+    ], { meta: { kind: factor ? 'fac' : 'k', type: factor ? 'k' : 'find', v, K, r } });
+  }
+  function genK(kind) { kind = kind || pick(['c', 'p', 'lead', 'cub']); return kSteps(kProblem(kind), false); }
+  function round4() { return [genK('c'), genK('c'), genK('p'), genK('p'), genK('lead'), genK('cub'), genK('c'), genK('p')]; }
+
+  /* ===== Island 5: Factor? ===== */
+  function genFac(kind) {
+    kind = kind || pick(['zero', 'test', 'k']);
+    if (kind === 'k') return kSteps(kProblem('fac'), true);
+    if (kind === 'test') {
+      for (let t = 0; t < 2000; t++) {
+        const tr = pick([1, 2, -1, -2, 3]), p = NZ(-4, 4), q = NZ(-5, 5);
+        const m = { 3: 1, 2: p - tr, 1: q - p * tr, 0: -q * tr };
+        if (Object.keys(m).some(k => Math.abs(m[k]) > 15) || !m[0]) continue;
+        const yes = Math.random() < .5, a = yes ? tr : pick([1, 2, -1, -2].filter(x => x !== tr));
+        const val = evalM(m, a);
+        if (Math.abs(val) > 40 || (!yes && !val) || Math.abs(a) === 3 && !yes) continue;
+        const D = divH(a), vh = num(a);
+        const working = exl(fv(vh) + ' = ' + subP(m, vh)) + exl('= ' + valLine(m, a)) + exl('= ' + ok(num(val)));
+        const wv = wrongN(val, val ? [0, evalM(m, -a), -val] : [evalM(m, -a), 2, -2, 4].filter(x => x));
+        return mq(big(FXF + ' = ' + PH(m)) + say('Is ' + D + ' a factor of ' + FXF + '?') + work, [
+          Object.assign(remWhich(a, 1, D), { tip: 'Which value do we find?' }, onWork('find ' + fv(vh))),
+          stp(fv(vh) + ' = ?', num(val), wv.map(num), working, chips([chip('put ' + XV + ' = ' + vh + ' in ( )', true), chip('( )<sup>3</sup>, ( )<sup>2</sup> first')]), onWork(fv(vh) + ' = ' + valLine(m, a) + ' = ' + num(val))),
+          twoStep('Is ' + D + ' a factor?', ['Yes', 'No'], val ? 1 : 0,
+            exl(fv(vh) + ' = ' + num(val) + (val ? ' ≠ 0' : '') + ' <span class="ar">→</span> ' + ok(val ? 'not a factor' : 'a factor')),
+            chips([chip(fv(V('a')) + ' = 0 <span class="ar">→</span> ' + XV + ' ' + MINUS + ' ' + V('a') + ' is a factor', true)]), onWork(D + (val ? ' is <u>not</u> a factor' : ' is a factor')))
+        ], { meta: { kind: 'fac', type: 'test', m, a, val } });
+      }
+    }
+    /* one-step facts */
+    const t = pick(['fa', 'which', 'frac', 'plus']);
+    if (t === 'fa') {
+      const a = NZ(-6, 6);
+      return mq(say(FXF + ' is divisible by ' + divH(a) + '.') + ask(fv(num(a)) + ' = ?'), [
+        stp(fv(num(a)) + ' = ?', '0', [num(a), num(-a), W_('cannot tell')], exl(W_('divisible') + ' <span class="ar">→</span> ' + W_('remainder') + ' = 0') + exl(fv(num(a)) + ' = ' + ok('0')),
+          chips([chip('divisible = no remainder'), chip('remainder = ' + fv(V('a')), true)]))
+      ], { meta: { kind: 'fac', type: 'fa', a } });
+    }
+    if (t === 'which' || t === 'plus') {
+      const a = NZ(-6, 6);
+      if (t === 'which') return mq(ask(fv(num(a)) + ' = 0') + say('Which must be a factor of ' + FXF + '?'), [
+        stp('Which is a factor?', divH(a), [divH(-a), XV, lin(Math.abs(a) === 1 ? 2 : Math.abs(a), a < 0 ? 1 : -1)],
+          exl(fv(num(a)) + ' = 0 <span class="ar">→</span> ' + ok(divH(a)) + ' is a factor'), chips([chip(fv(V('a')) + ' = 0 <span class="ar">→</span> ' + XV + ' ' + MINUS + ' ' + V('a'), true), chip('check: put ' + XV + ' = ' + num(a) + ' into the factor')]))
+      ], { meta: { kind: 'fac', type: 'which', a } });
+      return mq(say(divH(a) + ' is a factor of ' + FXF + '.') + say('Which is true?'), [
+        stp('Which is true?', fv(num(a)) + ' = 0', [fv(num(-a)) + ' = 0', fv('0') + ' = ' + num(a), fv(num(a)) + ' = ' + num(a)],
+          exl(divH(a) + ' = 0 <span class="ar">→</span> ' + XV + ' = ' + num(a)) + exl(ok(fv(num(a)) + ' = 0')), chips([chip('factor <span class="ar">→</span> remainder is 0', true), chip('divisor = 0, solve for ' + XV)]))
+      ], { meta: { kind: 'fac', type: 'plus', a } });
+    }
+    let m, n;
+    do { m = pick([2, 3, 4, 5]); n = NZ(-4, 4); } while (gcd(m, n) !== 1 || Math.abs(n) === m);
+    return mq(ask(fv(fracH(n, m)) + ' = 0') + say('Which must be a factor of ' + FXF + '?'), [
+      stp('Which is a factor?', lin(m, -n), [lin(m, n), lin(n, -m), divH(n)],
+        exl(fv(fracH(n, m)) + ' = 0 <span class="ar">→</span> ' + ok(lin(m, -n)) + ' is a factor'), chips([chip('check: which one = 0 when ' + XV + ' = ' + fracH(n, m) + '?', true)]))
+    ], { meta: { kind: 'fac', type: 'frac', m, n } });
+  }
+  function round5() { return [genFac('zero'), genFac('zero'), genFac('test'), genFac('test'), genFac('k'), genFac('test'), genFac('k'), genFac('zero')]; }
+
+  /* ===== Boss: everything ===== */
+  function round6() {
+    return shuffle([genDiv(pick(['first', 'second'])), genDiv('zero'), genShape(pick(['dividend', 'divisor'])), genShape('name'), genRem('mx'), genRem('calc'), genK(), genFac('test'), genFac(pick(['k', 'zero']))]);
+  }
+
+<!--@learn-->
+  function steps(c, list, gap) { list.forEach((h, k) => later(900 + k * (gap || 1000), () => { const w = $('#lw'); if (!w) return; $$('.wl', w).forEach(l => l.classList.add('old')); w.insertAdjacentHTML('beforeend', '<div class="wl new' + (k === list.length - 1 ? ' ok' : '') + '">' + h + '</div>'); SFX.right(); })); }
+  const DEMO = { d: 2, a: 2, b: 1, r: 4, c1: 5, c0: 6 };
+  const LEARN = [
+    [ /* Divide */
+      c => {
+        c.innerHTML = raftBox(ldOf(DEMO, { dd: 'show' }), 360) + '<p class="lcap">Divide <span class="ar">→</span> multiply <span class="ar">→</span> subtract</p><p class="lsub">then do it again</p>';
+        ['q1', 'r1', 'r2', 'q0', 'r3', 'r4'].forEach((g, k) => later(900 + k * 1100, () => { reveal(g, c); SFX.right(); }));
+      },
+      c => {
+        c.innerHTML = '<div class="signs">' + rowCard('2' + XV + '<sup>2</sup> ÷ ' + XV, '= 2' + XV + ': first term ÷ first term', '', true) +
+          rowCard('2' + XV + '(' + XV + ' + 2)', '= 2' + XV + '<sup>2</sup> + 4' + XV + ': times the <u>whole</u> divisor', '', true) +
+          rowCard('5' + XV + ' ' + MINUS + ' 4' + XV, '= ' + XV + ': subtract, bring down + 6', '', true) + '</div>';
+        rowsIn(c, 600);
+      },
+      c => {
+        c.innerHTML = '<div class="signs">' + rowCard(XV + '<sup>3</sup> ' + MINUS + ' 27', 'write ' + XV + '<sup>3</sup> + 0' + XV + '<sup>2</sup> + 0' + XV + ' ' + MINUS + ' 27', '', true) +
+          rowCard('Stop', 'when the last line has no ' + XV + ' to ÷ ' + XV, '', true) + '</div><p class="lcap">Every power of ' + XV + ' must be there</p>';
+        rowsIn(c, 600);
+      }
+    ],
+    [ /* Shape */
+      c => {
+        c.innerHTML = '<div class="signs">' + rowCard('28 ÷ 9', '28 = ' + cD('9') + ' × ' + cQ('3') + ' + ' + cR('1'), '', true) +
+          rowCard(W_('dividend'), '= ' + cD('divisor') + ' × ' + cQ('quotient') + ' + ' + cR('remainder'), '', true) + '</div>';
+        rowsIn(c, 700);
+      },
+      c => {
+        c.innerHTML = raftBox(say('When ' + FXF + ' is divided by ' + cD(XV + ' + 5') + ', the quotient is ' + cQ(XV + '<sup>2</sup> + 3') + ' and the remainder is ' + cR('2') + '.') + '<div class="work" id="lw"></div>', 380) +
+          '<p class="lcap">Put each part in its place</p>';
+        steps(c, [FXF + ' = (' + cD(XV + ' + 5') + ')(' + cQ(XV + '<sup>2</sup> + 3') + ') + ' + cR('2')], 1300);
+      }
+    ],
+    [ /* Remainder */
+      c => {
+        c.innerHTML = '<div class="signs">' + rowCard('÷ (' + XV + ' ' + MINUS + ' 3)', W_('remainder') + ' = ' + fv('3'), '', true) +
+          rowCard('÷ (' + XV + ' + 4)', W_('remainder') + ' = ' + fv(MINUS + '4'), '', true) +
+          rowCard('÷ (2' + XV + ' ' + MINUS + ' 1)', W_('remainder') + ' = ' + fv(frac(1, 2)), '', true) + '</div><p class="lcap">Make the divisor <b>= 0</b></p>';
+        rowsIn(c, 600);
+      },
+      c => {
+        const m = { 3: 1, 2: -2, 1: 1, 0: 1 };
+        c.innerHTML = raftBox(big(FXF + ' = ' + PH(m)) + say('÷ (' + XV + ' ' + MINUS + ' 2)') + '<div class="work" id="lw"></div>', 440) + '<p class="lcap">No long division needed!</p>';
+        steps(c, [fv('2') + ' = ' + subP(m, '2'), '= ' + valLine(m, 2), W_('remainder') + ' = 3'], 1200);
+      }
+    ],
+    [ /* Find k */
+      c => {
+        c.innerHTML = raftBox(big(FXF + ' = ' + XV + '<sup>2</sup> + 2' + XV + ' ' + MINUS + ' ' + V('k')) + say('÷ (' + XV + ' ' + MINUS + ' 2): remainder 1') + '<div class="work" id="lw"></div>', 440) +
+          '<p class="lcap">remainder = <b>' + fv('2') + '</b></p>';
+        steps(c, [fv('2') + ' = 1', '(2)<sup>2</sup> + 2(2) ' + MINUS + ' ' + V('k') + ' = 1', '8 ' + MINUS + ' ' + V('k') + ' = 1', V('k') + ' = 7'], 1200);
+      }
+    ],
+    [ /* Factor? */
+      c => {
+        c.innerHTML = '<div class="signs">' + rowCard(fv('2') + ' = 0', XV + ' ' + MINUS + ' 2 is a factor', '', true) +
+          rowCard(fv('2') + ' ≠ 0', XV + ' ' + MINUS + ' 2 is <u>not</u> a factor', '', true) +
+          rowCard(W_('divisible'), '= a factor = remainder 0', '', true) + '</div>';
+        rowsIn(c, 600);
+      },
+      c => {
+        const m = { 3: 1, 2: -6, 1: 11, 0: -6 };
+        c.innerHTML = raftBox(big(FXF + ' = ' + PH(m)) + say('Is ' + XV + ' ' + MINUS + ' 2 a factor?') + '<div class="work" id="lw"></div>', 440) + '<p class="lcap">Find <b>' + fv('2') + '</b></p>';
+        steps(c, [fv('2') + ' = ' + subP(m, '2'), '= ' + valLine(m, 2), '= 0 <span class="ar">→</span> Yes!'], 1200);
+      }
+    ],
+    [ /* Boss */
+      c => {
+        c.innerHTML = '<div class="bossdemo">' + stormSVG() + '</div><p class="lcap">The <b>Temple Guardian</b> is here!</p>' +
+          '<div class="bosslist"><span>Divide</span><span>Shape</span><span>' + fv('a') + '</span><span>Find ' + V('k') + '</span><span>Factor?</span></div>' +
+          '<p class="lsub">Every right answer = <b>one ZAP</b> ⚡</p>';
+      }
+    ]
+  ];
+<!--@tags-->
+  genDiv = tagSkill(genDiv, 'div');
+  genShape = tagSkill(genShape, 'shape');
+  genRem = tagSkill(genRem, 'rem');
+  genK = tagSkill(genK, 'k');
+  genFac = tagSkill(genFac, 'fac');
+<!--@rounds-->
+  const ROUNDS = [round1, round2, round3, round4, round5, round6];
+<!--@debug-->
+  window.__G = { S, G, P, makeRound, LEVELS, choose, sync, qGet, curIsland, startLevel, renderMap, genDiv, genShape, genRem, genK, genFac };

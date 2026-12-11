@@ -87,6 +87,14 @@ const SEAS = {                              // 每片海（課題）；以後加
     title: '4A Ch5 · Quadratic Functions',
     islands: ['Read Graph', 'a, c & Graph', 'Symmetry', 'Vertex Form', 'Find h', 'Find k', 'Boss']    // 島名要同 s4ch5.html 入面 LEVELS 一樣
   },
+  'S4-CH6': {
+    file: 's4ch6',
+    level: 'S4',
+    icon: '÷', color: '#29A329',
+    name: 'Sea of Factors',
+    title: '4A Ch6 · More about Polynomials',
+    islands: ['Divide', 'Shape', 'Remainder', 'Find k', 'Factor?', 'Boss']    // 島名要同 s4ch6.html 入面 LEVELS 一樣
+  },
   'S5-CH2': {
     file: 's5ch2',
     level: 'S5',
