@@ -233,7 +233,7 @@ sub{font-size:.62em}
   const H_MUL = () => chips([chip('times the WHOLE divisor', true), chip('write it under the same powers')]);
   const H_SUB = () => chips([chip('subtract: change the signs, then add'), chip('bring down the next term')]);
   function genDiv(kind) {
-    kind = kind || pick(['first', 'second', 'zero', 'stop']);
+    kind = kind || pick(['first', 'second', 'zero']);
     if (kind === 'first' || kind === 'second') {
       const P = mkLD(), D = lin(1, P.d), aX = tBody(P.a, 1);
       const qOf = (a, b) => lin(a, b);
@@ -281,23 +281,9 @@ sub{font-size:.62em}
           exl(tBody(a, 3) + ' ÷ ' + XV + ' = ' + ok(tBody(a, 2))), H_FIRST(), { target: '.ld', right: () => reveal('q2') })
       ], { meta: { kind: 'div', type: 'zero', m, d } });
     }
-    /* stop or continue? */
-    const lab = ['Continue', 'Stop'];
-    if (Math.random() < .55) {
-      const P = mkLD(), go = Math.random() < .5;
-      const board = say('Long division') + ldOf(P, go ? { dd: 'show', q1: 'show', r1: 'show', r2: 'show' } : { dd: 'show', q1: 'show', q0: 'show', r1: 'show', r2: 'show', r3: 'show', r4: 'show' }) + say('What do we do now?');
-      return mq(board, [twoStep('Continue or stop?', lab, go ? 0 : 1,
-        exl(go ? PH({ 1: P.b, 0: P.c0 }) + ' still has ' + XV + ' <span class="ar">→</span> ' + ok('continue') : num(P.r) + ' has no ' + XV + ' <span class="ar">→</span> ' + ok('stop')),
-        chips([chip('can the last line still be ÷ ' + XV + '?', true)]), { target: '.ld', right: () => markCur(go ? 'r2' : 'r4') })], { meta: { kind: 'div', type: 'stop', go } });
-    }
-    const k = pick([1, 2, 3, 4, 5]), dv = PH({ 2: 1, 0: k }), go = Math.random() < .5;
-    const left = go ? PH({ 2: NZ(-3, 3), 1: Math.random() < .5 ? NZ(-5, 5) : 0, 0: NZ(-9, 9) }) : Math.random() < .5 ? PH({ 1: NZ(-6, 6), 0: NZ(-9, 9) }) : num(NZ(-12, 12));
-    const board = '<div class="boxq"><div><span class="lb">Divisor</span>' + dv + '</div><div><span class="lb">Last line</span>' + left + '</div></div>' + say('What do we do now?');
-    return mq(board, [twoStep('Continue or stop?', lab, go ? 0 : 1,
-      exl(go ? left + ' still has ' + XV + '<sup>2</sup> <span class="ar">→</span> ' + ok('continue') : left + ' has no ' + XV + '<sup>2</sup> <span class="ar">→</span> ' + ok('stop')),
-      chips([chip('can the last line still be ÷ ' + XV + '<sup>2</sup>?', true)]), { target: '.boxq' })], { meta: { kind: 'div', type: 'stop2', go } });
+    return genDiv('first');
   }
-  function round1() { return [genDiv('first'), genDiv('first'), genDiv('zero'), genDiv('second'), genDiv('first'), genDiv('second'), genDiv('stop'), genDiv('zero')]; }
+  function round1() { return [genDiv('first'), genDiv('first'), genDiv('zero'), genDiv('second'), genDiv('first'), genDiv('second'), genDiv('first'), genDiv('zero')]; }
 
   /* ===== Island 2: Shape (dividend = divisor × quotient + remainder) ===== */
   const H_ALG = () => chips([chip(W_('dividend') + ' = ' + cD('divisor') + ' × ' + cQ('quotient') + ' + ' + cR('remainder'), true)]);
@@ -553,7 +539,7 @@ sub{font-size:.62em}
       },
       c => {
         c.innerHTML = '<div class="signs">' + rowCard(XV + '<sup>3</sup> ' + MINUS + ' 27', 'write ' + XV + '<sup>3</sup> + 0' + XV + '<sup>2</sup> + 0' + XV + ' ' + MINUS + ' 27', '', true) +
-          rowCard('Stop', 'when the last line has no ' + XV + ' to ÷ ' + XV, '', true) + '</div><p class="lcap">Every power of ' + XV + ' must be there</p>';
+'</div><p class="lcap">Every power of ' + XV + ' must be there</p>';
         rowsIn(c, 600);
       }
     ],
