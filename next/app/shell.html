@@ -3561,7 +3561,7 @@ window.MXS = (() => {
   const W_PK = t => '<tspan fill="#D2456A">' + t + '</tspan>';      // pink part inside a W_T / W_F text
   /* four bars with numbers under them (ascending / descending order) */
   const W_BARS = (h, n) => WI('<path d="M8 74H112" stroke="#0A1726" stroke-width="2.5"/>' + h.map((v, i) => '<rect x="' + (16 + i * 24) + '" y="' + (74 - v) + '" width="18" height="' + v + '" rx="2" fill="#7FB6E8" stroke="#0A1726" stroke-width="2"/>' + W_T(25 + i * 24, 88, n[i], 12)).join('') +
-    '<path d="M' + (h[0] < h[3] ? '20 12L96 12' : '100 12L24 12') + '" stroke="#E0567A" stroke-width="3"/><path d="' + (h[0] < h[3] ? 'M104 12l-9-5v10z' : 'M16 12l9-5v10z') + '" fill="#E0567A"/>');
+    '<path d="M20 12L96 12" stroke="#E0567A" stroke-width="3"/><path d="M104 12l-9-5v10z" fill="#E0567A"/>');
   /* number line 10.5 … 20.5 with 15.5 in the middle: e = colour of the ends, m = colour of the middle */
   const W_NL = (e, m) => WI(W_L(14, 50, 106, 50, '#0A1726', 3) + '<path d="M14 40V60M106 40V60" stroke="' + e + '" stroke-width="4"/>' + W_D(60, 50, m === '#0A1726' ? '#fff' : m) +
     W_T(14, 76, '10.5', 13, e === '#0A1726' ? '#0A1726' : '#B23A52') + W_T(106, 76, '20.5', 13, e === '#0A1726' ? '#0A1726' : '#B23A52') + (m === '#0A1726' ? '' : W_T(60, 32, '15.5', 13, '#B23A52')));
