@@ -1465,10 +1465,11 @@ html.mx-phone .mxu .hello .bubble small{margin-top:4px;padding-top:4px}
 .mxu .wr-tile.new{background:#F4F7FA;border-color:#4A6A88;box-shadow:0 5px 0 #4A6A88}
 .mxu .wr-tile.fix{background:#FFE2DA;border-color:#C25A48;box-shadow:0 5px 0 #C25A48}
 .mxu .wr-tile.got{background:linear-gradient(180deg,#FFE79A,#F5C54A);border-color:#8A6420;box-shadow:0 5px 0 #8A6420}
-.mxu .wr-tc{position:absolute;top:-12px;right:-10px;width:54px;height:58px;z-index:2;pointer-events:none}
-.mxu .wr-tc .wsc{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 2px 0 rgba(10,23,38,.45))}
+.mxu .wr-tile .wr-ts{display:flex;align-items:center;justify-content:center;gap:4px;height:34px}
+.mxu .wr-tc{width:34px;height:36px;flex:none;pointer-events:none}
+.mxu .wr-tc .wsc{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 2px 0 rgba(10,23,38,.35))}
 .mxu .wr-tile .wr-pill{font-size:14px}
-html.mx-phone .mxu .wr-tc{width:44px;height:48px;top:-10px;right:-8px}
+html.mx-phone .mxu .wr-tc{width:30px;height:32px}
 html.mx-phone .wr-sea{min-height:52px;padding:0 16px;font-size:19px}
 .wr-pill{display:inline-flex;align-items:center;justify-content:center;gap:5px;height:26px;padding:0 10px;border-radius:13px;border:2px solid var(--ink);font:900 13px Nunito,sans-serif;white-space:nowrap}
 .wr-pill.new{background:#DCEEF6;color:#1D5D78}
@@ -3563,7 +3564,7 @@ window.MXS = (() => {
     '<path d="M' + (h[0] < h[3] ? '20 12L96 12' : '100 12L24 12') + '" stroke="#E0567A" stroke-width="3"/><path d="' + (h[0] < h[3] ? 'M104 12l-9-5v10z' : 'M16 12l9-5v10z') + '" fill="#E0567A"/>');
   /* number line 10.5 … 20.5 with 15.5 in the middle: e = colour of the ends, m = colour of the middle */
   const W_NL = (e, m) => WI(W_L(14, 50, 106, 50, '#0A1726', 3) + '<path d="M14 40V60M106 40V60" stroke="' + e + '" stroke-width="4"/>' + W_D(60, 50, m === '#0A1726' ? '#fff' : m) +
-    W_T(14, 76, '10.5', 13, e === '#0A1726' ? '#0A1726' : '#B23A52') + W_T(106, 76, '20.5', 13, e === '#0A1726' ? '#0A1726' : '#B23A52') + W_T(60, 32, m === '#0A1726' ? '11 – 20' : '15.5', 13, m === '#0A1726' ? '#0A1726' : '#B23A52'));
+    W_T(14, 76, '10.5', 13, e === '#0A1726' ? '#0A1726' : '#B23A52') + W_T(106, 76, '20.5', 13, e === '#0A1726' ? '#0A1726' : '#B23A52') + (m === '#0A1726' ? '' : W_T(60, 32, '15.5', 13, '#B23A52')));
   /* two lines in a white box */
   const W_BOX2 = (a, b, sa, sb) => WI('<rect x="4" y="12" width="112" height="66" rx="10" fill="#fff" stroke="#0A1726" stroke-width="2.5"/>' + W_T(60, 40, a, sa || 14) + W_T(60, 64, b, sb || 14, '#B23A52'));
   /* a row of numbers; the ones in pk are pink (and boxed); arrow = a pink arrow under the first pink one */
@@ -3575,6 +3576,25 @@ window.MXS = (() => {
     [0, 1, 2].map(i => { const x = 35 + i * 25, on = k < 0 || k === i, c = on ? '#E0567A' : '#0A1726';
       return '<path d="M' + x + ' 30V62" stroke="' + c + '" stroke-width="' + (on ? 3.5 : 2) + '"/>' + W_T(x, 24, 'Q' + '₁₂₃'[i], 13, on ? '#B23A52' : '#0A1726'); }).join('') +
     [0, 1, 2, 3].map(i => W_T(22.5 + i * 25, 76, '25%', 10, '#4A5A70')).join(''));
+  /* a fraction: top / bottom (= answer): mean, weighted mean */
+  const W_FRAC = (top, bot, ans, ts) => WI('<rect x="4" y="10" width="112" height="72" rx="10" fill="#fff" stroke="#0A1726" stroke-width="2.5"/>' +
+    W_T(60, 30, top, ts || 12) + '<path d="M14 36H106" stroke="#0A1726" stroke-width="2"/>' + W_T(60, 52, bot, ts || 12) + W_T(60, 73, ans, 13, '#B23A52'));
+  /* real ⊃ rational ⊃ integer as boxes inside boxes; k = the box meant (0 real, 1 rational, 2 integer): shaded, thick border */
+  const W_ROOTS = k => { const B = [[4, 8, 112, 76], [30, 20, 82, 58], [58, 32, 50, 36]];
+    return WI(B.map((b, i) => '<rect x="' + b[0] + '" y="' + b[1] + '" width="' + b[2] + '" height="' + b[3] + '" rx="8" fill="' + (i === k ? '#FBD9E2' : '#fff') + '" stroke="' + (i === k ? '#D2456A' : '#0A1726') + '" stroke-width="' + (i === k ? 4 : 2) + '"' + (i === k ? '' : ' stroke-dasharray="' + (i > k ? '0' : '0') + '"') + '/>').join('') +
+      W_T(17, 50, '√2', 13) + W_T(43, 54, '2', 11) + '<path d="M38 57H48" stroke="#0A1726" stroke-width="1.6"/>' + W_T(43, 68, '3', 11) + W_T(83, 55, '−5', 15)); };
+  /* a bar in 4 equal parts; k: -1 = all three cuts (quartile), 0 = lowest quarter (lower quartile), 2 = highest quarter (upper quartile) */
+  const W_QB2 = k => { const sh = k === 0 ? 10 : k === 2 ? 85 : -1;
+    return WI('<rect x="10" y="30" width="100" height="22" rx="4" fill="#fff" stroke="#0A1726" stroke-width="2.5"/>' +
+      (sh >= 0 ? '<rect x="' + sh + '" y="30" width="25" height="22" fill="#FBD9E2" stroke="#0A1726" stroke-width="2.5"/>' : '') +
+      [0, 1, 2].map(i => { const x = 35 + i * 25, on = k < 0 || k === i; return '<path d="M' + x + ' 24V58" stroke="' + (on ? '#D2456A' : '#0A1726') + '" stroke-width="' + (on ? 4 : 2) + '"/>'; }).join('') +
+      (k < 0 ? [0, 1, 2].map(i => W_T(35 + i * 25, 18, 'Q' + '₁₂₃'[i], 12, '#B23A52')).join('') : W_T(k === 0 ? 22.5 : 97.5, 20, '25%', 11, '#B23A52')) +
+      '<path d="M16 72H100" stroke="#4A5A70" stroke-width="2"/><path d="M106 72l-8-4.5v9z" fill="#4A5A70"/>' + W_T(22, 86, 'small', 10, '#4A5A70') + W_T(96, 86, 'big', 10, '#4A5A70')); };
+  /* f(x) = g(x) × Q(x) + R(x): the part meant is pink AND boxed (not colour alone) */
+  const W_DIV2 = k => { const T = [['f(x)', 25, 40], ['g(x)', 60, 40], ['Q(x)', 95, 40], ['R(x)', 70, 66]];
+    return WI('<rect x="4" y="12" width="112" height="66" rx="10" fill="#fff" stroke="#0A1726" stroke-width="2.5"/>' +
+      '<rect x="' + (T[k][1] - 15) + '" y="' + (T[k][2] - 16) + '" width="30" height="22" rx="5" fill="#FBD9E2" stroke="#D2456A" stroke-width="2.5"/>' +
+      T.map((t, i) => W_T(t[1], t[2], t[0], 12, i === k ? '#B23A52' : '#0A1726')).join('') + W_T(42.5, 40, '=', 12) + W_T(77.5, 40, '×', 12) + W_T(50, 66, '+', 12)); };
   /* A, B → 2, 5 in the same order */
   const W_RESP = WI(W_T(34, 30, 'A', 18) + W_T(86, 30, 'B', 18) + W_T(34, 80, '2', 18) + W_T(86, 80, '5', 18) +
     '<path d="M34 38V58M86 38V58" stroke="#E0567A" stroke-width="3"/><path d="M34 64l-5-8h10zM86 64l-5-8h10z" fill="#E0567A"/>');
@@ -3590,36 +3610,37 @@ window.MXS = (() => {
   };
   const WORD_SETS = {
     'S3-CH6': [
-      { w: 'mean', sp: 1, zh: '平均數', pic: W_BOX2('2 + 3 + 3 + 5 + 7', '÷ 5 = 4', 13, 15),
+      { w: 'mean', sp: 1, zh: '平均數', pic: W_FRAC('2 + 3 + 3 + 5 + 7', '5', '= 4', 11),
         cl: 'Add all the data and divide by the number of data to get the ___.', ex: 'Find the <b>mean</b> of the data.' },
-      { w: 'median', sp: 1, zh: '中位數', pic: W_ROW(['2', '3', '3', '5', '7'], [2], true),
+      { w: 'median', sp: 1, zh: '中位數', pic: W_ROW(['2', '4', '6', '9', '10'], [2], true),
         cl: 'Arrange the data in order. The middle datum is the ___.', ex: 'Find the <b>median</b> of the data.' },
-      { w: 'mode', sp: 1, zh: '眾數（出現次數最多的數）', pic: W_ROW(['2', '3', '3', '5', '7'], [1, 2]),
+      { w: 'mode', sp: 1, zh: '眾數（出現次數最多的數）', pic: W_ROW(['4', '7', '2', '7', '9'], [1, 3]),
         cl: 'The datum that appears the most times is the ___.', ex: 'Find the <b>mode</b> of the data.' },
-      { w: 'data', sp: 1, zh: '數據（複數）', pic: W_F('3, 5, 8, 9, 12', 17),
+      { w: 'data', sp: 1, zh: '數據（複數）', pic: WI('<rect x="24" y="12" width="72" height="72" rx="6" fill="#fff" stroke="#0A1726" stroke-width="2.5"/><rect x="46" y="6" width="28" height="12" rx="4" fill="#C9A15A" stroke="#0A1726" stroke-width="2.2"/>' +
+          ['3', '5', '8', '9', '12', '6'].map((t, i) => W_T(44 + (i % 2) * 32, 38 + Math.floor(i / 2) * 18, t, 13)).join('')),
         cl: '3, 5, 8 and 9 are the ___ of the survey.', ex: 'The following <b>data</b> show the ages of 7 students.' },
-      { w: 'frequency', zh: '頻數（出現次數）', pic: WI('<rect x="10" y="20" width="100" height="50" rx="6" fill="#fff" stroke="#0A1726" stroke-width="2.5"/><path d="M44 20V70" stroke="#0A1726" stroke-width="2"/>' + W_T(27, 51, '60', 15) +
-          '<path d="M54 34v22M60 34v22M66 34v22M72 34v22M50 52l26-14" stroke="#0A1726" stroke-width="2.5" stroke-linecap="round"/>' + W_T(96, 51, '5', 18, '#B23A52')),
+      { w: 'frequency', zh: '頻數（出現次數）', pic: WI(W_T(60, 18, 'How many 60s?', 11, '#4A5A70') + '<rect x="10" y="26" width="100" height="46" rx="6" fill="#fff" stroke="#0A1726" stroke-width="2.5"/><path d="M44 26V72M84 26V72" stroke="#0A1726" stroke-width="2"/>' + W_T(27, 55, '60', 15) +
+          '<path d="M52 40v20M57 40v20M62 40v20M67 40v20M49 56l22-12" stroke="#0A1726" stroke-width="2.5" stroke-linecap="round"/><rect x="88" y="34" width="18" height="30" rx="5" fill="#FBD9E2" stroke="#D2456A" stroke-width="2.5"/>' + W_T(97, 56, '5', 17, '#B23A52')),
         cl: '5 students got 60 marks. The ___ of 60 is 5.', ex: 'Complete the <b>frequency</b> column of the table.' },
       { w: 'stem-and-leaf diagram', zh: '幹葉圖', pic: WI('<path d="M14 32H106M46 14V82" stroke="#0A1726" stroke-width="2.5"/>' + W_T(30, 27, 'Stem', 11) + W_T(76, 27, 'Leaf', 11) +
           W_T(30, 52, '1', 14) + W_T(76, 52, '6  8  9', 14) + W_T(30, 74, '2', 14) + W_T(76, 74, '0  2  5', 14)),
         cl: 'In a ___, 2 | 5 means 25.', ex: 'The <b>stem-and-leaf diagram</b> shows the ages of the members.' },
-      { w: 'class interval', zh: '組區間', pic: W_F(W_PK('11 – 20'), 22),
+      { w: 'class interval', fam: 'cls', zh: '組區間', pic: WI(['1 – 10', '11 – 20', '21 – 30'].map((t, i) => '<rect x="22" y="' + (10 + i * 24) + '" width="76" height="22" rx="5" fill="' + (i === 1 ? '#FBD9E2' : '#fff') + '" stroke="' + (i === 1 ? '#D2456A' : '#0A1726') + '" stroke-width="' + (i === 1 ? 3 : 2) + '"/>' + W_T(60, 26 + i * 24, t, 13, i === 1 ? '#B23A52' : '#0A1726')).join('')),
         cl: '11 – 20 is a ___.', ex: 'Which <b>class interval</b> has the highest frequency?' },
-      { w: 'class boundary', zh: '組界', pic: W_NL('#E0567A', '#0A1726'),
+      { w: 'class boundary', fam: 'cls', zh: '組界', pic: W_NL('#E0567A', '#0A1726'),
         cl: 'For the class 11 – 20, the lower ___ is 10.5.', ex: 'Write down the <b>class boundaries</b> of each class interval.' },
-      { w: 'class mark', zh: '組中點（組區間的平均值）', pic: W_NL('#0A1726', '#E0567A'),
+      { w: 'class mark', fam: 'cls', zh: '組中點（組區間的平均值）', pic: W_NL('#0A1726', '#E0567A'),
         cl: 'The ___ of the class 11 – 20 is 15.5.', ex: 'Find the <b>class mark</b> of each class interval.' },
       { w: 'percentile', zh: '百分位數（x% 數據小於 Px）', pic: WI('<rect x="10" y="34" width="100" height="20" rx="4" fill="#fff" stroke="#0A1726" stroke-width="2.5"/><rect x="10" y="34" width="30" height="20" rx="4" fill="#F4A3B8" stroke="#0A1726" stroke-width="2.5"/>' +
           '<path d="M40 28V60" stroke="#E0567A" stroke-width="3"/>' + W_T(40, 22, 'P₃₀', 14, '#B23A52') + W_T(25, 76, '30%', 12)),
         cl: '30% of the data are less than P₃₀. P₃₀ is the 30th ___.', ex: 'Find the 30th <b>percentile</b> of the marks.' },
-      { w: 'quartile', zh: '四分位數（將數據分 4 等份）', pic: W_QB(-1),
+      { w: 'quartile', fam: 'qt', zh: '四分位數（將數據分 4 等份）', pic: W_QB2(-1),
         cl: 'Q₁, Q₂ and Q₃ cut the data into 4 equal parts. Each one is a ___.', ex: 'Find the <b>quartiles</b> of the data.' },
-      { w: 'lower quartile', zh: '下四分位數 (Q₁)', pic: W_QB(0),
+      { w: 'lower quartile', fam: 'qt', zh: '下四分位數 (Q₁)', pic: W_QB2(0),
         cl: 'Q₁ is the ___.', ex: 'Find the <b>lower quartile</b> of the marks.' },
-      { w: 'upper quartile', zh: '上四分位數 (Q₃)', pic: W_QB(2),
+      { w: 'upper quartile', fam: 'qt', zh: '上四分位數 (Q₃)', pic: W_QB2(2),
         cl: 'Q₃ is the ___.', ex: 'Find the <b>upper quartile</b> of the marks.' },
-      { w: 'weighted mean', zh: '加權平均數', pic: W_BOX2('80 × 2 + 70 × 1', '÷ (2 + 1)', 13, 14),
+      { w: 'weighted mean', zh: '加權平均數', pic: W_FRAC('80 × 2 + 70 × 1', '2 + 1', '≈ 76.7', 11),
         cl: 'The test counts 2 times and the quiz counts 1 time. Find the ___ of the marks.', ex: 'Find the <b>weighted mean</b> of the marks.' },
       { w: 'ascending order', zh: '由細至大排列', pic: W_BARS([16, 30, 44, 58], ['2', '5', '8', '11']),
         cl: '2, 5, 8, 11 are in ___.', ex: 'Arrange the data in <b>ascending order</b>.' },
@@ -3627,18 +3648,19 @@ window.MXS = (() => {
         cl: '11, 8, 5, 2 are in ___.', ex: 'Arrange the data in <b>descending order</b>.' },
       { w: 'extreme data', sp: 1, zh: '極端數據（特別大或特別細）', pic: W_ROW(['3', '4', '5', '4', '98'], [4]),
         cl: 'In 3, 4, 5, 4, 98, the datum 98 is one of the ___.', ex: 'There are <b>extreme data</b> in the set of data.' },
-      { w: 'suitable', zh: '合適的（= appropriate）', pic: WI('<rect x="22" y="12" width="76" height="66" rx="12" fill="#fff" stroke="#0A1726" stroke-width="2.5"/><path d="M40 46l14 14 26-28" stroke="#1E9E6A" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'),
+      { w: 'suitable', zh: '合適的（= appropriate）', pic: WI('<rect x="4" y="8" width="112" height="76" rx="10" fill="#fff" stroke="#0A1726" stroke-width="2.5"/>' + W_T(60, 30, '3  4  5  4  ' + W_PK('98'), 14) +
+          W_T(42, 56, 'median', 13) + '<path d="M78 50l5 5 10-11" stroke="#1E9E6A" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>' + W_T(42, 76, 'mean', 13) + '<path d="M79 66l12 12M91 66l-12 12" stroke="#D2456A" stroke-width="4.5" stroke-linecap="round"/>'),
         cl: 'There are extreme data, so the mean is not ___.', ex: 'Is the mean a <b>suitable</b> (appropriate) measure? Explain your answer.' },
-      { w: 'misleading', zh: '誤導性的', pic: WI('<path d="M14 78H106" stroke="#0A1726" stroke-width="2.5"/><rect x="30" y="60" width="22" height="18" fill="#7FB6E8" stroke="#0A1726" stroke-width="2"/><rect x="68" y="14" width="22" height="64" fill="#7FB6E8" stroke="#0A1726" stroke-width="2"/>' +
-          W_T(41, 54, '50', 12) + W_T(104, 30, '52', 12) + W_T(18, 30, '!', 26, '#B23A52')),
+      { w: 'misleading', zh: '誤導性的', pic: WI('<path d="M30 12V60l-5 4 10 4-5 4V80H108" stroke="#0A1726" stroke-width="2.5" fill="none" stroke-linejoin="round"/>' + W_T(18, 22, '52', 11) + W_T(18, 52, '50', 11) + '<path d="M26 18h8M26 48h8" stroke="#0A1726" stroke-width="2"/>' +
+          '<rect x="46" y="48" width="20" height="32" fill="#7FB6E8" stroke="#0A1726" stroke-width="2"/><rect x="78" y="18" width="20" height="62" fill="#7FB6E8" stroke="#0A1726" stroke-width="2"/>' + W_T(14, 82, '48', 10, '#B23A52') + W_T(112, 30, '!', 22, '#B23A52')),
         cl: 'The mean is pulled up by one extreme datum, so it is ___.', ex: 'Explain why the mean is <b>misleading</b>.' }
     ],
     'S4-CH2': [
       { w: 'slope', sp: 1, zh: '斜率', pic: WI(W_AX + W_L(36, 66, 104, 16) + '<path d="M50 56H86V30" stroke="#E0567A" stroke-width="2.5" stroke-dasharray="5 4" fill="none"/>' + W_T(68, 70, 'run', 12, '#B23A52') + W_T(98, 46, 'rise', 12, '#B23A52')),
         cl: 'The ___ of AB is 2.', ex: 'Find the <b>slope</b> (gradient) of the straight line passing through A(1, 2) and B(3, 6).' },
-      { w: 'mid-point', zh: '中點', pic: WI(W_L(16, 72, 104, 18, '#0A1726', 3) + W_D(16, 72) + W_D(104, 18) + W_D(60, 45, '#1E9E6A') + W_T(14, 88, 'A') + W_T(110, 14, 'B') + W_T(62, 34, 'M', 15, '#1E9E6A')),
+      { w: 'mid-point', zh: '中點', pic: WI(W_L(16, 72, 104, 18, '#0A1726', 3) + '<path d="M35 55l6 9M79 27l6 9" stroke="#0A1726" stroke-width="2.5"/>' + W_D(16, 72) + W_D(104, 18) + W_D(60, 45, '#E0567A') + W_T(14, 88, 'A') + W_T(110, 12, 'B')),
         cl: 'M is the ___ of AB.', ex: 'Find the <b>mid-point</b> of AB.' },
-      { w: 'parallel', sp: 1, zh: '平行', pic: WI(W_L(14, 70, 82, 18) + W_L(40, 82, 108, 30) + '<path d="M44 42l6 6M50 38l6 6" stroke="#0A1726" stroke-width="2.5"/>'),
+      { w: 'parallel', sp: 1, zh: '平行', pic: WI(W_L(14, 70, 82, 18) + W_L(40, 82, 108, 30) + '<path d="M42.6 42L52 41L48.8 49.8M68.6 54L78 53L74.8 61.8" stroke="#0A1726" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'),
         cl: 'L₁ // L₂ means L₁ is ___ to L₂.', ex: 'L₁ is <b>parallel</b> to L₂. Find the slope of L₂.' },
       { w: 'perpendicular', sp: 1, zh: '垂直', pic: WI(W_L(14, 70, 100, 16) + W_L(36, 18, 86, 82, '#E0567A') + '<path d="M50 44l7 11 11-7" stroke="#0A1726" stroke-width="2.5" fill="none"/>'),
         cl: 'L₁ ⊥ L₂ means L₁ is ___ to L₂.', ex: 'L₁ is <b>perpendicular</b> to L₂. Find the slope of L₂.' },
@@ -3670,9 +3692,9 @@ window.MXS = (() => {
         cl: 'This line cuts AB into two equal parts at 90°. It is the ___ of AB.', ex: 'Find the equation of the <b>perpendicular bisector</b> of AB.' },
       { w: 'respectively', zh: '分別地（按次序）', pic: W_RESP,
         cl: 'The slopes of L₁ and L₂ are 2 and 3 ___.', ex: 'The x-intercept and the y-intercept of L are 4 and 6 <b>respectively</b>.' },
-      { w: 'passes through', zh: '通過', pic: WI(W_L(10, 80, 110, 12, '#E0567A', 5) + W_D(60, 46, '#fff') + W_T(74, 62, 'P') + W_T(100, 40, 'L', 15, '#B23A52')),
+      { w: 'passes through', fam: 'pl', zh: '通過', pic: WI(W_L(10, 80, 110, 12, '#E0567A', 8) + W_D(60, 46, '#C9CFD8') + W_T(74, 64, 'P', 12, '#8A93A0') + W_T(100, 42, 'L', 20, '#B23A52')),
         cl: 'The line L ___ the point P(2, 3).', ex: 'L <b>passes through</b> A(1, 2) and B(3, 6).' },
-      { w: 'lies on', zh: '位於……上', pic: WI(W_L(10, 80, 110, 12, '#0A1726', 3) + '<circle cx="60" cy="46" r="8" fill="#E0567A" stroke="#0A1726" stroke-width="2.5"/>' + W_T(76, 66, 'P', 15, '#B23A52') + W_T(104, 40, 'L')),
+      { w: 'lies on', fam: 'pl', zh: '位於……上', pic: WI(W_L(10, 80, 110, 12, '#B9C0CA', 2.5) + '<circle cx="60" cy="46" r="11" fill="#E0567A" stroke="#0A1726" stroke-width="3"/>' + W_T(80, 70, 'P', 20, '#B23A52') + W_T(104, 40, 'L', 12, '#8A93A0')),
         cl: 'The point P(2, 3) ___ the line L.', ex: 'The point P(k, 5) <b>lies on</b> L. Find k.' }
     ],
     'S4-CH6': [
@@ -3693,27 +3715,27 @@ window.MXS = (() => {
         cl: 'x³ + 2x² − x + 5 is in ___ of x.', ex: 'Arrange f(x) in <b>descending powers</b> of x.' },
       { w: 'divided by', zh: '除以（A divided by B = A ÷ B）', pic: W_F('f(x) ' + W_PK('÷') + ' (x − 2)', 16),
         cl: 'f(x) ÷ (x − 2) means f(x) ___ x − 2.', ex: 'Find the remainder when f(x) is <b>divided by</b> x − 2.' },
-      { w: 'dividend', zh: '被除式 f(x)', pic: W_DIV(0),
+      { w: 'dividend', fam: 'div', zh: '被除式 f(x)', pic: W_DIV2(0),
         cl: 'In f(x) = g(x) × Q(x) + R(x), f(x) is the ___.', ex: 'The <b>dividend</b> is f(x) = x³ + 2x − 1.' },
-      { w: 'divisor', zh: '除式 g(x)', pic: W_DIV(1),
+      { w: 'divisor', fam: 'div', zh: '除式 g(x)', pic: W_DIV2(1),
         cl: 'In f(x) = g(x) × Q(x) + R(x), g(x) is the ___.', ex: 'The <b>divisor</b> is x − 3.' },
-      { w: 'quotient', zh: '商式 Q(x)', pic: W_DIV(2),
+      { w: 'quotient', fam: 'div', zh: '商式 Q(x)', pic: W_DIV2(2),
         cl: 'In f(x) = g(x) × Q(x) + R(x), Q(x) is the ___.', ex: 'Find the <b>quotient</b> when f(x) is divided by x + 1.' },
-      { w: 'remainder', zh: '餘式 / 餘數 R(x)', pic: W_DIV(3),
+      { w: 'remainder', fam: 'div', zh: '餘式 / 餘數 R(x)', pic: W_DIV2(3),
         cl: 'In f(x) = g(x) × Q(x) + R(x), R(x) is the ___.', ex: 'Find the <b>remainder</b> when f(x) is divided by x − 2.' },
-      { w: 'divisible by', zh: '可被……整除（餘數 = 0）', pic: WI('<rect x="4" y="12" width="112" height="66" rx="10" fill="#fff" stroke="#0A1726" stroke-width="2.5"/>' + W_T(60, 38, 'f(x) ÷ (x − 1)', 14) + W_T(60, 64, 'R = 0 ✓', 16, '#1E7A5A')),
+      { w: 'divisible by', fam: 'fac', zh: '可被……整除（餘數 = 0）', pic: WI('<rect x="4" y="12" width="112" height="66" rx="10" fill="#fff" stroke="#0A1726" stroke-width="2.5"/>' + W_T(60, 38, 'f(x) ÷ (x − 1)', 14) + W_T(60, 64, 'R = 0 ✓', 16, '#1E7A5A')),
         cl: 'The remainder is 0, so f(x) is ___ x − 1.', ex: 'Show that f(x) is <b>divisible by</b> x + 2.' },
-      { w: 'factor', zh: '因式（f(a) = 0）', pic: WI('<rect x="4" y="12" width="112" height="66" rx="10" fill="#fff" stroke="#0A1726" stroke-width="2.5"/>' + W_T(60, 38, 'f(2) = 0', 15) + W_T(60, 64, '(x − 2) ✓', 16, '#B23A52')),
+      { w: 'factor', fam: 'fac', zh: '因式（f(a) = 0）', pic: WI('<rect x="4" y="12" width="112" height="66" rx="10" fill="#fff" stroke="#0A1726" stroke-width="2.5"/>' + W_T(60, 38, 'f(2) = 0', 15) + W_T(60, 64, '(x − 2) ✓', 16, '#B23A52')),
         cl: 'f(1) = 0, so x − 1 is a ___ of f(x).', ex: 'Show that x − 3 is a <b>factor</b> of f(x).' },
       { w: 'factorize', zh: '因式分解', pic: WI('<rect x="4" y="12" width="112" height="66" rx="10" fill="#fff" stroke="#0A1726" stroke-width="2.5"/>' + W_T(60, 38, 'x² − 9', 15) + W_T(60, 64, '= (x + 3)(x − 3)', 13, '#B23A52')),
         cl: '___ x² − 9 to get (x + 3)(x − 3).', ex: 'Hence <b>factorize</b> f(x).' },
       { w: 'respectively', zh: '分別地（按次序）', pic: W_RESP,
         cl: 'When f(x) is divided by x − 1 and x + 1, the remainders are 3 and 5 ___.', ex: 'The remainders are 2 and −4 <b>respectively</b>.' },
-      { w: 'real roots', sp: 1, zh: '實根', pic: W_F('x = √2', 20),
-        cl: 'Roots like x = √2 are ___, but not rational roots.', ex: 'Find all the <b>real roots</b> of f(x) = 0.' },
-      { w: 'rational roots', zh: '有理根', pic: WI('<rect x="4" y="12" width="112" height="66" rx="10" fill="#fff" stroke="#0A1726" stroke-width="2.5"/>' + W_T(46, 51, 'x =', 18) + W_T(80, 39, '2', 16) + '<path d="M70 45H90" stroke="#0A1726" stroke-width="2"/>' + W_T(80, 64, '3', 16)),
+      { w: 'real roots', fam: 'rt', sp: 1, zh: '實根', pic: W_ROOTS(0),
+        cl: 'x = √2, x = 2/3 and x = −5 are all ___.', ex: 'Find all the <b>real roots</b> of f(x) = 0.' },
+      { w: 'rational roots', fam: 'rt', zh: '有理根', pic: W_ROOTS(1),
         cl: 'Roots that can be written as fractions are called ___.', ex: 'Find the <b>rational roots</b> of f(x) = 0.' },
-      { w: 'integral roots', zh: '整數根', pic: W_F('x = −5', 20),
+      { w: 'integral roots', fam: 'rt', zh: '整數根', pic: W_ROOTS(2),
         cl: 'Roots that are integers are called ___.', ex: 'Does f(x) = 0 have <b>integral roots</b>?' }
     ]
   };
@@ -3814,7 +3836,7 @@ window.MXS = (() => {
       const f = WR.filter, list = set.filter(o => f === 'all' || wState(sea, o.w) === f);
       body = '<div class="wr-filt">' + [['all', 'All ' + set.length], ['new', 'New ' + cnt.new], ['fix', 'To fix ' + cnt.fix], ['got', 'Got it ' + cnt.got]].map(([k, l]) => '<button class="wr-f f-' + k + (f === k ? ' on' : '') + '" data-f="' + k + '">' + (k === 'all' ? '' : WPIC('wsc-' + k)) + l + '</button>').join('') + '</div>' +
         (list.length ? '<div class="wr-gl">' + list.map(o => { const st = wState(sea, o.w);
-          return '<button class="wr-tile ' + st + '" data-w="' + esc(o.w) + '"><span class="wr-tc">' + WPIC('wsc-' + st) + '</span><span class="wr-tp">' + o.pic + '</span><b>' + esc(o.w) + '</b><span class="wr-ts"><span class="wr-pill ' + st + '">' + WPL[st] + '</span></span></button>';
+          return '<button class="wr-tile ' + st + '" data-w="' + esc(o.w) + '"><span class="wr-tp">' + o.pic + '</span><b>' + esc(o.w) + '</b><span class="wr-ts"><span class="wr-tc">' + WPIC('wsc-' + st) + '</span><span class="wr-pill ' + st + '">' + WPL[st] + '</span></span></button>';
         }).join('') + '</div>' : '<div class="empty">' + (f === 'fix' ? 'Nothing to fix. Great!' : 'No words here yet.') + '</div>');
     }
     R.innerHTML = '<div class="band wr-band"><button class="icon tp-back" id="wrBack" aria-label="Back">' + ARROW('l') + '</button><h1 class="cz">WORD SCROLLS</h1>' +
@@ -3858,12 +3880,14 @@ window.MXS = (() => {
   function wStart() {
     const sea = WR.sea, set = WORD_SETS[sea] || []; if (set.length < 4) return;
     const P = wPrio(sea, set), take = (n, ok) => { const out = []; for (const o of P) { if (out.length >= n) break; if (!ok || ok(o)) out.push(o); } return out; };
+    const take4 = (L) => { const out = [], fam = {}; for (const o of (L || P)) { if (out.length >= 4) break; if (o.fam && fam[o.fam]) continue; if (o.fam) fam[o.fam] = 1; out.push(o); }
+      for (const o of P) { if (out.length >= 4) break; if (out.indexOf(o) < 0) out.push(o); } return out; };   // match: no two pictures of one family (e.g. dividend + divisor)
     const top = take(6), pk = take(4, o => wSpellOk(sea, o.w)), bd = take(2, o => wSpellOk(sea, o.w) && wCanSpell(o.w)), cz = take(6, o => !!o.cl);
     const spellT = (m, o, alt) => o ? { m, o } : { m: 'cloze', o: alt };      // no spelling word left -> fill the gap instead
     const tasks = [
-      { m: 'match', k: 'pic', words: wShuf(take(4)) },
+      { m: 'match', k: 'pic', words: wShuf(take4()) },
       { m: 'cloze', o: top[0] }, spellT('spell', bd[0], cz[3] || top[1]), spellT('pick', pk[0], cz[4] || top[1]),
-      { m: 'match', k: 'zh', words: wShuf(P.slice(2, 6).length === 4 ? P.slice(2, 6) : take(4)) },
+      { m: 'match', k: 'zh', words: wShuf(take4(P.slice(2).concat(P.slice(0, 2)))) },
       { m: 'cloze', o: top[2] }, spellT('spell', bd[1] || bd[0], cz[5] || top[3]), spellT('pick', pk[2] || pk[1] || pk[0], cz[2] || top[3])
     ];
     WR.g = { sea, tasks, i: 0, items: [], right: 0, n: 0, t0: Date.now(), id: Date.now().toString(36) + Math.random().toString(36).slice(2, 8) };
