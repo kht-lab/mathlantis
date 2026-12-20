@@ -111,6 +111,16 @@ const SEAS = {                              // 每片海（課題）；以後加
     name: 'Sea of Chance',
     title: '5A Ch6 · More about Probability',
     islands: ['Chance', 'Symbols', 'Exclusive', 'Add', 'Not', 'Times', 'Boss']   // 島名要同 s5ch6.html 入面 LEVELS 一樣
+  },
+  'JF-14': {                                  // 初中溫習（JF 補底）：俾 S5 溫 S1 嘅 transformation
+    file: 'jf14',
+    level: 'S5',
+    test: true,                               // test: true = 只有老師見到（/next/ 試緊）；正式推出時刪走呢行
+    noDaily: true,                            // 唔入 Daily Review（學生自己揀嚟溫）
+    icon: '↻', color: '#C8912A',
+    name: 'Sea of Moves',
+    title: 'JF14 · Transformations of Points',
+    islands: ['Translate', 'Reflect', 'Rotate', 'Boss']   // 島名要同 jf14.html 入面 LEVELS 一樣
   }
 };
 /* 商店：學生用金幣買頭像（avatar）、名牌嘅框（frame）、名牌顏色（color）同稱號（title）。
@@ -394,7 +404,7 @@ function seaLevels_(id) {
   const own = SEAS[id].level, extra = (openMap_()[id] || []).filter(function (l) { return l !== own && levels_().indexOf(l) >= 0; });
   return [own].concat(extra);
 }
-function seaOpen_(id, lv) { return !!lv && seaLevels_(id).indexOf(lv) >= 0; }
+function seaOpen_(id, lv) { return !!lv && !(SEAS[id] && SEAS[id].test) && seaLevels_(id).indexOf(lv) >= 0; }   // test seas: teachers only
 function seasFor_(lv) { return Object.keys(SEAS).filter(function (id) { return seaOpen_(id, lv); }); }
 /** Teacher page → Seas: every sea with the levels it is open to. */
 function getOpenSeas() {
@@ -898,7 +908,7 @@ function dailyRows_(max) {
 function dailyPlan_(email, lv, teacher, day) {
   const cache = CacheService.getScriptCache(), ck = 'dp_' + email + '_' + day;
   try { const hit = cache.get(ck); if (hit) return JSON.parse(hit); } catch (e) { }
-  const ids = Object.keys(SEAS).filter(function (id) { return teacher || seaOpen_(id, lv); });
+  const ids = Object.keys(SEAS).filter(function (id) { return !SEAS[id].noDaily && (teacher || seaOpen_(id, lv)); });   // noDaily: never in the daily review (JF review seas)
   const t0 = Date.parse(day + 'T00:00:00+08:00');
   const info = {};                                            // sea → island → { r: rounds, f, q, last, clear }
   const lgSh = sh_('Log'), lgLast = lgSh.getLastRow();

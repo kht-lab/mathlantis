@@ -2295,7 +2295,9 @@ window.MXS = (() => {
       { p: '#009EB0', l: '#5CC4D1', d: '#007582' }, { p: '#00B9F2', l: '#70D6F7', d: '#008AB8' }, { p: '#8E82B8', l: '#B9B1D6', d: '#675B91' }],
     senior: [{ p: '#D9531E', l: '#F0B98D', d: '#9E0B0F' }, { p: '#6392C7', l: '#85D6F2', d: '#215E96' }, { p: '#29A329', l: '#A9D994', d: '#005A00' }]
   };
+  const JF_COLOR = { p: '#C8912A', l: '#E9C77A', d: '#8A5E10' };   // JF junior review seas (e.g. JF14): one gold colour
   function bookColor(title) {
+    if (/^JF\s*\d+/i.test(String(title || ''))) return JF_COLOR;
     const m = String(title || '').match(/^(\d)[A-Z]?\s*Ch\s*(\d+)/i);
     if (!m) return null;
     const pal = +m[1] <= 3 ? BOOK_COLORS.junior : BOOK_COLORS.senior;
@@ -2307,7 +2309,9 @@ window.MXS = (() => {
   }
   /* chapter tag in the book colour, e.g. 4A / Ch 2 (instead of the round sea emblem) */
   function chapTag(x, size) {
-    const m = String((x && x.title) || '').match(/^(\d[A-Z])\s*Ch\s*(\d+)/i), c = bookColor(x && x.title);
+    const c = bookColor(x && x.title), jf = String((x && x.title) || '').match(/^JF\s*(\d+)/i);
+    if (jf) return '<span class="chtag" style="background:' + c.p + ';--chapD:' + c.d + (size ? ';--cs:' + size + 'px' : '') + '"><small>Review</small><b>JF' + esc(jf[1]) + '</b></span>';
+    const m = String((x && x.title) || '').match(/^(\d[A-Z])\s*Ch\s*(\d+)/i);
     if (!m) return '<span class="emb"' + (size ? ' style="width:' + size + 'px;height:' + size + 'px"' : '') + '>' + emblem((x && x.icon) || '?', x && x.color) + '</span>';
     return '<span class="chtag" style="background:' + (c ? c.p : '#2E86AB') + ';--chapD:' + (c ? c.d : '#1B5E7A') + (size ? ';--cs:' + size + 'px' : '') + '"><small>' + esc(m[1]) + '</small><b>Ch ' + esc(m[2]) + '</b></span>';
   }
@@ -2714,8 +2718,8 @@ window.MXS = (() => {
     const L = seas(), pr = ME.profile || {}, LL = myLevel(), T = totals();
     if (homeIdx < 0 || homeIdx >= L.length) { const last = APP && APP.lastSea ? APP.lastSea() : ''; homeIdx = Math.max(0, L.findIndex(x => x.id === (OPTS.sea || last))); }
     const x = L[homeIdx];
-    const chap = k => { const t = String((L[k] || {}).title || ''), m = t.match(/^(\w+)\s+Ch\s*(\d+)/i); return m ? { book: m[1], ch: m[2], topic: t.split('·').slice(1).join('·').trim() } : { book: '', ch: '?', topic: t }; };
-    const pic = (k, big) => { const c = chap(k); return '<span class="chap' + (big ? ' big' : '') + '" style="' + chapStyle((L[k] || {}).title, (L[k] || {}).color) + '"><small>' + esc(c.book) + '</small><b>Ch ' + esc(c.ch) + '</b></span>'; };
+    const chap = k => { const t = String((L[k] || {}).title || ''), jf = t.match(/^JF\s*(\d+)/i), m = t.match(/^(\w+)\s+Ch\s*(\d+)/i); if (jf) return { book: 'Review', ch: 'JF' + jf[1], jf: true, topic: t.split('·').slice(1).join('·').trim() }; return m ? { book: m[1], ch: m[2], topic: t.split('·').slice(1).join('·').trim() } : { book: '', ch: '?', topic: t }; };
+    const pic = (k, big) => { const c = chap(k); return '<span class="chap' + (big ? ' big' : '') + '" style="' + chapStyle((L[k] || {}).title, (L[k] || {}).color) + '"><small>' + esc(c.book) + '</small><b>' + (c.jf ? '' : 'Ch ') + esc(c.ch) + '</b></span>'; };
     const cardOf = k => {
       const y = L[k], ni = nextIsland(y), pct = y.max ? Math.round(y.total / y.max * 100) : 0;
       return '<div class="card seacard" data-k="' + k + '"><div class="keystrip"></div><div class="top">' + pic(k, true) + '<div style="min-width:0"><div class="topic">' + esc(chap(k).topic) + '</div><div class="nm">' + esc(y.name) + '</div></div></div>' +
@@ -2725,7 +2729,7 @@ window.MXS = (() => {
     const card = L.length ? '<div class="ctrack">' + L.map((_, k) => cardOf(k)).join('') + '</div>' : '<div class="empty">No seas yet.</div>';
     const nm = pr.name ? String(pr.name).trim().split(/\s+/).slice(-2).join(' ') : '';
     if (window.__fcAway === undefined) { let last = 0; try { last = +localStorage.getItem('mx-lastseen') || 0; localStorage.setItem('mx-lastseen', Date.now()); } catch (e) { } window.__fcAway = !!last && Date.now() - last > 3 * 864e5; }
-    const hello = k => { const y = L[k], n = y ? nextIsland(y) : 0; return '<i class="hi-tag">FINN</i>' + (nm ? '<b class="hi-n">Hi, ' + esc(nm) + '!</b> ' : '') + '<span class="hi-q">' + (window.__fcAway ? 'I missed you!' : 'Ready to sail?') + '</span>' + (y ? '<small>' + (chap(k).book ? chap(k).book + ' Ch ' + chap(k).ch + ' · ' : '') + '<span class="hl">Island ' + (n + 1) + '</span> is waiting for you.</small>' : ''); };
+    const hello = k => { const y = L[k], n = y ? nextIsland(y) : 0; return '<i class="hi-tag">FINN</i>' + (nm ? '<b class="hi-n">Hi, ' + esc(nm) + '!</b> ' : '') + '<span class="hi-q">' + (window.__fcAway ? 'I missed you!' : 'Ready to sail?') + '</span>' + (y ? '<small>' + (chap(k).jf ? chap(k).ch + ' · ' : chap(k).book ? chap(k).book + ' Ch ' + chap(k).ch + ' · ' : '') + '<span class="hl">Island ' + (n + 1) + '</span> is waiting for you.</small>' : ''); };
     setTimeout(() => { const hf = document.getElementById('mxHomeFinn'); if (!hf || !window.finnPlay) return; if (window.__fcAway && !window.__fcAwayDone) { window.__fcAwayDone = 1; finnPlay(hf, 'happy'); setTimeout(() => hf.isConnected && finnLoop(hf, 'wave', 1600), 2200); } else finnLoop(hf, 'wave', 1600); hf.onclick = () => finnPlay(hf, 'happy', true); }, 400);
     const dailyCard = () => {
       const d = homeDaily, k = d && d.sea ? L.findIndex(y => y.id === d.sea) : -1;
@@ -3012,7 +3016,7 @@ window.MXS = (() => {
   /* ===================== Teacher page (opened from Settings): Unlock · Progress ===================== */
   const TP = { page: 'unlock', lv: '', levels: [], data: {}, at: {}, sea: {}, isl: {}, pick: {}, sort: 'no', dir: 1, rep: null, timer: 0, busy: false, err: '' };
   const TPD = 864e5, TP_LIVE = 15 * 6e4;
-  const tpChap = t => { const m = String(t || '').match(/^(\d[A-Z])\s*Ch\s*(\d+)/i); return m ? m[1] + ' Ch' + m[2] : String(t || ''); };
+  const tpChap = t => { const jf = String(t || '').match(/^JF\s*(\d+)/i); if (jf) return 'JF' + jf[1]; const m = String(t || '').match(/^(\d[A-Z])\s*Ch\s*(\d+)/i); return m ? m[1] + ' Ch' + m[2] : String(t || ''); };
   const tpPct = x => x == null || isNaN(x) ? '–' : Math.round(x * 100) + '%';
   const tpAcc = rs => { let f = 0, q = 0; rs.forEach(r => { f += r.f; q += r.q; }); return q ? f / q : null; };
   const tpSecQ = rs => { let s = 0, q = 0; rs.forEach(r => { s += r.sec; q += r.q; }); return q ? s / q : null; };

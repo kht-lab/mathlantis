@@ -1425,11 +1425,12 @@ html.calm .kmts .kmt.sink .kmb{animation:none;transform:translateY(130px)}
   function renderBar(ci) {
     const t = String(SEA.title || ''), m = t.match(/^(\d[A-Z])\s*Ch\s*(\d+)\s*[·•-]?\s*(.*)$/i);
     const chap = $('#vChap');
-    chap.innerHTML = m ? '<small>' + esc(m[1]) + '</small><b>Ch ' + esc(m[2]) + '</b>' : '<b>' + esc(SEA.icon || '') + '</b>';
+    const jf = t.match(/^JF\s*(\d+)\s*[·•-]?\s*(.*)$/i);   // JF junior review seas (JF14)
+    chap.innerHTML = jf ? '<small>Review</small><b>JF' + esc(jf[1]) + '</b>' : m ? '<small>' + esc(m[1]) + '</small><b>Ch ' + esc(m[2]) + '</b>' : '<b>' + esc(SEA.icon || '') + '</b>';
     const bc = MXS.bookColor && MXS.bookColor(SEA.title);
     chap.style.setProperty('--seaC', bc ? bc.p : (SEA.color || '#3E8EDE'));
     chap.style.setProperty('--seaD', bc ? bc.d : 'rgba(0,0,0,.25)');
-    $('#vName').innerHTML = '<b>' + esc(SEA.name) + '</b><span>' + esc(m ? m[3] : t) + '</span>';
+    $('#vName').innerHTML = '<b>' + esc(SEA.name) + '</b><span>' + esc(jf ? jf[2] : m ? m[3] : t) + '</span>';
     $('#vStars').innerHTML = STARICON + totalStars() + ' / ' + LEVELS.length * 3;
     $('#vSecs').innerHTML = SECTIONS.map((sec, k) => '<button class="vsec" data-k="' + k + '" style="--sc:' + sec.color + '"><i></i>' + esc(sec.id) + ' · ' +
       (sec.from === sec.to ? 'Island ' + (sec.from + 1) : 'Islands ' + (sec.from + 1) + '–' + (sec.to + 1)) + '</button>').join('');
