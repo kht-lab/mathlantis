@@ -17,6 +17,9 @@
 .jft .eqlab{font-family:var(--serif);font-weight:700;font-size:clamp(1.2rem,5vw,1.5rem)}
 .jfr{font-size:1.15em;font-weight:900}
 .explain .exl.sml{color:#EEF3F8}   /* the shell sets --ink to navy, so the working was dark on dark */
+.jfq.plain .jft{max-width:520px;padding:18px 6px}
+.jfq.plain .sent.sml{font-size:1.45rem;line-height:1.45}
+.jft .nw{white-space:nowrap}
 .lgrid{display:flex;justify-content:center;margin:4px 0 6px}
 .lgrid .cgrid{width:340px}
 .mx-land .lgrid .cgrid{width:300px}
@@ -94,7 +97,8 @@
   const ok = h => '<span class="okc">' + h + '</span>';
   const W_ = t => '<span class="word">' + t + '</span>';
   const pt = (x, y) => '(' + num(x) + ', ' + num(y) + ')';
-  const ptH = (n, x, y) => n + pt(x, y);
+  const ptS = (n, x, y) => n + pt(x, y);   // inside the grid picture (SVG text)
+  const ptH = (n, x, y) => '<span class="nw">' + n + pt(x, y) + '</span>';
   const PRM = n => n + '′';
   const NAMES = ['P', 'A', 'B', 'Q'];
   const ACW = '<span class="jfr">↺</span>', CW = '<span class="jfr">↻</span>';
@@ -155,8 +159,9 @@
     if (o.line) {
       const [k, v] = o.line, lab = o.line[2] || k + ' = ' + num(v);
       s += k === 'x' ? gSeg(v, -GR - .4, v, GR + .4, C_L, true, 3) : gSeg(-GR - .4, v, GR + .4, v, C_L, true, 3);
-      const lx = k === 'x' ? GX(v) + (v > 3 ? -6 : 6) : GX(GR - .1), ly = k === 'x' ? GY(GR - .2) : GY(v) + (v > 4 ? 16 : -6);
-      s += '<text x="' + lx + '" y="' + ly + '" text-anchor="' + (k === 'x' ? (v > 3 ? 'end' : 'start') : 'end') + '" ' + SER + ' font-style="italic" font-size="14" fill="' + C_L + '">' + lab + '</text>';
+      const lx = k === 'x' ? GX(v) + (v > 3 ? -6 : 6) : GX(GR - .1), ly = k === 'x' ? GY(GR - .2) : GY(v) + (v > 4 || v < 0 ? 16 : -6);   // never on top of the numbers under the x-axis
+      const axisL = !!o.line[2] && k === 'y';   // "x-axis" label: left end, away from the points near the arrow
+      s += '<text x="' + (axisL ? GX(-GR - .3) : lx) + '" y="' + (axisL ? GY(0) - 6 : ly) + '" text-anchor="' + (axisL ? 'start' : k === 'x' ? (v > 3 ? 'end' : 'start') : 'end') + '" ' + SER + ' font-style="italic" font-size="14" fill="' + C_L + '">' + lab + '</text>';
     }
     if (o.under) s += o.under;
     s += '<g class="jfhint">' + (o.hint || '') + '</g>';
@@ -166,9 +171,10 @@
   }
   const showG = cls => { $$('#bwrap .cgrid .' + cls).forEach(g => g.classList.add('on')); };
   const fillSlot = html => { const s = $('#slot'); if (s) { s.innerHTML = '<span>' + html + '</span>'; s.classList.add('ok'); } };
-  const qBoard = (svg, text, nm) => '<div class="jfq">' + svg + '<div class="jft">' + say(text) +
+  const qBoard = (svg, text, nm, plain) => '<div class="jfq' + (plain ? ' plain' : '') + '">' + svg + '<div class="jft">' + say(text + (plain ? ' Find the coordinates of ' + PRM(nm) + '.' : '')) +
     '<div class="expr sm eqlab">' + PRM(nm) + ' = <span class="slot wide" id="slot">?</span></div></div></div>';
   /* one-step question: the image point is drawn on the grid when the answer is right */
+  let PLAIN = false;   // true while a generator makes a text-only question (no grid)
   function ptQ(o) {
     const right = pt(o.ix, o.iy), extra = [[o.iy, o.ix], [-o.ix, o.iy], [o.ix, -o.iy], [o.x, o.y], [o.ix + 1, o.iy], [o.ix, o.iy - 1], [o.ix - 1, o.iy], [o.ix, o.iy + 1]];   // spare wrong answers when a planned one is off the grid
     const wrong = o.wrong.concat(extra).filter(w => inR(w[0], w[1]) && !(w[0] === o.ix && w[1] === o.iy)).map(w => pt(w[0], w[1]));
@@ -178,8 +184,9 @@
       explain: o.explain, hint: o.hint,
       right: () => { fillSlot(right); showG('jfans'); }
     };
-    return mq(qBoard(gridSVG({ pts: [[o.x, o.y, C_P, ptH(o.nm, o.x, o.y)]], line: o.line, under: o.under, hint: o.hintSvg, ans }), o.text, o.nm), [st],
-      { hint: () => { showG('jfhint'); return o.hint; }, meta: o.meta });
+    if (PLAIN) st.right = () => fillSlot(right);
+    return mq(qBoard(PLAIN ? '' : gridSVG({ pts: [[o.x, o.y, C_P, ptS(o.nm, o.x, o.y)]], line: o.line, under: o.under, hint: o.hintSvg, ans }), o.text, o.nm, PLAIN), [st],
+      { hint: () => { showG('jfhint'); return o.hint; }, meta: Object.assign({ plain: PLAIN }, o.meta) });
   }
 
   /* ---------- Island 1: Translate ---------- */
@@ -187,7 +194,8 @@
   const dirTxt = (d, k) => '<b>' + k + ' unit' + (k > 1 ? 's' : '') + ' ' + (d === 'U' || d === 'D' ? DIRS[d][0] : 'to the ' + DIRS[d][0]) + '</b>';
   const ruleChip = (d, k) => { const [, dx, dy] = DIRS[d]; return dx ? XV + (dx > 0 ? ' + ' : ' ' + MINUS + ' ') + k : YV + (dy > 0 ? ' + ' : ' ' + MINUS + ' ') + k; };
   const H_MOVE = (d, k) => chips([chip(DIRS[d][0] + ' ' + k + ' → ' + ruleChip(d, k), true), chip((DIRS[d][1] ? YV : XV) + ' stays the same', true)]);
-  function genMove(kind, easy) {
+  function genMove(kind, easy, plain) {
+    PLAIN = !!plain;
     kind = kind || pick(['x', 'y', 'two', 'back']);
     const nm = pick(NAMES);
     if (kind === 'two') {                                   // two moves: one across, one up / down
@@ -221,9 +229,9 @@
           right: () => showG('jfans')
         };
         const hint = chips([chip(DIRS[d][1] ? 'only ' + XV + ' changes' : 'only ' + YV + ' changes', true), chip(DIRS[d][1] ? 'bigger ' + XV + ' → right' : 'bigger ' + YV + ' → up', true)]);
-        return mq('<div class="jfq">' + gridSVG({ pts: [[x, y, C_P, ptH(nm, x, y)], [ix, iy, C_I, ptH(PRM(nm), ix, iy)]], ans: gArrow(x, y, ix, iy, C_I) }) +
+        return mq('<div class="jfq' + (plain ? ' plain' : '') + '">' + (plain ? '' : gridSVG({ pts: [[x, y, C_P, ptS(nm, x, y)], [ix, iy, C_I, ptS(PRM(nm), ix, iy)]], ans: gArrow(x, y, ix, iy, C_I) })) +
           '<div class="jft">' + say(ptH(nm, x, y) + ' is translated to ' + ptH(PRM(nm), ix, iy) + '.') + '</div></div>', [Object.assign(st, { hint })],
-          { hint: () => hint, meta: { kind: 'move', type: 'back', x, y, d, k } });
+          { hint: () => hint, meta: { kind: 'move', type: 'back', plain: !!plain, x, y, d, k } });
       }
     }
     const d = kind === 'x' ? pick(['L', 'R']) : pick(['U', 'D']);
@@ -238,12 +246,13 @@
         meta: { kind: 'move', type: kind, x, y, d, k }
       });
     }
-    return genMove('x');
+    return genMove('x', false, plain);
   }
-  function round1() { return [genMove('x', true), genMove('y', true), genMove('x'), genMove('y'), genMove('back'), genMove('two')]; }
+  function round1() { return [genMove('x', true), genMove('y', true), genMove('x'), genMove('y'), genMove('back'), genMove('two'), genMove(pick(['x', 'y']), false, true), genMove(pick(['two', 'back']), false, true)]; }
 
   /* ---------- Island 2: Reflect (x-axis, y-axis, x = a, y = b) ---------- */
-  function genRef(kind, easy) {
+  function genRef(kind, easy, plain) {
+    PLAIN = !!plain;
     kind = kind || pick(['xaxis', 'yaxis', 'xline', 'yline']);
     const nm = pick(NAMES);
     if (kind === 'xaxis' || kind === 'yaxis') {
@@ -271,7 +280,7 @@
         : [[x, -y], [2 * a - x, y], [x, a + d + d], [x, 2 * a + y], [x, a - d + (d > 0 ? -1 : 1)]];
       return ptQ({
         nm, x, y, ix, iy, line: [isV ? 'x' : 'y', a],
-        text: 'Reflect ' + ptH(nm, x, y) + ' in the line <b>' + lab.replace(/^(x|y)/, '<i>$1</i>') + '</b>.',
+        text: 'Reflect ' + ptH(nm, x, y) + ' in the line <b class="nw">' + lab.replace(/^(x|y)/, '<i>$1</i>') + '</b>.',
         wrong,
         hint: chips([chip(nm + ' is <b>' + D + '</b> unit' + (D > 1 ? 's' : '') + ' from the line'), chip('same distance on the other side')]),
         hintSvg: (isV ? gSeg(x, y, a, y, C_H, false, 4) : gSeg(x, y, x, a, C_H, false, 4)) +
@@ -283,12 +292,13 @@
         meta: { kind: 'ref', type: kind, x, y, a }
       });
     }
-    return genRef('xaxis');
+    return genRef('xaxis', false, plain);
   }
-  function round2() { return [genRef('xaxis', true), genRef('yaxis', true), genRef(pick(['xaxis', 'yaxis'])), genRef('xline'), genRef('yline'), genRef(pick(['xline', 'yline']))]; }
+  function round2() { return [genRef('xaxis', true), genRef('yaxis', true), genRef(pick(['xaxis', 'yaxis'])), genRef('xline'), genRef('yline'), genRef(pick(['xline', 'yline'])), genRef(pick(['xaxis', 'yaxis']), false, true), genRef(pick(['xline', 'yline']), false, true)]; }
 
   /* ---------- Island 3: Rotate about O (180°, 90° anticlockwise, 90° clockwise) ---------- */
-  function genRot(kind, easy) {
+  function genRot(kind, easy, plain) {
+    PLAIN = !!plain;
     kind = kind || pick(['r180', 'acw', 'cw']);
     const nm = pick(NAMES), [x, y] = goodPt(5, easy);
     const deg = Math.atan2(y, x) * 180 / Math.PI;
@@ -313,11 +323,12 @@
     });
   }
   const par = n => (n < 0 ? '(' + num(n) + ')' : num(n));
-  function round3() { return [genRot('r180', true), genRot('r180'), genRot('acw', true), genRot('cw', true), genRot(pick(['acw', 'cw'])), genRot(pick(['acw', 'cw']))]; }
+  function round3() { return [genRot('r180', true), genRot('r180'), genRot('acw', true), genRot('cw', true), genRot(pick(['acw', 'cw'])), genRot(pick(['acw', 'cw'])), genRot('r180', false, true), genRot(pick(['acw', 'cw']), false, true)]; }
 
   /* ---------- Boss: everything ---------- */
   function round4() {
-    return shuffle([genMove(pick(['x', 'y'])), genMove('two'), genRef(pick(['xaxis', 'yaxis'])), genRef('xline'), genRef('yline'), genRot('r180'), genRot('acw'), genRot('cw')]);
+    return shuffle([genMove(pick(['x', 'y'])), genMove('two'), genRef(pick(['xaxis', 'yaxis'])), genRef('xline'), genRef('yline'), genRot('r180'), genRot('acw'), genRot('cw')])
+      .concat([genRef(pick(['xline', 'yline']), false, true), genRot(pick(['acw', 'cw']), false, true)]);   // the last two: text only
   }
 <!--@learn-->
   const lgrid = o => '<div class="lgrid">' + gridSVG(o) + '</div>';
