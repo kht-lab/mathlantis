@@ -115,7 +115,6 @@ const SEAS = {                              // 每片海（課題）；以後加
   'JF-14': {                                  // 初中溫習（JF 補底）：俾 S5 溫 S1 嘅 transformation
     file: 'jf14',
     level: 'S5',
-    test: true,                               // test: true = 只有老師見到（/next/ 試緊）；正式推出時刪走呢行
     noDaily: true,                            // 唔入 Daily Review（學生自己揀嚟溫）
     icon: '↻', color: '#C8912A',
     name: 'Sea of Moves',

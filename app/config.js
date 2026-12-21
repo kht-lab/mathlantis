@@ -16,7 +16,8 @@ window.MX_CONFIG = {
     'S4-CH5': 'seas/s4ch5.html',
     'S4-CH6': 'seas/s4ch6.html',
     'S5-CH2': 'seas/s5ch2.html',
-    'S5-CH6': 'seas/s5ch6.html'
+    'S5-CH6': 'seas/s5ch6.html',
+    'JF-14': 'seas/jf14.html'
   },
   // Teacher dashboard: the old Apps Script link + ?page=teacher (leave '' to hide the button)
   TEACHER_URL: ''
