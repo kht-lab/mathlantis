@@ -1754,8 +1754,9 @@ html.calm .kmts .kmt.sink .kmb{animation:none;transform:translateY(130px)}
     r.style.zoom = '';
     let z = 1;                                              // a zoom also changes how lines wrap: measure again until it fits
     for (let t = 0; t < 5; t++) {
-      const over = st.scrollHeight - st.clientHeight; if (over <= 2) return;
-      const h = r.getBoundingClientRect().height / (window.MX_ZOOM || 1); if (h < 40) return;
+      // add up the parts themselves: scrollHeight also counts the hint while it slides in
+      const h = r.getBoundingClientRect().height / (window.MX_ZOOM || 1), ex = $('#explain'), cs = getComputedStyle(st); if (h < 40) return;
+      const over = h + (ex.hidden ? 0 : ex.offsetHeight + 12) + parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom) - st.clientHeight; if (over <= 2) return;
       z = Math.max(0.66, Math.min(z - .02, z * (h - over - 2) / h)); r.style.zoom = z.toFixed(3);
       if (z <= .66) return;
     }
