@@ -409,7 +409,7 @@ html.calm *,html.calm *::before,html.calm *::after{animation:none !important;tra
   --gold:#F4B63F;--gold-d:#C98F1C;--sea:#2E86AB;--sky:#8EC5FF;--mint:#56D9A4;--coral:#E9875B;--coral-2:#FBDCCB;--coral-d:#C9582B;--muted:#9FB6CC;--muted-ink:#4A5563;
   --tbh:72px;--nvh:0px;--app-w:1180px;--app-h:820px;--ease-out:cubic-bezier(.23,1,.32,1)}
 .mx-port{--nvh:78px}
-html{background:#0F2438 url(app/pics/waves.png) 0 0/320px 160px !important}
+html{background:#0B2140 url(app/pics/sea-deep.jpg) 58% 40%/cover no-repeat !important}
 html.mx-port body.tabs,html.mx-land body.tabs{padding-bottom:calc(var(--nvh) + var(--safeB))}
 .mxu,.mxu *{box-sizing:border-box}
 .mxu{font-family:"Nunito","Trebuchet MS",system-ui,sans-serif}
@@ -668,7 +668,7 @@ body.focus .mxu-toast{top:calc(var(--safeT,0px) + 12px)}
 @keyframes mxtoast{from{opacity:0;transform:translate(-50%,-8px) scale(.96)}}
 
 /* ---- loading ---- */
-.mx-boot.mxu{background:#0F2438 url(app/pics/waves.png) 0 0/320px 160px}
+.mx-boot.mxu{background:#0B2140 linear-gradient(rgba(5,14,30,.25),rgba(5,14,30,.55)),#0B2140 url(app/pics/sea-deep.jpg) 58% 40%/cover}
 .mx-boot.mxu .mx-bootcard{margin-top:-60px;max-width:520px;display:flex;flex-direction:column;align-items:center;gap:14px}
 .mx-boot.mxu .mx-boot-logo{width:150px;height:150px;background:var(--mx-logo) center/contain no-repeat}
 .mx-boot.mxu .mx-boot-word{width:440px;max-width:100%;height:72px;background:var(--mx-word) center/contain no-repeat;border:0;box-shadow:none;padding:0;margin:0}
@@ -1703,6 +1703,51 @@ html.mx-phone .mxu .dw{grid-template-columns:340px !important;width:340px}
 .mxu .dw .dly .dagain{margin-left:auto !important;height:44px}
 /* one-line controls never wrap: fitText() shrinks the words instead (Dec 2026) */
 .mxu .btn:not(.play),.mxu .ist,.mxu .mx-ttl:not(.t-legend),.mxu .drw,.mxu .wc-f > span,.mxu .lb,.mxu .inm,.mxu h2.cz,.mxu .hi-tag,.mxu .wr-pill,.mxu .tp-sn,.mxu .np-lv,.mxu .mx-tab,.mxu .seg button,.mxu .wr-gseal,.mxu .dq{white-space:nowrap}
+
+/* ===================== Mix 2 look (Dec 2026): a painted deep sea behind; cream = tap, green = right, grey = wrong, gold = next ===================== */
+.mx-scr:not(#mxHome){position:relative}
+.mx-scr:not(#mxHome)::before{content:"";position:absolute;inset:0;z-index:-1;background:rgba(5,14,30,.66);pointer-events:none}
+#mxHome::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(rgba(5,14,30,.10),rgba(5,14,30,.34));pointer-events:none}
+.mxu.mx-top{background:#0A1B30}
+.mxu .home .stats4{grid-template-columns:repeat(2,minmax(0,1fr)) !important}
+.mxu .home .h-sec{text-shadow:0 2px 0 rgba(5,14,30,.7)}
+.mxu .btn.play{font-style:normal;font-family:"Cinzel",Georgia,serif}
+.mxu .tile,.mxu .home .stats4>*{background:#102F50}
+/* question screen */
+#gameScreen::before{content:"";position:absolute;inset:-60px;z-index:-1;background:linear-gradient(90deg,rgba(4,13,28,.50),rgba(4,13,28,.12) 60%,rgba(4,13,28,0));pointer-events:none}
+.mx-port #gameScreen::before{background:linear-gradient(rgba(4,13,28,.20),rgba(4,13,28,.08) 45%,rgba(4,13,28,.50))}
+#gameScreen::after{content:"";position:absolute;inset:-60px;z-index:-1;background:#030A17;opacity:calc(var(--d,0)*.5);transition:opacity 1.2s;pointer-events:none}
+#gameScreen .stage{border:0;box-shadow:none;background:none;border-radius:0;padding:4px 4px 6px}
+.raft .logs{display:none}
+#gameScreen .raft{max-width:492px}
+.eqtop{color:#F6EBD0;text-align:center}
+.eqtop:not(:empty){padding:0 2px 12px}
+.eqtop .qtop *{color:inherit !important}.eqtop .qtop .n{color:#FFC95C !important}
+.eqtop .qtop{border:0;padding:0;color:#F6EBD0;line-height:1.25;text-shadow:0 3px 0 rgba(4,13,28,.55)}
+#gameScreen .fuse{position:relative;left:auto;right:auto;top:auto;height:6px;margin:0 0 14px;border:0;border-radius:3px;background:rgba(246,235,208,.20)}
+#gameScreen .board{background:#FFF8E7;border:4px solid var(--ol);border-radius:20px;box-shadow:none;padding:20px 14px 22px}
+#gameScreen .board:has(#bwrap>.work:empty:only-child){opacity:0;height:64px;padding:0}
+#gameScreen .explain{margin:12px 0 0;border:4px solid var(--ol);border-radius:18px;background:rgba(7,20,38,.90)}
+#gameScreen .tip{color:#FFC95C;text-shadow:0 3px 0 rgba(4,13,28,.65)}
+#gameScreen.fb .tip{padding-left:0}
+#gameScreen .ammo .shell,.mx-port #gameScreen .ammo .shell{border-width:3px;border-radius:18px;box-shadow:0 6px 0 var(--ol)}
+#gameScreen .ammo .shell:not([disabled]):active{transform:translateY(5px);box-shadow:0 1px 0 var(--ol)}
+#gameScreen .shell[disabled]:not(.okk),#gameScreen .ammo .shell.off[disabled]{background:#8796A4 !important;border-color:var(--ol) !important;color:#1B2C3E !important;opacity:1 !important;box-shadow:none !important}
+#gameScreen .ammo .shell.okk,#gameScreen .ammo .shell.show{background:#6FD8AC !important;border-color:var(--ol) !important;color:var(--ol) !important}
+/* Finn is always on the question screen */
+#gameScreen #fbFinn.fbfinn{grid-area:5/2;align-self:end;justify-self:end;display:flex !important;align-items:flex-end;justify-content:flex-end;width:auto;height:100%;max-height:184px;margin:0;padding-top:8px;opacity:1;transform:none}
+#gameScreen .fbfinn .fc-spr{flex:none;height:100%;aspect-ratio:1;background-repeat:no-repeat;transform-origin:50% 96%;animation:finnBreath 2.4s ease-in-out infinite}
+.gfsay{align-self:flex-start;margin:14px 4px 0 0;padding:9px 16px;border:3px solid var(--ol);border-radius:16px 16px 4px 16px;background:#FFF8E7;color:var(--ol);font:900 20px/1.2 "Nunito",sans-serif;white-space:nowrap;opacity:0;transform:scale(.85);transform-origin:100% 100%;transition:opacity .2s,transform .2s}
+.gfsay.on{opacity:1;transform:none}
+.mx-port #gameScreen #fbFinn.fbfinn{grid-area:tip;height:var(--fbw,72px)}
+.mx-port #gameScreen .stage{padding-bottom:22px}.mx-port #gameScreen .raft{margin:auto auto 0}
+.mx-port #gameScreen{--fbw:112px}html.mx-phone #gameScreen{--fbw:78px}
+.mx-port #gameScreen .tip{padding-right:calc(var(--fbw) + 10px)}
+.mx-port .gfsay{display:none}
+#gameScreen.storm #fbFinn.fbfinn,#gameScreen.gband #fbFinn.fbfinn{display:none !important}
+#gameScreen.storm .tip,#gameScreen.gband .tip{padding-right:0}
+#gameScreen.storm,#gameScreen.gband{--d:1.2 !important}
+#learnScreen::before{content:"";position:fixed;inset:0;z-index:-1;background:rgba(5,14,30,.55);pointer-events:none}
 </style>
 
 <header class="mx-top mxu" id="mxTop">
@@ -2098,6 +2143,12 @@ window.MXS = (() => {
     window.finnSay = function (mood, text, ms) {
       const bs = document.querySelector('#krkBand .fc-spr');           // in a boss fight Finn is already on screen: he reacts there
       if (bs && bs.offsetParent) { finnPlay(bs, mood, true); return; }
+      const gf = document.querySelector('#gameScreen:not([hidden]) #gfSpr');   // on the question screen Finn is always there: he reacts in his place
+      if (gf && gf.offsetParent) {
+        const sy = document.getElementById('gfSay'); finnPlay(gf, mood, true);
+        if (sy) { sy.textContent = text || ''; sy.classList.toggle('on', !!text); clearTimeout(tH); tH = setTimeout(() => sy.classList.remove('on'), ms || 2400); }
+        return;
+      }
       if (!(window.MX_PICS || {})['finn-wave']) return;
       if (!el) build();
       place();
@@ -2751,7 +2802,7 @@ window.MXS = (() => {
           goal = me.rk === 1 ? 'You are #1!' : above ? ((above.xp || 0) - (me.xp || 0) + 1) + ' XP to pass #' + above.rk : '';
         }
       }
-      return '<div class="dw' + (wordSeas().length ? '' : ' one') + '">' + wordsCard() + dailyCard() + '</div><div class="stats4">' + stat(lvRing(LL, 40), 'Lv ' + LL.level, 'Level') + stat(COIN, coinsLeft().toLocaleString('en'), 'Coins') +
+      return '<div class="dw' + (wordSeas().length ? '' : ' one') + '">' + wordsCard() + dailyCard() + '</div><div class="stats4">' +
           stat(STAR, T.stars + '<small>/' + T.max + '</small>', 'Stars') + stat(TROPHY, rk, 'in ' + esc(myLevelTag())) + '</div>' +
         '<div class="card voy"><h2 class="cz" style="margin:0;font-size:17px;letter-spacing:2px">TOP VOYAGERS</h2>' + voy + (goal ? '<span class="goal">' + goal + '</span>' : '') + '</div>';
     }

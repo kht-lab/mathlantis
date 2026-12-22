@@ -1072,7 +1072,7 @@ html.calm .kmts .kmt.sink .kmb{animation:none;transform:translateY(130px)}
     <div class="stage" id="stage">
       <span class="combo" id="combo" hidden></span>
       <div class="boss" id="boss" hidden></div>
-      <div class="raft"><div class="board" id="board"><div class="fuse"><i id="fuse"></i></div><div id="bwrap"></div></div><div class="logs"></div></div>
+      <div class="raft"><div class="eqtop" id="eqTop"></div><div class="fuse"><i id="fuse"></i></div><div class="board" id="board"><div id="bwrap"></div></div><div class="logs"></div></div>
       <div class="pond">
         <svg class="wfront" viewBox="0 0 400 30" preserveAspectRatio="none" aria-hidden="true">
           <g class="w2"><path d="M0,12 Q25,4 50,12 T100,12 T150,12 T200,12 T250,12 T300,12 T350,12 T400,12 T450,12 T500,12 V30 H0Z" fill="#1C4469"/></g>
@@ -1082,7 +1082,7 @@ html.calm .kmts .kmt.sink .kmb{animation:none;transform:translateY(130px)}
       <div class="explain" id="explain" hidden></div>
     </div>
     <div class="tip" id="tip"></div>
-    <div class="fbfinn" id="fbFinn" aria-hidden="true"><div id="gGator"></div></div>
+    <div class="fbfinn" id="fbFinn" aria-hidden="true"><b class="gfsay" id="gfSay"></b><div class="fc-spr" id="gfSpr"></div><div id="gGator" hidden></div></div>
     <div class="ammo" id="ammo"></div>
   </section>
 
@@ -1752,12 +1752,17 @@ html.calm .kmts .kmt.sink .kmb{animation:none;transform:translateY(130px)}
   function fitStage() {
     const st = $('#stage'), r = st && st.querySelector('.raft'); if (!r) return;
     r.style.zoom = '';
-    if (!document.documentElement.classList.contains('mx-phone')) return;
-    const over = st.scrollHeight - st.clientHeight; if (over <= 2) return;
-    const h = r.offsetHeight; if (h < 40) return;
-    r.style.zoom = Math.max(0.75, (h - over - 2) / h).toFixed(3);
+    let z = 1;                                              // a zoom also changes how lines wrap: measure again until it fits
+    for (let t = 0; t < 5; t++) {
+      const over = st.scrollHeight - st.clientHeight; if (over <= 2) return;
+      const h = r.getBoundingClientRect().height / (window.MX_ZOOM || 1); if (h < 40) return;
+      z = Math.max(0.66, Math.min(z - .02, z * (h - over - 2) / h)); r.style.zoom = z.toFixed(3);
+      if (z <= .66) return;
+    }
   }
   addEventListener('resize', () => requestAnimationFrame(fitStage));
+  { let t = 0; const mo = new MutationObserver(() => { clearTimeout(t); t = setTimeout(fitStage, 60); });   // a new working line or a hint: fit again
+    ['bwrap', 'explain'].forEach(id => { const n = document.getElementById(id); if (n) mo.observe(n, { childList: true, subtree: true, ...(id === "explain" ? { attributes: true, attributeFilter: ["hidden"] } : {}) }); }); }
   // the same rules as Code.gs (roundCoins_, roundXp_): the server still decides, this only lets the card show them at once
   const PRED = { star: 50, practice: 10, perfect: 5, answer: 2, xRound: 10, xAnswer: 2, xStar: 20, mastered: 0.5, dCoins: 30, dXp: 50 };
   function predictRound(before, now, first, n) {
@@ -2167,6 +2172,21 @@ html.calm .kmts .kmt.sink .kmb{animation:none;transform:translateY(130px)}
   }
   const step = () => G.q.steps[G.si];
   const SHELL_CLS = Object.assign({ tf: ' tf', four: ' sm', three: ' sm', num3: ' num', pic3: ' pic' }, typeof SEA_SHELLS === 'undefined' ? {} : SEA_SHELLS);   // answer button look per layout; a sea can add its own
+  /* the equation of the question stands in the sea, large; pictures, words and working stay on the cream paper */
+  function liftEq() {
+    const up = $('#eqTop'), w = $('#bwrap'), e = w.firstElementChild;
+    up.innerHTML = '';
+    if (!e || !e.matches('.expr.qtop') || w.children.length < 2 || e.querySelector('[id],[data-t]')) return;
+    up.appendChild(e);
+    fitEq();
+  }
+  function fitEq() {
+    const up = $('#eqTop'), e = up && up.firstElementChild; if (!e || !up.offsetWidth) return;
+    const phone = document.documentElement.classList.contains('mx-phone'), port = document.documentElement.classList.contains('mx-port'), rows = Math.max(1, e.querySelectorAll(':scope > div').length);
+    let fs = (phone ? 40 : port ? 64 : 58) - (rows > 1 ? (phone ? 8 : 12) : 0);
+    for (; fs > 22; fs -= 2) { e.style.fontSize = fs + 'px'; if (e.scrollWidth <= up.clientWidth + 1 && e.offsetHeight <= rows * fs * (e.querySelector('.fr,.frac') ? 2.9 : 1.62)) break; }
+  }
+  addEventListener('resize', () => requestAnimationFrame(fitEq));
   function showQ() {
     clearTimeout(G.timer); G.fxMs = 0; cmbEnd(false);
     const q = G.q = G.qs[G.qi];
@@ -2177,6 +2197,8 @@ html.calm .kmts .kmt.sink .kmb{animation:none;transform:translateY(130px)}
     board.classList.toggle('tf', !!q.tf);
     $$('#board .stampv').forEach(x => x.remove());
     $('#bwrap').innerHTML = q.board;
+    liftEq(); $('#gameScreen').style.setProperty('--d', (G.qi / Math.max(1, G.qs.length)).toFixed(2));
+    { const f = $('#gfSpr'); if (f && !f.__loop && window.finnLoop) finnLoop(f, 'think', 2600); }
     $('#explain').hidden = true;
     setGator('shut look');
     const f = $('#fuse'); f.classList.remove('run'); void f.offsetWidth; f.style.animationDuration = (FAST_SEC * q.steps.length) + 's'; f.style.animationPlayState = ''; f.classList.add('run');

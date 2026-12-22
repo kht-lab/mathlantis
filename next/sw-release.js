@@ -5,7 +5,7 @@ const VERSION = 'mx-2.9.7';
 const FILES = [
   './', 'index.html', 'manifest.webmanifest',
   'app/config.js', 'app/app.js', 'app/shell.html', 'app/pics/pics.js',
-  'app/pics/logo-s.webp', 'app/pics/waves.png', 'app/pics/key-gold.png', 'app/pics/finn-wave.webp',
+  'app/pics/logo-s.webp', 'app/pics/waves.png', 'app/pics/sea-deep.jpg', 'app/pics/key-gold.png', 'app/pics/finn-wave.webp',
   'seas/harbour.html',
   'icons/icon-192.png', 'icons/apple-touch-icon.png'
 ];
