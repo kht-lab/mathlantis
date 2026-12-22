@@ -1111,26 +1111,12 @@ html.calm .kmts .kmt.sink .kmb{animation:none;transform:translateY(130px)}
    
   const OL = '#0A1726';
   let FINN = null;   
+  /* Finn is always the moving Finn: four strips (wave · happy · cheer · oops), each looped by CSS; the classes only choose which strip shows. */
+  const FSTRIP = { n: ['finn-wave', 5], o: ['finn-cheer', 6], h: ['finn-happy', 6], s: ['finn-oops', 5] };
   function gator(cls) {
-    if (FINN) return '<svg class="gator finn ' + (cls || '') + '" viewBox="0 0 100 100" aria-hidden="true"><g class="gb">' +
-      ['n', 'o', 'h', 's'].map(k => '<image class="f-' + k + '" href="' + FINN[k] + '" x="0" y="0" width="100" height="100"/>').join('') + '</g></svg>';
-    let teethL = '', teethU = '';
-    for (let x = 60; x <= 108; x += 12) {
-      teethL += '<path d="M' + x + ',48 l5,-8 l5,8 Z" fill="#fff" stroke="' + OL + '" stroke-width="2" stroke-linejoin="round"/>';
-      teethU += '<path d="M' + x + ',52 l5,8 l5,-8 Z" fill="#fff" stroke="' + OL + '" stroke-width="2" stroke-linejoin="round"/>';
-    }
-    return '<svg class="gator ' + (cls || '') + '" viewBox="0 0 134 94" aria-hidden="true"><g class="gb">' +
-      '<ellipse cx="30" cy="66" rx="28" ry="21" fill="#4FB37C" stroke="' + OL + '" stroke-width="3"/>' +
-      '<circle cx="14" cy="54" r="4.5" fill="#2E7D53"/><circle cx="24" cy="49" r="4.5" fill="#2E7D53"/><circle cx="35" cy="47" r="4" fill="#2E7D53"/>' +
-      '<g class="gm"><path d="M44,50 L127,22 L127,80 Z" fill="#B23A52" stroke="' + OL + '" stroke-width="3" stroke-linejoin="round"/><path d="M58,57 Q88,52 116,60" stroke="#FF8C91" stroke-width="6" fill="none" stroke-linecap="round"/></g>' +
-      '<g class="jl"><path d="M40,48 H116 Q126,48 126,56 Q126,64 116,64 H44 Z" fill="#4FB37C" stroke="' + OL + '" stroke-width="3" stroke-linejoin="round"/>' + teethL + '</g>' +
-      '<g class="ju"><path d="M40,33 H118 Q130,33 130,42.5 Q130,52 118,52 H42 Z" fill="#4FB37C" stroke="' + OL + '" stroke-width="3" stroke-linejoin="round"/>' + teethU + '<circle cx="121" cy="38" r="3" fill="#2E7D53"/></g>' +
-      '<circle cx="44" cy="49" r="20" fill="#4FB37C" stroke="' + OL + '" stroke-width="3"/>' +
-      '<circle cx="50" cy="28" r="12.5" fill="#4FB37C" stroke="' + OL + '" stroke-width="3"/>' +
-      '<circle cx="52" cy="27" r="8" fill="#fff" stroke="' + OL + '" stroke-width="2"/>' +
-      '<g class="pupil"><circle cx="55" cy="27" r="4" fill="' + OL + '"/><circle cx="56.6" cy="25.4" r="1.4" fill="#fff"/></g>' +
-      '<ellipse cx="51" cy="56" rx="6" ry="3.5" fill="#FF8C91" opacity=".75"/>' +
-      '</g></svg>';
+    const P = window.MX_PICS || {};
+    return '<svg class="gator finn ' + (cls || '') + '" viewBox="0 0 100 100" aria-hidden="true"><g class="gb"><g class="fbr"><svg x="0" y="0" width="100" height="100" viewBox="0 0 100 100" overflow="hidden">' +
+      Object.keys(FSTRIP).map(k => '<image class="f-' + k + ' fst' + FSTRIP[k][1] + '" href="' + (P[FSTRIP[k][0]] || '') + '" x="0" y="0" width="' + FSTRIP[k][1] * 100 + '" height="100" preserveAspectRatio="none"/>').join('') + '</svg></g></g></svg>';
   }
   function starPath(cx, cy, R, r) {
     let d = '';
@@ -1392,15 +1378,7 @@ html.calm .kmts .kmt.sink .kmb{animation:none;transform:translateY(130px)}
         const z = 124, sx = side > 0 ? L.x + g.W / 2 - 30 : L.x - g.W / 2 - z + 30, sy = wy - Math.round(z * .70);
         s += '<defs><clipPath id="finnWater"><rect x="' + (sx - 10) + '" y="' + (sy - 10) + '" width="' + (z + 20) + '" height="' + Math.round(z * .76 + 10) + '"/></clipPath></defs>' +
           '<g class="mswim"><g class="mascot"><g clip-path="url(#finnWater)"><svg class="fsw" x="' + sx + '" y="' + sy + '" width="' + z + '" height="' + z + '" viewBox="0 0 240 240"' + (side < 0 ? ' style="transform:scaleX(-1);transform-box:fill-box;transform-origin:center"' : '') + '><image href="' + SW + '" width="1440" height="240"/></svg></g></g></g>';
-      } else
-      s += '<defs><clipPath id="finnWater"><rect x="' + (fx - 20) + '" y="' + (fy - 20) + '" width="' + (fs + 40) + '" height="' + (wy - fy + 22) + '"/></clipPath></defs>' +
-        '<g class="mswim"><g class="bob mascot"><g clip-path="url(#finnWater)">' + gator('').replace('<svg ', '<svg x="' + fx + '" y="' + fy + '" width="' + fs + '" height="' + fs + '" ') + '</g>' +
-        '<path class="wl1" d="M' + (fx + 2) + ',' + wy + ' q12,-7 24,0 t24,0 t24,0 t24,0" fill="none" stroke="#8EC5FF" stroke-width="3" stroke-opacity=".75" stroke-linecap="round"/>' +
-        '<path class="wl2" d="M' + (fx + 22) + ',' + (wy + 9) + ' q9,-5 18,0 t18,0" fill="none" stroke="#8EC5FF" stroke-width="2.5" stroke-opacity=".4" stroke-linecap="round"/></g></g>';
-    } else {
-      const gx = fx + 6, gy = wy - 50;
-      s += '<g class="bob mascot">' + gator('shut').replace('<svg ', '<svg x="' + gx + '" y="' + gy + '" width="78" height="55" ') +
-        '<path d="M' + (gx - 6) + ',' + (gy + 50) + ' q12,-8 24,0 t24,0 t24,0 t24,0" fill="#12355B" stroke="#8EC5FF" stroke-width="2.5" stroke-opacity=".6"/></g>';
+      }
     }
     $('#mapSvg').innerHTML = s;
     fitPlates();

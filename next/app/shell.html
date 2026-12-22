@@ -340,13 +340,13 @@ html.mx-img .mx-boot-word{display:block;max-width:300px;margin:0 auto 6px;paddin
 @media (max-width:370px){ .mx-logo-word{font-size:1.12rem} .mx-stat{font-size:.98rem} .mx-stat small{display:none} .mx-stats{gap:6px} }
 
  
-.gator .ju,.gator .jl,.gator .gm{transform-box:view-box;transform-origin:44px 49px;transition:transform .22s ease}
-.gator .ju{transform:rotate(-15deg)}
-.gator .jl{transform:rotate(13deg)}
-.gator.shut .ju,.gator.shut .jl{transform:rotate(0deg)}
-.gator.shut .gm{transform:scaleY(.05)}
-.gator .pupil{transition:transform .25s}
-.gator.look .pupil{transform:translateY(-3px)}
+/* the moving Finn: frames, then a short rest while he breathes */
+.gator .fbr{transform-box:view-box;transform-origin:50% 98%;animation:finnBreath 2.4s ease-in-out infinite}
+.gator .fst5{animation:finnF5 2.6s step-end infinite}
+.gator .fst6{animation:finnF6 2.4s step-end infinite}
+@keyframes finnBreath{50%{transform:scale(1.015,1.03)}}
+@keyframes finnF5{0%{transform:translateX(0)}8%{transform:translateX(-100px)}16%{transform:translateX(-200px)}24%{transform:translateX(-300px)}32%{transform:translateX(-400px)}56%{transform:translateX(0)}}
+@keyframes finnF6{0%{transform:translateX(0)}5%{transform:translateX(-100px)}10%{transform:translateX(-200px)}16%{transform:translateX(-300px)}22%{transform:translateX(-400px)}28%{transform:translateX(-500px)}66%{transform:translateX(0)}}
 .gator.finn image{opacity:0}
 .gator.finn .f-n{opacity:1}
 .gator.finn.no .f-n,.gator.finn.happy .f-n{opacity:0}
@@ -1847,26 +1847,12 @@ window.MXS = (() => {
       '<text x="17" y="20" text-anchor="middle" font-family="Trebuchet MS,sans-serif" font-weight="900" font-size="13" fill="' + OL + '">' + rk + '</text></svg>';
   }
   
+  /* Finn is always the moving Finn: four strips (wave · happy · cheer · oops), each looped by CSS; the classes only choose which strip shows. */
+  const FSTRIP = { n: ['finn-wave', 5], o: ['finn-cheer', 6], h: ['finn-happy', 6], s: ['finn-oops', 5] };
   function gator(cls) {
-    if (FINN) return '<svg class="gator finn ' + (cls || '') + '" viewBox="0 0 100 100" aria-hidden="true"><g class="gb">' +
-      ['n', 'o', 'h', 's'].map(k => '<image class="f-' + k + '" href="' + FINN[k] + '" x="0" y="0" width="100" height="100"/>').join('') + '</g></svg>';
-    let teethL = '', teethU = '';
-    for (let x = 60; x <= 108; x += 12) {
-      teethL += '<path d="M' + x + ',48 l5,-8 l5,8 Z" fill="#fff" stroke="' + OL + '" stroke-width="2" stroke-linejoin="round"/>';
-      teethU += '<path d="M' + x + ',52 l5,8 l5,-8 Z" fill="#fff" stroke="' + OL + '" stroke-width="2" stroke-linejoin="round"/>';
-    }
-    return '<svg class="gator ' + (cls || '') + '" viewBox="0 0 134 94" aria-hidden="true"><g class="gb">' +
-      '<ellipse cx="30" cy="66" rx="28" ry="21" fill="#4FB37C" stroke="' + OL + '" stroke-width="3"/>' +
-      '<circle cx="14" cy="54" r="4.5" fill="#2E7D53"/><circle cx="24" cy="49" r="4.5" fill="#2E7D53"/><circle cx="35" cy="47" r="4" fill="#2E7D53"/>' +
-      '<g class="gm"><path d="M44,50 L127,22 L127,80 Z" fill="#B23A52" stroke="' + OL + '" stroke-width="3" stroke-linejoin="round"/><path d="M58,57 Q88,52 116,60" stroke="#FF8C91" stroke-width="6" fill="none" stroke-linecap="round"/></g>' +
-      '<g class="jl"><path d="M40,48 H116 Q126,48 126,56 Q126,64 116,64 H44 Z" fill="#4FB37C" stroke="' + OL + '" stroke-width="3" stroke-linejoin="round"/>' + teethL + '</g>' +
-      '<g class="ju"><path d="M40,33 H118 Q130,33 130,42.5 Q130,52 118,52 H42 Z" fill="#4FB37C" stroke="' + OL + '" stroke-width="3" stroke-linejoin="round"/>' + teethU + '<circle cx="121" cy="38" r="3" fill="#2E7D53"/></g>' +
-      '<circle cx="44" cy="49" r="20" fill="#4FB37C" stroke="' + OL + '" stroke-width="3"/>' +
-      '<circle cx="50" cy="28" r="12.5" fill="#4FB37C" stroke="' + OL + '" stroke-width="3"/>' +
-      '<circle cx="52" cy="27" r="8" fill="#fff" stroke="' + OL + '" stroke-width="2"/>' +
-      '<g class="pupil"><circle cx="55" cy="27" r="4" fill="' + OL + '"/><circle cx="56.6" cy="25.4" r="1.4" fill="#fff"/></g>' +
-      '<ellipse cx="51" cy="56" rx="6" ry="3.5" fill="#FF8C91" opacity=".75"/>' +
-      '</g></svg>';
+    const P = window.MX_PICS || {};
+    return '<svg class="gator finn ' + (cls || '') + '" viewBox="0 0 100 100" aria-hidden="true"><g class="gb"><g class="fbr"><svg x="0" y="0" width="100" height="100" viewBox="0 0 100 100" overflow="hidden">' +
+      Object.keys(FSTRIP).map(k => '<image class="f-' + k + ' fst' + FSTRIP[k][1] + '" href="' + (P[FSTRIP[k][0]] || '') + '" x="0" y="0" width="' + FSTRIP[k][1] * 100 + '" height="100" preserveAspectRatio="none"/>').join('') + '</svg></g></g></svg>';
   }
 
   
@@ -1912,13 +1898,9 @@ window.MXS = (() => {
     r.classList.add('mx-img');
     $('#mxLogoMark').innerHTML = ''; $('#mxBootLogo').innerHTML = '';
   });
-  loadPics(['finn', 'finn-o', 'finn-h', 'finn-s'], true, urls => {
-    FINN = { n: urls.finn, o: urls['finn-o'], h: urls['finn-h'], s: urls['finn-s'] };
-    document.documentElement.classList.add('mx-finn');
-    if (!$('#mxBoot').hidden) $('#mxBootFinn').innerHTML = gator('look');
-    if (screen === 'home') renderHome();
-    finnWaiters.forEach(f => { try { f(FINN); } catch (e) { } });
-  });
+  FINN = { n: 'finn-wave', o: 'finn-cheer', h: 'finn-happy', s: 'finn-oops' };   // names only: gator() draws the strips
+  document.documentElement.classList.add('mx-finn');
+  if (!$('#mxBoot').hidden) $('#mxBootFinn').innerHTML = gator('look');
   
   function onFinn(f) { finnWaiters.push(f); if (FINN) f(FINN); }
   

@@ -115,7 +115,6 @@
     if (!box.hidden) return;
     $('#mxSplash').hidden = true;
     const P = window.MX_PICS || {};
-    if (P['finn-o']) $('#mxSiFinn').src = P['finn-o'];
     if (P.word) $('#mxSiWord').src = P.word;
     box.hidden = false;
     signMsg(C.API_URL ? '' : 'Mathlantis is not ready yet. Please ask your teacher.', !C.API_URL);
@@ -264,6 +263,9 @@
       }).catch(() => { });
     }).catch(() => { });
   }
+
+  /* ---------- the moving Finn on the first screens ---------- */
+  { const src = (window.MX_PICS || {})['finn-wave']; if (src) ['#mxSpFinn', '#mxSiFinn'].forEach(q => { const n = $(q); if (n) n.style.backgroundImage = 'url("' + src + '")'; }); }
 
   /* ---------- go ---------- */
   $('#mxSplashRetry').addEventListener('click', () => location.reload());
