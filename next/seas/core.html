@@ -12,7 +12,7 @@
   --blue:#8EC5FF; --gold:#F4B63F; --violet:#C9A7FF;
   --line:rgba(142,197,255,.22); --line-strong:rgba(142,197,255,.45);
   --good:#56D9A4; --bad:#FF8C91;
-  --serif:Cambria,Georgia,"Times New Roman",serif;
+  --serif:"STIX Two",Cambria,Georgia,"Times New Roman",serif;
    
   --ol:#0A1726; --cream:#F6EBD0; --cream2:#E9DBB8; --sand:#EED9A8; --sand2:#D2AE6E; --sand3:#B38C50;
   --grass:#5FBF86; --gator:#4FB37C; --gatorD:#2E7D53; --wood:#B9824E; --woodD:#8A5A32; --mouth:#B23A52;
@@ -772,7 +772,6 @@ html.calm .vwater,html.calm .vamb{display:none}
 </style>
 <style id="stormcss">
 /* ===== picture islands on the map (Dec 2026) ===== */
-.vsea::before{content:"";position:absolute;inset:0;z-index:0;background:rgba(18,92,136,.36);pointer-events:none}
 .vscroll{z-index:1}
 .vsea::after{box-shadow:none}
 .isl.locked .art,.isl.cur.locked .art,.isl.boss.locked .art{filter:none !important;opacity:.9}
@@ -1084,7 +1083,7 @@ html.calm .kmts .kmt.sink .kmb{animation:none;transform:translateY(130px)}
     <div class="stage" id="stage">
       <span class="combo" id="combo" hidden></span>
       <div class="boss" id="boss" hidden></div>
-      <div class="raft"><div class="eqtop" id="eqTop"></div><div class="fuse"><i id="fuse"></i></div><div class="board" id="board"><div id="bwrap"></div></div><div class="logs"></div></div>
+      <div class="raft"><div class="eqtop" id="eqTop"></div><div class="board" id="board"><div id="bwrap"></div></div><div class="logs"></div></div>
       <div class="pond">
         <svg class="wfront" viewBox="0 0 400 30" preserveAspectRatio="none" aria-hidden="true">
           <g class="w2"><path d="M0,12 Q25,4 50,12 T100,12 T150,12 T200,12 T250,12 T300,12 T350,12 T400,12 T450,12 T500,12 V30 H0Z" fill="#1C4469"/></g>
@@ -1397,8 +1396,8 @@ html.calm .kmts .kmt.sink .kmb{animation:none;transform:translateY(130px)}
       const fy = wy - Math.round(fs * 0.8);
       const SW = (window.MX_PICS || {})['finn-swim'];
       if (SW) {                                  // Finn swims beside the island: a 6-frame strip that loops (finnSwimTick)
-        const z = 62, bw = 88, bx = side > 0 ? L.x + g.W / 2 - 16 : L.x - g.W / 2 - bw + 16, byy = wy + 12 - bw, sx = bx + 33, sy = byy + 18;   // Finn sails: his boat waits beside the island
-        s += '<g class="mswim"><g class="mascot"><image href="' + ((window.MX_PICS || {})['fi-boat'] || '') + '" x="' + bx + '" y="' + byy + '" width="' + bw + '" height="' + bw + '"/><svg class="fsw" x="' + sx + '" y="' + sy + '" width="' + z + '" height="' + z + '" viewBox="0 0 240 240"><image href="' + ((window.MX_PICS || {})['finn-happy'] || SW) + '" width="1440" height="240"/></svg></g></g>';
+        const z = 58, bw = 96, bx = side > 0 ? L.x + g.W / 2 - 16 : L.x - g.W / 2 - bw + 16, bh = 105, byy = wy + 18 - bh, sx = bx + 45, sy = byy + 21;   // Finn sails: his boat waits beside the island
+        s += '<g class="mswim"><g class="mascot"><image href="' + ((window.MX_PICS || {})['fi-boat'] || '') + '" x="' + bx + '" y="' + byy + '" width="' + bw + '" height="' + bh + '"/><svg class="fsw" x="' + sx + '" y="' + sy + '" width="' + z + '" height="' + z + '" viewBox="0 0 240 240"><image href="' + ((window.MX_PICS || {})['finn-happy'] || SW) + '" width="1440" height="240"/></svg></g></g>';
       }
       if (false) { const z = 124, sx = 0, sy = 0;
         s += '<defs><clipPath id="finnWater"><rect x="' + (sx - 10) + '" y="' + (sy - 10) + '" width="' + (z + 20) + '" height="' + Math.round(z * .76 + 10) + '"/></clipPath></defs>' +
@@ -2104,7 +2103,6 @@ html.calm .kmts .kmt.sink .kmb{animation:none;transform:translateY(130px)}
     show('gameScreen'); showQ();
   }
   function renderPips() {
-    { const L = LEVELS[G.level], o = L && (L.no = G.level, artOf(L, 'n')), u = o && (window.MX_PICS || {})[o.src]; $('#gameScreen').style.setProperty('--isl', u ? 'url(' + u + ')' : 'none'); }   // the island you are on stands in the corner
     $('#pips').innerHTML = G.qs.map((q, i) => '<i class="' + (G.res[i] || (i === G.qi ? 'cur' : '')) + (q.review ? ' rv' : '') + '"></i>').join('');
   }
   function setGator(cls) { $('#gGator').innerHTML = gator(cls); finnFb(cls); }
@@ -2228,7 +2226,6 @@ html.calm .kmts .kmt.sink .kmb{animation:none;transform:translateY(130px)}
     { const f = $('#gfSpr'); if (f && !f.__loop && window.finnLoop) finnLoop(f, 'think', 2600); }
     $('#explain').hidden = true;
     setGator('shut look');
-    const f = $('#fuse'); f.classList.remove('run'); void f.offsetWidth; f.style.animationDuration = (FAST_SEC * q.steps.length) + 's'; f.style.animationPlayState = ''; f.classList.add('run');
     updateCombo(false);
     renderStep();
   }
@@ -2315,7 +2312,6 @@ html.calm .kmts .kmt.sink .kmb{animation:none;transform:translateY(130px)}
         return;
       }
       rightFx(btn, !G.mistake && !G.q.review);
-      $('#fuse').style.animationPlayState = 'paused';
       setGator(st.flip ? 'spin' : ''); await sleep(30);
       $('#gGator .gator').classList.add('chomp'); SFX.right(); setTimeout(SFX.chomp, 120);
       const wl = $('#work .wl:last-child'); if (wl) wl.classList.add('ok');
@@ -2324,8 +2320,6 @@ html.calm .kmts .kmt.sink .kmb{animation:none;transform:translateY(130px)}
       if (!G.mistake) {
         if (!G.q.review) G.first++; G.combo++; G.best = Math.max(G.best, G.combo); G.res[G.qi] = 'r';
         if (FINN && G.combo >= 5 && G.combo % 5 === 0) comboFx();
-        const fast = (Date.now() - G.t0) / 1000 <= FAST_SEC * G.q.steps.length;
-        if (fast) setTimeout(() => floatAt('⚡ Fast!', fx, fy - 4, 'fast'), 250);
         updateCombo(G.combo >= 2);
       } else G.res[G.qi] = 'h';
       floatAt('✓', fx, fy - 30);

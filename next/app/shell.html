@@ -409,7 +409,7 @@ html.calm *,html.calm *::before,html.calm *::after{animation:none !important;tra
   --gold:#F4B63F;--gold-d:#C98F1C;--sea:#2E86AB;--sky:#8EC5FF;--mint:#56D9A4;--coral:#E9875B;--coral-2:#FBDCCB;--coral-d:#C9582B;--muted:#9FB6CC;--muted-ink:#4A5563;
   --tbh:72px;--nvh:0px;--app-w:1180px;--app-h:820px;--ease-out:cubic-bezier(.23,1,.32,1)}
 .mx-port{--nvh:78px}
-html{background:#0B2140 url(../app/pics/sea.jpg) 58% 40%/cover no-repeat !important}
+html{background:#0B2140 url(app/pics/bg-city.jpg) 58% 40%/cover no-repeat !important}
 html.mx-port body.tabs,html.mx-land body.tabs{padding-bottom:calc(var(--nvh) + var(--safeB))}
 .mxu,.mxu *{box-sizing:border-box}
 .mxu{font-family:"Nunito","Trebuchet MS",system-ui,sans-serif}
@@ -668,7 +668,7 @@ body.focus .mxu-toast{top:calc(var(--safeT,0px) + 12px)}
 @keyframes mxtoast{from{opacity:0;transform:translate(-50%,-8px) scale(.96)}}
 
 /* ---- loading ---- */
-.mx-boot.mxu{background:linear-gradient(rgba(5,14,30,.25),rgba(5,14,30,.55)),#0B2140 url(../app/pics/sea.jpg) 58% 40%/cover}
+.mx-boot.mxu{background:linear-gradient(rgba(5,14,30,.25),rgba(5,14,30,.55)),#0B2140 url(app/pics/bg-city.jpg) 58% 40%/cover}
 .mx-boot.mxu .mx-bootcard{margin-top:-60px;max-width:520px;display:flex;flex-direction:column;align-items:center;gap:14px}
 .mx-boot.mxu .mx-boot-logo{width:150px;height:150px;background:var(--mx-logo) center/contain no-repeat}
 .mx-boot.mxu .mx-boot-word{width:440px;max-width:100%;height:72px;background:var(--mx-word) center/contain no-repeat;border:0;box-shadow:none;padding:0;margin:0}
@@ -1749,43 +1749,59 @@ html.mx-phone .mxu .dw{grid-template-columns:340px !important;width:340px}
 #gameScreen.storm,#gameScreen.gband{--d:1.2 !important}
 #learnScreen::before{content:"";position:fixed;inset:0;z-index:-1;background:rgba(5,14,30,.55);pointer-events:none}
 /* ===================== Flat sea look (Dec 2026): painted sea, picture islands, dark outlines; cream = tap, gold = the next step, green = right, grey = wrong / locked ===================== */
-html{background:linear-gradient(rgba(20,98,144,.38),rgba(12,62,104,.52)),#14466F url(../app/pics/sea.jpg) center/640px auto repeat !important}
-.mx-boot.mxu{background:linear-gradient(rgba(20,98,144,.30),rgba(9,44,80,.62)),#14466F url(../app/pics/sea.jpg) center/640px auto repeat !important}
+@font-face{font-family:"STIX Two";font-weight:400;font-style:normal;font-display:block;src:url(app/fonts/stix-r4.woff2) format("woff2")}
+@font-face{font-family:"STIX Two";font-weight:700;font-style:normal;font-display:block;src:url(app/fonts/stix-r7.woff2) format("woff2")}
+@font-face{font-family:"STIX Two";font-weight:400;font-style:italic;font-display:block;src:url(app/fonts/stix-i4.woff2) format("woff2")}
+@font-face{font-family:"STIX Two";font-weight:700;font-style:italic;font-display:block;src:url(app/fonts/stix-i7.woff2) format("woff2")}
+html{background:linear-gradient(rgba(8,52,92,.20),rgba(8,44,80,.34)),#0F4A78 url(app/pics/bg-city.jpg) center/cover no-repeat !important}
+html.mx-onhome{background:url(app/pics/bg-sea.jpg) center top/cover no-repeat,#0E4F82 !important}
+html[data-scr="shop"]{background:url(app/pics/bg-sea.jpg) center top/cover no-repeat,#0E4F82 !important}
+html.mx-port.mx-onhome,html.mx-port[data-scr="shop"]{background:url(app/pics/bg-sea.jpg) 50% 0/auto 84% no-repeat,#0D4677 url(app/pics/bg-map.jpg) center bottom/520px auto repeat !important}
+.mx-boot.mxu{background:linear-gradient(rgba(10,52,92,.10),rgba(9,44,80,.42)),#0E4F82 url(app/pics/bg-sea.jpg) center/cover no-repeat !important}
 .mx-scr:not(#mxHome)::before,#mxHome::before,#learnScreen::before{background:none !important}
 .mxu.mx-top{background:#0F2438;border-bottom:3px solid var(--ink,#0A1726)}
 .mxu .band{background:#13304C;border-bottom:3px solid var(--ink)}
 /* one picture for each page, on its title bar */
 .mxu .band h1{position:relative;display:flex;align-items:center}
 .mxu .band h1::before{content:"";flex:none;width:58px;height:54px;margin:-8px 12px -8px 0;background:center/contain no-repeat}
-#mxBoard .band h1::before{background-image:url(app/pics/fi-steps.png)}
-#mxShop .band h1::before{background-image:url(app/pics/fi-chest.png)}
-#mxMe .band h1::before{background-image:url(app/pics/fi-boat.png)}
-#mxSet .band h1::before{background-image:url(app/pics/fi-dial.png)}
-#mxWords .band h1::before{background-image:url(app/pics/fi-jar.png)}
+#mxBoard .band h1::before{background-image:url(app/pics/ic-ranks.png)}
+#mxShop .band h1::before{background-image:url(app/pics/ic-shop.png)}
+#mxMe .band h1::before{background-image:url(app/pics/ic-progress.png)}
+#mxSet .band h1::before{background-image:url(app/pics/ic-wheel.png)}
+#mxWords .band h1::before{background-image:url(../app/pics/word-scroll.webp)}
 #mxTeach .band h1::before{display:none}
 html.mx-phone .mxu .band h1::before{width:38px;height:36px;margin:-6px 8px -6px 0}
 .mxu .label{color:#E4F1FA;text-shadow:0 2px 0 rgba(8,34,60,.7)}
 .mxu .card{box-shadow:0 5px 0 var(--ink)}
 .mxu .tile,.mxu .home .stats4>*{background:#13304C;border:3px solid var(--ink);box-shadow:0 5px 0 var(--ink)}
 .mxu .empty{color:#E4F1FA}
-/* ---- Home: a row of chapter islands ---- */
-.mxu .home .h-sec{margin:0;text-align:center;font-size:25px;letter-spacing:.04em;color:#FFE3A0;text-shadow:0 3px 0 #0A1726}
+/* menu bar: small pictures in the same style */
+.mxu-tab{font:900 17px "Nunito",sans-serif;letter-spacing:.2px;text-transform:none;gap:9px;color:rgba(246,235,208,.72)}
+.mxu-tab .ti{width:36px;height:36px}.mxu-tab .ti img,#mxGear img{display:block;width:100%;height:100%;object-fit:contain}
+.mxu-tab:not(.on) .ti{opacity:.82}.mxu-tab.on .ti{transform:scale(1.12)}
+#mxGear img{width:34px;height:34px;margin:auto}
+.mx-port .mxu-tab{font-size:14px;gap:2px}.mx-port .mxu-tab .ti{width:34px;height:34px}
+html.mx-phone .mxu-tab{font-size:12px;gap:1px}html.mx-phone .mxu-tab .ti{width:29px;height:29px}
+/* ---- Home: a row of chapters, each a stone number in the sea ---- */
+.mxu .home .h-sec{margin:0;justify-self:center;align-self:center;padding:7px 22px 6px;text-align:center;font-size:22px;letter-spacing:.04em;color:#FFE3A0;background:#13304C;border:3px solid var(--ink);border-radius:12px;box-shadow:0 4px 0 var(--ink);text-shadow:none}
 .mxu .carousel{height:322px}
 .mxu .carousel .ctrack{inset:0;perspective:none;overflow:hidden}
 .mxu .carousel .seacard.isle{width:264px;height:316px;padding:0;overflow:visible;background:none;border:0;border-radius:0;box-shadow:none;align-items:center;display:block;text-align:center}
 .isle .ia{position:relative;height:222px}
-.isle .ia .rp{position:absolute;left:3%;right:3%;bottom:-6px;height:84px;border-radius:50%;background:rgba(120,205,226,.28);border:3px dashed rgba(205,242,250,.6)}
-.isle .ia .ip{position:absolute;bottom:0;display:block}
-.isle .ia .in{position:absolute;transform:translate(-50%,-50%);font:900 58px/1 "Cinzel",Georgia,serif;color:#FA9F1C;-webkit-text-stroke:0;text-shadow:-1px -2px 0 #6E4A1C,1px 1px 0 #FFE9B8}
-.isle .ia .in.s{font-size:30px}
+.isle .ia .rp{position:absolute;left:3%;right:3%;bottom:-16px;height:66px;border-radius:50%;background:rgba(120,205,226,.28);border:3px dashed rgba(205,242,250,.6)}
+.isle .ia .stn{position:absolute;left:0;right:0;bottom:12px;height:178px;display:flex;justify-content:center;align-items:flex-end}
+.isle .ia .stn img{display:block;height:100%;width:auto;margin:0 -3px}
+.isle .ia .stn.n2{height:140px}
+.isle .ia .wv{position:absolute;left:50%;bottom:-8px;width:228px;margin-left:-114px}
+.isle .pl .dn{flex:none;width:24px;height:24px}.isle .pl .dn svg{display:block;width:100%;height:100%}
 .isle .pl{position:relative;display:inline-flex;align-items:center;gap:8px;max-width:100%;margin-top:10px;padding:6px 14px;border:3px solid var(--ink);border-radius:12px;background:var(--cream);box-shadow:0 4px 0 var(--ink);font:900 17px/1.12 "Nunito",sans-serif;color:var(--ink)}
 .isle .pl small{flex:none;padding:2px 7px;border-radius:7px;background:var(--cb,#3E8EDE);color:#fff;font:900 13px/1.2 "Nunito",sans-serif}
-.isle .st{margin-top:7px;font:900 19px/1 "Nunito",sans-serif;color:#F4C45A;text-shadow:0 2px 0 #0A1726}
+.isle .st{display:table;margin:7px auto 0;padding:4px 12px;border-radius:9px;background:rgba(15,36,56,.86);font:900 17px/1.15 "Nunito",sans-serif;color:#F4C45A}
 .mxu .btn.play{height:78px;letter-spacing:.06em}
 .mxu .hello .gator.fc-spr{animation:none}
-.hboat{position:relative;flex:none;width:150px;height:140px;animation:hbob 2.2s ease-in-out infinite alternate}
+.hboat{position:relative;flex:none;width:150px;height:150px;animation:hbob 2.2s ease-in-out infinite alternate}
 .hboat>img{position:absolute;left:0;bottom:0;width:140px}
-.hboat .gator{position:absolute !important;left:56px;bottom:12px;width:92px !important;height:92px !important}
+.hboat .gator{position:absolute !important;left:66px;bottom:36px;width:72px !important;height:72px !important}
 @keyframes hbob{from{transform:translateY(-2px) rotate(-1.6deg)}to{transform:translateY(4px) rotate(1.8deg)}}
 html.calm .hboat{animation:none}
 .mxu .bubble{background:#FFFDF6}
@@ -1793,7 +1809,7 @@ html.mx-land .mxu .home{grid-template-columns:minmax(0,1fr) 330px minmax(0,1fr);
 html.mx-land .mxu .home>section{display:contents !important}
 html.mx-land .mxu .home .h-sec{grid-area:sec}
 html.mx-land .mxu .home .carousel{grid-area:car}
-html.mx-land .mxu .home .hello{grid-area:hel;height:124px;gap:4px;align-items:center}
+html.mx-land .mxu .home .hello{grid-area:hel;height:132px;gap:4px;align-items:center}
 html.mx-land .mxu .home .hello .bubble{font-size:18px;padding:8px 14px;margin:0}
 html.mx-land .mxu .home .hello .bubble small{font-size:14px}
 html.mx-land .mxu .home #mxPlay{grid-area:ply;width:100%}
@@ -1805,20 +1821,20 @@ html.mx-land .mxu .home .voy .podium .blk{font-size:16px}
 html.mx-land .mxu .home .voy .podium .p1 .blk{height:34px !important}html.mx-land .mxu .home .voy .podium .p2 .blk{height:26px !important}html.mx-land .mxu .home .voy .podium .p3 .blk{height:24px !important}
 html.mx-land .mxu .home .voy .merow{display:none}
 html.mx-port:not(.mx-phone) .mxu .home{gap:6px;padding-top:6px;padding-bottom:8px}
-html.mx-port:not(.mx-phone) .mxu .carousel{height:292px}
-html.mx-port:not(.mx-phone) .mxu .carousel .seacard.isle{height:288px}html.mx-port:not(.mx-phone) .isle .ia{height:196px}
-html.mx-port:not(.mx-phone) .mxu .hello{height:112px}html.mx-port:not(.mx-phone) .hboat{height:112px;width:124px}html.mx-port:not(.mx-phone) .hboat>img{width:112px}html.mx-port:not(.mx-phone) .hboat .gator{width:76px !important;height:76px !important;left:44px;bottom:9px}
+html.mx-port:not(.mx-phone) .mxu .carousel{height:286px}
+html.mx-port:not(.mx-phone) .mxu .carousel .seacard.isle{height:284px}html.mx-port:not(.mx-phone) .isle .ia{height:180px}
+html.mx-port:not(.mx-phone) .mxu .hello{height:106px}html.mx-port:not(.mx-phone) .hboat{height:112px;width:124px}html.mx-port:not(.mx-phone) .hboat>img{width:106px}html.mx-port:not(.mx-phone) .hboat .gator{width:56px !important;height:56px !important;left:48px;bottom:26px}
 html.mx-port:not(.mx-phone) .mxu .btn.play{height:68px}
-html.mx-port:not(.mx-phone) .mxu .home .stat{flex-direction:row;min-height:64px;padding:6px 10px;gap:10px;justify-content:center;text-align:left}
-html.mx-port:not(.mx-phone) .mxu .home .voy{padding:10px 14px;gap:4px}
+html.mx-port:not(.mx-phone) .mxu .home .stat{flex-direction:row;min-height:56px;padding:3px 10px;gap:10px;justify-content:center;text-align:left}
+html.mx-port:not(.mx-phone) .mxu .home .voy{padding:8px 14px;gap:2px;overflow:visible}html.mx-port:not(.mx-phone) .mxu .home .dw .dwc,html.mx-port:not(.mx-phone) .mxu .home .dw>*{padding-top:9px;padding-bottom:9px}
 html.mx-port:not(.mx-phone) .mxu .home .voy .merow{display:none}
-html.mx-port:not(.mx-phone) .mxu .home .voy .p1 .blk{height:34px !important}html.mx-port:not(.mx-phone) .mxu .home .voy .p2 .blk{height:28px !important}html.mx-port:not(.mx-phone) .mxu .home .voy .p3 .blk{height:24px !important}
+html.mx-port:not(.mx-phone) .mxu .home .voy .p1 .blk{height:28px !important;font-size:16px}html.mx-port:not(.mx-phone) .mxu .home .voy .p2 .blk{height:24px !important;font-size:16px}html.mx-port:not(.mx-phone) .mxu .home .voy .p3 .blk{height:22px !important;font-size:15px}
 html.mx-phone .mxu .carousel{height:262px}
 html.mx-phone .mxu .carousel .seacard.isle{width:208px;height:258px}
 html.mx-phone .isle .ia{height:176px}html.mx-phone .isle .ia .rp{height:66px}
-html.mx-phone .isle .ia .in{font-size:46px}html.mx-phone .isle .ia .in.s{font-size:24px}
-html.mx-phone .isle .pl{font-size:14px;padding:5px 10px}html.mx-phone .isle .pl small{font-size:12px}html.mx-phone .isle .st{font-size:16px}
-html.mx-phone .hboat{width:104px;height:96px}html.mx-phone .hboat>img{width:96px}html.mx-phone .hboat .gator{left:38px;bottom:8px;width:64px !important;height:64px !important}
+html.mx-phone .isle .ia .stn{height:140px}html.mx-phone .isle .ia .stn.n2{height:108px}html.mx-phone .isle .ia .wv{width:180px;margin-left:-90px}
+html.mx-phone .isle .pl{font-size:14px;padding:5px 10px}html.mx-phone .isle .pl small{font-size:12px}html.mx-phone .isle .st{font-size:14px;padding:3px 10px}
+html.mx-phone .hboat{width:100px;height:102px}html.mx-phone .hboat>img{width:94px}html.mx-phone .hboat .gator{left:44px;bottom:24px;width:49px !important;height:49px !important}
 html.mx-phone .mxu .hello{height:100px}
 /* ---- progress: each row has its island ---- */
 .mxu .irow .mi{position:relative;flex:none;width:62px;height:54px}
@@ -1828,23 +1844,22 @@ html.mx-phone .mxu .hello{height:100px}
 .mxu .irow.lock .lk svg{color:#C6D8E6}
 /* ---- question screen ---- */
 #gameScreen .pbar i.cur{animation:none}
-#gameScreen::before{background:linear-gradient(90deg,rgba(8,44,78,.46),rgba(8,44,78,.20) 60%,rgba(8,44,78,.10)) !important}
-.mx-port #gameScreen::before{background:rgba(8,44,78,.24) !important}
+#gameScreen::before{background:linear-gradient(90deg,rgba(6,38,72,.62),rgba(6,38,72,.40) 45%,rgba(6,38,72,.22)) !important}
+.mx-port #gameScreen::before{background:rgba(6,38,72,.44) !important}
+#gameScreen .eqtop:not(:empty){padding-bottom:16px}
 #gameScreen::after{background:#0A2742}
 #gameScreen .pbar{overflow:visible;position:relative;background:#0F2438}
 #gameScreen .pbar i{position:relative}
-#gameScreen:not(.storm):not(.gband) .pbar i.cur::after{content:"";position:absolute;left:50%;bottom:2px;width:46px;height:46px;margin-left:-23px;background:url(app/pics/fi-boat.png) center bottom/contain no-repeat;animation:hbob 1.6s ease-in-out infinite alternate}
+#gameScreen:not(.storm):not(.gband) .pbar i.cur::after{content:"";position:absolute;left:50%;bottom:-4px;width:50px;height:54px;margin-left:-25px;background:url(app/pics/fi-boat.png) center bottom/contain no-repeat;animation:hbob 1.6s ease-in-out infinite alternate}
 #gameScreen .board{box-shadow:0 6px 0 var(--ol)}
 .eqtop .qtop{text-shadow:0 3px 0 #0A1F36,0 0 10px rgba(8,34,60,.8)}
 #gameScreen .tip{text-shadow:0 3px 0 #0A1F36,0 0 10px rgba(8,34,60,.8)}
 #gameScreen .explain{background:#13304C;box-shadow:0 6px 0 var(--ol)}
 .gfsay{background:#FFFDF6}
-html.mx-land #gameScreen:not(.storm):not(.gband):not(.daily)::before{background:var(--isl,none) 112px calc(100% - 74px)/210px auto no-repeat,radial-gradient(closest-side,rgba(120,205,226,.42),rgba(120,205,226,.30) 92%,transparent 94%) 108px calc(100% - 62px)/218px 58px no-repeat,linear-gradient(90deg,rgba(8,44,78,.40),rgba(8,44,78,.16) 60%,rgba(8,44,78,.08)) !important}
 .mxu .dw .dly .dch .dnm{white-space:normal !important;display:-webkit-box !important;-webkit-line-clamp:2 !important;-webkit-box-orient:vertical}
-html.mx-land #gameScreen.fb:not(.storm):not(.gband)::before{background:linear-gradient(90deg,rgba(8,44,78,.40),rgba(8,44,78,.16) 60%,rgba(8,44,78,.08)) !important}
 /* ---- round end, level up ---- */
 .rc-isle .orb,.rc-isle .rbub{display:none !important}
-.modal .sheet.rcsheet .rc-l{background:linear-gradient(rgba(20,98,144,.30),rgba(12,62,104,.45)),#14466F url(../app/pics/sea.jpg) center/420px auto repeat;border-right:3px solid var(--ol)}
+.modal .sheet.rcsheet .rc-l{background:#1A6A9C url(app/pics/bg-map.jpg) center/420px auto repeat;border-right:3px solid var(--ol)}
 .mx-port .modal .sheet.rcsheet .rc-l{border-right:0;border-bottom:3px solid var(--ol)}
 .rc-isle{position:relative;flex:none;width:250px;height:186px;margin:2px auto 0}
 .rc-isle .rp{position:absolute;left:8%;right:8%;bottom:-4px;height:66px;border-radius:50%;background:rgba(120,205,226,.3);border:3px dashed rgba(205,242,250,.65)}
@@ -1852,10 +1867,65 @@ html.mx-land #gameScreen.fb:not(.storm):not(.gband)::before{background:linear-gr
 .rc-isle .isw{position:absolute;left:0;right:0;top:0;bottom:0;animation:isrise 1s cubic-bezier(.2,1.2,.35,1) .15s both}
 @keyframes isrise{from{transform:translateY(60px) scale(.86);opacity:0}to{transform:none;opacity:1}}
 .rc-isle .rf2{position:absolute;right:-8px;bottom:-6px;width:92px;height:92px}
-.mxu-lvup{background:linear-gradient(rgba(12,62,104,.72),rgba(8,34,60,.86)),#14466F url(../app/pics/sea.jpg) center/640px auto repeat}
+.mxu-lvup{background:linear-gradient(rgba(10,56,100,.55),rgba(8,40,74,.80)),#0E4F82 url(app/pics/bg-sea.jpg) center/cover no-repeat}
 .mxu-lvup::before{background:repeating-conic-gradient(rgba(255,227,160,.16) 0 9deg,transparent 9deg 18deg)}
 html.mx-port:not(.mx-phone) .modal .sheet.rcsheet:not(:has(.rc.daily)){height:900px}
 html.mx-port:not(.mx-phone) .rc:not(.daily){grid-template-rows:480px minmax(0,1fr)}
+
+/* ---- shop: Finn's stall in the harbour; goods on shelves, page by page ---- */
+#mxShop .awn{flex:none;height:56px;margin-bottom:-14px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='58'%3E%3Cpath d='M0 0h70v32a35 22 0 0 1-70 0z' fill='%23E98270' stroke='%230A1726' stroke-width='4'/%3E%3Cpath d='M70 0h70v32a35 22 0 0 1-70 0z' fill='%23F6EBD0' stroke='%230A1726' stroke-width='4'/%3E%3Cpath d='M2 2h66v10H2z' fill='%23fff' opacity='.22'/%3E%3C/svg%3E") 50% 0/140px 58px repeat-x;position:relative;z-index:3}
+#mxShop .page.stall{grid-template-columns:330px minmax(0,1fr) !important;gap:22px;padding:8px 24px 16px;align-items:stretch}
+.keeper{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-width:0;min-height:0}
+.kp-say{position:absolute;left:150px;right:0;top:26px;padding:10px 14px;background:#FFFDF6;border:3px solid var(--ink);border-radius:16px 16px 16px 4px;color:var(--ink);line-height:1.15}
+.kp-say b{display:block;font:900 21px/1.15 "Nunito",sans-serif}.kp-say span{font:800 14px "Nunito",sans-serif;color:#4A5563}
+.kp-finn{position:relative;height:196px;margin-bottom:-16px}.kp-finn .gator{position:absolute;left:-12px;bottom:0;width:210px;height:210px}
+.kp-item{position:absolute;right:14px;bottom:236px;z-index:2;display:flex;align-items:flex-end;justify-content:center;width:128px;min-height:100px}
+.kp-item .sw .mx-av{width:100px;height:100px}.kp-item .np-mini{transform:scale(1.15)}
+.counter{position:relative;z-index:1;display:flex;flex-direction:column;gap:12px;padding:30px 16px 16px;min-height:236px;border:4px solid var(--ink);border-radius:8px 8px 14px 14px;background:repeating-linear-gradient(90deg,#A9683A 0 62px,#8A5230 62px 65px)}
+.counter::before{content:"";position:absolute;left:-14px;right:-14px;top:-6px;height:24px;border:4px solid var(--ink);border-radius:10px;background:linear-gradient(#E0A45F 0 40%,#C98A4B 40%)}
+.kp-lb{margin:0;font:900 16px "Nunito",sans-serif;color:#FFF1D2;text-shadow:0 2px 0 rgba(10,23,38,.6)}
+.kp-pv{font:800 14px "Nunito",sans-serif;color:#FFF1D2}
+.cab{display:flex;flex-direction:column;min-width:0;min-height:0;padding:12px 16px 14px;border:4px solid var(--ink);border-radius:16px;background:linear-gradient(#9A5C34,#7F4928);box-shadow:0 6px 0 var(--ink)}
+.cab .signs{align-self:center;flex:none;margin-bottom:10px}
+.shelves{flex:1;min-height:0;display:flex;flex-direction:column;gap:0;touch-action:pan-y}
+.shelf{flex:1;min-height:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;padding:0 6px 16px;position:relative}
+.shelf::after{content:"";position:absolute;left:-10px;right:-10px;bottom:6px;height:17px;border:3px solid var(--ink);border-radius:6px;background:linear-gradient(#E0A45F 0 38%,#C07F42 38%)}
+.mxu .slot,.mxu .slot.mx-item{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:0;min-width:0;min-height:0;height:auto;margin:0;padding:8px 6px 4px;border:3px solid var(--ink);border-bottom:0;border-radius:60px 60px 0 0;background:linear-gradient(#2B1A12,#4B2D1C);box-shadow:none;transform:none}
+.mxu .slot.none{opacity:.55}
+.mxu .slot.mx-item.sel{background:linear-gradient(#8A5A12,#F4B63F);box-shadow:none;transform:none}
+.mxu .slot .sw{flex:1;min-height:0;display:grid;place-items:center;max-width:100%}
+.mxu .slot .mx-av{width:84px;height:84px}
+.mxu .slot.locked .sw{opacity:.66}
+.mxu .slot .ist{position:relative;z-index:2;flex:none;margin:0 0 -13px;min-height:28px;padding:0 10px;border-radius:7px;background:#FFF8E7;font-size:15px;white-space:nowrap}
+.mxu .slot .ist.own{background:#DCEEF6}.mxu .slot .ist.use{background:#6FD8AC}.mxu .slot .ist.lvl{background:#13304C;color:#F6EBD0}.mxu .slot .ist.poor{background:#D9D3C2;color:#5D6470;border-color:var(--ink)}
+.shelves.t-title .slot,.shelves.t-frame .slot,.shelves.t-color .slot{border-radius:18px 18px 0 0}
+.mxu .slot .mx-ttl{font-size:14px;max-width:100%}.mxu .slot .np-mini{max-width:100%}
+.cabfoot{flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:8px}
+.chips{display:flex}.chips button{height:46px;padding:0 16px;margin-right:8px;border:3px solid var(--ink);border-radius:12px;background:#6B3E22;color:#F6E3C2;font:900 16px "Nunito",sans-serif;cursor:pointer}.chips button.on{background:var(--cream);color:var(--ink)}
+.pager{display:flex;align-items:center}.pager b{min-width:78px;text-align:center;font:900 20px "Nunito",sans-serif;color:#FFF1D2}.pager .icon{width:52px;height:48px}.pager .icon[disabled]{opacity:.35}
+html.mx-port #mxShop .page.stall{display:flex !important;flex-direction:column;gap:14px;padding:4px 20px 14px}
+html.mx-port .keeper{flex:none;display:grid;grid-template-columns:210px minmax(0,1fr);align-items:end}
+html.mx-port .kp-finn{height:236px;margin:0}html.mx-port .kp-finn .gator{width:220px;height:220px;left:-10px}
+html.mx-port .kp-say{left:206px;right:150px;top:22px}
+html.mx-port .kp-item{right:6px;bottom:auto;top:0}
+html.mx-port .counter{min-height:0;margin-top:96px;gap:8px;padding:26px 14px 12px}
+html.mx-port .cab{flex:1}
+html.mx-phone #mxShop .awn{height:40px;background-size:98px 41px;margin-bottom:-8px}
+html.mx-phone #mxShop .page.stall{padding:2px var(--pad) 10px;gap:10px}
+html.mx-phone .keeper{grid-template-columns:104px minmax(0,1fr)}
+html.mx-phone .kp-finn{height:150px}html.mx-phone .kp-finn .gator{width:118px;height:118px;left:-8px}
+html.mx-phone .kp-say{left:100px;right:88px;top:16px;padding:7px 10px;border-radius:12px 12px 12px 3px}html.mx-phone .kp-say b{font-size:16px}html.mx-phone .kp-say span{font-size:12px}
+html.mx-phone .kp-item{width:84px;min-height:70px;right:0;top:8px}html.mx-phone .kp-item .sw .mx-av{width:68px;height:68px}html.mx-phone .kp-item .np-mini{transform:scale(.8)}
+html.mx-phone .counter{margin-top:80px;padding:20px 10px 10px;gap:6px}html.mx-phone .kp-lb{font-size:13px}html.mx-phone .counter .btn{height:46px;font-size:17px}
+html.mx-phone .cab{padding:8px 8px 10px;border-width:3px}
+html.mx-phone .shelf{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;min-height:112px;padding:0 3px 15px}
+html.mx-phone .mxu .slot.mx-item,html.mx-phone .mxu .slot{min-height:0;border-radius:44px 44px 0 0;padding:6px 4px 3px}
+html.mx-phone .mxu .slot .mx-av{width:58px;height:58px}html.mx-phone .mxu .slot .ist{font-size:13px;min-height:24px;padding:0 7px}
+html.mx-phone .chips button{height:42px;padding:0 10px;font-size:14px;margin-right:5px}html.mx-phone .pager b{min-width:54px;font-size:16px}html.mx-phone .pager .icon{width:44px;height:42px}
+html.mx-phone #mxShop .page.stall{overflow-y:auto;-webkit-overflow-scrolling:touch}
+html.mx-phone .cab{flex:none}html.mx-phone .shelves{flex:none}html.mx-phone .shelf{flex:none;height:116px}
+.lcard>.lcap .cA,.lcard>.lcap .cD{color:#8EC5FF}.lcard>.lcap .cB,.lcard>.lcap .cQ{color:#7BE0B0}.lcard>.lcap .cC,.lcard>.lcap .cR{color:#FFA9A4}
+html.mx-port:not(.mx-phone) .isle .ia .stn{height:160px}html.mx-port:not(.mx-phone) .isle .ia .stn.n2{height:126px}
 </style>
 
 <header class="mx-top mxu" id="mxTop">
@@ -1979,7 +2049,7 @@ window.MXS = (() => {
   
   const AV_BG = { 'a-deckhand': '#B5D4F4', 'a-sailor': '#F4C0D1', 'a-lookout': '#FAC775', 'a-mapmaker': '#BDEBD3', 'a-cook': '#FFE08A', 'a-helmsman': '#F0997B',
     'a-diver': '#9BE0F0', 'a-shipwright': '#E8CFA8', 'a-navigator': '#9FE1CB', 'a-captain': '#F7C1C1', 'a-scholar': '#CECBF6', 'a-storm': '#D3D1C7' };
-  let AVPIC = null;
+  let AVPIC = window.MX_PICS || null;      // real files: every picture loads by itself, only when it is on the screen (so 100 avatars are fine)
   
   function autoAvatar() {
     const free = shopData().items.find(i => i.type === 'avatar' && !i.price);
@@ -2087,7 +2157,7 @@ window.MXS = (() => {
     r.classList.add('mx-frames');
   });
   loadPics(Object.keys(AV_BG), false, urls => {
-    AVPIC = urls;
+    AVPIC = Object.assign({}, window.MX_PICS || {}, urls);
     if (screen === 'board') renderBoard(); else if (screen === 'shop') renderShop(); else if (screen === 'me') renderMe(); else if (screen === 'home') renderHome();
   });
   
@@ -2596,12 +2666,8 @@ window.MXS = (() => {
 
   /* ===================== tabs: Home · Map · Ranks · Shop · Progress (+ gear for Settings) ===================== */
   const TI = {
-    home: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5L12 4l9 7.5V20h-6v-5H9v5H3z" fill="#F4B63F" stroke="#0A1726" stroke-width="2" stroke-linejoin="round"/></svg>',
+    ...Object.fromEntries([['home', 'home'], ['board', 'ranks'], ['shop', 'shop'], ['me', 'progress'], ['gear', 'wheel']].map(([k, f]) => [k, '<img src="app/pics/ic-' + f + '.png" alt="">'])),
     map: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 6l6.5-2.5 6 2.5 6.5-2.5v14.5L15 20.5l-6-2.5-6.5 2.5z" fill="#8EC5FF" stroke="#0A1726" stroke-width="2" stroke-linejoin="round"/></svg>',
-    board: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v5a5 5 0 0 1-10 0zM12 14v4M8 21h8" fill="#F4B63F" stroke="#0A1726" stroke-width="2" stroke-linejoin="round"/></svg>',
-    shop: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5a9 5 0 0 1 18 0v10H3z" fill="#B9824E" stroke="#0A1726" stroke-width="2" stroke-linejoin="round"/><path d="M3 14h18" stroke="#0A1726" stroke-width="2"/></svg>',
-    me: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="12" width="4.5" height="8.5" fill="#F4B63F" stroke="#0A1726" stroke-width="2"/><rect x="9.75" y="7" width="4.5" height="13.5" fill="#56D9A4" stroke="#0A1726" stroke-width="2"/><rect x="16" y="3.5" width="4.5" height="17" fill="#8EC5FF" stroke="#0A1726" stroke-width="2"/></svg>',
-    gear: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="#C9A7FF" stroke="#0A1726" stroke-width="2" stroke-dasharray="4 2.3"/><circle cx="12" cy="12" r="3.2" fill="#F6EBD0" stroke="#0A1726" stroke-width="2"/></svg>'
   };
   const SCR = { home: 'mxHome', shop: 'mxShop', board: 'mxBoard', me: 'mxMe', set: 'mxSet', teach: 'mxTeach', words: 'mxWords' };
   let tabInd = null, tabStop = null, tabX = null, tabW = null;
@@ -2636,7 +2702,7 @@ window.MXS = (() => {
     $('#mxScreens').hidden = false;
     Object.keys(SCR).forEach(k => { $('#' + SCR[k]).hidden = k !== name; });
     if (name !== 'shop') shopSel = {};
-    screen = name;
+    screen = name; document.documentElement.dataset.scr = name;
     document.documentElement.classList.toggle('mx-onhome', name === 'home');   // the Add-to-Home-Screen card only shows on Home
     document.body.className = 'tabs';
     setTab(name === 'teach' ? 'set' : name === 'words' ? (OPTS.sea ? 'map' : 'home') : name);
@@ -2692,7 +2758,7 @@ window.MXS = (() => {
   const miniPlate = (f, c) => '<span class="np np-mini ' + safeId(f) + ' ' + safeId(c) + '"><span class="np-fx"></span>' + (SHOP_LOOK[f] ? '<span class="np-gem">' + SHOP_LOOK[f] + '</span>' : '') + '<i class="d"></i><i class="l"></i></span>';
 
    
-  let shopCat = 'avatar', shopSel = {};
+  let shopCat = 'avatar', shopSel = {}, shopPage = null, shopShow = 'all';
   const CAT_NAME = { avatar: 'Avatars', frame: 'Frames', color: 'Colours', title: 'Titles' };
   const TYPE_NAME = { avatar: 'Avatar', frame: 'Frame', color: 'Colour', title: 'Title' };
   const lvLocked = it => !!(it && it.lv && !(ME && ME.teacher) && myLevel().level < it.lv);
@@ -2710,24 +2776,42 @@ window.MXS = (() => {
       else if (sel.price <= left) btn = '<button class="btn hold" id="mxBuy" data-act="buy" style="width:100%"><i class="fill"></i><span class="lb">Hold to buy ' + COIN + sel.price + '</span></button>';
       else btn = '<button class="btn dim" id="mxBuy" data-act="poor" style="width:100%">Need ' + COIN + (sel.price - left) + ' more</button>';
     }
-    const aside = '<aside class="card shopaside"><p class="label" style="color:#4A5563">Your name plate</p>' +
-      '<div class="mx-mycard" id="mxMyCard">' + plate({ name: pr.name || 'You', lv: myLevel().level, a: view.avatar, f: view.frame, c: view.color, t: view.title }, { noRank: true, val: STAR + totals().stars }) + '</div>' +
-      (preview ? '<span class="prevchip"><svg viewBox="0 0 24 24" aria-hidden="true" width="20" height="20"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z" fill="#FFF8E7" stroke="#0A1726" stroke-width="2"/><circle cx="12" cy="12" r="3.2" fill="#2E86AB" stroke="#0A1726" stroke-width="1.8"/></svg>Preview</span>' : '') +
-      (sel ? '<div class="selinfo' + (sel.type === 'avatar' ? '' : ' col') + '"><span class="sw">' + swatch(sel, view, true) + '</span><div><b>' + esc(sel.name) + '</b><span>' + TYPE_NAME[sel.type] + (sel.lv ? ' · from Lv ' + sel.lv : '') + '</span></div></div>' : '') +
-      btn + (!API ? '<span style="font-weight:800;font-size:15px;color:#4A5563">Preview: ' + PREVIEW_COINS + ' practice coins.</span>' : '') + '</aside>';
-    const grid = '<div class="mx-shopgrid">' + sd.items.filter(it => it.type === shopCat).sort((p, q) => p.price - q.price).map(it => {
+    /* The harbour stall: Finn keeps the shop, the goods stand on shelves. One page of shelves at a time, so it never gets too full (100 avatars = 9 pages). */
+    const ph = document.documentElement.classList.contains('mx-phone'), PER = ph ? 9 : 12, COLS = ph ? 3 : 4;
+    const allIt = sd.items.filter(it => it.type === shopCat).sort((p, q) => p.price - q.price);
+    if (allIt.length <= PER) shopShow = 'all';
+    const list = allIt.filter(it => shopShow === 'all' || (shopShow === 'mine' ? owns(it.id) : !owns(it.id) && !lvLocked(it) && it.price <= left));
+    const pages = Math.max(1, Math.ceil(list.length / PER));
+    if (shopPage === null) shopPage = 0;
+    shopPage = Math.min(pages - 1, Math.max(0, shopPage));
+    const slot = it => {
+      if (!it) return '<span class="slot none"></span>';
       const st = usingId(it.type) === it.id ? '<span class="ist use">' + ICON.tick + 'Using</span>'
-        : owns(it.id) ? '<span class="ist own">Owned</span>'
+        : owns(it.id) ? '<span class="ist own">Mine</span>'
         : lvLocked(it) ? '<span class="ist lvl">' + ICON.lock + 'Lv ' + it.lv + '</span>'
           : '<span class="ist' + (it.price > left ? ' poor' : '') + '">' + COIN + it.price + '</span>';
-      return '<button class="mx-item' + (it.id === selId ? ' sel' : '') + (lvLocked(it) ? ' locked' : '') + '" data-id="' + esc(it.id) + '" aria-label="' + esc(it.name) + '"><span class="sw">' + swatch(it, view) + '</span>' +
-        (it.type === 'title' ? '' : '<span class="inm">' + esc(it.name) + '</span>') + st + '</button>';
-    }).join('') + '</div>';
-    $('#mxShop').innerHTML = '<div class="band"><h1>Shop</h1></div><main class="page" style="grid-template-columns:330px minmax(0,1fr)">' + aside +
-      '<section style="display:flex;flex-direction:column;gap:16px;min-width:0;min-height:0"><div class="seg" role="tablist" aria-label="Shop" style="align-self:flex-start">' +
-      SHOP_TYPES.map(t => '<button role="tab" data-c="' + t + '"' + (t === shopCat ? ' class="on"' : '') + '>' + CAT_NAME[t] + '</button>').join('') + '</div>' + grid + '</section></main>';
-    $$('#mxShop .seg button').forEach(b => b.addEventListener('click', () => { shopCat = b.dataset.c; renderShop(); }));
-    $$('#mxShop .mx-item').forEach(b => b.addEventListener('click', () => { shopSel[shopCat] = b.dataset.id; renderShop(); if (window.finnOnce) finnOnce('shopPick', 'happy', ['Looks great!', 'Nice choice!', 'So cool!', 'I like it!'], 6000); }));
+      return '<button class="slot mx-item' + (it.id === selId ? ' sel' : '') + (lvLocked(it) && !owns(it.id) ? ' locked' : '') + '" data-id="' + esc(it.id) + '" aria-label="' + esc(it.name) + '"><span class="sw">' + swatch(it, view) + '</span>' + st + '</button>';
+    };
+    let shelves = '';
+    for (let q = 0; q < PER / COLS; q++) { shelves += '<div class="shelf">'; for (let c = 0; c < COLS; c++) shelves += slot(list[shopPage * PER + q * COLS + c]); shelves += '</div>'; }
+    const keeper = '<section class="keeper"><div class="kp-say">' + (sel ? '<b>' + esc(sel.name) + '</b><span>' + TYPE_NAME[sel.type] + (sel.lv ? ', from Lv ' + sel.lv : '') + '</span>' : '<b>Welcome!</b>') + '</div>' +
+      '<div class="kp-finn">' + gator('happy') + '</div><div class="kp-item">' + (sel ? '<span class="sw">' + swatch(sel, view, true) + '</span>' : '') + '</div>' +
+      '<div class="counter"><p class="kp-lb">' + (preview ? 'You will look like this' : 'Your name plate') + '</p><div class="mx-mycard" id="mxMyCard">' + plate({ name: pr.name || 'You', lv: myLevel().level, a: view.avatar, f: view.frame, c: view.color, t: view.title }, { noRank: true, val: STAR + totals().stars }) + '</div>' + btn +
+      (!API ? '<span class="kp-pv">Preview: ' + PREVIEW_COINS + ' practice coins.</span>' : '') + '</div></section>';
+    const foot = allIt.length > PER ? '<div class="cabfoot"><div class="chips" role="tablist" aria-label="Show">' + [['all', 'All'], ['mine', 'Mine'], ['can', 'Can buy']].map(([k, l]) => '<button role="tab" data-f="' + k + '"' + (shopShow === k ? ' class="on"' : '') + '>' + l + '</button>').join('') + '</div>' +
+      '<div class="pager"><button class="icon" data-p="-1" aria-label="Page before"' + (shopPage ? '' : ' disabled') + '>' + ARROW('l') + '</button><b>' + (shopPage + 1) + ' / ' + pages + '</b><button class="icon" data-p="1" aria-label="Next page"' + (shopPage < pages - 1 ? '' : ' disabled') + '>' + ARROW('r') + '</button></div></div>' : '';
+    $('#mxShop').innerHTML = '<div class="band"><h1>Shop</h1></div><div class="awn" aria-hidden="true"></div><main class="page stall">' + keeper +
+      '<section class="cab"><div class="seg signs" role="tablist" aria-label="Shop">' + SHOP_TYPES.map(t => '<button role="tab" data-c="' + t + '"' + (t === shopCat ? ' class="on"' : '') + '>' + CAT_NAME[t] + '</button>').join('') + '</div>' +
+      '<div class="shelves t-' + shopCat + '">' + (list.length ? shelves : '<div class="empty">Nothing here yet.</div>') + '</div>' + foot + '</section></main>';
+    $$('#mxShop .signs button').forEach(b => b.addEventListener('click', () => { shopCat = b.dataset.c; shopPage = null; shopShow = 'all'; renderShop(); }));
+    $$('#mxShop .chips button').forEach(b => b.addEventListener('click', () => { shopShow = b.dataset.f; shopPage = 0; renderShop(); }));
+    const turn = d => { const to = shopPage + d; if (to < 0 || to >= pages) return; shopPage = to; renderShop(); const sh = $('#mxShop .shelves'); if (sh) fxA(sh, [{ opacity: 0, transform: 'translateX(' + d * 60 + 'px)' }, { opacity: 1, transform: 'none' }], { d: 260, e: EZ.out }); };
+    $$('#mxShop .pager button').forEach(b => b.addEventListener('click', () => turn(+b.dataset.p)));
+    const shv = $('#mxShop .shelves'); let sx = null;
+    shv.addEventListener('pointerdown', e => { sx = [e.clientX, e.clientY]; });
+    shv.addEventListener('pointerup', e => { if (!sx) return; const dx = e.clientX - sx[0], dy = e.clientY - sx[1]; sx = null; if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) turn(dx < 0 ? 1 : -1); });
+    shv.addEventListener('pointercancel', () => { sx = null; });
+    $$('#mxShop .mx-item').forEach(b => b.addEventListener('click', () => { shopSel[shopCat] = b.dataset.id; renderShop(); }));
     const bb = $('#mxBuy');
     if (bb && bb.dataset.act === 'buy') {        // H6: hold the button until it fills, then it is bought
       let ha = null, done = false;
@@ -2871,17 +2955,16 @@ window.MXS = (() => {
     const pic = (k, big) => { const c = chap(k); return '<span class="chap' + (big ? ' big' : '') + '" style="' + chapStyle((L[k] || {}).title, (L[k] || {}).color) + '"><small>' + esc(c.book) + '</small><b>' + (c.jf ? '' : 'Ch ') + esc(c.ch) + '</b></span>'; };
     const cardOf = k => {
       const y = L[k], ni = nextIsland(y), pct = y.max ? Math.round(y.total / y.max * 100) : 0;
-      const c = chap(k), bc = bookColor(y.title), all = y.islands.length && y.stars.every(q => q > 0), ph = document.documentElement.classList.contains('mx-phone');
-      return '<div class="card seacard isle" data-k="' + k + '"><div class="ia"><span class="rp"></span>' + isle(k, esc(c.ch), all ? 'd' : 'n', ph ? 150 : 196) + '</div>' +
-        '<div class="pl"><small style="--cb:' + ((bc && bc.p) || y.color || '#3E8EDE') + '">' + esc(c.book) + '</small>' + esc(c.topic) + '</div><div class="st">★ ' + y.total + ' / ' + y.max + '</div></div>';
-      return '<div class="card seacard" data-k="' + k + '"><div class="keystrip"></div><div class="top">' + pic(k, true) + '<div style="min-width:0"><div class="topic">' + esc(chap(k).topic) + '</div><div class="nm">' + esc(y.name) + '</div></div></div>' +
-        '<div class="next"><span class="no">' + (ni + 1) + '</span><b>' + esc(y.islands[ni] || '') + '</b><span class="st">★ ' + y.total + ' / ' + y.max + '</span></div>' +
-        '<div class="bar"><i style="width:' + pct + '%"></i></div></div>';
+      const c = chap(k), bc = bookColor(y.title), all = y.islands.length && y.stars.every(q => q > 0), dg = String(c.ch).replace(/\D/g, '') || '0';
+      return '<div class="card seacard isle" data-k="' + k + '"><div class="ia"><span class="rp"></span><div class="stn n' + dg.length + '">' + dg.split('').map(q => '<img src="' + ((window.MX_PICS || {})['st-' + q] || '') + '" alt="' + q + '">').join('') + '</div><img class="wv" src="' + ((window.MX_PICS || {})['fi-wave'] || '') + '" alt=""></div>' +
+        '<div class="pl"><small style="--cb:' + ((bc && bc.p) || y.color || '#3E8EDE') + '">' + esc(c.book) + '</small>' + esc(c.topic) + (all ? '<i class="dn">' + ICON.tick + '</i>' : '') + '</div><div class="st">★ ' + y.total + ' / ' + y.max + '</div></div>';
     };
     const card = L.length ? '<div class="ctrack">' + L.map((_, k) => cardOf(k)).join('') + '</div>' : '<div class="empty">No seas yet.</div>';
     const nm = pr.name ? String(pr.name).trim().split(/\s+/).slice(-2).join(' ') : '';
     if (window.__fcAway === undefined) { let last = 0; try { last = +localStorage.getItem('mx-lastseen') || 0; localStorage.setItem('mx-lastseen', Date.now()); } catch (e) { } window.__fcAway = !!last && Date.now() - last > 3 * 864e5; }
-    const hello = k => { const y = L[k], n = y ? nextIsland(y) : 0; return '<i class="hi-tag">FINN</i>' + (nm ? '<b class="hi-n">Hi, ' + esc(nm) + '!</b> ' : '') + '<span class="hi-q">' + (window.__fcAway ? 'I missed you!' : 'Ready to sail?') + '</span>' + (y ? '<small>' + (chap(k).jf ? chap(k).ch + ' · ' : chap(k).book ? chap(k).book + ' Ch ' + chap(k).ch + ' · ' : '') + '<span class="hl">Island ' + (n + 1) + '</span> is waiting for you.</small>' : ''); };
+    const homeLeft = y => { const isl = y.stars.filter(q => !q).length, st = y.max - y.total;   // how much is left in this chapter
+      return '<small>' + (isl ? '<span class="hl">' + isl + ' island' + (isl > 1 ? 's' : '') + '</span> and <span class="hl">' + st + ' ★</span> to go!' : st ? 'Only <span class="hl">' + st + ' ★</span> to go!' : '<span class="hl">You got every ★!</span>') + '</small>'; };
+    const hello = k => { const y = L[k], n = y ? nextIsland(y) : 0; return '<i class="hi-tag">FINN</i>' + (nm ? '<b class="hi-n">Hi, ' + esc(nm) + '!</b> ' : '') + '<span class="hi-q">' + (window.__fcAway ? 'I missed you!' : 'Ready to sail?') + '</span>' + (y ? homeLeft(y) : ''); };
     setTimeout(() => { const hf = document.getElementById('mxHomeFinn'); if (!hf || !window.finnPlay) return; if (window.__fcAway && !window.__fcAwayDone) { window.__fcAwayDone = 1; finnPlay(hf, 'happy'); setTimeout(() => hf.isConnected && finnLoop(hf, 'wave', 1600), 2200); } else finnLoop(hf, 'wave', 1600); hf.onclick = () => finnPlay(hf, 'happy', true); }, 400);
     const dailyCard = () => {
       const d = homeDaily, k = d && d.sea ? L.findIndex(y => y.id === d.sea) : -1;

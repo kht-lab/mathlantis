@@ -18,7 +18,7 @@
   html{background:#0B2140}
   body{margin:0}
   .mx-l{position:fixed;inset:0;z-index:80;display:grid;grid-template-columns:minmax(0,1fr) 440px;align-items:center;gap:40px;padding:40px 64px;
-    background:linear-gradient(rgba(20,98,144,.30),rgba(9,44,80,.62)),#14466F url(../app/pics/sea.jpg) center/640px auto repeat;
+    background:linear-gradient(rgba(10,52,92,.10),rgba(9,44,80,.42)),#0E4F82 url(app/pics/bg-sea.jpg) center/cover no-repeat;
     color:#F6EBD0;font-family:"Nunito","Arial Rounded MT Bold","Trebuchet MS",system-ui,sans-serif;-webkit-user-select:none;user-select:none;box-sizing:border-box}
   .mx-l[hidden]{display:none}
   .mx-port .mx-l{grid-template-columns:minmax(0,1fr);justify-items:center;align-content:center;gap:24px}
@@ -72,6 +72,7 @@
 </div>
 <div id="mxLoader" hidden></div>
 <script src="app/config.js"></script>
+<link rel="preload" href="app/fonts/stix-r7.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="app/fonts/stix-i7.woff2" as="font" type="font/woff2" crossorigin>
 <script src="app/pics/pics.js"></script>
 <script src="app/app.js"></script>
 </body>
