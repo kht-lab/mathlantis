@@ -127,6 +127,7 @@ const SEAS = {                              // 每片海（課題）；以後加
  *   name  — 學生見到嘅名（可以改）
  *   price — 價錢（可以改；0 = 免費、人人一開始已經有）
  *   lv    — （可以冇）要去到幾多級先買得，例如 lv: 10
+ *   krakens — （可以冇）要打贏 The Kraken 幾多次先買得（任何一片海都計，同一隻再打贏都計），例如 krakens: 3
  * 每一類第一件（價錢 0）係預設：頭像 Deckhand、框 Rope、顏色 Cream、稱號 Beginner。
  * 加新貨：先喺 Shell.html 加埋個樣（頭像就加圖入 Avatars.html），先好喺度加。 */
 const SHOP = [
@@ -158,6 +159,12 @@ const SHOP = [
   { id: 'c-lilac', type: 'color', name: 'Lilac', price: 150 },
   { id: 'c-sand', type: 'color', name: 'Sand', price: 200 },
   { id: 'c-sunset', type: 'color', name: 'Sunset', price: 200 },
+  // 名牌海景背景（圖喺 app/pics/np-*.jpg，樣喺 shell.html 嘅 BGSEA）
+  { id: 'c-night', type: 'color', name: 'Night Sea', price: 1200, lv: 5 },
+  { id: 'c-golden', type: 'color', name: 'Golden Sea', price: 1200, lv: 5 },
+  { id: 'c-ice', type: 'color', name: 'Ice Sea', price: 1200, lv: 5 },
+  { id: 'c-city', type: 'color', name: 'Lost City', price: 1200, lv: 5 },
+  { id: 'c-kraken', type: 'color', name: 'Kraken Sea', price: 1200, lv: 5, krakens: 3 },
   // 稱號
   { id: 't-beginner', type: 'title', name: 'Beginner', price: 0 },
   { id: 't-level1', type: 'title', name: 'Level 1', price: 200 },
@@ -608,9 +615,19 @@ function earnedOf_(email, teacher, lv) {
   }
   return c;
 }
+/** How many times this player has beaten The Kraken, in any sea. Beaten = the game's own rule ("KRAKEN DEFEATED!"): 60% right the first time.
+ *  Kept in the cache for 6 hours; a new fight clears it (saveStorm). */
+function krakenWins_(email) {
+  if (!email) return 0;
+  const cache = CacheService.getScriptCache(), key = 'kw_' + email, hit = cache.get(key);
+  if (hit !== null) return Number(hit) || 0;
+  const n = stormRows_().filter(function (d) { return d[1] === email && d[6] > 0 && d[5] >= Math.ceil(d[6] * 0.6); }).length;
+  cache.put(key, String(n), 21600);
+  return n;
+}
 /** What the page needs: the price list and this player's shop. */
 function shopOut_(s) {
-  return { items: SHOP.map(function (it) { return { id: it.id, type: it.type, name: it.name, price: Math.max(0, Math.round(Number(it.price) || 0)), lv: Math.max(0, Math.round(Number(it.lv) || 0)) }; }),
+  return { items: SHOP.map(function (it) { return { id: it.id, type: it.type, name: it.name, price: Math.max(0, Math.round(Number(it.price) || 0)), lv: Math.max(0, Math.round(Number(it.lv) || 0)), kr: Math.max(0, Math.round(Number(it.krakens) || 0)) }; }),
     spent: s.spent, owned: s.owned, using: s.using };
 }
 function shopFor_(row) { return shopOut_(shopOf_(row)); }
@@ -656,7 +673,8 @@ function getMe(sea) {
     teacherUrl: teacher ? url + '?page=teacher' : '',
     shop: shopFor_(i > 0 ? st.v[i] : null),
     level: levelInfo_(i > 0 ? st.v[i][COL_XP] : 0),
-    wordCoins: wordCoins_(email, prv)
+    wordCoins: wordCoins_(email, prv),
+    krakens: krakenWins_(email)
   };
 }
 
@@ -774,6 +792,8 @@ function buyItem(id) {
     if (s.owned.indexOf(it.id) < 0) {
       const need = Math.max(0, Math.round(Number(it.lv) || 0));
       if (need && !teacher && levelInfo_(st.v[i][COL_XP]).level < need) throw new Error('Reach Lv ' + need + ' first.');
+      const kr = Math.max(0, Math.round(Number(it.krakens) || 0));
+      if (kr && !teacher && krakenWins_(email) < kr) throw new Error('Beat ' + kr + ' Krakens first.');
       const left = earnedOf_(email, teacher, lv) - s.spent;
       if (price > left) throw new Error('Not enough coins.');
       s.spent += price;
@@ -1181,6 +1201,7 @@ function saveStorm(r) {
       Math.max(0, Math.round(Number(r.sec) || 0)), award.xp, award.coins + award.levelCoins, id, wrongsCell_(r.wrongs), by.map(function (b) { return (b[0] + 1) + ':' + b[1] + '/' + b[2]; }).join(','),
       Number(r.hearts) >= 0 ? Math.max(0, Math.min(5, Math.round(Number(r.hearts)))) : '']);
     if (id) cache.put('s_' + id, '1', 21600);
+    cache.remove('kw_' + email);
     cache.remove('storm_' + sea + '_' + lv); STORM_SRC_ = null;
     clearBoards_(lv);
     return { ok: true, rewarded: award.rewarded, award: award, level: level, state: state };
