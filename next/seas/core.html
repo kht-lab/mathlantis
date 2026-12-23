@@ -907,7 +907,7 @@ html.mx-phone #gameScreen.storm:not([hidden]),html.mx-phone #gameScreen.gband:no
 .bt-bg{position:absolute;top:-70px;bottom:0;left:calc(var(--sd,0px)*-1);right:calc(var(--sd,0px)*-1);overflow:hidden;background:#0A2C56;border-bottom:4px solid #0A1726}
 .bt.kr .bt-bg{background:#16163A}
 .bt-pic,.bt-clear{position:absolute;left:50%;bottom:0;width:calc(var(--u)*1770);height:calc(var(--u)*760);transform:translateX(-50%);background:center bottom/100% auto no-repeat}
-.bt-clear{background-position:center top;opacity:0;transition:opacity 1.6s ease .5s}
+.bt.kr .bt-pic,.bt-clear{background-position:center top}.bt-clear{opacity:0;transition:opacity 1.6s ease .5s}
 .bt.down .bt-clear{opacity:1}
 .bt-in{position:absolute;inset:0}
 /* the room under the scene */
@@ -1063,6 +1063,22 @@ html.mx-phone .bt-kr{left:26%;width:64%}html.mx-phone .bt.kr .bt-b{left:42%;heig
 .mx-port #gameScreen.storm:not([hidden]),.mx-port #gameScreen.gband:not([hidden]){grid-template-rows:auto 232px minmax(0,1fr) auto auto minmax(0,.04fr)}
 html.mx-phone #gameScreen.storm:not([hidden]),html.mx-phone #gameScreen.gband:not([hidden]){grid-template-rows:auto 160px minmax(0,1fr) auto auto !important}
 html.mx-land #gameScreen.gband #explain svg,html.mx-land #gameScreen.storm #explain svg{max-height:132px;width:auto;max-width:100%}
+.bt-relic{position:absolute;z-index:6;width:calc(var(--s)*170);aspect-ratio:1;transform:translate(-50%,-50%);animation:btRelic .8s cubic-bezier(.2,1.2,.4,1) both}
+.bt-relic svg{position:relative;display:block;width:100%;height:100%}
+.bt-relic u{position:absolute;inset:-55%;border-radius:50%;background:repeating-conic-gradient(rgba(255,224,138,.55) 0 12deg,transparent 12deg 30deg);-webkit-mask:radial-gradient(circle,#000 20%,transparent 68%);mask:radial-gradient(circle,#000 20%,transparent 68%);animation:btSpin 9s linear infinite}
+@keyframes btRelic{0%{transform:translate(-50%,40%) scale(.2);opacity:0}100%{transform:translate(-50%,-50%);opacity:1}}
+@keyframes btSpin{to{transform:rotate(360deg)}}
+.rc-relic{display:flex;align-items:center;gap:14px;padding:8px 16px;border:3px solid var(--ol);border-radius:16px;background:#FFE9B0;box-shadow:0 4px 0 var(--ol);text-align:left}
+.rc-relic span{flex:none;width:66px;height:66px}.rc-relic svg{display:block;width:100%;height:100%}
+.rc-relic small{display:block;font:900 15px "Nunito",sans-serif;color:#8A5E10}.rc-relic b{font:900 24px/1.1 "Cinzel",Georgia,serif;color:var(--ol)}
+html.mx-phone .rc-relic{padding:5px 12px}html.mx-phone .rc-relic span{width:50px;height:50px}html.mx-phone .rc-relic b{font-size:19px}
+/* answers: bigger letters when they are short */
+#gameScreen .ammo.t1:not(.three):not(.num3):not(.pic3) .shell{font-size:31px}#gameScreen .ammo.t2:not(.three):not(.num3):not(.pic3) .shell{font-size:28px}
+#gameScreen .ammo:not(.t1):not(.t2):not(.three):not(.num3):not(.pic3) .shell:not(:has(svg,img,canvas)){font-size:25px}
+html.mx-phone #gameScreen .ammo.t1:not(.three):not(.num3):not(.pic3) .shell{font-size:24px}html.mx-phone #gameScreen .ammo.t2:not(.three):not(.num3):not(.pic3) .shell{font-size:21px}
+html.mx-phone #gameScreen .ammo:not(.t1):not(.t2):not(.three):not(.num3):not(.pic3) .shell:not(:has(svg,img,canvas)){font-size:18px}
+#gameScreen .tip .fr{font-size:.78em}#gameScreen .tip sup{font-size:.68em;line-height:0}#gameScreen .tip i{font-family:var(--serif)}
+.bt .bt-win{top:42%;padding:6px 0;z-index:7}.bt-win b{font-size:42px}html.mx-phone .bt-win b{font-size:23px}.bt-relic{z-index:9}
 .kr-stars{display:flex;justify-content:center;gap:6px;margin:6px 0 2px}
 .kr-stars i{font-style:normal;font-size:38px;line-height:1;color:#3A4A66;-webkit-text-stroke:2px #0A1726}
 .kr-stars i.on{color:#F5B82E;animation:krStar .45s var(--d) both}
@@ -1837,6 +1853,7 @@ html.calm .kmts .kmt.sink .kmb{animation:none;transform:translateY(130px)}
     const am = $('#ammo'); if (!am) return;
     const sh = $$('.shell', am), txt = b => ((b.querySelector('.oh') || b).textContent || '').replace(/\s+/g, ' ').trim();
     am.classList.toggle('longs', sh.some(b => txt(b).length > 22));
+    { const mx = Math.max(0, ...sh.map(b => txt(b).length)), pic = sh.some(b => b.querySelector('svg,img,canvas')); am.classList.toggle('t1', !pic && mx <= 12); am.classList.toggle('t2', !pic && mx > 12 && mx <= 22); }   // short answers: bigger letters
     // phone: short answers (2 or 4, no pictures) sit two per row, so the question keeps its room
     am.classList.toggle('short', (sh.length === 2 || sh.length === 4) && sh.every(b => txt(b).length <= 9 && !b.querySelector('svg,img,canvas')));
     fitStage(); requestAnimationFrame(fitStage);
@@ -1871,9 +1888,15 @@ html.calm .kmts .kmt.sink .kmb{animation:none;transform:translateY(130px)}
      - a wrong question comes back at the end ONCE, as the same kind of question with new numbers (not the same numbers)
      - 2 answers: no second guess; 3–4 answers: one more try. After that the right answer turns green and the student taps it
      - the first wrong answer of every question is kept for the teacher (question tip, answer picked, right answer) */
+  /* maths as one line of text for the teacher's list: a fraction is a/b, a power is ^ */
+  function plainMath(c) {
+    c.querySelectorAll('.fr').forEach(f => { const p = [...f.children].map(x => (x.textContent || '').trim()), w = t => (/[+\u2212-]./.test(t.slice(1)) ? '(' + t + ')' : t); if (p.length === 2) f.textContent = w(p[0]) + '/' + w(p[1]); });
+    c.querySelectorAll('sup').forEach(x => { x.textContent = ({ 2: '\u00b2', 3: '\u00b3' })[x.textContent.trim()] || '^' + x.textContent; });
+    return c;
+  }
   function shellText(b) {
     if (!b) return '';
-    const c = b.cloneNode(true); c.querySelectorAll('.k').forEach(x => x.remove());
+    const c = b.cloneNode(true); c.querySelectorAll('.k').forEach(x => x.remove()); plainMath(c);
     const t = (c.textContent || '').replace(/\s+/g, ' ').trim();
     return (t || (b.getAttribute('aria-label') || '') || 'picture ' + (b.dataset.o || '')).slice(0, 80);
   }
@@ -2303,7 +2326,7 @@ html.calm .kmts .kmt.sink .kmb{animation:none;transform:translateY(130px)}
     const st = step();
     
     const ak = $('#ask'); if (ak) ak.innerHTML = st.tip;
-    $('#tip').textContent = ak ? '' : st.tip.replace(/<[^>]+>/g, '');
+    $('#tip').innerHTML = ak ? '' : st.tip;      // keeps the maths: b², fractions
     const am = $('#ammo');
     G.tapOn = !!st.tap;
     if (st.tap) {                                  
@@ -2405,7 +2428,7 @@ html.calm .kmts .kmt.sink .kmb{animation:none;transform:translateY(130px)}
       return;
     }
     
-    G.mistake = true; G.combo = 0; updateCombo(false); if (!st.tap) btn.disabled = true; wrongFx(btn); const prompt0 = ($('#tip').textContent || '').trim(); queueReview(); const shown = afterWrong(st, o, btn, prompt0);
+    G.mistake = true; G.combo = 0; updateCombo(false); if (!st.tap) btn.disabled = true; wrongFx(btn); const prompt0 = (plainMath($('#tip').cloneNode(true)).textContent || '').trim(); queueReview(); const shown = afterWrong(st, o, btn, prompt0);
     bounceAway(flyer); SFX.wrong();
     tEl.classList.remove('shake'); void tEl.offsetWidth; tEl.classList.add('shake');
     setGator('shut no');
@@ -2452,6 +2475,7 @@ html.calm .kmts .kmt.sink .kmb{animation:none;transform:translateY(130px)}
     if (G.qi < G.qs.length - 1) { G.qi++; showQ(); return; }
     finishRound();
   }
+  const relicOf = lv => (isBoss(lv) && window.MXS && MXS.relic ? MXS.relic(SEA_ID, LEVELS.slice(0, lv).filter(L => L.boss).length) : null);
   function finishRound() {
     if (G.daily) { if (G.daily.storm) stormDone(); else dailyDone(); return; }
     G.locked = true;
@@ -2478,6 +2502,7 @@ html.calm .kmts .kmt.sink .kmb{animation:none;transform:translateY(130px)}
       '<div class="rc-r"><p class="rc-lbl">Rewards</p>' +
         '<div class="rc-coins">' + RI.coin + '<div class="t"><p class="big"><b id="rCoins">' + (P.api ? '+ …' : '–') + '</b> coins</p><p class="award" id="rAward">' + (P.api ? 'Counting your coins…' : 'Coins come when you sign in.') + '</p></div></div>' +
         '<div class="rc-xp" id="rXp"><div class="r"><b class="lv">Level</b><span class="gain">' + (P.api ? '+ … XP' : '') + '</span></div><div class="rc-bar"><i></i><b class="shn"></b></div></div>' +
+        (() => { const o = !old && relicOf(lv); return o ? '<div class="rc-relic"><span>' + o.pic + '</span><div><small>New treasure!</small><b>' + o.name + '</b></div></div>' : ''; })() +
         '<div class="rc-btns"><button class="tbtn alt" id="rAgain">Play again</button><button class="tbtn" id="rMap">Continue ›</button></div>' +
       '</div></div>',
     (sh, m) => {
@@ -2676,7 +2701,8 @@ html.calm .kmts .kmt.sink .kmb{animation:none;transform:translateY(130px)}
     call('getStorm', SEA_ID).then(r => {
       if (!r || r.sea !== SEA_ID) return;
       STORMI = r; try { localStorage.setItem('mx-storm:' + SEA_ID, JSON.stringify(r)); } catch (e) { }
-      stormPill(); mapTentacles(); krakenHere();
+      stormPill(); mapTentacles(); krakenHere(); if (MXS.krkSave) MXS.krkSave(SEA_ID, r);
+      if (!window.__krkAsk && /[?&]kraken=1/.test(location.search) && !$('#mapScreen').hidden) { window.__krkAsk = 1; setTimeout(() => { if (!$('#mapScreen').hidden && !$('#modalRoot').innerHTML) stormModal(); }, 700); }
     }, () => { stormAt = 0; });
   }
   const stormIcon = st => (PIC('boss-kraken') ? krakenPic(8, st === 'awake' ? '' : st) : '<svg viewBox="0 0 250 170" aria-hidden="true">' + krakenInner(st) + '</svg>');
@@ -3087,6 +3113,7 @@ html.calm .kmts .kmt.sink .kmb{animation:none;transform:translateY(130px)}
           { duration: 620, easing: 'cubic-bezier(.2,.6,.5,1)' }).onfinish = () => c.remove();
       }
     }
+    const wTada = () => tone([[784, .1], [1047, .1], [1319, .22]]);
     const target = b => { const live = b.classList.contains('kr') && G.hp > 1 ? $$('.bt-t:not(.cut)', b) : []; return live.length ? live.reduce((p, q) => (+q.dataset.i > +p.dataset.i ? q : p)) : $('.bt-b', b); };
     /* Finn strikes. The more right answers in a row, the bigger the slash (looks only) */
     function strike() {
@@ -3121,6 +3148,7 @@ html.calm .kmts .kmt.sink .kmb{animation:none;transform:translateY(130px)}
     function fall(b, K) {
       b.classList.remove('mad'); b.classList.add('down'); SFX.star(); confetti();
       const f = $('.fc-spr', b); if (f && window.finnLoop) finnLoop(f, 'cheer', 700);
+      if (!K && !S.stars[G.level]) { const o = relicOf(G.level); if (o) setTimeout(() => { if ($('#krkBand') !== b) return; const [x, y] = at(b, $('.bt-b', b), .5, .74); add($('.bt-in', b), 'bt-relic', '<u></u>' + o.pic, x, y); wTada(); }, still() ? 0 : 1100); }
       if (K || still()) return;
       const art = $('.bt-b .bt-art', b), u = PIC('boss-guardian');
       PCS.forEach((c, k) => {
