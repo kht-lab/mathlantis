@@ -158,6 +158,10 @@ const SHOP = [
   { id: 'c-lilac', type: 'color', name: 'Lilac', price: 150 },
   { id: 'c-sand', type: 'color', name: 'Sand', price: 200 },
   { id: 'c-sunset', type: 'color', name: 'Sunset', price: 200 },
+  // 名牌海景背景（圖喺 app/pics/np-*.jpg，樣喺 shell.html 嘅 BGSEA）
+  { id: 'c-night', type: 'color', name: 'Night Sea', price: 700, lv: 5 },
+  { id: 'c-golden', type: 'color', name: 'Golden Sea', price: 1000, lv: 5 },
+  { id: 'c-kraken', type: 'color', name: 'Kraken Sea', price: 1500, lv: 10 },
   // 稱號
   { id: 't-beginner', type: 'title', name: 'Beginner', price: 0 },
   { id: 't-level1', type: 'title', name: 'Level 1', price: 200 },
