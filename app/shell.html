@@ -340,13 +340,13 @@ html.mx-img .mx-boot-word{display:block;max-width:300px;margin:0 auto 6px;paddin
 @media (max-width:370px){ .mx-logo-word{font-size:1.12rem} .mx-stat{font-size:.98rem} .mx-stat small{display:none} .mx-stats{gap:6px} }
 
  
-.gator .ju,.gator .jl,.gator .gm{transform-box:view-box;transform-origin:44px 49px;transition:transform .22s ease}
-.gator .ju{transform:rotate(-15deg)}
-.gator .jl{transform:rotate(13deg)}
-.gator.shut .ju,.gator.shut .jl{transform:rotate(0deg)}
-.gator.shut .gm{transform:scaleY(.05)}
-.gator .pupil{transition:transform .25s}
-.gator.look .pupil{transform:translateY(-3px)}
+/* the moving Finn: frames, then a short rest while he breathes */
+.gator .fbr{transform-box:view-box;transform-origin:50% 98%;animation:finnBreath 2.4s ease-in-out infinite}
+.gator .fst5{animation:finnF5 2.6s step-end infinite}
+.gator .fst6{animation:finnF6 2.4s step-end infinite}
+@keyframes finnBreath{50%{transform:scale(1.015,1.03)}}
+@keyframes finnF5{0%{transform:translateX(0)}8%{transform:translateX(-100px)}16%{transform:translateX(-200px)}24%{transform:translateX(-300px)}32%{transform:translateX(-400px)}56%{transform:translateX(0)}}
+@keyframes finnF6{0%{transform:translateX(0)}5%{transform:translateX(-100px)}10%{transform:translateX(-200px)}16%{transform:translateX(-300px)}22%{transform:translateX(-400px)}28%{transform:translateX(-500px)}66%{transform:translateX(0)}}
 .gator.finn image{opacity:0}
 .gator.finn .f-n{opacity:1}
 .gator.finn.no .f-n,.gator.finn.happy .f-n{opacity:0}
@@ -409,7 +409,7 @@ html.calm *,html.calm *::before,html.calm *::after{animation:none !important;tra
   --gold:#F4B63F;--gold-d:#C98F1C;--sea:#2E86AB;--sky:#8EC5FF;--mint:#56D9A4;--coral:#E9875B;--coral-2:#FBDCCB;--coral-d:#C9582B;--muted:#9FB6CC;--muted-ink:#4A5563;
   --tbh:72px;--nvh:0px;--app-w:1180px;--app-h:820px;--ease-out:cubic-bezier(.23,1,.32,1)}
 .mx-port{--nvh:78px}
-html{background:#0F2438 url(app/pics/waves.png) 0 0/320px 160px !important}
+html{background:#0B2140 url(app/pics/bg-city.jpg) 58% 40%/cover no-repeat !important}
 html.mx-port body.tabs,html.mx-land body.tabs{padding-bottom:calc(var(--nvh) + var(--safeB))}
 .mxu,.mxu *{box-sizing:border-box}
 .mxu{font-family:"Nunito","Trebuchet MS",system-ui,sans-serif}
@@ -668,7 +668,7 @@ body.focus .mxu-toast{top:calc(var(--safeT,0px) + 12px)}
 @keyframes mxtoast{from{opacity:0;transform:translate(-50%,-8px) scale(.96)}}
 
 /* ---- loading ---- */
-.mx-boot.mxu{background:#0F2438 url(app/pics/waves.png) 0 0/320px 160px}
+.mx-boot.mxu{background:linear-gradient(rgba(5,14,30,.25),rgba(5,14,30,.55)),#0B2140 url(app/pics/bg-city.jpg) 58% 40%/cover}
 .mx-boot.mxu .mx-bootcard{margin-top:-60px;max-width:520px;display:flex;flex-direction:column;align-items:center;gap:14px}
 .mx-boot.mxu .mx-boot-logo{width:150px;height:150px;background:var(--mx-logo) center/contain no-repeat}
 .mx-boot.mxu .mx-boot-word{width:440px;max-width:100%;height:72px;background:var(--mx-word) center/contain no-repeat;border:0;box-shadow:none;padding:0;margin:0}
@@ -1703,6 +1703,313 @@ html.mx-phone .mxu .dw{grid-template-columns:340px !important;width:340px}
 .mxu .dw .dly .dagain{margin-left:auto !important;height:44px}
 /* one-line controls never wrap: fitText() shrinks the words instead (Dec 2026) */
 .mxu .btn:not(.play),.mxu .ist,.mxu .mx-ttl:not(.t-legend),.mxu .drw,.mxu .wc-f > span,.mxu .lb,.mxu .inm,.mxu h2.cz,.mxu .hi-tag,.mxu .wr-pill,.mxu .tp-sn,.mxu .np-lv,.mxu .mx-tab,.mxu .seg button,.mxu .wr-gseal,.mxu .dq{white-space:nowrap}
+
+/* ===================== Mix 2 look (Dec 2026): a painted deep sea behind; cream = tap, green = right, grey = wrong, gold = next ===================== */
+.mx-scr:not(#mxHome){position:relative}
+.mx-scr:not(#mxHome)::before{content:"";position:absolute;inset:0;z-index:-1;background:rgba(5,14,30,.66);pointer-events:none}
+#mxHome::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(rgba(5,14,30,.10),rgba(5,14,30,.34));pointer-events:none}
+.mxu.mx-top{background:#0A1B30}
+.mxu .home .stats4{grid-template-columns:repeat(2,minmax(0,1fr)) !important}
+.mxu .home .h-sec{text-shadow:0 2px 0 rgba(5,14,30,.7)}
+.mxu .btn.play{font-style:normal;font-family:"Cinzel",Georgia,serif}
+.mxu .tile,.mxu .home .stats4>*{background:#102F50}
+/* question screen */
+#gameScreen::before{content:"";position:absolute;inset:-60px;z-index:-1;background:linear-gradient(90deg,rgba(4,13,28,.50),rgba(4,13,28,.12) 60%,rgba(4,13,28,0));pointer-events:none}
+.mx-port #gameScreen::before{background:linear-gradient(rgba(4,13,28,.20),rgba(4,13,28,.08) 45%,rgba(4,13,28,.50))}
+#gameScreen::after{content:"";position:absolute;inset:-60px;z-index:-1;background:#030A17;opacity:calc(var(--d,0)*.5);transition:opacity 1.2s;pointer-events:none}
+#gameScreen .stage{border:0;box-shadow:none;background:none;border-radius:0;padding:4px 4px 6px}
+.raft .logs{display:none}
+#gameScreen .raft{max-width:492px}
+.eqtop{color:#F6EBD0;text-align:center}
+.eqtop:not(:empty){padding:0 2px 12px}
+.eqtop .qtop *{color:inherit !important}.eqtop .qtop .n{color:#FFC95C !important}
+.eqtop .qtop{border:0;padding:0;color:#F6EBD0;line-height:1.25;text-shadow:0 3px 0 rgba(4,13,28,.55)}
+#gameScreen .fuse{position:relative;left:auto;right:auto;top:auto;height:6px;margin:0 0 14px;border:0;border-radius:3px;background:rgba(246,235,208,.20)}
+#gameScreen .board{background:#FFF8E7;border:4px solid var(--ol);border-radius:20px;box-shadow:none;padding:20px 14px 22px}
+#gameScreen .board:has(#bwrap>.work:empty:only-child){opacity:0;height:64px;padding:0}
+#gameScreen .explain{margin:12px 0 0;border:4px solid var(--ol);border-radius:18px;background:rgba(7,20,38,.90)}
+#gameScreen .tip{color:#FFC95C;text-shadow:0 3px 0 rgba(4,13,28,.65)}
+#gameScreen.fb .tip{padding-left:0}
+#gameScreen .ammo .shell,.mx-port #gameScreen .ammo .shell{border-width:3px;border-radius:18px;box-shadow:0 6px 0 var(--ol)}
+#gameScreen .ammo .shell:not([disabled]):active{transform:translateY(5px);box-shadow:0 1px 0 var(--ol)}
+#gameScreen .shell[disabled]:not(.okk),#gameScreen .ammo .shell.off[disabled]{background:#8796A4 !important;border-color:var(--ol) !important;color:#1B2C3E !important;opacity:1 !important;box-shadow:none !important}
+#gameScreen .ammo .shell.okk,#gameScreen .ammo .shell.show{background:#6FD8AC !important;border-color:var(--ol) !important;color:var(--ol) !important}
+/* Finn is always on the question screen */
+#gameScreen #fbFinn.fbfinn{grid-area:5/2;align-self:end;justify-self:end;display:flex !important;align-items:flex-end;justify-content:flex-end;width:auto;height:100%;max-height:184px;margin:0;padding-top:8px;opacity:1;transform:none}
+#gameScreen .fbfinn .fc-spr{flex:none;height:100%;aspect-ratio:1;background-repeat:no-repeat;transform-origin:50% 96%;animation:finnBreath 2.4s ease-in-out infinite}
+.gfsay{align-self:flex-start;margin:14px 4px 0 0;padding:9px 16px;border:3px solid var(--ol);border-radius:16px 16px 4px 16px;background:#FFF8E7;color:var(--ol);font:900 20px/1.2 "Nunito",sans-serif;white-space:nowrap;opacity:0;transform:scale(.85);transform-origin:100% 100%;transition:opacity .2s,transform .2s}
+.gfsay.on{opacity:1;transform:none}
+.mx-port #gameScreen #fbFinn.fbfinn{grid-area:tip;height:var(--fbw,72px)}
+.mx-port #gameScreen .stage{padding-bottom:22px}.mx-port #gameScreen .raft{margin:auto auto 0}
+.mx-port #gameScreen{--fbw:112px}html.mx-phone #gameScreen{--fbw:78px}
+.mx-port #gameScreen .tip{padding-right:calc(var(--fbw) + 10px)}
+.mx-port .gfsay{display:none}
+#gameScreen.storm #fbFinn.fbfinn,#gameScreen.gband #fbFinn.fbfinn{display:none !important}
+#gameScreen.storm .tip,#gameScreen.gband .tip{padding-right:0}
+#gameScreen.storm,#gameScreen.gband{--d:1.2 !important}
+#learnScreen::before{content:"";position:fixed;inset:0;z-index:-1;background:rgba(5,14,30,.55);pointer-events:none}
+/* ===================== Flat sea look (Dec 2026): painted sea, picture islands, dark outlines; cream = tap, gold = the next step, green = right, grey = wrong / locked ===================== */
+@font-face{font-family:"STIX Two";font-weight:400;font-style:normal;font-display:block;src:url(app/fonts/stix-r4.woff2) format("woff2")}
+@font-face{font-family:"STIX Two";font-weight:700;font-style:normal;font-display:block;src:url(app/fonts/stix-r7.woff2) format("woff2")}
+@font-face{font-family:"STIX Two";font-weight:400;font-style:italic;font-display:block;src:url(app/fonts/stix-i4.woff2) format("woff2")}
+@font-face{font-family:"STIX Two";font-weight:700;font-style:italic;font-display:block;src:url(app/fonts/stix-i7.woff2) format("woff2")}
+html{background:linear-gradient(rgba(8,52,92,.20),rgba(8,44,80,.34)),#0F4A78 url(app/pics/bg-city.jpg) center/cover no-repeat !important}
+html.mx-onhome{background:url(app/pics/bg-sea.jpg) center top/cover no-repeat,#0E4F82 !important}
+html[data-scr="shop"]{background:url(app/pics/bg-sea.jpg) center top/cover no-repeat,#0E4F82 !important}
+html.mx-port.mx-onhome,html.mx-port[data-scr="shop"]{background:url(app/pics/bg-sea.jpg) 50% 0/auto 84% no-repeat,#0D4677 url(app/pics/bg-map.jpg) center bottom/520px auto repeat !important}
+.mx-boot.mxu{background:linear-gradient(rgba(10,52,92,.10),rgba(9,44,80,.42)),#0E4F82 url(app/pics/bg-sea.jpg) center/cover no-repeat !important}
+.mx-scr:not(#mxHome)::before,#mxHome::before,#learnScreen::before{background:none !important}
+.mxu.mx-top{background:#0F2438;border-bottom:3px solid var(--ink,#0A1726)}
+.mxu .band{background:#13304C;border-bottom:3px solid var(--ink)}
+/* one picture for each page, on its title bar */
+.mxu .band h1{position:relative;display:flex;align-items:center}
+.mxu .band h1::before{content:"";flex:none;width:58px;height:54px;margin:-8px 12px -8px 0;background:center/contain no-repeat}
+#mxBoard .band h1::before{background-image:url(app/pics/ic-ranks.png)}
+#mxShop .band h1::before{background-image:url(app/pics/ic-shop.png)}
+#mxMe .band h1::before{background-image:url(app/pics/ic-progress.png)}
+#mxSet .band h1::before{background-image:url(app/pics/ic-wheel.png)}
+#mxWords .band h1::before{background-image:url(app/pics/word-scroll.webp)}
+#mxTeach .band h1::before{display:none}
+html.mx-phone .mxu .band h1::before{width:38px;height:36px;margin:-6px 8px -6px 0}
+.mxu .label{color:#E4F1FA;text-shadow:0 2px 0 rgba(8,34,60,.7)}
+.mxu .card{box-shadow:0 5px 0 var(--ink)}
+.mxu .tile,.mxu .home .stats4>*{background:#13304C;border:3px solid var(--ink);box-shadow:0 5px 0 var(--ink)}
+.mxu .empty{color:#E4F1FA}
+/* menu bar: small pictures in the same style */
+.mxu-tab{font:900 17px "Nunito",sans-serif;letter-spacing:.2px;text-transform:none;gap:9px;color:rgba(246,235,208,.72)}
+.mxu-tab .ti{width:36px;height:36px}.mxu-tab .ti img,#mxGear img{display:block;width:100%;height:100%;object-fit:contain}
+.mxu-tab:not(.on) .ti{opacity:.82}.mxu-tab.on .ti{transform:scale(1.12)}
+#mxGear img{width:34px;height:34px;margin:auto}
+.mx-port .mxu-tab{font-size:14px;gap:2px}.mx-port .mxu-tab .ti{width:34px;height:34px}
+html.mx-phone .mxu-tab{font-size:12px;gap:1px}html.mx-phone .mxu-tab .ti{width:29px;height:29px}
+/* ---- Home: a row of chapters, each a stone number in the sea ---- */
+.mxu .home .h-sec{margin:0;justify-self:center;align-self:center;padding:7px 22px 6px;text-align:center;font-size:22px;letter-spacing:.04em;color:#FFE3A0;background:#13304C;border:3px solid var(--ink);border-radius:12px;box-shadow:0 4px 0 var(--ink);text-shadow:none}
+.mxu .carousel{height:322px}
+.mxu .carousel .ctrack{inset:0;perspective:none;overflow:hidden}
+.mxu .carousel .seacard.isle{width:264px;height:316px;padding:0;overflow:visible;background:none;border:0;border-radius:0;box-shadow:none;align-items:center;display:block;text-align:center}
+.isle .ia{position:relative;height:222px}
+.isle .ia .rp{position:absolute;left:3%;right:3%;bottom:-16px;height:66px;border-radius:50%;background:rgba(120,205,226,.28);border:3px dashed rgba(205,242,250,.6)}
+.isle .ia .stn{position:absolute;left:0;right:0;bottom:12px;height:178px;display:flex;justify-content:center;align-items:flex-end}
+.isle .ia .stn img{display:block;height:100%;width:auto;margin:0 -3px}
+.isle .ia .stn.n2{height:140px}
+.isle .ia .wv{position:absolute;left:50%;bottom:-8px;width:228px;margin-left:-114px}
+.isle .pl .dn{flex:none;width:24px;height:24px}.isle .pl .dn svg{display:block;width:100%;height:100%}
+.isle .pl{position:relative;display:inline-flex;align-items:center;gap:8px;max-width:100%;margin-top:10px;padding:6px 14px;border:3px solid var(--ink);border-radius:12px;background:var(--cream);box-shadow:0 4px 0 var(--ink);font:900 17px/1.12 "Nunito",sans-serif;color:var(--ink)}
+.isle .pl small{flex:none;padding:2px 7px;border-radius:7px;background:var(--cb,#3E8EDE);color:#fff;font:900 13px/1.2 "Nunito",sans-serif}
+.isle .st{display:table;margin:7px auto 0;padding:4px 12px;border-radius:9px;background:rgba(15,36,56,.86);font:900 17px/1.15 "Nunito",sans-serif;color:#F4C45A}
+.mxu .btn.play{height:78px;letter-spacing:.06em}
+.mxu .hello .gator.fc-spr{animation:none}
+.hboat{position:relative;flex:none;width:150px;height:150px;animation:hbob 2.2s ease-in-out infinite alternate}
+.hboat>img{position:absolute;left:0;bottom:0;width:140px}
+.hboat .gator{position:absolute !important;left:66px;bottom:36px;width:72px !important;height:72px !important}
+@keyframes hbob{from{transform:translateY(-2px) rotate(-1.6deg)}to{transform:translateY(4px) rotate(1.8deg)}}
+html.calm .hboat{animation:none}
+.mxu .bubble{background:#FFFDF6}
+html.mx-land .mxu .home{grid-template-columns:minmax(0,1fr) 330px minmax(0,1fr);grid-template-areas:"sec sec sec" "car car car" "hel ply sta" "dw dw voy";align-content:center;align-items:center;gap:8px 16px;padding-top:8px;padding-bottom:12px}
+html.mx-land .mxu .home>section{display:contents !important}
+html.mx-land .mxu .home .h-sec{grid-area:sec}
+html.mx-land .mxu .home .carousel{grid-area:car}
+html.mx-land .mxu .home .hello{grid-area:hel;height:132px;gap:4px;align-items:center}
+html.mx-land .mxu .home .hello .bubble{font-size:18px;padding:8px 14px;margin:0}
+html.mx-land .mxu .home .hello .bubble small{font-size:14px}
+html.mx-land .mxu .home #mxPlay{grid-area:ply;width:100%}
+html.mx-land .mxu .home .stats4{grid-area:sta}
+html.mx-land .mxu .home .dw{grid-area:dw;align-self:center}
+html.mx-land .mxu .home .voy{grid-area:voy;align-self:stretch;padding:10px 14px;gap:4px;display:flex;flex-direction:column}
+html.mx-land .mxu .home .voy .podium .mx-av{width:34px;height:34px}html.mx-land .mxu .home .voy .podium .p1 .mx-av{width:42px;height:42px}
+html.mx-land .mxu .home .voy .podium .blk{font-size:16px}
+html.mx-land .mxu .home .voy .podium .p1 .blk{height:34px !important}html.mx-land .mxu .home .voy .podium .p2 .blk{height:26px !important}html.mx-land .mxu .home .voy .podium .p3 .blk{height:24px !important}
+html.mx-land .mxu .home .voy .merow{display:none}
+html.mx-port:not(.mx-phone) .mxu .home{gap:6px;padding-top:6px;padding-bottom:8px}
+html.mx-port:not(.mx-phone) .mxu .carousel{height:286px}
+html.mx-port:not(.mx-phone) .mxu .carousel .seacard.isle{height:284px}html.mx-port:not(.mx-phone) .isle .ia{height:180px}
+html.mx-port:not(.mx-phone) .mxu .hello{height:106px}html.mx-port:not(.mx-phone) .hboat{height:112px;width:124px}html.mx-port:not(.mx-phone) .hboat>img{width:106px}html.mx-port:not(.mx-phone) .hboat .gator{width:56px !important;height:56px !important;left:48px;bottom:26px}
+html.mx-port:not(.mx-phone) .mxu .btn.play{height:68px}
+html.mx-port:not(.mx-phone) .mxu .home .stat{flex-direction:row;min-height:56px;padding:3px 10px;gap:10px;justify-content:center;text-align:left}
+html.mx-port:not(.mx-phone) .mxu .home .voy{padding:8px 14px;gap:2px;overflow:visible}html.mx-port:not(.mx-phone) .mxu .home .dw .dwc,html.mx-port:not(.mx-phone) .mxu .home .dw>*{padding-top:9px;padding-bottom:9px}
+html.mx-port:not(.mx-phone) .mxu .home .voy .merow{display:none}
+html.mx-port:not(.mx-phone) .mxu .home .voy .p1 .blk{height:28px !important;font-size:16px}html.mx-port:not(.mx-phone) .mxu .home .voy .p2 .blk{height:24px !important;font-size:16px}html.mx-port:not(.mx-phone) .mxu .home .voy .p3 .blk{height:22px !important;font-size:15px}
+html.mx-phone .mxu .carousel{height:262px}
+html.mx-phone .mxu .carousel .seacard.isle{width:208px;height:258px}
+html.mx-phone .isle .ia{height:176px}html.mx-phone .isle .ia .rp{height:66px}
+html.mx-phone .isle .ia .stn{height:140px}html.mx-phone .isle .ia .stn.n2{height:108px}html.mx-phone .isle .ia .wv{width:180px;margin-left:-90px}
+html.mx-phone .isle .pl{font-size:14px;padding:5px 10px}html.mx-phone .isle .pl small{font-size:12px}html.mx-phone .isle .st{font-size:14px;padding:3px 10px}
+html.mx-phone .hboat{width:100px;height:102px}html.mx-phone .hboat>img{width:94px}html.mx-phone .hboat .gator{left:44px;bottom:24px;width:49px !important;height:49px !important}
+html.mx-phone .mxu .hello{height:100px}
+/* ---- progress: each row has its island ---- */
+.mxu .irow .mi{position:relative;flex:none;width:62px;height:54px}
+.mxu .irow .mi .ip{position:absolute;bottom:0}.mxu .irow .mi .in{position:absolute;font:900 15px/1 "Cinzel",Georgia,serif;color:#E8890C}.mxu .irow.lock .mi .in{color:#fff}
+.mxu .irow{min-height:66px}
+.mxu .irow.lock{background:#1D4668;color:#C6D8E6}
+.mxu .irow.lock .lk svg{color:#C6D8E6}
+/* ---- question screen ---- */
+#gameScreen .pbar i.cur{animation:none}
+#gameScreen::before{background:linear-gradient(90deg,rgba(6,38,72,.62),rgba(6,38,72,.40) 45%,rgba(6,38,72,.22)) !important}
+.mx-port #gameScreen::before{background:rgba(6,38,72,.44) !important}
+#gameScreen .eqtop:not(:empty){padding-bottom:16px}
+#gameScreen::after{background:#0A2742}
+#gameScreen .pbar{overflow:visible;position:relative;background:#0F2438}
+#gameScreen .pbar i{position:relative}
+#gameScreen:not(.storm):not(.gband) .pbar i.cur::after{content:"";position:absolute;left:50%;bottom:-4px;width:50px;height:54px;margin-left:-25px;background:url(app/pics/fi-boat.png) center bottom/contain no-repeat;animation:hbob 1.6s ease-in-out infinite alternate}
+#gameScreen .board{box-shadow:0 6px 0 var(--ol)}
+.eqtop .qtop{text-shadow:0 3px 0 #0A1F36,0 0 10px rgba(8,34,60,.8)}
+#gameScreen .tip{text-shadow:0 3px 0 #0A1F36,0 0 10px rgba(8,34,60,.8)}
+#gameScreen .explain{background:#13304C;box-shadow:0 6px 0 var(--ol)}
+.gfsay{background:#FFFDF6}
+.mxu .dw .dly .dch .dnm{white-space:normal !important;display:-webkit-box !important;-webkit-line-clamp:2 !important;-webkit-box-orient:vertical}
+/* ---- round end, level up ---- */
+.rc-isle .orb,.rc-isle .rbub{display:none !important}
+.modal .sheet.rcsheet .rc-l{background:#1A6A9C url(app/pics/bg-map.jpg) center/420px auto repeat;border-right:3px solid var(--ol)}
+.mx-port .modal .sheet.rcsheet .rc-l{border-right:0;border-bottom:3px solid var(--ol)}
+.rc-isle{position:relative;flex:none;width:250px;height:186px;margin:2px auto 0}
+.rc-isle .rp{position:absolute;left:8%;right:8%;bottom:-4px;height:66px;border-radius:50%;background:rgba(120,205,226,.3);border:3px dashed rgba(205,242,250,.65)}
+.rc-isle .ip{position:absolute;bottom:0}.rc-isle .in{position:absolute;transform:translate(-50%,-50%);font:900 46px/1 "Cinzel",Georgia,serif;color:#FA9F1C;text-shadow:-1px -2px 0 #6E4A1C,1px 1px 0 #FFE9B8}
+.rc-isle .isw{position:absolute;left:0;right:0;top:0;bottom:0;animation:isrise 1s cubic-bezier(.2,1.2,.35,1) .15s both}
+@keyframes isrise{from{transform:translateY(60px) scale(.86);opacity:0}to{transform:none;opacity:1}}
+.rc-isle .rf2{position:absolute;right:-8px;bottom:-6px;width:92px;height:92px}
+.mxu-lvup{background:linear-gradient(rgba(10,56,100,.55),rgba(8,40,74,.80)),#0E4F82 url(app/pics/bg-sea.jpg) center/cover no-repeat}
+.mxu-lvup::before{background:repeating-conic-gradient(rgba(255,227,160,.16) 0 9deg,transparent 9deg 18deg)}
+html.mx-port:not(.mx-phone) .modal .sheet.rcsheet:not(:has(.rc.daily)){height:900px}
+html.mx-port:not(.mx-phone) .rc:not(.daily){grid-template-rows:480px minmax(0,1fr)}
+
+/* ---- shop: Finn's stall in the harbour; goods on shelves, page by page ---- */
+#mxShop .awn{flex:none;height:56px;margin-bottom:-14px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='58'%3E%3Cpath d='M0 0h70v32a35 22 0 0 1-70 0z' fill='%23E98270' stroke='%230A1726' stroke-width='4'/%3E%3Cpath d='M70 0h70v32a35 22 0 0 1-70 0z' fill='%23F6EBD0' stroke='%230A1726' stroke-width='4'/%3E%3Cpath d='M2 2h66v10H2z' fill='%23fff' opacity='.22'/%3E%3C/svg%3E") 50% 0/140px 58px repeat-x;position:relative;z-index:3}
+#mxShop .page.stall{grid-template-columns:330px minmax(0,1fr) !important;gap:22px;padding:8px 24px 16px;align-items:stretch}
+.keeper{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-width:0;min-height:0}
+.kp-say{position:absolute;left:150px;right:0;top:26px;padding:10px 14px;background:#FFFDF6;border:3px solid var(--ink);border-radius:16px 16px 16px 4px;color:var(--ink);line-height:1.15}
+.kp-say b{display:block;font:900 21px/1.15 "Nunito",sans-serif}.kp-say span{font:800 14px "Nunito",sans-serif;color:#4A5563}
+.kp-finn{position:relative;height:196px;margin-bottom:-16px}.kp-finn .gator{position:absolute;left:-12px;bottom:0;width:210px;height:210px}
+.kp-item{position:absolute;right:14px;bottom:236px;z-index:2;display:flex;align-items:flex-end;justify-content:center;width:128px;min-height:100px}
+.kp-item .sw .mx-av{width:100px;height:100px}.kp-item .np-mini{transform:scale(1.15)}
+.counter{position:relative;z-index:1;display:flex;flex-direction:column;gap:12px;padding:30px 16px 16px;min-height:236px;border:4px solid var(--ink);border-radius:8px 8px 14px 14px;background:repeating-linear-gradient(90deg,#A9683A 0 62px,#8A5230 62px 65px)}
+.counter::before{content:"";position:absolute;left:-14px;right:-14px;top:-6px;height:24px;border:4px solid var(--ink);border-radius:10px;background:linear-gradient(#E0A45F 0 40%,#C98A4B 40%)}
+.kp-lb{margin:0;font:900 16px "Nunito",sans-serif;color:#FFF1D2;text-shadow:0 2px 0 rgba(10,23,38,.6)}
+.kp-pv{font:800 14px "Nunito",sans-serif;color:#FFF1D2}
+.cab{display:flex;flex-direction:column;min-width:0;min-height:0;padding:12px 16px 14px;border:4px solid var(--ink);border-radius:16px;background:linear-gradient(#9A5C34,#7F4928);box-shadow:0 6px 0 var(--ink)}
+.cab .signs{align-self:center;flex:none;margin-bottom:10px}
+.shelves{flex:1;min-height:0;display:flex;flex-direction:column;gap:0;touch-action:pan-y}
+.shelf{flex:1;min-height:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;padding:0 6px 16px;position:relative}
+.shelf::after{content:"";position:absolute;left:-10px;right:-10px;bottom:6px;height:17px;border:3px solid var(--ink);border-radius:6px;background:linear-gradient(#E0A45F 0 38%,#C07F42 38%)}
+.mxu .slot,.mxu .slot.mx-item{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:0;min-width:0;min-height:0;height:auto;margin:0;padding:8px 6px 4px;border:3px solid var(--ink);border-bottom:0;border-radius:60px 60px 0 0;background:linear-gradient(#2B1A12,#4B2D1C);box-shadow:none;transform:none}
+.mxu .slot.none{opacity:.55}
+.mxu .slot.mx-item.sel{background:linear-gradient(#8A5A12,#F4B63F);box-shadow:none;transform:none}
+.mxu .slot .sw{flex:1;min-height:0;display:grid;place-items:center;max-width:100%}
+.mxu .slot .mx-av{width:84px;height:84px}
+.mxu .slot.locked .sw{opacity:.66}
+.mxu .slot .ist{position:relative;z-index:2;flex:none;margin:0 0 -13px;min-height:28px;padding:0 10px;border-radius:7px;background:#FFF8E7;font-size:15px;white-space:nowrap}
+.mxu .slot .ist.own{background:#DCEEF6}.mxu .slot .ist.use{background:#6FD8AC}.mxu .slot .ist.lvl{background:#13304C;color:#F6EBD0}.mxu .slot .ist.poor{background:#D9D3C2;color:#5D6470;border-color:var(--ink)}
+.shelves.t-title .slot,.shelves.t-frame .slot,.shelves.t-color .slot{border-radius:18px 18px 0 0}
+.mxu .slot .mx-ttl{font-size:14px;max-width:100%}.mxu .slot .np-mini{max-width:100%}
+.cabfoot{flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:8px}
+.chips{display:flex}.chips button{height:46px;padding:0 16px;margin-right:8px;border:3px solid var(--ink);border-radius:12px;background:#6B3E22;color:#F6E3C2;font:900 16px "Nunito",sans-serif;cursor:pointer}.chips button.on{background:var(--cream);color:var(--ink)}
+.pager{display:flex;align-items:center}.pager b{min-width:78px;text-align:center;font:900 20px "Nunito",sans-serif;color:#FFF1D2}.pager .icon{width:52px;height:48px}.pager .icon[disabled]{opacity:.35}
+html.mx-port #mxShop .page.stall{display:flex !important;flex-direction:column;gap:14px;padding:4px 20px 14px}
+html.mx-port .keeper{flex:none;display:grid;grid-template-columns:210px minmax(0,1fr);align-items:end}
+html.mx-port .kp-finn{height:236px;margin:0}html.mx-port .kp-finn .gator{width:220px;height:220px;left:-10px}
+html.mx-port .kp-say{left:206px;right:150px;top:22px}
+html.mx-port .kp-item{right:6px;bottom:auto;top:0}
+html.mx-port .counter{min-height:0;margin-top:96px;gap:8px;padding:26px 14px 12px}
+html.mx-port .cab{flex:1}
+html.mx-phone #mxShop .awn{height:40px;background-size:98px 41px;margin-bottom:-8px}
+html.mx-phone #mxShop .page.stall{padding:2px var(--pad) 10px;gap:10px}
+html.mx-phone .keeper{grid-template-columns:104px minmax(0,1fr)}
+html.mx-phone .kp-finn{height:150px}html.mx-phone .kp-finn .gator{width:118px;height:118px;left:-8px}
+html.mx-phone .kp-say{left:100px;right:88px;top:16px;padding:7px 10px;border-radius:12px 12px 12px 3px}html.mx-phone .kp-say b{font-size:16px}html.mx-phone .kp-say span{font-size:12px}
+html.mx-phone .kp-item{width:84px;min-height:70px;right:0;top:8px}html.mx-phone .kp-item .sw .mx-av{width:68px;height:68px}html.mx-phone .kp-item .np-mini{transform:scale(.8)}
+html.mx-phone .counter{margin-top:80px;padding:20px 10px 10px;gap:6px}html.mx-phone .kp-lb{font-size:13px}html.mx-phone .counter .btn{height:46px;font-size:17px}
+html.mx-phone .cab{padding:8px 8px 10px;border-width:3px}
+html.mx-phone .shelf{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;min-height:112px;padding:0 3px 15px}
+html.mx-phone .mxu .slot.mx-item,html.mx-phone .mxu .slot{min-height:0;border-radius:44px 44px 0 0;padding:6px 4px 3px}
+html.mx-phone .mxu .slot .mx-av{width:58px;height:58px}html.mx-phone .mxu .slot .ist{font-size:13px;min-height:24px;padding:0 7px}
+html.mx-phone .chips button{height:42px;padding:0 10px;font-size:14px;margin-right:5px}html.mx-phone .pager b{min-width:54px;font-size:16px}html.mx-phone .pager .icon{width:44px;height:42px}
+html.mx-phone #mxShop .page.stall{overflow-y:auto;-webkit-overflow-scrolling:touch}
+html.mx-phone .cab{flex:none}html.mx-phone .shelves{flex:none}html.mx-phone .shelf{flex:none;height:116px}
+.lcard>.lcap .cA,.lcard>.lcap .cD{color:#8EC5FF}.lcard>.lcap .cB,.lcard>.lcap .cQ{color:#7BE0B0}.lcard>.lcap .cC,.lcard>.lcap .cR{color:#FFA9A4}
+html.mx-port:not(.mx-phone) .isle .ia .stn{height:160px}html.mx-port:not(.mx-phone) .isle .ia .stn.n2{height:126px}
+/* ---- book tag on the chapter row (4A / 5A / JF) ---- */
+.isle .bk{position:relative;z-index:2;display:table;margin:-6px auto -7px;padding:3px 16px 4px;border:3px solid var(--ink);border-radius:12px;background:var(--cb,#3E8EDE);box-shadow:0 4px 0 var(--ink);color:#fff;white-space:nowrap;line-height:1.05;text-shadow:0 2px 0 var(--cd,#1B5E7A)}
+.isle .bk b{font:900 34px/1.05 "Nunito",sans-serif;letter-spacing:.01em}
+.isle .bk span{margin-left:9px;font:900 24px/1.05 "Nunito",sans-serif}
+.isle .pl{margin-top:0;padding-top:11px}
+.isle .ia .stn{height:164px}.isle .ia{height:204px}
+html.mx-port:not(.mx-phone) .isle .ia{height:166px}html.mx-port:not(.mx-phone) .isle .ia .stn{height:142px}html.mx-port:not(.mx-phone) .isle .ia .stn.n2{height:114px}
+html.mx-phone .isle .ia{height:160px}html.mx-phone .isle .ia .stn{height:128px}html.mx-phone .isle .ia .stn.n2{height:100px}
+html.mx-phone .isle .bk{padding:2px 12px 3px}html.mx-phone .isle .bk b{font-size:27px}html.mx-phone .isle .bk span{font-size:19px;margin-left:7px}
+/* ---- shop: all four cabinets are the same ---- */
+.shelves{position:relative}.mxu .shelves .empty{position:absolute;inset:0;display:grid;place-items:center;padding:0;font:900 20px "Nunito",sans-serif;color:#FFF1D2}
+.shelves.t-title .slot,.shelves.t-frame .slot,.shelves.t-color .slot{border-radius:60px 60px 0 0}
+html.mx-phone .shelves.t-title .slot,html.mx-phone .shelves.t-frame .slot,html.mx-phone .shelves.t-color .slot{border-radius:44px 44px 0 0}
+.isle .bk b{font-size:40px}.isle .bk span{font-size:23px}.isle .pl{padding-top:14px;font-size:16px}
+.isle .ia{height:176px}.isle .ia .stn{height:144px}.isle .ia .stn.n2{height:120px}
+html.mx-port:not(.mx-phone) .isle .ia{height:142px}html.mx-port:not(.mx-phone) .isle .ia .stn{height:122px}html.mx-port:not(.mx-phone) .isle .ia .stn.n2{height:104px}
+html.mx-phone .isle .ia{height:150px}html.mx-phone .isle .ia .stn{height:118px}html.mx-phone .isle .ia .stn.n2{height:96px}
+html.mx-phone .isle .bk b{font-size:31px}html.mx-phone .isle .pl{font-size:14px;padding-top:12px}
+.mx-port .mxu .carousel .icon{margin-top:-70px}html.mx-phone .mxu .carousel .icon{margin-top:-62px}
+/* ---- Home: books, and the Kraken ---- */
+.h-row{display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap}html.mx-land .mxu .home .h-row{grid-area:sec}
+.h-books{display:flex;gap:4px;padding:4px;border:3px solid var(--ink);border-radius:14px;background:#0F2438;box-shadow:0 4px 0 var(--ink)}
+.h-books button{min-width:60px;height:44px;padding:0 14px;border:0;border-radius:9px;background:transparent;color:#F6EBD0;font:900 20px "Nunito",sans-serif;cursor:pointer;touch-action:manipulation}
+.h-books button.on{background:var(--gold);color:var(--ink)}
+.krk-al{display:flex;align-items:center;gap:10px;height:52px;padding:0 8px 0 10px;border:3px solid var(--ink);border-radius:14px;background:#5B4590;box-shadow:0 4px 0 var(--ink);color:#FFF4DC;font:900 20px "Nunito",sans-serif;cursor:pointer;touch-action:manipulation}
+.krk-al img{height:44px;width:auto}.krk-al span{padding:5px 12px;border-radius:9px;background:var(--gold);color:var(--ink);font-size:18px}.krk-al:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+.krk-al span{animation:krkAl 1.3s ease-in-out infinite}@keyframes krkAl{50%{transform:scale(1.06)}}
+html.mx-krk.mx-onhome{background:url(app/pics/bg-storm.jpg) center top/cover no-repeat,#16163A !important}
+html.mx-krk.mx-port.mx-onhome{background:url(app/pics/bg-storm.jpg) 50% 0/auto 100% no-repeat,#122550 !important}
+.mx-storm{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}.mx-storm i{position:absolute}
+.mx-storm .ra{inset:-60px -160px;opacity:.34;background:repeating-linear-gradient(104deg,transparent 0 23px,rgba(206,218,255,.75) 23px 25px,transparent 25px 61px);-webkit-mask:repeating-linear-gradient(180deg,#000 0 34px,transparent 34px 78px);mask:repeating-linear-gradient(180deg,#000 0 34px,transparent 34px 78px);animation:mxRain .5s linear infinite}
+@keyframes mxRain{from{transform:translate(19px,-78px)}to{transform:none}}
+.mx-storm .fl{inset:0;background:#CFC6FF;opacity:0;animation:mxFl 8s linear infinite}@keyframes mxFl{0%,60%,61.5%,63%,100%{opacity:0}60.5%{opacity:.34}62%{opacity:.2}}
+.mx-storm .bo{top:0;width:74px;opacity:0;animation:mxBo 8s linear infinite}.mx-storm .bo svg{display:block;width:100%}.mx-storm .b1{left:10%}.mx-storm .b2{left:84%;transform:scaleX(-1);animation-delay:3.4s}
+@keyframes mxBo{0%,60%,64%,100%{opacity:0}60.5%,63%{opacity:1}}
+.isle .ia .kt{position:absolute;bottom:4px;height:86%;width:auto;transform-origin:50% 100%;animation:mxKt 2.6s ease-in-out infinite alternate}
+.isle .ia .kt.a{left:-3%}.isle .ia .kt.b{right:-3%;animation-delay:-1.1s}
+@keyframes mxKt{from{transform:rotate(-4deg)}to{transform:rotate(6deg)}}
+html.calm .mx-storm i,html.calm .isle .kt,html.calm .krk-al span{animation:none}
+html.mx-phone .h-row{gap:8px}html.mx-phone .h-books button{min-width:52px;height:44px;font-size:17px;padding:0 10px}html.mx-phone .krk-al{height:50px;font-size:16px;gap:8px}html.mx-phone .krk-al img{height:36px}html.mx-phone .krk-al span{font-size:15px;padding:5px 9px}
+/* ---- Progress: treasures ---- */
+.mxu .band .me-seg{margin-left:auto}.mxu .me-seg button{min-height:48px}
+.trecab{flex:1;min-height:0}.tre-h{display:flex;align-items:center;gap:14px;margin:0 6px 10px;color:#FFF1D2;font:800 18px "Nunito",sans-serif}
+.tre-h b{padding:4px 16px;border:3px solid var(--ink);border-radius:11px;background:var(--gold);color:var(--ink);font:900 22px "Nunito",sans-serif;white-space:nowrap}
+#mxMe .mev-tre{align-content:stretch !important}#mxMe .mev-tre>section{overflow:hidden !important;padding-bottom:8px}
+.mxu .slot.tre{cursor:pointer;font:inherit}.mxu .slot.tre .sw{position:relative;width:100%;height:100%;place-items:center}.mxu .slot.tre .sw img{height:min(100%,136px);width:auto;max-width:100%;min-height:0;object-fit:contain}
+.mxu .slot.tre:not(.no){background:radial-gradient(circle at 50% 42%,#8A5A1C,#3A2215 74%)}
+.mxu .slot.tre.no .sw img{filter:brightness(0);opacity:.45}.mxu .slot.tre .sw em{position:absolute;font:900 38px "Nunito",sans-serif;color:#C9A57C;font-style:normal}
+.mxu .slot.tre .ist{background:var(--bc);color:#fff;font-weight:900}
+.tre-pop{width:180px;height:180px;margin:0 auto 6px}.tre-pop img{display:block;width:100%;height:100%;object-fit:contain}.tre-pop.no img{filter:brightness(0);opacity:.35}
+/* ---- Word Scrolls game: real scrolls ---- */
+.wr-pips{gap:8px;align-items:center;justify-content:center}
+.wr-pips i{flex:0 1 46px;height:48px;border:0;border-radius:0;background:url(app/pics/wsc-new.webp) center/contain no-repeat;opacity:.55}
+.wr-pips i.c{background:url(app/pics/wsc-new.webp) center/contain no-repeat;opacity:1;transform:scale(1.22);filter:drop-shadow(0 0 8px rgba(255,209,102,.9))}
+.wr-pips i.got{background:url(app/pics/wsc-got.webp) center/contain no-repeat;opacity:1}.wr-pips i.fix{background:url(app/pics/wsc-fix.webp) center/contain no-repeat;opacity:1}
+.wr-pips i.pop{animation:wrPop .55s cubic-bezier(.2,1.3,.4,1)}@keyframes wrPop{0%{transform:scale(.5) rotate(-14deg)}60%{transform:scale(1.45) rotate(5deg)}100%{transform:none}}
+.wr-head{font-size:27px;text-shadow:0 3px 0 #0A1F36}
+.mxu .card.scr{position:relative;margin:20px 26px 24px;border-width:0 4px;border-radius:0;box-shadow:none;background:linear-gradient(90deg,#E9CF98 0,#FBEBC6 5% 95%,#E9CF98)}
+.card.scr::before,.card.scr::after{content:"";position:absolute;left:-26px;right:-26px;height:34px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='34'%3E%3Cg stroke='%230A1726' stroke-width='4'%3E%3Crect x='2' y='8' width='20' height='18' rx='6' fill='%23925A31'/%3E%3Crect x='18' y='2' width='14' height='30' rx='5' fill='%23F4B63F'/%3E%3C/g%3E%3C/svg%3E") left center no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='34'%3E%3Cg stroke='%230A1726' stroke-width='4'%3E%3Crect x='22' y='8' width='20' height='18' rx='6' fill='%23925A31'/%3E%3Crect x='12' y='2' width='14' height='30' rx='5' fill='%23F4B63F'/%3E%3C/g%3E%3C/svg%3E") right center no-repeat,linear-gradient(#0A1726 0 4px,#FFF4D6 4px 11px,#EED9A6 11px 25px,#C9A768 25px 30px,#0A1726 30px) center/calc(100% - 60px) 100% no-repeat}
+.card.scr::before{top:-19px}.card.scr::after{bottom:-19px}
+.mxu .wr-q.scr{padding:30px 22px;animation:wrOpen .5s cubic-bezier(.2,.9,.3,1) both}.mxu .wr-q.scr:has(.wr-sent){padding:44px 24px}
+@keyframes wrOpen{0%{clip-path:inset(38% -40px 38% -40px);transform:scaleY(.7)}100%{clip-path:inset(-30px -40px -30px -40px);transform:none}}
+.wr-ob{font-size:24px;min-height:68px}.wr-mb{font-size:21px}
+.wr-fbin.open{position:relative;margin:4px 18px 0;border-width:4px 0;border-radius:0;box-shadow:none;background:linear-gradient(#EAD39C,#FBEBC6 14% 86%,#E3C688);padding:16px 34px;animation:wrWide .55s cubic-bezier(.3,.8,.3,1) both}
+@keyframes wrWide{0%{clip-path:inset(-14px 46% -14px 46%)}100%{clip-path:inset(-14px -24px -14px -24px)}}
+.wr-fbin .rod{position:absolute;top:-12px;bottom:-12px;width:30px;border:4px solid var(--ink);border-radius:9px;background:linear-gradient(90deg,#FFF4D6 0 24%,#EED9A6 24% 72%,#C9A768 72%)}
+.wr-fbin .rod::before,.wr-fbin .rod::after{content:"";position:absolute;left:-7px;right:-7px;height:15px;border:4px solid var(--ink);border-radius:7px;background:#F4B63F}.wr-fbin .rod::before{top:-8px}.wr-fbin .rod::after{bottom:-8px}
+.wr-fbin .rod.l{left:-16px;animation:wrRodL .55s cubic-bezier(.3,.8,.3,1) both}.wr-fbin .rod.r{right:-16px;animation:wrRodR .55s cubic-bezier(.3,.8,.3,1) both}
+@keyframes wrRodL{0%{left:46%}}@keyframes wrRodR{0%{right:46%}}
+.wr-fbin.open .wr-fbic{width:60px;height:60px;animation:wrSeal .4s .4s cubic-bezier(.2,1.4,.4,1) both}@keyframes wrSeal{0%{transform:scale(2.2);opacity:0}}
+.wr-fbin.open .wr-fbt>b{font-size:20px;color:#1E7A5A}.wr-fbin.no.open .wr-fbt>b{color:#A8431F}.wr-fbin.open .wr-fbw{font-size:22px;font-weight:900}
+.mxu .wr-endc.scr{margin:24px auto;padding:34px 26px 32px}
+html.calm .card.scr,html.calm .wr-fbin.open,html.calm .wr-fbin *,html.calm .wr-pips i{animation:none !important}
+html.mx-phone .wr-pips{gap:4px}html.mx-phone .wr-pips i{height:36px}html.mx-phone .wr-head{font-size:21px}html.mx-phone .mxu .card.scr{margin:16px 20px 20px}html.mx-phone .mxu .wr-q.scr{padding:24px 12px}html.mx-phone .wr-ob{font-size:19px}html.mx-phone .wr-mb{font-size:18px}
+html.mx-phone .wr-fbin.open{padding:12px 24px;margin:4px 12px 0}html.mx-phone .wr-fbin.open .wr-fbw{font-size:18px}html.mx-phone .wr-fbin.open .wr-fbic{width:44px;height:44px}
+.wr-area{justify-content:center;gap:20px}.wr-qpic{width:200px}.wr-zh.big{font-size:30px}.wr-mb .wr-zh{font-size:20px}
+.wr-sl:not(.f):not(.fx):not(.ok){border-style:solid;border-color:#0A1726;background:rgba(15,36,56,.62)}
+.mx-port:not(.mx-phone) .wr-qpic{width:250px}.mx-port:not(.mx-phone) .wr-sent{font-size:33px}.mx-port:not(.mx-phone) .wr-ob{min-height:84px;font-size:27px}.mx-port:not(.mx-phone) .wr-mb{min-height:92px;font-size:24px}.mx-port:not(.mx-phone) .wr-mb.p .wpic{max-height:104px}.mx-port:not(.mx-phone) .wr-head{font-size:32px}
+.mx-port:not(.mx-phone) .mxu #wrTiles .wr-tile{width:66px !important;height:66px !important;font-size:29px}.mx-port:not(.mx-phone) .wr-sl{height:62px;font-size:28px}
+html.mx-phone .wr-qpic{width:130px}html.mx-phone .wr-zh.big{font-size:23px}html.mx-phone .wr-mb .wr-zh{font-size:16px}html.mx-phone .wr-area{gap:14px}
+html.mx-phone .mxu .wr-endc.scr{width:auto;max-width:none;margin:24px 22px;padding:30px 14px 28px}
+html.mx-port:not(.mx-phone) .modal .sheet.rcsheet:has(.rc-relic){height:990px !important}
+html.mx-land .modal .sheet.rcsheet:has(.rc-relic) .rc-r{gap:9px}html.mx-land .rc-relic{padding:4px 14px}html.mx-land .rc-relic span{width:54px;height:54px}html.mx-land .rc-relic b{font-size:21px}
+html.mx-phone .mxu .slot.tre .sw img{height:min(100%,74px)}
 </style>
 
 <header class="mx-top mxu" id="mxTop">
@@ -1746,6 +2053,101 @@ html.mx-phone .mxu .dw{grid-template-columns:340px !important;width:340px}
 <script>
 
 
+/* the newest picture list (same as app/pics/pics.js) */
+window.MX_PICS = Object.assign(window.MX_PICS || {}, {
+ "fi-1d": "app/pics/fi-1d.png",
+ "fi-1n": "app/pics/fi-1n.png",
+ "fi-1g": "app/pics/fi-1g.png",
+ "fi-2d": "app/pics/fi-2d.png",
+ "fi-2n": "app/pics/fi-2n.png",
+ "fi-2g": "app/pics/fi-2g.png",
+ "fi-3d": "app/pics/fi-3d.png",
+ "fi-3n": "app/pics/fi-3n.png",
+ "fi-3g": "app/pics/fi-3g.png",
+ "fi-4d": "app/pics/fi-4d.png",
+ "fi-4n": "app/pics/fi-4n.png",
+ "fi-4g": "app/pics/fi-4g.png",
+ "fi-5d": "app/pics/fi-5d.png",
+ "fi-5n": "app/pics/fi-5n.png",
+ "fi-5g": "app/pics/fi-5g.png",
+ "fi-6d": "app/pics/fi-6d.png",
+ "fi-6n": "app/pics/fi-6n.png",
+ "fi-6g": "app/pics/fi-6g.png",
+ "fi-tn": "app/pics/fi-tn.png",
+ "fi-tg": "app/pics/fi-tg.png",
+ "fi-boat": "app/pics/fi-boat.png",
+ "fi-wave": "app/pics/fi-wave.png",
+ "st-0": "app/pics/st-0.png",
+ "st-1": "app/pics/st-1.png",
+ "st-2": "app/pics/st-2.png",
+ "st-3": "app/pics/st-3.png",
+ "st-4": "app/pics/st-4.png",
+ "st-5": "app/pics/st-5.png",
+ "st-6": "app/pics/st-6.png",
+ "st-7": "app/pics/st-7.png",
+ "st-8": "app/pics/st-8.png",
+ "st-9": "app/pics/st-9.png",
+ "bg-guardian": "app/pics/bg-guardian.webp",
+ "finn-swim": "app/pics/finn-swim.webp",
+ "finn-think": "app/pics/finn-think.webp",
+ "finn-cheer": "app/pics/finn-cheer.webp",
+ "finn-wave": "app/pics/finn-wave.webp",
+ "finn-happy": "app/pics/finn-happy.webp",
+ "finn-combo": "app/pics/finn-combo.webp",
+ "finn-oops": "app/pics/finn-oops.webp",
+ "boss-guardian": "app/pics/boss-guardian.png",
+ "boss-kraken": "app/pics/boss-kraken.webp",
+ "kraken-t1": "app/pics/kraken-t1.webp",
+ "kraken-t2": "app/pics/kraken-t2.webp",
+ "kraken-t3": "app/pics/kraken-t3.webp",
+ "kraken-t4": "app/pics/kraken-t4.png",
+ "kraken-t5": "app/pics/kraken-t5.png",
+ "kraken-t6": "app/pics/kraken-t6.png",
+ "kraken-t7": "app/pics/kraken-t7.png",
+ "kraken-t8": "app/pics/kraken-t8.png",
+ "a-captain": "app/pics/a-captain.png",
+ "a-cook": "app/pics/a-cook.png",
+ "a-deckhand": "app/pics/a-deckhand.png",
+ "a-diver": "app/pics/a-diver.png",
+ "a-helmsman": "app/pics/a-helmsman.png",
+ "a-lookout": "app/pics/a-lookout.png",
+ "a-mapmaker": "app/pics/a-mapmaker.png",
+ "a-navigator": "app/pics/a-navigator.png",
+ "a-sailor": "app/pics/a-sailor.png",
+ "a-scholar": "app/pics/a-scholar.png",
+ "a-shipwright": "app/pics/a-shipwright.png",
+ "a-storm": "app/pics/a-storm.png",
+ "cmb-a": "app/pics/cmb-a.png",
+ "cmb-b": "app/pics/cmb-b.png",
+ "cmb-c": "app/pics/cmb-c.png",
+ "cmb-d": "app/pics/cmb-d.png",
+ "cmb-e": "app/pics/cmb-e.png",
+ "cmb-f": "app/pics/cmb-f.png",
+ "cmb-g": "app/pics/cmb-g.png",
+ "cmb-h": "app/pics/cmb-h.png",
+ "fr-coral": "app/pics/fr-coral.png",
+ "fr-gold": "app/pics/fr-gold.png",
+ "fr-rope": "app/pics/fr-rope.png",
+ "fr-shell": "app/pics/fr-shell.png",
+ "fr-silver": "app/pics/fr-silver.png",
+ "fr-trident": "app/pics/fr-trident.png",
+ "isl-long": "app/pics/isl-long.png",
+ "isl-round": "app/pics/isl-round.webp",
+ "isl-wide": "app/pics/isl-wide.webp",
+ "logo": "app/pics/logo.webp",
+ "logo-s": "app/pics/logo-s.webp",
+ "cup-gold": "app/pics/cup-gold.png",
+ "bg-arena": "app/pics/bg-arena.jpg",
+ "bg-storm": "app/pics/bg-storm.jpg",
+ "bg-sea": "app/pics/bg-sea.jpg",
+ "sea": "app/pics/bg-map.jpg",
+ "word": "app/pics/word.png",
+ "word-bar": "app/pics/word-bar.png",
+ "word-scroll": "app/pics/word-scroll.webp",
+ "wsc-new": "app/pics/wsc-new.webp",
+ "wsc-fix": "app/pics/wsc-fix.webp",
+ "wsc-got": "app/pics/wsc-got.webp"
+});
 window.MXS = (() => {
   'use strict';
   
@@ -1826,7 +2228,7 @@ window.MXS = (() => {
   
   const AV_BG = { 'a-deckhand': '#B5D4F4', 'a-sailor': '#F4C0D1', 'a-lookout': '#FAC775', 'a-mapmaker': '#BDEBD3', 'a-cook': '#FFE08A', 'a-helmsman': '#F0997B',
     'a-diver': '#9BE0F0', 'a-shipwright': '#E8CFA8', 'a-navigator': '#9FE1CB', 'a-captain': '#F7C1C1', 'a-scholar': '#CECBF6', 'a-storm': '#D3D1C7' };
-  let AVPIC = null;
+  let AVPIC = window.MX_PICS || null;      // real files: every picture loads by itself, only when it is on the screen (so 100 avatars are fine)
   
   function autoAvatar() {
     const free = shopData().items.find(i => i.type === 'avatar' && !i.price);
@@ -1847,26 +2249,20 @@ window.MXS = (() => {
       '<text x="17" y="20" text-anchor="middle" font-family="Trebuchet MS,sans-serif" font-weight="900" font-size="13" fill="' + OL + '">' + rk + '</text></svg>';
   }
   
+  /* Picture islands (Dec 2026): 6 shapes × done (flag) / open / grey, plus the temple. [x, y, w, h] = where the picture sits in its 1000-wide drawing;
+     the middle of the platform is at 500, the number stone at (500, 304). isle() draws one at any size (HTML). */
+  const ISA = {d0:[251,133,541,459],n0:[251,139,481,453],d1:[264,126,477,470],n1:[264,139,477,457],d2:[256,27,523,572],n2:[256,27,494,572],d3:[262,32,517,562],n3:[262,32,479,562],d4:[255,126,524,472],n4:[255,139,493,459],d5:[256,96,523,503],n5:[256,96,486,503],t:[175,95,646,497]};
+  function isle(k, no, st, w) {
+    const P = window.MX_PICS || {}, t = no === 'T', v = k % 6, a = t ? ISA.t : ISA[(st === 'd' ? 'd' : 'n') + v], sc = w / (t ? 646 : 494);
+    return '<img class="ip" src="' + (P['fi-' + (t ? 't' + (st === 'g' ? 'g' : 'n') : (v + 1) + st)] || '') + '" alt="" style="left:calc(50% + ' + ((a[0] - 500) * sc).toFixed(1) + 'px);width:' + (a[2] * sc).toFixed(1) + 'px">' +
+      (t ? '' : '<b class="in' + (String(no).length > 2 ? ' s' : '') + '" style="left:50%;bottom:' + ((a[1] + a[3] - 304) * sc).toFixed(1) + 'px;margin-bottom:-.5em;transform:translateX(-50%)">' + no + '</b>');
+  }
+  /* Finn is always the moving Finn: four strips (wave · happy · cheer · oops), each looped by CSS; the classes only choose which strip shows. */
+  const FSTRIP = { n: ['finn-wave', 5], o: ['finn-cheer', 6], h: ['finn-happy', 6], s: ['finn-oops', 5] };
   function gator(cls) {
-    if (FINN) return '<svg class="gator finn ' + (cls || '') + '" viewBox="0 0 100 100" aria-hidden="true"><g class="gb">' +
-      ['n', 'o', 'h', 's'].map(k => '<image class="f-' + k + '" href="' + FINN[k] + '" x="0" y="0" width="100" height="100"/>').join('') + '</g></svg>';
-    let teethL = '', teethU = '';
-    for (let x = 60; x <= 108; x += 12) {
-      teethL += '<path d="M' + x + ',48 l5,-8 l5,8 Z" fill="#fff" stroke="' + OL + '" stroke-width="2" stroke-linejoin="round"/>';
-      teethU += '<path d="M' + x + ',52 l5,8 l5,-8 Z" fill="#fff" stroke="' + OL + '" stroke-width="2" stroke-linejoin="round"/>';
-    }
-    return '<svg class="gator ' + (cls || '') + '" viewBox="0 0 134 94" aria-hidden="true"><g class="gb">' +
-      '<ellipse cx="30" cy="66" rx="28" ry="21" fill="#4FB37C" stroke="' + OL + '" stroke-width="3"/>' +
-      '<circle cx="14" cy="54" r="4.5" fill="#2E7D53"/><circle cx="24" cy="49" r="4.5" fill="#2E7D53"/><circle cx="35" cy="47" r="4" fill="#2E7D53"/>' +
-      '<g class="gm"><path d="M44,50 L127,22 L127,80 Z" fill="#B23A52" stroke="' + OL + '" stroke-width="3" stroke-linejoin="round"/><path d="M58,57 Q88,52 116,60" stroke="#FF8C91" stroke-width="6" fill="none" stroke-linecap="round"/></g>' +
-      '<g class="jl"><path d="M40,48 H116 Q126,48 126,56 Q126,64 116,64 H44 Z" fill="#4FB37C" stroke="' + OL + '" stroke-width="3" stroke-linejoin="round"/>' + teethL + '</g>' +
-      '<g class="ju"><path d="M40,33 H118 Q130,33 130,42.5 Q130,52 118,52 H42 Z" fill="#4FB37C" stroke="' + OL + '" stroke-width="3" stroke-linejoin="round"/>' + teethU + '<circle cx="121" cy="38" r="3" fill="#2E7D53"/></g>' +
-      '<circle cx="44" cy="49" r="20" fill="#4FB37C" stroke="' + OL + '" stroke-width="3"/>' +
-      '<circle cx="50" cy="28" r="12.5" fill="#4FB37C" stroke="' + OL + '" stroke-width="3"/>' +
-      '<circle cx="52" cy="27" r="8" fill="#fff" stroke="' + OL + '" stroke-width="2"/>' +
-      '<g class="pupil"><circle cx="55" cy="27" r="4" fill="' + OL + '"/><circle cx="56.6" cy="25.4" r="1.4" fill="#fff"/></g>' +
-      '<ellipse cx="51" cy="56" rx="6" ry="3.5" fill="#FF8C91" opacity=".75"/>' +
-      '</g></svg>';
+    const P = window.MX_PICS || {};
+    return '<svg class="gator finn ' + (cls || '') + '" viewBox="0 0 100 100" aria-hidden="true"><g class="gb"><g class="fbr"><svg x="0" y="0" width="100" height="100" viewBox="0 0 100 100" overflow="hidden">' +
+      Object.keys(FSTRIP).map(k => '<image class="f-' + k + ' fst' + FSTRIP[k][1] + '" href="' + (P[FSTRIP[k][0]] || '') + '" x="0" y="0" width="' + FSTRIP[k][1] * 100 + '" height="100" preserveAspectRatio="none"/>').join('') + '</svg></g></g></svg>';
   }
 
   
@@ -1912,13 +2308,9 @@ window.MXS = (() => {
     r.classList.add('mx-img');
     $('#mxLogoMark').innerHTML = ''; $('#mxBootLogo').innerHTML = '';
   });
-  loadPics(['finn', 'finn-o', 'finn-h', 'finn-s'], true, urls => {
-    FINN = { n: urls.finn, o: urls['finn-o'], h: urls['finn-h'], s: urls['finn-s'] };
-    document.documentElement.classList.add('mx-finn');
-    if (!$('#mxBoot').hidden) $('#mxBootFinn').innerHTML = gator('look');
-    if (screen === 'home') renderHome();
-    finnWaiters.forEach(f => { try { f(FINN); } catch (e) { } });
-  });
+  FINN = { n: 'finn-wave', o: 'finn-cheer', h: 'finn-happy', s: 'finn-oops' };   // names only: gator() draws the strips
+  document.documentElement.classList.add('mx-finn');
+  if (!$('#mxBoot').hidden) $('#mxBootFinn').innerHTML = gator('look');
   
   function onFinn(f) { finnWaiters.push(f); if (FINN) f(FINN); }
   
@@ -1944,7 +2336,7 @@ window.MXS = (() => {
     r.classList.add('mx-frames');
   });
   loadPics(Object.keys(AV_BG), false, urls => {
-    AVPIC = urls;
+    AVPIC = Object.assign({}, window.MX_PICS || {}, urls);
     if (screen === 'board') renderBoard(); else if (screen === 'shop') renderShop(); else if (screen === 'me') renderMe(); else if (screen === 'home') renderHome();
   });
   
@@ -2116,6 +2508,12 @@ window.MXS = (() => {
     window.finnSay = function (mood, text, ms) {
       const bs = document.querySelector('#krkBand .fc-spr');           // in a boss fight Finn is already on screen: he reacts there
       if (bs && bs.offsetParent) { finnPlay(bs, mood, true); return; }
+      const gf = document.querySelector('#gameScreen:not([hidden]) #gfSpr');   // on the question screen Finn is always there: he reacts in his place
+      if (gf && gf.offsetParent) {
+        const sy = document.getElementById('gfSay'); finnPlay(gf, mood, true);
+        if (sy) { sy.textContent = text || ''; sy.classList.toggle('on', !!text); clearTimeout(tH); tH = setTimeout(() => sy.classList.remove('on'), ms || 2400); }
+        return;
+      }
       if (!(window.MX_PICS || {})['finn-wave']) return;
       if (!el) build();
       place();
@@ -2447,12 +2845,8 @@ window.MXS = (() => {
 
   /* ===================== tabs: Home · Map · Ranks · Shop · Progress (+ gear for Settings) ===================== */
   const TI = {
-    home: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5L12 4l9 7.5V20h-6v-5H9v5H3z" fill="#F4B63F" stroke="#0A1726" stroke-width="2" stroke-linejoin="round"/></svg>',
+    ...Object.fromEntries([['home', 'home'], ['board', 'ranks'], ['shop', 'shop'], ['me', 'progress'], ['gear', 'wheel']].map(([k, f]) => [k, '<img src="app/pics/ic-' + f + '.png" alt="">'])),
     map: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 6l6.5-2.5 6 2.5 6.5-2.5v14.5L15 20.5l-6-2.5-6.5 2.5z" fill="#8EC5FF" stroke="#0A1726" stroke-width="2" stroke-linejoin="round"/></svg>',
-    board: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v5a5 5 0 0 1-10 0zM12 14v4M8 21h8" fill="#F4B63F" stroke="#0A1726" stroke-width="2" stroke-linejoin="round"/></svg>',
-    shop: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5a9 5 0 0 1 18 0v10H3z" fill="#B9824E" stroke="#0A1726" stroke-width="2" stroke-linejoin="round"/><path d="M3 14h18" stroke="#0A1726" stroke-width="2"/></svg>',
-    me: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="12" width="4.5" height="8.5" fill="#F4B63F" stroke="#0A1726" stroke-width="2"/><rect x="9.75" y="7" width="4.5" height="13.5" fill="#56D9A4" stroke="#0A1726" stroke-width="2"/><rect x="16" y="3.5" width="4.5" height="17" fill="#8EC5FF" stroke="#0A1726" stroke-width="2"/></svg>',
-    gear: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="#C9A7FF" stroke="#0A1726" stroke-width="2" stroke-dasharray="4 2.3"/><circle cx="12" cy="12" r="3.2" fill="#F6EBD0" stroke="#0A1726" stroke-width="2"/></svg>'
   };
   const SCR = { home: 'mxHome', shop: 'mxShop', board: 'mxBoard', me: 'mxMe', set: 'mxSet', teach: 'mxTeach', words: 'mxWords' };
   let tabInd = null, tabStop = null, tabX = null, tabW = null;
@@ -2487,7 +2881,7 @@ window.MXS = (() => {
     $('#mxScreens').hidden = false;
     Object.keys(SCR).forEach(k => { $('#' + SCR[k]).hidden = k !== name; });
     if (name !== 'shop') shopSel = {};
-    screen = name;
+    screen = name; document.documentElement.dataset.scr = name;
     document.documentElement.classList.toggle('mx-onhome', name === 'home');   // the Add-to-Home-Screen card only shows on Home
     document.body.className = 'tabs';
     setTab(name === 'teach' ? 'set' : name === 'words' ? (OPTS.sea ? 'map' : 'home') : name);
@@ -2543,7 +2937,7 @@ window.MXS = (() => {
   const miniPlate = (f, c) => '<span class="np np-mini ' + safeId(f) + ' ' + safeId(c) + '"><span class="np-fx"></span>' + (SHOP_LOOK[f] ? '<span class="np-gem">' + SHOP_LOOK[f] + '</span>' : '') + '<i class="d"></i><i class="l"></i></span>';
 
    
-  let shopCat = 'avatar', shopSel = {};
+  let shopCat = 'avatar', shopSel = {}, shopPage = null, shopShow = 'all';
   const CAT_NAME = { avatar: 'Avatars', frame: 'Frames', color: 'Colours', title: 'Titles' };
   const TYPE_NAME = { avatar: 'Avatar', frame: 'Frame', color: 'Colour', title: 'Title' };
   const lvLocked = it => !!(it && it.lv && !(ME && ME.teacher) && myLevel().level < it.lv);
@@ -2561,24 +2955,41 @@ window.MXS = (() => {
       else if (sel.price <= left) btn = '<button class="btn hold" id="mxBuy" data-act="buy" style="width:100%"><i class="fill"></i><span class="lb">Hold to buy ' + COIN + sel.price + '</span></button>';
       else btn = '<button class="btn dim" id="mxBuy" data-act="poor" style="width:100%">Need ' + COIN + (sel.price - left) + ' more</button>';
     }
-    const aside = '<aside class="card shopaside"><p class="label" style="color:#4A5563">Your name plate</p>' +
-      '<div class="mx-mycard" id="mxMyCard">' + plate({ name: pr.name || 'You', lv: myLevel().level, a: view.avatar, f: view.frame, c: view.color, t: view.title }, { noRank: true, val: STAR + totals().stars }) + '</div>' +
-      (preview ? '<span class="prevchip"><svg viewBox="0 0 24 24" aria-hidden="true" width="20" height="20"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z" fill="#FFF8E7" stroke="#0A1726" stroke-width="2"/><circle cx="12" cy="12" r="3.2" fill="#2E86AB" stroke="#0A1726" stroke-width="1.8"/></svg>Preview</span>' : '') +
-      (sel ? '<div class="selinfo' + (sel.type === 'avatar' ? '' : ' col') + '"><span class="sw">' + swatch(sel, view, true) + '</span><div><b>' + esc(sel.name) + '</b><span>' + TYPE_NAME[sel.type] + (sel.lv ? ' · from Lv ' + sel.lv : '') + '</span></div></div>' : '') +
-      btn + (!API ? '<span style="font-weight:800;font-size:15px;color:#4A5563">Preview: ' + PREVIEW_COINS + ' practice coins.</span>' : '') + '</aside>';
-    const grid = '<div class="mx-shopgrid">' + sd.items.filter(it => it.type === shopCat).sort((p, q) => p.price - q.price).map(it => {
+    /* The harbour stall: Finn keeps the shop, the goods stand on shelves. One page of shelves at a time, so it never gets too full (100 avatars = 9 pages). */
+    const ph = document.documentElement.classList.contains('mx-phone'), PER = ph ? 9 : 12, COLS = ph ? 3 : 4;
+    const allIt = sd.items.filter(it => it.type === shopCat).sort((p, q) => p.price - q.price);
+    const list = allIt.filter(it => shopShow === 'all' || (shopShow === 'mine' ? owns(it.id) : !owns(it.id) && !lvLocked(it) && it.price <= left));
+    const pages = Math.max(1, Math.ceil(list.length / PER));
+    if (shopPage === null) shopPage = 0;
+    shopPage = Math.min(pages - 1, Math.max(0, shopPage));
+    const slot = it => {
+      if (!it) return '<span class="slot none"></span>';
       const st = usingId(it.type) === it.id ? '<span class="ist use">' + ICON.tick + 'Using</span>'
-        : owns(it.id) ? '<span class="ist own">Owned</span>'
+        : owns(it.id) ? '<span class="ist own">Mine</span>'
         : lvLocked(it) ? '<span class="ist lvl">' + ICON.lock + 'Lv ' + it.lv + '</span>'
           : '<span class="ist' + (it.price > left ? ' poor' : '') + '">' + COIN + it.price + '</span>';
-      return '<button class="mx-item' + (it.id === selId ? ' sel' : '') + (lvLocked(it) ? ' locked' : '') + '" data-id="' + esc(it.id) + '" aria-label="' + esc(it.name) + '"><span class="sw">' + swatch(it, view) + '</span>' +
-        (it.type === 'title' ? '' : '<span class="inm">' + esc(it.name) + '</span>') + st + '</button>';
-    }).join('') + '</div>';
-    $('#mxShop').innerHTML = '<div class="band"><h1>Shop</h1></div><main class="page" style="grid-template-columns:330px minmax(0,1fr)">' + aside +
-      '<section style="display:flex;flex-direction:column;gap:16px;min-width:0;min-height:0"><div class="seg" role="tablist" aria-label="Shop" style="align-self:flex-start">' +
-      SHOP_TYPES.map(t => '<button role="tab" data-c="' + t + '"' + (t === shopCat ? ' class="on"' : '') + '>' + CAT_NAME[t] + '</button>').join('') + '</div>' + grid + '</section></main>';
-    $$('#mxShop .seg button').forEach(b => b.addEventListener('click', () => { shopCat = b.dataset.c; renderShop(); }));
-    $$('#mxShop .mx-item').forEach(b => b.addEventListener('click', () => { shopSel[shopCat] = b.dataset.id; renderShop(); if (window.finnOnce) finnOnce('shopPick', 'happy', ['Looks great!', 'Nice choice!', 'So cool!', 'I like it!'], 6000); }));
+      return '<button class="slot mx-item' + (it.id === selId ? ' sel' : '') + (lvLocked(it) && !owns(it.id) ? ' locked' : '') + '" data-id="' + esc(it.id) + '" aria-label="' + esc(it.name) + '"><span class="sw">' + swatch(it, view) + '</span>' + st + '</button>';
+    };
+    let shelves = '';
+    for (let q = 0; q < PER / COLS; q++) { shelves += '<div class="shelf">'; for (let c = 0; c < COLS; c++) shelves += slot(list[shopPage * PER + q * COLS + c]); shelves += '</div>'; }
+    const keeper = '<section class="keeper"><div class="kp-say">' + (sel ? '<b>' + esc(sel.name) + '</b><span>' + TYPE_NAME[sel.type] + (sel.lv ? ', from Lv ' + sel.lv : '') + '</span>' : '<b>Welcome!</b>') + '</div>' +
+      '<div class="kp-finn">' + gator('happy') + '</div><div class="kp-item">' + (sel ? '<span class="sw">' + swatch(sel, view, true) + '</span>' : '') + '</div>' +
+      '<div class="counter"><p class="kp-lb">' + (preview ? 'You will look like this' : 'Your name plate') + '</p><div class="mx-mycard" id="mxMyCard">' + plate({ name: pr.name || 'You', lv: myLevel().level, a: view.avatar, f: view.frame, c: view.color, t: view.title }, { noRank: true, val: STAR + totals().stars }) + '</div>' + btn +
+      (!API ? '<span class="kp-pv">Preview: ' + PREVIEW_COINS + ' practice coins.</span>' : '') + '</div></section>';
+    const foot = '<div class="cabfoot"><div class="chips" role="tablist" aria-label="Show">' + [['all', 'All'], ['mine', 'Mine'], ['can', 'Can buy']].map(([k, l]) => '<button role="tab" data-f="' + k + '"' + (shopShow === k ? ' class="on"' : '') + '>' + l + '</button>').join('') + '</div>' +
+      '<div class="pager"><button class="icon" data-p="-1" aria-label="Page before"' + (shopPage ? '' : ' disabled') + '>' + ARROW('l') + '</button><b>' + (shopPage + 1) + ' / ' + pages + '</b><button class="icon" data-p="1" aria-label="Next page"' + (shopPage < pages - 1 ? '' : ' disabled') + '>' + ARROW('r') + '</button></div></div>';
+    $('#mxShop').innerHTML = '<div class="band"><h1>Shop</h1></div><div class="awn" aria-hidden="true"></div><main class="page stall">' + keeper +
+      '<section class="cab"><div class="seg signs" role="tablist" aria-label="Shop">' + SHOP_TYPES.map(t => '<button role="tab" data-c="' + t + '"' + (t === shopCat ? ' class="on"' : '') + '>' + CAT_NAME[t] + '</button>').join('') + '</div>' +
+      '<div class="shelves t-' + shopCat + '">' + shelves + (list.length ? '' : '<div class="empty">' + (shopShow === 'mine' ? 'Nothing here yet.' : 'Get more coins or levels first.') + '</div>') + '</div>' + foot + '</section></main>';
+    $$('#mxShop .signs button').forEach(b => b.addEventListener('click', () => { shopCat = b.dataset.c; shopPage = null; shopShow = 'all'; renderShop(); }));
+    $$('#mxShop .chips button').forEach(b => b.addEventListener('click', () => { shopShow = b.dataset.f; shopPage = 0; renderShop(); }));
+    const turn = d => { const to = shopPage + d; if (to < 0 || to >= pages) return; shopPage = to; renderShop(); const sh = $('#mxShop .shelves'); if (sh) fxA(sh, [{ opacity: 0, transform: 'translateX(' + d * 60 + 'px)' }, { opacity: 1, transform: 'none' }], { d: 260, e: EZ.out }); };
+    $$('#mxShop .pager button').forEach(b => b.addEventListener('click', () => turn(+b.dataset.p)));
+    const shv = $('#mxShop .shelves'); let sx = null;
+    shv.addEventListener('pointerdown', e => { sx = [e.clientX, e.clientY]; });
+    shv.addEventListener('pointerup', e => { if (!sx) return; const dx = e.clientX - sx[0], dy = e.clientY - sx[1]; sx = null; if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) turn(dx < 0 ? 1 : -1); });
+    shv.addEventListener('pointercancel', () => { sx = null; });
+    $$('#mxShop .mx-item').forEach(b => b.addEventListener('click', () => { shopSel[shopCat] = b.dataset.id; renderShop(); }));
     const bb = $('#mxBuy');
     if (bb && bb.dataset.act === 'buy') {        // H6: hold the button until it fills, then it is bought
       let ha = null, done = false;
@@ -2664,6 +3075,33 @@ window.MXS = (() => {
     $$('.mx-chip', box).forEach(b => b.addEventListener('click', () => pick(b.dataset.l)));
     return levels;
   }
+  /* ===================== Trophies (Dec 2026): every Temple Guardian leaves a gold cup. Yours = its Boss island has a star, so nothing new is saved ===================== */
+  const RELIC = (() => {
+    const BOSS = nm => /^Boss\b/.test(String(nm || '')), pic = () => '<img src="' + ((window.MX_PICS || {})['cup-gold'] || '') + '" alt="">';
+    const ch = x => String((x && x.title) || '').split('·')[0].trim().replace(/^JF\s*(\d+)/i, 'JF $1').replace(/Ch\s*(\d)/, 'Ch $1');
+    const of = (sea, n) => ({ name: ch(seas().find(x => x.id === sea)) + (n ? ' ' + 'I'.repeat(n + 1) : ''), pic: pic() });     // a second Guardian in one sea: 4A Ch 3 II
+    /* every trophy of the seas you can open, in order */
+    const all = () => { const out = []; seas().forEach(x => { let n = 0; x.islands.forEach((nm, i) => { if (!BOSS(nm)) return; out.push(Object.assign(of(x.id, n++), { sea: x, i, got: (x.stars[i] || 0) > 0 })); }); }); return out; };
+    return { of, all };
+  })();
+  /* ===================== The Kraken on Home (Dec 2026): asks the server only for a sea with enough islands cleared, and keeps the answer for 2 hours ===================== */
+  const krkKey = id => 'mx-krk:' + String(BOOT.email || '').toLowerCase() + ':' + id;
+  const krkOn = id => { const c = lsGet(krkKey(id)); return !!(c && c.on && Date.now() - c.t < 26 * 3600e3); };
+  const krkSave = (id, I) => { if (I) lsSet(krkKey(id), { t: Date.now(), on: !!(I.open && I.canFight && I.firstReward && (I.concepts || []).length) }); };
+  const krkSea = () => { const L = seas(), y = L[homeIdx]; return (y && krkOn(y.id) ? y : L.find(q => krkOn(q.id))) || null; };
+  let krkBusy = false;
+  function krkLoad() {
+    if (!API || krkBusy) return;
+    const hs = (seas()[homeIdx] || {}).id, L = seas().filter(x => { const no = x.islands.map(nm => /^Boss\b/.test(nm)), c = x.stars.filter((q, i) => q > 0 && !no[i]).length; if (c < Math.ceil(no.filter(q => !q).length / 2)) return false; const k = lsGet(krkKey(x.id)); return !k || Date.now() - k.t > 2 * 3600e3; }).sort((a, b) => (b.id === hs) - (a.id === hs)).slice(0, 3);
+    if (!L.length) return;
+    krkBusy = true; const was = (krkSea() || {}).id;
+    const next = () => { const x = L.shift(); if (!x) { krkBusy = false; if (screen === 'home' && (krkSea() || {}).id !== was) renderHome(); return; } call('getStorm', x.id).then(I => { krkSave(x.id, I); next(); }, () => { L.length = 0; next(); }); };
+    setTimeout(next, 1200);
+  }
+  const BOLT = '<svg viewBox="0 0 120 260"><path d="M70 0L26 118H58L18 260L104 92H66L96 0Z" fill="#FFF6C9" stroke="#8C7BD0" stroke-width="5" stroke-linejoin="round"/></svg>';
+  /* chapters by book (4A, 5A, JF): the buttons show only when there are two books or more */
+  const bookOf = x => { const t = String((x && x.title) || ''), m = t.match(/^(\w+)\s+Ch/i); return /^JF/i.test(t) ? 'JF' : m ? m[1] : '?'; };
+  let homeBook = '';
   /* ===================== HOME: hello, continue your voyage, you, top voyagers ===================== */
   let homeIdx = -1, homeLv = null, homeLvKey = '', homeRightFn = null, HC = null;
   function homeRefreshRight() { const r = $('#mxHomeR'); if (screen === 'home' && r && homeRightFn) r.innerHTML = homeRightFn(); }
@@ -2720,16 +3158,21 @@ window.MXS = (() => {
     const x = L[homeIdx];
     const chap = k => { const t = String((L[k] || {}).title || ''), jf = t.match(/^JF\s*(\d+)/i), m = t.match(/^(\w+)\s+Ch\s*(\d+)/i); if (jf) return { book: 'Review', ch: 'JF' + jf[1], jf: true, topic: t.split('·').slice(1).join('·').trim() }; return m ? { book: m[1], ch: m[2], topic: t.split('·').slice(1).join('·').trim() } : { book: '', ch: '?', topic: t }; };
     const pic = (k, big) => { const c = chap(k); return '<span class="chap' + (big ? ' big' : '') + '" style="' + chapStyle((L[k] || {}).title, (L[k] || {}).color) + '"><small>' + esc(c.book) + '</small><b>' + (c.jf ? '' : 'Ch ') + esc(c.ch) + '</b></span>'; };
+    const PX = k => (window.MX_PICS || {})[k] || '', KS = krkSea(), books = L.map(bookOf).filter((b, i, a) => a.indexOf(b) === i);
+    if (homeBook && (books.length < 2 || (L[homeIdx] && bookOf(L[homeIdx]) !== homeBook))) homeBook = '';
+    document.documentElement.classList.toggle('mx-krk', !!KS);
     const cardOf = k => {
       const y = L[k], ni = nextIsland(y), pct = y.max ? Math.round(y.total / y.max * 100) : 0;
-      return '<div class="card seacard" data-k="' + k + '"><div class="keystrip"></div><div class="top">' + pic(k, true) + '<div style="min-width:0"><div class="topic">' + esc(chap(k).topic) + '</div><div class="nm">' + esc(y.name) + '</div></div></div>' +
-        '<div class="next"><span class="no">' + (ni + 1) + '</span><b>' + esc(y.islands[ni] || '') + '</b><span class="st">★ ' + y.total + ' / ' + y.max + '</span></div>' +
-        '<div class="bar"><i style="width:' + pct + '%"></i></div></div>';
+      const c = chap(k), bc = bookColor(y.title), all = y.islands.length && y.stars.every(q => q > 0), kr = krkOn(y.id), dg = String(c.ch).replace(/\D/g, '') || '0';
+      return '<div class="card seacard isle" data-k="' + k + '"><div class="ia' + (kr ? ' krk' : '') + '"><span class="rp"></span>' + (kr ? '<img class="kt a" src="' + PX('kraken-t1') + '" alt=""><img class="kt b" src="' + PX('kraken-t2') + '" alt="">' : '') + '<div class="stn n' + dg.length + '">' + dg.split('').map(q => '<img src="' + ((window.MX_PICS || {})['st-' + q] || '') + '" alt="' + q + '">').join('') + '</div><img class="wv" src="' + ((window.MX_PICS || {})['fi-wave'] || '') + '" alt=""></div>' +
+        '<div class="bk" style="--cb:' + ((bc && bc.p) || y.color || '#3E8EDE') + ';--cd:' + ((bc && bc.d) || '#1B5E7A') + '"><b>' + esc(c.jf ? 'JF' : c.book) + '</b><span>' + (c.jf ? dg : 'Ch ' + dg) + '</span></div><div class="pl">' + esc(c.topic) + (all ? '<i class="dn">' + ICON.tick + '</i>' : '') + '</div><div class="st">★ ' + y.total + ' / ' + y.max + '</div></div>';
     };
     const card = L.length ? '<div class="ctrack">' + L.map((_, k) => cardOf(k)).join('') + '</div>' : '<div class="empty">No seas yet.</div>';
     const nm = pr.name ? String(pr.name).trim().split(/\s+/).slice(-2).join(' ') : '';
     if (window.__fcAway === undefined) { let last = 0; try { last = +localStorage.getItem('mx-lastseen') || 0; localStorage.setItem('mx-lastseen', Date.now()); } catch (e) { } window.__fcAway = !!last && Date.now() - last > 3 * 864e5; }
-    const hello = k => { const y = L[k], n = y ? nextIsland(y) : 0; return '<i class="hi-tag">FINN</i>' + (nm ? '<b class="hi-n">Hi, ' + esc(nm) + '!</b> ' : '') + '<span class="hi-q">' + (window.__fcAway ? 'I missed you!' : 'Ready to sail?') + '</span>' + (y ? '<small>' + (chap(k).jf ? chap(k).ch + ' · ' : chap(k).book ? chap(k).book + ' Ch ' + chap(k).ch + ' · ' : '') + '<span class="hl">Island ' + (n + 1) + '</span> is waiting for you.</small>' : ''); };
+    const homeLeft = y => { const isl = y.stars.filter(q => !q).length, st = y.max - y.total;   // how much is left in this chapter
+      return '<small>' + (isl ? '<span class="hl">' + isl + ' island' + (isl > 1 ? 's' : '') + '</span> and <span class="hl">' + st + ' ★</span> to go!' : st ? 'Only <span class="hl">' + st + ' ★</span> to go!' : '<span class="hl">You got every ★!</span>') + '</small>'; };
+    const hello = k => { const y = L[k], n = y ? nextIsland(y) : 0; return '<i class="hi-tag">FINN</i>' + (nm ? '<b class="hi-n">Hi, ' + esc(nm) + '!</b> ' : '') + '<span class="hi-q">' + (y && krkOn(y.id) ? 'The Kraken is here!' : window.__fcAway ? 'I missed you!' : 'Ready to sail?') + '</span>' + (y ? homeLeft(y) : ''); };
     setTimeout(() => { const hf = document.getElementById('mxHomeFinn'); if (!hf || !window.finnPlay) return; if (window.__fcAway && !window.__fcAwayDone) { window.__fcAwayDone = 1; finnPlay(hf, 'happy'); setTimeout(() => hf.isConnected && finnLoop(hf, 'wave', 1600), 2200); } else finnLoop(hf, 'wave', 1600); hf.onclick = () => finnPlay(hf, 'happy', true); }, 400);
     const dailyCard = () => {
       const d = homeDaily, k = d && d.sea ? L.findIndex(y => y.id === d.sea) : -1;
@@ -2744,12 +3187,13 @@ window.MXS = (() => {
       return '<div class="card dly' + (d && d.done ? ' done' : '') + '"><div class="dh">' + CAL + '<h2 class="cz">DAILY REVIEW</h2></div>' + body + '</div>';
     };
     const stat = (ic, b, l) => '<div class="stat">' + ic + '<div><b>' + b + '</b><span class="l">' + l + '</span></div></div>';
-    const amb = '<div class="mx-amb" aria-hidden="true">' + [8, 19, 31, 47, 62, 74, 88].map((x, i) => '<i class="bb" style="left:' + x + '%;animation-delay:' + (i * .9).toFixed(1) + 's;animation-duration:' + (5 + (i % 3) * 1.3).toFixed(1) + 's;width:' + (8 + (i % 3) * 4) + 'px;height:' + (8 + (i % 3) * 4) + 'px"></i>').join('') +
+    const amb = KS ? '<div class="mx-storm" aria-hidden="true"><i class="fl"></i><i class="bo b1">' + BOLT + '</i><i class="bo b2">' + BOLT + '</i><i class="ra"></i></div>' : '<div class="mx-amb" aria-hidden="true">' + [8, 19, 31, 47, 62, 74, 88].map((x, i) => '<i class="bb" style="left:' + x + '%;animation-delay:' + (i * .9).toFixed(1) + 's;animation-duration:' + (5 + (i % 3) * 1.3).toFixed(1) + 's;width:' + (8 + (i % 3) * 4) + 'px;height:' + (8 + (i % 3) * 4) + 'px"></i>').join('') +
       [12, 28, 55, 70, 91].map((x, i) => '<i class="du" style="left:' + x + '%;top:' + (15 + (i * 17) % 60) + '%;animation-delay:' + (i * .7).toFixed(1) + 's"></i>').join('') + '</div>';
     $('#mxHome').innerHTML = amb + '<main class="page home">' +
       '<section style="display:flex;flex-direction:column;gap:10px;min-width:0">' +
-        '<div class="hello">' + ((window.MX_PICS || {})['finn-wave'] ? '<div class="gator fc-spr" id="mxHomeFinn" style="background-image:url(' + window.MX_PICS['finn-wave'] + ');background-size:500% 100%;background-repeat:no-repeat"></div>' : gator('look')) + '<div class="bubble">' + hello(homeIdx) + '</div></div>' +
-        '<h2 class="h-sec">Continue your voyage</h2>' +
+        '<div class="hello"><div class="hboat"><img src="' + ((window.MX_PICS || {})['fi-boat'] || '') + '" alt="">' + ((window.MX_PICS || {})['finn-wave'] ? '<div class="gator fc-spr" id="mxHomeFinn" style="background-image:url(' + window.MX_PICS['finn-wave'] + ');background-size:500% 100%;background-repeat:no-repeat"></div>' : gator('look')) + '</div><div class="bubble">' + hello(homeIdx) + '</div></div>' +
+        '<div class="h-row">' + (KS ? '<button class="krk-al" id="mxKrk"><img src="' + PX('boss-kraken') + '" alt=""><b>The Kraken is awake!</b><span>FIGHT ›</span></button>' : '<h2 class="h-sec">Pick a chapter</h2>') +
+          (books.length > 1 ? '<div class="h-books" role="tablist" aria-label="Book">' + [''].concat(books).map(b => { return '<button role="tab" data-b="' + esc(b) + '"' + (b === homeBook ? ' class="on"' : '') + '>' + (b ? esc(b) : 'All') + '</button>'; }).join('') + '</div>' : '') + '</div>' +
         '<div class="carousel" id="mxCar">' + card + (L.length > 1 ? '<button class="icon l" data-d="-1" aria-label="Previous sea">' + ARROW('l') + '</button><button class="icon r" data-d="1" aria-label="Next sea">' + ARROW('r') + '</button>' : '') + '</div>' +
         (x ? '<button class="btn play" id="mxPlay">PLAY ›<i class="shine" aria-hidden="true"></i></button>' : '') +
       '</section>' +
@@ -2769,12 +3213,18 @@ window.MXS = (() => {
           goal = me.rk === 1 ? 'You are #1!' : above ? ((above.xp || 0) - (me.xp || 0) + 1) + ' XP to pass #' + above.rk : '';
         }
       }
-      return '<div class="dw' + (wordSeas().length ? '' : ' one') + '">' + wordsCard() + dailyCard() + '</div><div class="stats4">' + stat(lvRing(LL, 40), 'Lv ' + LL.level, 'Level') + stat(COIN, coinsLeft().toLocaleString('en'), 'Coins') +
+      return '<div class="dw' + (wordSeas().length ? '' : ' one') + '">' + wordsCard() + dailyCard() + '</div><div class="stats4">' +
           stat(STAR, T.stars + '<small>/' + T.max + '</small>', 'Stars') + stat(TROPHY, rk, 'in ' + esc(myLevelTag())) + '</div>' +
         '<div class="card voy"><h2 class="cz" style="margin:0;font-size:17px;letter-spacing:2px">TOP VOYAGERS</h2>' + voy + (goal ? '<span class="goal">' + goal + '</span>' : '') + '</div>';
     }
     homeRightFn = homeRight;
     homeCarousel(L, hello, k => { const p = $('#mxHome .hello .bubble'); if (p) { p.innerHTML = hello(k); highlight(p); } });
+    const kb = $('#mxKrk'); if (kb) kb.addEventListener('click', () => { const y = krkSea(), u = y && seaUrl(y.id); if (u) location.href = u + '&kraken=1'; });
+    $$('#mxHome .h-books button').forEach(b => b.addEventListener('click', () => {
+      homeBook = b.dataset.b;
+      if (homeBook && bookOf(L[homeIdx]) !== homeBook) { const mine = L.map((q, i) => i).filter(i => bookOf(L[i]) === homeBook); homeIdx = mine.find(i => L[i].stars.some(q => q) && L[i].total < L[i].max) ?? mine[0]; }
+      renderHome(); const cr = $('#mxCar'); if (cr) fxA(cr, [{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }], { d: 260, e: EZ.out });
+    }));
     const pb = $('#mxPlay');
     if (pb) pb.addEventListener('click', () => {
       const x = L[homeIdx]; if (!x) return;
@@ -2784,6 +3234,7 @@ window.MXS = (() => {
     wLoad();
     loadHomeRanks();
     loadDaily();
+    krkLoad();
     const hr = $('#mxHomeR');
     if (hr) hr.addEventListener('click', e => { if (e.target.closest('.dgo,.dagain')) dailyGo(); });
   }
@@ -2793,17 +3244,19 @@ window.MXS = (() => {
   function homeCarousel(L, hello, onPick) {
     const car = $('#mxCar'); if (!car || !L.length) return;
     // side cards peek out a little behind the middle one (Dec 2026: narrower); 3+ seas go round and round
-    const cards = $$('.seacard', car), n = L.length, W0 = cards[0] ? cards[0].offsetWidth : 360, GAP = Math.round(W0 * (document.documentElement.classList.contains('mx-phone') ? .40 : .31));
+    const IX = L.map((_, i) => i).filter(i => !homeBook || bookOf(L[i]) === homeBook), all = $$('.seacard', car), cards = IX.map(i => all[i]), n = IX.length, W0 = cards[0] ? cards[0].offsetWidth : 360, GAP = Math.round(W0 * (document.documentElement.classList.contains('mx-phone') ? .92 : 1.08));
+    all.forEach((c, i) => { if (IX.indexOf(i) < 0) c.style.display = 'none'; });
+    if (n < 2) $$('.icon', car).forEach(b => { b.style.display = 'none'; });
     const loop = n >= 3, mod = x => ((x % n) + n) % n, wrap = d => loop ? mod(d + n / 2) - n / 2 : d;
     if (HC && HC.stop) HC.stop();
-    HC = { p: homeIdx, stop: null, drag: null, k: homeIdx };
+    HC = { p: Math.max(0, IX.indexOf(homeIdx)), stop: null, drag: null, k: Math.max(0, IX.indexOf(homeIdx)) };
     const render = () => {
       cards.forEach((c, i) => {
         const d = wrap(i - HC.p), ad = Math.abs(d);
-        c.style.transform = 'translate(-50%,-50%) translateX(' + (d * GAP).toFixed(1) + 'px) rotateY(' + Math.max(-44, Math.min(44, -d * 40)).toFixed(1) + 'deg) scale(' + Math.max(.7, 1 - ad * .12).toFixed(3) + ')';
-        c.style.opacity = (ad <= 1 ? 1 - ad * .35 : Math.max(0, .65 - (ad - 1) * .9)).toFixed(3);   // side cards .65 (art direction)
+        c.style.transform = 'translate(-50%,-50%) translateX(' + (d * GAP).toFixed(1) + 'px) scale(' + Math.max(.72, 1 - ad * .15).toFixed(3) + ')';
+        c.style.opacity = (ad <= 2 ? 1 - ad * .12 : Math.max(0, .76 - (ad - 2) * 2)).toFixed(3);   // side cards .65 (art direction)
         c.style.zIndex = 20 - Math.round(ad * 4);
-        c.style.visibility = ad > 2.2 ? 'hidden' : '';
+        c.style.visibility = ad > 2.45 ? 'hidden' : '';
         const t = $('.top', c); if (t) t.style.transform = 'translateX(' + (-d * 20).toFixed(1) + 'px)';   // depth: content drifts a little, the card background stays
       });
       const k = loop ? mod(Math.round(HC.p)) : Math.round(Math.max(0, Math.min(n - 1, HC.p)));
@@ -2814,7 +3267,7 @@ window.MXS = (() => {
       const k = loop ? mod(to) : to;
       if (loop && !HC.drag) HC.p = mod(HC.p);                     // keep the numbers small; looks the same
       if (k === HC.k) return;
-      HC.k = k; homeIdx = k; onPick(k);
+      HC.k = k; homeIdx = IX[k]; onPick(homeIdx);
       const ch = $('.chap', cards[k]); if (ch) fxA(ch, [{ transform: 'scale(1)' }, { transform: 'scale(1.18) rotate(-6deg)', offset: .4 }, { transform: 'scale(1)' }], { d: 440, e: EZ.out });
     };
     const go = (to, v) => {
@@ -2844,7 +3297,7 @@ window.MXS = (() => {
       const d = HC.drag; HC.drag = null; if (!d) return;
       if (!d.moved) {                       // a tap on a side card brings it to the middle
         const c = e.target.closest && e.target.closest('.seacard');
-        if (c && +c.dataset.k !== HC.k) go(loop ? Math.round(HC.p) + wrap(+c.dataset.k - Math.round(HC.p)) : +c.dataset.k);
+        const ck = c ? IX.indexOf(+c.dataset.k) : -1; if (ck >= 0 && ck !== HC.k) go(loop ? Math.round(HC.p) + wrap(ck - Math.round(HC.p)) : ck);
         return;
       }
       if (performance.now() - d.t > 120) d.v = 0;
@@ -2933,6 +3386,7 @@ window.MXS = (() => {
   }
    
   let meIdx = -1;
+  let meView = 'isl';
   function renderMe() {
     if (window.finnOnce) finnOnce('me', 'happy', ['Look how far you sailed!', 'Great work so far!']);
     const pr = ME.profile || {}, t = totals(), L = seas(), LL = myLevel();
@@ -2948,6 +3402,7 @@ window.MXS = (() => {
       '<p class="label">All seas</p><div class="tiles6">' + tile(STAR, t.stars + '<small>/' + t.max + '</small>', 'Stars') + tile(COIN, coinsLeft().toLocaleString('en'), 'Coins') +
         tile(ICON.tick, pctOf(t.first, t.q), '1st try') + tile(ICON.qs, t.q, 'Questions') + tile(ICON.fire, t.best, 'Best combo') + tile(ICON.clock, fmtTime(t.acc), 'Active time') + '</div></aside>';
     let sec = '<div class="empty">No seas yet.</div>';
+    const TR = RELIC.all(), trN = TR.filter(q => q.got).length;
     const x = L[meIdx];
     if (x) {
       const pct = x.max ? Math.round(x.total / x.max * 100) : 0, ni = x.islands.findIndex((_, k) => x.unlocked[k] && !x.stars[k]);
@@ -2959,13 +3414,21 @@ window.MXS = (() => {
         '<div style="display:flex;align-items:center;gap:10px;margin-top:6px"><div class="bar" style="flex:1"><i style="width:' + pct + '%"></i></div><b style="font-size:16px;white-space:nowrap">★ ' + x.total + ' / ' + x.max + '</b></div></div>' +
         '<button class="icon" data-d="1" aria-label="Next sea"' + (L.length < 2 ? ' style="display:none"' : meIdx < L.length - 1 ? '' : ' style="visibility:hidden"') + '>' + ARROW('r') + '</button></div>' +
         '<div class="igrid" style="grid-template-rows:repeat(' + rows + ',auto)">' + x.islands.map((nm, i) => {
-          if (!x.unlocked[i]) return '<div class="irow lock"><span class="no">' + (i + 1) + '</span><span class="nm">' + esc(nm) + '</span><span class="lk">' + ICON.lock + '</span></div>';
+          if (!x.unlocked[i]) return '<div class="irow lock"><span class="mi">' + isle(i, nm === 'Boss' ? 'T' : i + 1, 'g', nm === 'Boss' ? 60 : 48) + '</span><span class="nm">' + esc(nm) + '</span><span class="lk">' + ICON.lock + '</span></div>';
           const right = i === ni ? '<span class="chip" style="background:#F4B63F;min-height:30px;font-size:14px">Next</span>' : '<span class="stz">' + [0, 1, 2].map(k => smallStar(k < x.stars[i])).join('') + '</span>';
-          return '<div class="irow' + (i === ni ? ' next' : '') + '"><span class="no">' + (i + 1) + '</span><span class="nm">' + esc(nm) + '</span>' + right + '</div>';
+          return '<div class="irow' + (i === ni ? ' next' : '') + '"><span class="mi">' + isle(i, nm === 'Boss' ? 'T' : i + 1, x.stars[i] ? 'd' : 'n', nm === 'Boss' ? 60 : 48) + '</span><span class="nm">' + esc(nm) + '</span>' + right + '</div>';
         }).join('') + '</div>';
     }
-    $('#mxMe').innerHTML = '<div class="band"><h1>Progress</h1></div><main class="page" style="grid-template-columns:340px minmax(0,1fr);align-content:center">' + aside +
+    if (meView === 'tre') {
+      const cols = document.documentElement.classList.contains('mx-phone') ? 3 : 4, rowsN = Math.max(cols === 3 ? 3 : 2, Math.ceil(TR.length / cols)); let sh = '';
+      for (let q = 0; q < rowsN; q++) { sh += '<div class="shelf">'; for (let c = 0; c < cols; c++) { const k = q * cols + c, o = TR[k];
+        sh += o ? '<button class="slot tre' + (o.got ? '' : ' no') + '" data-k="' + k + '" aria-label="' + (o.got ? esc(o.name) : 'Not yet') + '"><span class="sw">' + o.pic + (o.got ? '' : '<em>?</em>') + '</span><span class="ist" style="--bc:' + ((bookColor(o.sea.title) || {}).p || '#3E8EDE') + '">' + esc(o.name) + '</span></button>' : '<span class="slot none"></span>'; } sh += '</div>'; }
+      sec = '<section class="cab trecab"><div class="tre-h"><b>' + trN + ' / ' + TR.length + '</b><span>' + (trN === TR.length && trN ? 'You have them all!' : 'Beat a Temple Guardian to get one.') + '</span></div><div class="shelves">' + sh + '</div></section>';
+    }
+    $('#mxMe').innerHTML = '<div class="band"><h1>Progress</h1><div class="seg end me-seg" role="tablist"><button role="tab" data-v="isl"' + (meView === 'isl' ? ' class="on"' : '') + '>Islands</button><button role="tab" data-v="tre"' + (meView === 'tre' ? ' class="on"' : '') + '>Trophies</button></div></div><main class="page mev-' + meView + '" style="grid-template-columns:340px minmax(0,1fr);align-content:center">' + aside +
       '<section style="display:flex;flex-direction:column;gap:14px;min-width:0;min-height:0;overflow-y:auto">' + sec + '</section></main>';
+    $$('#mxMe .me-seg button').forEach(b => b.addEventListener('click', () => { meView = b.dataset.v; renderMe(); }));
+    $$('#mxMe .slot.tre').forEach(b => b.addEventListener('click', () => { const o = TR[+b.dataset.k]; pop({ title: o.name, body: '<div class="tre-pop' + (o.got ? '' : ' no') + '">' + o.pic + '</div><p>' + (o.got ? 'You beat this Temple Guardian!' : 'Beat this Temple Guardian to get it.') + '</p>', acts: [{ t: 'OK', id: 'ok' }] }); }));
     $$('#mxMe [data-d]').forEach(b => b.addEventListener('click', () => { meIdx += +b.dataset.d; renderMe(); }));
   }
 
@@ -3882,6 +4345,7 @@ window.MXS = (() => {
     return set.map(o => [pr(o), o]).sort((a, b) => b[0] - a[0]).map(x => x[1]);
   }
   function wStart() {
+    if (window.finnHide) finnHide();
     const sea = WR.sea, set = WORD_SETS[sea] || []; if (set.length < 4) return;
     const P = wPrio(sea, set), take = (n, ok) => { const out = []; for (const o of P) { if (out.length >= n) break; if (!ok || ok(o)) out.push(o); } return out; };
     const take4 = (L) => { const out = [], fam = {}; for (const o of (L || P)) { if (out.length >= 4) break; if (o.fam && fam[o.fam]) continue; if (o.fam) fam[o.fam] = 1; out.push(o); }
@@ -3916,7 +4380,7 @@ window.MXS = (() => {
     const G = WR.g, R = $('#mxWords'); if (!G || !G.tasks || !R) return;
     if (G.i >= G.tasks.length) { wFinish(); return; }
     const T = G.tasks[G.i], set = WORD_SETS[G.sea];
-    const pips = '<div class="wr-pips">' + G.tasks.map((_, k) => '<i class="' + (k < G.i ? 'd' : k === G.i ? 'c' : '') + '"></i>').join('') + '</div>';
+    const pips = '<div class="wr-pips">' + G.tasks.map((_, k) => '<i class="' + (k < G.i ? ((G.res || [])[k] ? 'got' : 'fix') : k === G.i ? 'c' : '') + '"></i>').join('') + '</div>';
     let head = '', inner = '';
     T.tries = 0; T.done = false;
     if (T.m === 'match') {
@@ -3928,19 +4392,19 @@ window.MXS = (() => {
     } else if (T.m === 'cloze') {
       head = 'Fill the gap';
       const opts = wShuf([T.o].concat(wShuf(set.filter(o => o !== T.o)).slice(0, 3)));
-      inner = '<div class="card wr-q"><p class="wr-sent">' + esc(T.o.cl).replace('___', '<span class="wr-gap" id="wrGap">?</span>') + '</p></div>' +
+      inner = '<div class="card wr-q scr"><p class="wr-sent">' + esc(T.o.cl).replace('___', '<span class="wr-gap" id="wrGap">?</span>') + '</p></div>' +
         '<div class="wr-opts">' + opts.map(o => '<button class="wr-ob" data-w="' + esc(o.w) + '">' + esc(o.w) + '</button>').join('') + '</div>';
     } else if (T.m === 'pick') {
       head = 'Which spelling is right?';
       const opts = wShuf([T.o.w].concat(wMis(T.o.w)));
-      inner = '<div class="card wr-q wr-qp"><div class="wr-qpic">' + T.o.pic + '</div><div class="wr-zh big">' + esc(T.o.zh) + '</div></div>' +
+      inner = '<div class="card wr-q wr-qp scr"><div class="wr-qpic">' + T.o.pic + '</div><div class="wr-zh big">' + esc(T.o.zh) + '</div></div>' +
         '<div class="wr-opts">' + opts.map(s => '<button class="wr-ob sp" data-w="' + esc(s) + '">' + esc(s) + '</button>').join('') + '</div>';
     } else {
       head = 'Build the word';
       const w = T.o.w, letters = w.replace('-', '').split(''), ab = 'abcdefghijklmnoprstuvy';
       const decoy = []; while (decoy.length < 3) { const c = ab[Math.floor(Math.random() * ab.length)]; if (letters.indexOf(c) < 0 && decoy.indexOf(c) < 0) decoy.push(c); }
       T.tiles = wShuf(letters.concat(decoy)).map((c, k) => ({ c, k, used: false })); T.slots = w.split('').map(c => (c === '-' ? { fixed: '-' } : { t: null }));
-      inner = '<div class="card wr-q wr-qp"><div class="wr-qpic">' + T.o.pic + '</div><div class="wr-zh big">' + esc(T.o.zh) + '</div></div>' +
+      inner = '<div class="card wr-q wr-qp scr"><div class="wr-qpic">' + T.o.pic + '</div><div class="wr-zh big">' + esc(T.o.zh) + '</div></div>' +
         '<div class="wr-slots" id="wrSlots"></div><div class="wr-tiles" id="wrTiles"></div>';
     }
     R.innerHTML = '<div class="wr-game"><div class="wr-gtop"><button class="icon tp-back" id="wrQuit" aria-label="Stop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="#0A1726" stroke-width="3.2" stroke-linecap="round"/></svg></button>' + pips + '</div>' +
@@ -3952,9 +4416,10 @@ window.MXS = (() => {
   }
   function wFeedback(T, ok, extra) {
     const fb = $('#wrFb'); if (!fb) return;
-    T.done = true;
+    T.done = true; const G = WR.g; (G.res = G.res || [])[G.i] = ok;
+    const pp = $$('.wr-pips i')[G.i]; if (pp) { pp.className = (ok ? 'got' : 'fix') + ' pop'; }
     const o = T.o || {};
-    fb.innerHTML = '<div class="wr-fbin ' + (ok ? 'ok' : 'no') + '"><span class="wr-fbic">' + SEAL[ok ? 'got' : 'fix'] + '</span><div class="wr-fbt"><b>' + (ok ? pickOne(['Great!', 'Nice!', 'Yes!', 'Super!']) : 'Remember:') + '</b>' +
+    fb.innerHTML = '<div class="wr-fbin open ' + (ok ? 'ok' : 'no') + '"><i class="rod l"></i><i class="rod r"></i><span class="wr-fbic">' + SEAL[ok ? 'got' : 'fix'] + '</span><div class="wr-fbt"><b>' + (ok ? pickOne(['Great!', 'Nice!', 'Yes!', 'Super!']) : 'Remember:') + '</b>' +
       (o.w ? '<span class="wr-fbw">' + esc(o.w) + ' · ' + esc(o.zh) + (canSay() ? ' <button class="wr-say" data-say="' + esc(o.w) + '" aria-label="Say it">' + SPK + '</button>' : '') + '</span>' : '') + (extra || '') + '</div>' +
       '<button class="btn wr-next" id="wrNext">NEXT ›</button></div>';
     const n = $('#wrNext', fb); n.addEventListener('click', () => { WR.g.i++; wRenderTask(); }); n.focus({ preventScroll: true });
@@ -4050,7 +4515,7 @@ window.MXS = (() => {
     const left = WR.data ? WR.data.coinRoundsLeft : 3, predXp = 10 + 2 * G.right, predCoins = left > 0 ? 2 * G.right : 0;
     const bad = G.items.filter(x => !x[2]).map(x => x[0]).filter((w, k, a) => a.indexOf(w) === k);
     const seen = G.items.map(x => x[0]).filter((w, k, a) => a.indexOf(w) === k);
-    R.innerHTML = '<div class="wr-game wr-end"><div class="card wr-endc"><div class="wr-endf">' + SCROLL_ART('<circle cx="140" cy="108" r="20" fill="#F5B82E" stroke="' + SC_O + '" stroke-width="4"/><path d="M131,108 l6,6 11,-12" stroke="#1E7A5A" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>') + '</div><h2>' + (G.right === G.n ? 'Perfect!' : G.right >= G.n * .7 ? 'Well done!' : 'Good try!') + '</h2>' +
+    R.innerHTML = '<div class="wr-game wr-end"><div class="card wr-endc scr"><div class="wr-endf">' + SCROLL_ART('<circle cx="140" cy="108" r="20" fill="#F5B82E" stroke="' + SC_O + '" stroke-width="4"/><path d="M131,108 l6,6 11,-12" stroke="#1E7A5A" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>') + '</div><h2>' + (G.right === G.n ? 'Perfect!' : G.right >= G.n * .7 ? 'Well done!' : 'Good try!') + '</h2>' +
       '<div class="dscore"><b>' + G.right + '</b><span>/ ' + G.n + '</span></div><p class="rc-sub">words right the first time</p>' +
       '<div class="wr-seals">' + seen.map(w => '<span class="' + (bad.indexOf(w) < 0 ? 'got' : 'fix') + '">' + SEAL[bad.indexOf(w) < 0 ? 'got' : 'fix'] + esc(w) + '</span>').join('') + '</div>' +
       '<div class="wr-endr"><span class="drw">' + COIN + ' <b id="wrCoins">+' + predCoins + '</b></span>' +
@@ -4263,7 +4728,7 @@ window.MXS = (() => {
   }
 
   return {
-    start, show, close, setTab, paint, status, toast, pop, closeModal, levelUp, previewXp, bookColor, fx, openWords, hasWords, gator, onFinn, onCombo, onScene, call, seaUrl, harbourUrl, boot: BOOT, api: API,
+    start, show, close, setTab, paint, status, toast, pop, closeModal, levelUp, previewXp, bookColor, fx, openWords, hasWords, gator, onFinn, onCombo, isle, ISA, onScene, relic: RELIC.of, krkSave, call, seaUrl, harbourUrl, boot: BOOT, api: API,
     soundOn: () => prefs.sound !== false,
     me: () => ME, screen: () => screen,
     
@@ -4274,7 +4739,7 @@ window.MXS = (() => {
 /* zoom the Home Word Scrolls + Daily Review block to the space it has (same look on every iPad / phone) */
 (function () {
   const fit = () => document.querySelectorAll('.mxu .dw').forEach(d => {
-    const base = document.documentElement.classList.contains('mx-phone') ? 340 : 612, sib = d.nextElementSibling, w = sib && sib.clientWidth ? sib.clientWidth : (d.parentElement ? d.parentElement.clientWidth : base);
+    const base = document.documentElement.classList.contains('mx-phone') ? 340 : 612, sib = d.nextElementSibling, hm = d.closest('.home'), w = hm && document.documentElement.classList.contains('mx-land') ? (hm.clientWidth - 48 - 362) / 2 + 346 : sib && sib.clientWidth ? sib.clientWidth : (d.parentElement ? d.parentElement.clientWidth : base);
     if (!w) return;
     const z = Math.max(.5, Math.min(1.35, w / base));
     if (Math.abs((parseFloat(d.style.zoom) || 1) - z) > .005) d.style.zoom = z;
