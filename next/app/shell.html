@@ -1926,6 +1926,25 @@ html.mx-phone #mxShop .page.stall{overflow-y:auto;-webkit-overflow-scrolling:tou
 html.mx-phone .cab{flex:none}html.mx-phone .shelves{flex:none}html.mx-phone .shelf{flex:none;height:116px}
 .lcard>.lcap .cA,.lcard>.lcap .cD{color:#8EC5FF}.lcard>.lcap .cB,.lcard>.lcap .cQ{color:#7BE0B0}.lcard>.lcap .cC,.lcard>.lcap .cR{color:#FFA9A4}
 html.mx-port:not(.mx-phone) .isle .ia .stn{height:160px}html.mx-port:not(.mx-phone) .isle .ia .stn.n2{height:126px}
+/* ---- book tag on the chapter row (4A / 5A / JF) ---- */
+.isle .bk{position:relative;z-index:2;display:table;margin:-6px auto -7px;padding:3px 16px 4px;border:3px solid var(--ink);border-radius:12px;background:var(--cb,#3E8EDE);box-shadow:0 4px 0 var(--ink);color:#fff;white-space:nowrap;line-height:1.05;text-shadow:0 2px 0 var(--cd,#1B5E7A)}
+.isle .bk b{font:900 34px/1.05 "Nunito",sans-serif;letter-spacing:.01em}
+.isle .bk span{margin-left:9px;font:900 24px/1.05 "Nunito",sans-serif}
+.isle .pl{margin-top:0;padding-top:11px}
+.isle .ia .stn{height:164px}.isle .ia{height:204px}
+html.mx-port:not(.mx-phone) .isle .ia{height:166px}html.mx-port:not(.mx-phone) .isle .ia .stn{height:142px}html.mx-port:not(.mx-phone) .isle .ia .stn.n2{height:114px}
+html.mx-phone .isle .ia{height:160px}html.mx-phone .isle .ia .stn{height:128px}html.mx-phone .isle .ia .stn.n2{height:100px}
+html.mx-phone .isle .bk{padding:2px 12px 3px}html.mx-phone .isle .bk b{font-size:27px}html.mx-phone .isle .bk span{font-size:19px;margin-left:7px}
+/* ---- shop: all four cabinets are the same ---- */
+.shelves{position:relative}.mxu .shelves .empty{position:absolute;inset:0;display:grid;place-items:center;padding:0;font:900 20px "Nunito",sans-serif;color:#FFF1D2}
+.shelves.t-title .slot,.shelves.t-frame .slot,.shelves.t-color .slot{border-radius:60px 60px 0 0}
+html.mx-phone .shelves.t-title .slot,html.mx-phone .shelves.t-frame .slot,html.mx-phone .shelves.t-color .slot{border-radius:44px 44px 0 0}
+.isle .bk b{font-size:40px}.isle .bk span{font-size:23px}.isle .pl{padding-top:14px;font-size:16px}
+.isle .ia{height:176px}.isle .ia .stn{height:144px}.isle .ia .stn.n2{height:120px}
+html.mx-port:not(.mx-phone) .isle .ia{height:142px}html.mx-port:not(.mx-phone) .isle .ia .stn{height:122px}html.mx-port:not(.mx-phone) .isle .ia .stn.n2{height:104px}
+html.mx-phone .isle .ia{height:150px}html.mx-phone .isle .ia .stn{height:118px}html.mx-phone .isle .ia .stn.n2{height:96px}
+html.mx-phone .isle .bk b{font-size:31px}html.mx-phone .isle .pl{font-size:14px;padding-top:12px}
+.mx-port .mxu .carousel .icon{margin-top:-70px}html.mx-phone .mxu .carousel .icon{margin-top:-62px}
 </style>
 
 <header class="mx-top mxu" id="mxTop">
@@ -2779,7 +2798,6 @@ window.MXS = (() => {
     /* The harbour stall: Finn keeps the shop, the goods stand on shelves. One page of shelves at a time, so it never gets too full (100 avatars = 9 pages). */
     const ph = document.documentElement.classList.contains('mx-phone'), PER = ph ? 9 : 12, COLS = ph ? 3 : 4;
     const allIt = sd.items.filter(it => it.type === shopCat).sort((p, q) => p.price - q.price);
-    if (allIt.length <= PER) shopShow = 'all';
     const list = allIt.filter(it => shopShow === 'all' || (shopShow === 'mine' ? owns(it.id) : !owns(it.id) && !lvLocked(it) && it.price <= left));
     const pages = Math.max(1, Math.ceil(list.length / PER));
     if (shopPage === null) shopPage = 0;
@@ -2798,11 +2816,11 @@ window.MXS = (() => {
       '<div class="kp-finn">' + gator('happy') + '</div><div class="kp-item">' + (sel ? '<span class="sw">' + swatch(sel, view, true) + '</span>' : '') + '</div>' +
       '<div class="counter"><p class="kp-lb">' + (preview ? 'You will look like this' : 'Your name plate') + '</p><div class="mx-mycard" id="mxMyCard">' + plate({ name: pr.name || 'You', lv: myLevel().level, a: view.avatar, f: view.frame, c: view.color, t: view.title }, { noRank: true, val: STAR + totals().stars }) + '</div>' + btn +
       (!API ? '<span class="kp-pv">Preview: ' + PREVIEW_COINS + ' practice coins.</span>' : '') + '</div></section>';
-    const foot = allIt.length > PER ? '<div class="cabfoot"><div class="chips" role="tablist" aria-label="Show">' + [['all', 'All'], ['mine', 'Mine'], ['can', 'Can buy']].map(([k, l]) => '<button role="tab" data-f="' + k + '"' + (shopShow === k ? ' class="on"' : '') + '>' + l + '</button>').join('') + '</div>' +
-      '<div class="pager"><button class="icon" data-p="-1" aria-label="Page before"' + (shopPage ? '' : ' disabled') + '>' + ARROW('l') + '</button><b>' + (shopPage + 1) + ' / ' + pages + '</b><button class="icon" data-p="1" aria-label="Next page"' + (shopPage < pages - 1 ? '' : ' disabled') + '>' + ARROW('r') + '</button></div></div>' : '';
+    const foot = '<div class="cabfoot"><div class="chips" role="tablist" aria-label="Show">' + [['all', 'All'], ['mine', 'Mine'], ['can', 'Can buy']].map(([k, l]) => '<button role="tab" data-f="' + k + '"' + (shopShow === k ? ' class="on"' : '') + '>' + l + '</button>').join('') + '</div>' +
+      '<div class="pager"><button class="icon" data-p="-1" aria-label="Page before"' + (shopPage ? '' : ' disabled') + '>' + ARROW('l') + '</button><b>' + (shopPage + 1) + ' / ' + pages + '</b><button class="icon" data-p="1" aria-label="Next page"' + (shopPage < pages - 1 ? '' : ' disabled') + '>' + ARROW('r') + '</button></div></div>';
     $('#mxShop').innerHTML = '<div class="band"><h1>Shop</h1></div><div class="awn" aria-hidden="true"></div><main class="page stall">' + keeper +
       '<section class="cab"><div class="seg signs" role="tablist" aria-label="Shop">' + SHOP_TYPES.map(t => '<button role="tab" data-c="' + t + '"' + (t === shopCat ? ' class="on"' : '') + '>' + CAT_NAME[t] + '</button>').join('') + '</div>' +
-      '<div class="shelves t-' + shopCat + '">' + (list.length ? shelves : '<div class="empty">Nothing here yet.</div>') + '</div>' + foot + '</section></main>';
+      '<div class="shelves t-' + shopCat + '">' + shelves + (list.length ? '' : '<div class="empty">' + (shopShow === 'mine' ? 'Nothing here yet.' : 'Get more coins or levels first.') + '</div>') + '</div>' + foot + '</section></main>';
     $$('#mxShop .signs button').forEach(b => b.addEventListener('click', () => { shopCat = b.dataset.c; shopPage = null; shopShow = 'all'; renderShop(); }));
     $$('#mxShop .chips button').forEach(b => b.addEventListener('click', () => { shopShow = b.dataset.f; shopPage = 0; renderShop(); }));
     const turn = d => { const to = shopPage + d; if (to < 0 || to >= pages) return; shopPage = to; renderShop(); const sh = $('#mxShop .shelves'); if (sh) fxA(sh, [{ opacity: 0, transform: 'translateX(' + d * 60 + 'px)' }, { opacity: 1, transform: 'none' }], { d: 260, e: EZ.out }); };
@@ -2957,7 +2975,7 @@ window.MXS = (() => {
       const y = L[k], ni = nextIsland(y), pct = y.max ? Math.round(y.total / y.max * 100) : 0;
       const c = chap(k), bc = bookColor(y.title), all = y.islands.length && y.stars.every(q => q > 0), dg = String(c.ch).replace(/\D/g, '') || '0';
       return '<div class="card seacard isle" data-k="' + k + '"><div class="ia"><span class="rp"></span><div class="stn n' + dg.length + '">' + dg.split('').map(q => '<img src="' + ((window.MX_PICS || {})['st-' + q] || '') + '" alt="' + q + '">').join('') + '</div><img class="wv" src="' + ((window.MX_PICS || {})['fi-wave'] || '') + '" alt=""></div>' +
-        '<div class="pl"><small style="--cb:' + ((bc && bc.p) || y.color || '#3E8EDE') + '">' + esc(c.book) + '</small>' + esc(c.topic) + (all ? '<i class="dn">' + ICON.tick + '</i>' : '') + '</div><div class="st">★ ' + y.total + ' / ' + y.max + '</div></div>';
+        '<div class="bk" style="--cb:' + ((bc && bc.p) || y.color || '#3E8EDE') + ';--cd:' + ((bc && bc.d) || '#1B5E7A') + '"><b>' + esc(c.jf ? 'JF' : c.book) + '</b><span>' + (c.jf ? dg : 'Ch ' + dg) + '</span></div><div class="pl">' + esc(c.topic) + (all ? '<i class="dn">' + ICON.tick + '</i>' : '') + '</div><div class="st">★ ' + y.total + ' / ' + y.max + '</div></div>';
     };
     const card = L.length ? '<div class="ctrack">' + L.map((_, k) => cardOf(k)).join('') + '</div>' : '<div class="empty">No seas yet.</div>';
     const nm = pr.name ? String(pr.name).trim().split(/\s+/).slice(-2).join(' ') : '';

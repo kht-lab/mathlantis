@@ -894,121 +894,190 @@ html.calm .krk .krk-t.cut{animation:none;opacity:0}
 .boss .bname{position:relative;z-index:6}
 html.mx-phone .boss .storm.kraken{transform:scale(.8);margin:-14px 0 -18px}
 
-/* Kraken battle band */
-#gameScreen:not(.storm):not(.gband) .krk-band{display:none}
-#gameScreen.storm:not([hidden]),#gameScreen.gband:not([hidden]){grid-template-rows:auto 210px minmax(0,1fr) auto auto minmax(0,1fr);grid-template-areas:"hud hud" "band band" "stage ." "stage tip" "stage ammo" "stage ."}
-.mx-port #gameScreen.storm:not([hidden]),.mx-port #gameScreen.gband:not([hidden]){grid-template-rows:auto 230px minmax(0,1fr) auto auto minmax(0,.15fr);grid-template-areas:"hud" "band" "stage" "tip" "ammo" "."}
-html.mx-phone #gameScreen.storm:not([hidden]),html.mx-phone #gameScreen.gband:not([hidden]){grid-template-rows:auto 136px minmax(0,1fr) auto auto !important;grid-template-areas:"hud" "band" "stage" "tip" "ammo" !important}
+/* ===== Battle scenes (Dec 2026): Temple Guardian and the Kraken ===== */
+#gameScreen:not(.storm):not(.gband) .bt{display:none}
 #gameScreen.storm #boss,#gameScreen.gband #boss{display:none}
-.krk-band{grid-area:band;position:relative;overflow:hidden;margin:0 0 14px;border-radius:20px;border:3px solid #0A1726;box-shadow:0 5px 0 #0A1726;background:#17263F}
-html.mx-phone .krk-band{margin-bottom:8px;border-radius:14px}
-.kb-sky{position:absolute;inset:0;background:radial-gradient(120% 90% at 70% 0%,#24375A 0,#17263F 60%)}
-.kb-sea{position:absolute;left:0;right:0;bottom:0;height:52%;background:linear-gradient(#9CC4EC,#6F9FD8 55%,#5A86C6);border-top:3px solid #CFE4F7}
-.kb-sea::after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(176deg,transparent 0 16px,rgba(255,255,255,.18) 16px 18px,transparent 18px 34px)}
-.kb-front{position:absolute;left:0;right:0;bottom:0;height:17%;z-index:3;background:linear-gradient(rgba(122,166,222,.92),#5A86C6);border-top:3px solid rgba(207,228,247,.9)}
-.kb-finn{position:absolute;left:5%;bottom:10%;height:76%;aspect-ratio:1;z-index:4;transition:transform .2s}
-.kb-finn .gator{width:100%;height:100%}
-.kb-finn.lunge{animation:kbLunge .45s ease}
-@keyframes kbLunge{40%{transform:translateX(28%) rotate(6deg)}100%{transform:none}}
-.kb-kr{position:absolute;right:3%;bottom:0;width:64%;height:100%;z-index:2}
-.kb-head{position:absolute;left:52%;bottom:8%;height:88%;transform:translateX(-50%);z-index:2;filter:drop-shadow(0 4px 0 rgba(6,17,28,.5));transition:transform .9s ease,opacity .9s ease}
-.kb-head.hit{animation:kbHit .45s ease}
-@keyframes kbHit{30%{transform:translateX(-50%) translate(6px,-4px) rotate(4deg);filter:brightness(1.8)}}
-.kb-t{position:absolute;z-index:1;transform:translateX(-50%) scaleX(var(--f));transform-origin:50% 100%;animation:kbWig 2.6s ease-in-out infinite alternate}
-@keyframes kbWig{to{transform:translateX(-50%) scaleX(var(--f)) rotate(calc(var(--f) * 6deg))}}
-.kb-t.cut{animation:kbCut 1.1s ease-in forwards;animation-delay:0s !important}
-@keyframes kbCut{0%{filter:brightness(2.4)}10%{transform:translateX(-50%) scaleX(var(--f)) rotate(calc(var(--f) * -10deg))}20%{transform:translateX(-50%) scaleX(var(--f)) rotate(calc(var(--f) * 10deg))}30%{transform:translateX(-50%) scaleX(var(--f)) rotate(calc(var(--f) * -10deg))}40%{transform:translateX(-50%) scaleX(var(--f)) rotate(calc(var(--f) * 10deg));filter:brightness(1.3)}50%{transform:translateX(-50%) scaleX(var(--f)) rotate(0deg);opacity:1}100%{transform:translateX(-50%) scaleX(var(--f)) translateY(115%);opacity:0}}
-.kb-slash{position:absolute;z-index:5;width:70px;height:8px;margin-left:-35px;border-radius:4px;background:#FFF4DC;box-shadow:0 0 0 3px #0A1726;transform:rotate(-30deg) scaleX(0);animation:kbSlash .5s ease-out forwards}
-@keyframes kbSlash{40%{transform:rotate(-30deg) scaleX(1)}100%{transform:rotate(-30deg) scaleX(1.2);opacity:0}}
-.kb-say{position:absolute;left:52%;top:4%;transform:translateX(-50%) scale(.8);opacity:0;z-index:5;padding:4px 12px;border-radius:12px;background:#F5B82E;border:3px solid #0A1726;font:800 16px Fredoka,Nunito,sans-serif;color:#0A1726;white-space:nowrap;transition:all .25s}
-.krk-band.bare .kb-say{opacity:1;transform:translateX(-50%) scale(1)}
-.krk-band.down .kb-head{transform:translateX(-50%) translateY(70%) rotate(-14deg);opacity:.15}
-.kb-win{position:absolute;inset:0;z-index:6;display:grid;place-items:center;pointer-events:none;opacity:0;transition:opacity .5s .5s}
-.kb-win b{font:700 30px var(--title,'Cinzel'),serif;color:#FFF4DC;-webkit-text-stroke:2px #0A1726;letter-spacing:2px}
-.krk-band.down .kb-win{opacity:1}
-html.mx-phone .kb-say{font-size:13px;padding:2px 8px}
-html.mx-phone .kb-win b{font-size:20px}
-html.calm .kb-t,html.calm .kb-finn.lunge,html.calm .kb-head.hit{animation:none}
-html.calm .kb-t.cut{animation:none;opacity:0}
-@media (prefers-reduced-motion:reduce){.kb-t{animation:none}.kb-t.cut{animation:none;opacity:0}}
-
-/* Finn's 5 hearts + the forward slash (Dec 2026) */
-.kb-hearts{position:absolute;left:3%;top:5%;z-index:5;display:flex;gap:4px;padding:4px 7px;border-radius:10px;background:rgba(10,23,38,.55)}
-.kb-hrt{display:block;width:24px;height:22px}
-.kb-hrt svg{display:block;width:100%;height:100%;image-rendering:pixelated}
-.kb-hrt.lost .hf{fill:#5B6475}.kb-hrt.lost .hs{fill:#7C8596}
-.kb-hrt.lost{animation:kbHeart .5s ease}
-@keyframes kbHeart{0%{transform:scale(1)}30%{transform:scale(1.45) rotate(-10deg)}60%{transform:scale(.85) rotate(6deg)}100%{transform:scale(1)}}
-.kb-finn.ouch{animation:kbOuch .4s ease}
-@keyframes kbOuch{20%{transform:translateX(-7%)}45%{transform:translateX(5%)}70%{transform:translateX(-3%)}}
-.kb-wave{position:absolute;z-index:6;width:62px;height:104px;pointer-events:none;filter:drop-shadow(0 0 8px rgba(143,227,255,.9));transform:translate(-50%,-50%);opacity:0}
-.kb-wave svg{display:block;width:100%;height:100%}
-.kb-wave.tr{filter:none}
-html.mx-phone .kb-hrt{width:16px;height:15px}
-html.mx-phone .kb-hearts{gap:2px;padding:3px 5px;top:4%}
-html.mx-phone .kb-wave{width:36px;height:60px}
+#gameScreen.storm:not([hidden]),#gameScreen.gband:not([hidden]){grid-template-rows:auto 236px minmax(0,1fr) auto auto minmax(0,1fr);grid-template-areas:"hud hud" "band band" "stage ." "stage tip" "stage ammo" "stage ."}
+.mx-port #gameScreen.storm:not([hidden]),.mx-port #gameScreen.gband:not([hidden]){grid-template-rows:auto 286px minmax(0,1fr) auto auto minmax(0,.15fr);grid-template-areas:"hud" "band" "stage" "tip" "ammo" "."}
+html.mx-phone #gameScreen.storm:not([hidden]),html.mx-phone #gameScreen.gband:not([hidden]){grid-template-rows:auto 156px minmax(0,1fr) auto auto !important;grid-template-areas:"hud" "band" "stage" "tip" "ammo" !important}
+#gameScreen.storm .hud,#gameScreen.gband .hud{position:relative;z-index:6}
+.bt{grid-column:1/-1;grid-row:1/3;position:relative;z-index:1;margin:-18px -28px 14px;pointer-events:none;clip-path:inset(-80px calc(var(--sd,0px)*-1 - 4px) 0)}
+.mx-port .bt{margin:-18px -24px 16px}html.mx-phone .bt{margin:-8px calc(var(--pad)*-1) 10px}
+.bt i,.bt span{font-style:normal}
+.bt-bg{position:absolute;top:-70px;bottom:0;left:calc(var(--sd,0px)*-1);right:calc(var(--sd,0px)*-1);overflow:hidden;background:#0A2C56;border-bottom:4px solid #0A1726}
+.bt.kr .bt-bg{background:#16163A}
+.bt-pic,.bt-clear{position:absolute;left:50%;bottom:0;width:calc(var(--u)*1770);height:calc(var(--u)*760);transform:translateX(-50%);background:center bottom/100% auto no-repeat}
+.bt-clear{background-position:center top;opacity:0;transition:opacity 1.6s ease .5s}
+.bt.down .bt-clear{opacity:1}
+.bt-in{position:absolute;inset:0}
+/* the room under the scene */
+#gameScreen.gband::before,#gameScreen.storm::before,.mx-port #gameScreen.gband::before,.mx-port #gameScreen.storm::before{inset:-80px -1200px !important;background:#0E3050 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='120'%3E%3Cpath d='M0 2h240M0 62h240M60 2v60M180 2v60M0 62v58M120 62v58' stroke='%230A2542' stroke-width='4' fill='none'/%3E%3Cpath d='M66 8h50M186 8h30M6 68h44M126 68h60' stroke='%231B4568' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E") center top !important}
+#gameScreen.storm::before,.mx-port #gameScreen.storm::before{background:linear-gradient(#1C3A72,#0C2147 70%) !important}
+#gameScreen.gband::after,#gameScreen.storm::after{opacity:0 !important}
+/* actors stand on their feet: left/bottom = where the feet are */
+.bt-b,.bt-f{position:absolute;transform:translateX(-50%)}
+.bt.gd .bt-b{left:64%;bottom:calc(var(--u)*44);height:calc(var(--s)*352);aspect-ratio:478/620;z-index:2}
+.bt.gd .bt-f{left:25%;bottom:calc(var(--u)*30);height:calc(var(--s)*236);aspect-ratio:1;z-index:3}
+.mx-port .bt.gd .bt-b{left:66%}.mx-port .bt.gd .bt-f{left:22%}
+.bt-art{position:absolute;inset:0;transform-origin:50% 100%;animation:btBreath 3.2s ease-in-out infinite}
+.bt-art>img{position:absolute;inset:0;width:100%;height:100%}
+@keyframes btBreath{50%{transform:scale(1.012,.985)}}
+.bt.gd .bt-art>img,.bt.gd .bt-pc{filter:brightness(1.28) saturate(1.12)}
+.bt-eye{position:absolute;width:15%;aspect-ratio:1;margin:-7.5% 0 0 -7.5%;border-radius:50%;background:radial-gradient(circle,rgba(255,214,92,.75),rgba(255,176,40,.28) 38%,transparent 68%);animation:btEye 2.4s ease-in-out infinite}
+.bt.gd .bt-eye{width:13%;margin:-6.5% 0 0 -6.5%}
+@keyframes btEye{50%{opacity:.35}}
+.bt.mad .bt-eye{background:radial-gradient(circle,#FFF1B8,rgba(255,96,48,.7) 34%,transparent 70%);animation-duration:.7s}
+.bt-sh{position:absolute;left:8%;right:8%;bottom:-3%;height:9%;border-radius:50%;background:rgba(6,20,38,.45)}
+.bt-finn{position:absolute;inset:0}.bt-finn .fc-spr,.bt-finn .gator{width:100%;height:100%;background-repeat:no-repeat}
+.bt-shield{clip-path:ellipse(17% 18.5% at 78.5% 48.5%);transform-origin:78% 48%;opacity:0}
+/* fire bowls */
+.bt-fire{position:absolute;bottom:calc(var(--u)*64);width:calc(var(--s)*70);height:calc(var(--s)*150);z-index:1}
+.bt-fire.f1{left:44%}.bt-fire.f2{left:82%}
+.mx-port .bt-fire.f1{left:42%}.mx-port .bt-fire.f2{left:86%}
+.bt-fire::before{content:"";position:absolute;left:50%;top:-20%;width:320%;aspect-ratio:1;transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle,rgba(255,186,74,.36),transparent 62%);animation:btGlow 1.3s ease-in-out infinite alternate}
+@keyframes btGlow{to{opacity:.6}}
+.bt-fire b{position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 70 150'%3E%3Cg stroke='%230A1726' stroke-width='5' stroke-linejoin='round'%3E%3Cpath d='M28 84h14l6 52H22z' fill='%236F8F98'/%3E%3Cpath d='M14 134h42v13H14z' fill='%238FAFB2'/%3E%3Cpath d='M5 62h60c0 16-12 25-30 25S5 78 5 62z' fill='%23D9A441'/%3E%3C/g%3E%3Cpath d='M12 68h46' stroke='%23FFE08A' stroke-width='4'/%3E%3C/svg%3E") center bottom/contain no-repeat}
+.bt-fire em{position:absolute;left:8%;right:8%;top:-3%;height:46%;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 70'%3E%3Cpath d='M30 4c4 14 24 22 22 44-1 14-11 20-22 20S9 62 8 48c-1-10 5-15 9-23 2 5 4 8 7 9 2-10 2-20 6-30z' fill='%23FF9A3C' stroke='%230A1726' stroke-width='4' stroke-linejoin='round'/%3E%3Cpath d='M31 32c3 8 11 12 10 22-1 7-5 10-11 10s-11-4-11-10c0-7 5-9 7-14 1 3 3 4 5 4 1-4 0-8 0-12z' fill='%23FFE08A'/%3E%3C/svg%3E") center bottom/100% 100% no-repeat;transform-origin:50% 100%;animation:btFire .42s ease-in-out infinite alternate}
+.bt-fire.f2 em{animation-delay:-.2s}
+@keyframes btFire{from{transform:scale(1.04,.92) skewX(4deg)}to{transform:scale(.94,1.1) skewX(-4deg)}}
+.bt-bub{position:absolute;inset:-20% 0 0;opacity:.6;background:radial-gradient(circle,transparent 3px,#BDEBF4 3.5px 5px,transparent 5.5px) 40px 30px/330px 260px,radial-gradient(circle,#BDEBF4 2px,transparent 2.5px) 190px 120px/270px 210px;animation:btBub 9s linear infinite}
+@keyframes btBub{to{transform:translateY(-260px)}}
+.bt.gd .bt-bub{bottom:-300px}
+/* the storm */
+.bt-rain{position:absolute;inset:-60px -160px;opacity:.42;background:repeating-linear-gradient(104deg,transparent 0 23px,rgba(206,218,255,.75) 23px 25px,transparent 25px 61px);-webkit-mask:repeating-linear-gradient(180deg,#000 0 34px,transparent 34px 78px);mask:repeating-linear-gradient(180deg,#000 0 34px,transparent 34px 78px);animation:btRain .5s linear infinite}
+@keyframes btRain{from{transform:translate(19px,-78px)}to{transform:none}}
+.bt-flash{position:absolute;inset:0;background:#CFC6FF;opacity:0;animation:btFlash 7s linear infinite}
+@keyframes btFlash{0%,60%,61.5%,63%,100%{opacity:0}60.5%{opacity:.42}62%{opacity:.26}}
+.bt-bolt{position:absolute;bottom:calc(var(--u)*296);width:calc(var(--u)*110);opacity:0;animation:btBolt 7s linear infinite}.bt-bolt svg{display:block;width:100%}
+.bt-bolt.b1{left:38%}.bt-bolt.b2{left:80%;animation-name:btBolt2;transform:scaleX(-1)}
+@keyframes btBolt{0%,60%,64%,100%{opacity:0}60.5%,63%{opacity:1}}
+@keyframes btBolt2{0%,61.5%,65%,100%{opacity:0}62%,64%{opacity:1}}
+.bt.down .bt-rain,.bt.down .bt-flash,.bt.down .bt-bolt{animation:none;opacity:0;transition:opacity .8s}
+.bt-w{position:absolute;left:calc(var(--sd,0px)*-1 - 4px);right:calc(var(--sd,0px)*-1 - 4px);overflow:hidden;transition:filter 1.6s}
+.bt-w::before{content:"";position:absolute;inset:0 -520px 0 0;background:var(--w1) 0 0/calc(var(--s)*260) calc(var(--s)*120) repeat-x;animation:btSea 7s linear infinite}
+.bt-w.w1{bottom:calc(var(--s)*2);height:calc(var(--s)*120);z-index:3}
+.bt-w.w2{bottom:calc(var(--s)*-46);height:calc(var(--s)*120);z-index:5}.bt-w.w2::before{background-image:var(--w2);animation-duration:4.5s;animation-direction:reverse}
+@keyframes btSea{to{transform:translateX(calc(var(--s)*-260))}}
+.bt.down .bt-w{filter:brightness(1.35) saturate(1.1)}
+.bt-kr{position:absolute;left:36%;width:62%;bottom:calc(var(--s)*58);height:calc(var(--s)*330);z-index:2}
+.mx-port .bt-kr{left:34%;width:64%}
+.bt.kr .bt-b{left:50%;bottom:calc(var(--s)*-26);height:calc(var(--s)*338);aspect-ratio:640/441;z-index:2}
+.bt.kr .bt-art{animation:btBob 2.8s ease-in-out infinite}
+@keyframes btBob{50%{transform:translateY(3.5%) scale(1.012,.985)}}
+.bt-t{position:absolute;transform:translateX(-50%)}
+.bt-t img{display:block;height:100%;width:auto;transform-origin:50% 100%;transform:scaleX(var(--f)) rotate(-3deg);animation:btWig 2.6s ease-in-out infinite alternate}
+@keyframes btWig{to{transform:scaleX(var(--f)) rotate(7deg)}}
+.bt.mad .bt-t img{animation-duration:1.3s}
+.bt-t.cut{animation:btCut 1s ease-in forwards}
+@keyframes btCut{0%{filter:brightness(2.6)}14%{transform:translateX(-58%)}28%{transform:translateX(-42%);filter:none}42%{transform:translateX(-56%)}56%{transform:translateX(-50%);opacity:1}100%{transform:translateX(-50%) translateY(118%);opacity:0}}
+.bt.kr .bt-f{left:17%;bottom:calc(var(--s)*22);height:calc(var(--s)*286);aspect-ratio:1.12;z-index:4;animation:btBoat 3.4s ease-in-out infinite;transform-origin:50% 100%}
+@keyframes btBoat{0%,100%{transform:translateX(-50%) rotate(-2.5deg)}50%{transform:translateX(-50%) translateY(-4%) rotate(2.5deg)}}
+.bt-boat{position:absolute;left:0;bottom:0;height:100%;width:auto}
+.bt.kr .bt-finn{left:44%;bottom:20%;top:auto;right:auto;height:52%;aspect-ratio:1}
+.bt-f.ouch .bt-finn,.bt-f.ouch .bt-boat{animation:btOuch .5s ease}
+@keyframes btOuch{25%{transform:translate(-6%,5%) rotate(-7deg)}60%{transform:translate(3%,-2%) rotate(4deg)}}
+.bt-finn.go{animation:btGo .5s cubic-bezier(.3,.7,.3,1)}
+@keyframes btGo{25%{transform:translateX(-7%) rotate(-7deg)}55%{transform:translateX(20%) rotate(8deg)}}
+.bt-atk{position:absolute;left:33%;bottom:calc(var(--s)*20);height:calc(var(--s)*300);z-index:4;transform:translate(-50%,115%);opacity:0;transform-origin:50% 100%}
+.bt-atk img{display:block;height:100%;width:auto}
+.bt-atk.slam{animation:btSlam 1.05s cubic-bezier(.4,0,.3,1)}
+@keyframes btSlam{0%{opacity:1;transform:translate(-50%,115%) rotate(0)}30%{opacity:1;transform:translate(-50%,0) rotate(14deg)}42%{opacity:1;transform:translate(-50%,8%) rotate(-52deg)}58%{opacity:1;transform:translate(-50%,10%) rotate(-48deg)}100%{opacity:1;transform:translate(-50%,118%) rotate(-10deg)}}
+/* hits */
+.bt-b.hit .bt-art{animation:btHit .48s ease}
+@keyframes btHit{0%{filter:brightness(2.8) saturate(.2)}18%{transform:translateX(6%) rotate(4deg);filter:brightness(1.7)}40%{transform:translateX(-3%) rotate(-2deg);filter:none}65%{transform:translateX(2%)}}
+.bt-b.block .bt-art{animation:btBlock .75s ease}
+.bt-b.block .bt-shield{animation:btShield .75s ease}
+@keyframes btBlock{30%,60%{transform:translateX(-5%) rotate(-3deg)}}
+@keyframes btShield{0%{opacity:1}30%,62%{opacity:1;transform:translate(-9%,-1%) scale(1.62)}99%{opacity:1;transform:none}100%{opacity:0}}
+.bt-in.shake{animation:btShake .36s linear}.bt-in.shake.big{animation:btShake2 .46s linear}
+@keyframes btShake{20%{transform:translate(5px,-3px)}40%{transform:translate(-5px,3px)}60%{transform:translate(3px,2px)}80%{transform:translate(-2px,-1px)}}
+@keyframes btShake2{15%{transform:translate(10px,-6px)}30%{transform:translate(-10px,6px)}50%{transform:translate(7px,4px)}70%{transform:translate(-5px,-3px)}85%{transform:translate(3px,1px)}}
+.bt-cut,.bt-burst,.bt-ring,.bt-chip,.bt-pop{position:absolute;z-index:8}
+.bt-cut{width:calc(var(--s)*92);aspect-ratio:90/140}.bt-cut svg,.bt-burst svg{display:block;width:100%;height:100%}
+.bt-burst{width:calc(var(--s)*190*var(--z,1));aspect-ratio:1;transform:translate(-50%,-50%);animation:btBurst .42s cubic-bezier(.2,.8,.4,1) both}
+@keyframes btBurst{0%{transform:translate(-50%,-50%) scale(.35) rotate(-20deg)}35%{transform:translate(-50%,-50%) scale(1.08) rotate(4deg);opacity:1}70%{opacity:1}100%{transform:translate(-50%,-50%) scale(1.2) rotate(10deg);opacity:0}}
+.bt-chip{width:calc(var(--s)*20);height:calc(var(--s)*16);background:#A9B0B8;border:3px solid #0A1726;border-radius:4px}.bt-chip.wet{background:#7FD0EA;border-radius:50% 50% 50% 8px}
+.bt-ring{width:calc(var(--s)*170);aspect-ratio:1;border:6px solid #E8F6FF;border-radius:50%;box-shadow:0 0 0 4px #0A1726,inset 0 0 0 4px #0A1726;animation:btRing .48s ease-out both}
+@keyframes btRing{0%{transform:translate(-50%,-50%) scale(.3);opacity:1}100%{transform:translate(-50%,-50%) scale(1.15);opacity:0}}
+.bt-pop{z-index:9;transform:translate(-50%,-50%);padding:0;font:900 34px/1 "Cinzel",Georgia,serif;color:#FFF4DC;-webkit-text-stroke:8px #0A1726;paint-order:stroke fill;white-space:nowrap;animation:btPop .9s cubic-bezier(.2,.9,.3,1) both}
+.bt-pop.p1{font-size:42px;color:#FFD166}.bt-pop.p2{font-size:52px;color:#FF9F45}.bt-pop.blk{color:#BFE6F2}.bt-pop.say{font-size:28px;color:#FFD166}
+html.mx-phone .bt-pop{font-size:22px;-webkit-text-stroke-width:6px}html.mx-phone .bt-pop.p1{font-size:26px}html.mx-phone .bt-pop.p2{font-size:31px}html.mx-phone .bt-pop.say{font-size:19px}
+@keyframes btPop{0%{transform:translate(-50%,-10%) scale(.4);opacity:0}22%{transform:translate(-50%,-70%) scale(1.18);opacity:1}40%{transform:translate(-50%,-70%) scale(1)}78%{opacity:1}100%{transform:translate(-50%,-130%) scale(1);opacity:0}}
+/* bars */
+.bt-hp{position:absolute;right:28px;top:88px;z-index:7;width:25%;min-width:250px;padding:8px 12px 10px;border:3px solid #0A1726;border-radius:14px;background:#13304C;box-shadow:0 4px 0 #0A1726}
+.bt-hp b{display:block;margin:0 0 6px;font:900 16px/1 "Cinzel",Georgia,serif;letter-spacing:.06em;color:#F6EBD0;white-space:nowrap}
+.bt-hp span{display:flex;gap:3px;padding:3px;border-radius:8px;background:#0A1726}
+.bt-hp i{flex:1;height:16px;border-radius:3px;background:linear-gradient(#FF9C86 0 40%,#E4604F 40%);transition:background .3s}
+.bt.kr .bt-hp i{background:linear-gradient(#B49AE8 0 40%,#8870C8 40%)}
+.bt-hp i.gone,.bt.kr .bt-hp i.gone{background:#2B435E;animation:btSeg .5s ease}
+@keyframes btSeg{0%{background:#fff;transform:scaleY(1.5)}}
+.mx-port .bt-hp{right:24px;width:32%}html.mx-phone .bt-hp{right:10px;top:62px;width:44%;min-width:0;padding:5px 8px 6px;border-width:2.5px;border-radius:10px;box-shadow:0 3px 0 #0A1726}
+html.mx-phone .bt-hp b{font-size:11px;margin-bottom:4px;letter-spacing:.03em}html.mx-phone .bt-hp span{gap:2px;padding:2px}html.mx-phone .bt-hp i{height:9px;border-radius:2px}
+.bt-ht{position:absolute;left:28px;top:88px;z-index:7;display:flex;gap:4px;padding:8px 10px;border:3px solid #0A1726;border-radius:14px;background:#13304C;box-shadow:0 4px 0 #0A1726}
+.bt-ht i{display:block;width:30px;height:28px}.bt-ht svg{display:block;width:100%;height:100%}
+.bt-ht i.lost{animation:btHeart .55s ease}.bt-ht i.lost .hf{fill:#33495F}.bt-ht i.lost .hs{stroke:#50677D}
+@keyframes btHeart{30%{transform:scale(1.5) rotate(-12deg)}60%{transform:scale(.8) rotate(8deg)}}
+html.mx-phone .bt-ht{left:10px;top:62px;gap:2px;padding:4px 6px;border-width:2.5px;border-radius:10px}html.mx-phone .bt-ht i{width:18px;height:17px}
+/* enter and leave */
+.bt-intro,.bt-win{position:absolute;left:calc(var(--sd,0px)*-1);right:calc(var(--sd,0px)*-1);top:46%;z-index:10;display:grid;place-items:center;padding:12px 0;opacity:0;transform:translateY(-50%);background:linear-gradient(90deg,transparent,rgba(10,23,38,.88) 22% 78%,transparent)}
+.bt-intro b,.bt-win b{font:900 50px/1.05 "Cinzel",Georgia,serif;letter-spacing:.06em;color:#FFD166;-webkit-text-stroke:8px #0A1726;paint-order:stroke fill;text-align:center}
+html.mx-phone .bt-intro b,html.mx-phone .bt-win b{font-size:25px;-webkit-text-stroke-width:6px}
+.bt.enter .bt-intro{animation:btTitle 1.8s ease both}.bt.enter .bt-intro b{animation:btSlamT .5s .1s cubic-bezier(.2,.9,.3,1.2) both}
+@keyframes btTitle{0%{opacity:0}12%,78%{opacity:1}100%{opacity:0}}
+@keyframes btSlamT{0%{transform:scale(1.9);opacity:0}100%{transform:none;opacity:1}}
+.bt.gd.enter .bt-b{animation:btDrop .62s cubic-bezier(.6,0,.9,.7) both}
+@keyframes btDrop{0%{transform:translate(-50%,-125%)}84%{transform:translate(-50%,0) scale(1.04,.94)}100%{transform:translateX(-50%)}}
+.bt.kr.enter .bt-kr{animation:btRise 1.3s cubic-bezier(.2,.8,.3,1) both}
+@keyframes btRise{0%{transform:translateY(105%)}100%{transform:none}}
+.bt.down .bt-win{animation:btWinT 3.8s .8s ease both}
+@keyframes btWinT{0%{opacity:0}10%,82%{opacity:1}100%{opacity:0}}.bt.down .bt-win b{animation:btSlamT .5s 1s cubic-bezier(.2,.9,.3,1.2) both}
+.bt.gd.down .bt-art>img,.bt.gd.down .bt-eye,.bt.gd.down .bt-b>.bt-sh{opacity:0}
+.bt-pc{position:absolute;inset:0;background:center/100% 100% no-repeat}
+.bt.kr.down .bt-b{animation:btSink 2s ease-in both}
+@keyframes btSink{0%{transform:translateX(-50%)}15%{transform:translateX(-54%) rotate(-4deg)}30%{transform:translateX(-46%) rotate(4deg)}100%{transform:translate(-50%,112%) rotate(-12deg)}}
+.bt.kr.down .bt-eye,.bt.down .bt-t{opacity:0}
+.bt.down .bt-hp{opacity:0;transition:opacity .4s}
+html.calm .bt *,html.calm .bt *::before{animation:none !important}
+html.calm .bt-t.cut,html.calm .bt.down .bt-b{opacity:0}
+@media (prefers-reduced-motion:reduce){.bt *,.bt *::before{animation:none !important}.bt-t.cut,.bt.down .bt-b{opacity:0}}
+/* "Which line is wrong?": the lines are what the student reads, so the picture above them is smaller */
+html:not(.mx-phone) #gameScreen.storm .spotq{zoom:1}
+#gameScreen.storm .spotq svg{max-height:150px}
+#gameScreen.storm .spotq .expr{font-size:2rem}
+#gameScreen.storm .spotw{max-width:none;gap:8px}
+#gameScreen.storm .spotw .spl{font-family:"STIX Two",Cambria,Georgia,serif;font-size:26px;border-width:3px;border-left-width:8px;padding:7px 14px}
+#gameScreen.storm .spotw .spt,#gameScreen.storm .spotw .spl .spfix{font-size:21px}
+#gameScreen.storm .spotw .spl>b{width:34px;height:34px;font-size:19px}
+html.mx-phone #gameScreen.storm .spotw .spl{font-size:20px;padding:4px 10px}html.mx-phone #gameScreen.storm .spotw .spt,html.mx-phone #gameScreen.storm .spotw .spl .spfix{font-size:16px}html.mx-phone #gameScreen.storm .spotq svg{max-height:110px}html.mx-phone #gameScreen.storm .spotq .expr{font-size:1.5rem}html.mx-phone #gameScreen.storm .spotw .spl>b{width:27px;height:27px;font-size:15px}
+/* standing up and phone: the boss stands left of its bar, so the bar never hides the face */
+.mx-port .bt.gd .bt-b{left:55%}.mx-port .bt.gd .bt-f{left:20%}.mx-port .bt-fire.f1{left:37%}.mx-port .bt-fire.f2{left:78%}
+.mx-port .bt-hp{width:28%;min-width:220px}
+.mx-port .bt-kr{left:29%;width:62%}.mx-port .bt.kr .bt-b{left:46%;height:calc(var(--s)*318)}
+html.mx-phone #gameScreen.storm:not([hidden]),html.mx-phone #gameScreen.gband:not([hidden]){grid-template-rows:auto 170px minmax(0,1fr) auto auto !important}
+html.mx-phone .bt-hp{width:38%;min-width:0;right:8px}
+html.mx-phone .bt.gd .bt-b{left:49%;height:calc(var(--s)*330)}html.mx-phone .bt.gd .bt-f{left:17%;height:calc(var(--s)*215)}html.mx-phone .bt-fire.f1{left:32%}html.mx-phone .bt-fire.f2{left:78%}
+html.mx-phone .bt-kr{left:26%;width:64%}html.mx-phone .bt.kr .bt-b{left:42%;height:calc(var(--s)*290)}html.mx-phone .bt.kr .bt-f{left:16%;height:calc(var(--s)*240)}
+/* room for the question: Finn is in the scene, so the tip line needs no place for him */
+#gameScreen.storm:not([hidden]),#gameScreen.gband:not([hidden]){grid-template-rows:auto 220px minmax(0,1fr) auto auto minmax(0,1fr)}
+.mx-port #gameScreen.storm,.mx-port #gameScreen.gband{--fbw:40px !important;--tipmb:12px}html.mx-phone #gameScreen.storm,html.mx-phone #gameScreen.gband{--fbw:30px !important;--tipmb:8px}
+.mx-port #gameScreen.storm:not([hidden]),.mx-port #gameScreen.gband:not([hidden]){grid-template-rows:auto 232px minmax(0,1fr) auto auto minmax(0,.04fr)}
+html.mx-phone #gameScreen.storm:not([hidden]),html.mx-phone #gameScreen.gband:not([hidden]){grid-template-rows:auto 160px minmax(0,1fr) auto auto !important}
+html.mx-land #gameScreen.gband #explain svg,html.mx-land #gameScreen.storm #explain svg{max-height:132px;width:auto;max-width:100%}
 .kr-stars{display:flex;justify-content:center;gap:6px;margin:6px 0 2px}
 .kr-stars i{font-style:normal;font-size:38px;line-height:1;color:#3A4A66;-webkit-text-stroke:2px #0A1726}
 .kr-stars i.on{color:#F5B82E;animation:krStar .45s var(--d) both}
 @keyframes krStar{0%{transform:scale(.4);opacity:0}60%{transform:scale(1.3)}100%{transform:scale(1);opacity:1}}
 .kr-hl{margin-top:2px}
-html.calm .kb-hrt.lost,html.calm .kb-finn.ouch,html.calm .kr-stars i.on{animation:none}
-@media (prefers-reduced-motion:reduce){.kb-hrt.lost,.kb-finn.ouch,.kr-stars i.on{animation:none}}
+html.calm .kr-stars i.on{animation:none}
+@media (prefers-reduced-motion:reduce){.kr-stars i.on{animation:none}}
 .vstorm .vs-ic.img{display:grid;place-items:center;border-radius:12px;background:#24375A;border:2px solid #0A1726;overflow:hidden}
 .vstorm .vs-ic.img img{width:118%;height:118%;object-fit:cover;object-position:50% 22%}
 .vstorm:not(.open) .vs-ic.img img{filter:brightness(.6) saturate(.6)}
 
-.krk-band.guard.bgimg .kb-finn{bottom:var(--fl,9%) !important;height:min(62%,calc(100% - var(--fl,0px) - 14px)) !important}
-.krk-band.guard.bgimg .kb-gd{bottom:calc(var(--fl,7%) - 4px) !important;height:min(84%,calc(100% - var(--fl,0px) - 6px)) !important}
-/* Temple Guardian arena v2 (Dec 2026): dark underwater temple, stone floor, bigger characters, clear HUD */
-.krk-band.guard{background:#102C45}
-.krk-band.guard:not(.bgimg) .kb-sky.gd{background:radial-gradient(80% 90% at 55% 15%,#1A4766 0,#123553 45%,#102C45 100%) !important}
-.krk-band.guard .kb-temple{position:absolute;left:0;right:0;bottom:16%;width:100%;height:92%;pointer-events:none}
-.krk-band.guard .kb-ground{position:absolute;left:0;right:0;bottom:0;height:20%;background:linear-gradient(#1E4C48,#143A37) !important;border-top:3px solid #0A1726;box-shadow:inset 0 5px 0 rgba(255,255,255,.06) !important}
-.krk-band.guard .kb-ground::after{content:'';position:absolute;inset:0;background:linear-gradient(transparent 48%,rgba(10,23,38,.22) 48%,rgba(10,23,38,.22) 52%,transparent 52%),repeating-linear-gradient(90deg,transparent 0 118px,rgba(10,23,38,.18) 118px 120px) !important;background-size:auto,240px 100% !important}
-.krk-band.guard .kb-finn{height:62% !important;bottom:9% !important;left:7%}
-.kb-gwrap{position:absolute;right:22%;bottom:0;width:30%;height:100%;z-index:2}
-.krk-band.guard .kb-gd{height:82% !important;bottom:7% !important;filter:drop-shadow(0 5px 0 rgba(6,17,28,.55)) drop-shadow(0 0 18px rgba(95,224,208,.15))}
-.krk-band.guard .kb-ghp{position:absolute;z-index:5;top:6%;right:2%;gap:4px;padding:5px 10px 7px;border-radius:12px;background:rgba(10,23,38,.85);border:2px solid #0A1726}
-.krk-band.guard .kb-ghp b{font-size:10px;letter-spacing:1.5px;color:#C9D3E0;opacity:.85}
-.krk-band.guard .kb-ghp span{gap:4px}
-.krk-band.guard .kb-ghp i{width:20px;height:13px;border-radius:4px;background:#D9776A;border:2px solid #0A1726}
-.krk-band.guard .kb-ghp i.gone{background:#3A4352;transform:none}
-html.mx-phone .krk-band.guard .kb-ghp i{width:11px;height:9px;border-width:1.5px;border-radius:3px}
-html.mx-phone .krk-band.guard .kb-ghp{padding:3px 6px 5px;gap:2px}
-html.mx-phone .krk-band.guard .kb-ghp span{gap:2px}
-html.mx-phone .krk-band.guard .kb-ghp b{font-size:8px}
-.krk-band.guard .kb-gd.hit{animation:gdHit .45s ease}
-@keyframes gdHit{0%{filter:brightness(2.3)}25%{transform:translateX(-50%) translateX(4px)}50%{transform:translateX(-50%) translateX(-4px)}75%{transform:translateX(-50%) translateX(2px)}100%{transform:translateX(-50%)}}
-.kb-wave.gw{width:58px;height:92px;filter:drop-shadow(0 0 10px rgba(46,134,171,.8))}
-html.mx-phone .kb-wave.gw{width:34px;height:54px}
-.kb-imp{position:absolute;z-index:6;width:70px;height:70px;border-radius:50%;border:5px solid #FFE08A;box-shadow:0 0 0 4px rgba(46,134,171,.6);pointer-events:none}
-html.mx-phone .kb-imp{width:42px;height:42px;border-width:3px}
-.kb-chip{position:absolute;z-index:6;width:9px;height:7px;background:#9AA5B5;border:2px solid #0A1726;border-radius:2px;pointer-events:none}
-html.calm .krk-band.guard .kb-gd.hit{animation:none}
-@media (prefers-reduced-motion:reduce){.krk-band.guard .kb-gd.hit{animation:none}.kb-imp,.kb-chip{display:none}}
-/* Temple Guardian battle band */
-.kb-gd{position:absolute;left:50%;bottom:4%;height:92%;transform:translateX(-50%);filter:drop-shadow(0 4px 0 rgba(6,17,28,.5));transition:transform .9s ease,opacity .9s ease}
-.kb-gd.hit{animation:kbGHit .6s ease}
-@keyframes kbGHit{0%{filter:brightness(2.2)}15%{transform:translateX(-50%) translateX(8px) rotate(3deg)}30%{transform:translateX(-50%) translateX(-8px) rotate(-3deg)}45%{transform:translateX(-50%) translateX(8px) rotate(3deg)}60%{transform:translateX(-50%) translateX(-8px) rotate(-3deg)}100%{transform:translateX(-50%)}}
-.kb-ghp{position:absolute;right:-16%;top:5%;z-index:5;display:flex;flex-direction:column;align-items:center;gap:3px;padding:4px 10px 6px;border-radius:10px;background:rgba(10,23,38,.6)}
-.kb-ghp b{font:700 12px var(--title,'Cinzel'),serif;letter-spacing:1px;color:#FFF4DC;white-space:nowrap}
-.kb-ghp span{display:flex;gap:3px}
-.kb-ghp i{display:block;width:16px;height:10px;border-radius:3px;background:#E9504F;border:2px solid #0A1726;transition:background .3s,transform .3s}
-.kb-ghp i.gone{background:#4A5568;transform:scale(.8)}
-.krk-band.down .kb-gd{transform:translateX(-50%) translateY(70%) rotate(-10deg);opacity:.15}
-html.mx-phone .kb-ghp b{font-size:9px}
-html.mx-phone .kb-ghp i{width:9px;height:7px;border-width:1.5px}
-html.calm .kb-gd.hit{animation:none}
-@media (prefers-reduced-motion:reduce){.kb-gd.hit{animation:none}}
-/* Guardian: a temple floor, not the sea (a painted background can come later as pics key bg-guardian) */
-.krk-band.guard .kb-front{display:none}
-.krk-band.guard.down .kb-gd{transform:translateX(-50%) rotate(-8deg) translateY(20%);opacity:.25;filter:grayscale(1)}
 /* Finn in the corner: no feedback Finn by the tip. Round-end cards keep the big Finn in the rays (Dec 2026: no corner pop-up there) */
 #fbFinn{display:none !important}
 
 .krk .krk-t.cut{animation-delay:0s !important}
-.kb-finn .kb-fs{width:100%;height:100%;background-repeat:no-repeat}
 
 /* map: Kraken tentacles beside the route (inside the map, they scroll with it) */
 .kmts .kmt{cursor:pointer}
@@ -2942,179 +3011,148 @@ html.calm .kmts .kmt.sink .kmb{animation:none;transform:translateY(130px)}
     }
     return '<div class="krk' + (mode ? ' ' + mode : '') + '">' + t + '<img class="krk-h" src="' + head + '" alt="">' + (mode === 'sleep' ? '<b class="krk-z">z<i>z</i></b>' : '') + (mode === 'down' ? '<i class="krk-pool"></i>' : '') + '<i class="krk-sea"></i></div>';
   }
-  /* Temple Guardian (end-of-sea Boss) uses the same battle band: Finn on the left, the Guardian on the right with an HP bar. */
+  /* ===== Battle scenes (Dec 2026). One stage for both bosses: Finn left, the boss right, the scene fills the top of the screen.
+     Temple Guardian: a stone arena. The Kraken: a storm at sea, Finn in his boat, its tentacles are its HP.
+     A right answer = Finn's strike. A wrong answer = the Guardian blocks / a tentacle hits the boat (5 hearts, the old rule). Scoring is not touched here. ===== */
   const bossLv = () => (typeof isBoss === 'function' ? isBoss(G.level) : typeof BOSS !== 'undefined' && G.level === BOSS);
   const gOn = () => !stormOn() && !G.daily && bossLv() && !!PIC('boss-guardian');
-  /* painted arena: the picture is pinned to the bottom and scaled to the width, so the floor line is a share of the width */
-  function guardFloor() { const b = $('#krkBand'); if (b && b.classList.contains('bgimg') && b.clientWidth) b.style.setProperty('--fl', Math.round(b.clientWidth * .052) + 'px'); }
-  addEventListener('resize', guardFloor);
-  function guardianBand(n) {
-    const col = (x, h, w) => '<rect x="' + x + '" y="' + (300 - h) + '" width="' + w + '" height="' + h + '" rx="3"/><rect x="' + (x - 5) + '" y="' + (294 - h) + '" width="' + (w + 10) + '" height="9" rx="2"/>';
-    const temple = PIC('bg-guardian') ? '' : '<svg class="kb-temple" viewBox="0 0 1000 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">' +
-      '<defs><linearGradient id="gdRay" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5FE0D0" stop-opacity=".22"/><stop offset="1" stop-color="#5FE0D0" stop-opacity="0"/></linearGradient></defs>' +
-      '<g fill="#174B46" opacity=".55"><path d="M120 300V150a70 70 0 0 1 140 0v150h-26V158a44 44 0 0 0-88 0v142z"/><path d="M640 300V140a80 80 0 0 1 160 0v160h-28V150a52 52 0 0 0-104 0v150z"/></g>' +
-      '<g fill="#174B46" opacity=".8">' + col(40, 210, 30) + col(330, 180, 26) + col(420, 120, 26) + col(530, 196, 28) + col(905, 220, 32) + '<path d="M300 104h270l-135-46z" opacity=".7"/></g>' +
-      '<g class="kb-rays"><path d="M180 0h70L330 300H250z" fill="url(#gdRay)"/><path d="M470 0h46L590 300H530z" fill="url(#gdRay)"/><path d="M760 0h60L880 300H800z" fill="url(#gdRay)"/></g></svg>';
-    return '<div class="kb-sky gd"' + (PIC('bg-guardian') ? ' style="background:#0F3050 url(' + PIC('bg-guardian') + ') center bottom/cover no-repeat"' : '') + '></div>' + temple + (PIC('bg-guardian') ? '' : '<div class="kb-ground"></div>') +
-      '<div class="kb-finn">' + finnBox() + '</div>' +
-      '<div class="kb-ghp"><b>TEMPLE GUARDIAN</b><span>' + Array.from({ length: n }, () => '<i></i>').join('') + '</span></div><div class="kb-gwrap">' +
-      '<img class="kb-gd" src="' + PIC('boss-guardian') + '" alt=""></div>' +
-      '<div class="kb-front"></div><div class="kb-win"><b>GUARDIAN DOWN!</b></div>';
-  }
-  renderBoss = (orig => function () {
-    orig.apply(this, arguments);
-    const gs = $('#gameScreen'), K = stormOn() && !!PIC('boss-kraken'), GD = !K && gOn();
-    gs.classList.toggle('gband', GD);
-    let band = $('#krkBand');
-    if (!K && !GD) { if (band) band.innerHTML = ''; return; }
-    if (!band) { band = document.createElement('div'); band.id = 'krkBand'; gs.appendChild(band); }
-    band.className = 'krk-band' + (GD ? ' guard' + (PIC('bg-guardian') ? ' bgimg' : '') : ''); if (window.finnHide) finnHide();
-    guardFloor(); requestAnimationFrame(guardFloor); setTimeout(guardFloor, 250);
-    band.innerHTML = K ? krakenBand(G.qs.length) : guardianBand(G.qs.length); G.hearts = K ? 5 : undefined;
-    if (window.finnLoop) setTimeout(() => finnLoop($('.kb-fs', band), 'happy', 1200), 300);
-    $('#boss').hidden = true; $('#stage').classList.remove('bossStage');
-    requestAnimationFrame(() => { if (typeof fitStage === 'function') fitStage(); });
-  })(renderBoss);
-  const bandOn = () => { const b = $('#krkBand'); return b && b.firstChild && (stormOn() || gOn()) ? b : null; };
-  zapBoss = (orig => function () {
-    const band = bandOn();
-    if (!band) return orig.apply(this, arguments);
-    const f = $('.kb-finn', band); if (f) { f.classList.remove('lunge', 'ouch'); void f.offsetWidth; f.classList.add('lunge'); }
-    tone([[880, 0.06, 'square', .06], [1320, 0.08, 'square', .06]]);
-    setTimeout(() => { if ($('#krkBand') === band) slashWave(band); }, 110);
-    setTimeout(hitBoss, 400);
-  })(zapBoss);
-  hitBoss = (orig => function () {
-    const band = bandOn();
-    if (!band) return orig.apply(this, arguments);
-    G.hp = Math.max(0, G.hp - 1);
-    const seg = $$('#boss .hpseg i')[G.hp]; if (seg) seg.classList.add('gone');
-    tone([[110, 0.16, 'sawtooth', .12], [70, 0.22, 'sawtooth', .1]]);
-    if (band.classList.contains('guard')) {                     // the Guardian: one HP block breaks, it shakes twice
-      const hs = $$('.kb-ghp span i', band), gi = hs[G.hp]; if (gi) gi.classList.add('gone');
-      const g = $('.kb-gd', band); g.classList.remove('hit'); void g.offsetWidth; g.classList.add('hit');
-      if (!G.hp) setTimeout(() => { band.classList.add('down'); SFX.star(); confetti(); }, 350);
-      return;
+  const BT = (() => {
+    const HEART = '<svg viewBox="0 0 26 24"><path class="hf" d="M13 21.5C5 15.5 2.2 12 2.2 8A5.6 5.6 0 0 1 13 5.6 5.6 5.6 0 0 1 23.8 8c0 4-2.8 7.5-10.8 13.5z" fill="#EE6B5E" stroke="#0A1726" stroke-width="2.6" stroke-linejoin="round"/><path class="hs" d="M6.2 8.2a2.6 2.6 0 0 1 2.6-2.7" fill="none" stroke="#FFD6CF" stroke-width="2.2" stroke-linecap="round"/></svg>';
+    const SLASH = p => '<svg viewBox="0 0 90 140"><path d="M12 4C70 26 84 104 16 136C42 98 42 44 12 4Z" fill="' + ['#FFF4DC', '#FFD166', '#FF9F45'][p] + '" stroke="#0A1726" stroke-width="6" stroke-linejoin="round"/><path d="M30 28C56 54 58 88 34 112" fill="none" stroke="' + ['#8FE3FF', '#FFF7D6', '#FFF1B8'][p] + '" stroke-width="7" stroke-linecap="round"/></svg>';
+    const star = (n, r, R, f) => { let d = ''; for (let i = 0; i < n * 2; i++) { const a = i * Math.PI / n - .2, q = i % 2 ? r : R * (i % 4 ? .82 : 1); d += (i ? 'L' : 'M') + (100 + Math.cos(a) * q).toFixed(1) + ',' + (100 + Math.sin(a) * q).toFixed(1); } return '<path d="' + d + 'Z" fill="' + f + '" stroke="#0A1726" stroke-width="7" stroke-linejoin="round"/>'; };
+    const BURST = '<svg viewBox="0 0 200 200">' + star(9, 52, 94, '#FFC23C') + star(8, 26, 54, '#FFFBEA').replace('stroke-width="7"', 'stroke-width="0"') + '</svg>';
+    const BOLT = '<svg viewBox="0 0 120 260"><path d="M70 0L26 118H58L18 260L104 92H66L96 0Z" fill="#FFF6C9" stroke="#8C7BD0" stroke-width="5" stroke-linejoin="round"/></svg>';
+    const wave = (fill, hi, ink) => 'url("data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="260" height="120" viewBox="0 0 260 120"><path d="M-4 40C30 40 48 8 78 8 104 8 96 34 122 34 152 34 170 14 196 14 222 14 224 40 264 40V124H-4Z" fill="' + fill + '" stroke="' + ink + '" stroke-width="6"/><path d="M52 32C62 20 72 17 82 20M176 34C186 24 194 23 204 26" fill="none" stroke="' + hi + '" stroke-width="6" stroke-linecap="round"/><path d="M20 74h46M150 82h58" stroke="' + hi + '" stroke-opacity=".35" stroke-width="6" stroke-linecap="round"/></svg>') + '")';
+    /* tentacles: [x in the Kraken box %, how deep (px), height, flip, layer] */
+    const TT = [[29, 8, 262, 1, 1], [71, 8, 262, -1, 1], [15, 0, 236, 1, 1], [85, 0, 236, -1, 1], [2, -6, 214, 1, 1], [98, -6, 214, -1, 1], [40, -34, 190, 1, 3], [61, -34, 190, -1, 3]];
+    /* the Guardian breaks into stone pieces at the end */
+    const PCS = ['0 0,38% 0,30% 26%,0 34%', '38% 0,72% 0,66% 22%,30% 26%', '72% 0,100% 0,100% 30%,66% 22%', '0 34%,30% 26%,42% 52%,0 62%', '30% 26%,66% 22%,70% 50%,42% 52%', '66% 22%,100% 30%,100% 64%,70% 50%', '0 62%,42% 52%,40% 100%,0 100%', '42% 52%,70% 50%,74% 100%,40% 100%', '70% 50%,100% 64%,100% 100%,74% 100%'];
+    const still = () => (typeof calm === 'function' && calm()) || matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const box = () => { const b = $('#krkBand'); return b && b.firstChild && (stormOn() || gOn()) ? b : null; };
+    const re = (el, c) => { if (!el) return; el.classList.remove(c); void el.offsetWidth; el.classList.add(c); };
+    const add = (p, cls, html, x, y) => { const i = document.createElement('i'); i.className = cls; if (html) i.innerHTML = html; i.style.left = x + 'px'; i.style.top = y + 'px'; p.appendChild(i); return i; };
+    const zoomOf = b => b.getBoundingClientRect().width / b.offsetWidth || 1;
+    const at = (b, el, fx, fy) => { const B = b.getBoundingClientRect(), r = el.getBoundingClientRect(), z = zoomOf(b); return [(r.left + r.width * fx - B.left) / z, (r.top + r.height * fy - B.top) / z]; };
+
+    /* sizes: --s = characters (from the height of the scene), --u = one pixel of the painted background, --sd = how far the scene reaches past the page */
+    function fit() {
+      const b = $('#krkBand'); if (!b || !b.firstChild || !b.offsetWidth) return;
+      const z = zoomOf(b), w = b.offsetWidth, h = b.offsetHeight, full = Math.max(w, innerWidth / z);
+      b.style.setProperty('--sd', Math.ceil((full - w) / 2 + 1) + 'px');
+      b.style.setProperty('--u', (Math.max((full + 2) / 1770, h / 760)).toFixed(4) + 'px');
+      b.style.setProperty('--s', (h / 495).toFixed(4) + 'px');
     }
-    $$('.kb-t', band).forEach(t => {                            // the Kraken: one tentacle shakes twice, then sinks
-      if (+t.dataset.i >= G.hp - 1 && !t.classList.contains('cut')) {
-        t.classList.add('cut');
-        const sl = document.createElement('i'); sl.className = 'kb-slash'; sl.style.left = t.style.left; sl.style.bottom = 'calc(' + t.style.bottom + ' + ' + (parseFloat(t.style.height) * .45) + '%)';
-        $('.kb-kr', band).appendChild(sl); setTimeout(() => sl.remove(), 700);
+    addEventListener('resize', () => requestAnimationFrame(fit));
+
+    const hpBar = (name, n) => '<div class="bt-hp"><b>' + name + '</b><span>' + Array.from({ length: n }, () => '<i></i>').join('') + '</span></div>';
+    function html(K, n) {
+      const mark = !K && LEVELS[G.level] && LEVELS[G.level].mark ? ' ' + LEVELS[G.level].mark : '';
+      let s = '<div class="bt-bg">' + (K ? '<i class="bt-pic" style="background-image:url(' + PIC('bg-storm') + ')"></i><i class="bt-clear" style="background-image:url(' + PIC('bg-sea') + ')"></i><i class="bt-flash"></i><i class="bt-bolt b1">' + BOLT + '</i><i class="bt-bolt b2">' + BOLT + '</i><i class="bt-rain"></i>'
+        : '<i class="bt-pic" style="background-image:url(' + PIC('bg-arena') + ')"></i><i class="bt-bub"></i>') + '</div><div class="bt-in">';
+      if (K) {
+        const T = Math.max(0, Math.min(8, n - 1)); let t = '';
+        for (let i = 0; i < T; i++) { const [x, b, h, f, l] = TT[i]; t += '<span class="bt-t" data-i="' + i + '" style="left:' + x + '%;bottom:calc(var(--s)*' + b + ');height:calc(var(--s)*' + h + ');z-index:' + l + '"><img src="' + PIC('kraken-t' + (i + 1)) + '" alt="" style="--f:' + f + ';animation-delay:' + (-i * .41).toFixed(2) + 's"></span>'; }
+        s += '<div class="bt-kr">' + t + '<div class="bt-b"><div class="bt-art"><img src="' + PIC('boss-kraken') + '" alt=""><i class="bt-eye" style="left:41%;top:54%"></i><i class="bt-eye" style="left:52.5%;top:52.5%"></i></div></div></div>' +
+          '<i class="bt-w w1"></i><div class="bt-f"><img class="bt-boat" src="' + PIC('fi-boat') + '" alt=""><div class="bt-finn">' + finnBox() + '</div></div><span class="bt-atk"><img src="' + PIC('kraken-t2') + '" alt=""></span><i class="bt-w w2"></i>' +
+          '<div class="bt-ht" aria-label="5 hearts">' + [0, 1, 2, 3, 4].map(i => '<i data-i="' + i + '">' + HEART + '</i>').join('') + '</div>';
+      } else {
+        s += '<i class="bt-fire f1"><b></b><em></em></i><i class="bt-fire f2"><b></b><em></em></i>' +
+          '<div class="bt-b"><i class="bt-sh"></i><div class="bt-art"><img src="' + PIC('boss-guardian') + '" alt=""><i class="bt-eye" style="left:40.8%;top:18.6%"></i><i class="bt-eye" style="left:45.6%;top:18.2%"></i><img class="bt-shield" src="' + PIC('boss-guardian') + '" alt=""></div></div>' +
+          '<div class="bt-f"><i class="bt-sh"></i><div class="bt-finn">' + finnBox() + '</div></div>';
       }
-    });
-    const h = $('.kb-head', band); h.classList.remove('hit'); void h.offsetWidth; h.classList.add('hit');
-    if (G.hp === 1) band.classList.add('bare');
-    if (!G.hp) { band.classList.remove('bare'); setTimeout(() => { band.classList.add('down'); SFX.star(); confetti(); }, 350); }
-  })(hitBoss);
+      return s + hpBar(K ? 'THE KRAKEN' : 'TEMPLE GUARDIAN' + mark, n) + '</div>' +
+        '<div class="bt-intro"><b>' + (K ? 'THE KRAKEN' : 'TEMPLE GUARDIAN' + mark) + '</b></div><div class="bt-win"><b>' + (K ? 'KRAKEN DEFEATED!' : 'GUARDIAN DOWN!') + '</b></div>';
+    }
+    function open() {
+      const gs = $('#gameScreen'), K = stormOn() && !!PIC('boss-kraken'), GD = !K && gOn();
+      gs.classList.toggle('gband', GD);
+      let b = $('#krkBand');
+      if (!K && !GD) { if (b) b.innerHTML = ''; return; }
+      if (!b) { b = document.createElement('div'); b.id = 'krkBand'; gs.appendChild(b); }
+      b.className = 'bt ' + (K ? 'kr' : 'gd'); if (window.finnHide) finnHide();
+      b.style.setProperty('--w1', wave('#2A4E8E', '#8FB4E8', '#0A1726')); b.style.setProperty('--w2', wave('#1C3A72', '#7FA5DE', '#0A1726'));
+      b.innerHTML = html(K, G.qs.length); G.hearts = K ? 5 : undefined;
+      fit(); requestAnimationFrame(fit); setTimeout(fit, 250);
+      if (window.finnLoop) setTimeout(() => finnLoop($('.fc-spr', b), 'happy', 1800), 300);
+      $('#boss').hidden = true; $('#stage').classList.remove('bossStage');
+      requestAnimationFrame(() => { if (typeof fitStage === 'function') fitStage(); });
+      if (!still()) { b.classList.add('enter'); setTimeout(() => { if (!K && $('#krkBand') === b) re($('.bt-in', b), 'shake'); }, 520); setTimeout(() => b.classList.remove('enter'), 1900); }
+    }
+    const shout = (b, x, y, text, cls) => { const m = b.offsetHeight * (cls === 'say' ? .42 : .34), w = add($('.bt-in', b), 'bt-pop ' + (cls || ''), text, Math.max(m, Math.min(b.offsetWidth - m, x)), y); setTimeout(() => w.remove(), 900); };
+    function burst(b, x, y, size, rock) {
+      const inn = $('.bt-in', b), s = add(inn, 'bt-burst', BURST, x, y); s.style.setProperty('--z', size); setTimeout(() => s.remove(), 420);
+      for (let k = 0; k < 7; k++) {
+        const c = add(inn, 'bt-chip' + (rock ? '' : ' wet'), '', x, y), a = -2.9 + k * .45 + Math.random() * .3, d = (60 + Math.random() * 60) * size;
+        c.animate([{ transform: 'translate(-50%,-50%)', opacity: 1 }, { transform: 'translate(-50%,-50%) translate(' + (Math.cos(a) * d).toFixed(0) + 'px,' + (Math.sin(a) * d).toFixed(0) + 'px) rotate(140deg)', opacity: 1, offset: .55 }, { transform: 'translate(-50%,-50%) translate(' + (Math.cos(a) * d * 1.3).toFixed(0) + 'px,' + (Math.sin(a) * d + 90 * size).toFixed(0) + 'px) rotate(280deg)', opacity: 0 }],
+          { duration: 620, easing: 'cubic-bezier(.2,.6,.5,1)' }).onfinish = () => c.remove();
+      }
+    }
+    const target = b => { const live = b.classList.contains('kr') && G.hp > 1 ? $$('.bt-t:not(.cut)', b) : []; return live.length ? live.reduce((p, q) => (+q.dataset.i > +p.dataset.i ? q : p)) : $('.bt-b', b); };
+    /* Finn strikes. The more right answers in a row, the bigger the slash (looks only) */
+    function strike() {
+      const b = box(); if (!b) return false;
+      const n = G.mistake ? 1 : (G.combo || 0) + 1, p = n >= 5 ? 2 : n >= 3 ? 1 : 0, tg = target(b);
+      if (G.hp <= 1) G.fxMs = Math.max(G.fxMs || 0, 3300);                      // time to see the boss go down
+      tone([[880, 0.06, 'square', .06], [1320, 0.08, 'square', .06]]);
+      const [x1, y1] = at(b, tg, .5, tg.classList.contains('bt-b') ? .46 : .4);
+      if (still()) { hit(b, x1, y1, p); return true; }
+      re($('.bt-finn', b), 'go'); setTimeout(() => { const f = $('.fc-spr', b); if (f && window.finnPlay) finnPlay(f, p ? 'combo' : 'happy', true); }, 40);
+      setTimeout(() => {
+        if ($('#krkBand') !== b || !b.firstChild) return;
+        const [x0, y0] = at(b, $('.bt-finn', b), .62, .36), k = [1, 1.25, 1.55][p], w = add($('.bt-in', b), 'bt-cut', SLASH(p), x0, y0), T = (dx, dy, q, r) => 'translate(-50%,-50%) translate(' + dx + 'px,' + dy + 'px) scale(' + q * k + ') rotate(' + r + 'deg)', dx = x1 - x0, dy = y1 - y0;
+        w.animate([{ transform: T(0, 0, .3, -50), opacity: 0 }, { transform: T(dx * .12, dy * .12 - 10, .9, -14), opacity: 1, offset: .22 }, { transform: T(dx, dy, 1.05, 4), opacity: 1 }], { duration: 300, easing: 'cubic-bezier(.45,0,.75,1)' }).onfinish = () => w.remove();
+        for (let q = 1; q <= p + 1; q++) { const t = add($('.bt-in', b), 'bt-cut', SLASH(p), x0, y0); t.animate([{ transform: T(0, 0, .4, -30), opacity: 0 }, { transform: T(dx * .92, dy * .92, .9, 0), opacity: .4 }], { duration: 300, delay: q * 38, easing: 'cubic-bezier(.45,0,.75,1)', fill: 'backwards' }).onfinish = () => t.remove(); }
+      }, 130);
+      setTimeout(() => { if ($('#krkBand') === b && b.firstChild) hit(b, x1, y1, p); }, 430);
+      return true;
+    }
+    function hit(b, x, y, p) {
+      const K = b.classList.contains('kr'), art = $('.bt-b', b), n = $$('.bt-hp i', b).length;
+      G.hp = Math.max(0, G.hp - 1);
+      const seg = $$('.bt-hp i', b)[G.hp]; if (seg) seg.classList.add('gone');
+      tone([[110, 0.16, 'sawtooth', .12], [70, 0.22, 'sawtooth', .1]]);
+      if (!still()) { burst(b, x, y, [1, 1.2, 1.5][p], !K); re(art, 'hit'); const inn = $('.bt-in', b); inn.classList.toggle('big', p > 0); re(inn, 'shake'); }
+      shout(b, x, y - 34, ['HIT!', 'BIG HIT!', 'SUPER HIT!'][p], 'p' + p);
+      if (K) $$('.bt-t', b).forEach(t => { if (+t.dataset.i >= G.hp - 1 && !t.classList.contains('cut')) t.classList.add('cut'); });
+      b.classList.toggle('mad', G.hp > 0 && G.hp <= n / 2);
+      if (G.hp === 1) { const [bx, by] = at(b, art, .5, .02); setTimeout(() => shout(b, bx, by, K ? 'Now the body!' : 'One more hit!', 'say'), 650); }
+      if (!G.hp) setTimeout(() => fall(b, K), 380);
+    }
+    function fall(b, K) {
+      b.classList.remove('mad'); b.classList.add('down'); SFX.star(); confetti();
+      const f = $('.fc-spr', b); if (f && window.finnLoop) finnLoop(f, 'cheer', 700);
+      if (K || still()) return;
+      const art = $('.bt-b .bt-art', b), u = PIC('boss-guardian');
+      PCS.forEach((c, k) => {
+        const d = document.createElement('i'); d.className = 'bt-pc'; d.style.backgroundImage = 'url(' + u + ')'; d.style.clipPath = 'polygon(' + c + ')'; art.appendChild(d);
+        const sx = (k % 3 - 1) * 46 + (Math.random() - .5) * 20, r = (k % 3 - 1) * 26 + (Math.random() - .5) * 20, row = Math.floor(k / 3);
+        d.animate([{ transform: 'none', opacity: 1 }, { transform: 'translate(' + sx * .25 + '%,-3%) rotate(' + r * .2 + 'deg)', opacity: 1, offset: .22 }, { transform: 'translate(' + sx * .7 + '%,' + (58 - row * 22) + '%) rotate(' + r + 'deg)', opacity: 1, offset: .8 }, { transform: 'translate(' + sx * .75 + '%,' + (60 - row * 22) + '%) rotate(' + r + 'deg)', opacity: 0 }],
+          { duration: 1500, delay: (2 - row) * 70, easing: 'cubic-bezier(.5,0,.8,.6)', fill: 'both' });
+      });
+    }
+    /* a wrong answer: the Guardian lifts its shield; the Kraken hits the boat (the first wrong of a question breaks one heart) */
+    function miss() {
+      const b = box(); if (!b) return;
+      const K = b.classList.contains('kr'), art = $('.bt-b', b);
+      if (!K) {
+        re(art, 'block'); const [x, y] = at(b, art, .72, .46);
+        if (!still()) { re($('.bt-finn', b), 'go'); setTimeout(() => { const r = add($('.bt-in', b), 'bt-ring', '', x, y); setTimeout(() => r.remove(), 480); }, 220); }
+        setTimeout(() => shout(b, x - 70 * b.offsetHeight / 330, y - 30, 'BLOCKED!', 'blk'), 220); return;
+      }
+      if (!still()) { re($('.bt-atk', b), 'slam'); setTimeout(() => { re($('.bt-in', b), 'shake'); re($('.bt-f', b), 'ouch'); }, 430); }
+      if (G.wrongN === 1 && G.hearts > 0) { G.hearts--; const h = $('.bt-ht i[data-i="' + G.hearts + '"]', b); if (h) setTimeout(() => h.classList.add('lost'), still() ? 0 : 430); }
+    }
+    return { open, strike, miss, box };
+  })();
+  renderBoss = (orig => function () { orig.apply(this, arguments); BT.open(); })(renderBoss);
+  zapBoss = (orig => function () { if (!BT.strike()) return orig.apply(this, arguments); })(zapBoss);
+  afterWrong = (orig => function () { const r = orig.apply(this, arguments); BT.miss(); return r; })(afterWrong);
+  comboFx = (orig => function () { if (!BT.box()) return orig.apply(this, arguments); })(comboFx);   // in a fight the big slash is the combo picture
   /* Kraken: a question answered wrong does not hurt it; the question comes back (new numbers) until it is right the first time */
   queueReview = (orig => function () {
     if (!stormOn() || !G.q || !G.q.review || G.q.queued) return orig.apply(this, arguments);
     G.q.review = false; try { orig.apply(this, arguments); } finally { G.q.review = true; }
   })(queueReview);
-
-  /* ===== Kraken battle band (Dec 2026): a wide sea across the top — Finn on the left, the Kraken on the right.
-     The tentacles are its HP: each right answer cuts one; when all are gone the last question hits the body. ===== */
-  const HEART = '<svg viewBox="0 0 12 11" shape-rendering="crispEdges"><path fill="#0A1726" d="M1 0h4v1h2V0h4v1h1v5h-1v1h-1v1H9v1H8v1H7v1H5v-1H4V9H3V8H2V7H1V6H0V1h1z"/><path class="hf" fill="#E9504F" d="M1 1h4v1h2V1h4v5h-1v1H9v1H8v1H7v1H5V9H4V8H3V7H2V6H1z"/><path class="hs" fill="#FFB3AE" d="M2 2h2v1H3v1H2z"/></svg>';
-  const SLASH = '<svg viewBox="0 0 60 100"><path d="M8 4C44 22 52 76 10 96C30 70 30 30 8 4Z" fill="#FFF4DC" stroke="#0A1726" stroke-width="5" stroke-linejoin="round"/><path d="M14 16C34 34 38 66 16 86" fill="none" stroke="#8FE3FF" stroke-width="5" stroke-linecap="round"/></svg>';
-  /* Finn's 5 hearts: the first wrong answer of a question breaks one. The game goes on even with 0; hearts left = stars at the end. */
-  function loseHeart() {
-    const band = $('#krkBand'); if (!band || !(G.hearts > 0)) return;
-    G.hearts--;
-    const h = $('.kb-hrt[data-i="' + G.hearts + '"]', band); if (h) h.classList.add('lost');
-    const f = $('.kb-finn', band); if (f) { f.classList.remove('ouch', 'lunge'); void f.offsetWidth; f.classList.add('ouch'); }
-  }
-  afterWrong = (orig => function () {
-    const r = orig.apply(this, arguments);
-    if (stormOn() && G.wrongN === 1) loseHeart();
-    return r;
-  })(afterWrong);
-  /* the forward slash: a crescent flies from Finn's trident to the tentacle (or the body) */
-  const GSLASH = '<svg viewBox="0 0 70 110"><defs><linearGradient id="gsl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE08A"/><stop offset=".55" stop-color="#F5B82E"/><stop offset="1" stop-color="#2E86AB"/></linearGradient></defs>' +
-    '<path d="M10 4C52 22 62 84 12 106C34 76 34 34 10 4Z" fill="url(#gsl)" stroke="#0A1726" stroke-width="5" stroke-linejoin="round"/><path d="M20 20C40 40 44 70 22 92" fill="none" stroke="#BFEFFF" stroke-width="5" stroke-linecap="round"/></svg>';
-  function guardImpact(band, x, y) {
-    const r = document.createElement('i'); r.className = 'kb-imp'; r.style.left = x + 'px'; r.style.top = y + 'px'; band.appendChild(r);
-    r.animate([{ transform: 'translate(-50%,-50%) scale(.3)', opacity: 1 }, { transform: 'translate(-50%,-50%) scale(1.6)', opacity: 0 }], { duration: 380, easing: 'ease-out' }).onfinish = () => r.remove();
-    for (let k = 0; k < 5; k++) {                      // a few small stone chips
-      const c = document.createElement('i'); c.className = 'kb-chip'; c.style.left = x + 'px'; c.style.top = y + 'px'; band.appendChild(c);
-      const a = -2.4 + k * .55 + Math.random() * .3, d = 26 + Math.random() * 22;
-      c.animate([{ transform: 'translate(-50%,-50%) rotate(0)', opacity: 1 }, { transform: 'translate(-50%,-50%) translate(' + (Math.cos(a) * d).toFixed(0) + 'px,' + (Math.sin(a) * d + 18).toFixed(0) + 'px) rotate(' + (90 + k * 40) + 'deg)', opacity: 0 }],
-        { duration: 520, easing: 'cubic-bezier(.2,.6,.4,1)' }).onfinish = () => c.remove();
-    }
-  }
-  function slashWave(band) {
-    if (typeof calm === 'function' && calm()) return;
-    if (band.classList.contains('guard')) {           // Temple Guardian: the slash leaves the trident tip and flies right
-      const B = band.getBoundingClientRect(), f = $('.kb-finn', band).getBoundingClientRect(), T = $('.kb-gd', band).getBoundingClientRect(), z = B.width / band.offsetWidth || 1;
-      const x0 = (f.left + f.width * .32 - B.left) / z, y0 = (f.top + f.height * .2 - B.top) / z, x1 = (T.left + T.width * .45 - B.left) / z, y1 = (T.top + T.height * .42 - B.top) / z, dx = x1 - x0, dy = y1 - y0;
-      const w = document.createElement('i'); w.className = 'kb-wave gw'; w.innerHTML = GSLASH; w.style.left = x0 + 'px'; w.style.top = y0 + 'px'; band.appendChild(w);
-      w.animate([{ transform: 'translate(-50%,-50%) scale(.5) rotate(-20deg)', opacity: 0 }, { transform: 'translate(-50%,-50%) translate(' + dx * .12 + 'px,' + dy * .12 + 'px) scale(1)', opacity: 1, offset: .18 },
-        { transform: 'translate(-50%,-50%) translate(' + dx + 'px,' + dy + 'px) scale(1.1)', opacity: 1, offset: .92 }, { transform: 'translate(-50%,-50%) translate(' + dx + 'px,' + dy + 'px) scale(1.25)', opacity: 0 }],
-        { duration: 290, easing: 'cubic-bezier(.45,0,.7,1)' }).onfinish = () => { w.remove(); guardImpact(band, x1, y1); };
-      return;
-    }
-    const B = band.getBoundingClientRect(), fin = $('.kb-finn', band).getBoundingClientRect();
-    const live = $$('.kb-t:not(.cut)', band), tg = $('.kb-gd', band) || (G.hp > 1 && live.length ? live.reduce((a, b) => (+b.dataset.i > +a.dataset.i ? b : a)) : $('.kb-head', band));
-    const T = tg.getBoundingClientRect(), z = B.width / band.offsetWidth || 1;
-    const x0 = (fin.right - B.left) / z - 10, y0 = (fin.top + fin.height * .45 - B.top) / z, x1 = (T.left + T.width / 2 - B.left) / z, y1 = (T.top + T.height * .45 - B.top) / z;
-    const w = document.createElement('i'); w.className = 'kb-wave'; w.innerHTML = SLASH; w.style.left = x0 + 'px'; w.style.top = y0 + 'px';
-    band.appendChild(w);
-    const dx = x1 - x0, dy = y1 - y0;
-    const a = w.animate([{ transform: 'translate(-50%,-50%) scale(.55)', opacity: 0 }, { transform: 'translate(-50%,-50%) translate(' + dx * .15 + 'px,' + dy * .15 + 'px) scale(1)', opacity: 1, offset: .2 },
-      { transform: 'translate(-50%,-50%) translate(' + dx + 'px,' + dy + 'px) scale(1.15)', opacity: 1, offset: .9 }, { transform: 'translate(-50%,-50%) translate(' + dx + 'px,' + dy + 'px) scale(1.5)', opacity: 0 }],
-      { duration: 300, easing: 'cubic-bezier(.4,0,.6,1)' });
-    for (let k = 1; k <= 3; k++) {                        // a short trail behind it
-      const t = w.cloneNode(true); t.className = 'kb-wave tr'; band.appendChild(t);
-      t.animate([{ transform: 'translate(-50%,-50%) scale(.5)', opacity: 0 }, { transform: 'translate(-50%,-50%) translate(' + dx * .9 + 'px,' + dy * .9 + 'px) scale(1)', opacity: .5 - k * .12 }],
-        { duration: 300, delay: k * 35, easing: 'cubic-bezier(.4,0,.6,1)' }).onfinish = () => t.remove();
-    }
-    a.onfinish = () => w.remove();
-  }
-  const KB = [[33, 10, 62, 1], [71, 10, 62, -1], [20, 2, 60, -1], [84, 4, 62, 1], [10, 14, 52, 1], [93, 12, 52, -1], [3, 0, 58, -1], [98, 0, 56, 1]];
-  function krakenBand(n) {
-    const T = Math.max(0, Math.min(8, n - 1));
-    let t = '';
-    for (let i = 0; i < T; i++) { const [x, b, h, f] = KB[i]; t += '<img class="kb-t" data-i="' + i + '" src="' + PIC('kraken-t' + (i + 1)) + '" alt="" style="left:' + x + '%;bottom:' + b + '%;height:' + h + '%;--f:' + f + ';animation-delay:' + (-i * .41).toFixed(2) + 's">'; }
-    return '<div class="kb-sky"></div><div class="kb-sea"></div>' +
-      '<div class="kb-hearts" aria-label="5 hearts">' + [0, 1, 2, 3, 4].map(i => '<i class="kb-hrt" data-i="' + i + '">' + HEART + '</i>').join('') + '</div>' +
-      '<div class="kb-finn">' + finnBox() + '</div>' +
-      '<div class="kb-kr">' + t + '<img class="kb-head" src="' + PIC('boss-kraken') + '" alt=""><span class="kb-say">Now the body!</span></div>' +
-      '<div class="kb-front"></div><div class="kb-win"><b>KRAKEN DEFEATED!</b></div>';
-  }
-  renderBoss = (orig => function () {
-    orig.apply(this, arguments);
-    if (!stormOn() || !PIC('boss-kraken')) return;
-    const gs = $('#gameScreen'); let band = $('#krkBand');
-    if (!band) { band = document.createElement('div'); band.id = 'krkBand'; band.className = 'krk-band'; gs.appendChild(band); }
-    band.className = 'krk-band'; band.innerHTML = krakenBand(G.qs.length); G.hearts = 5;
-    $('#boss').hidden = true; $('#stage').classList.remove('bossStage');
-    requestAnimationFrame(() => { if (typeof fitStage === 'function') fitStage(); });
-  })(renderBoss);
-  zapBoss = (orig => function () {
-    const band = $('#krkBand');
-    if (!stormOn() || !band) return orig.apply(this, arguments);
-    const f = $('.kb-finn', band); if (f) { f.classList.remove('lunge', 'ouch'); void f.offsetWidth; f.classList.add('lunge'); }
-    tone([[880, 0.06, 'square', .06], [1320, 0.08, 'square', .06]]);
-    setTimeout(() => { if ($('#krkBand') === band) slashWave(band); }, 110);
-    setTimeout(hitBoss, 400);
-  })(zapBoss);
-  hitBoss = (orig => function () {
-    const band = $('#krkBand');
-    if (!stormOn() || !band) return orig.apply(this, arguments);
-    G.hp = Math.max(0, G.hp - 1);
-    const seg = $$('#boss .hpseg i')[G.hp]; if (seg) seg.classList.add('gone');
-    $$('.kb-t', band).forEach(t => {
-      if (+t.dataset.i >= G.hp - 1 && !t.classList.contains('cut')) {
-        t.classList.add('cut');
-        const sl = document.createElement('i'); sl.className = 'kb-slash'; sl.style.left = t.style.left; sl.style.bottom = 'calc(' + t.style.bottom + ' + ' + (parseFloat(t.style.height) * .45) + '%)';
-        $('.kb-kr', band).appendChild(sl); setTimeout(() => sl.remove(), 700);
-      }
-    });
-    const h = $('.kb-head', band); h.classList.remove('hit'); void h.offsetWidth; h.classList.add('hit');
-    tone([[110, 0.16, 'sawtooth', .12], [70, 0.22, 'sawtooth', .1]]);
-    if (G.hp === 1) band.classList.add('bare');
-    if (!G.hp) { band.classList.remove('bare'); setTimeout(() => { band.classList.add('down'); SFX.star(); confetti(); }, 350); }
-  })(hitBoss);
 
   /* ===== Finn in the corner (Dec 2026) replaces the feedback Finn on the question screen and the big Finn on round-end cards ===== */
   const finnBox = () => (window.MX_PICS || {})['finn-wave'] ? '<div class="fc-spr kb-fs" style="background-image:url(' + window.MX_PICS['finn-wave'] + ');background-size:500% 100%"></div>' : gator('happy');
