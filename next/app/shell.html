@@ -1971,11 +1971,11 @@ html.mx-phone .h-row{gap:8px}html.mx-phone .h-books button{min-width:52px;height
 .trecab{flex:1;min-height:0}.tre-h{display:flex;align-items:center;gap:14px;margin:0 6px 10px;color:#FFF1D2;font:800 18px "Nunito",sans-serif}
 .tre-h b{padding:4px 16px;border:3px solid var(--ink);border-radius:11px;background:var(--gold);color:var(--ink);font:900 22px "Nunito",sans-serif;white-space:nowrap}
 #mxMe .mev-tre{align-content:stretch !important}#mxMe .mev-tre>section{overflow:hidden !important;padding-bottom:8px}
-.mxu .slot.tre{cursor:pointer;font:inherit}.mxu .slot.tre .sw{position:relative;width:100%;height:100%;place-items:center}.mxu .slot.tre .sw svg{height:min(100%,128px);width:auto;max-width:100%;min-height:0}
+.mxu .slot.tre{cursor:pointer;font:inherit}.mxu .slot.tre .sw{position:relative;width:100%;height:100%;place-items:center}.mxu .slot.tre .sw img{height:min(100%,136px);width:auto;max-width:100%;min-height:0;object-fit:contain}
 .mxu .slot.tre:not(.no){background:radial-gradient(circle at 50% 42%,#8A5A1C,#3A2215 74%)}
-.mxu .slot.tre.no .sw svg{filter:brightness(0);opacity:.42}.mxu .slot.tre .sw em{position:absolute;font:900 38px "Nunito",sans-serif;color:#C9A57C;font-style:normal}
+.mxu .slot.tre.no .sw img{filter:brightness(0);opacity:.45}.mxu .slot.tre .sw em{position:absolute;font:900 38px "Nunito",sans-serif;color:#C9A57C;font-style:normal}
 .mxu .slot.tre .ist{background:var(--bc);color:#fff;font-weight:900}
-.tre-pop{width:180px;height:180px;margin:0 auto 6px}.tre-pop svg{display:block;width:100%;height:100%}.tre-pop.no svg{filter:brightness(0);opacity:.35}
+.tre-pop{width:180px;height:180px;margin:0 auto 6px}.tre-pop img{display:block;width:100%;height:100%;object-fit:contain}.tre-pop.no img{filter:brightness(0);opacity:.35}
 /* ---- Word Scrolls game: real scrolls ---- */
 .wr-pips{gap:8px;align-items:center;justify-content:center}
 .wr-pips i{flex:0 1 46px;height:48px;border:0;border-radius:0;background:url(../app/pics/wsc-new.webp) center/contain no-repeat;opacity:.55}
@@ -2009,6 +2009,7 @@ html.mx-phone .wr-qpic{width:130px}html.mx-phone .wr-zh.big{font-size:23px}html.
 html.mx-phone .mxu .wr-endc.scr{width:auto;max-width:none;margin:24px 22px;padding:30px 14px 28px}
 html.mx-port:not(.mx-phone) .modal .sheet.rcsheet:has(.rc-relic){height:990px !important}
 html.mx-land .modal .sheet.rcsheet:has(.rc-relic) .rc-r{gap:9px}html.mx-land .rc-relic{padding:4px 14px}html.mx-land .rc-relic span{width:54px;height:54px}html.mx-land .rc-relic b{font-size:21px}
+html.mx-phone .mxu .slot.tre .sw img{height:min(100%,74px)}
 </style>
 
 <header class="mx-top mxu" id="mxTop">
@@ -2979,36 +2980,14 @@ window.MXS = (() => {
     $$('.mx-chip', box).forEach(b => b.addEventListener('click', () => pick(b.dataset.l)));
     return levels;
   }
-  /* ===================== Treasures (Dec 2026): every Temple Guardian leaves one. Yours = its Boss island has a star, so nothing new is saved ===================== */
+  /* ===================== Trophies (Dec 2026): every Temple Guardian leaves a gold cup. Yours = its Boss island has a star, so nothing new is saved ===================== */
   const RELIC = (() => {
-    const K = '#0A1726', g = (b, s) => '<svg viewBox="0 0 120 120" aria-hidden="true"><g stroke="' + K + '" stroke-width="' + (s || 5) + '" stroke-linejoin="round" stroke-linecap="round">' + b + '</g></svg>';
-    const G = '#F4B63F', GL = '#FFE08A', GD = '#C98A24', S = '#B9C7CB', SL = '#E2EAEA', SD = '#8299A3', R = '#E4604F', B = '#3E8EDE', BL = '#9CCBF5', M = '#48B99A', C = '#F6EBD0', P = '#8870C8';
-    const hi = (d, c, w) => '<path d="' + d + '" fill="none" stroke="' + c + '" stroke-width="' + (w || 5) + '"/>';
-    const ART = {
-      scales: g('<path d="M54 28h12v66H54z" fill="' + G + '"/><path d="M36 94h48l6 14H30z" fill="' + GD + '"/><path d="M14 34q46-16 92 0l-2 9q-44-14-88 0z" fill="' + G + '"/><circle cx="60" cy="22" r="10" fill="' + R + '"/><path d="M20 42L8 74M20 42l14 32M100 42L86 74M100 42l12 32" fill="none" stroke-width="3.5"/><path d="M4 74h34q-3 17-17 17T4 74z" fill="' + GL + '"/><path d="M82 74h34q-3 17-17 17T82 74z" fill="' + GL + '"/>' + hi('M58.5 48v34', GL, 3.5)),
-      pearl: g('<path d="M60 56C40 30 14 34 10 56c-2 14 8 24 22 28h56c14-4 24-14 22-28-4-22-30-26-50 0z" fill="' + P + '"/><path d="M60 56L34 40M60 56L20 58M60 56l26-16M60 56l40 2" stroke-width="3.5" fill="none"/><path d="M12 82q48 16 96 0-6 26-48 26T12 82z" fill="' + BL + '"/><circle cx="60" cy="70" r="19" fill="#FFF8EE"/><path d="M50 66q3-8 11-9" fill="none" stroke="#fff" stroke-width="6"/><path d="M70 80q6-4 6-11" fill="none" stroke="#D9C8E8" stroke-width="5"/>'),
-      compass: g('<circle cx="60" cy="16" r="9" fill="none" stroke="' + K + '" stroke-width="15"/><circle cx="60" cy="16" r="9" fill="none" stroke="' + G + '" stroke-width="6"/><circle cx="60" cy="68" r="42" fill="' + G + '"/><circle cx="60" cy="68" r="31" fill="' + C + '"/><path d="M60 44v5M60 87v5M36 68h5M79 68h5" stroke-width="4"/><path d="M76 50L66 74 54 62z" fill="' + R + '" stroke-width="4"/><path d="M44 86l10-24 12 12z" fill="' + B + '" stroke-width="4"/><circle cx="60" cy="68" r="3.5" fill="' + K + '" stroke="none"/>' + hi('M25 58a36.5 36.5 0 0 1 16-21', GL, 5)),
-      keys: g('<g transform="rotate(38 60 60)"><path d="M55 48h11v50h14v-10H70v-8h12V70" fill="none" stroke="' + K + '" stroke-width="0"/><path d="M54 46h12v20h14v11H66v8h11v11H66v12H54z" fill="' + G + '"/><circle cx="60" cy="30" r="19" fill="' + G + '"/><circle cx="60" cy="30" r="8" fill="' + K + '" stroke="none"/></g><g transform="rotate(-38 60 60)"><path d="M54 46h12v62H54V96H43V85h11v-8H40V66h14z" fill="' + S + '"/><circle cx="60" cy="30" r="19" fill="' + S + '"/><circle cx="60" cy="30" r="8" fill="' + K + '" stroke="none"/>' + hi('M46 26q3-9 12-9', SL, 5) + '</g>'),
-      crown: g('<path d="M12 40l22 22 26-38 26 38 22-22-10 58H22z" fill="' + G + '"/><path d="M20 90h80v16H20z" fill="' + GD + '"/><circle cx="12" cy="36" r="8" fill="' + BL + '"/><circle cx="60" cy="20" r="9" fill="' + R + '"/><circle cx="108" cy="36" r="8" fill="' + BL + '"/><path d="M60 66l10 11-10 11-10-11z" fill="' + M + '" stroke-width="4"/>' + hi('M24 60l3 22M27 98h30', GL, 5)),
-      gear: (() => { let d = ''; for (let i = 0; i < 9; i++) d += '<rect x="50" y="6" width="20" height="24" rx="3" fill="' + G + '" transform="rotate(' + i * 40 + ' 60 60)"/>'; return g(d + '<circle cx="60" cy="60" r="38" fill="' + G + '"/><circle cx="60" cy="60" r="23" fill="' + GD + '"/><circle cx="60" cy="60" r="12" fill="' + BL + '"/>' + hi('M30 52a31 31 0 0 1 21-21', GL, 6)); })(),
-      bow: g('<path d="M26 12C92 22 92 98 26 108" fill="none" stroke="' + K + '" stroke-width="18"/><path d="M26 12C92 22 92 98 26 108" fill="none" stroke="' + G + '" stroke-width="8.5"/><path d="M24 12L24 108" stroke="' + C + '" stroke-width="3" fill="none"/><path d="M8 60h84" stroke="' + K + '" stroke-width="11"/><path d="M8 60h84" stroke="#A9743C" stroke-width="4.5"/><path d="M88 46l26 14-26 14 6-14z" fill="' + S + '"/><path d="M4 48l14 12L4 72h14l10-12-10-12z" fill="' + R + '" stroke-width="4"/>'),
-      tablet: g('<path d="M22 14l58-4 20 14-2 80-74 6-6-60z" fill="' + S + '"/><path d="M80 10l20 14-22 2z" fill="' + SD + '"/><path d="M36 40h44M36 56h36M36 72h44M36 88h26" stroke="#3C5666" stroke-width="6"/><circle cx="80" cy="88" r="11" fill="' + G + '"/>' + hi('M28 24l2 40', SL, 5)),
-      shield: g('<circle cx="60" cy="60" r="51" fill="' + G + '"/><circle cx="60" cy="60" r="40" fill="' + B + '"/><path d="M60 24v48M42 34v14q0 16 18 16t18-16V34M50 72h20M60 72v24" fill="none" stroke="' + K + '" stroke-width="13"/><path d="M60 26v68M42 36v12q0 16 18 16t18-16V36" fill="none" stroke="' + GL + '" stroke-width="5.5"/>' + hi('M16 48a45.5 45.5 0 0 1 20-26', GL, 5)),
-      dice: g('<path d="M38 20l34 10-9 35-35-9z" fill="' + C + '"/><circle cx="50" cy="42" r="5" fill="' + R + '" stroke="none"/><g><path d="M52 58l32-12 26 18-32 14z" fill="#FFF8EA"/><path d="M52 58l26 20v34L54 92z" fill="' + C + '"/><path d="M110 64L78 78v34l30-16z" fill="#D9C9A0"/><ellipse cx="81" cy="62" rx="7" ry="4.5" fill="' + R + '" stroke="none"/><circle cx="60" cy="74" r="4" fill="' + K + '" stroke="none"/><circle cx="71" cy="98" r="4" fill="' + K + '" stroke="none"/><circle cx="86" cy="98" r="4" fill="' + K + '" stroke="none"/><circle cx="94" cy="87" r="4" fill="' + K + '" stroke="none"/><circle cx="102" cy="76" r="4" fill="' + K + '" stroke="none"/></g>'),
-      mirror: g('<path d="M53 76h14v34H53z" fill="' + GD + '"/><circle cx="60" cy="110" r="7" fill="' + G + '"/><ellipse cx="60" cy="46" rx="36" ry="40" fill="' + G + '"/><ellipse cx="60" cy="46" rx="25" ry="29" fill="' + BL + '"/><path d="M46 52L64 26M56 62l20-30" stroke="#fff" stroke-width="6"/><circle cx="60" cy="8" r="6" fill="' + R + '" stroke-width="4"/>' + hi('M29 36q5-18 20-24', GL, 5)),
-      ring: g('<circle cx="60" cy="76" r="27" fill="none" stroke="' + K + '" stroke-width="20"/><circle cx="60" cy="76" r="27" fill="none" stroke="' + G + '" stroke-width="10"/><path d="M38 22h44l14 16-36 26L24 38z" fill="' + R + '"/><path d="M24 38h72M46 38l14 26 14-26-14-16z" fill="none" stroke-width="3.5"/>'),
-      helmet: g('<path d="M60 4c30 0 44 16 44 34l-12 4C90 28 78 20 60 20z" fill="' + R + '"/><path d="M22 60c0-26 16-42 38-42s38 16 38 42v18l-14 32H70V74H50v36H36L22 78z" fill="' + S + '"/><path d="M34 60h18v8l-4 4H34zM68 60h18v12H72l-4-4z" fill="' + K + '" stroke="none"/><path d="M57 42h6v34h-6z" fill="' + SD + '" stroke-width="3.5"/>' + hi('M31 50q3-14 14-20', SL, 6)),
-      glass: g('<path d="M30 18h60v8q0 20-22 34 22 14 22 34v8H30v-8q0-20 22-34-22-14-22-34z" fill="' + BL + '"/><path d="M40 38h40q-6 10-20 20-14-10-20-20zM60 66l4 16q18 6 18 18H38q0-12 18-18z" fill="' + GL + '" stroke="none"/><rect x="22" y="8" width="76" height="14" rx="5" fill="' + GD + '"/><rect x="22" y="98" width="76" height="14" rx="5" fill="' + GD + '"/>'),
-      lamp: g('<path d="M22 58q38-20 70 0l22-12q2 24-24 30-12 14-32 14T26 76q-20-2-20-16t16-10" fill="' + G + '"/><path d="M40 48q18-18 36 0z" fill="' + GD + '"/><circle cx="58" cy="32" r="6" fill="' + R + '"/><path d="M42 90h32l8 16H34z" fill="' + GD + '"/><path d="M108 40q-8-12 2-26 12 14 2 26z" fill="#FF9A3C" stroke-width="4"/>' + hi('M32 64q14-8 30-7', GL, 5))
-    };
-    const OF = { 'S3-CH4': [['scales', 'Golden Scales']], 'S3-CH6': [['pearl', 'Middle Pearl']], 'S4-CH2': [['compass', 'Star Compass']], 'S4-CH3': [['keys', 'Twin Keys'], ['crown', 'Sea Crown']], 'S4-CH4': [['gear', 'Magic Gear']],
-      'S4-CH5': [['bow', 'Golden Bow']], 'S4-CH6': [['tablet', 'Stone Tablet']], 'S5-CH2': [['shield', 'Sea Shield']], 'S5-CH6': [['dice', 'Lucky Dice']], 'JF-14': [['mirror', 'Magic Mirror']] };
-    const MORE = [['ring', 'Ruby Ring'], ['helmet', 'Old Helmet'], ['glass', 'Sand Glass'], ['lamp', 'Gold Lamp']];     // a new sea without its own treasure takes one of these
-    const BOSS = nm => /^Boss\b/.test(String(nm || ''));
-    const of = (sea, n) => { const o = (OF[sea] || [])[n]; if (o) return { key: o[0], name: o[1], pic: ART[o[0]] }; let h = n; for (const c of String(sea)) h = (h * 31 + c.charCodeAt(0)) % 997; const m = MORE[h % MORE.length]; return { key: m[0], name: m[1], pic: ART[m[0]] }; };
-    /* every treasure of the seas you can open, in order */
+    const BOSS = nm => /^Boss\b/.test(String(nm || '')), pic = () => '<img src="' + ((window.MX_PICS || {})['cup-gold'] || '') + '" alt="">';
+    const ch = x => String((x && x.title) || '').split('·')[0].trim().replace(/^JF\s*(\d+)/i, 'JF $1').replace(/Ch\s*(\d)/, 'Ch $1');
+    const of = (sea, n) => ({ name: ch(seas().find(x => x.id === sea)) + (n ? ' ' + 'I'.repeat(n + 1) : ''), pic: pic() });     // a second Guardian in one sea: 4A Ch 3 II
+    /* every trophy of the seas you can open, in order */
     const all = () => { const out = []; seas().forEach(x => { let n = 0; x.islands.forEach((nm, i) => { if (!BOSS(nm)) return; out.push(Object.assign(of(x.id, n++), { sea: x, i, got: (x.stars[i] || 0) > 0 })); }); }); return out; };
-    return { of, all, ART };
+    return { of, all };
   })();
   /* ===================== The Kraken on Home (Dec 2026): asks the server only for a sea with enough islands cleared, and keeps the answer for 2 hours ===================== */
   const krkKey = id => 'mx-krk:' + String(BOOT.email || '').toLowerCase() + ':' + id;
@@ -3313,7 +3292,6 @@ window.MXS = (() => {
    
   let meIdx = -1;
   let meView = 'isl';
-  const trCh = x => { const t = String(x.title || '').split('·')[0].trim(); return t.replace(/^JF\s*(\d+)/i, 'JF $1').replace(/Ch\s*(\d)/, 'Ch $1'); };
   function renderMe() {
     if (window.finnOnce) finnOnce('me', 'happy', ['Look how far you sailed!', 'Great work so far!']);
     const pr = ME.profile || {}, t = totals(), L = seas(), LL = myLevel();
@@ -3349,13 +3327,13 @@ window.MXS = (() => {
     if (meView === 'tre') {
       const cols = document.documentElement.classList.contains('mx-phone') ? 3 : 4, rowsN = Math.max(cols === 3 ? 3 : 2, Math.ceil(TR.length / cols)); let sh = '';
       for (let q = 0; q < rowsN; q++) { sh += '<div class="shelf">'; for (let c = 0; c < cols; c++) { const k = q * cols + c, o = TR[k];
-        sh += o ? '<button class="slot tre' + (o.got ? '' : ' no') + '" data-k="' + k + '" aria-label="' + (o.got ? esc(o.name) : 'Not found yet') + '"><span class="sw">' + o.pic + (o.got ? '' : '<em>?</em>') + '</span><span class="ist" style="--bc:' + ((bookColor(o.sea.title) || {}).p || '#3E8EDE') + '">' + esc(trCh(o.sea)) + '</span></button>' : '<span class="slot none"></span>'; } sh += '</div>'; }
-      sec = '<section class="cab trecab"><div class="tre-h"><b>' + trN + ' / ' + TR.length + '</b><span>' + (trN === TR.length && trN ? 'You found them all!' : 'Beat a Temple Guardian to get one.') + '</span></div><div class="shelves">' + sh + '</div></section>';
+        sh += o ? '<button class="slot tre' + (o.got ? '' : ' no') + '" data-k="' + k + '" aria-label="' + (o.got ? esc(o.name) : 'Not yet') + '"><span class="sw">' + o.pic + (o.got ? '' : '<em>?</em>') + '</span><span class="ist" style="--bc:' + ((bookColor(o.sea.title) || {}).p || '#3E8EDE') + '">' + esc(o.name) + '</span></button>' : '<span class="slot none"></span>'; } sh += '</div>'; }
+      sec = '<section class="cab trecab"><div class="tre-h"><b>' + trN + ' / ' + TR.length + '</b><span>' + (trN === TR.length && trN ? 'You have them all!' : 'Beat a Temple Guardian to get one.') + '</span></div><div class="shelves">' + sh + '</div></section>';
     }
-    $('#mxMe').innerHTML = '<div class="band"><h1>Progress</h1><div class="seg end me-seg" role="tablist"><button role="tab" data-v="isl"' + (meView === 'isl' ? ' class="on"' : '') + '>Islands</button><button role="tab" data-v="tre"' + (meView === 'tre' ? ' class="on"' : '') + '>Treasures</button></div></div><main class="page mev-' + meView + '" style="grid-template-columns:340px minmax(0,1fr);align-content:center">' + aside +
+    $('#mxMe').innerHTML = '<div class="band"><h1>Progress</h1><div class="seg end me-seg" role="tablist"><button role="tab" data-v="isl"' + (meView === 'isl' ? ' class="on"' : '') + '>Islands</button><button role="tab" data-v="tre"' + (meView === 'tre' ? ' class="on"' : '') + '>Trophies</button></div></div><main class="page mev-' + meView + '" style="grid-template-columns:340px minmax(0,1fr);align-content:center">' + aside +
       '<section style="display:flex;flex-direction:column;gap:14px;min-width:0;min-height:0;overflow-y:auto">' + sec + '</section></main>';
     $$('#mxMe .me-seg button').forEach(b => b.addEventListener('click', () => { meView = b.dataset.v; renderMe(); }));
-    $$('#mxMe .slot.tre').forEach(b => b.addEventListener('click', () => { const o = TR[+b.dataset.k]; pop({ title: o.got ? o.name : 'Not found yet', body: '<div class="tre-pop' + (o.got ? '' : ' no') + '">' + o.pic + '</div><p>' + (o.got ? 'From the Temple Guardian of <b>' : 'Beat the Temple Guardian of <b>') + esc(trCh(o.sea)) + '</b>.</p>', acts: [{ t: 'OK', id: 'ok' }] }); }));
+    $$('#mxMe .slot.tre').forEach(b => b.addEventListener('click', () => { const o = TR[+b.dataset.k]; pop({ title: o.name, body: '<div class="tre-pop' + (o.got ? '' : ' no') + '">' + o.pic + '</div><p>' + (o.got ? 'You beat this Temple Guardian!' : 'Beat this Temple Guardian to get it.') + '</p>', acts: [{ t: 'OK', id: 'ok' }] }); }));
     $$('#mxMe [data-d]').forEach(b => b.addEventListener('click', () => { meIdx += +b.dataset.d; renderMe(); }));
   }
 

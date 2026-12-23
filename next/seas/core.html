@@ -1063,13 +1063,13 @@ html.mx-phone .bt-kr{left:26%;width:64%}html.mx-phone .bt.kr .bt-b{left:42%;heig
 .mx-port #gameScreen.storm:not([hidden]),.mx-port #gameScreen.gband:not([hidden]){grid-template-rows:auto 232px minmax(0,1fr) auto auto minmax(0,.04fr)}
 html.mx-phone #gameScreen.storm:not([hidden]),html.mx-phone #gameScreen.gband:not([hidden]){grid-template-rows:auto 160px minmax(0,1fr) auto auto !important}
 html.mx-land #gameScreen.gband #explain svg,html.mx-land #gameScreen.storm #explain svg{max-height:132px;width:auto;max-width:100%}
-.bt-relic{position:absolute;z-index:6;width:calc(var(--s)*170);aspect-ratio:1;transform:translate(-50%,-50%);animation:btRelic .8s cubic-bezier(.2,1.2,.4,1) both}
-.bt-relic svg{position:relative;display:block;width:100%;height:100%}
+.bt-relic{position:absolute;z-index:6;width:calc(var(--s)*190);aspect-ratio:1;transform:translate(-50%,-50%);animation:btRelic .8s cubic-bezier(.2,1.2,.4,1) both}
+.bt-relic img{position:relative;display:block;width:100%;height:100%;object-fit:contain}
 .bt-relic u{position:absolute;inset:-55%;border-radius:50%;background:repeating-conic-gradient(rgba(255,224,138,.55) 0 12deg,transparent 12deg 30deg);-webkit-mask:radial-gradient(circle,#000 20%,transparent 68%);mask:radial-gradient(circle,#000 20%,transparent 68%);animation:btSpin 9s linear infinite}
 @keyframes btRelic{0%{transform:translate(-50%,40%) scale(.2);opacity:0}100%{transform:translate(-50%,-50%);opacity:1}}
 @keyframes btSpin{to{transform:rotate(360deg)}}
 .rc-relic{display:flex;align-items:center;gap:14px;padding:8px 16px;border:3px solid var(--ol);border-radius:16px;background:#FFE9B0;box-shadow:0 4px 0 var(--ol);text-align:left}
-.rc-relic span{flex:none;width:66px;height:66px}.rc-relic svg{display:block;width:100%;height:100%}
+.rc-relic span{flex:none;width:66px;height:66px}.rc-relic img{display:block;width:100%;height:100%;object-fit:contain}
 .rc-relic small{display:block;font:900 15px "Nunito",sans-serif;color:#8A5E10}.rc-relic b{font:900 24px/1.1 "Cinzel",Georgia,serif;color:var(--ol)}
 html.mx-phone .rc-relic{padding:5px 12px}html.mx-phone .rc-relic span{width:50px;height:50px}html.mx-phone .rc-relic b{font-size:19px}
 /* answers: bigger letters when they are short */
@@ -2502,7 +2502,7 @@ html.calm .kmts .kmt.sink .kmb{animation:none;transform:translateY(130px)}
       '<div class="rc-r"><p class="rc-lbl">Rewards</p>' +
         '<div class="rc-coins">' + RI.coin + '<div class="t"><p class="big"><b id="rCoins">' + (P.api ? '+ …' : '–') + '</b> coins</p><p class="award" id="rAward">' + (P.api ? 'Counting your coins…' : 'Coins come when you sign in.') + '</p></div></div>' +
         '<div class="rc-xp" id="rXp"><div class="r"><b class="lv">Level</b><span class="gain">' + (P.api ? '+ … XP' : '') + '</span></div><div class="rc-bar"><i></i><b class="shn"></b></div></div>' +
-        (() => { const o = !old && relicOf(lv); return o ? '<div class="rc-relic"><span>' + o.pic + '</span><div><small>New treasure!</small><b>' + o.name + '</b></div></div>' : ''; })() +
+        (() => { const o = !old && relicOf(lv); return o ? '<div class="rc-relic"><span>' + o.pic + '</span><div><small>New trophy!</small><b>' + o.name + '</b></div></div>' : ''; })() +
         '<div class="rc-btns"><button class="tbtn alt" id="rAgain">Play again</button><button class="tbtn" id="rMap">Continue ›</button></div>' +
       '</div></div>',
     (sh, m) => {

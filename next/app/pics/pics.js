@@ -81,6 +81,7 @@ window.MX_PICS = {
  "isl-wide": "../app/pics/isl-wide.webp",
  "logo": "../app/pics/logo.webp",
  "logo-s": "../app/pics/logo-s.webp",
+ "cup-gold": "app/pics/cup-gold.png",
  "bg-arena": "app/pics/bg-arena.jpg",
  "bg-storm": "app/pics/bg-storm.jpg",
  "bg-sea": "app/pics/bg-sea.jpg",
