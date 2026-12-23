@@ -771,6 +771,18 @@ html.calm .vwater,html.calm .vamb{display:none}
 /*@SEA:css*/
 </style>
 <style id="stormcss">
+/* ===== picture islands on the map (Dec 2026) ===== */
+.vsea::before{content:"";position:absolute;inset:0;z-index:0;background:rgba(18,92,136,.36);pointer-events:none}
+.vscroll{z-index:1}
+.vsea::after{box-shadow:none}
+.isl.locked .art,.isl.cur.locked .art,.isl.boss.locked .art{filter:none !important;opacity:.9}
+.isl.locked .hop,.isl.locked:hover .hop{transform:none}
+.isl.locked .nameplate{opacity:1}
+.ino{font:900 37px "Cinzel",Georgia,serif;fill:#FA9F1C;stroke:#6E4A1C;stroke-width:1.2px;paint-order:stroke}
+.ino.g{fill:#F4F6F8;stroke:#6B7780}
+.vbar{background:#0F2438;border-bottom:3px solid var(--ol)}
+.vdots{background:#0F2438}
+.vdot.done{background:#48B99A;text-shadow:none}
 /* ===== Class Storm + Words pills on the map (Dec 2026) ===== */
 .vpills{position:absolute;top:12px;right:14px;z-index:6;display:flex;flex-direction:row-reverse;align-items:flex-start;gap:8px;max-width:calc(100% - 28px)}
 .vstorm,.vwords{position:relative;display:flex;align-items:center;gap:8px;min-height:var(--tap,48px);padding:6px 12px 6px 8px;border-radius:16px;
@@ -1154,7 +1166,12 @@ html.calm .kmts .kmt.sink .kmb{animation:none;transform:translateY(130px)}
   let SCENE = null;   
   const SHAPES = { wide: { W: 172, ar: 190 / 380, cy: .33 }, round: { W: 142, ar: 255 / 320, cy: .33 }, long: { W: 188, ar: 137 / 400, cy: .32 } };
   
-  function geo(L) { const S = SHAPES[L.shape], W = L.W || S.W, H = W * S.ar, top = L.y - H * S.cy; return { W, H, top, bottom: top + H, wl: top + H * .86 }; }
+  /* Picture islands: MXS.ISA holds the picture boxes; AK = size on the map */
+  const AK = L => L.boss ? .46 : .36;
+  const artOf = (L, st) => { const A = MXS.ISA, v = (L.no || 0) % 6; return L.boss ? { a: A.t, src: 'fi-t' + (st === 'g' ? 'g' : 'n') } : { a: A[(st === 'd' ? 'd' : 'n') + v], src: 'fi-' + (v + 1) + st }; };
+  const artH = L => artOf(L, 'n').a[3] * AK(L);
+  function geo(L) { const W = L.boss ? 297 : 176, H = L.boss ? 78 : 62, top = L.y - H / 2; return { W, H, top, bottom: top + H, wl: top + H * .72 }; }
+  function geoOld(L) { const S = SHAPES[L.shape], W = L.W || S.W, H = W * S.ar, top = L.y - H * S.cy; return { W, H, top, bottom: top + H, wl: top + H * .86 }; }
   const STN = { hi: '#ECE5EA', st: '#CFC6CF', mid: '#ADA2B2', dk: '#857A8C', moss: '#78B65A', mossDk: '#3F7A3A', mossHi: '#A9D77E', bronze: '#C98A3A', verd: '#5FB3A1', terra: '#C8603E' };
   const S3W = 'stroke="' + OL + '" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"';
   const S2W = 'stroke="' + OL + '" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"';
@@ -1204,7 +1221,7 @@ html.calm .kmts .kmt.sink .kmb{animation:none;transform:translateY(130px)}
 /*@SEA:landmarks*/
   /* 2.0 map: islands go across (iPad lying down) or downwards (iPad standing up, boss at the bottom); the camera shows a few at a time */
   const VM = { land: true, K: 1.1, VW: 1000, VH: 600, worldW: 1000, worldH: 600, cam: 0, anim: 0, drag: null, foc: -1, on: false };
-  const upOf = L => L.boss ? 222 : (LM_H[L.lm] || 70) + 68;
+  const upOf = L => artH(L) - 31 + 66;
   const downOf = L => geo(Object.assign({}, L, { y: 0 })).bottom + 74;
   function layoutMap() {
     const sea = $('#vSea');
@@ -1213,16 +1230,16 @@ html.calm .kmts .kmt.sink .kmb{animation:none;transform:translateY(130px)}
     VM.K = VM.land ? 1.3 : document.documentElement.classList.contains('mx-phone') ? 1.0 : 1.2;   // phone: the camera shows a little more sea
     VM.VW = w / VM.K; VM.VH = h / VM.K;
     const dotsH = 104 / VM.K;
-    LEVELS.forEach((L, i) => { L.seed = 11 + i * 12; });
+    LEVELS.forEach((L, i) => { L.seed = 11 + i * 12; L.no = i; });
     if (VM.land) {
-      const room = VM.VH - dotsH, mid = room / 2 + 4, A = Math.max(0, Math.min(64, (room - 300) / 2));
-      let x = 175;
+      const room = VM.VH - dotsH, mid = room / 2 + 4, A = Math.max(0, Math.min(56, (room - 330) / 2));
+      let x = 205;
       LEVELS.forEach((L, i) => {
-        if (i) x += L.boss ? 400 : 330;
+        if (i) x += L.boss ? 400 : 318;
         L.x = Math.round(x);
         L.y = Math.round(mid + (upOf(L) - downOf(L)) / 2 + (L.boss ? 0 : i % 2 ? A : -A));
       });
-      VM.worldW = x + 240; VM.worldH = VM.VH;
+      VM.worldW = x + 270; VM.worldH = VM.VH;
     } else {
       // zigzag: left, right, left... each island starts about half-way down the one before it, so about 3 fit on screen
       const cx = VM.VW / 2, A = Math.max(60, Math.min(150, cx - 130));
@@ -1247,7 +1264,12 @@ html.calm .kmts .kmt.sink .kmb{animation:none;transform:translateY(130px)}
       (dk ? '' : moss(x - rx * .75, cy + ry * .4, 12, L.seed + 4) + moss(x + rx * .6, cy + ry * .6, 10, L.seed + 5));
   }
   
-  function islandArt(L) {
+  function islandArt(L, st) {
+    const k = AK(L), o = artOf(L, st), a = o.a, x = L.x + (a[0] - 500) * k, h = a[3] * k, y = geo(L).bottom - h, g = st === 'g';
+    return '<image href="' + ((window.MX_PICS || {})[o.src] || '') + '" x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + (a[2] * k).toFixed(1) + '" height="' + h.toFixed(1) + '"/>' +
+      (L.boss ? '' : '<text class="ino' + (g ? ' g' : '') + '" x="' + L.x + '" y="' + (y + (304 - a[1]) * k + 13).toFixed(1) + '" text-anchor="middle"' + (L.no > 8 ? ' textLength="34" lengthAdjust="spacingAndGlyphs"' : '') + '>' + (L.no + 1) + '</text>');
+  }
+  function islandArtOld(L) {
     const g = geo(L), x = L.x, y = L.y;
     let s = '<path d="' + blob(x + 6, g.wl + 4, g.W * .48, g.W * .1, L.seed, 10, .1) + '" fill="#06111C" opacity=".45"/>';
     s += SCENE ? '<image class="base' + (L.boss ? ' dark' : '') + '" href="' + SCENE[L.shape] + '" x="' + (x - g.W / 2).toFixed(1) + '" y="' + g.top.toFixed(1) + '" width="' + g.W + '" height="' + g.H.toFixed(1) + '"/>' : stoneIsland(L, g);
@@ -1262,12 +1284,12 @@ html.calm .kmts .kmt.sink .kmb{animation:none;transform:translateY(130px)}
   const flagSVG = (x, y) => '<path d="M' + x + ',' + y + ' v-42" stroke="' + OL + '" stroke-width="3.5" stroke-linecap="round"/><path class="flag" d="M' + (x + 1) + ',' + (y - 42) + ' h24 l-6,7 l6,7 h-24z" fill="#3E8EDE" ' + S2W + '/><path d="M' + (x + 5) + ',' + (y - 35) + ' h8" stroke="#F4B63F" stroke-width="2.5" stroke-linecap="round"/>';
   
   function plateSVG(i, L, locked, by) {
-    const face = L.boss ? '#F4B63F' : locked ? '#A79FAD' : STN.hi;
+    const face = L.boss && !locked ? '#F4B63F' : locked ? '#A9B8C4' : '#F6EBD0';
     let s = '<g class="nameplate plate" transform="translate(' + L.x + ',' + by + ')">' +
       '<rect class="ps" x="-57" y="4" width="120" height="31" rx="9" fill="' + OL + '"/>' +
       '<rect class="pb" x="-60" y="0" width="120" height="31" rx="9" fill="' + face + '" ' + S3W + '/>' +
-      '<path class="pl" d="M-54,26 h108" stroke="' + (L.boss ? '#C98F1C' : locked ? STN.dk : STN.mid) + '" stroke-width="3" stroke-linecap="round"/>' +
-      '<circle class="pc" cx="-44" cy="15" r="12" fill="' + (locked ? STN.dk : STN.bronze) + '" ' + S2W + '/><text class="pnum" x="-44" y="20" text-anchor="middle">' + (i + 1) + '</text>' +
+      '<path class="pl" d="M-54,26 h108" stroke="' + (locked ? '#8D9FAE' : L.boss ? '#C98F1C' : '#DCCB9C') + '" stroke-width="3" stroke-linecap="round"/>' +
+      '<circle class="pc" cx="-44" cy="15" r="12" fill="' + (locked ? '#6F8496' : S.stars[i] ? '#48B99A' : '#F4B63F') + '" ' + S2W + '/><text class="pnum" x="-44" y="20" text-anchor="middle">' + (i + 1) + '</text>' +
       '<text class="plbl" x="12" y="20.5" text-anchor="middle">' + esc(L.name) + '</text></g>';
     if (!locked) {
       s += '<g class="pstars">';
@@ -1308,18 +1330,18 @@ html.calm .kmts .kmt.sink .kmb{animation:none;transform:translateY(130px)}
     const L = LEVELS[i], g = geo(L), x = L.x, y = L.y, locked = !S.unlocked[i], cur = i === curIsland();
     let s = '<g class="isl' + (locked ? ' locked' : '') + (cur ? ' cur' : '') + (S.stars[i] ? ' done' : '') + (L.boss ? ' boss' : '') + '" data-i="' + i + '"' + (cur ? ' data-cur="1"' : '') + ' tabindex="0" role="button" aria-label="Island ' + (i + 1) + ' ' + esc(L.name) + (locked ? ' locked' : '') + '">';
     
-    s += '<path class="halo" d="' + blob(x, g.wl, g.W * .7, g.W * .22, L.seed + 1, 12, .1) + '" fill="' + (cur ? '#F4B63F' : '#4A8DB8') + '" opacity="' + (cur ? .22 : .25) + '"/>';
-    s += '<path class="foamring" d="' + blob(x, g.wl, g.W * .58, g.W * .16, L.seed + 2, 13, .08) + '" fill="none" stroke="#8EC5FF" stroke-opacity=".6" stroke-width="2.5" stroke-dasharray="46 10 20 14 8 12" stroke-linecap="round"/>';
-    s += '<g class="hop" style="transform-origin:' + x + 'px ' + g.wl.toFixed(1) + 'px"><g class="art">' + islandArt(L) + '</g>';
-    if (S.stars[i] >= 3 && !L.boss) {   
+    s += '<path class="halo" d="' + blob(x, g.wl, g.W * .7, g.W * .22, L.seed + 1, 12, .1) + '" fill="' + (cur ? '#F4B63F' : '#78CDE2') + '" opacity="' + (cur ? .30 : .28) + '"/>';
+    s += '<path class="foamring" d="' + blob(x, g.wl, g.W * .58, g.W * .16, L.seed + 2, 13, .08) + '" fill="none" stroke="' + (cur ? '#F4C45A' : '#CDF2FA') + '" stroke-opacity=".7" stroke-width="2.6" stroke-dasharray="9 9" stroke-linecap="round"/>';
+    s += '<g class="hop" style="transform-origin:' + x + 'px ' + g.wl.toFixed(1) + 'px"><g class="art">' + islandArt(L, locked ? 'g' : S.stars[i] ? 'd' : 'n') + '</g>';
+    if (false) {   
       const busy = [L.tree, L.ruin, L.rub].some(t => t && t[0] > 0);
       s += flagSVG(x + g.W * (busy ? -.4 : .36), y + 4);
     }
-    if (locked && !cur) s += (L.boss ? '' : fogSVG(x, y - 16)) + lockSVG(L.boss ? x + 70 : x, L.boss ? y - 16 : y - 34, 1);
+    if (locked) s += lockSVG(x, y + (L.boss ? -6 : 0), .9);
     s += '</g>';
-    if (L.boss) s += '<g class="mapstorm"><g transform="translate(' + (x - 55) + ',' + (y - 150) + ') scale(.44)">' + stormInner() + '</g></g>';
+    if (false) s += '<g class="mapstorm"><g transform="translate(' + (x - 55) + ',' + (y - 150) + ') scale(.44)">' + stormInner() + '</g></g>';
     if (cur && !locked) {   
-      const by0 = y - (LM_H[L.lm] || 70) - (L.boss ? 100 : 22), label = 'PLAY ›', w = 128;
+      const by0 = g.bottom - artH(L) - 6, label = 'PLAY ›', w = 128;
       s += '<g class="startb" transform="translate(' + x + ',' + by0 + ') scale(1.2)"><g class="bnc">' +
         '<rect x="' + (-w / 2) + '" y="-34" width="' + w + '" height="34" rx="10" fill="' + OL + '"/>' +
         '<path d="M-9,-4 l9,11 l9,-11z" fill="#F4B63F" stroke="#0A1726" stroke-width="3" stroke-linejoin="round"/>' +
@@ -1369,13 +1391,16 @@ html.calm .kmts .kmt.sink .kmb{animation:none;transform:translateY(130px)}
     if (reach > 0) s += '<path d="' + done + '" fill="none" stroke="#F6EBD0" stroke-width="9" stroke-linecap="round" stroke-dasharray="0.1 22"/>';
     for (let i = LEVELS.length - 1; i >= 0; i--) s += islandSVG(i);
 
-    const L = LEVELS[reach], g = geo(L), side = VM.land ? 1 : (L.boss || L.x < VM.VW / 2 ? 1 : -1);
+    const L = LEVELS[reach], g = geo(L), side = VM.land ? -1 : (L.boss || L.x > VM.VW / 2 ? -1 : 1);
     const fs = 96, fx = side > 0 ? L.x + g.W / 2 - 12 : L.x - g.W / 2 - fs + 12, wy = g.wl + 6;
     if (FINN) {
       const fy = wy - Math.round(fs * 0.8);
       const SW = (window.MX_PICS || {})['finn-swim'];
       if (SW) {                                  // Finn swims beside the island: a 6-frame strip that loops (finnSwimTick)
-        const z = 124, sx = side > 0 ? L.x + g.W / 2 - 30 : L.x - g.W / 2 - z + 30, sy = wy - Math.round(z * .70);
+        const z = 62, bw = 88, bx = side > 0 ? L.x + g.W / 2 - 16 : L.x - g.W / 2 - bw + 16, byy = wy + 12 - bw, sx = bx + 33, sy = byy + 18;   // Finn sails: his boat waits beside the island
+        s += '<g class="mswim"><g class="mascot"><image href="' + ((window.MX_PICS || {})['fi-boat'] || '') + '" x="' + bx + '" y="' + byy + '" width="' + bw + '" height="' + bw + '"/><svg class="fsw" x="' + sx + '" y="' + sy + '" width="' + z + '" height="' + z + '" viewBox="0 0 240 240"><image href="' + ((window.MX_PICS || {})['finn-happy'] || SW) + '" width="1440" height="240"/></svg></g></g>';
+      }
+      if (false) { const z = 124, sx = 0, sy = 0;
         s += '<defs><clipPath id="finnWater"><rect x="' + (sx - 10) + '" y="' + (sy - 10) + '" width="' + (z + 20) + '" height="' + Math.round(z * .76 + 10) + '"/></clipPath></defs>' +
           '<g class="mswim"><g class="mascot"><g clip-path="url(#finnWater)"><svg class="fsw" x="' + sx + '" y="' + sy + '" width="' + z + '" height="' + z + '" viewBox="0 0 240 240"' + (side < 0 ? ' style="transform:scaleX(-1);transform-box:fill-box;transform-origin:center"' : '') + '><image href="' + SW + '" width="1440" height="240"/></svg></g></g></g>';
       }
@@ -2079,6 +2104,7 @@ html.calm .kmts .kmt.sink .kmb{animation:none;transform:translateY(130px)}
     show('gameScreen'); showQ();
   }
   function renderPips() {
+    { const L = LEVELS[G.level], o = L && (L.no = G.level, artOf(L, 'n')), u = o && (window.MX_PICS || {})[o.src]; $('#gameScreen').style.setProperty('--isl', u ? 'url(' + u + ')' : 'none'); }   // the island you are on stands in the corner
     $('#pips').innerHTML = G.qs.map((q, i) => '<i class="' + (G.res[i] || (i === G.qi ? 'cur' : '')) + (q.review ? ' rv' : '') + '"></i>').join('');
   }
   function setGator(cls) { $('#gGator').innerHTML = gator(cls); finnFb(cls); }
@@ -2380,7 +2406,7 @@ html.calm .kmts .kmt.sink .kmb{animation:none;transform:translateY(130px)}
     const TARGET = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2.4"/></svg>';
     modal('<div class="rc' + (stars === 3 ? ' gold' : '') + '">' +
       '<div class="rc-l"><h2>' + (stars === 3 ? 'Island cleared!' : 'Round complete!').split(' ').map(w => '<span class="w">' + w + '</span>').join(' ') + '</h2>' +
-        (FINN ? '<div class="rstage" id="rStage"><i class="rglow"></i>' + RAYS + '<div class="rf">' + gator('happy') + '</div></div>' : '<div class="rstage"></div>') +
+        (FINN ? '<div class="rc-isle" id="rStage"><span class="rp"></span><div class="isw">' + MXS.isle(G.level, LEVELS[G.level].boss ? 'T' : G.level + 1, 'd', LEVELS[G.level].boss ? 215 : 168) + '</div><div class="rf2">' + gator('happy') + '</div></div>' : '<div class="rstage"></div>') +
         '<div class="bigstars">' + [0, 1, 2].map(k => '<span class="s" data-k="' + k + '">' + starSVG(k < stars) + '</span>').join('') + '</div>' +
         '<span class="rc-badge' + (isNew ? ' new' : '') + '">' + stars + ' star' + (stars > 1 ? 's' : '') + (isNew ? ' · New best!' : '') + '</span>' +
         '<p class="rc-sub">' + G.first + ' / ' + n + ' right · Best combo ' + G.best + '</p>' +
