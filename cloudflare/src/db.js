@@ -42,7 +42,7 @@ export async function loadStormLog(env, book, sea, lv, n, minSec) {
 }
 /** Teacher page: only the lines this iPad does not have yet, passed on as text (the numbers are worked out on the iPad). */
 export async function teacherRows(env, book, have) {
-  const MAX = 8000, num = x => Math.max(0, Math.floor(Number(x) || 0)), H = have || {};
+  const MAX = 2000, num = x => Math.max(0, Math.floor(Number(x) || 0)), H = have || {};
   const q = [['Students', 'Students', []], ['Progress', 'Progress WHERE updated >= ?', [num(H.Progress)]]]
     .concat(['Log', 'Daily', 'Storm', 'Words'].map(t => [t, `(SELECT * FROM ${t} WHERE id > ? ORDER BY id LIMIT ${MAX})`, [num(H[t])]]));
   const res = await env.DB.batch(q.map(([t, from, a]) => env.DB.prepare(packed(t, from)).bind(...a)));
