@@ -2,35 +2,44 @@
 
 A maths practice game for secondary students: sail between islands, answer multiple-choice questions, and earn stars, coins and levels.
 
-- Front end: this repository, published with GitHub Pages (https://kht-lab.github.io/mathlantis/).
-- Back end: Google Apps Script + Google Sheet (student data lives only in the Sheet).
+- **Live site:** https://play.mathlantis.workers.dev
+- **Test site** (invented students only): https://mathlantis-test.mathlantis.workers.dev
+- **Old address:** https://kht-lab.github.io/mathlantis/ only shows "We moved!"
 
 ## Privacy rule
 
 This repository is public. It holds code, question generators and pictures only.
-**Never commit student data**: no names, emails, classes, scores, Sheet exports, or screenshots showing any of these.
+**Never commit student data or secrets**: no names, emails, classes, scores, exports, keys, or screenshots showing any of these. Student data lives only in the Cloudflare D1 database.
+
+## Branches
+
+| Branch | What it is |
+|---|---|
+| `cloudflare` | Where all work happens. Every push updates the test site |
+| `live` | The site students use. Push `cloudflare` to `live` only after the teacher approves |
+| `main` | Only the "We moved!" page of the old address |
 
 ## Folders
 
-| Path | What it does |
+| Path | What it holds |
 |---|---|
-| `index.html` | The address students open: sign-in screen, then loads the app |
-| `app/app.js` | Sign-in, canvas scaling, loads the Shell and one sea |
-| `app/config.js` | Public settings: back-end URL, Client ID, which seas are on the site |
-| `app/shell.html` | Top bar, Home, Ranks, Shop, Progress, Settings, Teacher page (Unlock, Progress analysis, Seas, Glossary) |
-| `app/pics/` | Pictures (logo, Finn, map, avatars, name-plate frames) |
-| `seas/` | One file per sea (`harbour.html` is the blank page used by Home) |
-| `next/seas/core.html` | Test version only: the engine all seas share. Every sea file in `next/seas/` holds only its own parts (`<!--@css-->`, `<!--@config-->`, `<!--@levels-->`, `<!--@landmarks-->`, `<!--@content-->`, `<!--@learn-->`, `<!--@tags-->`, `<!--@rounds-->`, `<!--@debug-->`); `app/app.js` puts each part in place of its `/*@SEA:name*/` line in the core |
-| `next/` | Test version: new changes go here first (/mathlantis/next/), then are copied to the live site once approved. It has its own home-screen app (`next/manifest.webmanifest`, name "MX Test"); when copying `next/index.html` to the live site, keep the live `manifest.webmanifest` link and the title "Mathlantis" |
-| `backend/` | Copy of the Apps Script back end (`Code.gs`, the only file in the Apps Script project) |
-| `sw.js`, `manifest.webmanifest`, `icons/` | iPad home-screen app; change `VERSION` in `sw.js` on every live release |
+| `index.html` | The first page: sign-in, then loads the app |
+| `app/app.js`, `app/config.js` | Sign-in, screen scaling, loading a sea; public settings and the list of seas |
+| `app/shell.html` | Top bar, Home, Ranks, Shop, Progress, Settings, Teacher page |
+| `app/pics/`, `app/fx/`, `app/fonts/` | Pictures (keys in `pics.js`), effects (with their licences), maths fonts |
+| `seas/core.html` | The engine all seas share |
+| `seas/*.html` | One file per sea, with only its own parts (`harbour.html` is the blank page behind Home) |
+| `backend/Code.gs` | The game rules (XP, coins, stars, Kraken). The build turns it into the server; it is no longer pasted into Apps Script |
+| `cloudflare/` | The server, the database tables (`schema.sql`), the easy-to-read lists (`views.sql`) and the tests |
+| `art/` | Scripts that draw the small pictures |
+| `sw.js`, `manifest.webmanifest`, `icons/` | The home-screen app |
 
-## Updating the back end (Apps Script)
+## Releasing
 
-1. Open Apps Script and paste in the whole of `backend/Code.gs`. The project needs no other files.
-2. Deploy → Manage deployments → choose "New version" on both deployments. The web app URL does not change.
-3. The old web-app link (`/exec`) now only shows a "Mathlantis has moved" page that sends people to the new site.
+1. Work on `cloudflare`, run `npm test` inside `cloudflare/`, then push. The test site updates by itself.
+2. The teacher tries the test site.
+3. After approval, push `cloudflare` to `live`.
 
-## Old version
+## Old versions
 
-The files of the old Apps Script version were removed from the repository. They are still in the git history (commits before 2026-12-02 have a `legacy/` folder).
+Removed files stay in the git history: `next/` (the GitHub test version, until 24 Dec 2026) and `legacy/` (the first Apps Script version, before 2 Dec 2026).
