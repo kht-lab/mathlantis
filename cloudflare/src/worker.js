@@ -5,6 +5,7 @@ import { useBook, useHmac } from './gas.js';
 import { newBook, loadProps, loadRows, loadCache, loadLocks, save, teacherRows, loadStormLog } from './db.js';
 import * as L from './logic.js';
 import { DEMO, demoLogin } from './demo.js';
+import { importData } from './import.js';
 
 useHmac((t, k) => createHmac('sha256', k).update(t).digest());
 const json = o => new Response(typeof o === 'string' ? o : JSON.stringify(o), { headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' } });
@@ -19,6 +20,7 @@ export default {
       if (req.method !== 'POST') return new Response('POST only', { status: 405 });
       return json(await handle(req, env, url.origin));
     }
+    if (url.pathname === '/import') return json(await importData(req, env));
     return env.ASSETS.fetch(req);
   },
   async scheduled(_, env) { await env.DB.prepare('DELETE FROM Cache WHERE exp < ?').bind(Date.now()).run(); }
@@ -48,12 +50,17 @@ async function handle(req, env, origin) {
 /** Run a piece of Code.gs on a book. No await in here: two requests can never mix. */
 function run(book, f) { useBook(book); L.reset_(); try { return f(); } finally { useBook(null); } }
 
+/** The real site stays shut for students until the data has been moved and checked (Props OPEN = 1). */
+const shut = (env, book) => !DEMO(env) && book.props.OPEN !== '1';
+const MOVING = 'Mathlantis is moving to a new home. Please come back later.';
+
 async function once(env, book, fn, args, body) {
   if (fn === 'demoLogin') return DEMO(env) ? { ok: true, data: run(book, () => demoLogin(book, body, L)) } : fail('error', 'Unknown call.');
   if (fn === 'login') {
     book.google = await googleToken(String(body.token || ''));
     const email = String((book.google || {}).email || '').trim().toLowerCase();
     if (DEMO(env) && !run(book, () => L.isTeacherEmail_(email))) return fail('error', 'This is only a test site. Please use the real Mathlantis.');
+    if (shut(env, book) && !run(book, () => L.isTeacherEmail_(email))) return fail('error', MOVING);
     const n = (await loadLocks(env, [email]))[email] || 0;
     await loadRows(env, book, [['Students', 'email = ?', [email]]]);
     const data = run(book, () => L.login_(body.token));
@@ -62,6 +69,7 @@ async function once(env, book, fn, args, body) {
   const pass = String(body.pass || ''), me = run(book, () => L.passEmail_(pass));
   if (!me) return fail('expired', 'Please sign in again.');
 
+  if (shut(env, book) && !run(book, () => L.isTeacherEmail_(me))) return fail('error', MOVING);
   if (fn === 'teacherRows') return run(book, () => L.isTeacherEmail_(me)) ? await teacherRows(env, book, args[0]) : fail('error', 'Teachers only.');
   const a0 = String(args[0] ?? '');
   let keys = SELF.has(fn) ? [me] : PROPS.has(fn) ? ['*props'] : [];

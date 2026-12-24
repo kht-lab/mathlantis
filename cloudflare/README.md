@@ -7,3 +7,7 @@
 - Never put student data, the demo key or any secret in this repository. They live in D1 (`Props`).
 
 The Teacher page works out its numbers on the teacher's own iPad (`client/teacher.js` runs Code.gs there). The server only sends new lines (`teacherRows`), so it stays far inside the free plan. The copy lives in that browser and is removed by Sign out.
+
+## The real site
+- Worker `play`, database `mathlantis-live`, branch `live` (config `wrangler.live.jsonc`). Only push `live` after the teacher says so.
+- It stays shut for students until `Props.OPEN = 1`. `move.gs` + `src/import.js` copy the Google Sheet once and lock themselves afterwards.

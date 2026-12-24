@@ -1,0 +1,13 @@
+{
+  "name": "play",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": true,
+  "preview_urls": false,
+  "build": { "command": "node build.mjs --live" },
+  "assets": { "directory": "./dist", "binding": "ASSETS", "run_worker_first": ["/api", "/import"] },
+  "d1_databases": [{ "binding": "DB", "database_name": "mathlantis-live", "database_id": "bd0a51d8-b29b-4710-a63a-71e6ab220ce5" }],
+  "triggers": { "crons": ["0 20 * * *"] },
+  "observability": { "enabled": true }
+}

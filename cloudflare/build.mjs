@@ -39,7 +39,7 @@ for (const [from, to] of [
   [/const VERSION = '([^']+)'/, "const VERSION = '$1-@HASH@'"],
   ["self.addEventListener('install', e => {", "self.addEventListener('install', e => {\n  e.waitUntil(caches.match('index.html').then(r => { if (r && r.redirected) return self.skipWaiting(); }));   // an iPad stuck on the first test version: take over at once"]
 ]) { const next = sw.replace(from, to); if (next === sw) throw new Error('sw.js changed: ' + from); sw = next; }
-fs.cpSync(path.join(here, 'static'), dist, { recursive: true });
+if (!process.argv.includes('--live')) fs.cpSync(path.join(here, 'static'), dist, { recursive: true });   // the invented accounts: test site only
 const hash = createHash('sha256').update(sw);                     // any changed file = a new version on every iPad
 for (const f of fs.readdirSync(dist, { recursive: true }).sort()) { const x = path.join(dist, f); if (f !== 'sw.js' && fs.statSync(x).isFile()) hash.update(f).update(fs.readFileSync(x)); }
 fs.writeFileSync(swf, sw.replace('@HASH@', hash.digest('hex').slice(0, 8)));
