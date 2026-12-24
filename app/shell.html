@@ -703,7 +703,6 @@ html.mx-img .mxu .mx-logo-word,.mxu .mx-logo-word{display:block}
 .mxu .mx-lv svg,.mxu-pop .mx-lv svg{transform:none}
 .mxu .stat .mx-lv b,.mxu .tile .mx-lv b{display:grid;position:absolute;inset:0;font:900 15px "Nunito",sans-serif;color:var(--ink);margin:0}
 .mxu-pop .mhead:not(.nofinn)+.mbody{padding-top:40px}
-.mx-port .mxu .boardaside .goalcard{order:-1}
 .mx-port .mxu .boardaside{gap:10px !important}
 .mx-boot.mxu .mx-acc b{color:var(--ink)}
 /* level pill on name plates */
@@ -1224,7 +1223,7 @@ html.mx-phone .vdots::-webkit-scrollbar{display:none}
 html.mx-phone .vsg{gap:8px}
 html.mx-phone .vsg b{min-width:42px;height:38px;padding:0 7px;font-size:15px}
 html.mx-phone .vdot{width:40px;height:40px;font-size:16px}
-html.mx-phone .vdots.tight{gap:5px;padding:6px 7px}html.mx-phone .vdots.tight .vsg{gap:5px}html.mx-phone .vdots.tight .vsg b{min-width:36px;padding:0 4px;font-size:14px}html.mx-phone .vdots.tight .vdot{width:36px;height:36px}
+html.mx-phone .vdots.tight{gap:5px;padding:6px 7px}html.mx-phone .vdots.tight .vsg{gap:5px}html.mx-phone .vdots.tight .vsg b{min-width:36px;padding:0 4px;font-size:14px}html.mx-phone .vdots.tight .vdot{width:36px;height:36px}html.mx-phone .vdots.tight{gap:4px;padding:5px}html.mx-phone .vdots.tight .vsg.now{padding:4px}html.mx-phone .vdots.tight .vsg b{min-width:33px;padding:0 2px}html.mx-phone .vdots.tight .vdot{width:34px;height:34px}
 html.mx-phone .vstorm em{font-size:13px;padding:3px 6px}
 html.mx-phone .vdot::after{content:"";position:absolute;inset:-5px}   /* the finger area stays big */
 
@@ -1767,9 +1766,6 @@ html.mx-port.mx-onhome,html.mx-port[data-scr="shop"]{background:url(app/pics/bg-
 /* one picture for each page, on its title bar */
 .mxu .band h1{position:relative;display:flex;align-items:center}
 .mxu .band h1::before{content:"";flex:none;width:58px;height:54px;margin:-8px 12px -8px 0;background:center/contain no-repeat}
-#mxBoard .band h1::before{background-image:url(app/pics/ic-ranks.png)}
-#mxShop .band h1::before{background-image:url(app/pics/ic-shop.png)}
-#mxMe .band h1::before{background-image:url(app/pics/ic-progress.png)}
 #mxSet .band h1::before{background-image:url(app/pics/ic-wheel.png)}
 #mxWords .band h1::before{background-image:url(app/pics/word-scroll.webp)}
 #mxTeach .band h1::before{display:none}
@@ -1970,10 +1966,14 @@ html.mx-phone .isle .bk b{font-size:31px}html.mx-phone .isle .pl{font-size:14px;
 html.calm .mx-storm i,html.calm .isle .kt,html.calm .krk-al span{animation:none}
 html.mx-phone .h-row{gap:8px}html.mx-phone .h-books button{min-width:52px;height:44px;font-size:17px;padding:0 10px}html.mx-phone .krk-al{height:50px;font-size:16px;gap:8px}html.mx-phone .krk-al img{height:36px}html.mx-phone .krk-al span{font-size:15px;padding:5px 9px}
 /* ---- Progress: treasures ---- */
-.mxu .band .me-seg{margin-left:auto}.mxu .me-seg button{min-height:48px}
+.mxu .me-seg{flex:none}.mxu .me-seg button{flex:1;min-height:46px}
+/* Ranks: the Stars / Level switch and "how far to the next place" share one line at the top */
+.mxu .lbhead{display:flex;flex-direction:column;gap:12px}.mxu .lbhead .seg button{flex:1;min-height:50px}
+.mx-port .mxu .lbhead{flex-direction:row-reverse;align-items:stretch;gap:10px}.mx-port .mxu .lbhead .seg{flex:none;margin-left:auto}.mx-port .mxu .lbhead .goalcard{flex:1;min-width:0;padding-top:4px;padding-bottom:4px}
+.mxu .goalcard span{min-width:0;line-height:1.15}
 .trecab{flex:1;min-height:0}.tre-h{display:flex;align-items:center;gap:14px;margin:0 6px 10px;color:#FFF1D2;font:800 18px "Nunito",sans-serif}
 .tre-h b{padding:4px 16px;border:3px solid var(--ink);border-radius:11px;background:var(--gold);color:var(--ink);font:900 22px "Nunito",sans-serif;white-space:nowrap}
-#mxMe .mev-tre{align-content:stretch !important}#mxMe .mev-tre>section{overflow:hidden !important;padding-bottom:8px}
+#mxMe .mev-tre{align-content:stretch !important}#mxMe .mev-isl{align-content:start !important}html.mx-port:not(.mx-phone) #mxMe .mev-tre{grid-template-rows:auto minmax(0,1fr)}#mxMe .mev-tre>section{overflow:hidden !important;padding-bottom:8px}
 .mxu .slot.tre{cursor:pointer;font:inherit}.mxu .slot.tre .sw{position:relative;width:100%;height:100%;place-items:center}.mxu .slot.tre .sw img{height:min(100%,136px);width:auto;max-width:100%;min-height:0;object-fit:contain}
 .mxu .slot.tre:not(.no){background:radial-gradient(circle at 50% 42%,#8A5A1C,#3A2215 74%)}
 .mxu .slot.tre.no .sw img{filter:brightness(0);opacity:.45}.mxu .slot.tre .sw em{position:absolute;font:900 38px "Nunito",sans-serif;color:#C9A57C;font-style:normal}
@@ -3212,7 +3212,7 @@ window.MXS = (() => {
       (!API ? '<span class="kp-pv">Preview: ' + PREVIEW_COINS + ' practice coins.</span>' : '') + '</div></section>';
     const foot = '<div class="cabfoot"><div class="chips" role="tablist" aria-label="Show">' + [['all', 'All'], ['mine', 'Mine'], ['can', 'Can buy']].map(([k, l]) => '<button role="tab" data-f="' + k + '"' + (shopShow === k ? ' class="on"' : '') + '>' + l + '</button>').join('') + '</div>' +
       '<div class="pager"><button class="icon" data-p="-1" aria-label="Page before"' + (shopPage ? '' : ' disabled') + '>' + ARROW('l') + '</button><b>' + (shopPage + 1) + ' / ' + pages + '</b><button class="icon" data-p="1" aria-label="Next page"' + (shopPage < pages - 1 ? '' : ' disabled') + '>' + ARROW('r') + '</button></div></div>';
-    $('#mxShop').innerHTML = '<div class="band"><h1>Shop</h1></div><div class="awn" aria-hidden="true"></div><main class="page stall">' + keeper +
+    $('#mxShop').innerHTML = '<div class="awn" aria-hidden="true"></div><main class="page stall">' + keeper +
       '<section class="cab"><div class="seg signs" role="tablist" aria-label="Shop">' + SHOP_TYPES.map(t => '<button role="tab" data-c="' + t + '"' + (t === shopCat ? ' class="on"' : '') + '>' + CAT_NAME[t] + '</button>').join('') + '</div>' +
       '<div class="shelves t-' + shopCat + '">' + shelves + (list.length ? '' : '<div class="empty">' + (shopShow === 'mine' ? 'Nothing here yet.' : 'Get more coins or levels first.') + '</div>') + '</div>' + foot + '</section></main>';
     $$('#mxShop .signs button').forEach(b => b.addEventListener('click', () => { shopCat = b.dataset.c; shopPage = null; shopShow = 'all'; renderShop(); }));
@@ -3814,8 +3814,8 @@ window.MXS = (() => {
       else if (me) { const above = all.filter(r => r.rk < me.rk).pop(); if (above) goal = ((above[key] || 0) - (me[key] || 0) + 1) + unit + ' to pass #' + above.rk; }
       else if (meRaw) goal = 'Get 1' + unit + ' to join!';
     }
-    if (goal) aside += '<div class="goalcard">' + PICI('i-up') + goal + '</div>';
-    $('#mxBoard').innerHTML = '<div class="band"><h1>Ranks</h1><div class="end">' + seg + '</div></div>' +
+    aside = '<div class="lbhead">' + seg + (goal ? '<div class="goalcard">' + PICI('i-up') + '<span>' + goal + '</span></div>' : '') + '</div>' + aside;
+    $('#mxBoard').innerHTML =
       '<main class="page boardpage" style="grid-template-columns:300px minmax(0,1fr)"><aside class="boardaside" style="display:flex;flex-direction:column;gap:12px;min-width:0">' + aside + '</aside>' +
       '<section style="display:flex;flex-direction:column;gap:12px;min-width:0;min-height:0;overflow-y:auto;overflow-x:hidden;padding-right:6px"><p class="label">Top ' + TOP_N + '</p>' + list + '</section></main>';
     if (ME.teacher) levelRow('#mxLbLevels', lbLevel, l => { lbLevel = l; lbScope = 'ALL'; loadBoard(); });
@@ -3864,8 +3864,10 @@ window.MXS = (() => {
         sh += o ? '<button class="slot tre' + (o.got ? '' : ' no') + '" data-k="' + k + '" aria-label="' + (o.got ? esc(o.name) : 'Not yet') + '"><span class="sw">' + o.pic + (o.got ? '' : '<em>?</em>') + '</span><span class="ist" style="--bc:' + ((bookColor(o.sea.title) || {}).p || '#3E8EDE') + '">' + esc(o.name) + '</span></button>' : '<span class="slot none"></span>'; } sh += '</div>'; }
       sec = '<section class="cab trecab"><div class="tre-h"><b>' + trN + ' / ' + TR.length + '</b><span>' + (trN === TR.length && trN ? 'You have them all!' : 'Beat a Temple Guardian to get one.') + '</span></div><div class="shelves">' + sh + '</div></section>';
     }
-    $('#mxMe').innerHTML = '<div class="band"><h1>Progress</h1><div class="seg end me-seg" role="tablist"><button role="tab" data-v="isl"' + (meView === 'isl' ? ' class="on"' : '') + '>Islands</button><button role="tab" data-v="tre"' + (meView === 'tre' ? ' class="on"' : '') + '>Trophies</button></div></div><main class="page mev-' + meView + '" style="grid-template-columns:340px minmax(0,1fr);align-content:center">' + aside +
-      '<section style="display:flex;flex-direction:column;gap:14px;min-width:0;min-height:0;overflow-y:auto">' + sec + '</section></main>';
+    const meSeg = '<div class="seg me-seg" role="tablist"><button role="tab" data-v="isl"' + (meView === 'isl' ? ' class="on"' : '') + '>Islands</button><button role="tab" data-v="tre"' + (meView === 'tre' ? ' class="on"' : '') + '>Trophies</button></div>', pg0 = $('#mxMe .page'), top0 = pg0 ? pg0.scrollTop : 0;      // the switch sits right above what it changes; the page stays where it is
+    $('#mxMe').innerHTML = '<main class="page mev-' + meView + '" style="grid-template-columns:340px minmax(0,1fr);align-content:center">' + aside +
+      '<section style="display:flex;flex-direction:column;gap:14px;min-width:0;min-height:0;overflow-y:auto">' + meSeg + sec + '</section></main>';
+    if (top0) $('#mxMe .page').scrollTop = top0;
     $$('#mxMe .me-seg button').forEach(b => b.addEventListener('click', () => { meView = b.dataset.v; renderMe(); }));
     $$('#mxMe .slot.tre').forEach(b => b.addEventListener('click', () => { const o = TR[+b.dataset.k]; pop({ title: o.name, body: '<div class="tre-pop' + (o.got ? '' : ' no') + '">' + o.pic + '</div><p>' + (o.got ? 'You beat this Temple Guardian!' : 'Beat this Temple Guardian to get it.') + '</p>', acts: [{ t: 'OK', id: 'ok' }] }); }));
     $$('#mxMe [data-d]').forEach(b => b.addEventListener('click', () => { meIdx += +b.dataset.d; renderMe(); }));

@@ -565,21 +565,22 @@ html.mx-finn .pond{height:132px}
 .vsea::after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 70px rgba(6,17,28,.55)}
 #mapSvg.vsvg{position:static;display:block;flex:none;max-width:none;max-height:none;margin:0;border:0;border-radius:0;box-shadow:none;background:none;overflow:hidden}
 /* one bar for the parts and the islands: 6.1 (1)(2) 6.2 (3)(4). No room for all: only the part in view is open (.fold) */
-.vdots{position:absolute;z-index:3;left:50%;bottom:14px;transform:translateX(-50%);display:flex;align-items:center;gap:14px;padding:8px 14px;border-radius:20px;border:3px solid var(--ol);box-shadow:0 4px 0 var(--ol);max-width:calc(100% - 24px);box-sizing:border-box}
-.vsg{flex:none;display:flex;align-items:center;gap:9px}
-.vsg b{flex:none;min-width:46px;height:40px;padding:0 9px;box-sizing:border-box;display:grid;place-items:center;border-radius:11px;border:2.5px solid var(--ol);background:var(--sc,#3E8EDE);color:#fff;font:900 17px/1 "Nunito",sans-serif;text-shadow:0 1.5px 0 rgba(10,23,38,.35);cursor:pointer}
+.vdots{position:absolute;z-index:3;left:50%;bottom:14px;transform:translateX(-50%);display:flex;align-items:center;gap:9px;padding:6px 8px;border-radius:20px;border:3px solid var(--ol);box-shadow:0 4px 0 var(--ol);max-width:calc(100% - 24px);box-sizing:border-box}
+.vsg{flex:none;display:flex;align-items:center;gap:9px;padding:5px 9px 5px 5px;border-radius:15px;background:#1D3D5C}
+.vdots.fold .vsg:not(.now){padding:5px 0;background:none}
+.vsg b{flex:none;min-width:46px;height:40px;padding:0 9px;box-sizing:border-box;display:grid;place-items:center;border-radius:11px;border:2.5px solid var(--ol);font:900 17px/1 "Nunito",sans-serif;cursor:pointer}
 .vsg b:active{transform:translateY(2px)}
-.vdots.tight{gap:7px}.vdots.tight .vsg{gap:6px}
+.vdots.tight{gap:6px}.vdots.tight .vsg{gap:6px}
 .vdots.fold .vsg:not(.now) .vdot{display:none}
 .vdots.fold .vsg.now .vdot{animation:vdIn .28s cubic-bezier(.3,1.4,.5,1) backwards}
 @keyframes vdIn{from{transform:scale(.3);opacity:0}}
 html.calm .vdots .vdot{animation:none !important}
 .vdot{position:relative;flex:none;width:44px;height:44px;border-radius:50%;padding:0;display:grid;place-items:center;font-weight:900;font-size:18px;border:3px solid var(--ol)}
-.vdot.done{background:#3FC37A;color:#fff;text-shadow:0 2px 0 #1E7A49}
-.vdot.cur{background:var(--gold);color:var(--ol);box-shadow:0 0 0 4px #FFF3C4}
-.vdot.open{background:var(--cream);color:var(--ol)}
-.vdot.lock{background:#1A3550;color:#5E7A95;border-color:#0A1726}
-.vdot.foc{outline:3px solid #8EC5FF;outline-offset:2px}
+/* one meaning for the colours, on parts and islands alike: green = cleared, yellow = not finished, grey = not started */
+.vdot,.vsg b{background:#5B7087;color:#E8F0F6}
+.vdot.done,.vsg.done b{background:#48B99A;color:#fff}
+.vdot.cur,.vsg.part b{background:var(--gold);color:var(--ol)}
+.vdot.foc{box-shadow:0 0 0 3px #0F2438,0 0 0 6px #FFFDF6}
 .vtop{flex:1;display:flex;align-items:center;gap:14px;min-width:0}
 
 .startb{cursor:pointer}
@@ -779,7 +780,6 @@ html.calm .vwater,html.calm .vamb{display:none}
 .ino.g{fill:#F4F6F8;stroke:#6B7780}
 .vbar{background:#0F2438;border-bottom:3px solid var(--ol)}
 .vdots{background:#0F2438}
-.vdot.done{background:#48B99A;text-shadow:none}
 /* ===== Class Storm + Words pills on the map (Dec 2026) ===== */
 .vpills{position:absolute;top:12px;right:14px;z-index:6;display:flex;flex-direction:row-reverse;align-items:flex-start;gap:8px;max-width:calc(100% - 28px)}
 .vwords{position:relative;display:flex;align-items:center;gap:8px;min-height:var(--tap,48px);padding:6px 12px 6px 8px;border-radius:16px;
@@ -1518,9 +1518,10 @@ html.calm .kmts .kmt.sink .kmb{animation:none;transform:translateY(130px)}
     const go = i => { VM.pin = i; panTo(camFor(i)); paintBar(); };
     const dots = $('#vDots');
     dots.innerHTML = SECTIONS.map((sec, k) => {
-      let d = '<span class="vsg" data-k="' + k + '" style="--sc:' + sec.color + '">' + (SECTIONS.length > 1 ? '<b role="button" tabindex="0" aria-label="Part ' + esc(sec.id) + '">' + esc(sec.id) + '</b>' : '');
+      const isl = LEVELS.map((_, i) => i).slice(sec.from, sec.to + 1), part = isl.every(i => S.stars[i]) ? 'done' : isl.some(i => S.stars[i] || i === ci) ? 'part' : 'none';
+      let d = '<span class="vsg ' + part + '" data-k="' + k + '">' + (SECTIONS.length > 1 ? '<b role="button" tabindex="0" aria-label="Part ' + esc(sec.id) + '">' + esc(sec.id) + '</b>' : '');
       for (let i = sec.from; i <= sec.to; i++) {
-        const st = !S.unlocked[i] ? 'lock' : i === ci ? 'cur' : S.stars[i] ? 'done' : 'open';
+        const st = S.unlocked[i] && S.stars[i] ? 'done' : i === ci && S.unlocked[i] ? 'cur' : 'none';
         d += '<button class="vdot ' + st + '" data-i="' + i + '" aria-label="Island ' + (i + 1) + '">' + (i + 1) + '</button>';
       }
       return d + '</span>';
@@ -1528,14 +1529,19 @@ html.calm .kmts .kmt.sink .kmb{animation:none;transform:translateY(130px)}
     $$('.vdot', dots).forEach(b => b.addEventListener('click', () => go(+b.dataset.i)));
     $$('.vsg b', dots).forEach(b => b.addEventListener('click', () => go(SECTIONS[+b.parentNode.dataset.k].from)));
     dots.classList.remove('fold'); dots.classList.toggle('tight', SECTIONS.length > 5); VM.foc = -1;
-    if (dots.clientWidth && dots.scrollWidth > dots.clientWidth + 1) dots.classList.add('fold');
+    const long = () => dots.clientWidth && dots.scrollWidth > dots.clientWidth + 1;
+    if (long()) dots.classList.add('fold');
+    if (dots.classList.contains('fold')) {      // measured with the longest part open, so the size never jumps while the sea scrolls
+      const G = $$('.vsg', dots), was = G.findIndex(g => g.classList.contains('now')), big = G.reduce((m, g) => g.children.length > m.children.length ? g : m, G[0]);
+      G.forEach(g => g.classList.toggle('now', g === big)); if (long()) dots.classList.add('tight'); G.forEach((g, j) => g.classList.toggle('now', j === was));
+    }
   }
 
   /* ---- camera: the sea scrolls by itself (finger or mouse wheel) ---- */
   const axisLen = () => VM.land ? VM.VW : VM.VH, worldLen = () => VM.land ? VM.worldW : VM.worldH;
   const posOf = i => VM.land ? LEVELS[i].x : LEVELS[i].y;
   function clampCam(c) { const max = worldLen() - axisLen(); return max <= 0 ? 0 : Math.max(0, Math.min(max, c)); }
-  const camFor = i => clampCam(posOf(i) - axisLen() / 2 + (VM.land ? 0 : 20));
+  const camFor = i => clampCam(posOf(i) - axisLen() / 2 + (VM.land ? 0 : -16));      // upright: a little lower, so that PLAY is clear of the Kraken medal
   const calm = () => document.documentElement.classList.contains('calm') || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
   function sizeWorld() {
     const svg = $('#mapSvg'), w = Math.max(VM.worldW, VM.VW), h = Math.max(VM.worldH, VM.VH);
@@ -2459,7 +2465,7 @@ html.calm .kmts .kmt.sink .kmb{animation:none;transform:translateY(130px)}
     if (G.qi < G.qs.length - 1) { G.qi++; showQ(); return; }
     finishRound();
   }
-  const relicOf = lv => (isBoss(lv) && window.MXS && MXS.relic ? MXS.relic(SEA_ID, LEVELS.slice(0, lv).filter(L => L.boss).length) : null);
+  const relicOf = lv => (!G.daily && isBoss(lv) && window.MXS && MXS.relic ? MXS.relic(SEA_ID, LEVELS.slice(0, lv).filter(L => L.boss).length) : null);
   function finishRound() {
     if (G.daily) { if (G.daily.storm) stormDone(); else dailyDone(); return; }
     G.locked = true;
@@ -2701,8 +2707,12 @@ html.calm .kmts .kmt.sink .kmb{animation:none;transform:translateY(130px)}
     /* free water: boxes round the real pictures (plus the name and stars under them); a tentacle is about 80 wide and 100 tall */
     const R0 = svg.getBoundingClientRect(), q = R0.width ? W / R0.width : 1, boxes = $$('.isl image', svg).map(e => { const r = e.getBoundingClientRect(); return [(r.left - R0.left) * q, (r.top - R0.top) * q, (r.right - R0.left) * q, (r.bottom - R0.top) * q + 78]; }).filter(b => b[2] - b[0] > 60);
     LEVELS.forEach(L => { const g = geo(L), sd = VM.land ? -1 : (L.boss || L.x > VM.VW / 2 ? -1 : 1), bx = sd > 0 ? L.x + g.W / 2 - 16 : L.x - g.W / 2 - 80; boxes.push([bx, g.wl - 81, bx + 96, g.wl + 24]); });      // where Finn's boat waits at each island
+    const nBox = boxes.length;
+    boxes.slice().forEach(b => { const c = (b[0] + b[2]) / 2; boxes.push([c - 98, b[1] - 74, c + 98, b[1]]); });      // where the PLAY button stands over an island
     const free = (x, y) => x > 58 && x < W - 58 && y - 108 > 14 && y < yMax && boxes.every(b => x + 46 < b[0] || x - 46 > b[2] || y + 10 < b[1] || y - 104 > b[3]);
     const spots = [];
+    for (let pass = 0; pass < 2 && !spots.length; pass++) {      // a full map: no place left beside PLAY, so look again without that rule
+    if (pass) boxes.length = nBox;
     let side = 1, i = 1 + Math.floor(rnd() * 2);       // one tentacle every 3–4 islands (same places every visit)
     while (i < LEVELS.length) {
       const A = LEVELS[i - 1], B = LEVELS[i], mx = (A.x + B.x) / 2, my = (A.y + B.y) / 2; let best = null, bd = 1e9;
@@ -2712,6 +2722,7 @@ html.calm .kmts .kmt.sink .kmb{animation:none;transform:translateY(130px)}
       }
       if (best) { spots.push(best); i += 3 + Math.floor(rnd() * 2); } else i++;
       side = -side;
+    }
     }
     if (!spots.length) return;
     const sig = spots.map(p => p[0].toFixed(0) + ',' + p[1].toFixed(0)).join(';'), old = svg.querySelector('.kmts');
@@ -3252,7 +3263,7 @@ html.calm .kmts .kmt.sink .kmb{animation:none;transform:translateY(130px)}
       const art = $('.bt-b .bt-art', b), Z = k(b), W = b.offsetWidth, H = b.offsetHeight, [x, y] = at(b, $('.bt-b', b), .5, .97), here = () => $('#krkBand') === b && art.isConnected;
       b.classList.remove('mad'); b.classList.add('down'); SFX.star();
       const f = $('.fc-spr', b); if (f && window.finnLoop) finnLoop(f, 'cheer', 700);
-      if (K) {                                                       // the Kraken goes down in a whirlpool, then the sea is calm
+      if (K || G.daily) {                                            // the Kraken goes down in a whirlpool, then the sea is calm
         const h = VX.play('water.whirlpool', x, H * .78, { colors: ['#2F6FA8', '#163F70', '#BFE9F5', '#FFFFFF'], scale: 2.2, stretch: [1.5, .42], params: { debris: 0, chop: 0, spray: 6 }, ms: 3600 });
         VX.shake(.6); setTimeout(() => { h.stop(); if (here()) VX.play('water.splash', x, H * .8, { colors: C_SEA, scale: 1.6, params: { rippleReach: 1.1 } }); }, 1500);
         return;
