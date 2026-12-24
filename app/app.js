@@ -47,6 +47,56 @@
   window.addEventListener('resize', fit);
   window.addEventListener('orientationchange', () => setTimeout(fit, 120));
 
+  /* ---------- page change: a dark round window closes on the old page and opens on the new one ---------- */
+  const IRIS = window.MX_IRIS = (() => {
+    const KEY = 'mx-iris', de = document.documentElement;
+    let cv = null, raf = 0;
+    const still = () => { return de.classList.contains('calm') || matchMedia('(prefers-reduced-motion: reduce)').matches; };
+    const clear = () => { cancelAnimationFrame(raf); de.classList.remove('mx-cover'); if (cv) { cv.remove(); cv = null; } };
+    function run(open, ms) {
+      return new Promise(done => {
+        cancelAnimationFrame(raf);
+        const W = Math.ceil(innerWidth / 2), H = Math.ceil(innerHeight / 2), big = Math.hypot(W, H) / 2 * 1.12;   // half size: light for old iPads
+        if (!cv) { cv = document.createElement('canvas'); cv.setAttribute('aria-hidden', 'true'); cv.style.cssText = 'position:fixed;left:0;top:0;width:100%;height:100%;z-index:99999;pointer-events:' + (open ? 'none' : 'auto'); de.appendChild(cv); }
+        cv.width = W; cv.height = H;
+        const c = cv.getContext('2d'), t0 = performance.now();
+        const step = t => {
+          const k = Math.min(1, Math.max(0, (t - t0) / ms)), e = open ? k * k * (3 - 2 * k) * k : 1 - Math.pow(1 - k, 2.4), r = big * (open ? e : 1 - e);
+          c.globalCompositeOperation = 'source-over'; c.clearRect(0, 0, W, H); c.fillStyle = '#0A1726'; c.fillRect(0, 0, W, H);
+          if (r > .5) {
+            const path = q => { c.beginPath(); for (let i = 0; i <= 72; i++) { const a = i / 72 * 6.28319, z = q * (1 + .045 * Math.sin(a * 8 + k * 2.4)); c[i ? 'lineTo' : 'moveTo'](W / 2 + Math.cos(a) * z, H / 2 + Math.sin(a) * z); } c.closePath(); };
+            path(r + 9); c.fillStyle = '#123A5E'; c.fill(); path(r); c.globalCompositeOperation = 'destination-out'; c.fill();
+          }
+          if (de.classList.contains('mx-cover')) de.classList.remove('mx-cover');
+          if (k < 1) { raf = requestAnimationFrame(step); return; }
+          if (open) clear();
+          done();
+        };
+        raf = requestAnimationFrame(step);
+      });
+    }
+    let going = false;
+    /* leave this page for another one of the app */
+    function go(url) {
+      if (going) return; going = true; setTimeout(() => { going = false; }, 4000);
+      if (still()) { location.href = url; return; }
+      const leave = () => { try { sessionStorage.setItem(KEY, '1'); } catch (e) { } location.href = url; };
+      Promise.race([run(false, 460), new Promise(r => setTimeout(r, 900))]).then(leave);
+    }
+    /* the new page is ready (or not coming): open the window again */
+    function reveal() {
+      let on = false; try { on = !!sessionStorage.getItem(KEY); sessionStorage.removeItem(KEY); } catch (e) { }
+      if (!on && !de.classList.contains('mx-cover')) return;
+      if (still()) { clear(); return; }
+      run(true, 620);
+    }
+    /* inside one page (a fight begins): close, change, open */
+    function swap(change) { if (still() || cv) { change(); return; } run(false, 400).then(() => { change(); requestAnimationFrame(() => run(true, 560)); }); }
+    addEventListener('pageshow', e => { if (e.persisted) { going = false; try { sessionStorage.removeItem(KEY); } catch (x) { } clear(); } });
+    if (de.classList.contains('mx-cover')) setTimeout(reveal, 1500);              // slow internet: show the loading Finn instead of a dark page
+    return { go, reveal, swap };
+  })();
+
   /* ---------- the pass (30 days, from the back end) ---------- */
   function getPass() {
     try {
@@ -112,6 +162,7 @@
   function signMsg(t, bad) { const m = $('#mxSignMsg'); m.textContent = t || ''; m.className = 'si-msg' + (bad ? ' bad' : ''); }
   function signIn() {
     const box = $('#mxSignin');
+    IRIS.reveal();
     if (!box.hidden) return;
     $('#mxSplash').hidden = true;
     const P = window.MX_PICS || {};
@@ -180,7 +231,7 @@
       if (isParts(page)) { if (!core) core = await getText(CORE); page = joinSea(core, page); }
     } catch (e) {
       $('#mxSplashMsg').textContent = 'Cannot load Mathlantis. Check the internet, then try again.';
-      $('#mxSplashRetry').hidden = false;
+      $('#mxSplashRetry').hidden = false; IRIS.reveal();
       return;
     }
     const p = getPass(), island = sea && sea === qs.get('sea') && /^\d{1,2}$/.test(qs.get('island') || '') ? Number(qs.get('island')) : 0;
@@ -189,6 +240,7 @@
     window.MX_APP = { api, seaUrl, harbourUrl, signIn, signOut, lastSea, prefetch, googleName: () => (getPass() || {}).name || '', teacherUrl: C.TEACHER_URL || '' };
     if (sea) { try { localStorage.setItem(LAST_KEY, sea); } catch (e) { } }
     mount(shell, page);
+    requestAnimationFrame(() => requestAnimationFrame(IRIS.reveal));
     /* the "Add to Home Screen" card moved to Settings (Dec 2026) */
   }
   function mount(shellHtml, pageHtml) {

@@ -98,5 +98,11 @@ window.MX_PICS = {
  "word-scroll": "app/pics/word-scroll.webp",
  "wsc-new": "app/pics/wsc-new.webp",
  "wsc-fix": "app/pics/wsc-fix.webp",
- "wsc-got": "app/pics/wsc-got.webp"
+ "wsc-got": "app/pics/wsc-got.webp",
+ "fx-jet": "app/pics/fx-jet.webp",
+ "fx-splash": "app/pics/fx-splash.webp",
+ "fx-swirl": "app/pics/fx-swirl.webp",
+ "fx-gold": "app/pics/fx-gold.webp",
+ "fog-a": "app/pics/fog-a.webp",
+ "fog-b": "app/pics/fog-b.webp"
 };

@@ -47,7 +47,9 @@
   .mx-l .retry{min-height:64px;font:900 22px "Nunito",sans-serif;background:#F4B63F;color:#0A1726;border:3px solid #0A1726;border-radius:16px;box-shadow:0 5px 0 #0A1726;padding:0 34px}
   .mx-l .retry[hidden]{display:none}
   #mxSplash{grid-template-columns:minmax(0,1fr);justify-items:center;align-content:center;gap:14px}   /* minmax(0,…): the bar can never push the column wider (it was off-centre on phones) */
+  html.mx-cover::after{content:"";position:fixed;inset:0;z-index:99998;background:#0A1726}
 </style>
+<script>try{if(sessionStorage.getItem('mx-iris'))document.documentElement.classList.add('mx-cover')}catch(e){}</script>
 </head>
 <body>
 <div class="mx-l" id="mxSplash">

@@ -749,7 +749,12 @@ html.mx-img .mxu .mx-logo-word,.mxu .mx-logo-word{display:block}
 .mxu-lvup .n{position:relative;border:0}
 .mxu-lvup .n svg{position:absolute;inset:-10px;width:calc(100% + 20px);height:calc(100% + 20px);transform:rotate(-90deg);overflow:visible}
 .mxu-lvup .n b{position:relative}
-.mxu-lvup .in>.n,.mxu-lvup .in>.c{animation:none}
+/* the medal (24 Dec 2026) */
+.mxu-lvup .mdl{position:relative;width:300px;height:300px;margin-bottom:8px}.mxu-lvup .mdl svg{position:relative;z-index:1;display:block;width:100%;height:100%;overflow:visible}
+.mxu-lvup .lf>g{transform-origin:100px 100px}.mxu-lvup .lt{font:900 15px "Nunito",sans-serif;letter-spacing:.08em;fill:#8A5A16}.mxu-lvup .ln{font:900 54px "Cinzel",Georgia,serif;fill:#0A1726;transform-box:fill-box;transform-origin:center}
+.mxu-lvup .lvf{position:absolute;z-index:2;left:100%;bottom:-26px;width:150px;height:150px;margin-left:-26px}
+html.mx-phone .mxu-lvup .mdl{width:230px;height:230px}html.mx-phone .mxu-lvup .lvf{width:112px;height:112px;margin-left:-40px;bottom:-34px}
+.mxu-lvup .in>*{animation:none !important}
 /* shop: hold to buy */
 .mxu #mxBuy.hold{position:relative;overflow:hidden}
 .mxu #mxBuy .fill{position:absolute;inset:0;background:var(--mint);transform:scaleX(0);transform-origin:0 50%}
@@ -2480,7 +2485,38 @@ window.MXS = (() => {
     });
     (last || fxNoop()).onfinish = () => { el.textContent = sb; };
   }
-  const fx = { A: fxA, EZ, calm: fxCalm, spring: fxSpring, tween: fxTween, at: fxAt, burst: fxBurst, ring: fxRing, fly: fxFly, count: fxCount, roll: fxRoll };
+  /* drawn effects: a strip of frames (pics fx-*, open-source art in our flat style, see app/fx/LICENSES.txt).
+     x, y = the middle, h = height; into = the box it is drawn in (default: the layer above the page). */
+  const FXS = { jet: [6, 3], splash: [7, 1], swirl: [7, 1], gold: [7, 1] };
+  function fxSprite(name, x, y, o) {
+    o = o || {};
+    const src = (window.MX_PICS || {})['fx-' + name], q = FXS[name];
+    if (!src || !q || fxCalm()) return null;
+    const n = q[0], h = o.h || 200, w = h * q[1], d = document.createElement('i'); let i = 0;
+    d.setAttribute('aria-hidden', 'true');
+    d.style.cssText = 'position:absolute;pointer-events:none;background:url(' + src + ') 0 0/' + n * 100 + '% 100% no-repeat;width:' + w + 'px;height:' + h + 'px;left:' + (x - w / 2) + 'px;top:' + (y - h / 2) + 'px;z-index:' + (o.z == null ? 1 : o.z);
+    const box = o.into || fxLayer(); if (o.first) box.prepend(d); else box.appendChild(d);
+    const t = setInterval(() => { if (!d.isConnected) { clearInterval(t); return; } if (++i >= n) { if (!o.loop) { clearInterval(t); d.remove(); return; } i = 0; } d.style.backgroundPosition = i / (n - 1) * 100 + '% 0'; }, 1000 / (o.fps || 16));
+    d.end = () => { clearInterval(t); d.remove(); };
+    return d;
+  }
+  const fxLoad = {};
+  function fxPreload(names) { names.forEach(n => { const src = (window.MX_PICS || {})[n]; if (src && !fxLoad[n]) { fxLoad[n] = new Image(); fxLoad[n].src = src; } }); }
+  /* bubbles rise (we are under the sea: no paper confetti) */
+  function fxBubbles(n) {
+    if (fxCalm()) return;
+    const L = fxLayer(), W = L.offsetWidth, H = L.offsetHeight;
+    for (let i = 0; i < (n || 22); i++) {
+      const s = rnd(12, 40), x = rnd(.03, .97) * W, b = document.createElement('i');
+      b.style.cssText = 'position:absolute;left:' + x + 'px;top:0;width:' + s + 'px;height:' + s + 'px;border-radius:50%;box-sizing:border-box;border:' + (s > 26 ? 3 : 2.5) + 'px solid #0A1726;background:radial-gradient(circle at 34% 30%,#fff 0 17%,transparent 18%),#8FD6EC;opacity:0;will-change:transform';
+      L.appendChild(b);
+      const y0 = H + 40, y1 = H * rnd(.05, .5), dx = rnd(-40, 40);
+      fxA(b, [{ transform: 'translate(0,' + y0 + 'px) scale(.6)', opacity: 1 }, { transform: 'translate(' + dx + 'px,' + (y0 + y1) / 2 + 'px) scale(1)', opacity: 1, offset: .5 }, { transform: 'translate(' + -dx * .5 + 'px,' + y1 + 'px) scale(1.05)', opacity: 1, offset: .95 }, { transform: 'translate(' + -dx * .5 + 'px,' + y1 + 'px) scale(1.5)', opacity: 0 }], { d: rnd(1500, 2700), dl: rnd(0, 700), e: 'cubic-bezier(.3,.2,.5,1)', f: 'both' }).onfinish = () => b.remove();
+    }
+  }
+  /* another page of the app: the round window closes, the new page opens it again (app.js) */
+  const goPage = u => { if (window.MX_IRIS) MX_IRIS.go(u); else location.href = u; };
+  const fx = { sprite: fxSprite, preload: fxPreload, bubbles: fxBubbles, go: goPage, A: fxA, EZ, calm: fxCalm, spring: fxSpring, tween: fxTween, at: fxAt, burst: fxBurst, ring: fxRing, fly: fxFly, count: fxCount, roll: fxRoll };
   /* ===== Finn in the corner (Dec 2026): he pops up bottom-right, plays one reaction and says a few words, then goes down.
      finnSay(mood, text) — mood: wave · happy · combo · oops · think · cheer. Pictures: pics keys finn-<mood> (one strip of frames). ===== */
   (function () {
@@ -2811,31 +2847,43 @@ window.MXS = (() => {
     ME.level = keep; paint();                           // the real level changes when the server answers
     slot.dataset.pxp = xp; slot.dataset.plv = after.level;
   }
+  /* the level medal: gold ring with a Greek key, laurel leaves */
+  const MEDAL = lv => {
+    const I = '#0A1726'; let p = '', key = '';
+    for (let i = 0; i < 7; i++) { const d = 118 + i * 20, a = d * Math.PI / 180; p += '<path d="M0 -15C10 -7 10 7 0 15C-10 7 -10 -7 0 -15Z" transform="translate(' + (100 + Math.cos(a) * 88).toFixed(1) + ' ' + (100 + Math.sin(a) * 88).toFixed(1) + ') rotate(' + (d - 28) + ')" fill="' + (i % 2 ? '#48B99A' : '#6FD3B4') + '" stroke="' + I + '" stroke-width="4"/>'; }
+    for (let i = 0; i < 20; i++) key += '<path d="M-7 5V-5H7V2H0" transform="rotate(' + i * 18 + ' 100 100) translate(100 40)" fill="none" stroke="#8A5A16" stroke-width="3"/>';
+    return '<svg viewBox="0 0 200 200" role="img" aria-label="Level ' + (lv + 1) + '"><g class="lf"><g>' + p + '</g></g><g class="lf" transform="translate(200 0) scale(-1 1)"><g>' + p + '</g></g><circle cx="100" cy="100" r="74" fill="' + I + '"/><circle cx="100" cy="100" r="69" fill="#F4B63F"/><path d="M41 74A64 64 0 0 1 100 36" fill="none" stroke="#FFE9AE" stroke-width="5" stroke-linecap="round"/>' + key +
+      '<circle cx="100" cy="100" r="49" fill="#FFF4DC" stroke="' + I + '" stroke-width="5"/><text class="lt" x="100" y="79" text-anchor="middle">LEVEL</text><text class="ln" x="100" y="' + (lv > 98 ? 121 : 126) + '" text-anchor="middle"' + (lv > 98 ? ' style="font-size:42px"' : '') + '>' + lv + '</text></svg>';
+  };
   function levelUp(L, coins) {
     const el = document.createElement('div');
     el.className = 'mxu-lvup'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', 'Level up');
-    el.innerHTML = '<i class="pil"></i><div class="in"><h2>Level up!</h2>' +
-      '<div class="n"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="none" stroke="#0A1726" stroke-width="9"/><circle class="rf" cx="50" cy="50" r="46" fill="none" stroke="#F4B63F" stroke-width="7" stroke-linecap="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"/></svg><b>' + Math.max(1, L.level - 1) + '</b></div>' +
+    el.innerHTML = '<div class="in"><div class="mdl">' + MEDAL(Math.max(1, L.level - 1)) + '<div class="fc-spr lvf"></div></div><h2>Level up!</h2>' +
       (coins ? '<div class="c">' + COIN + '+' + coins + ' coins</div>' : '') + '<div class="k">Tap to continue</div></div>';
-    $$('.in>*', el).forEach((n, i) => { n.style.animationDelay = (i * 0.12).toFixed(2) + 's'; });
     let ready = false; setTimeout(() => { ready = true; }, fxCalm() ? 0 : 900);
-    el.addEventListener('click', () => { if (!ready) return; fxA(el, [{ opacity: 1 }, { opacity: 0 }], { d: 220, f: 'forwards' }).onfinish = () => el.remove(); });
+    el.addEventListener('click', () => { if (!ready) return; ready = false; fxA(el, [{ opacity: 1 }, { opacity: 0 }], { d: 220, f: 'forwards' }).onfinish = () => el.remove(); });
     document.body.appendChild(el);
-    if (window.finnSay) setTimeout(() => finnSay('cheer', 'Level up!', 3200), 300);
     try { if (OPTS.onLevelUp) OPTS.onLevelUp(L); } catch (e) { }
-    const n = $('.n', el), num = $('.n b', el), rf = $('.rf', el), c = $('.c', el);
-    if (fxCalm()) { rf.style.strokeDashoffset = 0; num.textContent = L.level; return; }
-    fxA($('.pil', el), [{ transform: 'scaleY(0)', opacity: 0 }, { transform: 'scaleY(1)', opacity: 1, offset: .3 }, { transform: 'scaleY(1) scaleX(.55)', opacity: 0 }], { d: 1500, dl: 150, e: EZ.out, f: 'forwards' });      // E1
-    fxA(n, [{ opacity: 0, transform: 'scale(.8)' }, { opacity: 1, transform: 'none' }], { d: 300, dl: 240, f: 'backwards' });
-    fxA(rf, [{ strokeDashoffset: 100 }, { strokeDashoffset: 0 }], { d: 750, dl: 420, e: EZ.io, f: 'forwards' }).onfinish = () => {                                                      // E4
-      num.textContent = L.level;
-      fxA(num, [{ transform: 'scale(3)', opacity: 0 }, { transform: 'scale(.9)', opacity: 1, offset: .6 }, { transform: 'scale(1)', opacity: 1 }], { d: 420, e: EZ.out });                // E3
-      const p = fxAt(n);
-      fxRing(p.x, p.y, { size: 160, to: 2.4, w: 6, d: 800 }); fxRing(p.x, p.y, { size: 160, to: 3.2, w: 3, col: '#FFD66B', d: 950, dl: 120 });                                        // E6
-      for (let i = 0; i < 3; i++) setTimeout(() => fxBurst(p.x + rnd(-90, 90), p.y - 30, { n: 12, kind: 'conf', r1: 80, r2: 220, s1: 10, s2: 18, g: -60, fall: 140, d: 1600, cols: ['#FFD66B', '#3FC37A', '#8EC5FF', '#E5533D', '#A794FF'] }), i * 150);  // E5
-      if (c) fxA(c, [{ opacity: 0, transform: 'translateY(18px)' }, { opacity: 1, transform: 'none' }], { d: 420, dl: 250, e: EZ.out, f: 'backwards' });
-    };
-    if (c) c.style.opacity = 0, setTimeout(() => { c.style.opacity = ''; }, 1170);
+    const m = $('.mdl', el), sv = $('svg', m), num = $('.ln', el), f = $('.lvf', el), later = $$('h2,.c,.k', el), sz = m.offsetWidth;
+    if (window.finnPlay) finnPlay(f, 'wave');
+    if (fxCalm()) { num.textContent = L.level; if (window.finnPlay) finnPlay(f, 'cheer'); return; }
+    [sv, f].concat(later).forEach(n => { n.style.opacity = 0; });
+    const at = (ms, fn) => setTimeout(() => { if (el.isConnected) fn(); }, ms);
+    at(180, () => fxSprite('swirl', sz / 2, sz / 2, { h: sz * 1.75, fps: 13, into: m, first: true, z: 0 }));
+    at(330, () => {                                               // the medal comes up out of the water
+      sv.style.opacity = '';
+      fxA(sv, [{ transform: 'translateY(46%) scale(.35)' }, { transform: 'translateY(-7%) scale(1.1)', offset: .55 }, { transform: 'scale(.97)', offset: .8 }, { transform: 'none' }], { d: 620 });
+      $$('.lf>g', sv).forEach(g => fxA(g, [{ transform: 'rotate(-70deg)', opacity: 0 }, { transform: 'rotate(6deg)', opacity: 1, offset: .7 }, { transform: 'none', opacity: 1 }], { d: 700, dl: 260, f: 'backwards' }));
+    });
+    at(1090, () => {
+      fxA(num, [{ transform: 'none', opacity: 1 }, { transform: 'translateY(-26px)', opacity: 0 }], { d: 170 }).onfinish = () => {
+        num.textContent = L.level;
+        fxA(num, [{ transform: 'scale(2.2)', opacity: 0 }, { transform: 'scale(.9)', opacity: 1, offset: .6 }, { transform: 'none', opacity: 1 }], { d: 340 });
+        fxSprite('gold', sz / 2, sz / 2, { h: sz * 1.5, fps: 18, into: m, first: true, z: 0 });
+      };
+    });
+    at(1200, () => { f.style.opacity = ''; fxA(f, [{ transform: 'translateY(60%) scale(.6)', opacity: 0 }, { transform: 'none', opacity: 1 }], { d: 420, e: EZ.back }); if (window.finnLoop) finnLoop(f, 'cheer', 900); });
+    later.forEach((n, i) => at(1250 + i * 130, () => { n.style.opacity = ''; fxA(n, [{ transform: 'translateY(18px)', opacity: 0 }, { transform: 'none', opacity: 1 }], { d: 360 }); }));
   }
   function status(k) {
     const el = $('#mxSync');
@@ -2946,14 +2994,14 @@ window.MXS = (() => {
     const L = seas(), last = APP && APP.lastSea ? APP.lastSea() : '';
     const pick = L.find(x => x.id === last) || L[homeIdx] || L[0];
     const u = pick && seaUrl(pick.id);
-    if (u) location.href = u; else toast('Coming soon', 'info');
+    if (u) goPage(u); else toast('Coming soon', 'info');
   }
   $$('#mxTabbar .mxu-tab').forEach(b => {
     $('.ti', b).innerHTML = TI[b.dataset.tab];
     b.addEventListener('click', () => {
       const t = b.dataset.tab;
       if (t === 'map') goMap();
-      else if (t === 'home' && OPTS.sea) { const u = harbourUrl(); if (u) location.href = u; else show('home'); }
+      else if (t === 'home' && OPTS.sea) { const u = harbourUrl(); if (u) goPage(u); else show('home'); }
       else show(t);
     });
   });
@@ -3193,7 +3241,7 @@ window.MXS = (() => {
     if (!d || !d.sea || !(d.items || []).length) return;
     const u = seaUrl(d.sea);
     if (!u) { toast('Coming soon', 'info'); return; }
-    location.href = u + '&daily=' + encodeURIComponent(d.day + ':' + d.items.map(x => x[0] + 'x' + x[1]).join(','));
+    goPage(u + '&daily=' + encodeURIComponent(d.day + ':' + d.items.map(x => x[0] + 'x' + x[1]).join(',')));
   }
   const CAL = '<svg class="dic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3" fill="#F6EBD0" stroke="#0A1726" stroke-width="2"/><path d="M3 10h18" stroke="#0A1726" stroke-width="2"/><rect x="3" y="5" width="18" height="5" rx="2" fill="#E5533D" stroke="#0A1726" stroke-width="2"/><path d="M8 3v4M16 3v4" stroke="#0A1726" stroke-width="2.4" stroke-linecap="round"/><path d="M8.5 15.5l2.2 2.2 4.6-4.6" fill="none" stroke="#2E9B62" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   function renderHome() {
@@ -3263,7 +3311,7 @@ window.MXS = (() => {
     }
     homeRightFn = homeRight;
     homeCarousel(L, hello, k => { const p = $('#mxHome .hello .bubble'); if (p) { p.innerHTML = hello(k); highlight(p); } });
-    const kb = $('#mxKrk'); if (kb) kb.addEventListener('click', () => { const y = krkSea(), u = y && seaUrl(y.id); if (u) location.href = u + '&kraken=1'; });
+    const kb = $('#mxKrk'); if (kb) kb.addEventListener('click', () => { const y = krkSea(), u = y && seaUrl(y.id); if (u) goPage(u + '&kraken=1'); });
     $$('#mxHome .h-books button').forEach(b => b.addEventListener('click', () => {
       homeBook = b.dataset.b;
       if (homeBook && bookOf(L[homeIdx]) !== homeBook) { const mine = L.map((q, i) => i).filter(i => bookOf(L[i]) === homeBook); homeIdx = mine.find(i => L[i].stars.some(q => q) && L[i].total < L[i].max) ?? mine[0]; }
@@ -3273,7 +3321,7 @@ window.MXS = (() => {
     if (pb) pb.addEventListener('click', () => {
       const x = L[homeIdx]; if (!x) return;
       if (x.id === OPTS.sea) { close(); if (OPTS.openMap) OPTS.openMap(); return; }
-      const u = seaUrl(x.id); if (u) location.href = u; else toast('Coming soon', 'info');
+      const u = seaUrl(x.id); if (u) goPage(u); else toast('Coming soon', 'info');
     });
     wLoad();
     loadHomeRanks();
@@ -3389,6 +3437,17 @@ window.MXS = (() => {
     list.forEach((r, k) => { if (r[key] !== prev) { rank = k + 1; prev = r[key]; } r.rk = rank; });
     return list;
   }
+  /* your plate starts where you were last time and passes the others, one by one */
+  function rankUp(by) {
+    const me = $('#mxBoard .lgrid .np.me'); if (!me || fxCalm()) return;
+    const rows = $$('#mxBoard .lgrid>.np'), i = rows.indexOf(me), n = Math.min(by, rows.length - 1 - i); if (i < 0 || n < 1) return;
+    const step = k => rows[k].offsetTop - rows[i].offsetTop, E = 'cubic-bezier(.34,1.3,.64,1)', kf = [], T = 480 * n;
+    me.style.position = 'relative'; me.style.zIndex = 5;
+    for (let k = n; k >= 0; k--) kf.push({ transform: 'translateY(' + step(i + k) + 'px) scale(1.02)', offset: (n - k) / n, easing: E });
+    kf[n].transform = 'none';
+    fxA(me, kf, { d: T, dl: 420, e: 'linear', f: 'backwards' }).onfinish = () => { me.style.zIndex = me.style.position = ''; const p = fxAt(me); fxSprite('gold', p.x + p.w / 2 - 50, p.y, { h: 120, fps: 18 }); };
+    for (let k = 1; k <= n; k++) fxA(rows[i + k], [{ transform: 'translateY(' + (rows[i + k - 1].offsetTop - rows[i + k].offsetTop) + 'px)' }, { transform: 'none' }], { d: 480, dl: 420 + (n - k) * 480, e: E, f: 'backwards' });
+  }
   function renderBoard() {
     if (lbTab === 'coins') lbTab = 'stars';        // Dec 2026: no coin ranking (coins are for spending)
     const sl = boardSeas();
@@ -3415,7 +3474,7 @@ window.MXS = (() => {
       if (meRaw && !top.some(r => r.me)) list += (top.length ? '<div class="lgap" aria-hidden="true">• • •</div>' : '') + '<div class="lme">' + row(me || meRaw) + '</div>';
       const unit = lbTab === 'stars' ? ' ★' : lbTab === 'coins' ? ' coins' : ' XP', key = isLv ? 'xp' : lbTab;
       if (me && me.rk) { const rk = 'mx-rk:' + lbTab + ':' + lbScope; let was = 0; try { was = +localStorage.getItem(rk) || 0; localStorage.setItem(rk, me.rk); } catch (e) { }
-        if (was && me.rk < was && window.finnSay) setTimeout(() => finnSay('combo', 'You moved up! #' + me.rk, 2800), 700); }
+        if (was && me.rk < was) { setTimeout(rankUp, 60, was - me.rk); if (window.finnSay) setTimeout(() => finnSay('combo', 'You moved up! #' + me.rk, 2800), 900); } }
       if (me && me.rk === 1) goal = 'You are #1!';
       else if (me) { const above = all.filter(r => r.rk < me.rk).pop(); if (above) goal = ((above[key] || 0) - (me[key] || 0) + 1) + unit + ' to pass #' + above.rk; }
       else if (meRaw) goal = 'Get 1' + unit + ' to join!';
