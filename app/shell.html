@@ -1981,6 +1981,81 @@ html.mx-phone .h-row{gap:8px}html.mx-phone .h-books button{min-width:52px;height
 .mxu .slot.tre.no .sw img{filter:brightness(0);opacity:.45}.mxu .slot.tre .sw em{position:absolute;font:900 38px "Nunito",sans-serif;color:#C9A57C;font-style:normal}
 .mxu .slot.tre .ist{background:var(--bc);color:#fff;font-weight:900}
 .tre-pop{width:180px;height:180px;margin:0 auto 6px}.tre-pop img{display:block;width:100%;height:100%;object-fit:contain}.tre-pop.no img{filter:brightness(0);opacity:.35}
+/* ===== Home: three real things instead of three boxes (Dec 2026): a scroll, a tear-off calendar, a temple podium in the sea ===== */
+.mxu .dw > .card.hc{position:relative;padding:0 !important;background:none;border:0;border-radius:0;box-shadow:none;height:158px;gap:0 !important;overflow:visible}
+.hc .art{position:absolute;inset:0;width:100%;height:100%;display:block;overflow:visible}
+.hc .art *{vector-effect:non-scaling-stroke}
+.mxu .dw > .card.hc h2.cz{font-size:17px;letter-spacing:1.6px}
+/* the scroll */
+.hc-w .pap{position:absolute;inset:7px 13px;}
+.hc-w .in{position:absolute;inset:0 24px;display:flex;flex-direction:column;justify-content:space-between;padding:13px 0 13px;color:var(--ink)}
+.hc-w .rod{position:absolute;top:-4px;bottom:-3px;width:27px;z-index:2}.hc-w .rod svg{display:block;width:100%;height:100%;overflow:visible}
+.hc-w .rod.l{left:0}.hc-w .rod.r{right:0}
+.hc-w .wm{display:flex;align-items:center;gap:10px}
+.hc-w .wd{flex:1;min-width:0;height:56px;display:flex;align-items:center;gap:9px;perspective:300px}
+.hc-w .wd .fl{min-width:0;flex:1}
+.hc-w .wd b{display:block;font:900 24px/1.12 "Nunito",sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hc-w .wd span{display:block;font:800 15px/1.25 "Nunito","PingFang HK","Noto Sans HK",sans-serif;color:#8A5A22;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hc-w .wp{display:flex;align-items:center;gap:8px;font:900 14px/1 "Nunito",sans-serif}
+.hc-w .wp .tr{flex:1;height:14px;border:3px solid var(--ink);border-radius:9px;background:#E3CC96;overflow:hidden;box-sizing:border-box}.hc-w .wp .tr i{display:block;height:100%;background:#48B99A;transform-origin:0 50%}
+.mxu .dw .hc .btn{flex:none;margin:0 !important;width:92px !important;height:50px !important;padding:0 !important;font-size:19px !important}
+/* the tear-off calendar */
+.hc-d .in{position:absolute;left:0;right:0;top:0;bottom:8px;color:var(--ink)}
+.hc-d h2.cz{position:absolute;left:0;right:0;top:12px;text-align:center;color:#FFF4DC}
+.hc-d .day{position:absolute;left:12px;top:49px;width:70px;bottom:13px;display:flex;flex-direction:column;align-items:center;justify-content:center;border-right:3px dashed #D9BE86;padding-right:8px}
+.hc-d .day b{font:900 35px/1.05 "Cinzel",Georgia,serif;letter-spacing:-1px}.hc-d .day span{font:900 14px/1.1 "Nunito",sans-serif;color:#C8452F;letter-spacing:1px}
+.hc-d .bd{position:absolute;left:100px;right:14px;top:47px;bottom:11px;display:flex;flex-direction:column;justify-content:center;gap:9px;min-width:0}
+.hc-d .rw{display:flex;align-items:center;gap:9px;min-width:0}
+.hc-d .rw .tx{flex:1;min-width:0;white-space:nowrap;font:900 16px/1.15 "Nunito",sans-serif}.hc-d .rw .tx small{display:block;font:800 14px/1.25 "Nunito",sans-serif;color:#4A5563}
+.mxu .dw .hc-d .drw{font-size:14px;padding:3px 8px;min-height:0}
+.hc-d .lockd{display:flex;align-items:center;gap:10px;font:900 16px/1.2 "Nunito",sans-serif}
+.hc-d .stamp{position:absolute;right:-6px;top:0;width:66px;height:66px;transform:rotate(-12deg)}
+.hc-d .pg{position:absolute;left:9px;right:9px;top:38px;bottom:8px;background:#FBF0D3;border:3px solid var(--ink);border-radius:0 0 12px 12px;transform-origin:50% 0;pointer-events:none;box-sizing:border-box}.hc-d .pg b{position:absolute;left:12px;top:22px;width:52px;text-align:center;font:900 35px/1.05 "Cinzel",Georgia,serif;color:#C9B98F}
+/* the podium: a temple standing in the sea */
+.mxu .card.hc-v{position:relative;background:#17507A;overflow:hidden;padding:0 !important;gap:0 !important}
+.hc-v .sky{position:absolute;inset:0;width:100%;height:100%}
+.hc-v h2.cz{position:absolute;margin:0 !important;z-index:3;left:0;right:0;top:7px;text-align:center;color:#4A2F12;font-size:16px !important;letter-spacing:2px !important}
+.hc-v .roof{position:absolute;z-index:2;left:-3px;right:-3px;top:-3px;height:38px;width:calc(100% + 6px)}.hc-v .roof *{vector-effect:non-scaling-stroke}
+.hc-v .sidep{position:absolute;z-index:1;top:34px;bottom:0;width:20px;left:5px;height:calc(100% - 30px)}.hc-v .sidep+.sidep{left:auto;right:5px}
+.hc-v .cols{position:absolute;z-index:1;left:9%;right:9%;bottom:0;top:36px;display:flex;align-items:flex-end;justify-content:center;gap:6%}
+.hc-v .cl{position:relative;flex:1;max-width:150px;min-width:0;display:flex;flex-direction:column;align-items:center}
+.hc-v .cl .who{position:relative;display:flex;flex-direction:column;align-items:center;z-index:2;margin-bottom:-6px}
+.hc-v .cl .mx-av{width:40px !important;height:40px !important}.hc-v .c1 .mx-av{width:48px !important;height:48px !important}
+.hc-v .cl .lau{position:absolute;left:50%;top:-6px;width:74px;height:58px;margin-left:-37px}
+.hc-v .cl em{position:relative;z-index:3;margin-top:-7px;font:900 13px/1.2 "Nunito","PingFang HK","Noto Sans HK",sans-serif;padding:1px 8px;border:2.5px solid var(--ink);border-radius:9px;background:var(--cream);color:var(--ink);max-width:104px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;box-sizing:border-box}
+.hc-v .cl.me em{background:var(--gold)}
+.hc-v .pil{display:block;width:100%;max-width:96px;overflow:visible}
+.hc-v .c1 .pil{height:68px}.hc-v .c2 .pil{height:54px}.hc-v .c3 .pil{height:42px}
+.hc-v .sea{position:absolute;z-index:4;left:-60px;right:-60px;bottom:-2px;height:28px;background-repeat:repeat-x;background-size:60px 28px}
+.hc-v .sea.b{z-index:0;bottom:12px;opacity:1;left:-90px}
+.hc-v .goal2{position:absolute;z-index:5;left:50%;bottom:4px;transform:translateX(-50%);white-space:nowrap;font:900 13px/1.2 "Nunito",sans-serif;color:#FFF4DC;background:rgba(10,23,38,.82);border-radius:8px;padding:3px 9px}
+html.mx-land .mxu .home .voy.hc-v{min-height:186px}
+html.mx-port:not(.mx-phone) .mxu .home .voy.hc-v{height:168px;overflow:hidden}
+html.mx-phone .mxu .home .voy.hc-v{height:176px;flex:none}
+@keyframes hcSea{to{transform:translateX(60px)}}
+.hc-v .sea:not(.b){animation:hcSea 5s linear infinite;will-change:transform}
+html.calm .hc-v .sea:not(.b){animation:none}
+.hc-v .pn{position:absolute;left:0;right:0;bottom:0;text-align:center;font:900 24px/1 "Cinzel",Georgia,serif;color:#5A3A12;z-index:2}
+.hc-v .c1 .pn{bottom:26px;font-size:24px}.hc-v .c2 .pn{bottom:26px;color:#3C4C57;font-size:15px}.hc-v .c3 .pn{display:none}
+.mxu .dw .hc-d .btn{width:88px !important}.mxu .dw .hc-d .btn.dagain{width:112px !important;height:40px !important;font-size:16px !important}
+.hc-d .day{width:62px;left:10px}.hc-d .bd{left:90px;right:14px}
+/* ===== small motion everywhere (Dec 2026). Only transform, opacity and one clip: light enough for old iPads ===== */
+.isle .ia .stn{overflow:hidden;padding-top:16px;box-sizing:content-box}
+.isle .dg{display:flex;align-items:flex-end;height:100%;transform-origin:50% 100%;will-change:transform}
+.isle .bk,.isle .pl{will-change:transform}
+.isle .rip{position:absolute;left:50%;bottom:-10px;width:210px;height:52px;margin-left:-105px;border-radius:50%;border:4px solid #BDE9F6;opacity:0;pointer-events:none;box-sizing:border-box}
+.isle .dp{position:absolute;left:50%;bottom:10px;width:19px;height:25px;margin-left:-9px;pointer-events:none;opacity:0}.isle .dp svg{display:block;width:100%;height:100%}
+.isle.mid .wv{animation:hmWv 2.6s ease-in-out infinite alternate}
+@keyframes hmWv{from{transform:translateX(-4px)}to{transform:translateX(5px) scaleY(1.06)}}
+.hbw{flex:none;transform-origin:50% 90%;will-change:transform}
+.krk-al img{animation:hmPeek 3.4s ease-in-out infinite;transform-origin:50% 100%}
+@keyframes hmPeek{0%,60%,100%{transform:none}70%{transform:translateY(-5px) rotate(-4deg)}80%{transform:translateY(-5px) rotate(4deg)}90%{transform:translateY(1px)}}
+.seg button.on,.h-books button.on,.cabfoot .chips button.on{position:relative}
+.segp{position:absolute;inset:0;border-radius:inherit;z-index:0;transform-origin:0 50%}
+.seg button>:not(.segp){position:relative;z-index:1}.seg .segt{position:relative;z-index:1;display:inherit;align-items:inherit;gap:inherit}
+.kp-coin{position:absolute;pointer-events:none}
+html.calm .isle.mid .wv,html.calm .krk-al img{animation:none}
+@media (prefers-reduced-motion:reduce){.isle.mid .wv,.krk-al img,.hc-v .sea{animation:none}}
 /* ---- Word Scrolls game: real scrolls ---- */
 .wr-pips{gap:8px;align-items:center;justify-content:center}
 .wr-pips i{flex:0 1 46px;height:48px;border:0;border-radius:0;background:url(app/pics/wsc-new.webp) center/contain no-repeat;opacity:.55}
@@ -3017,19 +3092,22 @@ window.MXS = (() => {
     $('#mxScreens').hidden = false;
     Object.keys(SCR).forEach(k => { $('#' + SCR[k]).hidden = k !== name; });
     if (name !== 'shop') shopSel = {};
+    if (name !== screen) MO.left();
+    if (name === 'home' && prev && prev !== 'home' && window.finnHide) finnHide();
     screen = name; document.documentElement.dataset.scr = name;
     document.documentElement.classList.toggle('mx-onhome', name === 'home');   // the Add-to-Home-Screen card only shows on Home
     document.body.className = 'tabs';
     setTab(name === 'teach' ? 'set' : name === 'words' ? (OPTS.sea ? 'map' : 'home') : name);
-    if (name === 'home') renderHome(); else if (name === 'board') openBoard(); else if (name === 'me') renderMe(); else if (name === 'shop') renderShop(); else if (name === 'teach') renderTeach(); else if (name === 'words') renderWords(); else renderSet();
+    if (name === 'home') renderHome(); else if (name === 'board') openBoard(); else if (name === 'me') renderMe(); else if (name === 'shop') renderShop(); else if (name === 'teach') renderTeach(); else if (name === 'words') { renderWords(); MO.wordsIn(); } else renderSet();
     window.scrollTo(0, 0);
+    if (prev && prev !== name) MO.tab(name);
     if (prev && prev !== name) pageIn($('#' + SCR[name]), TAB_ORDER.indexOf(name) > TAB_ORDER.indexOf(prev) ? 1 : -1);
   }
   /* G2 + G3: the new page slides in from the side it lives on; its parts arrive one after another */
   function pageIn(el, dir) {
     if (!el) return;
     fxA(el, [{ opacity: 0, transform: 'translateX(' + (dir * 44) + 'px)' }, { opacity: 1, transform: 'none' }], { d: 340, e: EZ.out });
-    $$('.card,.stat,.hello,.h-sec,.seg,.srow,.lrow,.mx-item,.carousel,.btn.play', el).filter(c => !c.closest('.ctrack')).slice(0, 10)
+    $$('.card,.stat,.hello,.h-sec,.srow,.carousel,.btn.play', el).filter(c => !c.closest('.ctrack') && !c.classList.contains('hc')).slice(0, 10)
       .forEach((c, k) => fxA(c, [{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }], { d: 360, dl: 90 + k * 45, f: 'backwards' }));
   }
   function close() {
@@ -3132,6 +3210,7 @@ window.MXS = (() => {
     shv.addEventListener('pointerup', e => { if (!sx) return; const dx = e.clientX - sx[0], dy = e.clientY - sx[1]; sx = null; if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) turn(dx < 0 ? 1 : -1); });
     shv.addEventListener('pointercancel', () => { sx = null; });
     $$('#mxShop .mx-item').forEach(b => b.addEventListener('click', () => { shopSel[shopCat] = b.dataset.id; renderShop(); }));
+    MO.shop();
     const bb = $('#mxBuy');
     if (bb && bb.dataset.act === 'buy') {        // H6: hold the button until it fills, then it is bought
       let ha = null, done = false;
@@ -3248,7 +3327,172 @@ window.MXS = (() => {
   let homeBook = '';
   /* ===================== HOME: hello, continue your voyage, you, top voyagers ===================== */
   let homeIdx = -1, homeLv = null, homeLvKey = '', homeRightFn = null, HC = null;
-  function homeRefreshRight() { const r = $('#mxHomeR'); if (screen === 'home' && r && homeRightFn) r.innerHTML = homeRightFn(); }
+  function homeRefreshRight() { const r = $('#mxHomeR'); if (screen === 'home' && r && homeRightFn) { r.innerHTML = homeRightFn(); if (r.__go) MO.cards(); } }
+  /* ===================== Home: the scroll, the calendar and the podium (Dec 2026) ===================== */
+  const HA = (() => {
+    const O = '#0A1726', P = ' stroke="' + O + '" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"';
+    const paper = '<svg class="art" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0,2 L9,1 12,3.5 15,1 38,2 60,.6 63,3.4 66,1 88,2 100,.8 100,98 92,99.5 70,98 67,95.5 64,98.6 40,99.4 21,98 18,95.6 15,98.8 0,98Z" fill="#F6E7C1"' + P + '/>' +
+      '<path d="M0,3.5 L7,3 8.6,30 6.4,62 8,97 0,97Z M100,3 L93.4,3.4 91.8,34 93.8,66 92,98 100,97Z" fill="#DDC188"/><path d="M8,3 L11,3 10,40 11.4,97 8,97 6.4,62 8.6,30Z M92,3 L89.6,3 90.4,50 89,97 92,98 93.8,66 91.8,34Z" fill="#EBD5A2"/>' +
+      '<path d="M24,86 l11,-3 9,3 -6,5 -11,1z M70,9 l9,-2 6,3 -7,4z M58,60 l6,-2 4,4 -6,3z" fill="#EDDBAF"/></svg>';
+    const rod = '<svg viewBox="0 0 27 168" preserveAspectRatio="none" aria-hidden="true"><path d="M4,14 H23 V154 H4Z" fill="#B06A32"' + P + '/><path d="M5.6,16 H10 V152 H5.6Z" fill="#D08C4C"/><path d="M18.4,16 H21.6 V152 H18.4Z" fill="#85491F"/><path d="M12,34 v22 M15,70 v30 M12,112 v20" stroke="#85491F" stroke-width="2" stroke-linecap="round"/>' +
+      ['M', ''].map((_, i) => '<g transform="' + (i ? 'translate(0,168) scale(1,-1)' : '') + '"><path d="M1.5,13 H25.5 V21 H1.5Z" fill="#F4B63F"' + P + '/><path d="M6,13 Q4,2 13.5,1.5 Q23,2 21,13Z" fill="#F4B63F"' + P + '/><path d="M9,10 Q8.5,5 13,4.4" fill="none" stroke="#FFE7A6" stroke-width="2.6" stroke-linecap="round"/><path d="M19,14.6 H24 V19.4 H19Z" fill="#C9812A"/></g>').join('') + '</svg>';
+    const cal = '<svg class="art" viewBox="0 0 300 158" preserveAspectRatio="none" aria-hidden="true"><path d="M14,30 H286 V150 Q286,157 279,157 H21 Q14,157 14,150Z" fill="#D9BE86"' + P + '/><path d="M11,30 H289 V145 Q289,153 281,153 H19 Q11,153 11,145Z" fill="#EBD5A2"' + P + '/><path d="M8,30 H292 V141 Q292,149 284,149 H16 Q8,149 8,141Z" fill="#FBF0D3"' + P + '/>' +
+      '<path d="M283,147.4 L290.4,139 V134 L276,147.4Z" fill="#EBD5A2"/><path d="M8,40 V18 Q8,8 18,8 H282 Q292,8 292,18 V40Z" fill="#D9543B"' + P + '/><path d="M9.6,31 H290.4 V38.4 H9.6Z" fill="#B23C28"/><path d="M14,13 Q15,10.4 20,10.4 H150 L141,14.4 H14Z" fill="#EE7B5E"/>' +
+      [46, 254].map(x => '<ellipse cx="' + x + '" cy="17" rx="7" ry="5" fill="#7E2417"/><path d="M' + (x - 4.5) + ',17 V5 Q' + (x - 4.5) + ',-1 ' + x + ',-1 Q' + (x + 4.5) + ',-1 ' + (x + 4.5) + ',5 V12" fill="none" stroke="' + O + '" stroke-width="8" stroke-linecap="round"/><path d="M' + (x - 4.5) + ',17 V5 Q' + (x - 4.5) + ',-1 ' + x + ',-1 Q' + (x + 4.5) + ',-1 ' + (x + 4.5) + ',5 V12" fill="none" stroke="#C9D6E3" stroke-width="3.4" stroke-linecap="round"/>').join('') + '</svg>';
+    const roof = '<svg class="roof" viewBox="0 0 400 38" preserveAspectRatio="none" aria-hidden="true"><path d="M0,0 H400 V29 H0Z" fill="#E2C590"' + P + '/><path d="M0,2 H400 V7 H0Z" fill="#F3DFB2"/><path d="M0,23 H400 V28 H0Z" fill="#C4A06A"/><path d="M0,29 H400 V37 H0Z" fill="#CFAE78"' + P + '/>' +
+      '<path d="M30,10 l14,-1 5,4 -9,4 -11,-2z M350,12 l12,-2 6,5 -10,3z M96,15 l7,-1 2,4 -8,1z M305,8 l8,0 1,4 -8,0z" fill="#D3B27C"/></svg>';
+    const pil = (n, c) => '<svg class="pil" viewBox="0 0 96 64" preserveAspectRatio="none" aria-hidden="true"><path d="M12,16 H84 V70 H12Z" fill="' + c[0] + '" stroke="' + O + '" stroke-width="3" vector-effect="non-scaling-stroke"/><path d="M14,17 H24 V70 H14Z" fill="' + c[1] + '"/><path d="M70,17 H82.5 V70 H70Z" fill="' + c[2] + '"/><path d="M4,2 H92 V16 H4Z" fill="' + c[0] + '" stroke="' + O + '" stroke-width="3" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><path d="M6,3.4 H90 V7 H6Z" fill="' + c[1] + '"/><path d="M34,18 V70 M61,18 V70" stroke="' + c[2] + '" stroke-width="3" vector-effect="non-scaling-stroke"/></svg><b class="pn">' + n + '</b>';
+    const side = '<svg class="sidep" viewBox="0 0 22 150" preserveAspectRatio="none" aria-hidden="true"><path d="M3,12 H19 V152 H3Z" fill="#C9AE7F"' + P + '/><path d="M5,13 H9 V150 H5Z" fill="#E6D3A4"/><path d="M14.6,13 H17.6 V150 H14.6Z" fill="#A58A5C"/><path d="M0,0 H22 V12 H0Z" fill="#DDC393"' + P + '/></svg>';
+    const back = '<svg class="sky" viewBox="0 0 400 190" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><path d="M150,0 H205 L120,190 H20Z M250,0 H280 L330,190 H262Z" fill="#1F6290"/><path d="M84,70 h20 v7 h-3 v120 h-14 v-120 h-3z M300,58 h22 v8 h-3 v140 h-16 v-140 h-3z M138,92 h14 v5 h-2 v100 h-10 v-100 h-2z M252,86 h14 v5 h-2 v100 h-10 v-100 h-2z" fill="#2A749F"/></svg>';
+    const leaf = (x, y, r) => '<path transform="translate(' + x + ',' + y + ') rotate(' + r + ')" d="M0,0 Q5,-6 0,-13 Q-5,-6 0,0Z" fill="#5CC0A4" stroke="' + O + '" stroke-width="2"/>';
+    const half = [[14, 50, -62], [8, 40, -40], [5, 28, -18], [8, 17, 8]].map(q => leaf(...q)).join('');
+    const lau = '<svg class="lau" viewBox="0 0 74 58" aria-hidden="true">' + half + '<g transform="translate(74,0) scale(-1,1)">' + half + '</g></svg>';
+    const wv = (a, b) => "url('data:image/svg+xml," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 24"><path d="M-2,10 Q13,-3 30,8 Q45,17 62,6 V26 H-2Z" fill="' + a + '" stroke="' + O + '" stroke-width="3"/><path d="M4,12 Q15,4 27,11" fill="none" stroke="' + b + '" stroke-width="3" stroke-linecap="round"/></svg>') + "')";
+    const isle = '<svg width="54" height="46" viewBox="0 0 54 46" aria-hidden="true"><path d="M3,33 Q8,24 27,24 Q46,24 51,33 Q46,43 27,43 Q8,43 3,33Z" fill="#B9A57B"' + P + '/><path d="M6,31 Q12,25 27,25 Q42,25 48,31 Q38,35 27,34 Q14,35 6,31Z" fill="#8DB24E"/><path d="M17,15 V11 Q17,3 27,3 Q37,3 37,11 V15" fill="none" stroke="' + O + '" stroke-width="8"/><path d="M17,15 V11 Q17,3 27,3 Q37,3 37,11 V15" fill="none" stroke="#C9D6E3" stroke-width="3"/><path d="M12,14 H42 V31 Q42,34 39,34 H15 Q12,34 12,31Z" fill="#F4B63F"' + P + '/><path d="M36,16 H40.4 V32 H36Z" fill="#D8942B"/><circle cx="27" cy="22" r="3.2" fill="' + O + '"/><path d="M27,23 V28" stroke="' + O + '" stroke-width="3" stroke-linecap="round"/></svg>';
+    const stamp = '<svg class="stamp" viewBox="0 0 74 74" aria-hidden="true"><path d="M37,3 L44,8 52,5 56,13 65,14 65,23 72,29 68,37 72,45 65,51 65,60 56,61 52,69 44,66 37,71 30,66 22,69 18,61 9,60 9,51 2,45 6,37 2,29 9,23 9,14 18,13 22,5 30,8Z" fill="#48B99A"' + P + '/><circle cx="37" cy="37" r="22" fill="#5FD0B0" stroke="#2F8A72" stroke-width="3"/><path d="M26,38 L34,46 49,29" fill="none" stroke="' + O + '" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><path d="M26,38 L34,46 49,29" fill="none" stroke="#FFF4DC" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    return { side, back, paper, rod, cal, roof, pil, lau, wv, isle, stamp, S1: ['#F0C55C', '#FBE3A0', '#CE9430'], S2: ['#CBD3D6', '#E8EEF0', '#9FACB3'], S3: ['#D39A68', '#EDBE93', '#A86F42'] };
+  })();
+  const hcPodium = (cols, goal) => '<div class="card voy hc hc-v">' + HA.back + HA.side + HA.side + HA.roof + '<h2 class="cz">TOP VOYAGERS</h2><i class="sea b" style="background-image:' + HA.wv('#2B77A6', '#6FC0E0') + '"></i><div class="cols">' + cols + '</div><i class="sea" style="background-image:' + HA.wv('#3E9CC8', '#BDE9F6') + '"></i>' + (goal ? '<span class="goal2">' + goal + '</span>' : '') + '</div>';
+  const hcCol = (r, k) => r ? '<div class="cl c' + k + (r.me ? ' me' : '') + '"><div class="who">' + (k === 1 ? HA.lau : '') + avatar(r.name, r.a) + '<em>' + esc(shortName(r.name)) + '</em></div>' + HA.pil(k, HA['S' + k]) + '</div>' : '<div class="cl"></div>';
+  /* ===================== small motion on every page (Dec 2026) ===================== */
+  const MO = (() => {
+    const DROP = '<svg viewBox="0 0 12 16"><path d="M6,1 Q11,9 6,15 Q1,9 6,1Z" fill="#8FD6EC" stroke="#0A1726" stroke-width="1.8"/></svg>';
+    /* run f when the page can really be seen (after the loading screen and the round window) */
+    function seen(f, n) { const sp = document.getElementById('mxSplash'), de = document.documentElement; if ((n || 0) < 60 && ((sp && !sp.hidden) || de.classList.contains('mx-cover'))) setTimeout(() => seen(f, (n || 0) + 1), 100); else setTimeout(f, 60); }
+    /* --- Home: the three cards arrive, each in its own way; once per visit --- */
+    let did = {}, vis = false;
+    const fresh = () => { if (vis) return false; vis = true; did = {}; return true; };       // the first drawing of Home since the student came here
+    function scroll(c) {
+      const p = $('.pap', c), l = $('.rod.l', c), r = $('.rod.r', c), half = c.offsetWidth / 2 - 27;
+      fxA(p, [{ clipPath: 'inset(-10px 46% -10px 46%)' }, { clipPath: 'inset(-10px 0% -10px 0%)' }], { d: 720, dl: 120, e: EZ.io, f: 'backwards' });
+      fxA(l, [{ transform: 'translateX(' + half + 'px)' }, { transform: 'none' }], { d: 720, dl: 120, e: EZ.io, f: 'backwards' });
+      fxA(r, [{ transform: 'translateX(' + -half + 'px)' }, { transform: 'none' }], { d: 720, dl: 120, e: EZ.io, f: 'backwards' });
+      fxA($('.tr i', c), [{ transform: 'scaleX(0)' }, { transform: 'none' }], { d: 700, dl: 800, f: 'backwards' });
+    }
+    function calendar(c) {                          // yesterday's page is torn off; a finished day gets its stamp
+      const pg = document.createElement('i'); pg.className = 'pg'; { const y = new Date(Date.now() + 8 * 3600e3 - 864e5); pg.innerHTML = '<b>' + y.getUTCDate() + '</b>'; } $('.in', c).appendChild(pg);
+      if (fxCalm()) { pg.remove(); return; }
+      fxA(pg, [{ transform: 'none', opacity: 1 }, { transform: 'rotate(-3deg) translateY(4px)', opacity: 1, offset: .25 }, { transform: 'translate(-46px,120px) rotate(-24deg)', opacity: 1, offset: .8 }, { transform: 'translate(-60px,170px) rotate(-30deg)', opacity: 0 }], { d: 780, dl: 260, e: 'cubic-bezier(.5,0,.8,.6)', f: 'both' }).onfinish = () => pg.remove();
+      fxA($('.day b', c), [{ transform: 'scale(.6)' }, { transform: 'scale(1.14)', offset: .6 }, { transform: 'none' }], { d: 420, dl: 640, f: 'backwards' });
+      const st = $('.stamp', c); if (st) fxA(st, [{ transform: 'rotate(14deg) scale(2.4)', opacity: 0 }, { transform: 'rotate(-14deg) scale(.9)', opacity: 1, offset: .7 }, { transform: 'rotate(-12deg)', opacity: 1 }], { d: 360, dl: 1080, e: EZ.in, f: 'backwards' });
+      const lk = $('.lockd svg', c); if (lk) fxA(lk, [{ transform: 'none' }, { transform: 'rotate(-9deg)', offset: .25 }, { transform: 'rotate(8deg)', offset: .5 }, { transform: 'rotate(-5deg)', offset: .75 }, { transform: 'none' }], { d: 480, dl: 1150 });
+    }
+    function podium(c) {                            // the pillars rise out of the sea: 3, 2, 1
+      [3, 2, 1].forEach((k, i) => { const q = $('.c' + k, c); if (!q) return;
+        fxA(q, [{ transform: 'translateY(130%)' }, { transform: 'translateY(-5%)', offset: .7 }, { transform: 'none' }], { d: 620, dl: 200 + i * 230, e: EZ.soft, f: 'backwards' });
+        const w = $('.mx-av', q); if (w) fxA(w, [{ transform: 'none' }, { transform: 'translateY(-14px) scale(.96,1.05)', offset: .45 }, { transform: 'scale(1.06,.93)', offset: .8 }, { transform: 'none' }], { d: 440, dl: 700 + i * 230 }); });
+      const la = $('.lau', c); if (la) fxA(la, [{ transform: 'scale(.2)', opacity: 0 }, { transform: 'scale(1.12)', opacity: 1, offset: .65 }, { transform: 'none', opacity: 1 }], { d: 420, dl: 1250, f: 'backwards' });
+      const g = $('.goal2', c); if (g) fxA(g, [{ opacity: 0 }, { opacity: 1 }], { d: 260, dl: 1450, f: 'backwards' });
+    }
+    function cards() {
+      if (screen !== 'home') return;
+      const w = $('#mxHomeR .hc-w'), d = $('#mxHomeR .hc-d'), v = $('#mxHomeR .hc-v');
+      if (w && !did.w) { did.w = 1; scroll(w); }
+      if (d && d.dataset.key !== 'wait' && !did.d) { did.d = 1; calendar(d); }
+      if (v && $('.c1', v) && !did.v) { did.v = 1; podium(v); }
+      stats();
+    }
+    function stats() {
+      if (did.s) return; did.s = 1;
+      $$('#mxHomeR .stat').forEach((s, i) => { const ic = $('svg,img', s); if (ic) fxA(ic, [{ transform: 'scale(.4) rotate(-50deg)' }, { transform: 'scale(1.18) rotate(8deg)', offset: .6 }, { transform: 'none' }], { d: 520, dl: 160 + i * 120, f: 'backwards' }); });
+      const b = $('#mxHomeR .stat b'), n = b && b.firstChild; if (n && n.nodeType === 3 && +n.data) { const to = +n.data; fxTween(800, k => { n.data = Math.round(to * k); }); }
+    }
+    /* the word on the scroll turns over every few seconds */
+    let wt = 0;
+    function words() {
+      clearInterval(wt);
+      wt = setInterval(() => {
+        const f = $('#mxHomeR .hc-w .fl'); if (screen !== 'home' || document.hidden || !f || HW.set.length < 2) return;
+        HW.i++; const o = HW.set[HW.i % HW.set.length];
+        if (fxCalm()) { f.innerHTML = hwFace(o); return; }
+        fxA(f, [{ transform: 'none', opacity: 1 }, { transform: 'rotateX(80deg)', opacity: .2 }], { d: 180, e: EZ.in, f: 'forwards' }).onfinish = () => { f.getAnimations().forEach(a => a.cancel()); f.innerHTML = hwFace(o); fxA(f, [{ transform: 'rotateX(-80deg)', opacity: .2 }, { transform: 'none', opacity: 1 }], { d: 260 }); };
+      }, 3600);
+    }
+    /* --- Home: a chapter comes up out of the sea --- */
+    function landed(card) {
+      if (!card || fxCalm()) return;
+      const ia = $('.ia', card); if (!ia) return;
+      [0, 170].forEach(dl => { const r = document.createElement('i'); r.className = 'rip'; ia.prepend(r); fxA(r, [{ transform: 'scale(.45)', opacity: .95 }, { transform: 'scale(1.32)', opacity: 0 }], { d: 760, dl, f: 'both' }).onfinish = () => r.remove(); });
+      for (let i = 0; i < 6; i++) { const d = document.createElement('i'), s = i < 3 ? -1 : 1, x = s * rnd(40, 105), h = rnd(46, 96); d.className = 'dp'; d.innerHTML = DROP; ia.appendChild(d);
+        fxA(d, [{ transform: 'translate(' + s * 26 + 'px,0) scale(.5) rotate(' + s * 20 + 'deg)', opacity: 1 }, { transform: 'translate(' + x * .7 + 'px,' + -h + 'px) scale(1) rotate(' + s * 50 + 'deg)', opacity: 1, offset: .45 }, { transform: 'translate(' + x + 'px,14px) scale(.7) rotate(' + s * 160 + 'deg)', opacity: 0 }], { d: rnd(520, 680), e: 'linear', f: 'both' }).onfinish = () => d.remove(); }
+      const bk = $('.bk', card); if (bk) fxA(bk, [{ transform: 'none' }, { transform: 'translateY(-9px) scale(1.05)', offset: .4 }, { transform: 'none' }], { d: 380 });
+      const st = $('.st', card), m = st && st.textContent.match(/(\d+) \/ (\d+)/); if (m && +m[1]) fxTween(520, k => { st.textContent = '★ ' + Math.round(m[1] * k) + ' / ' + m[2]; });
+    }
+    let bx = 0;
+    const lean = v => { const b = $('.hbw'); if (!b || fxCalm()) return; bx += (Math.max(-1, Math.min(1, v)) - bx) * .25; b.style.transform = Math.abs(bx) < .01 ? '' : 'translateX(' + (-bx * 14).toFixed(1) + 'px) rotate(' + (bx * 9).toFixed(2) + 'deg)'; };
+    const calmBoat = () => { const b = $('.hbw'); if (!b || !b.style.transform) return; const from = b.style.transform; b.style.transform = ''; bx = 0; fxA(b, [{ transform: from }, { transform: 'rotate(-3deg)', offset: .5 }, { transform: 'none' }], { d: 520 }); };
+    /* PLAY: Finn sails off first, then the page changes */
+    function sail(go) {
+      const b = $('.hbw'); if (!b || fxCalm()) { go(); return; }
+      fxA(b, [{ transform: 'none' }, { transform: 'translateX(-16px) rotate(-5deg)', offset: .25 }, { transform: 'translateX(130px) rotate(5deg)' }], { d: 430, e: 'cubic-bezier(.5,0,.75,.4)', f: 'forwards' }); setTimeout(go, 300);
+    }
+    /* --- top menu: every picture moves in its own way --- */
+    const TABK = {
+      home: [{ transform: 'none' }, { transform: 'rotate(-14deg) translateY(-2px)', offset: .25 }, { transform: 'rotate(11deg)', offset: .55 }, { transform: 'rotate(-5deg)', offset: .8 }, { transform: 'none' }],
+      board: [{ transform: 'none' }, { transform: 'scale(1.16,.78)', offset: .2 }, { transform: 'translateY(-9px) scale(.94,1.12)', offset: .5 }, { transform: 'scale(1.1,.88)', offset: .8 }, { transform: 'none' }],
+      shop: [{ transform: 'none' }, { transform: 'rotate(-8deg) scale(1.06)', offset: .15 }, { transform: 'rotate(8deg) scale(1.1)', offset: .35 }, { transform: 'rotate(-6deg) scale(1.1)', offset: .55 }, { transform: 'scale(1.14,.86)', offset: .8 }, { transform: 'none' }],
+      me: [{ transform: 'scale(1,.4)' }, { transform: 'scale(.94,1.16)', offset: .55 }, { transform: 'scale(1.04,.95)', offset: .8 }, { transform: 'none' }],
+    };
+    function tab(t) {
+      const i = $(t === 'set' ? '#mxGear img' : '#mxTabbar .mxu-tab[data-tab="' + t + '"] .ti img'); if (!i) return;
+      i.style.transformOrigin = t === 'set' ? '50% 50%' : '50% 90%';
+      fxA(i, t === 'set' ? [{ transform: 'none' }, { transform: 'rotate(150deg)', offset: .7 }, { transform: 'rotate(135deg)' }] : TABK[t], { d: 620, e: EZ.soft });
+      if (t === 'shop' && !fxCalm()) { const p = fxAt(i); fxFly(COIN, p, { x: p.x + 26, y: p.y + 4 }, { s: 15, lift: -30, d: 560, dl: 120 }); }
+    }
+    /* --- tab switches: the gold plate slides from the old choice to the new one --- */
+    const segWas = {};
+    function segs(root) {
+      $$('.seg', root).forEach((g, i) => {
+        const on = $('button.on', g); if (!on || !on.offsetWidth) return;
+        const key = root.id + i + ($('button', g).textContent || ''), was = segWas[key], x = on.offsetLeft, w = on.offsetWidth; segWas[key] = { x, w };
+        if (!was || Math.abs(was.x - x) < 2 || fxCalm()) return;
+        const p = document.createElement('i'); p.className = 'segp'; p.style.background = getComputedStyle(on).backgroundColor;
+        const t = document.createElement('span'); t.className = 'segt'; while (on.firstChild) t.appendChild(on.firstChild); on.appendChild(p); on.appendChild(t); on.style.background = 'transparent';
+        fxA(p, [{ transform: 'translateX(' + (was.x - x) + 'px) scaleX(' + (was.w / w).toFixed(3) + ')' }, { transform: 'none' }], { d: 330, e: 'cubic-bezier(.3,1.35,.5,1)' }).onfinish = () => { if (!on.isConnected) return; on.style.background = ''; while (t.firstChild) on.insertBefore(t.firstChild, p); p.remove(); t.remove(); };
+      });
+    }
+    const pop1 = (els, o) => els.forEach((e, i) => fxA(e, o.kf, { d: o.d || 360, dl: (o.dl || 0) + Math.min(i, o.max || 14) * (o.st || 40), e: o.e, f: 'backwards' }));
+    /* --- Ranks --- */
+    function board() {
+      const R = $('#mxBoard'); segs(R);
+      const rows = $$('.lgrid .mx-lbrow', R); if (!rows.length) return;
+      const sig = lbTab + '|' + lbScope + '|' + rows.length; if (R.__sig === sig) return; R.__sig = sig;
+      pop1(rows, { kf: [{ transform: 'translateX(46px)', opacity: 0 }, { transform: 'translateX(-4px)', opacity: 1, offset: .7 }, { transform: 'none', opacity: 1 }], st: 45, d: 400 });
+      pop1(rows.slice(0, 3).map(r => $('.rk img,.rk svg,.medal,img[src*="i-m"]', r)).filter(Boolean), { kf: [{ transform: 'rotate(-28deg)' }, { transform: 'rotate(20deg)', offset: .35 }, { transform: 'rotate(-10deg)', offset: .65 }, { transform: 'none' }], st: 90, d: 760, dl: 380 });
+    }
+    /* --- Shop: things are put on the shelves; the chosen thing drops onto the counter --- */
+    let shKey = '', shSel = '';
+    function shop() {
+      const R = $('#mxShop'); segs(R);
+      const key = shopCat + shopShow + shopPage, it = $('.kp-item .sw', R), sel = ($('.mx-item.sel', R) || {}).dataset, id = sel ? sel.id : '';
+      if (key !== shKey) pop1($$('.shelf .mx-item .sw', R), { kf: [{ transform: 'translateY(-26px)', opacity: 0 }, { transform: 'translateY(3px) scale(1.05,.95)', opacity: 1, offset: .7 }, { transform: 'none', opacity: 1 }], st: 28, d: 340 });
+      else if (id && id !== shSel) {
+        const s = $('.mx-item.sel .sw', R); if (s) fxA(s, [{ transform: 'none' }, { transform: 'translateY(-10px)', offset: .4 }, { transform: 'none' }], { d: 340 });
+        if (it) fxA(it, [{ transform: 'translateY(-46px) rotate(-8deg)', opacity: 0 }, { transform: 'translateY(4px) scale(1.07,.93)', opacity: 1, offset: .7 }, { transform: 'none', opacity: 1 }], { d: 400 });
+        const f = $('.kp-finn .fc-spr,.kp-finn .gator', R); if (f && window.finnPlay && f.classList.contains('fc-spr')) finnPlay(f, 'happy');
+        const pl = $('#mxMyCard', R); if (pl) fxA(pl, [{ transform: 'scale(.96)' }, { transform: 'scale(1.03)', offset: .5 }, { transform: 'none' }], { d: 320, dl: 160 });
+      }
+      shKey = key; shSel = id;
+    }
+    /* --- Progress: bars fill, islands come up, stars go in one by one --- */
+    let meKey = '';
+    function me() {
+      const R = $('#mxMe'); segs(R); const key = meView + meIdx, first = !meKey, same = key === meKey; meKey = key; if (same) return;
+      const bi = $('.bar i', R); if (bi) { bi.style.transformOrigin = '0 50%'; fxA(bi, [{ transform: 'scaleX(0)' }, { transform: 'none' }], { d: 800, dl: 120, f: 'backwards' }); }
+      const xf = $('.xpfill', R); if (first && xf) { xf.style.transformOrigin = '0 50%'; fxA(xf, [{ transform: 'scaleX(0)' }, { transform: 'none' }], { d: 800, dl: 200, f: 'backwards' }); }
+      if (first) pop1($$('.tiles6 .tile>svg,.tiles6 .tile>img', R), { kf: [{ transform: 'scale(.3) rotate(-30deg)' }, { transform: 'scale(1.15)', offset: .65 }, { transform: 'none' }], st: 60, dl: 180 });
+      pop1($$('.irow .mi', R), { kf: [{ transform: 'translateY(22px) scale(.7)', opacity: 0 }, { transform: 'translateY(-4px) scale(1.05)', opacity: 1, offset: .65 }, { transform: 'none', opacity: 1 }], st: 45, dl: 60 });
+      $$('.irow .stz', R).slice(0, 14).forEach((z, i) => pop1([...z.children], { kf: [{ transform: 'scale(0) rotate(-60deg)' }, { transform: 'scale(1.3)', offset: .6 }, { transform: 'none' }], st: 60, d: 300, dl: 220 + i * 45 }));
+      pop1($$('.slot.tre .sw', R), { kf: [{ transform: 'translateY(-26px)', opacity: 0 }, { transform: 'translateY(3px) scale(1.05,.95)', opacity: 1, offset: .7 }, { transform: 'none', opacity: 1 }], st: 40 });
+    }
+    /* --- Word Scrolls page: the scroll swings in, the four games wave one by one --- */
+    function wordsIn() {
+      const R = $('#mxWords'), a = $('.sc-art', R); if (a) fxA(a, [{ transform: 'rotate(-12deg) scale(.7)', opacity: 0 }, { transform: 'rotate(6deg) scale(1.06)', opacity: 1, offset: .6 }, { transform: 'none', opacity: 1 }], { d: 560, dl: 120, f: 'backwards' });
+      pop1($$('img[src*="i-match"],img[src*="i-gap"],img[src*="i-build"],img[src*="i-spell"]', R), { kf: [{ transform: 'none' }, { transform: 'translateY(-9px) rotate(-10deg)', offset: .35 }, { transform: 'rotate(8deg)', offset: .7 }, { transform: 'none' }], st: 110, d: 460, dl: 380 });
+    }
+    const left = () => { vis = false; meKey = ''; shKey = ''; const b = $('#mxBoard'); if (b) b.__sig = ''; };
+    return { seen, fresh, cards, words, landed, lean, calmBoat, sail, tab, board, shop, me, segs, left, wordsIn };
+  })();
   const TROPHY = PICI('i-cup');
   const shortName = n => { const w = String(n || '').trim().split(/\s+/); return w.length > 1 ? w[0] + ' ' + w.slice(1).map(x => x[0] + '.').join('') : w[0] || ''; };
   const myLevelTag = () => levelOf(ME.profile && ME.profile.cls) || ((seas()[0] || {}).level) || '';
@@ -3258,6 +3502,8 @@ window.MXS = (() => {
     if (i < 0) i = x.unlocked.lastIndexOf(true);
     return Math.max(0, i);
   }
+  /* another chapter in the middle: the scroll shows a word of that chapter */
+  function homeRefreshWords() { const f = $('#mxHomeR .hc-w .fl'), id = (seas()[homeIdx] || {}).id, set = WORD_SETS[id]; if (!f || !set || !set.length || !wordSeas().some(x => x.id === id)) return; HW.set = set; HW.i = 0; f.innerHTML = hwFace(set[0]); fxA(f, [{ transform: 'rotateX(-80deg)', opacity: .2 }, { transform: 'none', opacity: 1 }], { d: 260 }); MO.words(); }
   function loadHomeRanks() {
     const lv = myLevelTag(), key = 'xp|' + lv;
     if (!API || homeLvKey === key) return;
@@ -3308,7 +3554,7 @@ window.MXS = (() => {
     const cardOf = k => {
       const y = L[k], ni = nextIsland(y), pct = y.max ? Math.round(y.total / y.max * 100) : 0;
       const c = chap(k), bc = bookColor(y.title), all = y.islands.length && y.stars.every(q => q > 0), kr = krkOn(y.id), dg = String(c.ch).replace(/\D/g, '') || '0';
-      return '<div class="card seacard isle" data-k="' + k + '"><div class="ia' + (kr ? ' krk' : '') + '"><span class="rp"></span>' + (kr ? '<img class="kt a" src="' + PX('kraken-t1') + '" alt=""><img class="kt b" src="' + PX('kraken-t2') + '" alt="">' : '') + '<div class="stn n' + dg.length + '">' + dg.split('').map(q => '<img src="' + ((window.MX_PICS || {})['st-' + q] || '') + '" alt="' + q + '">').join('') + '</div><img class="wv" src="' + ((window.MX_PICS || {})['fi-wave'] || '') + '" alt=""></div>' +
+      return '<div class="card seacard isle" data-k="' + k + '"><div class="ia' + (kr ? ' krk' : '') + '"><span class="rp"></span>' + (kr ? '<img class="kt a" src="' + PX('kraken-t1') + '" alt=""><img class="kt b" src="' + PX('kraken-t2') + '" alt="">' : '') + '<div class="stn n' + dg.length + '"><span class="dg">' + dg.split('').map(q => '<img src="' + ((window.MX_PICS || {})['st-' + q] || '') + '" alt="' + q + '">').join('') + '</span></div><img class="wv" src="' + ((window.MX_PICS || {})['fi-wave'] || '') + '" alt=""></div>' +
         '<div class="bk" style="--cb:' + ((bc && bc.p) || y.color || '#3E8EDE') + ';--cd:' + ((bc && bc.d) || '#1B5E7A') + '"><b>' + esc(c.jf ? 'JF' : c.book) + '</b><span>' + (c.jf ? dg : 'Ch ' + dg) + '</span></div><div class="pl">' + esc(c.topic) + (all ? '<i class="dn">' + ICON.tick + '</i>' : '') + '</div><div class="st">★ ' + y.total + ' / ' + y.max + '</div></div>';
     };
     const card = L.length ? '<div class="ctrack">' + L.map((_, k) => cardOf(k)).join('') + '</div>' : '<div class="empty">No seas yet.</div>';
@@ -3320,22 +3566,22 @@ window.MXS = (() => {
     setTimeout(() => { const hf = document.getElementById('mxHomeFinn'); if (!hf || !window.finnPlay) return; if (window.__fcAway && !window.__fcAwayDone) { window.__fcAwayDone = 1; finnPlay(hf, 'happy'); setTimeout(() => hf.isConnected && finnLoop(hf, 'wave', 1600), 2200); } else finnLoop(hf, 'wave', 1600); hf.onclick = () => finnPlay(hf, 'happy', true); }, 400);
     const dailyCard = () => {
       const d = homeDaily, k = d && d.sea ? L.findIndex(y => y.id === d.sea) : -1;
-      let body;
-      if (!d) body = '<p class="dsub">' + (API ? 'Loading…' : 'Needs the internet') + '</p>';
-      else if (d.error) body = '<p class="dsub">Needs the internet</p>';
-      else if (d.done) body = '<div class="ddone"><span class="dtk">' + ICON.tick + '</span><b>Done!</b><span class="dsc">' + d.done.f + '/' + d.done.q + ' right</span></div>' +
-        '<div class="dfoot"><span class="dsub">New review tomorrow</span>' + (k >= 0 ? '<button class="btn cream dagain">Practice</button>' : '') + '</div>';
-      else if (d.none || k < 0) body = '<p class="dsub">Clear an island first.</p>';
-      else body = '<div class="dch">' + pic(k) + '<span class="dnm">' + esc(L[k].name) + '</span><button class="btn dgo">Start</button></div>' +
-        '<div class="dfoot"><span class="dq">' + d.n + ' questions</span><span class="drw">+' + d.reward.xp + ' XP</span><span class="drw">' + COIN + '+' + d.reward.coins + '</span></div>';
-      return '<div class="card dly' + (d && d.done ? ' done' : '') + '"><div class="dh">' + CAL + '<h2 class="cz">DAILY REVIEW</h2></div>' + body + '</div>';
+      let body, key = 'wait';
+      const day = hkToday(), mon = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'][+day.slice(5, 7) - 1];
+      if (!d) body = '<span class="tx">' + (API ? 'Loading…' : 'Needs the internet') + '</span>';
+      else if (d.error) body = '<span class="tx">Needs the internet</span>';
+      else if (d.done) { key = 'done'; body = '<div class="rw"><span class="tx">' + d.done.f + ' / ' + d.done.q + ' right<small>New tomorrow</small></span></div>' + HA.stamp + (k >= 0 ? '<div class="rw"><button class="btn cream dagain">Practice</button></div>' : ''); }
+      else if (d.none || k < 0) { key = 'none'; body = '<div class="lockd">' + HA.isle + '<span>Clear an island first.</span></div>'; }
+      else { key = 'go'; body = '<div class="rw"><span class="tx">' + d.n + ' questions<small>' + esc(String(L[k].title || '').split('·')[0].trim()) + '</small></span><button class="btn dgo">Start</button></div>' +
+        '<div class="rw"><span class="drw">+' + d.reward.xp + ' XP</span><span class="drw">' + COIN + '+' + d.reward.coins + '</span></div>'; }
+      return '<div class="card dly hc hc-d" data-key="' + key + '">' + HA.cal + '<div class="in"><h2 class="cz">DAILY REVIEW</h2><div class="day"><b>' + (+day.slice(8)) + '</b><span>' + mon + '</span></div><div class="bd">' + body + '</div></div></div>';
     };
     const stat = (ic, b, l) => '<div class="stat">' + ic + '<div><b>' + b + '</b><span class="l">' + l + '</span></div></div>';
     const amb = KS ? '<div class="mx-storm" aria-hidden="true"><i class="fl"></i><i class="bo b1">' + BOLT + '</i><i class="bo b2">' + BOLT + '</i><i class="ra"></i></div>' : '<div class="mx-amb" aria-hidden="true">' + [8, 19, 31, 47, 62, 74, 88].map((x, i) => '<i class="bb" style="left:' + x + '%;animation-delay:' + (i * .9).toFixed(1) + 's;animation-duration:' + (5 + (i % 3) * 1.3).toFixed(1) + 's;width:' + (8 + (i % 3) * 4) + 'px;height:' + (8 + (i % 3) * 4) + 'px"></i>').join('') +
       [12, 28, 55, 70, 91].map((x, i) => '<i class="du" style="left:' + x + '%;top:' + (15 + (i * 17) % 60) + '%;animation-delay:' + (i * .7).toFixed(1) + 's"></i>').join('') + '</div>';
     $('#mxHome').innerHTML = amb + '<main class="page home">' +
       '<section style="display:flex;flex-direction:column;gap:10px;min-width:0">' +
-        '<div class="hello"><div class="hboat"><img src="' + ((window.MX_PICS || {})['fi-boat'] || '') + '" alt="">' + ((window.MX_PICS || {})['finn-wave'] ? '<div class="gator fc-spr" id="mxHomeFinn" style="background-image:url(' + window.MX_PICS['finn-wave'] + ');background-size:500% 100%;background-repeat:no-repeat"></div>' : gator('look')) + '</div><div class="bubble">' + hello(homeIdx) + '</div></div>' +
+        '<div class="hello"><div class="hbw"><div class="hboat"><img src="' + ((window.MX_PICS || {})['fi-boat'] || '') + '" alt="">' + ((window.MX_PICS || {})['finn-wave'] ? '<div class="gator fc-spr" id="mxHomeFinn" style="background-image:url(' + window.MX_PICS['finn-wave'] + ');background-size:500% 100%;background-repeat:no-repeat"></div>' : gator('look')) + '</div></div><div class="bubble">' + hello(homeIdx) + '</div></div>' +
         '<div class="h-row">' + (KS ? '<button class="krk-al" id="mxKrk"><img src="' + PX('boss-kraken') + '" alt=""><b>The Kraken is awake!</b><span>FIGHT ›</span></button>' : '<h2 class="h-sec">Pick a chapter</h2>') +
           (books.length > 1 ? '<div class="h-books" role="tablist" aria-label="Book">' + [''].concat(books).map(b => { return '<button role="tab" data-b="' + esc(b) + '"' + (b === homeBook ? ' class="on"' : '') + '>' + (b ? esc(b) : 'All') + '</button>'; }).join('') + '</div>' : '') + '</div>' +
         '<div class="carousel" id="mxCar">' + card + (L.length > 1 ? '<button class="icon l" data-d="-1" aria-label="Previous sea">' + ARROW('l') + '</button><button class="icon r" data-d="1" aria-label="Next sea">' + ARROW('r') + '</button>' : '') + '</div>' +
@@ -3344,24 +3590,23 @@ window.MXS = (() => {
       '<section id="mxHomeR" style="display:flex;flex-direction:column;gap:14px;min-width:0">' + homeRight() + '</section></main>';
     function homeRight() {
       // you + top voyagers (Level board of your form)
-      let rk = '–', voy = '<div class="empty" style="min-height:150px;color:#4A5563">' + (API ? 'Loading…' : 'Ranks need the internet') + '</div>', goal = '';
+      let rk = '–', voy = '<div class="empty" style="color:#fff;align-self:center">' + (API ? 'Loading…' : 'Ranks need the internet') + '</div>', goal = '';
       if (homeLv && !homeLv.error) {
         const me = homeLv.find(r => r.me) || (homeLv.all || []).find(r => r.me);
         if (me && me.rk) rk = '#' + me.rk;
         const top = homeLv.slice(0, 3), by = k => top.find(r => r.rk === k) || top[k - 1];
-        const col = (r, k) => r ? '<div class="p' + k + '">' + avatar(r.name, r.a) + '<b>' + esc(shortName(r.name)) + '</b><span class="blk" style="height:' + [0, 52, 36, 28][k] + 'px;background:' + ['', '#F4B63F', '#C9D6E3', '#E8A06A'][k] + '">' + k + '</span></div>' : '<div></div>';
-        voy = top.length ? '<div class="podium">' + col(by(2), 2) + col(by(1), 1) + col(by(3), 3) + '</div>' : '<div class="empty" style="min-height:120px;color:#4A5563">Be the first!</div>';
+        voy = top.length ? hcCol(by(2), 2) + hcCol(by(1), 1) + hcCol(by(3), 3) : '<div class="empty" style="color:#fff;align-self:center">Be the first!</div>';
         if (me) {
-          voy += '<div class="merow"><span>' + (me.rk ? '#' + me.rk : '–') + '</span>' + avatar(me.name, me.a) + '<span style="flex:1">You</span><span>Lv ' + LL.level + '</span></div>';
           const above = me.rk > 1 ? homeLv.filter(r => r.rk < me.rk).pop() : null;
           goal = me.rk === 1 ? 'You are #1!' : above ? ((above.xp || 0) - (me.xp || 0) + 1) + ' XP to pass #' + above.rk : '';
         }
       }
       return '<div class="dw' + (wordSeas().length ? '' : ' one') + '">' + wordsCard() + dailyCard() + '</div><div class="stats4">' +
           stat(STAR, T.stars + '<small>/' + T.max + '</small>', 'Stars') + stat(TROPHY, rk, 'in ' + esc(myLevelTag())) + '</div>' +
-        '<div class="card voy"><h2 class="cz" style="margin:0;font-size:17px;letter-spacing:2px">TOP VOYAGERS</h2>' + voy + (goal ? '<span class="goal">' + goal + '</span>' : '') + '</div>';
+        hcPodium(voy, goal);
     }
     homeRightFn = homeRight;
+    { const r = $('#mxHomeR'), fresh = MO.fresh(); if (fresh && !fxCalm()) $$('.hc-w,.hc-v .cols,.hc-d', r).forEach(e => { e.style.visibility = 'hidden'; }); MO.seen(() => { if (!r.isConnected) return; r.__go = 1; if (!fresh) return; $$('.hc-w,.hc-v .cols,.hc-d', r).forEach(e => { e.style.visibility = ''; }); MO.cards(); const c = HC && HC.mid && HC.mid(); if (c) MO.landed(c); }); MO.words(); }
     homeCarousel(L, hello, k => { const p = $('#mxHome .hello .bubble'); if (p) { p.innerHTML = hello(k); highlight(p); } });
     const kb = $('#mxKrk'); if (kb) kb.addEventListener('click', () => { const y = krkSea(), u = y && seaUrl(y.id); if (u) goPage(u + '&kraken=1'); });
     $$('#mxHome .h-books button').forEach(b => b.addEventListener('click', () => {
@@ -3373,7 +3618,7 @@ window.MXS = (() => {
     if (pb) pb.addEventListener('click', () => {
       const x = L[homeIdx]; if (!x) return;
       if (x.id === OPTS.sea) { close(); if (OPTS.openMap) OPTS.openMap(); return; }
-      const u = seaUrl(x.id); if (u) goPage(u); else toast('Coming soon', 'info');
+      const u = seaUrl(x.id); if (u) MO.sail(() => goPage(u)); else toast('Coming soon', 'info');
     });
     wLoad();
     loadHomeRanks();
@@ -3394,9 +3639,17 @@ window.MXS = (() => {
     const loop = n >= 3, mod = x => ((x % n) + n) % n, wrap = d => loop ? mod(d + n / 2) - n / 2 : d;
     if (HC && HC.stop) HC.stop();
     HC = { p: Math.max(0, IX.indexOf(homeIdx)), stop: null, drag: null, k: Math.max(0, IX.indexOf(homeIdx)) };
+    const LY = cards.map(c => [$('.dg', c), $('.wv', c), $('.bk', c), $('.pl', c)]); let lp = HC.p, lv = 0; const calm = fxCalm();
     const render = () => {
+      const mv = HC.p - lp; lp = HC.p; lv += ((Math.abs(mv) > .8 ? 0 : mv) * 9 - lv) * .35;
       cards.forEach((c, i) => {
         const d = wrap(i - HC.p), ad = Math.abs(d);
+        if ((ad < 1.7 || !c.__in) && !calm) { c.__in = 1;
+          const [dg, wv, bk, pl] = LY[i], s = Math.min(1, ad);
+          if (dg) dg.style.transform = 'translateY(' + (s * 15).toFixed(1) + '%) rotate(' + (Math.max(-1, Math.min(1, lv)) * -7 + Math.max(-1, Math.min(1, d)) * 5).toFixed(2) + 'deg)';
+          if (bk) bk.style.transform = 'translateX(' + (d * 16).toFixed(1) + 'px)'; if (pl) pl.style.transform = 'translateX(' + (d * 30).toFixed(1) + 'px)';
+        }
+        if (c.__mid !== ad < .5) { c.__mid = ad < .5; c.classList.toggle('mid', c.__mid); }
         c.style.transform = 'translate(-50%,-50%) translateX(' + (d * GAP).toFixed(1) + 'px) scale(' + Math.max(.72, 1 - ad * .15).toFixed(3) + ')';
         c.style.opacity = (ad <= 2 ? 1 - ad * .12 : Math.max(0, .76 - (ad - 2) * 2)).toFixed(3);   // side cards .65 (art direction)
         c.style.zIndex = 20 - Math.round(ad * 4);
@@ -3406,18 +3659,21 @@ window.MXS = (() => {
       const k = loop ? mod(Math.round(HC.p)) : Math.round(Math.max(0, Math.min(n - 1, HC.p)));
       const l = $('.icon.l', car), r = $('.icon.r', car);
       if (l) l.hidden = !loop && k <= 0; if (r) r.hidden = !loop && k >= n - 1;
+      MO.lean(lv);
     };
+    HC.mid = () => cards[HC.k];
     const settle = to => {
-      const k = loop ? mod(to) : to;
+      const k = loop ? mod(to) : to; lv = 0; lp = HC.p; MO.calmBoat();
       if (loop && !HC.drag) HC.p = mod(HC.p);                     // keep the numbers small; looks the same
       if (k === HC.k) return;
-      HC.k = k; homeIdx = IX[k]; onPick(homeIdx);
+      lp = HC.p; HC.k = k; homeIdx = IX[k]; onPick(homeIdx); MO.landed(cards[k]);
+      homeRefreshWords();
       const ch = $('.chap', cards[k]); if (ch) fxA(ch, [{ transform: 'scale(1)' }, { transform: 'scale(1.18) rotate(-6deg)', offset: .4 }, { transform: 'scale(1)' }], { d: 440, e: EZ.out });
     };
     const go = (to, v) => {
       if (!loop) to = Math.max(0, Math.min(n - 1, to));
       if (HC.stop) HC.stop();
-      HC.stop = fxSpring({ from: HC.p, to, v: v || 0, k: 210, c: 24, set: x => { HC.p = x; render(); }, done: () => { HC.stop = null; settle(to); } });
+      HC.stop = fxSpring({ from: HC.p, to, v: v || 0, k: 210, c: 24, set: x => { HC.p = x; render(); if (Math.abs(x - to) < .05) settle(to); }, done: () => { HC.stop = null; settle(to); } });
       if (fxCalm()) settle(to);
     };
     HC.go = go;
@@ -3538,6 +3794,7 @@ window.MXS = (() => {
     if (ME.teacher) levelRow('#mxLbLevels', lbLevel, l => { lbLevel = l; lbScope = 'ALL'; loadBoard(); });
     $$('#mxLbScope .navbtn').forEach(b => b.addEventListener('click', () => { lbScope = b.dataset.s; loadBoard(); }));
     $$('#mxBoard .seg button').forEach(b => b.addEventListener('click', () => { lbTab = b.dataset.t; renderBoard(); }));
+    MO.board();
   }
    
   let meIdx = -1;
@@ -3585,6 +3842,7 @@ window.MXS = (() => {
     $$('#mxMe .me-seg button').forEach(b => b.addEventListener('click', () => { meView = b.dataset.v; renderMe(); }));
     $$('#mxMe .slot.tre').forEach(b => b.addEventListener('click', () => { const o = TR[+b.dataset.k]; pop({ title: o.name, body: '<div class="tre-pop' + (o.got ? '' : ' no') + '">' + o.pic + '</div><p>' + (o.got ? 'You beat this Temple Guardian!' : 'Beat this Temple Guardian to get it.') + '</p>', acts: [{ t: 'OK', id: 'ok' }] }); }));
     $$('#mxMe [data-d]').forEach(b => b.addEventListener('click', () => { meIdx += +b.dataset.d; renderMe(); }));
+    MO.me();
   }
 
   /* "Add to Home Screen": a short picture guide (it used to be a card at the bottom of Home) */
@@ -4411,14 +4669,17 @@ window.MXS = (() => {
     show('words');
   }
   /* Home: the Word Scrolls card sits beside Daily Review */
+  const HW = { i: 0, set: [] }, hwFace = o => '<b>' + esc(o.w || '') + '</b><span>' + esc(String(o.zh || '').replace(/（.*?）/g, '')) + '</span>';
   function wordsCard() {
     wLoad();
     if (!wordSeas().length) return '';
     let n = 0; const c = { new: 0, fix: 0, got: 0 };
     wordSeas().forEach(x => (WORD_SETS[x.id] || []).forEach(o => { n++; c[wState(x.id, o.w)]++; }));
-    return '<div class="card wcard"><div class="dh"><h2 class="cz">WORD SCROLLS</h2></div>' +
-      '<div class="wc-b">' + SCROLL_ART() + '<div class="wc-t"><b>' + c.got + '<small>/' + n + '</small></b><span>got it</span></div><button class="btn wgo" id="mxWordsBtn">Open</button></div>' +
-      '<div class="dfoot wc-f">' + wPills(c, true) + '</div></div>';
+    /* one word to look at, from the chapter in the middle (or the first chapter with words); words to fix come first */
+    const cur = (seas()[homeIdx] || {}).id, W0 = wordSeas().find(x => x.id === cur) || wordSeas()[0], set = (WORD_SETS[W0.id] || []).slice().sort((a, b) => (wState(W0.id, b.w) === 'fix') - (wState(W0.id, a.w) === 'fix')), o = set[HW.i % set.length] || {};
+    HW.set = set;
+    return '<div class="card wcard hc hc-w"><div class="pap">' + HA.paper + '<div class="in"><h2 class="cz">WORD SCROLLS</h2><div class="wm"><div class="wd"><div class="fl">' + hwFace(o) + '</div></div><button class="btn wgo" id="mxWordsBtn">Open</button></div>' +
+      '<div class="wp"><span class="tr"><i style="width:' + (n ? c.got / n * 100 : 0).toFixed(1) + '%"></i></span><span>' + c.got + ' / ' + n + '</span></div></div></div><i class="rod l">' + HA.rod + '</i><i class="rod r">' + HA.rod + '</i></div>';
   }
   document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('#mxWordsBtn'); if (b) openWords(null); });
   function wordsBack() {
