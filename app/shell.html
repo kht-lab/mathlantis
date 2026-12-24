@@ -2539,7 +2539,7 @@ window.MXS = (() => {
   }
   /* drawn effects: a strip of frames (pics fx-*, open-source art in our flat style, see app/fx/LICENSES.txt).
      x, y = the middle, h = height; into = the box it is drawn in (default: the layer above the page). */
-  const FXS = { jet: [6, 3], splash: [7, 1], swirl: [7, 1], gold: [7, 1] };
+  const FXS = { jet: [6, 3], splash: [7, 1], swirl: [7, 1], gold: [7, 1], bolt: [8, .55], spark: [6, 1] };
   function fxSprite(name, x, y, o) {
     o = o || {};
     const src = (window.MX_PICS || {})['fx-' + name], q = FXS[name];

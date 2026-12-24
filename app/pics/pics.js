@@ -157,6 +157,8 @@ window.MX_PICS = {
  "fx-splash": "app/pics/fx-splash.webp",
  "fx-swirl": "app/pics/fx-swirl.webp",
  "fx-gold": "app/pics/fx-gold.webp",
+ "fx-bolt": "app/pics/fx-bolt.webp",
+ "fx-spark": "app/pics/fx-spark.webp",
  "fog-a": "app/pics/fog-a.webp",
  "fog-b": "app/pics/fog-b.webp"
 };

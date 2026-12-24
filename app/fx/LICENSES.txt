@@ -23,7 +23,7 @@ freely, subject to the following restrictions:
 3. This notice may not be removed or altered from any source distribution.
 
 == Skill VFX AI Kit, commit 03f97a4562d23a28d1db33fcac32354a909bf053, https://github.com/dangnh88/skill-vfx-ai-kit
-   app/pics/fx-jet, fx-splash, fx-swirl, fx-gold .webp. Changed: redrawn in flat colours with a navy outline.
+   app/pics/fx-jet, fx-splash, fx-swirl, fx-gold, fx-bolt, fx-spark .webp. Changed: redrawn in flat colours with a navy outline.
 MIT License
 
 Copyright (c) 2026 dangnh88

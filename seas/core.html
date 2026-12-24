@@ -1006,7 +1006,7 @@ html.mx-phone .bt-pop{font-size:22px;-webkit-text-stroke-width:6px}html.mx-phone
 .bt-hp.ow{animation:btOw .34s linear}@keyframes btOw{20%{transform:translate(4px,-3px)}45%{transform:translate(-4px,2px)}70%{transform:translate(2px,1px)}}
 .bt-hp.dead{opacity:0;transition:opacity .5s .7s}
 .mx-port .bt-hp{right:12px;width:310px}html.mx-phone .bt-hp{right:6px;top:61px;width:46%}html.mx-phone .bt-hp text{font-size:30px;stroke-width:8px}
-.bt-cv{position:absolute;z-index:6;pointer-events:none}.bt-top{position:absolute;inset:0;z-index:8;pointer-events:none}.bt-top .bt-pop{z-index:3}.bt-top .bt-relic{z-index:2}
+.bt-cv{position:absolute;z-index:6;pointer-events:none}.bt-top{position:absolute;inset:0;z-index:8;pointer-events:none}.bt-dark{position:absolute;width:100%;height:100%;background:rgba(6,14,34,.62)}.bt-top .bt-pop{z-index:3}.bt-top .bt-relic{z-index:2}
 .bt-ht{position:absolute;left:28px;top:88px;z-index:7;display:flex;gap:4px;padding:8px 10px;border:3px solid #0A1726;border-radius:14px;background:#13304C;box-shadow:0 4px 0 #0A1726}
 .bt-ht i{display:block;width:30px;height:28px}.bt-ht svg{display:block;width:100%;height:100%}
 .bt-ht i.lost{animation:btHeart .55s ease}.bt-ht i.lost .hf{fill:#33495F}.bt-ht i.lost .hs{stroke:#50677D}
@@ -3143,8 +3143,18 @@ html.calm .kmts .kmt.sink .kmb{animation:none;transform:translateY(130px)}
       };
     })();
     const k = b => b.offsetHeight / 495;
-    const C_SEA = ['#7FD0EA', '#2F7FB8', '#FFFFFF', '#FFFFFF'], C_STONE = ['#9FC0C6', '#5F8794', '#E8F6FF', '#FFFFFF'], C_GOLD = ['#FFC23C', '#EE7B4E', '#FFF4DC', '#FFFFFF'], C_STORM = ['#C9BEFF', '#8870C8', '#FFF6C9', '#FFFFFF'];
+    const C_SEA = ['#7FD0EA', '#2F7FB8', '#FFFFFF', '#FFFFFF'], C_STONE = ['#9FC0C6', '#5F8794', '#E8F6FF', '#FFFFFF'], C_GOLD = ['#FFC23C', '#EE7B4E', '#FFF4DC', '#FFFFFF'];
     const nap = ms => new Promise(r => setTimeout(r, ms)), topOf = b => $('.bt-top', b);
+    const spark = (b, x, y, h, fps, loop) => FX && FX.sprite ? FX.sprite('spark', x, y, { h: h * k(b), fps, loop, into: topOf(b), z: 1 }) : null;
+    const gold = (b, x, y, h) => { if (FX && FX.sprite) FX.sprite('gold', x, y, { h: h * k(b), fps: 17, into: topOf(b), z: 1 }); };
+    /* a bolt of lightning from the top of the scene down to y; wide: 1 = as drawn */
+    function bolt(b, x, y, wide, fps, flip) {
+      const h = y + 14, d = FX && FX.sprite ? FX.sprite('bolt', x, y - h / 2, { h, fps, into: topOf(b), z: 1 }) : null;
+      if (!d) return;
+      d.style.transform = 'scaleX(' + (flip % 2 ? -1 : 1) * wide * Math.max(1, 1.1 * k(b) * 495 / h / 1.6) + ')';
+      d.animate([{ clipPath: 'inset(0 -20% 100% -20%)' }, { clipPath: 'inset(0 -20% 0 -20%)' }], { duration: 70, easing: 'linear' });
+    }
+    const dark = (b, ms) => { const d = add($('.bt-bg', b), 'bt-dark', '', 0, 0); d.animate([{ opacity: 0 }, { opacity: 1, offset: .2 }, { opacity: 1, offset: .75 }, { opacity: 0 }], { duration: ms, fill: 'both' }).onfinish = () => d.remove(); };
     const water = (b, name, x, y, h, fps) => { if (FX && FX.sprite) FX.sprite(name, x, y, { h: h * k(b), fps, into: topOf(b), z: 1 }); };
     /* a jet of water from Finn to the target, on a curved path */
     function jet(b, x0, y0, x1, y1, bend, h0, ms) {
@@ -3181,7 +3191,7 @@ html.calm .kmts .kmt.sink .kmb{animation:none;transform:translateY(130px)}
       gs.classList.toggle('gband', GD);
       let b = $('#krkBand');
       if (!K && !GD) { if (b) b.innerHTML = ''; VX.off(); return; }
-      if (FX && FX.preload) FX.preload(['fx-jet', 'fx-splash', 'fx-swirl', 'finn-combo', 'finn-happy', 'finn-oops', 'finn-cheer']);
+      if (FX && FX.preload) FX.preload(['fx-jet', 'fx-splash', 'fx-swirl', 'fx-gold', 'fx-bolt', 'fx-spark', 'finn-combo', 'finn-happy', 'finn-oops', 'finn-cheer']);
       if (!b) { b = document.createElement('div'); b.id = 'krkBand'; gs.appendChild(b); }
       b.className = 'bt ' + (K ? 'kr' : 'gd'); if (window.finnHide) finnHide();
       b.style.setProperty('--w1', wave('#2A4E8E', '#8FB4E8', '#0A1726')); b.style.setProperty('--w2', wave('#1C3A72', '#7FA5DE', '#0A1726'));
@@ -3199,7 +3209,7 @@ html.calm .kmts .kmt.sink .kmb{animation:none;transform:translateY(130px)}
     function strike() {
       const b = box(); if (!b) return false;
       const n = G.mistake ? 1 : (G.combo || 0) + 1, p = n >= 5 ? 2 : n >= 3 ? 1 : 0, tg = target(b), body = tg.classList.contains('bt-b'), end = G.hp <= 1;
-      G.fxMs = Math.max(G.fxMs || 0, end ? [4300, 4600, 4700][p] : [1500, 1750, 2000][p]);      // time to see it (and the boss go down)
+      G.fxMs = Math.max(G.fxMs || 0, end ? [4300, 4600, 4950][p] : [1500, 1750, 2150][p]);      // time to see it (and the boss go down)
       tone([[880, 0.06, 'square', .06], [1320, 0.08, 'square', .06]]);
       const [xt, y1] = at(b, tg, .5, body ? .46 : .4), x1 = Math.min(xt, b.offsetWidth - (p === 2 ? 170 : 95) * k(b));
       if (still()) { hit(b, x1, y1, p); return true; }
@@ -3209,7 +3219,11 @@ html.calm .kmts .kmt.sink .kmb{animation:none;transform:translateY(130px)}
     async function fight(b, tg, x1, y1, p) {
       const K = b.classList.contains('kr'), fin = $('.bt-finn', b), spr = $('.fc-spr', b), Z = k(b), here = () => $('#krkBand') === b && fin.isConnected, wl = b.offsetHeight * .79;
       const say = m => { if (spr && window.finnPlay) finnPlay(spr, m, true); };
-      if (p === 2) { const [cx, cy] = at(b, fin, .23, .1); say('happy'); const h = VX.play('charge.gather', cx, cy, { colors: K ? C_STORM : C_GOLD, scale: .75 }); await nap(480); h.stop(); if (!here()) return; }
+      if (p === 2) {                                                 // the sky goes dark and the trident fills with lightning
+        say('happy'); dark(b, 1150); const [cx, cy] = at(b, fin, .23, .1), h = spark(b, cx, cy, 150, 14, true);
+        tone([[180, 0.12, 'sawtooth', .04], [260, 0.12, 'sawtooth', .05], [380, 0.16, 'sawtooth', .06]]);
+        await nap(430); if (h) setTimeout(h.end, 150); if (!here()) return;
+      }
       re(fin, 'go'); setTimeout(() => say(p ? 'combo' : 'happy'), 40); await nap(150); if (!here()) return;
       const [x0, y0] = at(b, fin, .86, .42);
       if (p === 0) { await jet(b, x0, y0, x1, y1, -46, 74, 290); if (!here()) return; water(b, 'splash', x1, y1, 230, 17); }
@@ -3221,10 +3235,18 @@ html.calm .kmts .kmt.sink .kmb{animation:none;transform:translateY(130px)}
         }));
         if (!here()) return; water(b, 'swirl', x1, y1, 290, 16);
       }
-      if (p === 2) {
-        if (K) VX.play('lightning.forked-sea-strike', x1, b.offsetHeight * .72, { colors: C_STORM, scale: 1.25 }); else VX.play('lightning.strike', x1, y1 + 60 * Z, { colors: C_STORM, scale: 1.45 });
-        VX.play('impact.critical-hit', x1, y1, { colors: K ? C_SEA : C_GOLD, scale: 1.6 }); water(b, VX.ok() ? 'splash' : 'swirl', x1, y1, VX.ok() ? 210 : 330, 16);
-        tone([[90, 0.3, 'sawtooth', .13], [60, 0.35, 'sawtooth', .1]]);
+      if (p === 2) {                                                 // one big bolt from the sky on the boss, two small ones beside it
+        const foot = K ? wl : at(b, $('.bt-b', b), .5, .95)[1];
+        bolt(b, x1, foot, 1.35, 15, 0); await nap(70); if (!here()) return;
+        gold(b, x1, y1, 330); spark(b, x1, y1, 330, 13);
+        const g = spark(b, x1, foot, 400, 10); if (g) g.style.transform = 'scaleY(.3)';
+        const safe = at(b, $(K ? '.bt-boat' : '.bt-finn', b), 1, .5)[0] + 60 * Z;      // never on Finn or his boat
+        [[x1 - 165 * Z < safe ? 260 : -165, 110, .7], [135, 230, .62]].forEach(([dx, dl, w], i) => setTimeout(() => {
+          if (!here()) return; bolt(b, x1 + dx * Z, foot, w, 20, i ? 5 : 2);
+          setTimeout(() => { if (!here()) return; if (K) water(b, 'splash', x1 + dx * Z, foot - 20 * Z, 130, 18); else gold(b, x1 + dx * Z, foot, 130); }, 60);
+        }, dl));
+        setTimeout(() => { if (here() && G.hp) spark(b, x1, y1, 240, 13); }, 620);      // the last crackle on the boss
+        tone([[1800, 0.03, 'square', .07], [90, 0.3, 'sawtooth', .13], [60, 0.4, 'sawtooth', .1]]);
       }
       if (K) VX.play('water.splash', x1, wl, { colors: C_SEA, scale: [.8, 1, 1.3][p], params: { rippleReach: 1 } });
       else if (p === 2) VX.play('impact.ground-slam', x1, at(b, $('.bt-b', b), .5, .98)[1], { colors: C_STONE, scale: 1.1, params: { sparks: 0 } });
@@ -3236,11 +3258,12 @@ html.calm .kmts .kmt.sink .kmb{animation:none;transform:translateY(130px)}
       G.hp = Math.max(0, G.hp - 1); setHp(b);
       tone([[110, 0.16, 'sawtooth', .12], [70, 0.22, 'sawtooth', .1]]);
       if (!still()) re(art, 'hit');
-      shout(b, x, y - 40 * k(b), ['HIT!', 'BIG HIT!', 'SUPER HIT!'][p], 'p' + p);
+      if (p < 2 || still()) shout(b, x, y - 40 * k(b), ['HIT!', 'BIG HIT!', 'SUPER HIT!'][p], 'p' + p);
+      else if (G.hp) setTimeout(() => { if ($('#krkBand') === b) shout(b, x, y - 40 * k(b), 'SUPER HIT!', 'p2'); }, 430);      // after the bolt, so that nobody misses it
       if (K) $$('.bt-t', b).forEach(t => { if (+t.dataset.i >= G.hp - 1 && !t.classList.contains('cut')) t.classList.add('cut'); });
       b.classList.toggle('mad', G.hp > 0 && G.hp <= n / 2);
-      if (G.hp === 1) { const [bx, by] = at(b, art, .5, .02); setTimeout(() => shout(b, bx, by, K ? 'Now the body!' : 'One more hit!', 'say'), 650); }
-      if (!G.hp) setTimeout(() => fall(b, K), 380);
+      if (G.hp === 1) { const [bx, by] = at(b, art, .5, .02); setTimeout(() => shout(b, bx, by, K ? 'Now the body!' : 'One more hit!', 'say'), p === 2 && !still() ? 1100 : 650); }
+      if (!G.hp) setTimeout(() => fall(b, K), p === 2 && !still() ? 620 : 380);
     }
     function fall(b, K) {
       if (!$('.bt-b', b)) return;
