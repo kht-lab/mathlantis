@@ -28,6 +28,7 @@ async function handle(req, env, origin) {
   let body;
   try { const t = await req.text(); if (t.length > 200000) throw 0; body = JSON.parse(t); } catch (e) { return fail('error', 'Something went wrong.'); }
   const fn = String(body.fn || ''), args = Array.isArray(body.args) ? body.args : [];
+  console.log(fn.slice(0, 20));                                   // only the name of the call, never who
   try {
     for (let t = 0; t < 5; t++) {
       const book = newBook(); book.origin = origin;
