@@ -25,8 +25,8 @@ This repository is public. It holds code, question generators and pictures only.
 |---|---|
 | `index.html` | The first page: sign-in, then loads the app |
 | `app/app.js`, `app/config.js` | Sign-in, screen scaling, loading a sea; public settings and the list of seas |
-| `app/shell.html` | Top bar, Home, Ranks, Shop, Progress, Settings, Teacher page |
-| `app/pics/` | Pictures, in folders: `finn`, `boss` (Guardian, Kraken, trophy), `shop` (avatars, frames, name plates), `question`, `icon` (and logo), `words` (Word Scrolls), `map` (islands, boat, mist, stone numbers), `background`, `effect`. Every picture has a key in `pics.js` (and in the same list in `app/shell.html`) |
+| `app/shell/` | Everything around the seas: top bar, Home, Ranks, Shop, Progress, Settings, Teacher page, Word Scrolls. `page.html` is the list of parts, in order, with what each one is; `js/` and `css/` hold one file per page. The build joins them into `app/shell.html`. The `js/` files are pieces of one big function, so they share names and cannot run alone; the order in `page.html` matters |
+| `app/pics/` | Pictures, in folders: `finn`, `boss` (Guardian, Kraken, trophy), `shop` (avatars, frames, name plates), `question`, `icon` (and logo), `words` (Word Scrolls), `map` (islands, boat, mist, stone numbers), `background`, `effect`. Every picture has a key in `pics.js` (and in the same list in `app/shell/js/pictures.js`) |
 | `app/fx/`, `app/fonts/` | Effects (with their licences), maths fonts |
 | `seas/core.html` | The engine all seas share |
 | `seas/*.html` | One file per sea, with only its own parts (`harbour.html` is the blank page behind Home) |

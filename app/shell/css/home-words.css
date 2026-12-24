@@ -1,0 +1,88 @@
+/* Word Scrolls entry on Home: a parchment scroll between two wooden rods, with a wax seal */
+.mxu .scrollbtn{position:relative;display:flex;align-items:stretch;padding:0;border:0;background:none;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;filter:drop-shadow(0 4px 0 var(--ink))}
+.mxu .scrollbtn:active{transform:translateY(3px);filter:drop-shadow(0 1px 0 var(--ink))}
+.mxu .scrollbtn .sc-rod{flex:none;width:16px;margin:-6px 0;border:3px solid var(--ink);border-radius:9px;background:linear-gradient(90deg,#6E4524,#B07A44 45%,#7A4E2A);position:relative;z-index:1}
+.mxu .scrollbtn .sc-rod::before,.mxu .scrollbtn .sc-rod::after{content:'';position:absolute;left:-6px;right:-6px;height:9px;border:3px solid var(--ink);border-radius:5px;background:var(--gold)}
+.mxu .scrollbtn .sc-rod::before{top:-9px}.mxu .scrollbtn .sc-rod::after{bottom:-9px}
+.mxu .scrollbtn .sc-paper{flex:1;min-width:0;display:flex;align-items:center;justify-content:center;gap:12px;margin:0 -3px;padding:0 14px;border-top:3px solid var(--ink);border-bottom:3px solid var(--ink);background:linear-gradient(180deg,#F8EBC8,#EBD39E 55%,#E2C68C);color:var(--ink)}
+.mxu .scrollbtn b{font:900 19px "Cinzel",Georgia,serif;letter-spacing:2px;white-space:nowrap}
+.mxu .scrollbtn small{font:800 14px Nunito,sans-serif;color:#6B5232;white-space:nowrap}
+.mxu .scrollbtn .sc-seal{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#D45A72,#9E2D45);border:3px solid var(--ink);color:#FFF8E7;font:700 15px/1 "Noto Serif",serif;box-shadow:inset 0 0 0 3px rgba(255,255,255,.18)}
+html.mx-phone .mxu .scrollbtn b{font-size:16px;letter-spacing:1px}
+html.mx-phone .mxu .scrollbtn small{font-size:12px}
+html.mx-phone .mxu .scrollbtn .sc-seal{width:30px;height:30px;font-size:13px}
+
+/* Home: Word Scrolls card next to Daily Review (Dec 2026 layout) */
+.mxu .home{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.mxu .dw{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:stretch}
+.mxu .dw.one{grid-template-columns:minmax(0,1fr)}
+.mxu .dw > .card{height:auto;min-width:0}
+.mxu .wcard{padding:12px 14px 14px;display:flex;flex-direction:column;gap:10px}
+.mxu .wcard .dh{display:flex;align-items:center;gap:8px}
+.mxu .wcard .dh .seal{width:28px;height:28px;flex:none}
+.mxu .wcard h2.cz{margin:0;font-size:17px;letter-spacing:2px;white-space:nowrap}
+.mxu .wc-b{display:flex;align-items:center;gap:10px;min-width:0}
+.mxu .wc-b .sc-art{width:64px;height:auto;flex:none}
+.mxu .wc-t{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.1}
+.mxu .wc-t b{font:900 24px Nunito,sans-serif}
+.mxu .wc-t b small{font-size:15px;color:#4A5A70}
+.mxu .wc-t span{font:800 13px Nunito,sans-serif;color:#4A5A70}
+.mxu .wc-b .btn{flex:none}
+.mxu .wc-f{display:flex;gap:5px;flex-wrap:nowrap}
+.mxu .wc-f span{flex:1 1 auto;min-width:0;justify-content:center;white-space:nowrap;display:inline-flex;align-items:center;gap:2px;padding:2px 5px;border-radius:10px;border:2px solid var(--ink);font:900 12px Nunito,sans-serif}
+.mxu .wc-f .wsc{width:18px;height:18px;margin-left:-2px;flex:none}
+html.mx-phone .mxu .wc-f{flex:1 1 100%}
+.mxu .wc-f .seal{width:18px;height:18px}
+.mxu .wc-f .new{background:#DCEEF6}.mxu .wc-f .fix{background:#FBDCD4}.mxu .wc-f .got{background:#FFF1C9}
+.mxu .dw .dly .dch .dnm{min-width:0;white-space:normal;line-height:1.15}
+html.mx-phone .mxu .dw{grid-template-columns:minmax(0,1fr)}
+html.mx-phone .mxu .wcard{flex-direction:row;flex-wrap:wrap;align-items:center;padding:10px 12px}
+html.mx-phone .mxu .wcard .dh{flex:1 1 100%}
+html.mx-phone .mxu .wc-b{flex:1}
+html.mx-phone .mxu .wc-b .sc-art{width:52px}
+
+.mxu .wc-b .wgo{flex:none;width:auto;height:52px;padding:0 20px;font-size:19px;border-radius:14px}
+.mxu .wc-t b{white-space:nowrap}
+html.mx-phone .mxu .wc-b .wgo{height:46px;padding:0 16px;font-size:17px}
+html.mx-phone .mxu .wcard{gap:8px}
+/* fix (Dec 2026): the glossary cards also use .wr-tile — keep the spelling letter tiles small squares */
+.mxu #wrTiles .wr-tile{width:56px !important;height:56px !important;min-width:0;max-width:none !important;display:grid !important;place-items:center;padding:0;gap:0;border-radius:14px;background:var(--cream-2,#FFF8E7);border:3px solid var(--ink);box-shadow:0 4px 0 var(--ink);font:900 24px Nunito,sans-serif;text-transform:none}
+.mxu #wrTiles .wr-tile.used{background:transparent;color:transparent;border:3px dashed #4A6480;box-shadow:none}
+html.mx-phone .mxu #wrTiles .wr-tile{width:46px !important;height:46px !important;font-size:20px}
+.mxu #wrTiles{max-width:520px;margin:6px auto 0}
+/* fix (Dec 2026): shop cards — the picture keeps its own room so the name never covers it (iPad Safari) */
+.mx-item .sw{flex:none;min-height:78px}
+.mx-item{height:auto}
+/* Safari / smaller iPads (Dec 2026) */
+.mxu .mx-item{min-height:180px;justify-content:flex-start}
+html.mx-phone .mxu .mx-item{min-height:166px}
+.mx-item .ist{flex:none;margin-top:auto}
+.mxu .wr-tile b{display:block;height:auto;min-height:2.5em;overflow:visible;-webkit-line-clamp:unset;hyphens:auto;-webkit-hyphens:auto;overflow-wrap:anywhere}
+.mxu .wr-tile b.long{font-size:14px}
+/* Home: Word Scrolls + Daily Review (Dec 2026) — drawn at ONE fixed size, then the whole block is zoomed to the screen
+   (fitDw): nothing wraps, everything just gets smaller or bigger together. */
+.mxu .dw{display:grid !important;grid-template-columns:repeat(2,300px) !important;gap:12px;width:612px;align-items:stretch;transform-origin:0 0}
+.mxu .dw.one{grid-template-columns:612px !important}
+html.mx-phone .mxu .dw{grid-template-columns:340px !important;width:340px}
+.mxu .dw > .card{display:flex !important;flex-direction:column !important;flex-wrap:nowrap !important;gap:10px !important;padding:12px 14px 14px !important;min-width:0;height:auto;box-sizing:border-box}
+.mxu .dw > .card .dh{display:flex;align-items:center;gap:8px;white-space:nowrap}
+.mxu .dw > .card h2.cz{margin:0;font-size:17px;letter-spacing:2px;white-space:nowrap}
+.mxu .dw .wc-b,.mxu .dw .dly .dch{display:flex !important;flex-wrap:nowrap !important;align-items:center;gap:10px;min-width:0}
+.mxu .dw .wc-b > :first-child{flex:none;width:58px;height:auto;max-height:64px}
+.mxu .dw .wc-t{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;line-height:1.05;white-space:nowrap}
+.mxu .dw .wc-t b{font:900 28px "Nunito",sans-serif}
+.mxu .dw .wc-t b small{font-size:16px;color:#4A5563}
+.mxu .dw .wc-t span{font:800 14px "Nunito",sans-serif;color:#4A5563}
+.mxu .dw .dly .chap{flex:none;width:56px;height:56px}
+.mxu .dw .dly .dch .dnm{display:block !important;flex:1 1 auto;min-width:0;font:900 16px/1.2 "Nunito",sans-serif;white-space:nowrap !important;overflow:hidden;text-overflow:ellipsis;-webkit-line-clamp:unset}
+.mxu .dw .wgo,.mxu .dw .dly .dgo{flex:none;margin:0 0 0 auto !important;width:104px !important;height:50px !important;padding:0 !important;font-size:19px !important}
+.mxu .dw .dfoot{display:flex !important;flex-wrap:nowrap !important;align-items:center;gap:6px !important;white-space:nowrap;min-width:0}
+.mxu .dw .dfoot > *{flex:none}
+.mxu .dw .wc-f .wr-pill,.mxu .dw .wc-f > *{font-size:12px}
+.mxu .dw .dly .dq{font:800 14px "Nunito",sans-serif;color:#4A5563}
+.mxu .dw .dly .drw{height:28px;padding:0 9px;font-size:13px}
+.mxu .dw .dly .ddone{display:flex;flex-wrap:nowrap;align-items:center;gap:10px}
+.mxu .dw .dly .dagain{margin-left:auto !important;height:44px}
+/* one-line controls never wrap: fitText() shrinks the words instead (Dec 2026) */
+.mxu .btn:not(.play),.mxu .ist,.mxu .mx-ttl:not(.t-legend),.mxu .drw,.mxu .wc-f > span,.mxu .lb,.mxu .inm,.mxu h2.cz,.mxu .hi-tag,.mxu .wr-pill,.mxu .tp-sn,.mxu .np-lv,.mxu .mx-tab,.mxu .seg button,.mxu .wr-gseal,.mxu .dq{white-space:nowrap}
+

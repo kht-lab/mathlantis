@@ -1,0 +1,33 @@
+/* ===== small motion everywhere (Dec 2026). Only transform, opacity and one clip: light enough for old iPads ===== */
+.isle .ia .stn{overflow:hidden;padding-top:16px;box-sizing:content-box}
+.isle .dg{display:flex;align-items:flex-end;height:100%;transform-origin:50% 100%;will-change:transform}
+.isle .bk,.isle .pl{will-change:transform}
+.isle.mid .wv{animation:hmWv 2.6s ease-in-out infinite alternate}
+@keyframes hmWv{from{transform:translateX(-4px)}to{transform:translateX(5px) scaleY(1.06)}}
+.hbw{flex:none;transform-origin:50% 90%;will-change:transform}
+.krk-al img{animation:hmPeek 3.4s ease-in-out infinite;transform-origin:50% 100%}
+@keyframes hmPeek{0%,60%,100%{transform:none}70%{transform:translateY(-5px) rotate(-4deg)}80%{transform:translateY(-5px) rotate(4deg)}90%{transform:translateY(1px)}}
+.seg button.on,.h-books button.on,.cabfoot .chips button.on{position:relative}
+.segp{position:absolute;inset:0;border-radius:inherit;z-index:0;transform-origin:0 50%}
+.seg button>:not(.segp){position:relative;z-index:1}.seg .segt{position:relative;z-index:1;display:inherit;align-items:inherit;gap:inherit}
+.kp-coin{position:absolute;pointer-events:none}
+html.calm .isle.mid .wv,html.calm .krk-al img{animation:none}
+@media (prefers-reduced-motion:reduce){.isle.mid .wv,.krk-al img,.hc-v .sea{animation:none}}
+/* the Kraken's weather fades in behind Home (see MO.storm) */
+#mxStorm{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;background:url(app/pics/background/bg-storm.jpg) center top/cover no-repeat,#16163A;opacity:0;visibility:hidden;transition:opacity 1.3s ease,visibility 0s linear 1.3s}
+#mxStorm.on{opacity:1;visibility:visible;transition:opacity 1.3s ease}
+html.mx-port #mxStorm{background:url(app/pics/background/bg-storm.jpg) 50% 0/auto 100% no-repeat,#122550}
+html:not(.mx-onhome) #mxStorm{display:none}
+#mxStorm.hold .mx-storm i{animation-play-state:paused}#mxStorm.hold .ra{display:none}
+.mx-amb{transition:opacity 1s}html.mx-krk .mx-amb{opacity:0}
+/* ===== phones: nothing touches or passes its edge (Dec 2026) ===== */
+.mxu .seg .mx-lv{display:grid;place-items:center}.mxu .seg .mx-lv svg{width:100%;height:100%}
+html.mx-phone .mxu .mx-lbrow.np{padding:11px 18px 11px 13px;min-height:64px}
+html.mx-phone .mxu .np .np-lv{margin-left:2px}
+html.mx-phone .mxu .mx-mycard .mx-lbrow.np{padding:12px 18px 12px 14px}
+html.mx-phone .mxu .boardpage>section{padding-right:0 !important}
+html.mx-phone .mxu #mxLbScope{margin-right:calc(-1 * var(--pad));padding-right:var(--pad)}
+html.mx-phone .counter::before{left:-7px;right:-7px}
+html.mx-phone .kp-say{right:96px}
+html.mx-phone .shelf::after{left:-8px;right:-8px}
+html.mx-phone #mxMe .icon[style*="hidden"]{display:none}

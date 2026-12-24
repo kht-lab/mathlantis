@@ -1,0 +1,281 @@
+/* ---- HOME ---- */
+.mxu .home{grid-template-columns:minmax(0,1fr) 336px;align-items:center}
+.mxu .hello{display:flex;align-items:flex-end;gap:12px;height:176px}
+.mxu .hello .gator{width:176px;height:176px;flex:none}
+.mxu .bubble{position:relative;background:var(--cream-2);color:var(--ink);border:3px solid var(--ink);border-radius:18px 18px 18px 4px;box-shadow:0 4px 0 var(--ink);padding:12px 18px;font:900 21px "Nunito",sans-serif;line-height:1.25;margin-bottom:56px}
+.mxu .bubble small{display:block;font:800 15px "Nunito",sans-serif;color:var(--muted-ink);margin-top:2px}
+.mxu .h-sec{margin:0;font:900 17px "Cinzel",Georgia,serif;letter-spacing:2px;color:var(--gold);text-transform:uppercase}
+.mxu .carousel{position:relative;height:236px;display:flex;align-items:center;justify-content:center;gap:12px}
+.mxu .peek{width:108px;height:170px;flex:none;opacity:.5;border:3px solid var(--ink);border-radius:16px;background:var(--cream);display:grid;place-items:center;overflow:hidden;cursor:pointer;padding:0}
+.mxu .peek img{width:84px}
+.mxu .chap{display:flex;flex-direction:column;align-items:center;justify-content:center;width:84px;height:84px;flex:none;border:3px solid var(--ink);border-radius:16px;box-shadow:0 3px 0 var(--ink);color:#fff;text-shadow:2px 2px 0 var(--ink);line-height:1}
+.mxu .chap small{font:900 16px "Nunito",sans-serif}
+.mxu .chap b{font:900 26px "Nunito",sans-serif;margin-top:2px;white-space:nowrap}
+.mxu .chap.big{width:104px;height:104px}
+.mxu .chap.big b{font-size:32px}
+.mxu .chap.big small{font-size:18px}
+.mxu .seacard .topic{font:900 17px "Nunito",sans-serif;color:var(--ink);line-height:1.15}
+.mxu .seacard .nm{font-size:18px !important;color:var(--sea)}
+.mxu .peek{opacity:.6}
+.mxu .selinfo.col{flex-direction:column;align-items:flex-start;gap:8px}
+.mxu .selinfo.col .sw{width:auto;min-height:0;justify-content:start}
+.mxu .selinfo .sw .mx-ttl{max-width:280px}
+.mxu .peek.none{visibility:hidden}
+.mxu .seacard{width:364px;flex:none;overflow:hidden;display:flex;flex-direction:column;padding-bottom:14px}
+.mxu .seacard .top{display:flex;align-items:center;gap:10px;padding:10px 14px 4px}
+.mxu .seacard .top img{width:96px;flex:none}
+.mxu .seacard .nm{font:900 22px "Cinzel",Georgia,serif;line-height:1.1}
+.mxu .seacard .next{margin:6px 14px 0;display:flex;align-items:center;gap:10px;padding:8px 10px;border:2px solid var(--ink);border-radius:12px;background:var(--cream-2)}
+.mxu .seacard .next .no{width:30px;height:30px;border-radius:9px;background:var(--navy);color:var(--cream);display:grid;place-items:center;font-weight:900;flex:none}
+.mxu .seacard .next b{font-size:17px}
+.mxu .seacard .next .st{margin-left:auto;font-weight:900;font-size:15px;white-space:nowrap}
+.mxu .seacard .bar{margin:10px 14px 0}
+.mxu .carousel .icon.l{position:absolute;left:30px}
+.mxu .carousel .icon.r{position:absolute;right:30px}
+.mxu .bar{height:16px;border:3px solid var(--ink);border-radius:10px;background:#13304D;overflow:hidden}
+.mxu .card .bar{background:var(--cream-3)}
+.mxu .bar i{display:block;height:100%;background:var(--sea);border-right:3px solid var(--ink)}
+.mxu .bar.gold i{background:var(--gold)}
+.mxu .stats4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.mxu .stat{display:flex;align-items:center;gap:12px;height:84px;padding:0 14px;border:3px solid var(--ink);border-radius:16px;background:var(--navy-2);box-shadow:0 4px 0 var(--ink)}
+.mxu .stat svg,.mxu .stat .mx-lv{width:40px;height:40px;flex:none}
+.mxu .stat b{display:block;font:900 26px "Nunito",sans-serif;line-height:1;color:var(--cream-2)}
+.mxu .stat b small{font-size:15px;color:var(--muted)}
+.mxu .stat span.l{display:block;font:800 15px "Nunito",sans-serif;color:var(--muted);margin-top:3px}
+.mxu .voy{padding:12px 14px 14px;display:flex;flex-direction:column;gap:10px}
+.mxu .podium{display:flex;align-items:flex-end;gap:8px}
+.mxu .podium>div{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0}
+.mxu .podium b{font-size:13px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mxu .podium .blk{width:100%;border:3px solid var(--ink);border-radius:10px 10px 4px 4px;display:grid;place-items:center;font:900 20px "Nunito",sans-serif}
+.mxu .podium .mx-av{width:46px;height:46px}
+.mxu .podium .p1 .mx-av{width:62px;height:62px}
+.mxu .merow{display:flex;align-items:center;gap:10px;padding:8px 12px;border:3px solid var(--gold);border-radius:14px;background:var(--navy);color:var(--cream);font-weight:900}
+.mxu .merow .mx-av{width:34px;height:34px}
+.mxu .goal{font-weight:900;font-size:16px;color:var(--ink);text-align:center}
+.mx-port .mxu .home{align-content:center !important;gap:16px}
+.mx-port .mxu .home .stats4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.mx-port .mxu .home .stat{flex-direction:column;justify-content:center;height:auto;min-height:96px;padding:10px 6px;text-align:center;gap:6px}
+.mx-port .mxu .hello{height:150px}
+.mx-port .mxu .hello .gator{width:150px;height:150px}
+.mx-port .mxu .bubble{margin-bottom:40px}
+/* standing iPad home: Finn + bubble in one row, a big sea card and PLAY, then stats and top voyagers */
+.mx-port .mxu .home{align-content:space-evenly !important;gap:14px}
+.mx-port .mxu .hello{height:150px;gap:14px}
+.mx-port .mxu .hello .bubble{flex:1;font-size:23px;padding:14px 20px}
+.mx-port .mxu .h-sec{text-align:center;margin-top:4px}
+.mx-port .mxu .carousel{height:300px}
+.mx-port .mxu .seacard{width:500px}
+.mx-port .mxu .seacard .top{padding:14px 18px 6px;gap:14px}
+.mx-port .mxu .seacard .topic{font-size:20px}
+.mx-port .mxu .seacard .nm{font-size:22px !important}
+.mx-port .mxu .seacard .next{margin:8px 18px 0;padding:10px 12px}
+.mx-port .mxu .seacard .next b{font-size:19px}
+.mx-port .mxu .seacard .bar{margin:12px 18px 0}
+.mx-port .mxu #mxPlay{width:500px;align-self:center;height:80px;font-size:32px}
+.mx-port .mxu .voy .empty{min-height:70px !important}
+
+/* ---- name plates (shop items): keep the live plate, tidy for the new layout ---- */
+.mxu .mx-lbrow{margin:0}
+.mxu .lgrid{display:grid;grid-template-columns:minmax(0,1fr);grid-auto-flow:row;gap:10px}
+.mx-port .mxu .lgrid{grid-template-columns:1fr;grid-template-rows:none;grid-auto-flow:row;gap:8px}
+.mxu .lgap{text-align:center;font-weight:900;letter-spacing:6px;color:var(--muted)}
+.mxu .lme{padding:8px;border-radius:20px;background:rgba(244,182,63,.14);box-shadow:inset 0 0 0 3px var(--gold)}
+.mxu .goalcard{display:flex;align-items:center;gap:12px;padding:12px 14px;border:3px solid var(--gold);border-radius:18px;background:var(--navy-2);box-shadow:0 0 0 2px var(--ink),0 5px 0 2px var(--ink);font-weight:900;font-size:20px;color:var(--cream-2)}
+.mxu .goalcard svg{width:40px;height:40px;flex:none}
+
+/* ---- shop ---- */
+.mxu .shopaside{display:flex;flex-direction:column;gap:14px;padding:16px 18px 18px;align-self:start}
+.mxu .prevchip{align-self:flex-start;display:flex;align-items:center;gap:8px;padding:4px 12px 4px 8px;border:2px solid var(--ink);border-radius:999px;background:#DCEBF5;font-weight:900;font-size:16px;color:var(--ink)}
+.mxu .selinfo{display:flex;align-items:center;gap:14px}
+.mxu .selinfo .sw{width:84px;min-height:84px;display:grid;place-items:center;flex:none}
+.mxu .selinfo .sw .mx-av{width:84px;height:84px}
+.mxu .selinfo b{display:block;font-size:24px}
+.mxu .selinfo>div>span{font-weight:800;font-size:15px;color:var(--muted-ink)}
+.mxu .mx-shopgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:0;overflow-y:auto;align-content:start;padding:2px 2px 8px}
+.mxu .mx-item{min-height:150px;border-radius:16px}
+.mx-port .mxu .shopaside{display:grid;grid-template-columns:1fr 1fr;align-items:center;column-gap:18px}
+.mx-port .mxu .shopaside .label{grid-column:1/-1}
+
+/* ---- progress ---- */
+.mxu .tiles6{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.mxu .tile{display:flex;align-items:center;gap:10px;min-height:72px;padding:8px 12px;border:3px solid var(--ink);border-radius:14px;background:var(--navy-2)}
+.mxu .tile svg{width:34px;height:34px;flex:none}
+.mxu .tile b{display:block;font:900 21px "Nunito",sans-serif;line-height:1;color:var(--cream-2);white-space:nowrap}
+.mxu .tile b small{font-size:14px;color:var(--muted)}
+.mxu .tile span{display:block;font-weight:800;font-size:15px;color:var(--muted);margin-top:3px}
+.mxu .igrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(6,auto);grid-auto-flow:column;gap:8px 14px}
+.mxu .irow{display:flex;align-items:center;gap:10px;min-height:60px;padding:6px 12px 6px 8px;border:3px solid var(--ink);border-radius:14px;background:var(--cream-2);color:var(--ink)}
+.mxu .irow .no{flex:none;width:34px;height:34px;border-radius:10px;background:var(--navy);color:var(--cream);display:grid;place-items:center;font-weight:900;font-size:16px}
+.mxu .irow .nm{flex:1;min-width:0;font-weight:900;font-size:16px;line-height:1.15}
+.mxu .irow .stz{flex:none;display:flex;gap:2px}
+.mxu .irow .stz svg{width:22px;height:22px}
+.mxu .irow.next{border-color:var(--gold);box-shadow:0 0 0 2px var(--ink)}
+.mxu .irow.lock{background:var(--navy-3);color:var(--muted)}
+.mxu .irow.lock .no{background:var(--ink);color:var(--muted)}
+.mxu .irow .lk svg{width:22px;height:22px;color:var(--muted)}
+.mxu .xptrack{position:relative;flex:1;height:26px;border:3px solid var(--ink);border-radius:16px;background:#13304D;box-shadow:inset 0 4px 0 rgba(0,0,0,.35);overflow:hidden}
+.mxu .xpfill{height:100%;background:var(--gold);box-shadow:inset 0 5px 0 rgba(255,255,255,.35);border-right:3px solid var(--ink)}
+.mxu .xptrack em{position:absolute;inset:0;display:grid;place-items:center;font:900 14px "Nunito",sans-serif;font-style:normal;color:#fff;text-shadow:1px 1px 0 var(--ink),-1px -1px 0 var(--ink),1px -1px 0 var(--ink),-1px 1px 0 var(--ink)}
+.mx-port .mxu .measide{display:grid !important;grid-template-columns:1fr 1fr;gap:12px}
+.mx-port .mxu .measide .label,.mx-port .mxu .measide .tiles6{grid-column:1/-1}
+.mx-port .mxu .measide .tiles6{grid-template-columns:repeat(3,minmax(0,1fr))}
+
+/* ---- settings ---- */
+.mxu .group{border:3px solid var(--ink);border-radius:18px;background:var(--cream-2);box-shadow:0 5px 0 var(--ink);overflow:hidden;color:var(--ink)}
+.mxu .srow{display:flex;align-items:center;gap:14px;min-height:68px;padding:8px 16px;width:100%;border:0;background:none;text-align:left;color:inherit;font:inherit;text-decoration:none;cursor:pointer}
+.mxu div.srow{cursor:default}
+.mxu .srow+.srow{border-top:2px solid var(--cream-3)}
+.mxu .srow .sic{flex:none;width:42px;height:42px;border-radius:12px;border:2px solid var(--ink);display:grid;place-items:center;background:var(--navy)}
+.mxu .srow .sic svg{width:30px;height:30px}
+.mxu .srow .sl{flex:1;min-width:0;font-weight:900;font-size:18px}
+.mxu .srow .sv{font-weight:800;font-size:16px;color:var(--muted-ink);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mxu .srow .chev{width:24px;height:24px;flex:none}
+.mxu .switch{position:relative;flex:none;width:68px;height:40px;border:3px solid var(--ink);border-radius:999px;background:var(--cream-3)}
+.mxu .switch::after{content:"";position:absolute;top:3px;left:3px;width:28px;height:28px;border-radius:50%;border:2px solid var(--ink);background:#fff;transition:left .2s var(--ease-out)}
+.mxu .switch.on{background:var(--mint)}
+.mxu .switch.on::after{left:31px}
+.mxu .tchip{display:inline-flex;align-items:center;min-height:24px;padding:0 8px;border:2px solid var(--ink);border-radius:8px;background:var(--sea);color:#fff;font:900 12px "Nunito",sans-serif;letter-spacing:.5px;text-transform:none}
+
+/* ---- one popup system ---- */
+.mxu-pop{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:24px;background:rgba(5,12,20,.78);animation:mxfade .2s;font-family:"Nunito",sans-serif}
+.mxu-pop .modal{position:relative;width:min(560px,100%);max-height:calc(var(--app-h) - 48px);display:flex;flex-direction:column;border:3px solid var(--ink);border-radius:22px;background:var(--cream);box-shadow:0 6px 0 var(--ink);color:var(--ink);animation:mxpop .3s var(--ease-out)}
+.mxu-pop .mhead{position:relative;flex:none;display:flex;align-items:center;gap:12px;min-height:84px;padding:14px 76px 14px 132px;border-radius:19px 19px 0 0;background:var(--navy);border-bottom:3px solid var(--ink);color:var(--cream)}
+.mxu-pop .mhead.nofinn{padding-left:22px}
+.mxu-pop .mhead h2{margin:0;font:900 25px "Cinzel",Georgia,serif;line-height:1.1;text-shadow:2px 2px 0 var(--ink)}
+.mxu-pop .mhead .finn{position:absolute;left:14px;bottom:-26px;width:110px;height:110px}
+.mxu-pop .mhead .finn .gator{width:100%;height:100%}
+.mxu-pop .mhead .x{position:absolute;right:12px;top:50%;transform:translateY(-50%);width:56px;height:56px;border-radius:14px;border:2px solid var(--navy-3);background:#0A1A2A;display:grid;place-items:center;cursor:pointer}
+.mxu-pop .mhead .x svg{width:22px;height:22px}
+.mxu-pop .mhead .mk{margin-left:auto;flex:none;width:40px;height:40px;border-radius:50%;border:3px solid var(--ink);display:grid;place-items:center;font:900 22px "Nunito",sans-serif;color:var(--ink)}
+.mxu-pop .mk.ok{background:var(--mint)}.mxu-pop .mk.bad{background:var(--coral)}.mxu-pop .mk.info{background:var(--sea);color:#fff}
+.mxu-pop .mbody{display:flex;flex-direction:column;gap:14px;padding:32px 22px 22px;overflow-y:auto;text-align:left}
+.mxu-pop .mhead.nofinn+.mbody{padding-top:22px}
+.mxu-pop .mbody p{margin:0;font-weight:800;font-size:18px;line-height:1.35}
+.mxu-pop .macts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:4px}
+.mxu-pop .macts.one{grid-template-columns:1fr}
+.mxu-pop .facts{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0;padding:12px 14px;border:2px solid var(--ink);border-radius:14px;background:var(--cream-2);font-weight:800;font-size:16px}
+.mxu-pop .facts dt{color:var(--muted-ink)}.mxu-pop .facts dd{margin:0;text-align:right;font-weight:900;display:flex;justify-content:flex-end;align-items:center;gap:4px}
+.mxu-pop .facts svg{width:18px;height:18px}
+.mxu-pop .lbl{margin:4px 0 0;font:900 13px "Nunito",sans-serif;letter-spacing:1.6px;text-transform:uppercase;color:var(--muted-ink)}
+.mxu-pop .choices{display:flex;flex-wrap:wrap;gap:10px}
+.mxu-pop .choice{min-width:64px;min-height:56px;padding:0 14px;border:3px solid var(--ink);border-radius:14px;background:var(--cream-2);font:900 18px "Nunito",sans-serif;color:var(--ink);box-shadow:0 3px 0 var(--ink);cursor:pointer}
+.mxu-pop .choice.on{background:var(--gold)}
+.mxu-pop .field{width:100%;min-height:56px;padding:0 16px;border:3px solid var(--ink);border-radius:14px;background:#fff;font:800 19px "Nunito",sans-serif;color:var(--ink)}
+.mxu-pop select.field{width:160px}
+.mxu-pop .msg{min-height:1.3em;margin:0;font-weight:900;font-size:16px}
+.mxu-pop .msg.bad{color:var(--coral-d)}
+.mxu-pop .mx-lbrow{margin:0}
+
+/* ---- toasts: top centre, short, never block a tap ---- */
+.mxu-toast{position:fixed;left:50%;top:calc(var(--tbh) + var(--safeT,0px) + 12px);z-index:65;transform:translateX(-50%);display:inline-flex;align-items:center;gap:10px;min-height:52px;max-width:calc(var(--app-w) - 48px);padding:6px 20px 6px 8px;border:3px solid var(--ink);border-radius:999px;background:var(--cream-2);box-shadow:0 4px 0 var(--ink);font:900 19px "Nunito",sans-serif;color:var(--ink);pointer-events:none;animation:mxtoast .3s var(--ease-out)}
+body.focus .mxu-toast{top:calc(var(--safeT,0px) + 12px)}
+.mxu-toast .ti{flex:none;width:34px;height:34px;border-radius:50%;border:2px solid var(--ink);display:grid;place-items:center;background:var(--mint)}
+.mxu-toast.gold .ti{background:var(--gold)}.mxu-toast.info .ti{background:var(--sea)}.mxu-toast.bad .ti{background:var(--coral)}
+.mxu-toast .ti svg{width:20px;height:20px}
+@keyframes mxtoast{from{opacity:0;transform:translate(-50%,-8px) scale(.96)}}
+
+/* ---- loading ---- */
+.mx-boot.mxu{background:linear-gradient(rgba(5,14,30,.25),rgba(5,14,30,.55)),#0B2140 url(app/pics/background/bg-city.jpg) 58% 40%/cover}
+.mx-boot.mxu .mx-bootcard{margin-top:-60px;max-width:520px;display:flex;flex-direction:column;align-items:center;gap:14px}
+.mx-boot.mxu .mx-boot-logo{width:150px;height:150px;background:var(--mx-logo) center/contain no-repeat}
+.mx-boot.mxu .mx-boot-word{width:440px;max-width:100%;height:72px;background:var(--mx-word) center/contain no-repeat;border:0;box-shadow:none;padding:0;margin:0}
+.mx-boot.mxu .mx-boot-word i,.mx-boot.mxu .mx-boot-name{display:none}
+.mx-boot.mxu .mx-boot-bar{width:420px;height:26px;border:3px solid var(--ink);border-radius:16px;background:#13304D;overflow:hidden;margin:10px 0 0}
+.mx-boot.mxu .mx-boot-bar i{display:block;height:100%;background:var(--gold);box-shadow:inset 0 5px 0 rgba(255,255,255,.35)}
+.mx-boot.mxu .mx-boot-msg{font-weight:900;font-size:20px;color:var(--cream);text-align:center}
+.mx-boot.mxu .mx-boot-foot{max-width:var(--app-w);justify-content:center;padding-bottom:calc(30px + var(--safeB))}
+.mx-boot.mxu .mx-boot-lore{max-width:560px;flex:none;order:2;margin-bottom:30px;padding:12px 18px;border:3px solid var(--ink);border-radius:18px 18px 18px 4px;background:var(--cream-2);box-shadow:0 4px 0 var(--ink);font:900 20px "Nunito",sans-serif;font-style:normal;color:var(--ink)}
+.mx-boot.mxu .mx-boot-load{order:1}
+.mx-boot.mxu .mx-boot-finn{width:128px;height:128px}
+.mx-boot.mxu .mx-boot-ltxt{display:none}
+.mx-boot.mxu .mx-acc{background:var(--cream-2);color:var(--ink);border:3px solid var(--ink);border-radius:14px;font-weight:800}
+.mx-boot.mxu .mx-row .mx-btn{min-height:64px;font-size:22px}
+
+/* ---- level up ---- */
+.mxu-lvup{position:fixed;inset:0;z-index:75;display:grid;place-items:center;background:#050C14;cursor:pointer;color:var(--cream);text-align:center;font-family:"Nunito",sans-serif;animation:mxfade .2s}
+.mxu-lvup::before{content:"";position:absolute;left:50%;top:46%;width:760px;height:760px;margin:-380px 0 0 -380px;border-radius:50%;background:repeating-conic-gradient(#132E4C 0 9deg,transparent 9deg 18deg);-webkit-mask:radial-gradient(circle,#000 30%,transparent 70%);mask:radial-gradient(circle,#000 30%,transparent 70%)}
+.mxu-lvup .in{position:relative;display:flex;flex-direction:column;align-items:center;gap:8px}
+.mxu-lvup .in>*{animation:mxin .45s var(--ease-out) both}
+.mxu-lvup .gator{width:190px;height:190px}
+.mxu-lvup h2{margin:0;font:900 52px "Cinzel",Georgia,serif;color:var(--gold);text-shadow:3px 3px 0 var(--ink)}
+.mxu-lvup .n{width:150px;height:150px;border-radius:50%;border:8px solid var(--gold);box-shadow:0 0 0 3px var(--ink),inset 0 0 0 3px var(--ink);background:var(--cream);display:grid;place-items:center;font:900 72px "Nunito",sans-serif;color:var(--ink)}
+.mxu-lvup .t{font:900 26px "Nunito",sans-serif}
+.mxu-lvup .c{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:4px 18px;border:3px solid var(--ink);border-radius:12px;background:var(--cream-2);box-shadow:0 4px 0 var(--ink);font:900 22px "Nunito",sans-serif;color:var(--ink)}
+.mxu-lvup .c svg{width:30px;height:30px}
+.mxu-lvup .k{margin-top:14px;font-weight:800;font-size:17px;color:var(--muted)}
+@keyframes mxin{from{opacity:0;transform:translateY(8px) scale(.96)}}
+html.calm .mxu *,html.calm .mxu-pop *,html.calm .mxu-lvup *,html.calm .mxu-toast{animation-duration:1ms !important;transition:none !important}
+@media (prefers-reduced-motion:reduce){.mxu *,.mxu-pop *,.mxu-lvup *{animation-duration:1ms !important}}
+.mxu.mx-top::after{display:none}
+html.mx-img .mxu .mx-logo-word,.mxu .mx-logo-word{display:block}
+.mxu .mx-lv svg,.mxu-pop .mx-lv svg{transform:none}
+.mxu .stat .mx-lv b,.mxu .tile .mx-lv b{display:grid;position:absolute;inset:0;font:900 15px "Nunito",sans-serif;color:var(--ink);margin:0}
+.mxu-pop .mhead:not(.nofinn)+.mbody{padding-top:40px}
+.mx-port .mxu .boardaside{gap:10px !important}
+.mx-boot.mxu .mx-acc b{color:var(--ink)}
+/* level pill on name plates */
+.np-lv{flex:none;margin-left:8px;padding:1px 7px;border-radius:6px;background:rgba(10,23,38,.1);color:#5A4A2A;font-weight:900;font-size:13px;line-height:1.3;letter-spacing:.02em;white-space:nowrap}
+.np-lv i{font-style:normal;font-weight:800;margin-right:2px;opacity:.75}
+.mx-who b{display:flex;align-items:center;min-width:0}
+.mx-who b .nm{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* chapter tiles: Oxford book colours */
+.chap{text-shadow:0 2px 0 var(--chapD,rgba(0,0,0,.25))}
+.mxu-pop .mx-gname{display:flex;align-items:center;font-weight:900;background:#EFE3C4;color:var(--ink)}
+
+/* ===== 2.0 motion ===== */
+/* F: voyage cards */
+.mxu .carousel{position:relative;height:236px;display:block;touch-action:pan-y;cursor:grab}
+.mxu .carousel .ctrack{position:absolute;inset:0 -40px;perspective:1100px;-webkit-mask:linear-gradient(90deg,transparent,#000 70px,#000 calc(100% - 70px),transparent);mask:linear-gradient(90deg,transparent,#000 70px,#000 calc(100% - 70px),transparent)}
+.mxu .carousel .seacard{position:absolute;left:50%;top:50%;margin:0;will-change:transform,opacity;backface-visibility:hidden}
+.mxu .carousel .seacard .top{will-change:transform}
+.mxu .carousel .icon{z-index:30;top:50%;margin-top:-28px}
+.mxu .carousel .icon[hidden]{display:none}
+.mxu .carousel .icon.l{left:0}.mxu .carousel .icon.r{right:0}
+.mxu .bubble .hl,.mxu-toast .hl{background:linear-gradient(#FFD66B,#FFD66B) 0 100%/100% 42% no-repeat;padding:0 2px;border-radius:2px}
+/* H4: a shine sweeps over the main PLAY button now and then */
+.mxu .btn.play{position:relative;overflow:hidden}
+.mxu .btn.play .shine{position:absolute;top:-12px;bottom:-12px;left:-70px;width:46px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.8),transparent);transform:translateX(0) skewX(-20deg);animation:mxshine 4.2s 1.2s infinite;pointer-events:none}
+@keyframes mxshine{0%{transform:translateX(0) skewX(-20deg)}26%,100%{transform:translateX(520px) skewX(-20deg)}}
+/* H1: buttons squash a little when pressed */
+.mxu .btn:active,.mxu-pop .btn:active{transform:translateY(3px) scale(.97)}
+/* H5: switch knob springs over */
+.mxu .switch::after{transition:left .42s cubic-bezier(.34,1.56,.64,1)}
+/* G1: one gold bar glides under the tabs */
+.mxu-tabs{position:relative}
+.mxu-tab.on{border-bottom-color:transparent}
+.mx-port .mxu-tab.on{border-top-color:transparent}
+.mxu-ind{position:absolute;left:0;bottom:0;height:4px;width:10px;border-radius:3px;background:var(--gold);pointer-events:none;transform-origin:0 50%}
+.mx-port .mxu-ind{top:0;bottom:auto}
+/* K: pop-ups and toasts move by script (the CSS entry is off) */
+.mxu-pop .modal{animation:none}
+.mxu-toast{animation:none;overflow:hidden}
+.mxu-toast .tbar{position:absolute;left:22px;right:22px;bottom:3px;height:3px;border-radius:2px;background:var(--gold);transform-origin:0 50%}
+/* E: level up */
+.mxu-lvup .pil{position:absolute;left:50%;top:-10%;bottom:-10%;width:220px;margin-left:-110px;background:linear-gradient(90deg,transparent,rgba(255,240,190,.55),rgba(255,248,231,.95),rgba(255,240,190,.55),transparent);transform-origin:50% 100%;opacity:0;pointer-events:none}
+.mxu-lvup .n{position:relative;border:0}
+.mxu-lvup .n svg{position:absolute;inset:-10px;width:calc(100% + 20px);height:calc(100% + 20px);transform:rotate(-90deg);overflow:visible}
+.mxu-lvup .n b{position:relative}
+/* the medal (24 Dec 2026) */
+.mxu-lvup .mdl{position:relative;width:300px;height:300px;margin-bottom:8px}.mxu-lvup .mdl svg{position:relative;z-index:1;display:block;width:100%;height:100%;overflow:visible}
+.mxu-lvup .lf>g{transform-origin:100px 100px}.mxu-lvup .lt{font:900 15px "Nunito",sans-serif;letter-spacing:.08em;fill:#8A5A16}.mxu-lvup .ln{font:900 54px "Cinzel",Georgia,serif;fill:#0A1726;transform-box:fill-box;transform-origin:center}
+.mxu-lvup .lvf{position:absolute;z-index:2;left:100%;bottom:-26px;width:150px;height:150px;margin-left:-26px}
+html.mx-phone .mxu-lvup .mdl{width:230px;height:230px}html.mx-phone .mxu-lvup .lvf{width:112px;height:112px;margin-left:-40px;bottom:-34px}
+.mxu-lvup .in>*{animation:none !important}
+/* shop: hold to buy */
+.mxu #mxBuy.hold{position:relative;overflow:hidden}
+.mxu #mxBuy .fill{position:absolute;inset:0;background:var(--mint);transform:scaleX(0);transform-origin:0 50%}
+.mxu #mxBuy .lb{position:relative;display:inline-flex;align-items:center;gap:8px}
+/* J: a living sea on Home (bubbles, sparkle dust, Finn breathing) */
+#mxHome{position:relative}
+#mxHome .page{position:relative;z-index:1}
+.mx-amb{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.mx-amb .bb{position:absolute;bottom:-24px;border-radius:50%;border:2px solid rgba(220,240,255,.45);background:rgba(220,240,255,.08);animation:mxbub 6s linear infinite}
+.mx-amb .du{position:absolute;width:4px;height:4px;border-radius:50%;background:#FFF8E7;box-shadow:0 0 8px #FFD66B;opacity:0;animation:mxdust 3.4s ease-in-out infinite}
+@keyframes mxbub{0%{transform:translate(0,0);opacity:0}10%{opacity:.9}100%{transform:translate(14px,calc(-1 * var(--app-h,820px)));opacity:0}}
+@keyframes mxdust{0%,100%{opacity:0;transform:translateY(0)}50%{opacity:.9;transform:translateY(-18px)}}
+.mxu .hello .gator{transform-origin:50% 100%;animation:mxbreathe 1.8s ease-in-out infinite alternate}
+@keyframes mxbreathe{to{transform:scale(1.015,1.03)}}
+html.calm .mx-amb{display:none}
+@media (prefers-reduced-motion:reduce){.mx-amb{display:none}.mxu .hello .gator{animation:none}}
+.mxu .cl-q{margin:0 0 6px;font:800 20px "Nunito",sans-serif;color:var(--ink)}
+.mxu .cl-note{margin:0;font:700 15px "Nunito",sans-serif;color:#4A5563}

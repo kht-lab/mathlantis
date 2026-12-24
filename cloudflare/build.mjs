@@ -19,12 +19,21 @@ export { STORM, api, login_, passEmail_, makePass_, isTeacherEmail_, levelOf_, l
 `);
 fs.rmSync(dist, { recursive: true, force: true }); fs.mkdirSync(dist);
 for (const f of ['app', 'seas', 'icons', 'index.html', 'manifest.webmanifest', 'sw.js']) fs.cpSync(path.join(root, f), path.join(dist, f), { recursive: true });
+/* app/shell/ (one small file per page) → app/shell.html. page.html is the list: each "@include file   what it is" line is replaced by that file, in that order. */
+const sdir = path.join(root, 'app/shell'), used = new Set();
+const shell = fs.readFileSync(path.join(sdir, 'page.html'), 'utf8').replace(/^@include (\S+).*$/gm, (m, f) => {
+  if (used.has(f)) throw new Error('page.html: ' + f + ' is there twice'); used.add(f);
+  return fs.readFileSync(path.join(sdir, f), 'utf8').replace(/\n$/, '');
+});
+for (const f of fs.readdirSync(sdir, { recursive: true }).map(f => f.replaceAll('\\', '/'))) if (/\.(js|css)$/.test(f) && !used.has(f)) throw new Error('app/shell/' + f + ' is not in page.html');
+fs.rmSync(path.join(dist, 'app/shell'), { recursive: true });
+fs.writeFileSync(path.join(dist, 'app/shell.html'), shell);
 /* Every picture that is named must be there. Old addresses (all pictures in one folder, before 24 Dec 2026) still work for iPads with an older copy. */
 const shown = new Set(), pics = fs.readdirSync(path.join(dist, 'app/pics'), { recursive: true }).map(f => f.replaceAll('\\', '/')).filter(f => /^[\w-]+\/.+\./.test(f));
-for (const f of ['index.html', 'sw.js', ...fs.readdirSync(path.join(root, 'app')).filter(f => /\.(html|js)$/.test(f)).map(f => 'app/' + f), 'app/pics/pics.js', ...fs.readdirSync(path.join(root, 'seas')).map(f => 'seas/' + f)])
-  for (const [m] of fs.readFileSync(path.join(root, f), 'utf8').matchAll(/app\/pics\/[\w\/-]+\.(webp|png|jpg)/g)) { shown.add(m.slice(9)); if (!fs.existsSync(path.join(root, m))) throw new Error(f + ': no picture ' + m); }
+for (const f of ['index.html', 'sw.js', ...fs.readdirSync(path.join(dist, 'app')).filter(f => /\.(html|js)$/.test(f)).map(f => 'app/' + f), 'app/pics/pics.js', ...fs.readdirSync(path.join(root, 'seas')).map(f => 'seas/' + f)])
+  for (const [m] of fs.readFileSync(path.join(dist, f), 'utf8').matchAll(/app\/pics\/[\w\/-]+\.(webp|png|jpg)/g)) { shown.add(m.slice(9)); if (!fs.existsSync(path.join(root, m))) throw new Error(f + ': no picture ' + m); }
 for (const f of ['app/shell.html', 'app/app.js', 'seas/core.html'])                                  // names put together in the code: 'app/pics/icon/ic-' + name
-  for (const [, m] of fs.readFileSync(path.join(root, f), 'utf8').matchAll(/app\/pics\/([\w\/-]+)' \+/g)) { const hit = pics.filter(x => x.startsWith(m)); if (!hit.length) throw new Error(f + ': no pictures ' + m); hit.forEach(x => shown.add(x)); }
+  for (const [, m] of fs.readFileSync(path.join(dist, f), 'utf8').matchAll(/app\/pics\/([\w\/-]+)' \+/g)) { const hit = pics.filter(x => x.startsWith(m)); if (!hit.length) throw new Error(f + ': no pictures ' + m); hit.forEach(x => shown.add(x)); }
 for (const f of pics) if (!shown.has(f)) console.warn('not used: app/pics/' + f);
 fs.writeFileSync(path.join(dist, '_redirects'), pics.map(f => `/app/pics/${f.split('/').pop()} /app/pics/${f} 301`).join('\n') + '\n');
 const cfg = path.join(dist, 'app/config.js'), a = fs.readFileSync(cfg, 'utf8'), b = a.replace(/API_URL: '[^']*'/, "API_URL: '/api'");

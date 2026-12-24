@@ -1,0 +1,86 @@
+/* ===== Mathlantis 2.0 UI (approved design, Dec 2026). Fixed canvas: 1180x820 across, 820x1180 upright; app.js zooms it. ===== */
+:root{--navy:#0F2438;--navy-2:#16365A;--navy-3:#24405E;--navy-bar:#0C1F31;--ink:#0A1726;--cream:#F6EBD0;--cream-2:#FFF8E7;--cream-3:#E9DBB8;
+  --gold:#F4B63F;--gold-d:#C98F1C;--sea:#2E86AB;--sky:#8EC5FF;--mint:#56D9A4;--coral:#E9875B;--coral-2:#FBDCCB;--coral-d:#C9582B;--muted:#9FB6CC;--muted-ink:#4A5563;
+  --tbh:72px;--nvh:0px;--app-w:1180px;--app-h:820px;--ease-out:cubic-bezier(.23,1,.32,1)}
+.mx-port{--nvh:78px}
+html{background:#0B2140 url(app/pics/background/bg-city.jpg) 58% 40%/cover no-repeat !important}
+html.mx-port body.tabs,html.mx-land body.tabs{padding-bottom:calc(var(--nvh) + var(--safeB))}
+.mxu,.mxu *{box-sizing:border-box}
+.mxu{font-family:"Nunito","Trebuchet MS",system-ui,sans-serif}
+.mxu .cz{font-family:"Cinzel",Georgia,serif;font-weight:900}
+.mxu .label{margin:0;font:900 13px "Nunito",sans-serif;letter-spacing:1.6px;text-transform:uppercase;color:var(--muted)}
+.mxu .card{background:var(--cream);color:var(--ink);border:3px solid var(--ink);border-radius:18px;box-shadow:0 5px 0 var(--ink)}
+.mxu .card.navy{background:var(--navy-2);color:var(--cream)}
+
+/* buttons: 64 normal, 72 PLAY, 56 small */
+.mxu .btn,.mxu-pop .btn{display:flex;align-items:center;justify-content:center;gap:10px;height:64px;padding:0 22px;border:3px solid var(--ink);border-radius:16px;background:var(--gold);box-shadow:0 5px 0 var(--ink);font:900 22px "Nunito",sans-serif;color:var(--ink);text-decoration:none;cursor:pointer}
+.mxu .btn.cream,.mxu-pop .btn.cream{background:var(--cream-2)}
+.mxu .btn.play{height:72px;font-size:30px;letter-spacing:4px;font-style:italic}
+.mxu #mxPlay{width:364px;align-self:center}
+.mxu .btn.sm,.mxu-pop .btn.sm{height:56px;font-size:17px;padding:0 16px;border-radius:14px;box-shadow:0 4px 0 var(--ink)}
+.mxu .btn.dim{background:var(--cream-3);color:var(--muted-ink)}
+.mxu .btn svg,.mxu-pop .btn svg{width:28px;height:28px;flex:none}
+.mxu .btn:active,.mxu-pop .btn:active{transform:translateY(3px);box-shadow:0 2px 0 var(--ink)}
+.mxu .icon{width:56px;height:56px;border-radius:14px;border:3px solid var(--ink);background:var(--cream);box-shadow:0 4px 0 var(--ink);display:grid;place-items:center;flex:none;padding:0;cursor:pointer}
+.mxu .icon.dark{background:#0A1A2A;border-color:var(--navy-3);box-shadow:none}
+.mxu .icon.on{border-color:var(--gold);box-shadow:0 0 0 2px var(--ink)}
+.mxu .icon svg{width:26px;height:26px}
+.mxu .chip{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:4px 12px;border-radius:12px;border:2px solid var(--ink);font:900 16px "Nunito",sans-serif;color:var(--ink)}
+
+/* ---- top bar (tabs at the top when across, at the bottom when upright) ---- */
+.mxu.mx-top{position:fixed;top:0;left:0;right:0;z-index:30;height:calc(var(--tbh) + var(--safeT,0px));padding-top:var(--safeT,0px);background:var(--navy-bar);-webkit-backdrop-filter:none;backdrop-filter:none;border-bottom:3px solid var(--ink)}
+.mxu .mx-tb-in{max-width:var(--app-w);height:var(--tbh);margin:0 auto;padding:0 18px;display:flex;align-items:stretch;gap:10px}
+.mxu .mx-logo{display:flex;align-items:center;gap:8px;flex:none;border:0;background:none;padding:0;cursor:pointer}
+.mxu .mx-logo-mark{width:40px;height:40px;display:block;background:var(--mx-logo-s) center/contain no-repeat}
+.mxu .mx-logo-mark svg{width:100%;height:100%}
+html.mx-img .mxu .mx-logo-mark svg{display:none}
+.mxu .mx-logo-word{font:900 18px "Cinzel",Georgia,serif;letter-spacing:2px;color:var(--gold);text-shadow:none}
+.mxu-tabs{flex:1;display:flex;justify-content:center;gap:0;min-width:0}
+.mxu-tab{display:flex;align-items:center;gap:6px;padding:0 12px;min-height:56px;border:0;border-bottom:4px solid transparent;background:none;font:italic 900 15px "Nunito",sans-serif;letter-spacing:.4px;text-transform:uppercase;color:rgba(246,235,208,.6);cursor:pointer}
+.mxu-tab .ti{width:24px;height:24px;display:block}
+.mxu-tab .ti svg{width:100%;height:100%;display:block}
+.mxu-tab.on{color:#fff;border-bottom-color:var(--gold)}
+.mx-port .mxu-tabs{position:fixed;left:0;right:0;bottom:0;z-index:31;height:calc(var(--nvh) + var(--safeB));padding:0 8px var(--safeB);background:var(--navy-bar);border-top:3px solid var(--ink)}
+.mx-port .mxu-tab{flex:1;flex-direction:column;justify-content:center;gap:4px;padding:0;border-bottom:0;border-top:4px solid transparent;font-size:13px}
+.mx-port .mxu-tab .ti{width:28px;height:28px}
+.mx-port .mxu-tab.on{border-top-color:var(--gold)}
+.mx-port .mxu .mx-logo{margin-right:auto}
+body.focus .mxu-tabs{display:none}
+.mxu .mx-stats{display:flex;align-items:center;gap:8px;flex:none;margin:0}
+.mxu-pill{display:flex;align-items:center;gap:6px;height:56px;padding:0 14px 0 6px;border-radius:999px;background:#0A1A2A;border:2px solid var(--navy-3);font:900 18px "Nunito",sans-serif;color:var(--cream);cursor:default}
+button.mxu-pill{cursor:pointer}
+.mxu-pill .si{width:30px;height:30px;display:block}
+.mxu-pill .si svg{width:100%;height:100%}
+.mxu-pill .mx-lv{width:38px;height:38px}
+.mxu .mx-sync{width:56px;height:56px;border-radius:14px}
+.mxu .mx-sync svg{width:32px;height:32px}
+
+/* ---- screens: one fixed page, no page scrolling ---- */
+.mxu.mx-screens{max-width:var(--app-w);margin:0 auto;padding:0;color:var(--cream)}
+.mxu .mx-scr{height:calc(var(--app-h) - var(--tbh) - var(--nvh) - var(--safeT,0px) - var(--safeB,0px));display:flex;flex-direction:column;overflow:hidden;animation:mxrise .25s var(--ease-out)}
+.mxu .band{flex:none;min-height:70px;display:flex;align-items:center;gap:16px;padding:8px 24px;border-bottom:3px solid var(--ink);background:var(--navy)}
+.mxu .band h1{margin:0;font:900 26px "Cinzel",Georgia,serif;line-height:1.05;color:var(--cream)}
+.mxu .band .end{margin-left:auto;display:flex;align-items:center;gap:12px}
+.mxu .page{flex:1;min-height:0;display:grid;gap:22px;padding:20px 24px 22px}
+.mx-port .mxu .page{grid-template-columns:1fr !important;align-content:start !important}
+.mxu .seg{display:flex;gap:4px;padding:4px;border:3px solid var(--ink);border-radius:18px;background:var(--ink)}
+.mxu .seg button{display:flex;align-items:center;justify-content:center;gap:8px;min-height:56px;padding:0 16px;border:0;border-radius:13px;background:transparent;font:900 17px "Nunito",sans-serif;color:var(--cream);cursor:pointer}
+.mxu .seg button.on{background:var(--gold);color:var(--ink)}
+.mxu .seg svg{width:22px;height:22px;flex:none}
+.mxu .seg .mx-lv{width:24px;height:24px}
+.mxu .navlist{display:flex;flex-direction:column;gap:8px}
+.mxu .navbtn{display:flex;align-items:center;gap:10px;min-height:56px;padding:6px 12px 6px 8px;border:3px solid var(--ink);border-radius:14px;background:var(--navy-2);color:var(--cream);font:900 15px "Nunito",sans-serif;text-align:left;width:100%;cursor:pointer}
+.mxu .navbtn.on{background:var(--cream);color:var(--ink);box-shadow:0 4px 0 var(--ink)}
+.mxu .navbtn .n{margin-left:auto;white-space:nowrap;font-weight:900;font-size:15px;color:var(--muted)}
+.mxu .navbtn.on .n{color:var(--muted-ink)}
+.mxu .emb{flex:none;width:34px;height:34px;display:block}
+.mxu .emb svg{width:100%;height:100%}
+.mx-port .mxu .navlist.row{flex-direction:row;overflow-x:auto;scrollbar-width:none}
+.mx-port .mxu .navlist.row .navbtn{width:auto;flex:none;white-space:nowrap}
+.mxu .empty{display:grid;place-items:center;min-height:120px;font-weight:900;font-size:18px;color:var(--muted);text-align:center}
+
+/* level ring */
+.mxu .mx-lv,.mxu-pop .mx-lv{position:relative;display:block;flex:none}
+.mxu .mx-lv svg,.mxu-pop .mx-lv svg{width:100%;height:100%;display:block}
+.mxu .mx-lv b,.mxu-pop .mx-lv b{position:absolute;inset:0;display:grid;place-items:center;font:900 15px "Nunito",sans-serif;color:var(--ink)}
+

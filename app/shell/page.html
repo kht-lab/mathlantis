@@ -1,0 +1,86 @@
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&amp;family=Nunito:wght@700;800;900&amp;family=Bungee&amp;family=Silkscreen&amp;family=Pirata&#43;One&amp;family=Permanent&#43;Marker&amp;family=VT323&amp;family=Fredoka:wght@500;600&amp;family=Noto+Serif:ital,wght@0,700;1,700&amp;family=Russo&#43;One&amp;display=swap">
+<style>
+@include css/base.css   first styles of the shell: colours, buttons, name plates, Finn
+</style>
+<style id="mxUiV2">
+@include css/layout.css   sizes, buttons, top bar, screens
+@include css/pages.css   Home, Shop, Progress, Settings, popups, loading, level up
+@include css/teacher.css   Teacher page
+@include css/phone.css   upright iPad Home and every page on a phone
+@include css/teacher-more.css   Teacher page: mistakes, Seas, Kraken, Glossary; small fixes
+@include css/words.css   Word Scrolls
+@include css/home-words.css   Home: the Word Scrolls and Daily Review cards
+@include css/questions.css   question screen (deep sea look)
+@include css/sea-look.css   the flat sea look: Home, questions, round end, shop, trophies
+@include css/home-cards.css   Home: the scroll, the calendar, the podium
+@include css/motion.css   small motion; phone edges
+@include css/words-game.css   the Word Scrolls game
+@include css/shop-items.css   1,500 coin avatars, sea name plates
+</style>
+
+<header class="mx-top mxu" id="mxTop">
+  <div class="mx-tb-in">
+    <button class="mx-logo" id="mxLogo" aria-label="Mathlantis"><span class="mx-logo-mark" id="mxLogoMark"></span><b class="mx-logo-word">MATHLANTIS</b></button>
+    <nav class="mxu-tabs" id="mxTabbar" aria-label="Main">
+      <button class="mxu-tab" data-tab="home"><span class="ti"></span><span class="tl">Home</span></button>
+      <button class="mxu-tab" data-tab="map"><span class="ti"></span><span class="tl">Map</span></button>
+      <button class="mxu-tab" data-tab="board"><span class="ti"></span><span class="tl">Ranks</span></button>
+      <button class="mxu-tab" data-tab="shop"><span class="ti"></span><span class="tl">Shop</span></button>
+      <button class="mxu-tab" data-tab="me"><span class="ti"></span><span class="tl">Progress</span></button>
+    </nav>
+    <div class="mx-stats">
+      <span class="mxu-pill" title="Coins"><span class="si" id="mxCoinIcon"></span><b id="mxCoinNum">0</b></span>
+      <button class="mxu-pill" id="mxStarBtn" aria-label="Your level"><span class="mx-lv" id="mxLv"></span><b id="mxLvNum">Lv 1</b></button>
+      <button class="icon dark mx-sync" id="mxSync" hidden></button>
+      <button class="icon dark" id="mxGear" aria-label="Settings"></button>
+    </div>
+  </div>
+</header>
+
+<div class="mx-screens mxu" id="mxScreens" hidden>
+  <section class="mx-scr" id="mxHome" hidden></section>
+  <section class="mx-scr" id="mxShop" hidden></section>
+  <section class="mx-scr" id="mxBoard" hidden></section>
+  <section class="mx-scr" id="mxMe" hidden></section>
+  <section class="mx-scr" id="mxSet" hidden></section>
+  <section class="mx-scr" id="mxTeach" hidden></section>
+  <section class="mx-scr" id="mxWords" hidden></section>
+</div>
+
+<div id="mxModal"></div>
+
+<div class="mx-boot mxu" id="mxBoot" hidden>
+  <div class="mx-bootcard"><div class="mx-boot-logo" id="mxBootLogo"></div><div class="mx-boot-word" role="img" aria-label="Mathlantis"><i></i></div><div class="mx-boot-name">Mathlantis</div>
+    <div class="mx-boot-bar" role="progressbar" aria-label="Loading"><i id="mxBootBar"></i></div><p class="mx-boot-msg" id="mxBootMsg"></p><div id="mxBootExtra"></div></div>
+  <div class="mx-boot-foot"><p class="mx-boot-lore" id="mxBootLore" aria-live="polite"></p>
+    <div class="mx-boot-load"><div class="mx-boot-finn" id="mxBootFinn"></div><span class="mx-boot-ltxt">Loading<i>.</i><i>.</i><i>.</i></span></div></div>
+</div>
+
+<script>
+@include js/pictures.js   the picture list (same as app/pics/pics.js)
+@include js/core.js   START of the one big function: helpers and settings
+@include js/art.js   small pictures, avatars, islands, loading pictures
+@include js/effects.js   motion kit: springs, sparks, coins
+@include js/finn.js   Finn in the corner
+@include js/popups.js   popups and toasts
+@include js/data.js   seas, totals, shop data
+@include js/level.js   levels, book colours, level up, save cloud
+@include js/tabs.js   tabs and changing pages
+@include js/shop.js   Shop and name plates
+@include js/trophies-kraken.js   trophies; the Kraken on Home
+@include js/home-cards.js   Home: the scroll, the calendar, the podium
+@include js/page-motion.js   motion on every page
+@include js/home.js   Home and Daily Review
+@include js/ranks.js   Ranks
+@include js/progress.js   Progress
+@include js/settings.js   Settings and Add to Home Screen
+@include js/teacher-data.js   Teacher page: numbers and frame
+@include js/teacher-tools.js   Teacher page: mistakes, Kraken, words, Seas, Glossary
+@include js/teacher-progress.js   Teacher page: Unlock, Progress, student report
+@include js/words-art.js   Word Scrolls: small drawings for the words
+@include js/words-list.js   Word Scrolls: the words of every chapter (add new words here)
+@include js/words.js   Word Scrolls: page, glossary, game
+@include js/loading.js   loading screen, lore, error screens
+@include js/start.js   first visit, start, save; END of the one big function
+@include js/fit.js   fits Home cards and button words to the screen
+</script>
