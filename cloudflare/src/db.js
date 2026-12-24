@@ -1,5 +1,5 @@
 /* D1 <-> book: load only the rows one call needs, then save what changed. */
-import { COLS, newBook, bookRow } from './gas.js';
+import { COLS, kept, newBook, bookRow } from './gas.js';
 
 const toDb = x => x instanceof Date ? x.getTime() : typeof x === 'boolean' ? (x ? 1 : 0) : x === undefined ? '' : x;
 
@@ -14,7 +14,7 @@ export async function loadProps(env, book) {
   }
 }
 /* D1 hands the rows over as ready-made JSON text, 1000 lines at a time: far less work for the Worker (10 ms on the free plan). */
-const packed = (t, from, cols) => `SELECT json_group_array(json_array(id,${COLS[t].map(c => cols && !cols.includes(c) ? 'NULL' : c).join(',')})) AS j FROM ${from} GROUP BY id / 1000 ORDER BY id / 1000`;
+const packed = (t, from, cols) => `SELECT json_group_array(json_array(id,${COLS[t].map(c => !kept(t, c) || (cols && !cols.includes(c)) ? 'NULL' : c).join(',')})) AS j FROM ${from} GROUP BY id / 1000 ORDER BY id / 1000`;
 /** wants: [[table, where, [values], only these columns?], …] */
 export async function loadRows(env, book, wants) {
   if (!wants.length) return;
@@ -67,13 +67,13 @@ export async function save(env, book, locks) {
   const q = [], P = (sql, ...a) => q.push(env.DB.prepare(sql).bind(...a));
   const names = Object.keys(locks || {});
   for (const [t, sh] of Object.entries(book.sheets)) {
-    const fresh = [], groups = {};
+    const fresh = [], groups = {}, put = COLS[t].map((c, k) => [c, k]).filter(([c]) => kept(t, c));
     for (const row of sh.rows) {
       if (!row.dirty) continue;
       if (row.id === null) fresh.push(row.v.map(toDb));
-      else { const c = [...row.dirty].sort((x, y) => x - y); (groups[c.join()] ||= { c, list: [] }).list.push([row.id, ...c.map(k => toDb(row.v[k]))]); }
+      else { const c = [...row.dirty].filter(k => kept(t, COLS[t][k])).sort((x, y) => x - y); (groups[c.join()] ||= { c, list: [] }).list.push([row.id, ...c.map(k => toDb(row.v[k]))]); }
     }
-    if (fresh.length) P(`INSERT INTO ${t} (${COLS[t].join(',')}) SELECT ${COLS[t].map((_, k) => `value ->> ${k}`).join(',')} FROM json_each(?) ORDER BY key`, JSON.stringify(fresh));
+    if (fresh.length) P(`INSERT INTO ${t} (${put.map(([c]) => c).join(',')}) SELECT ${put.map(([, k]) => `value ->> ${k}`).join(',')} FROM json_each(?) ORDER BY key`, JSON.stringify(fresh));
     for (const { c, list } of Object.values(groups)) P(`UPDATE ${t} SET ${c.map((k, i) => `${COLS[t][k]} = j.value ->> ${i + 1}`).join(', ')} FROM json_each(?) AS j WHERE ${t}.id = j.value ->> 0`, JSON.stringify(list));
   }
   for (const [k, v] of Object.entries(book.propsDirty)) P('INSERT INTO Props (k, v) VALUES (?, ?) ON CONFLICT(k) DO UPDATE SET v = excluded.v', k, v);

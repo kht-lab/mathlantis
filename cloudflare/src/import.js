@@ -1,6 +1,6 @@
 /* Moving house, once: the Google Sheet's own script (move.gs) sends every table here.
  * Works only with the secret IMPORT_KEY (Props) and only while the site is still shut (OPEN is not 1). */
-import { COLS } from './gas.js';
+import { COLS, kept } from './gas.js';
 import { SCHEMA } from './schema.js';
 const DATA = ['Students', 'Progress', 'Log', 'Grants', 'Daily', 'Storm', 'Words'];
 const SETTINGS = ['OPEN_SEAS', 'STORM_SET', 'WORD_OPEN', 'WORD_SPELL'];
@@ -22,8 +22,8 @@ export async function importData(req, env) {
     }
     if (DATA.includes(step)) {
       const cols = COLS[step], text = await req.text();           // a JSON list of lines, handed to D1 as it is
-      const v = cols.map((c, k) => c === 'email' || c === 'teacher' ? `lower(trim(value ->> ${k}))` : TEXT.has(c) ? `CAST(value ->> ${k} AS TEXT)` : `value ->> ${k}`);
-      const r = await env.DB.prepare(`INSERT OR IGNORE INTO ${step} (${cols.join(',')}) SELECT ${v.join(',')} FROM json_each(?) WHERE trim(coalesce(value ->> ${cols.indexOf('email')}, '')) <> '' ORDER BY key`).bind(text).run();
+      const put = cols.map((c, k) => [c, k]).filter(([c]) => kept(step, c)), v = put.map(([c, k]) => c === 'email' || c === 'teacher' ? `lower(trim(value ->> ${k}))` : TEXT.has(c) ? `CAST(value ->> ${k} AS TEXT)` : `value ->> ${k}`);
+      const r = await env.DB.prepare(`INSERT OR IGNORE INTO ${step} (${put.map(([c]) => c).join(',')}) SELECT ${v.join(',')} FROM json_each(?) WHERE trim(coalesce(value ->> ${cols.indexOf('email')}, '')) <> '' ORDER BY key`).bind(text).run();
       return { ok: true, added: r.meta.changes };
     }
     if (step === 'end') {

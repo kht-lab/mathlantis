@@ -26,7 +26,8 @@ This repository is public. It holds code, question generators and pictures only.
 | `index.html` | The first page: sign-in, then loads the app |
 | `app/app.js`, `app/config.js` | Sign-in, screen scaling, loading a sea; public settings and the list of seas |
 | `app/shell.html` | Top bar, Home, Ranks, Shop, Progress, Settings, Teacher page |
-| `app/pics/`, `app/fx/`, `app/fonts/` | Pictures (keys in `pics.js`), effects (with their licences), maths fonts |
+| `app/pics/` | Pictures, in folders: `finn`, `boss` (Guardian, Kraken, trophy), `shop` (avatars, frames, name plates), `question`, `icon` (and logo), `words` (Word Scrolls), `map` (islands, boat, mist, stone numbers), `background`, `effect`. Every picture has a key in `pics.js` (and in the same list in `app/shell.html`) |
+| `app/fx/`, `app/fonts/` | Effects (with their licences), maths fonts |
 | `seas/core.html` | The engine all seas share |
 | `seas/*.html` | One file per sea, with only its own parts (`harbour.html` is the blank page behind Home) |
 | `backend/Code.gs` | The game rules (XP, coins, stars, Kraken). The build turns it into the server; it is no longer pasted into Apps Script |

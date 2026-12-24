@@ -2,7 +2,7 @@
  * and compares every answer and, at the end, every table. All names are invented. */
 import fs from 'node:fs'; import vm from 'node:vm'; import crypto from 'node:crypto'; import path from 'node:path';
 import { execFileSync } from 'node:child_process'; import { Miniflare, convertV4MiniflareOptions } from 'miniflare';
-import { COLS } from '../src/gas.js';
+import { COLS, kept } from '../src/gas.js';
 import { analytics } from '../client/teacher.js';
 const here = import.meta.dirname, root = path.join(here, '..');
 let seed = Number(process.argv[2]) || 7; const rnd = () => (seed = (seed * 48271) % 2147483647) / 2147483647, ri = n => Math.floor(rnd() * n), pick = a => a[ri(a.length)];
@@ -35,7 +35,7 @@ for (const s of fs.readFileSync(path.join(root, 'schema.sql'), 'utf8').replace(/
 for (const [k, v] of [['MX_SECRET', SECRET], ['OWNER', T], ['DEMO_KEY', 'k']]) await DB.prepare('INSERT INTO Props VALUES (?,?)').bind(k, v).run();
 const cf = async b => (await mf.dispatchFetch('http://x/api', { method: 'POST', body: JSON.stringify(b) })).json();
 const put = async (t, rows) => { rows.forEach(r => tabs[t].push(r.slice()));
-  for (let i = 0; i < rows.length; i += 500) await DB.prepare(`INSERT INTO ${t} (${COLS[t].join(',')}) SELECT ${COLS[t].map((_, k) => `value ->> ${k}`).join(',')} FROM json_each(?) ORDER BY key`).bind(JSON.stringify(rows.slice(i, i + 500).map(r => r.map(x => x instanceof Date ? x.getTime() : x)))).run(); };
+  for (let i = 0; i < rows.length; i += 500) await DB.prepare(`INSERT INTO ${t} (${COLS[t].filter(c => kept(t, c)).join(',')}) SELECT ${COLS[t].flatMap((c, k) => kept(t, c) ? [`value ->> ${k}`] : []).join(',')} FROM json_each(?) ORDER BY key`).bind(JSON.stringify(rows.slice(i, i + 500).map(r => r.map(x => x instanceof Date ? x.getTime() : x)))).run(); };
 
 /* ---- compare: times may differ by a moment ---- */
 const norm = x => typeof x === 'number' && x > 1.5e12 ? 'T' : Array.isArray(x) ? x.map(norm) : x instanceof Date ? 'T' : x && typeof x === 'object' ? Object.fromEntries(Object.keys(x).sort().map(k => [k, norm(x[k])])) : x;
@@ -96,8 +96,8 @@ await teacherSame(); console.log('teacher page:', tn, 'times checked, first', Ma
 const no = await cf({ fn: 'teacherRows', args: [{}], pass: X.makePass_(kids[0].e, 5) }); if (no.ok) { bad++; console.log('a student got the teacher rows!'); }
 await both(T, 'getAnalytics', ['*']);
 for (const t of Object.keys(COLS)) {
-  const { results } = await DB.prepare(`SELECT ${COLS[t].join(',')} FROM ${t} ORDER BY id`).all(), b = results.map(r => norm(COLS[t].map(c => r[c]))),
-    a = tabs[t].slice(1).filter(r => t !== 'Students' || r[0] !== T || b.some(x => x[0] === T)).map(norm);   // the old one leaves an empty teacher row when a purchase fails
+  const { results } = await DB.prepare(`SELECT ${COLS[t].filter(c => kept(t, c)).join(',')} FROM ${t} ORDER BY id`).all(), b = results.map(r => norm(COLS[t].filter(c => kept(t, c)).map(c => r[c]))),
+    a = tabs[t].slice(1).filter(r => t !== 'Students' || r[0] !== T || b.some(x => x[0] === T)).map(r => norm(r.filter((_, k) => kept(t, COLS[t][k]))));   // the old one leaves an empty teacher row when a purchase fails
   let d = Math.abs(a.length - b.length); a.forEach((x, i) => { const f = y => JSON.stringify(y ?? null).replace(/\\"since\\":\d+/, ''); if (f(x) !== f(b[i])) { if (!d++) console.log('TABLE', t, i, f(x), f(b[i])); } });
   bad += d; console.log(t, a.length, 'rows', d ? d + ' DIFFERENT' : 'same');
 }

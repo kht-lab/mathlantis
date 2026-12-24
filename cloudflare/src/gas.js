@@ -13,6 +13,9 @@ export const COLS = {
   Storm: ['time', 'email', 'class', 'class_no', 'name', 'sea', 'level', 'concepts', 'first_try', 'questions', 'first_pct', 'seconds', 'xp', 'coins', 'round_id', 'wrongs', 'by_concept', 'hearts'],
   Words: ['time', 'email', 'class', 'class_no', 'name', 'sea', 'word', 'mode', 'right_', 'picked', 'round_id']
 };
+/* Code.gs still writes these into every record, but they are kept only in Students (one place, one way of writing). */
+const NOT_KEPT = ['class_no', 'name'];
+export const kept = (t, c) => t === 'Students' || !NOT_KEPT.includes(c);
 const TIMES = { Students: [4, 5], Progress: [11], Log: [0], Grants: [0], Daily: [0], Storm: [0], Words: [0] };   // columns kept as milliseconds
 /** One stored line [id, …columns] → a row of the book. */
 export function bookRow(t, a) {

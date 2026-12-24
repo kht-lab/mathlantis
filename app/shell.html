@@ -409,7 +409,7 @@ html.calm *,html.calm *::before,html.calm *::after{animation:none !important;tra
   --gold:#F4B63F;--gold-d:#C98F1C;--sea:#2E86AB;--sky:#8EC5FF;--mint:#56D9A4;--coral:#E9875B;--coral-2:#FBDCCB;--coral-d:#C9582B;--muted:#9FB6CC;--muted-ink:#4A5563;
   --tbh:72px;--nvh:0px;--app-w:1180px;--app-h:820px;--ease-out:cubic-bezier(.23,1,.32,1)}
 .mx-port{--nvh:78px}
-html{background:#0B2140 url(app/pics/bg-city.jpg) 58% 40%/cover no-repeat !important}
+html{background:#0B2140 url(app/pics/background/bg-city.jpg) 58% 40%/cover no-repeat !important}
 html.mx-port body.tabs,html.mx-land body.tabs{padding-bottom:calc(var(--nvh) + var(--safeB))}
 .mxu,.mxu *{box-sizing:border-box}
 .mxu{font-family:"Nunito","Trebuchet MS",system-ui,sans-serif}
@@ -667,7 +667,7 @@ body.focus .mxu-toast{top:calc(var(--safeT,0px) + 12px)}
 @keyframes mxtoast{from{opacity:0;transform:translate(-50%,-8px) scale(.96)}}
 
 /* ---- loading ---- */
-.mx-boot.mxu{background:linear-gradient(rgba(5,14,30,.25),rgba(5,14,30,.55)),#0B2140 url(app/pics/bg-city.jpg) 58% 40%/cover}
+.mx-boot.mxu{background:linear-gradient(rgba(5,14,30,.25),rgba(5,14,30,.55)),#0B2140 url(app/pics/background/bg-city.jpg) 58% 40%/cover}
 .mx-boot.mxu .mx-bootcard{margin-top:-60px;max-width:520px;display:flex;flex-direction:column;align-items:center;gap:14px}
 .mx-boot.mxu .mx-boot-logo{width:150px;height:150px;background:var(--mx-logo) center/contain no-repeat}
 .mx-boot.mxu .mx-boot-word{width:440px;max-width:100%;height:72px;background:var(--mx-word) center/contain no-repeat;border:0;box-shadow:none;padding:0;margin:0}
@@ -1742,19 +1742,19 @@ html.mx-phone .mxu .dw{grid-template-columns:340px !important;width:340px}
 @font-face{font-family:"STIX Two";font-weight:700;font-style:normal;font-display:block;src:url(app/fonts/stix-r7.woff2) format("woff2")}
 @font-face{font-family:"STIX Two";font-weight:400;font-style:italic;font-display:block;src:url(app/fonts/stix-i4.woff2) format("woff2")}
 @font-face{font-family:"STIX Two";font-weight:700;font-style:italic;font-display:block;src:url(app/fonts/stix-i7.woff2) format("woff2")}
-html{background:linear-gradient(rgba(8,52,92,.20),rgba(8,44,80,.34)),#0F4A78 url(app/pics/bg-city.jpg) center/cover no-repeat !important}
-html.mx-onhome{background:url(app/pics/bg-sea.jpg) center top/cover no-repeat,#0E4F82 !important}
-html[data-scr="shop"]{background:url(app/pics/bg-sea.jpg) center top/cover no-repeat,#0E4F82 !important}
-html.mx-port.mx-onhome,html.mx-port[data-scr="shop"]{background:url(app/pics/bg-sea.jpg) 50% 0/auto 84% no-repeat,#0D4677 url(app/pics/bg-map.jpg) center bottom/520px auto repeat !important}
-.mx-boot.mxu{background:linear-gradient(rgba(10,52,92,.10),rgba(9,44,80,.42)),#0E4F82 url(app/pics/bg-sea.jpg) center/cover no-repeat !important}
+html{background:linear-gradient(rgba(8,52,92,.20),rgba(8,44,80,.34)),#0F4A78 url(app/pics/background/bg-city.jpg) center/cover no-repeat !important}
+html.mx-onhome{background:url(app/pics/background/bg-sea.jpg) center top/cover no-repeat,#0E4F82 !important}
+html[data-scr="shop"]{background:url(app/pics/background/bg-sea.jpg) center top/cover no-repeat,#0E4F82 !important}
+html.mx-port.mx-onhome,html.mx-port[data-scr="shop"]{background:url(app/pics/background/bg-sea.jpg) 50% 0/auto 84% no-repeat,#0D4677 url(app/pics/background/bg-map.jpg) center bottom/520px auto repeat !important}
+.mx-boot.mxu{background:linear-gradient(rgba(10,52,92,.10),rgba(9,44,80,.42)),#0E4F82 url(app/pics/background/bg-sea.jpg) center/cover no-repeat !important}
 .mx-scr:not(#mxHome)::before,#mxHome::before,#learnScreen::before{background:none !important}
 .mxu.mx-top{background:#0F2438;border-bottom:3px solid var(--ink,#0A1726)}
 .mxu .band{background:#13304C;border-bottom:3px solid var(--ink)}
 /* one picture for each page, on its title bar */
 .mxu .band h1{position:relative;display:flex;align-items:center}
 .mxu .band h1::before{content:"";flex:none;width:58px;height:54px;margin:-8px 12px -8px 0;background:center/contain no-repeat}
-#mxSet .band h1::before{background-image:url(app/pics/ic-wheel.png)}
-#mxWords .band h1::before{background-image:url(app/pics/word-scroll.webp)}
+#mxSet .band h1::before{background-image:url(app/pics/icon/ic-wheel.png)}
+#mxWords .band h1::before{background-image:url(app/pics/words/word-scroll.webp)}
 #mxTeach .band h1::before{display:none}
 html.mx-phone .mxu .band h1::before{width:38px;height:36px;margin:-6px 8px -6px 0}
 .mxu .label{color:#E4F1FA;text-shadow:0 2px 0 rgba(8,34,60,.7)}
@@ -1836,7 +1836,7 @@ html.mx-phone .mxu .hello{height:100px}
 #gameScreen::after{background:#0A2742}
 #gameScreen .pbar{overflow:visible;position:relative;background:#0F2438}
 #gameScreen .pbar i{position:relative}
-#gameScreen:not(.storm):not(.gband) .pbar i.cur::after{content:"";position:absolute;left:50%;bottom:-4px;width:50px;height:54px;margin-left:-25px;background:url(app/pics/fi-boat.png) center bottom/contain no-repeat;animation:hbob 1.6s ease-in-out infinite alternate}
+#gameScreen:not(.storm):not(.gband) .pbar i.cur::after{content:"";position:absolute;left:50%;bottom:-4px;width:50px;height:54px;margin-left:-25px;background:url(app/pics/map/fi-boat.png) center bottom/contain no-repeat;animation:hbob 1.6s ease-in-out infinite alternate}
 #gameScreen .board{box-shadow:0 6px 0 var(--ol)}
 .eqtop .qtop{text-shadow:0 3px 0 #0A1F36,0 0 10px rgba(8,34,60,.8)}
 #gameScreen .tip{text-shadow:0 3px 0 #0A1F36,0 0 10px rgba(8,34,60,.8)}
@@ -1845,7 +1845,7 @@ html.mx-phone .mxu .hello{height:100px}
 .mxu .dw .dly .dch .dnm{white-space:normal !important;display:-webkit-box !important;-webkit-line-clamp:2 !important;-webkit-box-orient:vertical}
 /* ---- round end, level up ---- */
 .rc-isle .orb,.rc-isle .rbub{display:none !important}
-.modal .sheet.rcsheet .rc-l{background:#1A6A9C url(app/pics/bg-map.jpg) center/420px auto repeat;border-right:3px solid var(--ol)}
+.modal .sheet.rcsheet .rc-l{background:#1A6A9C url(app/pics/background/bg-map.jpg) center/420px auto repeat;border-right:3px solid var(--ol)}
 .mx-port .modal .sheet.rcsheet .rc-l{border-right:0;border-bottom:3px solid var(--ol)}
 .rc-isle{position:relative;flex:none;width:250px;height:186px;margin:2px auto 0}
 .rc-isle .rp{position:absolute;left:8%;right:8%;bottom:-4px;height:66px;border-radius:50%;background:rgba(120,205,226,.3);border:3px dashed rgba(205,242,250,.65)}
@@ -1853,7 +1853,7 @@ html.mx-phone .mxu .hello{height:100px}
 .rc-isle .isw{position:absolute;left:0;right:0;top:0;bottom:0;animation:isrise 1s cubic-bezier(.2,1.2,.35,1) .15s both}
 @keyframes isrise{from{transform:translateY(60px) scale(.86);opacity:0}to{transform:none;opacity:1}}
 .rc-isle .rf2{position:absolute;right:-8px;bottom:-6px;width:92px;height:92px}
-.mxu-lvup{background:linear-gradient(rgba(10,56,100,.55),rgba(8,40,74,.80)),#0E4F82 url(app/pics/bg-sea.jpg) center/cover no-repeat}
+.mxu-lvup{background:linear-gradient(rgba(10,56,100,.55),rgba(8,40,74,.80)),#0E4F82 url(app/pics/background/bg-sea.jpg) center/cover no-repeat}
 .mxu-lvup::before{background:repeating-conic-gradient(rgba(255,227,160,.16) 0 9deg,transparent 9deg 18deg)}
 html.mx-port:not(.mx-phone) .modal .sheet.rcsheet:not(:has(.rc.daily)){height:900px}
 html.mx-port:not(.mx-phone) .rc:not(.daily){grid-template-rows:480px minmax(0,1fr)}
@@ -2040,9 +2040,9 @@ html.calm .hc-v .sea:not(.b){animation:none}
 html.calm .isle.mid .wv,html.calm .krk-al img{animation:none}
 @media (prefers-reduced-motion:reduce){.isle.mid .wv,.krk-al img,.hc-v .sea{animation:none}}
 /* the Kraken's weather fades in behind Home (see MO.storm) */
-#mxStorm{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;background:url(app/pics/bg-storm.jpg) center top/cover no-repeat,#16163A;opacity:0;visibility:hidden;transition:opacity 1.3s ease,visibility 0s linear 1.3s}
+#mxStorm{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;background:url(app/pics/background/bg-storm.jpg) center top/cover no-repeat,#16163A;opacity:0;visibility:hidden;transition:opacity 1.3s ease,visibility 0s linear 1.3s}
 #mxStorm.on{opacity:1;visibility:visible;transition:opacity 1.3s ease}
-html.mx-port #mxStorm{background:url(app/pics/bg-storm.jpg) 50% 0/auto 100% no-repeat,#122550}
+html.mx-port #mxStorm{background:url(app/pics/background/bg-storm.jpg) 50% 0/auto 100% no-repeat,#122550}
 html:not(.mx-onhome) #mxStorm{display:none}
 #mxStorm.hold .mx-storm i{animation-play-state:paused}#mxStorm.hold .ra{display:none}
 .mx-amb{transition:opacity 1s}html.mx-krk .mx-amb{opacity:0}
@@ -2059,9 +2059,9 @@ html.mx-phone .shelf::after{left:-8px;right:-8px}
 html.mx-phone #mxMe .icon[style*="hidden"]{display:none}
 /* ---- Word Scrolls game: real scrolls ---- */
 .wr-pips{gap:8px;align-items:center;justify-content:center}
-.wr-pips i{flex:0 1 46px;height:48px;border:0;border-radius:0;background:url(app/pics/wsc-new.webp) center/contain no-repeat;opacity:.55}
-.wr-pips i.c{background:url(app/pics/wsc-new.webp) center/contain no-repeat;opacity:1;transform:scale(1.22);filter:drop-shadow(0 0 8px rgba(255,209,102,.9))}
-.wr-pips i.got{background:url(app/pics/wsc-got.webp) center/contain no-repeat;opacity:1}.wr-pips i.fix{background:url(app/pics/wsc-fix.webp) center/contain no-repeat;opacity:1}
+.wr-pips i{flex:0 1 46px;height:48px;border:0;border-radius:0;background:url(app/pics/words/wsc-new.webp) center/contain no-repeat;opacity:.55}
+.wr-pips i.c{background:url(app/pics/words/wsc-new.webp) center/contain no-repeat;opacity:1;transform:scale(1.22);filter:drop-shadow(0 0 8px rgba(255,209,102,.9))}
+.wr-pips i.got{background:url(app/pics/words/wsc-got.webp) center/contain no-repeat;opacity:1}.wr-pips i.fix{background:url(app/pics/words/wsc-fix.webp) center/contain no-repeat;opacity:1}
 .wr-pips i.pop{animation:wrPop .55s cubic-bezier(.2,1.3,.4,1)}@keyframes wrPop{0%{transform:scale(.5) rotate(-14deg)}60%{transform:scale(1.45) rotate(5deg)}100%{transform:none}}
 .wr-head{font-size:27px;text-shadow:0 3px 0 #0A1F36}
 .mxu .card.scr{position:relative;margin:20px 26px 24px;border-width:0 4px;border-radius:0;box-shadow:none;background:linear-gradient(90deg,#E9CF98 0,#FBEBC6 5% 95%,#E9CF98)}
@@ -2158,159 +2158,159 @@ html.mx-port .kp-item .sw .mx-av.rare{width:78px;height:78px;transform:translate
 
 /* the newest picture list (same as app/pics/pics.js) */
 window.MX_PICS = Object.assign(window.MX_PICS || {}, {
- "i-app": "app/pics/i-app.webp",
- "i-board": "app/pics/i-board.webp",
- "i-build": "app/pics/i-build.webp",
- "i-cal": "app/pics/i-cal.webp",
- "i-chart": "app/pics/i-chart.webp",
- "i-clock": "app/pics/i-clock.webp",
- "i-coin": "app/pics/i-coin.webp",
- "i-cup": "app/pics/i-cup.webp",
- "i-fire": "app/pics/i-fire.webp",
- "i-gap": "app/pics/i-gap.webp",
- "i-key": "app/pics/i-key.webp",
- "i-lock": "app/pics/i-lock.webp",
- "i-m1": "app/pics/i-m1.webp",
- "i-m2": "app/pics/i-m2.webp",
- "i-m3": "app/pics/i-m3.webp",
- "i-match": "app/pics/i-match.webp",
- "i-motion": "app/pics/i-motion.webp",
- "i-offline": "app/pics/i-offline.webp",
- "i-out": "app/pics/i-out.webp",
- "i-qs": "app/pics/i-qs.webp",
- "i-saved": "app/pics/i-saved.webp",
- "i-saving": "app/pics/i-saving.webp",
- "i-sound": "app/pics/i-sound.webp",
- "i-spell": "app/pics/i-spell.webp",
- "i-star": "app/pics/i-star.webp",
- "i-tick": "app/pics/i-tick.webp",
- "i-up": "app/pics/i-up.webp",
- "i-user": "app/pics/i-user.webp",
- "q-bag": "app/pics/q-bag.webp",
- "q-black": "app/pics/q-black.webp",
- "q-glasses": "app/pics/q-glasses.webp",
- "q-gradea": "app/pics/q-gradea.webp",
- "q-gradeb": "app/pics/q-gradeb.webp",
- "q-heart": "app/pics/q-heart.webp",
- "q-k": "app/pics/q-k.webp",
- "q-q": "app/pics/q-q.webp",
- "q-red": "app/pics/q-red.webp",
- "q-tail": "app/pics/q-tail.webp",
- "q-book": "app/pics/q-book.webp",
- "q-boy": "app/pics/q-boy.webp",
- "q-bus": "app/pics/q-bus.webp",
- "q-card": "app/pics/q-card.webp",
- "q-clock": "app/pics/q-clock.webp",
- "q-coin": "app/pics/q-coin.webp",
- "q-dice": "app/pics/q-dice.webp",
- "q-die1": "app/pics/q-die1.webp",
- "q-die2": "app/pics/q-die2.webp",
- "q-die3": "app/pics/q-die3.webp",
- "q-die4": "app/pics/q-die4.webp",
- "q-die5": "app/pics/q-die5.webp",
- "q-die6": "app/pics/q-die6.webp",
- "q-girl": "app/pics/q-girl.webp",
- "q-ice": "app/pics/q-ice.webp",
- "q-rain": "app/pics/q-rain.webp",
- "q-sleep": "app/pics/q-sleep.webp",
- "q-sun": "app/pics/q-sun.webp",
- "q-test": "app/pics/q-test.webp",
- "q-umbrella": "app/pics/q-umbrella.webp",
- "fi-1d": "app/pics/fi-1d.png",
- "fi-1n": "app/pics/fi-1n.png",
- "fi-1g": "app/pics/fi-1g.png",
- "fi-2d": "app/pics/fi-2d.png",
- "fi-2n": "app/pics/fi-2n.png",
- "fi-2g": "app/pics/fi-2g.png",
- "fi-3d": "app/pics/fi-3d.png",
- "fi-3n": "app/pics/fi-3n.png",
- "fi-3g": "app/pics/fi-3g.png",
- "fi-4d": "app/pics/fi-4d.png",
- "fi-4n": "app/pics/fi-4n.png",
- "fi-4g": "app/pics/fi-4g.png",
- "fi-5d": "app/pics/fi-5d.png",
- "fi-5n": "app/pics/fi-5n.png",
- "fi-5g": "app/pics/fi-5g.png",
- "fi-6d": "app/pics/fi-6d.png",
- "fi-6n": "app/pics/fi-6n.png",
- "fi-6g": "app/pics/fi-6g.png",
- "fi-tn": "app/pics/fi-tn.png",
- "fi-tg": "app/pics/fi-tg.png",
- "fi-boat": "app/pics/fi-boat.png",
- "fi-wave": "app/pics/fi-wave.png",
- "st-0": "app/pics/st-0.png",
- "st-1": "app/pics/st-1.png",
- "st-2": "app/pics/st-2.png",
- "st-3": "app/pics/st-3.png",
- "st-4": "app/pics/st-4.png",
- "st-5": "app/pics/st-5.png",
- "st-6": "app/pics/st-6.png",
- "st-7": "app/pics/st-7.png",
- "st-8": "app/pics/st-8.png",
- "st-9": "app/pics/st-9.png",
- "finn-swim": "app/pics/finn-swim.webp",
- "finn-think": "app/pics/finn-think.webp",
- "finn-cheer": "app/pics/finn-cheer.webp",
- "finn-wave": "app/pics/finn-wave.webp",
- "finn-happy": "app/pics/finn-happy.webp",
- "finn-combo": "app/pics/finn-combo.webp",
- "finn-oops": "app/pics/finn-oops.webp",
- "boss-guardian": "app/pics/boss-guardian.png",
- "boss-kraken": "app/pics/boss-kraken.webp",
- "kraken-t1": "app/pics/kraken-t1.webp",
- "kraken-t2": "app/pics/kraken-t2.webp",
- "kraken-t3": "app/pics/kraken-t3.webp",
- "kraken-t4": "app/pics/kraken-t4.png",
- "kraken-t5": "app/pics/kraken-t5.png",
- "kraken-t6": "app/pics/kraken-t6.png",
- "kraken-t7": "app/pics/kraken-t7.png",
- "kraken-t8": "app/pics/kraken-t8.png",
- "a-captain": "app/pics/a-captain.png",
- "a-cook": "app/pics/a-cook.png",
- "a-deckhand": "app/pics/a-deckhand.png",
- "a-diver": "app/pics/a-diver.png",
- "a-helmsman": "app/pics/a-helmsman.png",
- "a-lookout": "app/pics/a-lookout.png",
- "a-mapmaker": "app/pics/a-mapmaker.png",
- "a-navigator": "app/pics/a-navigator.png",
- "a-sailor": "app/pics/a-sailor.png",
- "a-scholar": "app/pics/a-scholar.png",
- "a-shipwright": "app/pics/a-shipwright.png",
- "a-storm": "app/pics/a-storm.png",
- "cmb-a": "app/pics/cmb-a.webp",
- "cmb-b": "app/pics/cmb-b.webp",
- "cmb-c": "app/pics/cmb-c.webp",
- "cmb-d": "app/pics/cmb-d.webp",
- "cmb-e": "app/pics/cmb-e.webp",
- "cmb-f": "app/pics/cmb-f.webp",
- "cmb-g": "app/pics/cmb-g.webp",
- "cmb-h": "app/pics/cmb-h.webp",
- "fr-coral": "app/pics/fr-coral.png",
- "fr-gold": "app/pics/fr-gold.png",
- "fr-rope": "app/pics/fr-rope.png",
- "fr-shell": "app/pics/fr-shell.png",
- "fr-silver": "app/pics/fr-silver.png",
- "fr-trident": "app/pics/fr-trident.png",
- "logo": "app/pics/logo.webp",
- "logo-s": "app/pics/logo-s.webp",
- "np-night": "app/pics/np-night.jpg",
- "np-golden": "app/pics/np-golden.jpg",
- "np-kraken": "app/pics/np-kraken.jpg",
- "np-ice": "app/pics/np-ice.jpg",
- "np-city": "app/pics/np-city.jpg",
- "np-tail": "app/pics/np-tail.png",
- "np-fish": "app/pics/np-fish.png",
- "cup-gold": "app/pics/cup-gold.png",
- "bg-arena": "app/pics/bg-arena.jpg",
- "bg-storm": "app/pics/bg-storm.jpg",
- "bg-sea": "app/pics/bg-sea.jpg",
- "sea": "app/pics/bg-map.jpg",
- "word": "app/pics/word.png",
- "word-bar": "app/pics/word-bar.png",
- "word-scroll": "app/pics/word-scroll.webp",
- "wsc-new": "app/pics/wsc-new.webp",
- "wsc-fix": "app/pics/wsc-fix.webp",
- "wsc-got": "app/pics/wsc-got.webp"
+ "i-app": "app/pics/icon/i-app.webp",
+ "i-board": "app/pics/icon/i-board.webp",
+ "i-build": "app/pics/icon/i-build.webp",
+ "i-cal": "app/pics/icon/i-cal.webp",
+ "i-chart": "app/pics/icon/i-chart.webp",
+ "i-clock": "app/pics/icon/i-clock.webp",
+ "i-coin": "app/pics/icon/i-coin.webp",
+ "i-cup": "app/pics/icon/i-cup.webp",
+ "i-fire": "app/pics/icon/i-fire.webp",
+ "i-gap": "app/pics/icon/i-gap.webp",
+ "i-key": "app/pics/icon/i-key.webp",
+ "i-lock": "app/pics/icon/i-lock.webp",
+ "i-m1": "app/pics/icon/i-m1.webp",
+ "i-m2": "app/pics/icon/i-m2.webp",
+ "i-m3": "app/pics/icon/i-m3.webp",
+ "i-match": "app/pics/icon/i-match.webp",
+ "i-motion": "app/pics/icon/i-motion.webp",
+ "i-offline": "app/pics/icon/i-offline.webp",
+ "i-out": "app/pics/icon/i-out.webp",
+ "i-qs": "app/pics/icon/i-qs.webp",
+ "i-saved": "app/pics/icon/i-saved.webp",
+ "i-saving": "app/pics/icon/i-saving.webp",
+ "i-sound": "app/pics/icon/i-sound.webp",
+ "i-spell": "app/pics/icon/i-spell.webp",
+ "i-star": "app/pics/icon/i-star.webp",
+ "i-tick": "app/pics/icon/i-tick.webp",
+ "i-up": "app/pics/icon/i-up.webp",
+ "i-user": "app/pics/icon/i-user.webp",
+ "q-bag": "app/pics/question/q-bag.webp",
+ "q-black": "app/pics/question/q-black.webp",
+ "q-glasses": "app/pics/question/q-glasses.webp",
+ "q-gradea": "app/pics/question/q-gradea.webp",
+ "q-gradeb": "app/pics/question/q-gradeb.webp",
+ "q-heart": "app/pics/question/q-heart.webp",
+ "q-k": "app/pics/question/q-k.webp",
+ "q-q": "app/pics/question/q-q.webp",
+ "q-red": "app/pics/question/q-red.webp",
+ "q-tail": "app/pics/question/q-tail.webp",
+ "q-book": "app/pics/question/q-book.webp",
+ "q-boy": "app/pics/question/q-boy.webp",
+ "q-bus": "app/pics/question/q-bus.webp",
+ "q-card": "app/pics/question/q-card.webp",
+ "q-clock": "app/pics/question/q-clock.webp",
+ "q-coin": "app/pics/question/q-coin.webp",
+ "q-dice": "app/pics/question/q-dice.webp",
+ "q-die1": "app/pics/question/q-die1.webp",
+ "q-die2": "app/pics/question/q-die2.webp",
+ "q-die3": "app/pics/question/q-die3.webp",
+ "q-die4": "app/pics/question/q-die4.webp",
+ "q-die5": "app/pics/question/q-die5.webp",
+ "q-die6": "app/pics/question/q-die6.webp",
+ "q-girl": "app/pics/question/q-girl.webp",
+ "q-ice": "app/pics/question/q-ice.webp",
+ "q-rain": "app/pics/question/q-rain.webp",
+ "q-sleep": "app/pics/question/q-sleep.webp",
+ "q-sun": "app/pics/question/q-sun.webp",
+ "q-test": "app/pics/question/q-test.webp",
+ "q-umbrella": "app/pics/question/q-umbrella.webp",
+ "fi-1d": "app/pics/map/fi-1d.png",
+ "fi-1n": "app/pics/map/fi-1n.png",
+ "fi-1g": "app/pics/map/fi-1g.png",
+ "fi-2d": "app/pics/map/fi-2d.png",
+ "fi-2n": "app/pics/map/fi-2n.png",
+ "fi-2g": "app/pics/map/fi-2g.png",
+ "fi-3d": "app/pics/map/fi-3d.png",
+ "fi-3n": "app/pics/map/fi-3n.png",
+ "fi-3g": "app/pics/map/fi-3g.png",
+ "fi-4d": "app/pics/map/fi-4d.png",
+ "fi-4n": "app/pics/map/fi-4n.png",
+ "fi-4g": "app/pics/map/fi-4g.png",
+ "fi-5d": "app/pics/map/fi-5d.png",
+ "fi-5n": "app/pics/map/fi-5n.png",
+ "fi-5g": "app/pics/map/fi-5g.png",
+ "fi-6d": "app/pics/map/fi-6d.png",
+ "fi-6n": "app/pics/map/fi-6n.png",
+ "fi-6g": "app/pics/map/fi-6g.png",
+ "fi-tn": "app/pics/map/fi-tn.png",
+ "fi-tg": "app/pics/map/fi-tg.png",
+ "fi-boat": "app/pics/map/fi-boat.png",
+ "fi-wave": "app/pics/map/fi-wave.png",
+ "st-0": "app/pics/map/st-0.png",
+ "st-1": "app/pics/map/st-1.png",
+ "st-2": "app/pics/map/st-2.png",
+ "st-3": "app/pics/map/st-3.png",
+ "st-4": "app/pics/map/st-4.png",
+ "st-5": "app/pics/map/st-5.png",
+ "st-6": "app/pics/map/st-6.png",
+ "st-7": "app/pics/map/st-7.png",
+ "st-8": "app/pics/map/st-8.png",
+ "st-9": "app/pics/map/st-9.png",
+ "finn-swim": "app/pics/finn/finn-swim.webp",
+ "finn-think": "app/pics/finn/finn-think.webp",
+ "finn-cheer": "app/pics/finn/finn-cheer.webp",
+ "finn-wave": "app/pics/finn/finn-wave.webp",
+ "finn-happy": "app/pics/finn/finn-happy.webp",
+ "finn-combo": "app/pics/finn/finn-combo.webp",
+ "finn-oops": "app/pics/finn/finn-oops.webp",
+ "boss-guardian": "app/pics/boss/boss-guardian.png",
+ "boss-kraken": "app/pics/boss/boss-kraken.webp",
+ "kraken-t1": "app/pics/boss/kraken-t1.webp",
+ "kraken-t2": "app/pics/boss/kraken-t2.webp",
+ "kraken-t3": "app/pics/boss/kraken-t3.webp",
+ "kraken-t4": "app/pics/boss/kraken-t4.png",
+ "kraken-t5": "app/pics/boss/kraken-t5.png",
+ "kraken-t6": "app/pics/boss/kraken-t6.png",
+ "kraken-t7": "app/pics/boss/kraken-t7.png",
+ "kraken-t8": "app/pics/boss/kraken-t8.png",
+ "a-captain": "app/pics/shop/a-captain.png",
+ "a-cook": "app/pics/shop/a-cook.png",
+ "a-deckhand": "app/pics/shop/a-deckhand.png",
+ "a-diver": "app/pics/shop/a-diver.png",
+ "a-helmsman": "app/pics/shop/a-helmsman.png",
+ "a-lookout": "app/pics/shop/a-lookout.png",
+ "a-mapmaker": "app/pics/shop/a-mapmaker.png",
+ "a-navigator": "app/pics/shop/a-navigator.png",
+ "a-sailor": "app/pics/shop/a-sailor.png",
+ "a-scholar": "app/pics/shop/a-scholar.png",
+ "a-shipwright": "app/pics/shop/a-shipwright.png",
+ "a-storm": "app/pics/shop/a-storm.png",
+ "cmb-a": "app/pics/effect/cmb-a.webp",
+ "cmb-b": "app/pics/effect/cmb-b.webp",
+ "cmb-c": "app/pics/effect/cmb-c.webp",
+ "cmb-d": "app/pics/effect/cmb-d.webp",
+ "cmb-e": "app/pics/effect/cmb-e.webp",
+ "cmb-f": "app/pics/effect/cmb-f.webp",
+ "cmb-g": "app/pics/effect/cmb-g.webp",
+ "cmb-h": "app/pics/effect/cmb-h.webp",
+ "fr-coral": "app/pics/shop/fr-coral.png",
+ "fr-gold": "app/pics/shop/fr-gold.png",
+ "fr-rope": "app/pics/shop/fr-rope.png",
+ "fr-shell": "app/pics/shop/fr-shell.png",
+ "fr-silver": "app/pics/shop/fr-silver.png",
+ "fr-trident": "app/pics/shop/fr-trident.png",
+ "logo": "app/pics/icon/logo.webp",
+ "logo-s": "app/pics/icon/logo-s.webp",
+ "np-night": "app/pics/shop/np-night.jpg",
+ "np-golden": "app/pics/shop/np-golden.jpg",
+ "np-kraken": "app/pics/shop/np-kraken.jpg",
+ "np-ice": "app/pics/shop/np-ice.jpg",
+ "np-city": "app/pics/shop/np-city.jpg",
+ "np-tail": "app/pics/shop/np-tail.png",
+ "np-fish": "app/pics/shop/np-fish.png",
+ "cup-gold": "app/pics/boss/cup-gold.png",
+ "bg-arena": "app/pics/background/bg-arena.jpg",
+ "bg-storm": "app/pics/background/bg-storm.jpg",
+ "bg-sea": "app/pics/background/bg-sea.jpg",
+ "sea": "app/pics/background/bg-map.jpg",
+ "word": "app/pics/words/word.png",
+ "word-bar": "app/pics/words/word-bar.png",
+ "word-scroll": "app/pics/words/word-scroll.webp",
+ "wsc-new": "app/pics/words/wsc-new.webp",
+ "wsc-fix": "app/pics/words/wsc-fix.webp",
+ "wsc-got": "app/pics/words/wsc-got.webp"
 });
 window.MXS = (() => {
   'use strict';
@@ -2347,7 +2347,7 @@ window.MXS = (() => {
     return d + 'Z';
   }
   /* small pictures in the painted style (art/ in the repo): one <svg> with the picture inside, so every size rule for svg still works */
-  const PICI = (k, cls) => '<svg ' + (cls ? 'class="' + cls + '" ' : '') + 'viewBox="0 0 128 128" aria-hidden="true"><image href="' + ((window.MX_PICS || {})[k] || 'app/pics/' + k + '.webp') + '" width="128" height="128"/></svg>';
+  const PICI = (k, cls) => '<svg ' + (cls ? 'class="' + cls + '" ' : '') + 'viewBox="0 0 128 128" aria-hidden="true"><image href="' + ((window.MX_PICS || {})[k] || 'app/pics/' + (k[0] === 'q' ? 'question/' : 'icon/') + k + '.webp') + '" width="128" height="128"/></svg>';
   /* the dark half of each point: a star with facets, like the painted pictures */
   function starFacets(cx, cy, R, r) {
     let d = ''; const p = (a, q) => (cx + q * Math.cos(a)).toFixed(1) + ',' + (cy + q * Math.sin(a)).toFixed(1);
@@ -3057,7 +3057,7 @@ window.MXS = (() => {
 
   /* ===================== tabs: Home · Map · Ranks · Shop · Progress (+ gear for Settings) ===================== */
   const TI = {
-    ...Object.fromEntries([['home', 'home'], ['board', 'ranks'], ['shop', 'shop'], ['me', 'progress'], ['gear', 'wheel']].map(([k, f]) => [k, '<img src="app/pics/ic-' + f + '.png" alt="">'])),
+    ...Object.fromEntries([['home', 'home'], ['board', 'ranks'], ['shop', 'shop'], ['me', 'progress'], ['gear', 'wheel']].map(([k, f]) => [k, '<img src="app/pics/icon/ic-' + f + '.png" alt="">'])),
     map: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 6l6.5-2.5 6 2.5 6.5-2.5v14.5L15 20.5l-6-2.5-6.5 2.5z" fill="#8EC5FF" stroke="#0A1726" stroke-width="2" stroke-linejoin="round"/></svg>',
   };
   const SCR = { home: 'mxHome', shop: 'mxShop', board: 'mxBoard', me: 'mxMe', set: 'mxSet', teach: 'mxTeach', words: 'mxWords' };
@@ -3618,7 +3618,7 @@ window.MXS = (() => {
         hcPodium(voy, goal);
     }
     homeRightFn = homeRight;
-    { const r = $('#mxHomeR'), fresh = MO.fresh(); if (fresh && !fxCalm()) $$('.hc-w,.hc-v .cols,.hc-d', r).forEach(e => { e.style.visibility = 'hidden'; }); MO.seen(() => { if (!r.isConnected) return; r.__go = 1; if (!fresh) return; $$('.hc-w,.hc-v .cols,.hc-d', r).forEach(e => { e.style.visibility = ''; }); MO.cards(); const c = HC && HC.mid && HC.mid(); if (c) MO.landed(c); }); MO.words(); const yk = L[homeIdx], kr = !!(yk && krkOn(yk.id)); if (KS && window.Image) { const im = new Image(); im.src = 'app/pics/bg-storm.jpg'; if (im.decode) im.decode().catch(() => { }); } if (kr) MO.stormSoon(true); else MO.storm(false); }
+    { const r = $('#mxHomeR'), fresh = MO.fresh(); if (fresh && !fxCalm()) $$('.hc-w,.hc-v .cols,.hc-d', r).forEach(e => { e.style.visibility = 'hidden'; }); MO.seen(() => { if (!r.isConnected) return; r.__go = 1; if (!fresh) return; $$('.hc-w,.hc-v .cols,.hc-d', r).forEach(e => { e.style.visibility = ''; }); MO.cards(); const c = HC && HC.mid && HC.mid(); if (c) MO.landed(c); }); MO.words(); const yk = L[homeIdx], kr = !!(yk && krkOn(yk.id)); if (KS && window.Image) { const im = new Image(); im.src = 'app/pics/background/bg-storm.jpg'; if (im.decode) im.decode().catch(() => { }); } if (kr) MO.stormSoon(true); else MO.storm(false); }
     homeCarousel(L, hello, k => { const p = $('#mxHome .hello .bubble'); if (p) { p.innerHTML = hello(k); highlight(p); } });
     const kb = $('#mxKrk'); if (kb) kb.addEventListener('click', () => { const y = krkSea(), u = y && seaUrl(y.id); if (u) goPage(u + '&kraken=1'); });
     $$('#mxHome .h-books button').forEach(b => b.addEventListener('click', () => {

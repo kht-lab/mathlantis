@@ -9,5 +9,5 @@ with sync_playwright() as p:
         g.set_content(f'<style>*{{margin:0}}html,body{{background:transparent}}svg{{display:block}}</style><svg xmlns="http://www.w3.org/2000/svg" width="{N}" height="{N}" viewBox="-6 -6 112 112">{A[k]}</svg>')
         im=np.array(Image.open(io.BytesIO(g.screenshot(omit_background=True))).convert('RGBA'))
         big=k in SZ; o=paint(im,zlib.crc32(k.encode())%9999,noise=1.6 if k[:5] in('q-die','q-boy','q-gir','i-use','q-dic') else 2.6,out=2.7 if k=='logo' else 2.7 if big else 4.2 if k[0]=='q' else 4.6)
-        trim(o,SZ.get(k,128)).save(f'../app/pics/{k}.webp',quality=84,method=6,alpha_quality=90)
+        trim(o,SZ.get(k,128)).save(f"../app/pics/{'question' if k[:2]=='q-' else 'words' if k[:2]=='ws' or k[:4]=='word' else 'icon'}/{k}.webp",quality=84,method=6,alpha_quality=90)
     b.close()

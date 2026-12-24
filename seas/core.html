@@ -1126,7 +1126,7 @@ html.calm .kmts .kmt.sink .kmb{animation:none;transform:translateY(130px)}
     <div class="hud">
       <button class="ibtn ghost" id="gameBack" aria-label="Leave this round"></button>
       <div class="pbar" id="pips"></div>
-      <span class="hcoin" id="hCoin" aria-label="Coins this round"><svg viewBox="0 0 128 128"><image href="app/pics/i-coin.webp" width="128" height="128"/></svg><b>+0</b></span>
+      <span class="hcoin" id="hCoin" aria-label="Coins this round"><svg viewBox="0 0 128 128"><image href="app/pics/icon/i-coin.webp" width="128" height="128"/></svg><b>+0</b></span>
       <button class="ibtn ghost" id="helpBtn" aria-label="How to play"></button>
     </div>
     <div class="stage" id="stage">
@@ -1187,7 +1187,7 @@ html.calm .kmts .kmt.sink .kmb{animation:none;transform:translateY(130px)}
     return d + 'Z';
   }
   /* small pictures in the painted style (art/ in the repo): one <svg> with the picture inside, so every size rule for svg still works */
-  function PICI(k, cls) { return '<svg ' + (cls ? 'class="' + cls + '" ' : '') + 'viewBox="0 0 128 128" aria-hidden="true"><image href="' + ((window.MX_PICS || {})[k] || 'app/pics/' + k + '.webp') + '" width="128" height="128"/></svg>'; }
+  function PICI(k, cls) { return '<svg ' + (cls ? 'class="' + cls + '" ' : '') + 'viewBox="0 0 128 128" aria-hidden="true"><image href="' + ((window.MX_PICS || {})[k] || 'app/pics/' + (k[0] === 'q' ? 'question/' : 'icon/') + k + '.webp') + '" width="128" height="128"/></svg>'; }
   function QPIC(k) { return PICI('q-' + k); }   /* pictures for questions (coin, dice, boy, girl, rain, umbrella, book, test, bus, clock, sun, ice, sleep, card, bag, die1-6, tail, red, black, heart, k, q, glasses, gradea, gradeb): any sea can use them */
   /* the dark half of each point: a star with facets, like the painted pictures */
   function starFacets(cx, cy, R, r) {
