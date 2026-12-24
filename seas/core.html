@@ -548,40 +548,27 @@ html.mx-finn .pond{height:132px}
 .tbtn{transition:transform .08s}
 /* ===== 2.0 voyage map (across in landscape, up in portrait) ===== */
 #mapScreen.vmap{position:fixed;left:0;right:0;top:calc(var(--tbh,72px) + var(--safeT,0px));bottom:calc(var(--nvh,0px) + var(--safeB,0px));z-index:5;display:flex;flex-direction:column;animation:none;font-family:var(--round)}
-.vbar{flex:none;display:flex;align-items:center;gap:14px;padding:7px 18px 10px;background:#0D2033;border-bottom:3px solid #06111C}
-.vrow{display:flex;align-items:center;gap:14px;min-width:0}
-.vback{flex:none;width:52px;height:50px;border-radius:16px;display:grid;place-items:center;padding:0;background:var(--cream);color:var(--ol);border:3px solid var(--ol);box-shadow:0 4px 0 var(--ol)}
-.vback:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ol)}
-.vback svg{width:26px;height:26px}
-.vchap{flex:none;width:60px;height:50px;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1;border:3px solid var(--ol);box-shadow:0 4px 0 var(--ol);color:#fff;background:var(--seaC,#3E8EDE)}
-.vchap small{font-size:14px;font-weight:900;opacity:.92}
-.vchap b{font-size:19px;font-weight:900;margin-top:3px;white-space:nowrap}
-.vname{min-width:0;display:flex;flex-direction:column;line-height:1.15}
-.vname b{font-family:var(--title);font-size:22px;font-weight:900;letter-spacing:.02em;color:var(--cream);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.vname span{font-size:15px;font-weight:800;color:#9FB6CC;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.vstars{flex:none;display:flex;align-items:center;gap:6px;font-weight:900;font-size:22px;color:var(--gold);white-space:nowrap}
-.vstars svg{width:24px;height:24px}
+/* no title bar on the map: the stars (top right) and the part in view (top left) float on the sea as two small plates */
+.vstars,.vsec{height:36px;box-sizing:border-box;display:flex;align-items:center;border:3px solid var(--ol);border-radius:12px;background:#0F2438;box-shadow:0 3px 0 var(--ol);white-space:nowrap;pointer-events:none}
+.vstars{flex:none;gap:5px;padding:0 10px 0 8px;font-weight:900;font-size:18px;color:var(--gold)}
+.vstars svg{width:20px;height:20px}
+.vsec{position:absolute;z-index:3;left:14px;top:12px;max-width:calc(100% - 170px);overflow:hidden;font-size:16px;font-weight:800;color:var(--cream)}
+.vsec b{align-self:stretch;display:grid;place-items:center;padding:0 9px;background:var(--cream);color:var(--ol);font-weight:900}
+.vsec span{padding:0 11px 0 9px;overflow:hidden;text-overflow:ellipsis}
 .vsea{position:relative;flex:1;min-height:0;overflow:hidden;background:#123A63 var(--mx-sea,none) center/520px auto repeat}
 .vsea::after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 70px rgba(6,17,28,.55)}
 #mapSvg.vsvg{position:static;display:block;flex:none;max-width:none;max-height:none;margin:0;border:0;border-radius:0;box-shadow:none;background:none;overflow:hidden}
-/* one bar for the parts and the islands: 6.1 (1)(2) 6.2 (3)(4). No room for all: only the part in view is open (.fold) */
-.vdots{position:absolute;z-index:3;left:50%;bottom:14px;transform:translateX(-50%);display:flex;align-items:center;gap:9px;padding:6px 8px;border-radius:20px;border:3px solid var(--ol);box-shadow:0 4px 0 var(--ol);max-width:calc(100% - 24px);box-sizing:border-box}
-.vsg{flex:none;display:flex;align-items:center;gap:9px;padding:5px 9px 5px 5px;border-radius:15px;background:#1D3D5C}
-.vdots.fold .vsg:not(.now){padding:5px 0;background:none}
-.vsg b{flex:none;min-width:46px;height:40px;padding:0 9px;box-sizing:border-box;display:grid;place-items:center;border-radius:11px;border:2.5px solid var(--ol);font:900 17px/1 "Nunito",sans-serif;cursor:pointer}
-.vsg b:active{transform:translateY(2px)}
-.vdots.tight{gap:6px}.vdots.tight .vsg{gap:6px}
-.vdots.fold .vsg:not(.now) .vdot{display:none}
-.vdots.fold .vsg.now .vdot{animation:vdIn .28s cubic-bezier(.3,1.4,.5,1) backwards}
-@keyframes vdIn{from{transform:scale(.3);opacity:0}}
+/* the islands of this sea; a thin line stands between two parts */
+.vdots{position:absolute;z-index:3;left:50%;bottom:14px;transform:translateX(-50%);display:flex;align-items:center;gap:8px;padding:7px 9px;border-radius:20px;border:3px solid var(--ol);box-shadow:0 4px 0 var(--ol);max-width:calc(100% - 24px);box-sizing:border-box}
+.vsg{flex:none;display:flex;align-items:center;gap:inherit}
+.vsg+.vsg::before{content:"";flex:none;width:3px;height:26px;margin:0 2px;border-radius:2px;background:#4A657F}
 html.calm .vdots .vdot{animation:none !important}
-.vdot{position:relative;flex:none;width:44px;height:44px;border-radius:50%;padding:0;display:grid;place-items:center;font-weight:900;font-size:18px;border:3px solid var(--ol)}
-/* one meaning for the colours, on parts and islands alike: green = cleared, yellow = not finished, grey = not started */
-.vdot,.vsg b{background:#5B7087;color:#E8F0F6}
-.vdot.done,.vsg.done b{background:#48B99A;color:#fff}
-.vdot.cur,.vsg.part b{background:var(--gold);color:var(--ol)}
+.vdot{position:relative;flex:none;width:var(--dt,44px);height:var(--dt,44px);border-radius:50%;padding:0;display:grid;place-items:center;font-weight:900;font-size:18px;border:3px solid var(--ol)}
+/* green = cleared, yellow = not finished, grey = not started */
+.vdot{background:#5B7087;color:#E8F0F6}
+.vdot.done{background:#48B99A;color:#fff}
+.vdot.cur{background:var(--gold);color:var(--ol)}
 .vdot.foc{box-shadow:0 0 0 3px #0F2438,0 0 0 6px #FFFDF6}
-.vtop{flex:1;display:flex;align-items:center;gap:14px;min-width:0}
 
 .startb{cursor:pointer}
 .startb .sbt{font-size:20px}
@@ -593,7 +580,6 @@ html.calm .startb .bnc,html.calm .isl.cur .hop,html.calm .bob{animation:none !im
 .vscroll::-webkit-scrollbar{display:none}
 .vscroll.x{overflow-x:auto;overflow-y:hidden;touch-action:pan-x}
 .vscroll.y{overflow-y:auto;overflow-x:hidden;touch-action:pan-y}
-.vchap{text-shadow:0 2px 0 var(--seaD,rgba(0,0,0,.25))}
 .vscroll.grab{cursor:grabbing}
 /* ===== 2.0 question screen: work area + options, fixed canvas ===== */
 #gameScreen:not([hidden]){position:fixed;top:var(--safeT,0px);bottom:var(--safeB,0px);left:0;right:0;margin:0 auto;width:min(100%,1180px);z-index:5;display:grid;box-sizing:border-box;padding:18px 28px 24px;gap:0 28px;
@@ -778,10 +764,9 @@ html.calm .vwater,html.calm .vamb{display:none}
 .isl.locked .nameplate{opacity:1}
 .ino{font:900 37px "Cinzel",Georgia,serif;fill:#FA9F1C;stroke:#6E4A1C;stroke-width:1.2px;paint-order:stroke}
 .ino.g{fill:#F4F6F8;stroke:#6B7780}
-.vbar{background:#0F2438;border-bottom:3px solid var(--ol)}
 .vdots{background:#0F2438}
 /* ===== Class Storm + Words pills on the map (Dec 2026) ===== */
-.vpills{position:absolute;top:12px;right:14px;z-index:6;display:flex;flex-direction:row-reverse;align-items:flex-start;gap:8px;max-width:calc(100% - 28px)}
+.vpills{position:absolute;top:12px;right:14px;z-index:6;display:flex;flex-direction:column;align-items:flex-end;gap:10px;pointer-events:none}.vpills>button{pointer-events:auto}
 .vwords{position:relative;display:flex;align-items:center;gap:8px;min-height:var(--tap,48px);padding:6px 12px 6px 8px;border-radius:16px;
   background:#F6EBD0;color:#0A1726;border:3px solid #0A1726;box-shadow:0 4px 0 #0A1726;font:600 14px/1.1 Fredoka,Nunito,sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 .vwords{order:1}
@@ -810,7 +795,7 @@ html.calm .vstorm.ready .vs-r{animation:none}
 @media (prefers-reduced-motion:reduce){.vstorm.ready .vs-r{animation:none}}
 .vwords .vw-ic{display:grid;place-items:center;width:30px;height:30px;border-radius:9px;background:#0F2438;color:#F4B63F;font:700 15px/1 'Noto Serif',serif}
 .vwords b{font-size:13px;letter-spacing:.08em}
-html.mx-phone .vpills{top:8px;right:12px;gap:6px}
+html.mx-phone .vpills{top:8px;right:10px;gap:8px}
 html.mx-phone .vstorm,html.mx-phone .vstorm .vs-r{width:58px}html.mx-phone .vstorm .vs-r{height:58px}html.mx-phone .vstorm .vs-ic{width:40px;height:40px}
 html.mx-phone .vwords{padding:4px 7px}
 html.mx-phone .vwords b{display:none}
@@ -1112,14 +1097,12 @@ html.calm .kmts .kmt.sink .kmb{animation:none;transform:translateY(130px)}
 
   
   <section id="mapScreen" class="tabscreen vmap">
-    <div class="vbar">
-      <div class="vtop"><button class="vback" id="vBack" aria-label="Back to Home"></button><span class="vchap" id="vChap"></span><span class="vname" id="vName"></span></div>
-      <div class="vstars" id="vStars"></div>
-    </div>
     <div class="vsea" id="vSea">
       <div class="vwater" aria-hidden="true"></div>
       <div class="vscroll" id="vScroll"><svg id="mapSvg" class="vsvg" role="group" aria-label="Island map"></svg></div>
       <div class="vamb" aria-hidden="true"><i class="bb" style="left:6%;animation-delay:0.0s;animation-duration:6.0s;width:8px;height:8px"></i><i class="bb" style="left:17%;animation-delay:1.1s;animation-duration:7.4s;width:12px;height:12px"></i><i class="bb" style="left:29%;animation-delay:2.2s;animation-duration:8.8s;width:16px;height:16px"></i><i class="bb" style="left:44%;animation-delay:3.3s;animation-duration:6.0s;width:8px;height:8px"></i><i class="bb" style="left:58%;animation-delay:4.4s;animation-duration:7.4s;width:12px;height:12px"></i><i class="bb" style="left:71%;animation-delay:5.5s;animation-duration:8.8s;width:16px;height:16px"></i><i class="bb" style="left:85%;animation-delay:6.6s;animation-duration:6.0s;width:8px;height:8px"></i><i class="bb" style="left:94%;animation-delay:7.7s;animation-duration:7.4s;width:12px;height:12px"></i><i class="du" style="left:10%;top:12%;animation-delay:0.0s"></i><i class="du" style="left:26%;top:31%;animation-delay:0.8s"></i><i class="du" style="left:48%;top:50%;animation-delay:1.6s"></i><i class="du" style="left:63%;top:69%;animation-delay:2.4s"></i><i class="du" style="left:80%;top:28%;animation-delay:3.2s"></i><i class="du" style="left:92%;top:47%;animation-delay:4.0s"></i></div>
+      <div class="vsec" id="vSec" aria-live="polite"></div>
+      <div class="vpills" id="vPills"><div class="vstars" id="vStars"></div></div>
       <div class="vdots" id="vDots"></div>
     </div>
   </section>
@@ -1317,7 +1300,7 @@ html.calm .kmts .kmt.sink .kmb{animation:none;transform:translateY(130px)}
     } else {
       // zigzag: left, right, left... each island starts about half-way down the one before it, so about 3 fit on screen
       const cx = VM.VW / 2, A = Math.max(60, Math.min(150, cx - 130));
-      let top = 30;
+      let top = 58;      // the first island starts below the two small plates
       LEVELS.forEach((L, i) => {
         L.x = Math.round(L.boss ? cx : cx + (i % 2 ? A : -A));
         if (!i) top += upOf(L);
@@ -1506,20 +1489,11 @@ html.calm .kmts .kmt.sink .kmb{animation:none;transform:translateY(130px)}
   const CHEV = d => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="' + d + '"/></svg>';
   const CH = { l: CHEV('M15 5l-7 7 7 7'), r: CHEV('M9 5l7 7-7 7'), u: CHEV('M5 15l7-7 7 7'), d: CHEV('M5 9l7 7 7-7') };
   function renderBar(ci) {
-    const t = String(SEA.title || ''), m = t.match(/^(\d[A-Z])\s*Ch\s*(\d+)\s*[·•-]?\s*(.*)$/i);
-    const chap = $('#vChap');
-    const jf = t.match(/^JF\s*(\d+)\s*[·•-]?\s*(.*)$/i);   // JF junior review seas (JF14)
-    chap.innerHTML = jf ? '<small>Review</small><b>JF' + esc(jf[1]) + '</b>' : m ? '<small>' + esc(m[1]) + '</small><b>Ch ' + esc(m[2]) + '</b>' : '<b>' + esc(SEA.icon || '') + '</b>';
-    const bc = MXS.bookColor && MXS.bookColor(SEA.title);
-    chap.style.setProperty('--seaC', bc ? bc.p : (SEA.color || '#3E8EDE'));
-    chap.style.setProperty('--seaD', bc ? bc.d : 'rgba(0,0,0,.25)');
-    $('#vName').innerHTML = '<b>' + esc(SEA.name) + '</b><span>' + esc(jf ? jf[2] : m ? m[3] : t) + '</span>';
     $('#vStars').innerHTML = STARICON + totalStars() + ' / ' + LEVELS.length * 3;
     const go = i => { VM.pin = i; panTo(camFor(i)); paintBar(); };
     const dots = $('#vDots');
-    dots.innerHTML = SECTIONS.map((sec, k) => {
-      const isl = LEVELS.map((_, i) => i).slice(sec.from, sec.to + 1), part = isl.every(i => S.stars[i]) ? 'done' : isl.some(i => S.stars[i] || i === ci) ? 'part' : 'none';
-      let d = '<span class="vsg ' + part + '" data-k="' + k + '">' + (SECTIONS.length > 1 ? '<b role="button" tabindex="0" aria-label="Part ' + esc(sec.id) + '">' + esc(sec.id) + '</b>' : '');
+    dots.innerHTML = SECTIONS.map(sec => {
+      let d = '<span class="vsg">';
       for (let i = sec.from; i <= sec.to; i++) {
         const st = S.unlocked[i] && S.stars[i] ? 'done' : i === ci && S.unlocked[i] ? 'cur' : 'none';
         d += '<button class="vdot ' + st + '" data-i="' + i + '" aria-label="Island ' + (i + 1) + '">' + (i + 1) + '</button>';
@@ -1527,14 +1501,11 @@ html.calm .kmts .kmt.sink .kmb{animation:none;transform:translateY(130px)}
       return d + '</span>';
     }).join('');
     $$('.vdot', dots).forEach(b => b.addEventListener('click', () => go(+b.dataset.i)));
-    $$('.vsg b', dots).forEach(b => b.addEventListener('click', () => go(SECTIONS[+b.parentNode.dataset.k].from)));
-    dots.classList.remove('fold'); dots.classList.toggle('tight', SECTIONS.length > 5); VM.foc = -1;
-    const long = () => dots.clientWidth && dots.scrollWidth > dots.clientWidth + 1;
-    if (long()) dots.classList.add('fold');
-    if (dots.classList.contains('fold')) {      // measured with the longest part open, so the size never jumps while the sea scrolls
-      const G = $$('.vsg', dots), was = G.findIndex(g => g.classList.contains('now')), big = G.reduce((m, g) => g.children.length > m.children.length ? g : m, G[0]);
-      G.forEach(g => g.classList.toggle('now', g === big)); if (long()) dots.classList.add('tight'); G.forEach((g, j) => g.classList.toggle('now', j === was));
-    }
+    /* all islands in one row: the circles get a little smaller on a phone (never under 32, then the bar slides) */
+    const phone = document.documentElement.classList.contains('mx-phone'), n = LEVELS.length, g = phone ? 6 : 8, lines = SECTIONS.length - 1;
+    const room = (($('#vSea').clientWidth || innerWidth) - 24 - 24 - (n - 1 + lines) * g - lines * 7) / n, big = phone ? 40 : 44;
+    dots.style.setProperty('--dt', Math.max(32, Math.min(big, Math.floor(room))) + 'px');
+    VM.foc = -1;
   }
 
   /* ---- camera: the sea scrolls by itself (finger or mouse wheel) ---- */
@@ -1576,7 +1547,11 @@ html.calm .kmts .kmt.sink .kmb{animation:none;transform:translateY(130px)}
     VM.foc = f;
     $$('#vDots .vdot').forEach(b => b.classList.toggle('foc', +b.dataset.i === f));
     const dots = $('#vDots'), k = SECTIONS.findIndex(sec => f >= sec.from && f <= sec.to);
-    $$('.vsg', dots).forEach((g, j) => g.classList.toggle('now', j === k));
+    if (VM.sec !== k) {      // the small plate: which part the island in view belongs to
+      const sec = SECTIONS[k], el = $('#vSec'), first = VM.sec === undefined; VM.sec = k;
+      el.innerHTML = '<b>' + esc(sec.id) + '</b><span>' + esc(sec.name) + '</span>';
+      if (!first && !calm() && el.animate) el.animate([{ opacity: .2, transform: 'translateY(-6px)' }, { opacity: 1, transform: 'none' }], { duration: 220, easing: 'ease-out' });
+    }
     const fb = dots.querySelector('.vdot.foc');      // still too long: the bar slides so that the island in view is in the middle
     if (fb && dots.scrollWidth > dots.clientWidth + 1) { const x = Math.max(0, fb.offsetLeft - (dots.clientWidth - fb.offsetWidth) / 2); if (calm() || !dots.scrollTo) dots.scrollLeft = x; else dots.scrollTo({ left: x, behavior: 'smooth' }); }
   }
@@ -1612,8 +1587,8 @@ html.calm .kmts .kmt.sink .kmb{animation:none;transform:translateY(130px)}
       d = null; sc.classList.remove('grab');
     });
   })();
-  $('#vBack').innerHTML = CH.l;
-  $('#vBack').addEventListener('click', () => { const h = document.querySelector('.mxu-tab[data-tab="home"]'); if (h) h.click(); });
+
+
   let vmResize = 0;
   window.addEventListener('resize', () => {
     clearTimeout(vmResize);
