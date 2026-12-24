@@ -10,7 +10,6 @@
 .seg button.on,.h-books button.on,.cabfoot .chips button.on{position:relative}
 .segp{position:absolute;inset:0;border-radius:inherit;z-index:0;transform-origin:0 50%}
 .seg button>:not(.segp){position:relative;z-index:1}.seg .segt{position:relative;z-index:1;display:inherit;align-items:inherit;gap:inherit}
-.kp-coin{position:absolute;pointer-events:none}
 html.calm .isle.mid .wv,html.calm .krk-al img{animation:none}
 @media (prefers-reduced-motion:reduce){.isle.mid .wv,.krk-al img,.hc-v .sea{animation:none}}
 /* the Kraken's weather fades in behind Home (see MO.storm) */

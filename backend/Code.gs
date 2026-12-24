@@ -1,30 +1,17 @@
 /**
- * Mathlantis — back end (Google Apps Script, bound to a Google Sheet)
+ * Mathlantis：遊戲規則（XP、金幣、星星、Kraken、商店、老師頁）
  *
- * 學生用學校 Google 帳戶登入；成績寫入呢個 Sheet 嘅三張表：
- *   Students  — 學生名單（email、班別、學號、姓名）＋ 商店（用咗幾多金幣、買咗咩、而家用緊咩）
- *   Progress  — 每個學生每片海嘅進度（星數、金幣、題數、正確率…）
- *   Log       — 每完成一個回合嘅紀錄
- * 三張表第一次開網頁時會自動建立；舊表缺少嘅新欄位亦會自動補上。
+ * 呢個檔唔使再貼去 Apps Script。cloudflare/build.mjs 會自動將佢放入 Cloudflare 伺服器；
+ * 讀寫資料庫由 cloudflare/src/ 負責（gas.js 扮 Google Sheet，所以下面仲見到「Sheet」「table_」呢類字）。
  *
- * 網頁檔案：
- *   index     — 港口（Harbour）：第一次嚟、登記、揀海
- *   s3ch4 …   — 每片海一個檔（SEAS 入面 file 寫嘅名）
- *   teacher   — 老師版面
- *   Shell     — 頂欄、底欄、商店、港口、排行榜、進度、設定、載入畫面；會自動放入每片海同港口（所有頁面一模一樣）
- *   Assets    — 品牌圖片（logo、Finn）；會自動放入每一頁
- *   Scenery   — 地圖圖片（海水、石島）；會自動放入每片海同港口
- *   Avatars   — 學生頭像圖片（12 個航海士）；會自動放入每片海同港口
- *   Frames    — 名牌框圖片（6 個框）；會自動放入每片海同港口
- *
- * 開網址時去邊度：
- *   第一次嚟（未登記）→ 港口（喺度登記）
- *   玩過 → 直接入上次玩嗰片海；未玩過任何海 → 港口
- *   ?sea=S4-CH2 → 嗰片海（唔係自己級別就去返自己嘅海）；?page=harbour → 港口
+ * 資料表：
+ *   Students  學生名單（email、班別、學號、姓名）同商店（用咗幾多金幣、買咗咩、用緊咩）
+ *   Progress  每個學生每片海嘅進度
+ *   Log       每完成一個回合嘅紀錄；另外有 Daily（每日溫習）、Storm（Kraken）、Words（生字）、Grants（老師開島）
  *
  * 金幣：
- *   Progress 表嘅 Coins = 每片海「賺到」嘅金幣（永遠唔會扣），排行榜 Coins 用呢個數。
- *   Students 表嘅 Coins spent = 喺商店「用咗」幾多。頂欄顯示嘅金幣 = 賺到 − 用咗（餘額）。
+ *   Progress 嘅 Coins = 每片海「賺到」嘅金幣（永遠唔會扣）。
+ *   Students 嘅 Coins spent = 喺商店「用咗」幾多。頂欄顯示嘅金幣 = 賺到 − 用咗（餘額）。
  */
 
 // ================== 設定：改呢度就得 ==================
@@ -210,17 +197,17 @@ const COL_SPENT = 6;    // 0-based columns of the shop in Students: coins spent,
 const COL_OWNED = 7;
 const COL_USING = 8;
 const COL_XP = 9;       // 0-based column of "XP" in Students
-const PASS_HOURS = 12;  // 通行證有效幾多個鐘（過咗要重新開網頁）— 舊網址（Apps Script 網頁）用
+const PASS_HOURS = 12;  // 通行證有效幾多個鐘（過咗要重新開網頁）
 
-/* ---------- 新網址（GitHub：kht-lab.github.io/mathlantis）用 ----------
- * 學生喺新網址撳「Sign in with Google」，Google 俾一張登入證明（ID token），
- * 新網址送去下面 doPost 嘅 login，呢度檢查完就發一張 30 日嘅通行證；之後所有請求都用通行證。 */
+/* ---------- 登入 ----------
+ * 學生喺網站撳「Sign in with Google」，Google 俾一張登入證明（ID token），
+ * 網站送去下面 doPost 嘅 login，呢度檢查完就發一張 30 日嘅通行證；之後所有請求都用通行證。 */
 const CLIENT_ID = '189239047693-k270len9a03k410aqseao19g48k5j0md.apps.googleusercontent.com';   // Google Cloud「Mathlantis」project 嘅 Client ID（公開，唔係密碼）
 const SCHOOL_DOMAIN = 'frcss.edu.hk';      // 只有呢個域名嘅帳戶（同老師）入到
-const APP_PASS_DAYS = 30;                  // 新網址通行證有效幾多日（學生一人一部 iPad）
+const APP_PASS_DAYS = 30;                  // 網站通行證有效幾多日（學生一人一部 iPad）
 
 /* ---------- 通行證（pass）----------
- * 學生喺新網址用 Google 登入，login 檢查完就發一張通行證：「email|到期時間|簽名」。
+ * 學生喺網站用 Google 登入，login 檢查完就發一張通行證：「email|到期時間|簽名」。
  * 之後頁面所有請求都經 api() 送返嚟，伺服器用通行證上面嘅 email 認人，唔再靠 Chrome 嘅預設帳戶
  * （同時登入幾個 Google 帳戶時，預設帳戶可能係私人 Gmail 或者另一個同學）。
  * 簽名用一條只有伺服器知嘅密碼計（第一次自動整，放喺 Script Properties），改咗 email 簽名就唔啱。 */
@@ -263,7 +250,7 @@ function api(pass, fn, args) {
   finally { PASS_EMAIL_ = ''; }  // only for this one call
 }
 
-/* ---------- 新網址嘅入口（GitHub 網頁用 fetch 送 JSON 嚟）----------
+/* ---------- 入口（網頁用 fetch 送 JSON 嚟）----------
  * 請求：{ fn, args, pass }；login 就係 { fn: 'login', token }。
  * 回覆：{ ok: true, data } 或者 { ok: false, error: 'expired' | 'busy' | 'error', message }。
  * 部署：「新增部署」→ 網頁應用程式 → 執行身分：我 → 誰可以存取：任何人。
@@ -347,44 +334,6 @@ function skillsCell_(sk) {
   });
   return n ? JSON.stringify(o) : '';
 }
-/**
- * 第一次用新網址前：喺 Apps Script 編輯器揀「setupNewSite」→ 執行，按「允許」（因為 login 要連去 Google 檢查登入）。
- * 佢會檢查三張表、試一次 getMe，再喺「執行記錄」話你知結果。
- */
-function setupNewSite() {
-  ensureSheets_();
-  try { UrlFetchApp.fetch('https://oauth2.googleapis.com/tokeninfo?id_token=test', { muteHttpExceptions: true }); Logger.log('✅ 可以連去 Google 檢查登入'); }
-  catch (err) { Logger.log('❌ 連唔到 Google：' + err.message); }
-  const me = owner_();
-  const res = JSON.parse(doPost({ postData: { contents: JSON.stringify({ fn: 'getMe', args: [''], pass: makePass_(me, 1) }) } }).getContent());
-  Logger.log(res.ok ? '✅ getMe 正常：' + res.data.email + '，見到 ' + (res.data.seas || []).length + ' 片海' : '❌ getMe 出錯：' + res.message);
-  const bad = JSON.parse(doPost({ postData: { contents: JSON.stringify({ fn: 'getMe', args: [''], pass: 'fake' }) } }).getContent());
-  Logger.log(bad.error === 'expired' ? '✅ 假通行證會被拒絕' : '❌ 假通行證竟然入到！');
-  Logger.log('下一步：部署 → 新增部署 → 網頁應用程式（執行身分：我；誰可以存取：任何人）→ 複製網址俾 Claude。');
-}
-
-/* ---------- the old link (the Apps Script web page) ----------
- * Mathlantis now lives on GitHub (NEW_SITE). Everything the app needs comes through doPost below, so this project
- * only needs Code.gs. Anyone who opens the old link gets a small page that sends them to the new site. */
-const NEW_SITE = 'https://kht-lab.github.io/mathlantis/';
-function doGet(e) {
-  const prm = (e && e.parameter) || {};
-  const url = NEW_SITE + (SEAS[prm.sea] ? '?sea=' + encodeURIComponent(prm.sea) : '');
-  const html = '<!DOCTYPE html><html><head><meta charset="utf-8"><base target="_top"><style>' +
-    'html,body{margin:0;height:100%;background:#0F2438;font-family:"Nunito","Segoe UI",Arial,sans-serif;color:#0A1726}' +
-    'main{min-height:100%;display:flex;align-items:center;justify-content:center;padding:24px;box-sizing:border-box}' +
-    '.card{width:min(92vw,440px);background:#F6EBD0;border:3px solid #0A1726;border-radius:20px;box-shadow:0 6px 0 #0A1726;padding:28px 26px;text-align:center}' +
-    'h1{margin:0 0 8px;font:900 30px Georgia,serif;letter-spacing:.02em}p{margin:0 0 20px;font-size:19px;font-weight:700;color:#3A4656}' +
-    '.go{display:block;padding:18px;border:3px solid #0A1726;border-radius:16px;background:#F4B63F;color:#0A1726;font-size:24px;font-weight:900;text-decoration:none;box-shadow:0 5px 0 #0A1726}' +
-    '.t{margin:18px 0 0;font-size:15px}</style></head><body><main><div class="card"><h1>Mathlantis has moved!</h1><p>Tap to open the new Mathlantis.</p>' +
-    '<a class="go" href="' + url + '" target="_top">Open Mathlantis</a>' +
-    (prm.page === 'teacher' ? '<p class="t">Teachers: Settings &rarr; Teacher page</p>' : '') +
-    '</div></main><script>try { window.top.location.replace(' + JSON.stringify(url) + '); } catch (err) { }</script></body></html>';
-  return HtmlService.createHtmlOutput(html).setTitle(APP_NAME)
-    .addMetaTag('viewport', 'width=device-width, initial-scale=1')
-    .setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL);
-}
-
 /* ---------- levels ---------- */
 function levelOf_(cls) { const m = String(cls || '').match(/^\s*(\d)/); return m ? 'S' + m[1] : ''; }
 /** May this account open / save this sea? Teachers: every sea. Students: only the seas of their own level (3C → S3). */
@@ -1058,7 +1007,6 @@ function stormRows_(max) {
     return [ms_(r[0]), String(r[1]).trim().toLowerCase(), String(r[5]), String(r[6]), String(r[7]).split(',').map(function (k) { return (Number(k) || 1) - 1; }), Number(r[8]) || 0, Number(r[9]) || 0, Number(r[12]) || 0, Number(r[13]) || 0, String(r[14]), by, r[17] === '' || r[17] === undefined ? -1 : Math.max(0, Math.min(5, Number(r[17]) || 0))];
   });
 }
-function wrongCount_(cell) { if (!cell) return 0; try { const w = JSON.parse(cell); return Array.isArray(w) ? w.length : 0; } catch (e) { return 0; } }
 /**
  * Everything about one Class Storm (one sea × one level), for students and the teacher. Cached 5 minutes.
  * { sea, level, need, mode, wrongs, players, students, half, pct (0–100), open, concepts: [isl], islands: [{ isl, name, tries, acc, uncleared, players, stormQ, stormF }], tries, done }
@@ -1481,181 +1429,4 @@ function grantIslands(sea, emails, upTo) {
     if (log.length) { const g = sh_('Grants'); g.getRange(g.getLastRow() + 1, 1, log.length, log[0].length).setValues(log); }
     return { ok: true, sea: sea, upTo: upTo, changed: changed };
   });
-}
-
-/* ================= 老師工具：由 Log 重新計返每個學生應得嘅金幣 =================
- * 用法（喺 Apps Script 編輯器，上面揀 function → 執行）：
- *   1. previewCoinFix  — 唔會改任何金幣。佢會整（或者清空再整）一張「Coin Fix」表，
- *                        列出每個學生每片海「而家有幾多」同「應該有幾多」。你睇清楚先。
- *   2. 喺「Coin Fix」表，唔想改嘅行，將「Apply?」個剔剔走。
- *   3. applyCoinFix    — 只改有剔嘅行：同時改 Progress 嘅 Coins 欄同 State 入面嘅 coins（兩個一齊改先唔會打回原形）。
- * 點計「應該有幾多」：
- *   按時間順序逐行睇 Log，每個回合用返而家嘅金幣規則（roundCoins_，即係 COINS 嗰行）重新計一次。
- *   同一個 Round ID 只計一次；同一個學生、同一個島、同一個成績喺 DUP_SECONDS 秒內再出現，當重複提交，唔計。
- *   Log 冇紀錄嘅金幣（例如中途退出、舊 bug 直接加上去嘅）全部唔計。
- * 改完之後就算學生同時喺度玩都唔怕：applyCoinFix 同存檔用同一把鎖。 */
-const DUP_SECONDS = 5;
-const FIX_SHEET = 'Coin Fix';
-const FIX_HEAD = ['Email', 'Class', 'Class No', 'Name', 'Sea', 'Coins now', 'Coins should be', 'Difference', 'Rounds counted', 'Repeats skipped', 'Coins spent (shop)', 'Apply?', 'Applied at'];
-
-/** Coins each student should have in each sea, worked out again from the Log: { 'email|sea': {coins, rounds, skipped} }. */
-function coinsFromLog_() {
-  const lg = table_('Log').v.slice(1).map(function (r, k) { return { r: r, k: k, t: ms_(r[0]) }; });
-  lg.sort(function (a, b) { return (a.t - b.t) || (a.k - b.k); });          // oldest first (same time: sheet order)
-  const out = {}, seenId = {}, last = {};
-  lg.forEach(function (x) {
-    const r = x.r, email = String(r[1]).trim().toLowerCase(), sea = String(r[5]);
-    if (!email || !SEAS[sea]) return;
-    const key = email + '|' + sea, n = SEAS[sea].islands.length;
-    const o = out[key] || (out[key] = { coins: 0, rounds: 0, skipped: 0, stars: [] });
-    const isl = Math.max(0, Math.min(n - 1, (Number(r[6]) || 1) - 1));
-    const stars = Math.max(0, Math.min(3, Number(r[8]) || 0)), first = Math.max(0, Number(r[9]) || 0), qn = Math.max(0, Number(r[10]) || 0);
-    const id = String(r[15] || '');
-    if (id && seenId[id]) { o.skipped++; return; }                          // the same round sent again
-    const sig = key + '|' + isl + '|' + stars + '|' + first + '|' + qn;
-    if (last[sig] !== undefined && x.t - last[sig] <= DUP_SECONDS * 1000) { o.skipped++; return; }   // the same result again within a few seconds
-    if (id) seenId[id] = true;
-    last[sig] = x.t;
-    const before = o.stars[isl] || 0;
-    o.coins += roundCoins_(before, stars, Math.min(first, qn), qn).coins;
-    o.stars[isl] = Math.max(before, stars);
-    o.rounds++;
-  });
-  dailyRows_(100000).forEach(function (d) {                   // daily reviews: the coins written in the Daily sheet
-    if (!d[2] || !SEAS[d[3]] || !d[8]) return;
-    const o = out[d[2] + '|' + d[3]] || (out[d[2] + '|' + d[3]] = { coins: 0, rounds: 0, skipped: 0, stars: [] });
-    o.coins += d[8];
-  });
-  return out;
-}
-
-function previewCoinFix() {
-  ensureSheets_();
-  const should = coinsFromLog_(), st = table_('Students').v, people = {};
-  for (let i = 1; i < st.length; i++) {
-    const e = String(st[i][0]).trim().toLowerCase();
-    if (e) people[e] = { p: profileFrom_(st[i]) || { cls: '', no: '', name: '' }, spent: shopOf_(st[i]).spent };
-  }
-  const rows = [], pr = table_('Progress').v, done = {};
-  for (let i = 1; i < pr.length; i++) {
-    const e = String(pr[i][0]).trim().toLowerCase(), sea = String(pr[i][1]);
-    if (!e || !SEAS[sea] || isTeacherEmail_(e)) continue;
-    let now = Number(pr[i][3]) || 0;
-    try { now = cleanState_(JSON.parse(pr[i][COL_STATE]), SEAS[sea].islands.length).coins; } catch (err) { }   // the real number lives in State
-    const s = should[e + '|' + sea] || { coins: 0, rounds: 0, skipped: 0 }, who = people[e] || { p: { cls: '', no: '', name: '' }, spent: 0 };
-    done[e + '|' + sea] = true;
-    rows.push([e, who.p.cls, who.p.no, who.p.name, sea, now, s.coins, s.coins - now, s.rounds, s.skipped, who.spent, s.coins !== now, '']);
-  }
-  rows.sort(function (a, b) { return a[7] - b[7] || String(a[1]).localeCompare(String(b[1])) || (Number(a[2]) || 0) - (Number(b[2]) || 0); });   // biggest cut first
-  let sh = sh_(FIX_SHEET);
-  if (!sh) sh = ss_().insertSheet(FIX_SHEET); else sh.clear();
-  sh.getRange(1, 1, 1, FIX_HEAD.length).setValues([FIX_HEAD]).setFontWeight('bold').setBackground('#0F2438').setFontColor('#F6EBD0');
-  sh.setFrozenRows(1);
-  if (rows.length) {
-    sh.getRange(2, 1, rows.length, FIX_HEAD.length).setValues(rows);
-    try { sh.getRange(2, 12, rows.length, 1).insertCheckboxes(); } catch (err) { }
-  }
-  const change = rows.filter(function (r) { return r[11]; });
-  Logger.log('✅ 已經整好「' + FIX_SHEET + '」表：' + rows.length + ' 行，其中 ' + change.length + ' 行金幣唔啱（未改任何金幣）。');
-  Logger.log('   總共會改：' + change.reduce(function (a, r) { return a + r[7]; }, 0) + ' 金幣。睇清楚，唔想改嘅行剔走「Apply?」，再執行 applyCoinFix。');
-  const neg = rows.filter(function (r) { return r[11] && r[10] > 0; });
-  if (neg.length) Logger.log('⚠️ 有 ' + neg.length + ' 行嘅學生已經喺商店用過錢（K 欄），改完之後佢哋嘅餘額可能變負數，請留意。');
-}
-
-function applyCoinFix() {
-  const fx = sh_(FIX_SHEET);
-  if (!fx || fx.getLastRow() < 2) { Logger.log('❌ 未有「' + FIX_SHEET + '」表。請先執行 previewCoinFix。'); return; }
-  const fixes = fx.getRange(2, 1, fx.getLastRow() - 1, FIX_HEAD.length).getValues();
-  let changed = 0, missing = 0;
-  const levels = {};
-  withLock_(function () {
-    const pr = table_('Progress');
-    fixes.forEach(function (f, k) {
-      if (f[11] !== true || f[12]) return;                                // not ticked, or done already
-      const e = String(f[0]).trim().toLowerCase(), sea = String(f[4]), coins = Math.max(0, Math.round(Number(f[6]) || 0));
-      const j = findRow_(pr.v, e, sea);
-      if (j < 0 || !SEAS[sea]) { missing++; return; }
-      let s;
-      try { s = cleanState_(JSON.parse(pr.v[j][COL_STATE]), SEAS[sea].islands.length); } catch (err) { missing++; return; }
-      s.coins = coins;
-      pr.sh.getRange(j + 1, 4).setValue(coins);                           // Coins
-      pr.sh.getRange(j + 1, COL_STATE + 1).setValue(JSON.stringify(s));   // State
-      pr.v[j][3] = coins; pr.v[j][COL_STATE] = JSON.stringify(s);
-      fx.getRange(k + 2, 13).setValue(new Date());
-      seaLevels_(sea).forEach(function (l) { levels[l] = true; });
-      changed++;
-    });
-  });
-  Object.keys(levels).forEach(clearBoards_);
-  Logger.log('✅ 改好 ' + changed + ' 行。' + (missing ? '⚠️ 有 ' + missing + ' 行搵唔到 Progress（可能已經刪咗），冇改。' : ''));
-  Logger.log('   學生下次開網頁就會見到新金幣；排行榜即刻更新。');
-}
-
-/* ================= 第二期：由 Log 補回舊 XP ================= *
- * 1. 執行 previewXpFix：由 Log 表重新計每個學生應有嘅 XP，寫入「XP Fix」表（未改任何嘢）。
- * 2. 睇清楚，唔想改嘅行剔走「Apply?」，再執行 applyXpFix。
- * 只會加，唔會減（New XP = 兩者較大）。補回嘅等級唔送金幣。 */
-const XPFIX_SHEET = 'XP Fix';
-const XPFIX_HEAD = ['Email', 'Class', 'Class No', 'Name', 'Rounds', 'XP now', 'XP from Log', 'New XP', 'New level', 'Apply?', 'Done at'];
-function xpFromLog_() {
-  const sh = sh_('Log'), last = sh.getLastRow(), out = {};
-  if (last < 2) return out;
-  const v = sh.getRange(2, 1, last - 1, 10).getValues();
-  v.sort(function (a, b) { return ms_(a[0]) - ms_(b[0]); });
-  const best = {};
-  v.forEach(function (r) {
-    const e = String(r[1]).trim().toLowerCase(), sea = String(r[5]), isl = Number(r[6]) || 0;
-    if (!e || !SEAS[sea] || !isl) return;
-    const k = e + '|' + sea + '|' + isl, b = best[k] || 0, stars = Math.max(0, Math.min(3, Number(r[8]) || 0)), first = Math.max(0, Number(r[9]) || 0);
-    const o = out[e] || (out[e] = { xp: 0, rounds: 0 });
-    o.xp += roundXp_(b, stars, first); o.rounds++;
-    best[k] = Math.max(b, stars);
-  });
-  dailyRows_(100000).forEach(function (d) {                   // daily reviews: the XP written in the Daily sheet
-    if (!d[2] || !d[7]) return;
-    const o = out[d[2]] || (out[d[2]] = { xp: 0, rounds: 0 });
-    o.xp += d[7];
-  });
-  return out;
-}
-function previewXpFix() {
-  ensureSheets_();
-  const should = xpFromLog_(), st = table_('Students').v, rows = [];
-  for (let i = 1; i < st.length; i++) {
-    const e = String(st[i][0]).trim().toLowerCase(), p = profileFrom_(st[i]);
-    if (!e || !p || isTeacherEmail_(e)) continue;
-    const now = Math.max(0, Number(st[i][COL_XP]) || 0), s = should[e] || { xp: 0, rounds: 0 }, nw = Math.max(now, s.xp);
-    rows.push([e, p.cls, p.no, p.name, s.rounds, now, s.xp, nw, levelInfo_(nw).level, nw > now, '']);
-  }
-  rows.sort(function (a, b) { return String(a[1]).localeCompare(String(b[1])) || (Number(a[2]) || 0) - (Number(b[2]) || 0); });
-  let sh = sh_(XPFIX_SHEET);
-  if (!sh) sh = ss_().insertSheet(XPFIX_SHEET); else sh.clear();
-  sh.getRange(1, 1, 1, XPFIX_HEAD.length).setValues([XPFIX_HEAD]).setFontWeight('bold').setBackground('#0F2438').setFontColor('#F6EBD0');
-  sh.setFrozenRows(1);
-  if (rows.length) {
-    sh.getRange(2, 1, rows.length, XPFIX_HEAD.length).setValues(rows);
-    try { sh.getRange(2, 10, rows.length, 1).insertCheckboxes(); } catch (err) { }
-  }
-  Logger.log('✅ 已經整好「' + XPFIX_SHEET + '」表：' + rows.length + ' 個學生，其中 ' + rows.filter(function (r) { return r[9]; }).length + ' 個會加 XP（未改任何嘢）。');
-  Logger.log('   睇清楚，唔想改嘅行剔走「Apply?」，再執行 applyXpFix。');
-}
-function applyXpFix() {
-  const fx = sh_(XPFIX_SHEET);
-  if (!fx || fx.getLastRow() < 2) { Logger.log('❌ 未有「' + XPFIX_SHEET + '」表。請先執行 previewXpFix。'); return; }
-  const fixes = fx.getRange(2, 1, fx.getLastRow() - 1, XPFIX_HEAD.length).getValues();
-  let changed = 0;
-  withLock_(function () {
-    const st = table_('Students');
-    fixes.forEach(function (f, k) {
-      if (f[9] !== true || f[10]) return;
-      const i = findRow_(st.v, String(f[0]).trim().toLowerCase());
-      if (i < 0) return;
-      const now = Math.max(0, Number(st.v[i][COL_XP]) || 0), nw = Math.max(now, Math.round(Number(f[7]) || 0));   // never lower
-      st.sh.getRange(i + 1, COL_XP + 1).setValue(nw);
-      fx.getRange(k + 2, 11).setValue(new Date());
-      changed++;
-    });
-  });
-  levels_().forEach(clearBoards_);
-  Logger.log('✅ 加好 ' + changed + ' 個學生嘅 XP。學生下次開網頁就見到新等級。');
 }

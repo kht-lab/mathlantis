@@ -1,6 +1,4 @@
 /* ===================== WORD REEF (Dec 2026) ===================== */
-.mxu .wordsbtn{display:flex;align-items:center;justify-content:center;gap:10px;height:56px;font-size:18px}
-.mxu .wordsbtn small{font:800 14px Nunito,sans-serif;color:#4A5A70}
 .vw-ic{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:9px;background:var(--navy);color:var(--gold);font:700 16px/1 'Noto Serif',serif;flex:none}
 #mxWords{display:flex;flex-direction:column;min-height:100%}
 #mxWords[hidden]{display:none}
@@ -24,7 +22,6 @@
 .wr-ph{display:flex;align-items:center;gap:18px}
 .wr-ph .sc-art{width:170px;height:auto;flex:none}
 .wr-ph .sc-img{width:130px;height:auto;max-width:none;object-fit:contain}
-.mxu .wc-b .sc-img{width:56px;height:auto;max-width:none;object-fit:contain}
 .wr-pt{min-width:0}
 .wr-ph h2{margin:0;font:900 26px "Cinzel",Georgia,serif;letter-spacing:2px}
 .wr-pn{margin:2px 0 10px;font:800 17px Nunito,sans-serif;color:#4A5A70}
@@ -71,16 +68,9 @@ html.mx-phone .wr-sea{min-height:52px;padding:0 16px;font-size:19px}
 .wr-pop .wr-zh{font-size:22px}
 .wr-pop .wr-ex{font-size:16px}
 .wr-pop .wr-st{justify-content:center}
-.mxu .wr-gc{position:relative;display:flex;gap:12px;padding:12px;align-items:flex-start}
-.mxu .wr-gc.new{background:#FFF4DC;border-left:8px solid #2E86AB}
-.mxu .wr-gc.fix{border-color:#E98270;box-shadow:0 5px 0 #C25A48}
-.mxu .wr-gc.got{background:linear-gradient(180deg,#FFF6DA,#F6E4B4);border-color:#B8862F;box-shadow:0 5px 0 #8A6420,inset 0 0 0 3px #F5D98A}
 .wr-gseal{position:absolute;top:8px;right:8px;width:40px;height:40px;z-index:1}
 .wr-gseal .seal{width:100%;height:100%;filter:drop-shadow(0 2px 0 rgba(10,23,38,.6))}
-.mxu .wr-gc .wr-gw{padding-right:40px}
-.wr-gpic{width:96px;flex:none;background:#fff;border:2px solid var(--ink);border-radius:12px;padding:2px}
 .wpic{width:100%;height:auto;display:block}
-.wr-gt{min-width:0;flex:1;display:flex;flex-direction:column;gap:4px}
 .wr-gw{display:flex;align-items:center;gap:8px}
 .wr-gw b{font:900 20px Nunito,sans-serif;word-break:break-word}
 .wr-zh{font:800 17px "Noto Sans TC","PingFang HK",sans-serif;color:#24405E}
@@ -161,8 +151,6 @@ html.calm .wr-ob.show{animation:none}
 .wr-endc .dscore b{font:900 54px/1 Nunito,sans-serif}
 .wr-endc .dscore span{font:900 24px Nunito,sans-serif;color:#4A5A70}
 .wr-endc .rc-sub{margin:0;font:700 15px Nunito,sans-serif;color:#4A5A70}
-.wr-tofix{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center;font:800 15px Nunito,sans-serif}
-.wr-tofix b{padding:3px 10px;border-radius:10px;background:#F9D3DB;border:2px solid var(--ink)}
 .wr-endr{display:flex;align-items:center;gap:12px;width:100%}
 .wr-endr .drw{display:flex;align-items:center;gap:6px;font:900 22px Nunito,sans-serif;flex:none}
 .wr-endr .drw svg{width:30px;height:30px}
@@ -184,7 +172,6 @@ html.mx-phone .wr-head{font-size:19px}
 html.mx-phone .wr-modes{grid-template-columns:repeat(2,minmax(0,1fr))}
 html.mx-phone .wr-gl{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 12px;padding:10px 8px 6px 0}
 html.mx-phone .mxu .wr-tile b{font-size:15px}
-html.mx-phone .wr-gpic{width:80px}
 html.mx-phone .wr-sent{font-size:19px}
 html.mx-phone .wr-qpic{width:110px}
 html.mx-phone .wr-ob{min-height:56px;font-size:17px}

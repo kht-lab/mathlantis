@@ -5,7 +5,7 @@ import { useBook, useHmac } from './gas.js';
 import { newBook, loadProps, loadRows, loadCache, loadLocks, save, teacherRows, loadStormLog } from './db.js';
 import * as L from './logic.js';
 import { DEMO, demoLogin } from './demo.js';
-import { importData } from './import.js';
+import { backup } from './backup.js';
 
 useHmac((t, k) => createHmac('sha256', k).update(t).digest());
 const json = o => new Response(typeof o === 'string' ? o : JSON.stringify(o), { headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' } });
@@ -20,10 +20,12 @@ export default {
       if (req.method !== 'POST') return new Response('POST only', { status: 405 });
       return json(await handle(req, env, url.origin));
     }
-    if (url.pathname === '/import') return json(await importData(req, env));
     return env.ASSETS.fetch(req);
   },
-  async scheduled(_, env) { await env.DB.prepare('DELETE FROM Cache WHERE exp < ?').bind(Date.now()).run(); }
+  async scheduled(_, env) {                                      // every night at 04:00 Hong Kong time
+    await env.DB.prepare('DELETE FROM Cache WHERE exp < ?').bind(Date.now()).run();
+    await backup(env);
+  }
 };
 
 async function handle(req, env, origin) {

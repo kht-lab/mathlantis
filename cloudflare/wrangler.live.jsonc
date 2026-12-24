@@ -6,8 +6,9 @@
   "workers_dev": true,
   "preview_urls": false,
   "build": { "command": "node build.mjs --live" },
-  "assets": { "directory": "./dist", "binding": "ASSETS", "run_worker_first": ["/api", "/import"] },
-  "d1_databases": [{ "binding": "DB", "database_name": "mathlantis-live", "database_id": "bd0a51d8-b29b-4710-a63a-71e6ab220ce5" }],
+  "assets": { "directory": "./dist", "binding": "ASSETS", "run_worker_first": ["/api"] },
+  "d1_databases": [{ "binding": "DB", "database_name": "mathlantis-live", "database_id": "bd0a51d8-b29b-4710-a63a-71e6ab220ce5" },
+    { "binding": "BACKUP", "database_name": "mathlantis-backup", "database_id": "86fab1c3-b679-41ce-b959-354c4cec0b7f" }],
   "triggers": { "crons": ["0 20 * * *"] },
   "observability": { "enabled": true }
 }

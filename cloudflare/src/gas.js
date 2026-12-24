@@ -1,4 +1,4 @@
-/* Stand-ins for the Google services that backend/Code.gs uses (Sheets, cache, properties, lock).
+/* Stand-ins for the Google services that backend/Code.gs was written for (Sheets, cache, properties, lock).
  * One request: db.js loads the rows it needs into a "book"; Code.gs runs on the book (no waiting inside);
  * then db.js writes only what changed to D1, all or nothing. */
 let hmac = null;                                                  // set by worker.js (only the server signs passes)

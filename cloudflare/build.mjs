@@ -36,9 +36,6 @@ for (const f of ['app/shell.html', 'app/app.js', 'seas/core.html'])             
   for (const [, m] of fs.readFileSync(path.join(dist, f), 'utf8').matchAll(/app\/pics\/([\w\/-]+)' \+/g)) { const hit = pics.filter(x => x.startsWith(m)); if (!hit.length) throw new Error(f + ': no pictures ' + m); hit.forEach(x => shown.add(x)); }
 for (const f of pics) if (!shown.has(f)) console.warn('not used: app/pics/' + f);
 fs.writeFileSync(path.join(dist, '_redirects'), pics.map(f => `/app/pics/${f.split('/').pop()} /app/pics/${f} 301`).join('\n') + '\n');
-const cfg = path.join(dist, 'app/config.js'), a = fs.readFileSync(cfg, 'utf8'), b = a.replace(/API_URL: '[^']*'/, "API_URL: '/api'");
-if (a === b) throw new Error('API_URL not found in app/config.js');
-fs.writeFileSync(cfg, b);
 /* Teacher page: the numbers are worked out on the teacher's own iPad (client/teacher.js), with the same Code.gs. */
 fs.mkdirSync(path.join(dist, 'cf'));
 for (const [from, to] of [['client/teacher.js', 'teacher.js'], ['src/logic.js', 'logic.js'], ['src/gas.js', 'gas.js']]) fs.copyFileSync(path.join(here, from), path.join(dist, 'cf', to));

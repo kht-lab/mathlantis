@@ -3,7 +3,7 @@
 - Rules (XP, coins, stars, Kraken) stay in `backend/Code.gs`. `build.mjs` copies them into the Worker, word for word.
 - `src/gas.js` stands in for Google Sheets, `src/db.js` reads and writes D1, `src/worker.js` answers `/api`.
 - Pushing to the branch `cloudflare` updates the test site (Worker `mathlantis-test`). It uses invented students only (`DEMO = "1"`).
-- `npm test` plays the same made-up game on the old and the new back end and compares every answer and every table.
+- `npm test` first tries the weekly backup (copy, break, put back), then plays the same made-up game on the old and the new back end and compares every answer and every table.
 - A student's name and class number are kept only in `Students`. Code.gs still hands them over with every record, but `db.js` does not store them (`NOT_KEPT` in `src/gas.js`). The class stays in every record, because it decides the level.
 - `schema.sql` holds the tables; `views.sql` holds easy-to-read lists (`v_students`, `v_progress`, `v_rounds`, `v_words`) for looking at the data by hand.
 - Never put student data, the demo key or any secret in this repository. They live in D1 (`Props`).
@@ -12,4 +12,12 @@ The Teacher page works out its numbers on the teacher's own iPad (`client/teache
 
 ## The real site
 - Worker `play`, database `mathlantis-live`, branch `live` (config `wrangler.live.jsonc`). Only push `live` after the teacher says so.
-- It stays shut for students until `Props.OPEN = 1`. `move.gs` + `src/import.js` copy the Google Sheet once and lock themselves afterwards.
+- `Props.OPEN = 1` means open for students. Any other value shuts the site for them (teachers can still go in).
+- The data came from a Google Sheet on 24 Dec 2026. The scripts of that move are in the git history (`cloudflare/move.gs`, `src/import.js`).
+
+## Weekly backup
+`src/backup.js` runs every night at 04:00 (Hong Kong). If the last good copy is a week old, it copies every table and the settings (no secrets) into the table `Backups` of the database `mathlantis-backup`. The newest 8 copies stay. On the test site the copies go into the test database itself.
+
+- See the copies: `SELECT datetime(at/1000,'unixepoch','+8 hours') t, at, n FROM Backups WHERE tbl='done'`
+- Put a table back (ask the teacher first, and copy today's data before): read `cols` and `data` of each `part` for that `at` and `tbl`, then in the main database, in one batch: `DELETE FROM T`, and for each part `INSERT INTO T (cols) SELECT value ->> 0, value ->> 1, … FROM json_each(data)`. `test/backup.mjs` does exactly this.
+- The seven plain tables in the same database are the data just before the names were tidied (24 Dec 2026).

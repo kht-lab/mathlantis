@@ -24,7 +24,6 @@ html.mx-port .mxu .home>section>*{flex:none}
                   --hk  0…1 how tall the phone is (0 = short like iPhone SE, 1 = tall like iPhone 15)
    Rule: tall screen → extra room goes into the gaps; short screen → gaps shrink first, then the page scrolls.
    Nothing is stretched: every size below is a fixed design size or a clamp between two design sizes. */
-
 /* ---------- tokens ---------- */
 html.mx-phone{
   --tbh:56px; --nvh:62px;
@@ -36,7 +35,6 @@ html.mx-phone{
   --tap:max(44px, calc(44px / var(--z,1)));       /* every button at least 44 real px */
   --fs-min:max(11px, calc(11px / var(--z,1)));    /* no text under 11 real px */
 }
-
 /* ---------- top bar ---------- */
 html.mx-phone .mxu .mx-tb-in{padding:0 var(--pad);gap:6px}
 html.mx-phone .mxu .mx-logo{gap:6px}
@@ -48,21 +46,17 @@ html.mx-phone .mxu-pill .si{width:24px;height:24px}
 html.mx-phone .mxu-pill .mx-lv{width:30px;height:30px}
 html.mx-phone .mxu .mx-stats .icon{width:var(--tap);height:var(--tap);border-radius:12px}
 html.mx-phone .mxu .mx-stats .icon svg{width:22px;height:22px}
-
 /* ---------- bottom tabs: sit on the real bottom edge, safe area inside the bar ---------- */
 html.mx-phone .mxu-tabs{padding:0 4px var(--safeB)}
 html.mx-phone .mxu-tab{font-size:var(--fs-min);gap:3px;min-height:0}
 html.mx-phone .mxu-tab .ti{width:24px;height:24px}
-
 /* ---------- Home: one column, parts keep their shape, free room is shared out ---------- */
 html.mx-phone .mxu .home{padding:8px var(--pad) 10px}
-
 /* Finn + greeting */
 html.mx-phone .mxu .hello{height:calc(72px + 6px * var(--hk,1));gap:8px}
 html.mx-phone .mxu .hello .gator{width:calc(72px + 6px * var(--hk,1)) !important;height:calc(72px + 6px * var(--hk,1)) !important}
 html.mx-phone .mxu .hello .bubble{font-size:var(--fs-l);padding:8px 12px;margin-bottom:14px;border-radius:14px 14px 14px 4px;box-shadow:0 3px 0 var(--ink)}
 html.mx-phone .mxu .hello .bubble small{font-size:var(--fs-s)}
-
 /* Continue your voyage */
 html.mx-phone .mxu .h-sec{font-size:13px;letter-spacing:1.6px;margin:0}
 html.mx-phone .mxu .carousel{height:calc(166px + 10px * var(--hk,1))}
@@ -81,28 +75,20 @@ html.mx-phone .mxu .seacard .next .st{font-size:13px}
 html.mx-phone .mxu .seacard .bar{margin:8px 12px 0}
 html.mx-phone .mxu .carousel .icon{width:var(--tap);height:var(--tap);margin-top:calc(var(--tap) / -2);border-radius:12px}
 html.mx-phone .mxu .carousel .icon svg{width:20px;height:20px}
-
 /* PLAY: same art, same border and shadow; a little shorter, never stretched */
 html.mx-phone .mxu #mxPlay{width:min(340px, calc(var(--app-w) - 2 * var(--pad) - 56px));height:calc(52px + 6px * var(--hk,1));font-size:24px;letter-spacing:3px;border-radius:14px}
-
 /* Daily review card */
 html.mx-phone .mxu .dly{padding:8px 10px 10px;gap:6px;border-radius:16px}
 html.mx-phone .mxu .dly .dic{width:22px;height:22px}
 html.mx-phone .mxu .dly h2.cz{font-size:13px;letter-spacing:1.6px}
-html.mx-phone .mxu .dly .dch{gap:8px}
 html.mx-phone .mxu .dly .chap{width:42px;height:42px;border-radius:10px;box-shadow:0 2px 0 var(--ink)}
 html.mx-phone .mxu .dly .chap small{font-size:var(--fs-min)}
 html.mx-phone .mxu .dly .chap b{font-size:14px}
-html.mx-phone .mxu .dly .dnm{font-size:var(--fs-l)}
 html.mx-phone .mxu .dly .dgo{height:var(--tap);padding:0 16px;font-size:17px;border-radius:12px}
 html.mx-phone .mxu .dly .dagain{height:var(--tap);padding:0 12px;font-size:14px}
 html.mx-phone .mxu .dly .dq{font-size:13px}
 html.mx-phone .mxu .dly .drw{height:24px;padding:0 8px;font-size:var(--fs-min)}
 html.mx-phone .mxu .dly .drw svg{width:14px;height:14px}
-html.mx-phone .mxu .dly .ddone b{font-size:19px}
-html.mx-phone .mxu .dly .dsc,html.mx-phone .mxu .dly .dsub{font-size:13px}
-html.mx-phone .mxu .dly .dtk{width:30px;height:30px}
-
 /* four stats: equal widths, same order */
 html.mx-phone .mxu .home .stats4{gap:6px}
 html.mx-phone .mxu .home .stat{min-height:calc(64px + 2px * var(--hk,1));padding:5px 2px;gap:3px;border-radius:14px;box-shadow:0 3px 0 var(--ink)}
@@ -113,7 +99,6 @@ html.mx-phone .mxu .stat .mx-lv b{font-size:var(--fs-min) !important}
 html.mx-phone .mxu .stat b{font-size:19px}
 html.mx-phone .mxu .stat b small{font-size:var(--fs-min)}
 html.mx-phone .mxu .stat span.l{font-size:var(--fs-min);margin-top:1px}
-
 /* Top voyagers */
 html.mx-phone .mxu .voy{padding:8px 10px 10px;gap:6px;border-radius:16px}
 html.mx-phone .mxu .voy h2.cz{font-size:13px !important;letter-spacing:1.6px !important}
@@ -124,13 +109,9 @@ html.mx-phone .mxu .podium .blk{font-size:16px;border-width:2px}
 html.mx-phone .mxu .podium .p1 .blk{height:40px !important}
 html.mx-phone .mxu .podium .p2 .blk{height:28px !important}
 html.mx-phone .mxu .podium .p3 .blk{height:22px !important}
-html.mx-phone .mxu .merow{padding:5px 10px;gap:8px;border-radius:12px;font-size:var(--fs-m)}
-html.mx-phone .mxu .merow .mx-av{width:28px;height:28px}
 html.mx-phone .mxu .goal{font-size:13px}
 html.mx-phone .mxu .voy .empty{min-height:90px !important;font-size:var(--fs-m)}
-
 /* Add-to-Home card: above the tab bar, never wider than the screen */
-
 /* ================= every other screen on a phone ================= */
 /* pages: one column, never wider than the screen, scroll down when long */
 html.mx-phone .mxu .page{grid-template-columns:minmax(0,1fr) !important;align-content:start !important;gap:12px;padding:10px var(--pad) 14px;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-width:none}
@@ -149,12 +130,10 @@ html.mx-phone .mxu .seg svg{width:18px;height:18px}
 html.mx-phone .mxu .seg .mx-lv{width:20px;height:20px}
 html.mx-phone .mxu .navbtn{min-height:var(--tap);font-size:14px}
 html.mx-phone .mxu .empty{font-size:15px}
-
 /* top bar: the level ring already shows the number, so the "Lv 1" words go; room for the save cloud */
 html.mx-phone .mxu #mxLvNum{display:none}
 html.mx-phone .mxu #mxStarBtn{padding:0 6px;min-width:var(--tap);justify-content:center}
 html.mx-phone .mxu .mx-stats{gap:5px}
-
 /* Ranks */
 html.mx-phone .mxu .boardaside{gap:8px !important}
 html.mx-phone .mxu .goalcard{font-size:16px;padding:8px 12px;gap:10px;border-radius:14px}
@@ -165,14 +144,8 @@ html.mx-phone .mxu .mx-who b{font-size:15px}
 html.mx-phone .mxu .mx-val{font-size:15px}
 html.mx-phone .mxu .mx-lbrow.np{padding:8px 10px;min-height:56px;gap:8px}
 html.mx-phone .mxu .mx-lbrow>*{min-width:0}
-
 /* Shop: 3 items a row, the name plate card above */
-html.mx-phone .mxu .shopaside{display:flex !important;flex-direction:column;gap:10px;padding:12px}
-html.mx-phone .mxu .selinfo .sw,html.mx-phone .mxu .selinfo .sw .mx-av{width:64px;min-height:64px;height:64px}
-html.mx-phone .mxu .selinfo b{font-size:19px}
-html.mx-phone .mxu .mx-shopgrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;overflow:visible}
 html.mx-phone .mxu .mx-item{min-height:128px;border-radius:14px}
-
 /* Progress: name card and level card one under the other, islands in one list */
 html.mx-phone .mxu .measide{grid-template-columns:minmax(0,1fr) !important;gap:10px}
 html.mx-phone .mxu .measide .tiles6{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
@@ -187,7 +160,6 @@ html.mx-phone .mxu .irow .no{width:30px;height:30px;font-size:14px}
 html.mx-phone .mxu .irow .nm{font-size:15px}
 html.mx-phone .mxu .irow .stz svg{width:18px;height:18px}
 html.mx-phone .mxu .xptrack{height:22px}
-
 /* Settings */
 html.mx-phone .mxu .group{border-radius:16px;box-shadow:0 4px 0 var(--ink)}
 html.mx-phone .mxu .srow{min-height:56px;padding:6px 12px;gap:10px}
@@ -198,7 +170,6 @@ html.mx-phone .mxu .srow .sv{font-size:14px}
 html.mx-phone .mxu .switch{width:60px;height:36px}
 html.mx-phone .mxu .switch::after{width:24px;height:24px}
 html.mx-phone .mxu .switch.on::after{left:27px}
-
 /* popups and toasts */
 html.mx-phone .mxu-pop{padding:12px}
 html.mx-phone .mxu-pop .modal{max-height:calc(var(--app-h) - 24px - var(--safeT) - var(--safeB));border-radius:18px}
@@ -214,7 +185,6 @@ html.mx-phone .mxu-pop .choice{min-height:var(--tap);min-width:var(--tap);font-s
 html.mx-phone .mxu-pop .field{min-height:var(--tap);font-size:16px}
 html.mx-phone .mxu-toast{min-height:44px;font-size:16px;padding:4px 16px 4px 6px;max-width:calc(var(--app-w) - 2 * var(--pad));top:calc(var(--tbh) + var(--safeT) + 8px)}
 html.mx-phone .mxu-toast .ti{width:28px;height:28px}
-
 /* loading / story screen */
 html.mx-phone .mx-boot.mxu{padding:calc(12px + var(--safeT)) var(--pad) calc(12px + var(--safeB))}
 html.mx-phone .mx-boot.mxu .mx-bootcard{width:calc(var(--app-w) - 2 * var(--pad));max-width:none;margin-top:-40px;gap:10px}
@@ -226,7 +196,6 @@ html.mx-phone .mx-boot.mxu .mx-boot-foot{padding:12px var(--pad) calc(18px + var
 html.mx-phone .mx-boot.mxu .mx-boot-lore{flex:1 1 auto;min-width:0;max-width:none;margin-bottom:20px;padding:8px 12px;font-size:15px;border-radius:14px 14px 14px 4px}
 html.mx-phone .mx-boot.mxu .mx-boot-finn{width:84px;height:84px}
 html.mx-phone .mx-boot.mxu .mx-row .mx-btn{min-height:52px;font-size:18px}
-
 /* ---------- sea pages (map, learn, question, round end) ---------- */
 /* map */
 html.mx-phone .vsec{left:10px;top:8px;height:34px;font-size:15px;max-width:calc(100% - 128px)}
@@ -237,7 +206,6 @@ html.mx-phone .vdots::-webkit-scrollbar{display:none}
 html.mx-phone .vdot{font-size:16px}html.mx-phone .vsg+.vsg::before{height:22px}
 html.mx-phone .vstorm em{font-size:13px;padding:3px 6px}
 html.mx-phone .vdot::after{content:"";position:absolute;inset:-6px -3px}   /* the finger area stays big */
-
 /* learn slides + question: same order as the standing iPad, smaller frames, bigger room for the picture */
 html.mx-phone #learnScreen .hud .ibtn,html.mx-phone #gameScreen .hud .ibtn{width:var(--tap);height:var(--tap);border-radius:12px}
 html.mx-phone #learnScreen .hud .ibtn svg,html.mx-phone #gameScreen .hud .ibtn svg{width:22px;height:22px}
@@ -263,7 +231,6 @@ html.mx-phone #gameScreen:not([hidden]){grid-template-rows:auto minmax(0,1fr) au
 html.mx-phone #gameScreen{--stmax:none}
 html.mx-phone #gameScreen .stage > .raft{margin-top:auto;margin-bottom:auto;flex-shrink:0}
 html.mx-phone #gameScreen .ammo.short:not(.three):not(.num3):not(.pic3){grid-template-columns:repeat(2,minmax(0,1fr)) !important}
-
 /* round end + daily result: one card that fits the phone, buttons always on screen */
 html.mx-phone .modal .sheet.rcsheet{width:calc(var(--app-w) - 2 * var(--pad));height:auto;max-height:calc(var(--app-h) - 24px - var(--safeT) - var(--safeB));overflow-y:auto;border-radius:18px;box-shadow:0 6px 0 var(--ol)}
 html.mx-phone .rc{grid-template-rows:auto auto !important;height:auto}
@@ -295,4 +262,3 @@ html.mx-phone .rc-btns .tbtn{min-height:52px;font-size:18px;box-shadow:0 4px 0 v
 /* boss storm: smaller on a phone so the question board keeps its room */
 html.mx-phone #gameScreen .boss{margin:-10px auto 2px}
 html.mx-phone #gameScreen .boss .storm{width:calc(120px + 50px * var(--hk,1))}
-

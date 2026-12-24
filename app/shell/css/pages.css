@@ -17,9 +17,6 @@
 .mxu .seacard .topic{font:900 17px "Nunito",sans-serif;color:var(--ink);line-height:1.15}
 .mxu .seacard .nm{font-size:18px !important;color:var(--sea)}
 .mxu .peek{opacity:.6}
-.mxu .selinfo.col{flex-direction:column;align-items:flex-start;gap:8px}
-.mxu .selinfo.col .sw{width:auto;min-height:0;justify-content:start}
-.mxu .selinfo .sw .mx-ttl{max-width:280px}
 .mxu .peek.none{visibility:hidden}
 .mxu .seacard{width:364px;flex:none;overflow:hidden;display:flex;flex-direction:column;padding-bottom:14px}
 .mxu .seacard .top{display:flex;align-items:center;gap:10px;padding:10px 14px 4px}
@@ -49,8 +46,6 @@
 .mxu .podium .blk{width:100%;border:3px solid var(--ink);border-radius:10px 10px 4px 4px;display:grid;place-items:center;font:900 20px "Nunito",sans-serif}
 .mxu .podium .mx-av{width:46px;height:46px}
 .mxu .podium .p1 .mx-av{width:62px;height:62px}
-.mxu .merow{display:flex;align-items:center;gap:10px;padding:8px 12px;border:3px solid var(--gold);border-radius:14px;background:var(--navy);color:var(--cream);font-weight:900}
-.mxu .merow .mx-av{width:34px;height:34px}
 .mxu .goal{font-weight:900;font-size:16px;color:var(--ink);text-align:center}
 .mx-port .mxu .home{align-content:center !important;gap:16px}
 .mx-port .mxu .home .stats4{grid-template-columns:repeat(4,minmax(0,1fr))}
@@ -73,7 +68,6 @@
 .mx-port .mxu .seacard .bar{margin:12px 18px 0}
 .mx-port .mxu #mxPlay{width:500px;align-self:center;height:80px;font-size:32px}
 .mx-port .mxu .voy .empty{min-height:70px !important}
-
 /* ---- name plates (shop items): keep the live plate, tidy for the new layout ---- */
 .mxu .mx-lbrow{margin:0}
 .mxu .lgrid{display:grid;grid-template-columns:minmax(0,1fr);grid-auto-flow:row;gap:10px}
@@ -82,20 +76,8 @@
 .mxu .lme{padding:8px;border-radius:20px;background:rgba(244,182,63,.14);box-shadow:inset 0 0 0 3px var(--gold)}
 .mxu .goalcard{display:flex;align-items:center;gap:12px;padding:12px 14px;border:3px solid var(--gold);border-radius:18px;background:var(--navy-2);box-shadow:0 0 0 2px var(--ink),0 5px 0 2px var(--ink);font-weight:900;font-size:20px;color:var(--cream-2)}
 .mxu .goalcard svg{width:40px;height:40px;flex:none}
-
 /* ---- shop ---- */
-.mxu .shopaside{display:flex;flex-direction:column;gap:14px;padding:16px 18px 18px;align-self:start}
-.mxu .prevchip{align-self:flex-start;display:flex;align-items:center;gap:8px;padding:4px 12px 4px 8px;border:2px solid var(--ink);border-radius:999px;background:#DCEBF5;font-weight:900;font-size:16px;color:var(--ink)}
-.mxu .selinfo{display:flex;align-items:center;gap:14px}
-.mxu .selinfo .sw{width:84px;min-height:84px;display:grid;place-items:center;flex:none}
-.mxu .selinfo .sw .mx-av{width:84px;height:84px}
-.mxu .selinfo b{display:block;font-size:24px}
-.mxu .selinfo>div>span{font-weight:800;font-size:15px;color:var(--muted-ink)}
-.mxu .mx-shopgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:0;overflow-y:auto;align-content:start;padding:2px 2px 8px}
 .mxu .mx-item{min-height:150px;border-radius:16px}
-.mx-port .mxu .shopaside{display:grid;grid-template-columns:1fr 1fr;align-items:center;column-gap:18px}
-.mx-port .mxu .shopaside .label{grid-column:1/-1}
-
 /* ---- progress ---- */
 .mxu .tiles6{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .mxu .tile{display:flex;align-items:center;gap:10px;min-height:72px;padding:8px 12px;border:3px solid var(--ink);border-radius:14px;background:var(--navy-2)}
@@ -119,7 +101,6 @@
 .mx-port .mxu .measide{display:grid !important;grid-template-columns:1fr 1fr;gap:12px}
 .mx-port .mxu .measide .label,.mx-port .mxu .measide .tiles6{grid-column:1/-1}
 .mx-port .mxu .measide .tiles6{grid-template-columns:repeat(3,minmax(0,1fr))}
-
 /* ---- settings ---- */
 .mxu .group{border:3px solid var(--ink);border-radius:18px;background:var(--cream-2);box-shadow:0 5px 0 var(--ink);overflow:hidden;color:var(--ink)}
 .mxu .srow{display:flex;align-items:center;gap:14px;min-height:68px;padding:8px 16px;width:100%;border:0;background:none;text-align:left;color:inherit;font:inherit;text-decoration:none;cursor:pointer}
@@ -135,7 +116,6 @@
 .mxu .switch.on{background:var(--mint)}
 .mxu .switch.on::after{left:31px}
 .mxu .tchip{display:inline-flex;align-items:center;min-height:24px;padding:0 8px;border:2px solid var(--ink);border-radius:8px;background:var(--sea);color:#fff;font:900 12px "Nunito",sans-serif;letter-spacing:.5px;text-transform:none}
-
 /* ---- one popup system ---- */
 .mxu-pop{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:24px;background:rgba(5,12,20,.78);animation:mxfade .2s;font-family:"Nunito",sans-serif}
 .mxu-pop .modal{position:relative;width:min(560px,100%);max-height:calc(var(--app-h) - 48px);display:flex;flex-direction:column;border:3px solid var(--ink);border-radius:22px;background:var(--cream);box-shadow:0 6px 0 var(--ink);color:var(--ink);animation:mxpop .3s var(--ease-out)}
@@ -165,7 +145,6 @@
 .mxu-pop .msg{min-height:1.3em;margin:0;font-weight:900;font-size:16px}
 .mxu-pop .msg.bad{color:var(--coral-d)}
 .mxu-pop .mx-lbrow{margin:0}
-
 /* ---- toasts: top centre, short, never block a tap ---- */
 .mxu-toast{position:fixed;left:50%;top:calc(var(--tbh) + var(--safeT,0px) + 12px);z-index:65;transform:translateX(-50%);display:inline-flex;align-items:center;gap:10px;min-height:52px;max-width:calc(var(--app-w) - 48px);padding:6px 20px 6px 8px;border:3px solid var(--ink);border-radius:999px;background:var(--cream-2);box-shadow:0 4px 0 var(--ink);font:900 19px "Nunito",sans-serif;color:var(--ink);pointer-events:none;animation:mxtoast .3s var(--ease-out)}
 body.focus .mxu-toast{top:calc(var(--safeT,0px) + 12px)}
@@ -173,7 +152,6 @@ body.focus .mxu-toast{top:calc(var(--safeT,0px) + 12px)}
 .mxu-toast.gold .ti{background:var(--gold)}.mxu-toast.info .ti{background:var(--sea)}.mxu-toast.bad .ti{background:var(--coral)}
 .mxu-toast .ti svg{width:20px;height:20px}
 @keyframes mxtoast{from{opacity:0;transform:translate(-50%,-8px) scale(.96)}}
-
 /* ---- loading ---- */
 .mx-boot.mxu{background:linear-gradient(rgba(5,14,30,.25),rgba(5,14,30,.55)),#0B2140 url(app/pics/background/bg-city.jpg) 58% 40%/cover}
 .mx-boot.mxu .mx-bootcard{margin-top:-60px;max-width:520px;display:flex;flex-direction:column;align-items:center;gap:14px}
@@ -190,7 +168,6 @@ body.focus .mxu-toast{top:calc(var(--safeT,0px) + 12px)}
 .mx-boot.mxu .mx-boot-ltxt{display:none}
 .mx-boot.mxu .mx-acc{background:var(--cream-2);color:var(--ink);border:3px solid var(--ink);border-radius:14px;font-weight:800}
 .mx-boot.mxu .mx-row .mx-btn{min-height:64px;font-size:22px}
-
 /* ---- level up ---- */
 .mxu-lvup{position:fixed;inset:0;z-index:75;display:grid;place-items:center;background:#050C14;cursor:pointer;color:var(--cream);text-align:center;font-family:"Nunito",sans-serif;animation:mxfade .2s}
 .mxu-lvup::before{content:"";position:absolute;left:50%;top:46%;width:760px;height:760px;margin:-380px 0 0 -380px;border-radius:50%;background:repeating-conic-gradient(#132E4C 0 9deg,transparent 9deg 18deg);-webkit-mask:radial-gradient(circle,#000 30%,transparent 70%);mask:radial-gradient(circle,#000 30%,transparent 70%)}
@@ -221,7 +198,6 @@ html.mx-img .mxu .mx-logo-word,.mxu .mx-logo-word{display:block}
 /* chapter tiles: Oxford book colours */
 .chap{text-shadow:0 2px 0 var(--chapD,rgba(0,0,0,.25))}
 .mxu-pop .mx-gname{display:flex;align-items:center;font-weight:900;background:#EFE3C4;color:var(--ink)}
-
 /* ===== 2.0 motion ===== */
 /* F: voyage cards */
 .mxu .carousel{position:relative;height:236px;display:block;touch-action:pan-y;cursor:grab}

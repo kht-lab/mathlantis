@@ -1,11 +1,8 @@
-/* Mathlantis 2.0 — page loader for the new site (GitHub Pages).
- *
- * The old site was built by Apps Script (Code.gs page_()): one sea file + pictures + Shell, joined into one page.
- * This file does the same job in the browser:
+/* Mathlantis 2.0 — page loader. It joins one sea file and the Shell into one page, in the browser:
  *   1. Sign in with Google once → the back end gives a 30-day pass (kept on this iPad).
  *   2. Pick the page: ?sea=S3-CH4 (a sea), ?page=harbour, or nothing (the sea played last, else the Harbour).
  *   3. Load the Shell and the page, put them together, run them. Pictures are files in app/pics (list: app/pics/pics.js).
- * Every call to the back end goes through api() below (fetch → Apps Script doPost).
+ * Every call to the back end goes through api() below (fetch → /api, cloudflare/src/worker.js).
  */
 (() => {
   'use strict';

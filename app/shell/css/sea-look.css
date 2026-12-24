@@ -66,15 +66,13 @@ html.mx-land .mxu .home .voy{grid-area:voy;align-self:stretch;padding:10px 14px;
 html.mx-land .mxu .home .voy .podium .mx-av{width:34px;height:34px}html.mx-land .mxu .home .voy .podium .p1 .mx-av{width:42px;height:42px}
 html.mx-land .mxu .home .voy .podium .blk{font-size:16px}
 html.mx-land .mxu .home .voy .podium .p1 .blk{height:34px !important}html.mx-land .mxu .home .voy .podium .p2 .blk{height:26px !important}html.mx-land .mxu .home .voy .podium .p3 .blk{height:24px !important}
-html.mx-land .mxu .home .voy .merow{display:none}
 html.mx-port:not(.mx-phone) .mxu .home{gap:6px;padding-top:6px;padding-bottom:8px}
 html.mx-port:not(.mx-phone) .mxu .carousel{height:286px}
 html.mx-port:not(.mx-phone) .mxu .carousel .seacard.isle{height:284px}html.mx-port:not(.mx-phone) .isle .ia{height:180px}
 html.mx-port:not(.mx-phone) .mxu .hello{height:106px}html.mx-port:not(.mx-phone) .hboat{height:112px;width:124px}html.mx-port:not(.mx-phone) .hboat>img{width:106px}html.mx-port:not(.mx-phone) .hboat .gator{width:56px !important;height:56px !important;left:48px;bottom:26px}
 html.mx-port:not(.mx-phone) .mxu .btn.play{height:68px}
 html.mx-port:not(.mx-phone) .mxu .home .stat{flex-direction:row;min-height:56px;padding:3px 10px;gap:10px;justify-content:center;text-align:left}
-html.mx-port:not(.mx-phone) .mxu .home .voy{padding:8px 14px;gap:2px;overflow:visible}html.mx-port:not(.mx-phone) .mxu .home .dw .dwc,html.mx-port:not(.mx-phone) .mxu .home .dw>*{padding-top:9px;padding-bottom:9px}
-html.mx-port:not(.mx-phone) .mxu .home .voy .merow{display:none}
+html.mx-port:not(.mx-phone) .mxu .home .voy{padding:8px 14px;gap:2px;overflow:visible}html.mx-port:not(.mx-phone) .mxu .home .dw>*{padding-top:9px;padding-bottom:9px}
 html.mx-port:not(.mx-phone) .mxu .home .voy .p1 .blk{height:28px !important;font-size:16px}html.mx-port:not(.mx-phone) .mxu .home .voy .p2 .blk{height:24px !important;font-size:16px}html.mx-port:not(.mx-phone) .mxu .home .voy .p3 .blk{height:22px !important;font-size:15px}
 html.mx-phone .mxu .carousel{height:262px}
 html.mx-phone .mxu .carousel .seacard.isle{width:208px;height:258px}
@@ -103,7 +101,6 @@ html.mx-phone .mxu .hello{height:100px}
 #gameScreen .tip{text-shadow:0 3px 0 #0A1F36,0 0 10px rgba(8,34,60,.8)}
 #gameScreen .explain{background:#13304C;box-shadow:0 6px 0 var(--ol)}
 .gfsay{background:#FFFDF6}
-.mxu .dw .dly .dch .dnm{white-space:normal !important;display:-webkit-box !important;-webkit-line-clamp:2 !important;-webkit-box-orient:vertical}
 /* ---- round end, level up ---- */
 .rc-isle .orb,.rc-isle .rbub{display:none !important}
 .modal .sheet.rcsheet .rc-l{background:#1A6A9C url(app/pics/background/bg-map.jpg) center/420px auto repeat;border-right:3px solid var(--ol)}
@@ -118,7 +115,6 @@ html.mx-phone .mxu .hello{height:100px}
 .mxu-lvup::before{background:repeating-conic-gradient(rgba(255,227,160,.16) 0 9deg,transparent 9deg 18deg)}
 html.mx-port:not(.mx-phone) .modal .sheet.rcsheet:not(:has(.rc.daily)){height:900px}
 html.mx-port:not(.mx-phone) .rc:not(.daily){grid-template-rows:480px minmax(0,1fr)}
-
 /* ---- shop: Finn's stall in the harbour; goods on shelves, page by page ---- */
 #mxShop .awn{flex:none;height:56px;margin-bottom:-14px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='58'%3E%3Cpath d='M0 0h70v32a35 22 0 0 1-70 0z' fill='%23E98270' stroke='%230A1726' stroke-width='4'/%3E%3Cpath d='M70 0h70v32a35 22 0 0 1-70 0z' fill='%23F6EBD0' stroke='%230A1726' stroke-width='4'/%3E%3Cpath d='M2 2h66v10H2z' fill='%23fff' opacity='.22'/%3E%3C/svg%3E") 50% 0/140px 58px repeat-x;position:relative;z-index:3}
 #mxShop .page.stall{grid-template-columns:330px minmax(0,1fr) !important;gap:22px;padding:8px 24px 16px;align-items:stretch}

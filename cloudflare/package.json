@@ -5,7 +5,7 @@
   "scripts": {
     "build": "node build.mjs",
     "deploy": "node build.mjs && wrangler deploy",
-    "test": "node build.mjs && node test/compare.mjs"
+    "test": "node build.mjs && node test/backup.mjs && node test/compare.mjs"
   },
   "devDependencies": { "wrangler": "^4.0.0" }
 }
