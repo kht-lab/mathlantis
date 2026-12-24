@@ -2010,6 +2010,28 @@ html.mx-phone .mxu .wr-endc.scr{width:auto;max-width:none;margin:24px 22px;paddi
 html.mx-port:not(.mx-phone) .modal .sheet.rcsheet:has(.rc-relic){height:990px !important}
 html.mx-land .modal .sheet.rcsheet:has(.rc-relic) .rc-r{gap:9px}html.mx-land .rc-relic{padding:4px 14px}html.mx-land .rc-relic span{width:54px;height:54px}html.mx-land .rc-relic b{font-size:21px}
 html.mx-phone .mxu .slot.tre .sw img{height:min(100%,74px)}
+/* ===== the 1,500 coin avatars: a painted gold ring (hard colour bands, no glow); a light runs round it now and then ===== */
+.mx-av.rare{position:relative;overflow:visible;outline:0;box-shadow:none;animation:none;--ring:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128' fill='none'%3E%3Ccircle cx='64' cy='64' r='56.5' stroke='%230A1726' stroke-width='13'/%3E%3Ccircle cx='64' cy='64' r='56.5' stroke='%23E9A72F' stroke-width='8'/%3E%3Cpath d='M8.4 73.8A56.5 56.5 0 0 1 100.3 20.7' stroke='%23FFD877' stroke-width='8' stroke-linecap='butt'/%3E%3Cpath d='M117.2 54.6A54 54 0 0 1 19.8 95.0' stroke='%23B4721A' stroke-width='3' stroke-linecap='butt'/%3E%3Cpath d='M6.7 51.8A58.6 58.6 0 0 1 82.1 8.3' stroke='%23FFF3C4' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E")}.mx-av.rare>img{border-radius:50%}
+.mx-av.rare::before,.mx-av.rare::after{content:"";position:absolute;inset:-14%;background:var(--ring) center/100% 100% no-repeat;pointer-events:none}
+.mx-av.rare::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128' fill='none'%3E%3Cpath d='M48.4 9.7A56.5 56.5 0 0 1 75.7 8.7' stroke='%23FFFDF0' stroke-width='8' stroke-linecap='butt'/%3E%3Cpath d='M81.5 10.3A56.5 56.5 0 0 1 86.1 12.0' stroke='%23FFFDF0' stroke-width='8' stroke-linecap='butt'/%3E%3C/svg%3E");opacity:0;animation:rgrun 6s linear infinite}
+@keyframes rgrun{0%,62%{opacity:0;transform:rotate(-70deg)}66%{opacity:1}94%{opacity:1}100%{opacity:0;transform:rotate(290deg)}}
+/* ===== name plate backgrounds with a sea ===== */
+.np.c-night{--np-bg:#CECBF6;--np-b0:rgba(206,203,246,0);--wv:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='120' viewBox='0 0 260 120'%3E%3Cpath d='M-4 40C30 40 48 8 78 8 104 8 96 34 122 34 152 34 170 14 196 14 222 14 224 40 264 40V124H-4Z' fill='%232C4A86' stroke='%230A1726' stroke-width='6'/%3E%3Cpath d='M52 32C62 20 72 17 82 20M176 34C186 24 194 23 204 26' fill='none' stroke='%239DB8EC' stroke-width='7' stroke-linecap='round'/%3E%3C/svg%3E")}
+.np.c-golden{--np-bg:#F6EBD0;--np-b0:rgba(246,235,208,0);--wv:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='120' viewBox='0 0 260 120'%3E%3Cpath d='M-4 40C30 40 48 8 78 8 104 8 96 34 122 34 152 34 170 14 196 14 222 14 224 40 264 40V124H-4Z' fill='%23D9813C' stroke='%230A1726' stroke-width='6'/%3E%3Cpath d='M52 32C62 20 72 17 82 20M176 34C186 24 194 23 204 26' fill='none' stroke='%23FFE0A0' stroke-width='7' stroke-linecap='round'/%3E%3C/svg%3E")}
+.np.c-kraken{--np-bg:#B5C4EA;--np-b0:rgba(181,196,234,0);--wv:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='120' viewBox='0 0 260 120'%3E%3Cpath d='M-4 40C30 40 48 8 78 8 104 8 96 34 122 34 152 34 170 14 196 14 222 14 224 40 264 40V124H-4Z' fill='%232B3A78' stroke='%230A1726' stroke-width='6'/%3E%3Cpath d='M52 32C62 20 72 17 82 20M176 34C186 24 194 23 204 26' fill='none' stroke='%2393A6E6' stroke-width='7' stroke-linecap='round'/%3E%3C/svg%3E")}
+.np.c-ice{--np-bg:#BDEBD3;--np-b0:rgba(189,235,211,0);--wv:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='120' viewBox='0 0 260 120'%3E%3Cpath d='M-4 40C30 40 48 8 78 8 104 8 96 34 122 34 152 34 170 14 196 14 222 14 224 40 264 40V124H-4Z' fill='%232E7F93' stroke='%230A1726' stroke-width='6'/%3E%3Cpath d='M52 32C62 20 72 17 82 20M176 34C186 24 194 23 204 26' fill='none' stroke='%23A9E8DA' stroke-width='7' stroke-linecap='round'/%3E%3C/svg%3E")}
+.np.c-city{--np-bg:#BFE4EC;--np-b0:rgba(191,228,236,0)}
+html.mx-frames .np.np>.np-sea.np-sea{position:absolute;z-index:0;top:4px;right:4px;bottom:4px;width:56%;border-radius:0 9px 9px 0;overflow:hidden;pointer-events:none}
+.np-sea>*{position:absolute}.np-sea .bk{inset:0;background:center/cover no-repeat}
+.np-sea .wv{left:22%;right:-100px;bottom:-24px;height:46px;opacity:.55;background:var(--wv) 0 0/100px 46px repeat-x;animation:npwv 12s linear infinite}
+.np-sea::after{content:"";position:absolute;left:0;top:0;bottom:0;width:58%;background:linear-gradient(90deg,var(--np-bg) 36%,var(--np-b0))}
+.np-sea .bt{left:calc(52% - 41px);bottom:9px;width:46px;height:auto;opacity:.62;animation:npbt 5s ease-in-out infinite alternate}.np-sea .kt{left:calc(28% - 34px);bottom:-4px;height:56px;width:auto;opacity:.6;animation:npkt 5s ease-in-out infinite alternate}
+.np-sea .tl{left:calc(44% - 41px);bottom:-3px;height:46px;width:auto;opacity:.66;animation:npkt 5s ease-in-out infinite alternate}.np-sea .fs{left:calc(50% - 50px);bottom:9px;width:62px;height:auto;opacity:.8;animation:npfs 9s ease-in-out infinite alternate}.np-sea .fs+.wv{display:none}
+@keyframes npfs{from{transform:translate(-22px,2px)}to{transform:translate(16px,-2px)}}@keyframes npwv{to{transform:translateX(-100px)}}@keyframes npbt{from{transform:translateY(2px) rotate(-4deg)}to{transform:translateY(-2px) rotate(4deg)}}@keyframes npkt{from{transform:translateY(5px)}to{transform:translateY(-3px)}}
+html.mx-frames .np.np-mini>.np-sea.np-sea{top:3px;right:3px;bottom:3px;width:88%;border-radius:0 6px 6px 0}.np-mini .np-sea *{animation:none}.np-mini .np-sea .wv{background-size:52px 24px;height:24px;bottom:-11px}.np-mini .np-sea .bt{width:24px;bottom:6px;left:42%}.np-mini .np-sea .kt{display:none}.np-mini .np-sea .tl{height:24px;left:34%}.np-mini .np-sea .fs{width:32px;left:22%;bottom:7px}
+.mxu .slot .ist.krl{background:#3A2A68;color:#F6EBD0}.mxu .slot .ist.krl img{width:26px;height:18px;object-fit:contain;margin-right:4px}.mxu #mxBuy img.krh{width:44px;height:30px;object-fit:contain;margin-right:6px}
+.np-sea~.mx-val{text-shadow:1.5px 0 var(--np-bg),-1.5px 0 var(--np-bg),0 1.5px var(--np-bg),0 -1.5px var(--np-bg),1px 1px var(--np-bg),-1px -1px var(--np-bg),1px -1px var(--np-bg),-1px 1px var(--np-bg)}
+html.mx-port .kp-item .sw .mx-av.rare{width:78px;height:78px;transform:translateY(2px)}html.mx-phone .kp-item .sw .mx-av.rare{width:56px;height:56px}
 </style>
 
 <header class="mx-top mxu" id="mxTop">
@@ -2136,6 +2158,13 @@ window.MX_PICS = Object.assign(window.MX_PICS || {}, {
  "isl-wide": "app/pics/isl-wide.webp",
  "logo": "app/pics/logo.webp",
  "logo-s": "app/pics/logo-s.webp",
+ "np-night": "app/pics/np-night.jpg",
+ "np-golden": "app/pics/np-golden.jpg",
+ "np-kraken": "app/pics/np-kraken.jpg",
+ "np-ice": "app/pics/np-ice.jpg",
+ "np-city": "app/pics/np-city.jpg",
+ "np-tail": "app/pics/np-tail.png",
+ "np-fish": "app/pics/np-fish.png",
  "cup-gold": "app/pics/cup-gold.png",
  "bg-arena": "app/pics/bg-arena.jpg",
  "bg-storm": "app/pics/bg-storm.jpg",
@@ -2642,14 +2671,17 @@ window.MXS = (() => {
     ['a-cook', 'avatar', 'Cook', 300], ['a-helmsman', 'avatar', 'Helmsman', 700], ['a-diver', 'avatar', 'Diver', 700], ['a-shipwright', 'avatar', 'Shipwright', 300],
     ['a-navigator', 'avatar', 'Navigator', 1500], ['a-captain', 'avatar', 'Captain', 1500], ['a-scholar', 'avatar', 'Sea Scholar', 1500], ['a-storm', 'avatar', 'Storm Rider', 1500],
     ['f-rope', 'frame', 'Rope', 0], ['f-shell', 'frame', 'Shell', 300], ['f-coral', 'frame', 'Coral', 300], ['f-silver', 'frame', 'Silver', 700], ['f-gold', 'frame', 'Gold', 1000], ['f-trident', 'frame', 'Trident', 1500],
-    ['c-cream', 'color', 'Cream', 0], ['c-sky', 'color', 'Sky', 100], ['c-mint', 'color', 'Mint', 100], ['c-rose', 'color', 'Rose', 150], ['c-lilac', 'color', 'Lilac', 150], ['c-sand', 'color', 'Sand', 200], ['c-sunset', 'color', 'Sunset', 200],
+    ['c-cream', 'color', 'Cream', 0], ['c-sky', 'color', 'Sky', 100], ['c-mint', 'color', 'Mint', 100], ['c-rose', 'color', 'Rose', 150], ['c-lilac', 'color', 'Lilac', 150], ['c-sand', 'color', 'Sand', 200], ['c-sunset', 'color', 'Sunset', 200], ['c-night', 'color', 'Night Sea', 1200, 5], ['c-golden', 'color', 'Golden Sea', 1200, 5], ['c-kraken', 'color', 'Kraken Sea', 1500, 5, 3], ['c-ice', 'color', 'Ice Sea', 1200, 5], ['c-city', 'color', 'Lost City', 1200, 5],
     ['t-beginner', 'title', 'Beginner', 0], ['t-level1', 'title', 'Level 1', 200], ['t-level100', 'title', 'Level 100', 200], ['t-npc', 'title', 'NPC', 200], ['t-404', 'title', 'Error 404', 200],
     ['t-bigbrain', 'title', 'Big Brain', 600], ['t-calc', 'title', 'Human Calculator', 600], ['t-boss', 'title', 'Boss Slayer', 600], ['t-captain', 'title', 'Captain', 600],
     ['t-chill', 'title', 'Chill Guy', 1500], ['t-aura', 'title', 'Aura +9999', 1500], ['t-goat', 'title', 'G.O.A.T.', 1500], ['t-legend', 'title', 'Legend', 1500]
-  ].map(a => ({ id: a[0], type: a[1], name: a[2], price: a[3] }));
+  ].map(a => ({ id: a[0], type: a[1], name: a[2], price: a[3], lv: a[4] || 0, kr: a[5] || 0 }));
   
   
   const SHOP_LOOK = {};
+  /* name plate backgrounds with a sea: a still picture, one thing that floats and one wave (only these two move) */
+  const BGSEA = { 'c-night': ['np-night', 'fi-boat', 'bt'], 'c-golden': ['np-golden', 'fi-boat', 'bt'], 'c-kraken': ['np-kraken', 'kraken-t1', 'kt'], 'c-ice': ['np-ice', 'np-tail', 'tl'], 'c-city': ['np-city', 'np-fish', 'fs'] };
+  const bgSea = c => { const b = BGSEA[c], P = window.MX_PICS || {}; return b ? '<span class="np-sea" aria-hidden="true"><i class="bk" style="background-image:url(' + P[b[0]] + ')"></i><img class="' + b[2] + '" src="' + P[b[1]] + '" alt=""><i class="wv"></i></span>' : ''; };
   const SHOP_TYPES = ['avatar', 'frame', 'color', 'title'];
   const safeId = s => (/^[a-z0-9-]{1,40}$/.test(String(s || '')) ? String(s) : '');
   function shopData() {
@@ -2658,6 +2690,8 @@ window.MXS = (() => {
       ME.shop = { items: SHOP_PREVIEW, spent: 0, owned: SHOP_PREVIEW.filter(i => !i.price).map(i => i.id), using: {} };
     }
     const sd = ME.shop;
+    /* the sea backgrounds: until the server (Code.gs) knows them they are on the shelf to look at, but cannot be bought */
+    if (!sd.bgOk) { sd.bgOk = 1; Object.keys(BGSEA).forEach(id => { if (!sd.items.some(i => i.id === id)) sd.items.push(Object.assign({}, SHOP_PREVIEW.find(i => i.id === id), { soon: true })); }); }
     sd.owned = sd.owned || []; sd.using = sd.using || {};
     SHOP_TYPES.forEach(t => { if (!sd.using[t] && t !== 'avatar') {   
       const f = sd.items.find(i => i.type === t && !i.price); sd.using[t] = f ? f.id : ''; } });
@@ -2928,19 +2962,23 @@ window.MXS = (() => {
   function plate(p, o) {
     o = o || {};
     const f = safeId(p.f) || 'f-rope', c = safeId(p.c) || 'c-cream', t = shopItem(safeId(p.t)) || shopItem('t-beginner');
-    return '<div class="mx-lbrow np ' + f + ' ' + c + (p.me ? ' me' : '') + '"><span class="np-fx"></span>' + (SHOP_LOOK[f] ? '<span class="np-gem">' + SHOP_LOOK[f] + '</span>' : '') +
+    return '<div class="mx-lbrow np ' + f + ' ' + c + (p.me ? ' me' : '') + '">' + bgSea(c) + '<span class="np-fx"></span>' + (SHOP_LOOK[f] ? '<span class="np-gem">' + SHOP_LOOK[f] + '</span>' : '') +
       (o.noRank ? '' : '<span class="mx-rk">' + (o.rank && o.rank <= 3 ? medal(o.rank) : (o.rank || MINUS)) + '</span>') + avatar(p.name, p.a) +
       '<span class="mx-who"><b><span class="nm">' + esc(p.name) + '</span>' + (p.lv ? '<span class="np-lv"><i>Lv</i>' + (+p.lv || 1) + '</span>' : '') + (p.me ? '<span class="mx-you">YOU</span>' : '') + '</b>' +
       (t ? '<span class="mx-ttl ' + safeId(t.id) + '">' + esc(t.name) + '</span>' : '') + '</span>' +
       (o.val ? '<span class="mx-val">' + o.val + '</span>' : '') + '</div>';
   }
-  const miniPlate = (f, c) => '<span class="np np-mini ' + safeId(f) + ' ' + safeId(c) + '"><span class="np-fx"></span>' + (SHOP_LOOK[f] ? '<span class="np-gem">' + SHOP_LOOK[f] + '</span>' : '') + '<i class="d"></i><i class="l"></i></span>';
+  const miniPlate = (f, c) => '<span class="np np-mini ' + safeId(f) + ' ' + safeId(c) + '">' + bgSea(safeId(c)) + '<span class="np-fx"></span>' + (SHOP_LOOK[f] ? '<span class="np-gem">' + SHOP_LOOK[f] + '</span>' : '') + '<i class="d"></i><i class="l"></i></span>';
 
    
   let shopCat = 'avatar', shopSel = {}, shopPage = null, shopShow = 'all';
-  const CAT_NAME = { avatar: 'Avatars', frame: 'Frames', color: 'Colours', title: 'Titles' };
-  const TYPE_NAME = { avatar: 'Avatar', frame: 'Frame', color: 'Colour', title: 'Title' };
-  const lvLocked = it => !!(it && it.lv && !(ME && ME.teacher) && myLevel().level < it.lv);
+  const CAT_NAME = { avatar: 'Avatars', frame: 'Frames', color: 'Backgrounds', title: 'Titles' };
+  const TYPE_NAME = { avatar: 'Avatar', frame: 'Frame', color: 'Background', title: 'Title' };
+  /* an item with kr: beat this many different Krakens first, one in each sea (the server counts them) */
+  const krWins = () => Math.max(0, Number(ME && ME.krakens) || 0);
+  const krLocked = it => !!(it && it.kr && !(ME && ME.teacher && !it.soon) && krWins() < it.kr);
+  const krHead = c => '<img class="' + (c || '') + '" src="' + ((window.MX_PICS || {})['boss-kraken'] || '') + '" alt="Kraken">';
+  const lvLocked = it => !!(it && it.lv && !it.soon && !(ME && ME.teacher) && myLevel().level < it.lv);
   const swatch = (it, view, big) => it.type === 'avatar' ? avatar((ME.profile || {}).name, it.id) : it.type === 'frame' ? miniPlate(it.id, view.color) : it.type === 'color' ? miniPlate(view.frame, it.id) : '<span class="mx-ttl ' + safeId(it.id) + '">' + esc(it.name) + '</span>';
   function renderShop() {
     const sd = shopData(), left = coinsLeft(), pr = ME.profile || {};
@@ -2951,6 +2989,8 @@ window.MXS = (() => {
     if (sel) {
       if (usingId(sel.type) === sel.id) btn = '<button class="btn cream" id="mxBuy" data-act="none" style="width:100%">' + ICON.tick.replace('<svg ', '<svg width="28" height="28" ') + 'Using</button>';
       else if (owns(sel.id)) btn = '<button class="btn" id="mxBuy" data-act="use" style="width:100%">Use it</button>';
+      else if (krLocked(sel)) btn = '<button class="btn dim" id="mxBuy" data-act="kr" style="width:100%">' + krHead('krh') + 'Beat ' + sel.kr + ' Krakens: ' + krWins() + '/' + sel.kr + '</button>';
+      else if (sel.soon) btn = '<button class="btn dim" id="mxBuy" data-act="none" style="width:100%">Coming soon</button>';
       else if (lvLocked(sel)) btn = '<button class="btn dim" id="mxBuy" data-act="lv" style="width:100%">' + ICON.lock + 'Reach Lv ' + sel.lv + '</button>';
       else if (sel.price <= left) btn = '<button class="btn hold" id="mxBuy" data-act="buy" style="width:100%"><i class="fill"></i><span class="lb">Hold to buy ' + COIN + sel.price + '</span></button>';
       else btn = '<button class="btn dim" id="mxBuy" data-act="poor" style="width:100%">Need ' + COIN + (sel.price - left) + ' more</button>';
@@ -2958,7 +2998,7 @@ window.MXS = (() => {
     /* The harbour stall: Finn keeps the shop, the goods stand on shelves. One page of shelves at a time, so it never gets too full (100 avatars = 9 pages). */
     const ph = document.documentElement.classList.contains('mx-phone'), PER = ph ? 9 : 12, COLS = ph ? 3 : 4;
     const allIt = sd.items.filter(it => it.type === shopCat).sort((p, q) => p.price - q.price);
-    const list = allIt.filter(it => shopShow === 'all' || (shopShow === 'mine' ? owns(it.id) : !owns(it.id) && !lvLocked(it) && it.price <= left));
+    const list = allIt.filter(it => shopShow === 'all' || (shopShow === 'mine' ? owns(it.id) : !owns(it.id) && !it.soon && !krLocked(it) && !lvLocked(it) && it.price <= left));
     const pages = Math.max(1, Math.ceil(list.length / PER));
     if (shopPage === null) shopPage = 0;
     shopPage = Math.min(pages - 1, Math.max(0, shopPage));
@@ -2967,12 +3007,12 @@ window.MXS = (() => {
       const st = usingId(it.type) === it.id ? '<span class="ist use">' + ICON.tick + 'Using</span>'
         : owns(it.id) ? '<span class="ist own">Mine</span>'
         : lvLocked(it) ? '<span class="ist lvl">' + ICON.lock + 'Lv ' + it.lv + '</span>'
-          : '<span class="ist' + (it.price > left ? ' poor' : '') + '">' + COIN + it.price + '</span>';
+          : krLocked(it) ? '<span class="ist krl">' + krHead() + krWins() + '/' + it.kr + '</span>' : it.soon ? '<span class="ist">New</span>' : '<span class="ist' + (it.price > left ? ' poor' : '') + '">' + COIN + it.price + '</span>';
       return '<button class="slot mx-item' + (it.id === selId ? ' sel' : '') + (lvLocked(it) && !owns(it.id) ? ' locked' : '') + '" data-id="' + esc(it.id) + '" aria-label="' + esc(it.name) + '"><span class="sw">' + swatch(it, view) + '</span>' + st + '</button>';
     };
     let shelves = '';
     for (let q = 0; q < PER / COLS; q++) { shelves += '<div class="shelf">'; for (let c = 0; c < COLS; c++) shelves += slot(list[shopPage * PER + q * COLS + c]); shelves += '</div>'; }
-    const keeper = '<section class="keeper"><div class="kp-say">' + (sel ? '<b>' + esc(sel.name) + '</b><span>' + TYPE_NAME[sel.type] + (sel.lv ? ', from Lv ' + sel.lv : '') + '</span>' : '<b>Welcome!</b>') + '</div>' +
+    const keeper = '<section class="keeper"><div class="kp-say">' + (sel ? '<b>' + esc(sel.name) + '</b><span>' + (sel.kr ? 'Beat ' + sel.kr + ' different Krakens' : TYPE_NAME[sel.type] + (sel.lv && !sel.soon ? ', from Lv\u00a0' + sel.lv : '')) + '</span>' : '<b>Welcome!</b>') + '</div>' +
       '<div class="kp-finn">' + gator('happy') + '</div><div class="kp-item">' + (sel ? '<span class="sw">' + swatch(sel, view, true) + '</span>' : '') + '</div>' +
       '<div class="counter"><p class="kp-lb">' + (preview ? 'You will look like this' : 'Your name plate') + '</p><div class="mx-mycard" id="mxMyCard">' + plate({ name: pr.name || 'You', lv: myLevel().level, a: view.avatar, f: view.frame, c: view.color, t: view.title }, { noRank: true, val: STAR + totals().stars }) + '</div>' + btn +
       (!API ? '<span class="kp-pv">Preview: ' + PREVIEW_COINS + ' practice coins.</span>' : '') + '</div></section>';
@@ -3020,6 +3060,7 @@ window.MXS = (() => {
       if (act === 'use') useIt(sel);
       else if (act === 'buy') return;
       else if (act === 'poor') { toast('Not enough coins. Play more!', 'bad'); if (window.finnSay) finnSay('think', 'Play more to get coins!', 2400); }
+      else if (act === 'kr') { const n = sel.kr - krWins(); toast(n === sel.kr ? 'Beat ' + n + ' different Krakens!' : 'Beat ' + n + ' more Kraken' + (n > 1 ? 's' : '') + ' in ' + (n > 1 ? 'other seas' : 'another sea') + '!', 'info'); }
       else if (act === 'lv') toast('Reach Lv ' + sel.lv + ' first!', 'info');
     });
   }
@@ -3053,6 +3094,7 @@ window.MXS = (() => {
       err => { toast(shopErr(err)); done(); });
   }
   function buyIt(it) {
+    if (krLocked(it) && !owns(it.id)) { toast('Beat ' + it.kr + ' Krakens first!'); return; }
     if (lvLocked(it) && !owns(it.id)) { toast('Reach Lv ' + it.lv + ' first!'); return; }
     if (it.price > coinsLeft() && !owns(it.id)) { toast('Not enough coins. Play more!'); return; }
     const apply = sd => { if (sd.owned.indexOf(it.id) < 0) { sd.spent = (Number(sd.spent) || 0) + it.price; sd.owned = sd.owned.concat([it.id]); } sd.using = Object.assign({}, sd.using, { [it.type]: it.id }); };
@@ -3064,7 +3106,7 @@ window.MXS = (() => {
     if (!API) { apply(shopData()); afterShop('Using ' + it.name); return; }
     shopSend('useItem', it.id, apply, 'Using ' + it.name);
   }
-  const shopErr = err => { const m = String((err && err.message) || ''); return /coins|Buy it|Harbour|open Mathlantis/.test(m) ? m : 'No internet. Try again.'; };
+  const shopErr = err => { const m = String((err && err.message) || ''); return /coins|Kraken|Buy it|Harbour|open Mathlantis/.test(m) ? m : 'No internet. Try again.'; };
 
    
   let hbLevel = '';

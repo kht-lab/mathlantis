@@ -127,7 +127,7 @@ const SEAS = {                              // 每片海（課題）；以後加
  *   name  — 學生見到嘅名（可以改）
  *   price — 價錢（可以改；0 = 免費、人人一開始已經有）
  *   lv    — （可以冇）要去到幾多級先買得，例如 lv: 10
- *   krakens — （可以冇）要打贏 The Kraken 幾多次先買得（任何一片海都計，同一隻再打贏都計），例如 krakens: 3
+ *   krakens — （可以冇）要打贏幾多隻唔同嘅 The Kraken 先買得（每片海一隻，同一隻重複打贏只計一次），例如 krakens: 3
  * 每一類第一件（價錢 0）係預設：頭像 Deckhand、框 Rope、顏色 Cream、稱號 Beginner。
  * 加新貨：先喺 Shell.html 加埋個樣（頭像就加圖入 Avatars.html），先好喺度加。 */
 const SHOP = [
@@ -164,7 +164,7 @@ const SHOP = [
   { id: 'c-golden', type: 'color', name: 'Golden Sea', price: 1200, lv: 5 },
   { id: 'c-ice', type: 'color', name: 'Ice Sea', price: 1200, lv: 5 },
   { id: 'c-city', type: 'color', name: 'Lost City', price: 1200, lv: 5 },
-  { id: 'c-kraken', type: 'color', name: 'Kraken Sea', price: 1200, lv: 5, krakens: 3 },
+  { id: 'c-kraken', type: 'color', name: 'Kraken Sea', price: 1500, lv: 5, krakens: 3 },
   // 稱號
   { id: 't-beginner', type: 'title', name: 'Beginner', price: 0 },
   { id: 't-level1', type: 'title', name: 'Level 1', price: 200 },
@@ -615,13 +615,15 @@ function earnedOf_(email, teacher, lv) {
   }
   return c;
 }
-/** How many times this player has beaten The Kraken, in any sea. Beaten = the game's own rule ("KRAKEN DEFEATED!"): 60% right the first time.
+/** How many different Krakens this player has beaten: one for each sea, beating the same one again does not count. Beaten = the game's own rule ("KRAKEN DEFEATED!"): 60% right the first time.
  *  Kept in the cache for 6 hours; a new fight clears it (saveStorm). */
 function krakenWins_(email) {
   if (!email) return 0;
   const cache = CacheService.getScriptCache(), key = 'kw_' + email, hit = cache.get(key);
   if (hit !== null) return Number(hit) || 0;
-  const n = stormRows_().filter(function (d) { return d[1] === email && d[6] > 0 && d[5] >= Math.ceil(d[6] * 0.6); }).length;
+  const seas = {};
+  stormRows_().forEach(function (d) { if (d[1] === email && SEAS[d[2]] && d[6] > 0 && d[5] >= Math.ceil(d[6] * 0.6)) seas[d[2]] = 1; });
+  const n = Object.keys(seas).length;
   cache.put(key, String(n), 21600);
   return n;
 }

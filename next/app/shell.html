@@ -2671,7 +2671,7 @@ window.MXS = (() => {
     ['a-cook', 'avatar', 'Cook', 300], ['a-helmsman', 'avatar', 'Helmsman', 700], ['a-diver', 'avatar', 'Diver', 700], ['a-shipwright', 'avatar', 'Shipwright', 300],
     ['a-navigator', 'avatar', 'Navigator', 1500], ['a-captain', 'avatar', 'Captain', 1500], ['a-scholar', 'avatar', 'Sea Scholar', 1500], ['a-storm', 'avatar', 'Storm Rider', 1500],
     ['f-rope', 'frame', 'Rope', 0], ['f-shell', 'frame', 'Shell', 300], ['f-coral', 'frame', 'Coral', 300], ['f-silver', 'frame', 'Silver', 700], ['f-gold', 'frame', 'Gold', 1000], ['f-trident', 'frame', 'Trident', 1500],
-    ['c-cream', 'color', 'Cream', 0], ['c-sky', 'color', 'Sky', 100], ['c-mint', 'color', 'Mint', 100], ['c-rose', 'color', 'Rose', 150], ['c-lilac', 'color', 'Lilac', 150], ['c-sand', 'color', 'Sand', 200], ['c-sunset', 'color', 'Sunset', 200], ['c-night', 'color', 'Night Sea', 1200, 5], ['c-golden', 'color', 'Golden Sea', 1200, 5], ['c-kraken', 'color', 'Kraken Sea', 1200, 5, 3], ['c-ice', 'color', 'Ice Sea', 1200, 5], ['c-city', 'color', 'Lost City', 1200, 5],
+    ['c-cream', 'color', 'Cream', 0], ['c-sky', 'color', 'Sky', 100], ['c-mint', 'color', 'Mint', 100], ['c-rose', 'color', 'Rose', 150], ['c-lilac', 'color', 'Lilac', 150], ['c-sand', 'color', 'Sand', 200], ['c-sunset', 'color', 'Sunset', 200], ['c-night', 'color', 'Night Sea', 1200, 5], ['c-golden', 'color', 'Golden Sea', 1200, 5], ['c-kraken', 'color', 'Kraken Sea', 1500, 5, 3], ['c-ice', 'color', 'Ice Sea', 1200, 5], ['c-city', 'color', 'Lost City', 1200, 5],
     ['t-beginner', 'title', 'Beginner', 0], ['t-level1', 'title', 'Level 1', 200], ['t-level100', 'title', 'Level 100', 200], ['t-npc', 'title', 'NPC', 200], ['t-404', 'title', 'Error 404', 200],
     ['t-bigbrain', 'title', 'Big Brain', 600], ['t-calc', 'title', 'Human Calculator', 600], ['t-boss', 'title', 'Boss Slayer', 600], ['t-captain', 'title', 'Captain', 600],
     ['t-chill', 'title', 'Chill Guy', 1500], ['t-aura', 'title', 'Aura +9999', 1500], ['t-goat', 'title', 'G.O.A.T.', 1500], ['t-legend', 'title', 'Legend', 1500]
@@ -2974,7 +2974,7 @@ window.MXS = (() => {
   let shopCat = 'avatar', shopSel = {}, shopPage = null, shopShow = 'all';
   const CAT_NAME = { avatar: 'Avatars', frame: 'Frames', color: 'Backgrounds', title: 'Titles' };
   const TYPE_NAME = { avatar: 'Avatar', frame: 'Frame', color: 'Background', title: 'Title' };
-  /* an item with kr: beat the Kraken this many times first (the server counts the wins) */
+  /* an item with kr: beat this many different Krakens first, one in each sea (the server counts them) */
   const krWins = () => Math.max(0, Number(ME && ME.krakens) || 0);
   const krLocked = it => !!(it && it.kr && !(ME && ME.teacher && !it.soon) && krWins() < it.kr);
   const krHead = c => '<img class="' + (c || '') + '" src="' + ((window.MX_PICS || {})['boss-kraken'] || '') + '" alt="Kraken">';
@@ -3012,7 +3012,7 @@ window.MXS = (() => {
     };
     let shelves = '';
     for (let q = 0; q < PER / COLS; q++) { shelves += '<div class="shelf">'; for (let c = 0; c < COLS; c++) shelves += slot(list[shopPage * PER + q * COLS + c]); shelves += '</div>'; }
-    const keeper = '<section class="keeper"><div class="kp-say">' + (sel ? '<b>' + esc(sel.name) + '</b><span>' + TYPE_NAME[sel.type] + (sel.kr ? ', beat ' + sel.kr + ' Krakens' : sel.lv && !sel.soon ? ', from Lv\u00a0' + sel.lv : '') + '</span>' : '<b>Welcome!</b>') + '</div>' +
+    const keeper = '<section class="keeper"><div class="kp-say">' + (sel ? '<b>' + esc(sel.name) + '</b><span>' + (sel.kr ? 'Beat ' + sel.kr + ' different Krakens' : TYPE_NAME[sel.type] + (sel.lv && !sel.soon ? ', from Lv\u00a0' + sel.lv : '')) + '</span>' : '<b>Welcome!</b>') + '</div>' +
       '<div class="kp-finn">' + gator('happy') + '</div><div class="kp-item">' + (sel ? '<span class="sw">' + swatch(sel, view, true) + '</span>' : '') + '</div>' +
       '<div class="counter"><p class="kp-lb">' + (preview ? 'You will look like this' : 'Your name plate') + '</p><div class="mx-mycard" id="mxMyCard">' + plate({ name: pr.name || 'You', lv: myLevel().level, a: view.avatar, f: view.frame, c: view.color, t: view.title }, { noRank: true, val: STAR + totals().stars }) + '</div>' + btn +
       (!API ? '<span class="kp-pv">Preview: ' + PREVIEW_COINS + ' practice coins.</span>' : '') + '</div></section>';
@@ -3060,7 +3060,7 @@ window.MXS = (() => {
       if (act === 'use') useIt(sel);
       else if (act === 'buy') return;
       else if (act === 'poor') { toast('Not enough coins. Play more!', 'bad'); if (window.finnSay) finnSay('think', 'Play more to get coins!', 2400); }
-      else if (act === 'kr') { const n = sel.kr - krWins(); toast('Beat ' + n + ' more Kraken' + (n > 1 ? 's' : '') + '!', 'info'); }
+      else if (act === 'kr') { const n = sel.kr - krWins(); toast(n === sel.kr ? 'Beat ' + n + ' different Krakens!' : 'Beat ' + n + ' more Kraken' + (n > 1 ? 's' : '') + ' in ' + (n > 1 ? 'other seas' : 'another sea') + '!', 'info'); }
       else if (act === 'lv') toast('Reach Lv ' + sel.lv + ' first!', 'info');
     });
   }
