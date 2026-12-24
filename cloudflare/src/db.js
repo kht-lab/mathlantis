@@ -28,6 +28,18 @@ export async function loadRows(env, book, wants) {
     sh.rows.sort((x, y) => x.id - y.id);                          // always the order of the table (ties on the leaderboard)
   });
 }
+/** The rounds of one sea for one level, one line per student and island: the latest honest round + totals (same rule as Code.gs stormHonest_). */
+export async function loadStormLog(env, book, sea, lv, n, minSec) {
+  const { results } = await env.DB.prepare(`WITH r AS (SELECT id, time, email, class, CAST(island AS INTEGER) isl, first_try + 0 f, questions + 0 q, seconds + 0 s FROM Log WHERE sea = ?1),
+    h AS (SELECT *, (q > 0 AND (s = 0 OR (s >= ?4 * q AND NOT (f * 1.0 / q < 0.35 AND s < 2 * ?4 * q)))) ok FROM r WHERE isl BETWEEN 1 AND ?3 AND 'S' || substr(ltrim(class), 1, 1) = ?2),
+    g AS (SELECT *, row_number() OVER (PARTITION BY email, isl ORDER BY ok DESC, time DESC, id DESC) k, sum(ok) OVER w n, sum(ok * f) OVER w sf, sum(ok * q) OVER w sq, sum(1 - ok) OVER w bad FROM h WINDOW w AS (PARTITION BY email, isl))
+    SELECT json_group_array(json_array(id, time, email, class, isl, f, q, s, json_array(n, sf, sq, bad))) j FROM g WHERE k = 1`).bind(sea, lv, n, minSec).all();
+  for (const [id, time, email, cls, isl, f, q, sec, sum] of JSON.parse(results[0].j)) {
+    const v = Array(COLS.Log.length).fill('');
+    v[0] = new Date(time); v[1] = email; v[2] = cls; v[5] = sea; v[6] = isl; v[9] = f; v[10] = q; v[14] = sec; v[18] = sum;
+    book.sheets.Log.rows.push({ id, v, dirty: null });
+  }
+}
 /** Teacher page: only the lines this iPad does not have yet, passed on as text (the numbers are worked out on the iPad). */
 export async function teacherRows(env, book, have) {
   const MAX = 8000, num = x => Math.max(0, Math.floor(Number(x) || 0)), H = have || {};

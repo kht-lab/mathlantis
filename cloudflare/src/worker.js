@@ -2,7 +2,7 @@
  * The rules (XP, coins, stars, Kraken …) are backend/Code.gs, word for word; build.mjs copies it into src/logic.js. */
 import { createHmac } from 'node:crypto';
 import { useBook, useHmac } from './gas.js';
-import { newBook, loadProps, loadRows, loadCache, loadLocks, save, teacherRows } from './db.js';
+import { newBook, loadProps, loadRows, loadCache, loadLocks, save, teacherRows, loadStormLog } from './db.js';
 import * as L from './logic.js';
 import { DEMO, demoLogin } from './demo.js';
 
@@ -79,7 +79,6 @@ async function loadFor(env, book, fn, args, a0, me) {
   const mine = t => [t, 'email = ?', [me]], all = t => [t, '', []];
   const teacher = run(book, () => L.isTeacherEmail_(me));
   const load = w => loadRows(env, book, w);
-  const LIGHT = ['time', 'email', 'class', 'sea', 'island', 'stars', 'first_try', 'questions', 'seconds'];   // all the Kraken numbers need from Log
   const r = args[0] && typeof args[0] === 'object' ? args[0] : {};
   switch (fn) {
     case 'getMe': case 'buyItem': case 'useItem': return load([mine('Students'), mine('Progress'), mine('Storm')]);
@@ -107,13 +106,16 @@ async function loadFor(env, book, fn, args, a0, me) {
       const sea = fn === 'saveStorm' ? String(r.sea || '') : a0;
       if (!L.SEAS[sea]) return load([mine('Students')]);
       await load([mine('Students'), mine('Progress'), mine('Storm')]);
+      let lv = String(args[1] || '');
       if (fn !== 'setStorm') {
         const row = book.sheets.Students.rows[0];
-        const lv = run(book, () => { let l = row ? L.levelOf_(row.v[1]) : ''; if (teacher && !L.seaOpen_(sea, l)) l = L.SEAS[sea].level; return l; });
+        lv = run(book, () => { let l = row ? L.levelOf_(row.v[1]) : ''; if (teacher && !L.seaOpen_(sea, l)) l = L.SEAS[sea].level; return l; });
         await loadCache(env, book, ['storm2_' + sea + '_' + lv]);
         if (book.cache['storm2_' + sea + '_' + lv]) return;
       }
-      return load([all('Students'), ['Progress', 'sea = ?', [sea]], ['Log', 'sea = ?', [sea], LIGHT], ['Storm', 'sea = ?', [sea]]]);
+      await Promise.all([loadStormLog(env, book, sea, lv, L.SEAS[sea].islands.length, L.STORM.minSec),
+        load([['Students', '', [], ['email', 'class']], ['Progress', 'sea = ?', [sea], ['email', 'sea', 'state']], ['Storm', 'sea = ?', [sea]]])]);
+      return;
     }
     case 'getOpenSeas': case 'setOpenSea': case 'setWordOpen': case 'setWordSpell': return;
     case 'grantIslands': return teacher ? load([all('Students'), ['Progress', 'sea = ?', [a0]]]) : undefined;

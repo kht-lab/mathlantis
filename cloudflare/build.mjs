@@ -3,14 +3,19 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
 const here = import.meta.dirname, root = path.join(here, '..'), dist = path.join(here, 'dist');
-const code = fs.readFileSync(path.join(root, 'backend/Code.gs'), 'utf8');
+let code = fs.readFileSync(path.join(root, 'backend/Code.gs'), 'utf8');
+/* Kraken numbers: D1 adds up the rounds first (db.js loadStormLog). Such a line has [tries, right, questions, rushed] in its last cell. */
+for (const [from, to] of [
+  ["if (!stormHonest_(f, q, Number(r[14]) || 0)) { junk++; return; }", "const g = Array.isArray(r[18]) ? r[18] : null; if (g) junk += g[3];\n    if (g ? !g[0] : !stormHonest_(f, q, Number(r[14]) || 0)) { if (!g) junk++; return; }"],
+  ["x.tries++; x.f += f; x.q += q;", "x.tries += g ? g[0] : 1; x.f += g ? g[1] : f; x.q += g ? g[2] : q;"]
+]) { if (code.split(from).length !== 2) throw new Error('Code.gs changed: ' + from); code = code.replace(from, () => to); }
 fs.writeFileSync(path.join(here, 'src/logic.js'), `/* MADE BY build.mjs from backend/Code.gs. Do not edit here. */
 import { SpreadsheetApp, PropertiesService, CacheService, LockService, Session, ScriptApp, Utilities, UrlFetchApp, Logger, HtmlService, ContentService } from './gas.js';
 ${code}
 export function reset_() { PASS_EMAIL_ = ''; OPEN_MAP_ = null; STORM_SET_ = null; STORM_SRC_ = null; }
 /** The Teacher page on the teacher's own iPad: nobody else's data is in that browser, so no pass is needed here. */
 export function analyticsFor_(email, level) { PASS_EMAIL_ = email; try { return getAnalytics(level === undefined ? '*' : level); } finally { PASS_EMAIL_ = ''; } }
-export { api, login_, passEmail_, makePass_, isTeacherEmail_, levelOf_, levels_, seaOpen_, hkDay_, SEAS };
+export { STORM, api, login_, passEmail_, makePass_, isTeacherEmail_, levelOf_, levels_, seaOpen_, hkDay_, SEAS };
 `);
 fs.rmSync(dist, { recursive: true, force: true }); fs.mkdirSync(dist);
 for (const f of ['app', 'seas', 'icons', 'index.html', 'manifest.webmanifest', 'sw.js']) fs.cpSync(path.join(root, f), path.join(dist, f), { recursive: true });
