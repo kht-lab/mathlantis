@@ -1206,7 +1206,7 @@ html.mx-phone .mx-boot.mxu .mx-row .mx-btn{min-height:52px;font-size:18px}
 
 /* ---------- sea pages (map, learn, question, round end) ---------- */
 /* map */
-html.mx-phone .vbar{gap:8px 10px;padding:8px var(--pad)}
+html.mx-phone .vbar{gap:8px 10px;padding:3px var(--pad) 8px}
 html.mx-phone .vtop{gap:8px}
 html.mx-phone .vback{width:var(--tap);height:var(--tap);border-radius:12px}
 html.mx-phone .vback svg{width:22px;height:22px}
@@ -1214,19 +1214,19 @@ html.mx-phone .vchap{width:48px;height:var(--tap);border-radius:12px}
 html.mx-phone .vchap small{font-size:var(--fs-min)}
 html.mx-phone .vchap b{font-size:16px}
 html.mx-phone .vname b{font-size:17px}
+@media (max-width:380px){html.mx-phone .vname b{font-size:15px;letter-spacing:0}html.mx-phone .vstars{font-size:16px}}
 html.mx-phone .vname span{font-size:var(--fs-min)}
 html.mx-phone .vstars{font-size:18px;gap:4px}
 html.mx-phone .vstars svg{width:20px;height:20px}
-html.mx-phone .vsecs{gap:6px}
-html.mx-phone .vsec{min-height:var(--tap);padding:0 12px;font-size:14px;border-radius:12px}
-html.mx-phone .vdots{bottom:10px;padding:6px 10px !important;gap:6px !important;border-radius:18px;max-width:calc(100% - 2 * var(--pad))}
-html.mx-phone .vdots .vlbl{font-size:15px}
-html.mx-phone .vdot{width:var(--tap);height:var(--tap);font-size:17px}
-/* phone map (Dec 2026): any number of islands, the dot bar slides sideways and follows the island in view */
-html.mx-phone .vdots{overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;touch-action:pan-x;overscroll-behavior-x:contain;justify-content:flex-start;padding:7px 10px !important}
+/* phone map: the bar slides sideways if it is still too long, and follows the island in view */
+html.mx-phone .vdots{bottom:9px;gap:9px;padding:6px 9px;border-radius:17px;max-width:calc(100% - 2 * var(--pad));overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;touch-action:pan-x;overscroll-behavior-x:contain;justify-content:flex-start}
 html.mx-phone .vdots::-webkit-scrollbar{display:none}
-html.mx-phone .vdots .vlbl{display:none}
-html.mx-phone .vdots .vsep{width:3px;height:28px;margin:0 2px;background:#45637F}
+html.mx-phone .vsg{gap:8px}
+html.mx-phone .vsg b{min-width:42px;height:38px;padding:0 7px;font-size:15px}
+html.mx-phone .vdot{width:40px;height:40px;font-size:16px}
+html.mx-phone .vdots.tight{gap:5px;padding:6px 7px}html.mx-phone .vdots.tight .vsg{gap:5px}html.mx-phone .vdots.tight .vsg b{min-width:36px;padding:0 4px;font-size:14px}html.mx-phone .vdots.tight .vdot{width:36px;height:36px}
+html.mx-phone .vstorm em{font-size:13px;padding:3px 6px}
+html.mx-phone .vdot::after{content:"";position:absolute;inset:-5px}   /* the finger area stays big */
 
 /* learn slides + question: same order as the standing iPad, smaller frames, bigger room for the picture */
 html.mx-phone #learnScreen .hud .ibtn,html.mx-phone #gameScreen .hud .ibtn{width:var(--tap);height:var(--tap);border-radius:12px}
@@ -2806,7 +2806,7 @@ window.MXS = (() => {
     fxA(m, [{ opacity: 1 }, { opacity: 0 }], { d: 250, f: 'forwards' }).onfinish = () => m.remove();
   }
   /* H2: a springy release on buttons (the press squash is CSS :active) */
-  const SPRINGY = '.btn,.tbtn,.vback,.vsec,.vdot,.mxu-tab,.choice,.mx-item,.mx-clsbtn,.seg button';
+  const SPRINGY = '.btn,.tbtn,.vback,.vsg b,.vdot,.mxu-tab,.choice,.mx-item,.mx-clsbtn,.seg button';
   document.addEventListener('pointerup', e => {
     const b = e.target && e.target.closest ? e.target.closest(SPRINGY) : null;
     if (!b || b.disabled || b.closest('.mxu-lvup')) return;
