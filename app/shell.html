@@ -417,7 +417,6 @@ html.mx-port body.tabs,html.mx-land body.tabs{padding-bottom:calc(var(--nvh) + v
 .mxu .label{margin:0;font:900 13px "Nunito",sans-serif;letter-spacing:1.6px;text-transform:uppercase;color:var(--muted)}
 .mxu .card{background:var(--cream);color:var(--ink);border:3px solid var(--ink);border-radius:18px;box-shadow:0 5px 0 var(--ink)}
 .mxu .card.navy{background:var(--navy-2);color:var(--cream)}
-.mxu .keystrip{height:14px;background:var(--ink) url(app/pics/key-gold.png) 0 0/32px 14px repeat-x}
 
 /* buttons: 64 normal, 72 PLAY, 56 small */
 .mxu .btn,.mxu-pop .btn{display:flex;align-items:center;justify-content:center;gap:10px;height:64px;padding:0 22px;border:3px solid var(--ink);border-radius:16px;background:var(--gold);box-shadow:0 5px 0 var(--ink);font:900 22px "Nunito",sans-serif;color:var(--ink);text-decoration:none;cursor:pointer}
@@ -592,7 +591,7 @@ button.mxu-pill{cursor:pointer}
 /* ---- progress ---- */
 .mxu .tiles6{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .mxu .tile{display:flex;align-items:center;gap:10px;min-height:72px;padding:8px 12px;border:3px solid var(--ink);border-radius:14px;background:var(--navy-2)}
-.mxu .tile svg{width:30px;height:30px;flex:none}
+.mxu .tile svg{width:34px;height:34px;flex:none}
 .mxu .tile b{display:block;font:900 21px "Nunito",sans-serif;line-height:1;color:var(--cream-2);white-space:nowrap}
 .mxu .tile b small{font-size:14px;color:var(--muted)}
 .mxu .tile span{display:block;font-weight:800;font-size:15px;color:var(--muted);margin-top:3px}
@@ -619,7 +618,7 @@ button.mxu-pill{cursor:pointer}
 .mxu div.srow{cursor:default}
 .mxu .srow+.srow{border-top:2px solid var(--cream-3)}
 .mxu .srow .sic{flex:none;width:42px;height:42px;border-radius:12px;border:2px solid var(--ink);display:grid;place-items:center;background:var(--navy)}
-.mxu .srow .sic svg{width:24px;height:24px}
+.mxu .srow .sic svg{width:30px;height:30px}
 .mxu .srow .sl{flex:1;min-width:0;font-weight:900;font-size:18px}
 .mxu .srow .sv{font-weight:800;font-size:16px;color:var(--muted-ink);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .mxu .srow .chev{width:24px;height:24px;flex:none}
@@ -1046,7 +1045,6 @@ html.mx-phone .mxu .h-sec{font-size:13px;letter-spacing:1.6px;margin:0}
 html.mx-phone .mxu .carousel{height:calc(166px + 10px * var(--hk,1))}
 html.mx-phone .mxu .carousel .ctrack{inset:0 calc(-1 * var(--pad))}
 html.mx-phone .mxu .seacard{width:min(340px, calc(var(--app-w) - 2 * var(--pad) - 56px));border-radius:16px;padding-bottom:10px}
-html.mx-phone .mxu .seacard .keystrip{height:10px;background-size:23px 10px}
 html.mx-phone .mxu .seacard .top{padding:8px 12px 4px;gap:10px}
 html.mx-phone .mxu .seacard .chap{width:calc(54px + 8px * var(--hk,1));height:calc(54px + 8px * var(--hk,1));border-radius:12px}
 html.mx-phone .mxu .seacard .chap small{font-size:var(--fs-min)}
@@ -1171,7 +1169,7 @@ html.mx-phone .mxu .xptrack{height:22px}
 html.mx-phone .mxu .group{border-radius:16px;box-shadow:0 4px 0 var(--ink)}
 html.mx-phone .mxu .srow{min-height:56px;padding:6px 12px;gap:10px}
 html.mx-phone .mxu .srow .sic{width:36px;height:36px;border-radius:10px}
-html.mx-phone .mxu .srow .sic svg{width:20px;height:20px}
+html.mx-phone .mxu .srow .sic svg{width:26px;height:26px}
 html.mx-phone .mxu .srow .sl{font-size:16px}
 html.mx-phone .mxu .srow .sv{font-size:14px}
 html.mx-phone .mxu .switch{width:60px;height:36px}
@@ -2084,6 +2082,64 @@ html.mx-port .kp-item .sw .mx-av.rare{width:78px;height:78px;transform:translate
 
 /* the newest picture list (same as app/pics/pics.js) */
 window.MX_PICS = Object.assign(window.MX_PICS || {}, {
+ "i-app": "app/pics/i-app.webp",
+ "i-board": "app/pics/i-board.webp",
+ "i-build": "app/pics/i-build.webp",
+ "i-cal": "app/pics/i-cal.webp",
+ "i-chart": "app/pics/i-chart.webp",
+ "i-clock": "app/pics/i-clock.webp",
+ "i-coin": "app/pics/i-coin.webp",
+ "i-cup": "app/pics/i-cup.webp",
+ "i-fire": "app/pics/i-fire.webp",
+ "i-gap": "app/pics/i-gap.webp",
+ "i-key": "app/pics/i-key.webp",
+ "i-lock": "app/pics/i-lock.webp",
+ "i-m1": "app/pics/i-m1.webp",
+ "i-m2": "app/pics/i-m2.webp",
+ "i-m3": "app/pics/i-m3.webp",
+ "i-match": "app/pics/i-match.webp",
+ "i-motion": "app/pics/i-motion.webp",
+ "i-offline": "app/pics/i-offline.webp",
+ "i-out": "app/pics/i-out.webp",
+ "i-qs": "app/pics/i-qs.webp",
+ "i-saved": "app/pics/i-saved.webp",
+ "i-saving": "app/pics/i-saving.webp",
+ "i-sound": "app/pics/i-sound.webp",
+ "i-spell": "app/pics/i-spell.webp",
+ "i-star": "app/pics/i-star.webp",
+ "i-tick": "app/pics/i-tick.webp",
+ "i-up": "app/pics/i-up.webp",
+ "i-user": "app/pics/i-user.webp",
+ "q-bag": "app/pics/q-bag.webp",
+ "q-black": "app/pics/q-black.webp",
+ "q-glasses": "app/pics/q-glasses.webp",
+ "q-gradea": "app/pics/q-gradea.webp",
+ "q-gradeb": "app/pics/q-gradeb.webp",
+ "q-heart": "app/pics/q-heart.webp",
+ "q-k": "app/pics/q-k.webp",
+ "q-q": "app/pics/q-q.webp",
+ "q-red": "app/pics/q-red.webp",
+ "q-tail": "app/pics/q-tail.webp",
+ "q-book": "app/pics/q-book.webp",
+ "q-boy": "app/pics/q-boy.webp",
+ "q-bus": "app/pics/q-bus.webp",
+ "q-card": "app/pics/q-card.webp",
+ "q-clock": "app/pics/q-clock.webp",
+ "q-coin": "app/pics/q-coin.webp",
+ "q-dice": "app/pics/q-dice.webp",
+ "q-die1": "app/pics/q-die1.webp",
+ "q-die2": "app/pics/q-die2.webp",
+ "q-die3": "app/pics/q-die3.webp",
+ "q-die4": "app/pics/q-die4.webp",
+ "q-die5": "app/pics/q-die5.webp",
+ "q-die6": "app/pics/q-die6.webp",
+ "q-girl": "app/pics/q-girl.webp",
+ "q-ice": "app/pics/q-ice.webp",
+ "q-rain": "app/pics/q-rain.webp",
+ "q-sleep": "app/pics/q-sleep.webp",
+ "q-sun": "app/pics/q-sun.webp",
+ "q-test": "app/pics/q-test.webp",
+ "q-umbrella": "app/pics/q-umbrella.webp",
  "fi-1d": "app/pics/fi-1d.png",
  "fi-1n": "app/pics/fi-1n.png",
  "fi-1g": "app/pics/fi-1g.png",
@@ -2116,7 +2172,6 @@ window.MX_PICS = Object.assign(window.MX_PICS || {}, {
  "st-7": "app/pics/st-7.png",
  "st-8": "app/pics/st-8.png",
  "st-9": "app/pics/st-9.png",
- "bg-guardian": "app/pics/bg-guardian.webp",
  "finn-swim": "app/pics/finn-swim.webp",
  "finn-think": "app/pics/finn-think.webp",
  "finn-cheer": "app/pics/finn-cheer.webp",
@@ -2146,23 +2201,20 @@ window.MX_PICS = Object.assign(window.MX_PICS || {}, {
  "a-scholar": "app/pics/a-scholar.png",
  "a-shipwright": "app/pics/a-shipwright.png",
  "a-storm": "app/pics/a-storm.png",
- "cmb-a": "app/pics/cmb-a.png",
- "cmb-b": "app/pics/cmb-b.png",
- "cmb-c": "app/pics/cmb-c.png",
- "cmb-d": "app/pics/cmb-d.png",
- "cmb-e": "app/pics/cmb-e.png",
- "cmb-f": "app/pics/cmb-f.png",
- "cmb-g": "app/pics/cmb-g.png",
- "cmb-h": "app/pics/cmb-h.png",
+ "cmb-a": "app/pics/cmb-a.webp",
+ "cmb-b": "app/pics/cmb-b.webp",
+ "cmb-c": "app/pics/cmb-c.webp",
+ "cmb-d": "app/pics/cmb-d.webp",
+ "cmb-e": "app/pics/cmb-e.webp",
+ "cmb-f": "app/pics/cmb-f.webp",
+ "cmb-g": "app/pics/cmb-g.webp",
+ "cmb-h": "app/pics/cmb-h.webp",
  "fr-coral": "app/pics/fr-coral.png",
  "fr-gold": "app/pics/fr-gold.png",
  "fr-rope": "app/pics/fr-rope.png",
  "fr-shell": "app/pics/fr-shell.png",
  "fr-silver": "app/pics/fr-silver.png",
  "fr-trident": "app/pics/fr-trident.png",
- "isl-long": "app/pics/isl-long.png",
- "isl-round": "app/pics/isl-round.webp",
- "isl-wide": "app/pics/isl-wide.webp",
  "logo": "app/pics/logo.webp",
  "logo-s": "app/pics/logo-s.webp",
  "np-night": "app/pics/np-night.jpg",
@@ -2218,11 +2270,17 @@ window.MXS = (() => {
     }
     return d + 'Z';
   }
-  const STAR = '<svg viewBox="0 0 40 40"><path d="' + starPath(20, 21, 17, 7.5) + '" fill="#F4B63F" stroke="#0A1726" stroke-width="3" stroke-linejoin="round"/></svg>';
-  const smallStar = on => '<svg viewBox="0 0 40 40"><path d="' + starPath(20, 21, 17, 7.5) + '" fill="' + (on ? '#F4B63F' : 'rgba(10,23,38,.15)') + '" stroke="#0A1726" stroke-width="3.5" stroke-linejoin="round"/></svg>';
-  
-  const COIN = '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#F4B63F" stroke="' + OL + '" stroke-width="2.2"/><circle cx="12" cy="12" r="7" fill="none" stroke="#C98F1C" stroke-width="1.3" stroke-dasharray="1.6 1.4"/>' +
-    '<path d="M8,10.2 L12,7.6 L16,10.2z M8.6,15.6 h6.8 M9.6,10.6 v4.6 M12,10.6 v4.6 M14.4,10.6 v4.6" fill="#C98F1C" stroke="#9A6A12" stroke-width="1.3" stroke-linejoin="round"/></svg>';
+  /* small pictures in the painted style (art/ in the repo): one <svg> with the picture inside, so every size rule for svg still works */
+  const PICI = (k, cls) => '<svg ' + (cls ? 'class="' + cls + '" ' : '') + 'viewBox="0 0 128 128" aria-hidden="true"><image href="' + ((window.MX_PICS || {})[k] || 'app/pics/' + k + '.webp') + '" width="128" height="128"/></svg>';
+  /* the dark half of each point: a star with facets, like the painted pictures */
+  function starFacets(cx, cy, R, r) {
+    let d = ''; const p = (a, q) => (cx + q * Math.cos(a)).toFixed(1) + ',' + (cy + q * Math.sin(a)).toFixed(1);
+    for (let i = 0; i < 5; i++) { const a = -Math.PI / 2 + i * Math.PI * .4; d += 'M' + cx + ',' + cy + 'L' + p(a, R) + 'L' + p(a + Math.PI / 5, r) + 'Z'; }
+    return '<path d="' + d + '" fill="#A8570C" opacity=".42"/><path d="M' + cx + ',' + cy + 'L' + p(-Math.PI / 2, R) + 'L' + p(-Math.PI * .7, r) + 'ZM' + cx + ',' + cy + 'L' + p(-Math.PI * .9, R) + 'L' + p(-Math.PI * .7, r) + 'Z" fill="#FFE9A8" opacity=".6"/>';
+  }
+  const STAR = '<svg viewBox="0 0 40 40"><path d="' + starPath(20, 21, 17, 7.5) + '" fill="#F4B63F"/>' + starFacets(20, 21, 17, 7.5) + '<path d="' + starPath(20, 21, 17, 7.5) + '" fill="none" stroke="#0A1726" stroke-width="3" stroke-linejoin="round"/></svg>';
+  const smallStar = on => on ? '<svg viewBox="0 0 40 40"><path d="' + starPath(20, 21, 17, 7.5) + '" fill="#F4B63F"/>' + starFacets(20, 21, 17, 7.5) + '<path d="' + starPath(20, 21, 17, 7.5) + '" fill="none" stroke="#0A1726" stroke-width="3.5" stroke-linejoin="round"/></svg>' : '<svg viewBox="0 0 40 40"><path d="' + starPath(20, 21, 17, 7.5) + '" fill="rgba(10,23,38,.15)" stroke="#0A1726" stroke-width="3.5" stroke-linejoin="round"/></svg>';
+  const COIN = PICI('i-coin');
   const LOGO = '<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#3E8EDE" stroke="#0A1726" stroke-width="3"/>' +
     '<path d="M2.45,24 q4.4,-3 8.8,0 t8.8,0 t8.8,0 t8.7,0 A18,18 0 0 1 2.45,24Z" fill="#1C4469"/>' +
     '<path d="M11,23 l9,-5 l9,5 l-9,5z" fill="#EED9A8" stroke="#0A1726" stroke-width="2" stroke-linejoin="round"/><path d="M14.5,23 l5.5,-3 l5.5,3 l-5.5,3z" fill="#5FBF86"/>' +
@@ -2230,28 +2288,25 @@ window.MXS = (() => {
     '<circle cx="20" cy="20" r="18" fill="none" stroke="#0A1726" stroke-width="3"/></svg>';
   const ICON = {
     map: '<svg viewBox="0 0 24 24" fill="none" stroke="' + OL + '" stroke-width="2" stroke-linejoin="round"><path d="M2.5 6l6.5-2.5 6 2.5 6.5-2.5v14.5L15 20.5l-6-2.5-6.5 2.5z" fill="#8EC5FF"/><path d="M9 3.5v14.5M15 6v14.5"/><path d="M10.6 9.6l2.8 2.8m0-2.8l-2.8 2.8" stroke="#D9505A" stroke-width="2.4" stroke-linecap="round"/></svg>',
-    trophy: '<svg viewBox="0 0 24 24" fill="none" stroke="' + OL + '" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10v5a5 5 0 0 1-10 0z" fill="#F4B63F"/><path d="M7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3M12 14v4M8 21h8M9 18h6"/></svg>',
-    chart: '<svg viewBox="0 0 24 24" fill="none" stroke="' + OL + '" stroke-width="2" stroke-linejoin="round"><rect x="3.5" y="12" width="4.5" height="8.5" rx="1" fill="#F4B63F"/><rect x="9.75" y="7" width="4.5" height="13.5" rx="1" fill="#56D9A4"/><rect x="16" y="3.5" width="4.5" height="17" rx="1" fill="#8EC5FF"/></svg>',
+    trophy: PICI('i-cup'),
+    chart: PICI('i-chart'),
     gear: '<svg viewBox="0 0 24 24" fill="none" stroke="' + OL + '" stroke-width="2" stroke-linejoin="round"><path d="M10.3 2.5h3.4l.5 2.6 1.9.8 2.2-1.5 2.4 2.4-1.5 2.2.8 1.9 2.6.5v3.4l-2.6.5-.8 1.9 1.5 2.2-2.4 2.4-2.2-1.5-1.9.8-.5 2.6h-3.4l-.5-2.6-1.9-.8-2.2 1.5-2.4-2.4 1.5-2.2-.8-1.9-2.6-.5v-3.4l2.6-.5.8-1.9-1.5-2.2 2.4-2.4 2.2 1.5 1.9-.8z" fill="#C9A7FF"/><circle cx="12" cy="12" r="3.3" fill="#F6EBD0"/></svg>',
     
     chest: '<svg viewBox="0 0 24 24" fill="none" stroke="' + OL + '" stroke-width="1.9" stroke-linejoin="round"><circle cx="8" cy="5.2" r="2.1" fill="#FFE08A"/><circle cx="12.6" cy="3.9" r="2.1" fill="#F4B63F"/><circle cx="16.4" cy="5.6" r="1.9" fill="#FFE08A"/>' +
       '<path d="M3 10.5a9 5 0 0 1 18 0z" fill="#B9824E"/><path d="M3 10.5h18v10H3z" fill="#A8743F"/><path d="M3 10.5h18M3 14h18" stroke-width="1.6"/><path d="M7 10.5v10M17 10.5v10" stroke="#F4B63F" stroke-width="2.4"/><path d="M7 10.5v10M17 10.5v10" stroke-width=".9" opacity=".6"/>' +
       '<rect x="10" y="12" width="4" height="4.6" rx="1" fill="#F4B63F"/><circle cx="12" cy="14.1" r=".8" fill="' + OL + '" stroke="none"/></svg>',
-    lock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M8 11V8a4 4 0 0 1 8 0v3"/><rect x="5.5" y="11" width="13" height="9.5" rx="2.5"/></svg>',
-    sound: '<svg viewBox="0 0 24 24" fill="none" stroke="' + OL + '" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#F4B63F"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/></svg>',
-    motion: '<svg viewBox="0 0 24 24" fill="none" stroke="' + OL + '" stroke-width="2.2" stroke-linecap="round"><path d="M3 9q3-3 6 0t6 0 6 0M3 15q3-3 6 0t6 0 6 0" stroke="#3E8EDE"/></svg>',
-    user: '<svg viewBox="0 0 24 24" fill="none" stroke="' + OL + '" stroke-width="2" stroke-linejoin="round"><circle cx="12" cy="8.5" r="4" fill="#FFD27A"/><path d="M4 21a8 8 0 0 1 16 0z" fill="#8EC5FF"/></svg>',
-    board: '<svg viewBox="0 0 24 24" fill="none" stroke="' + OL + '" stroke-width="2" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2" fill="#8EC5FF"/><path d="M7 14l3-3 3 2 4-5M8 21h8M12 18v3"/></svg>',
-    key: '<svg viewBox="0 0 24 24" fill="none" stroke="' + OL + '" stroke-width="2" stroke-linejoin="round"><circle cx="8" cy="12" r="4.5" fill="#F4B63F"/><path d="M12.5 12H21v3M18 12v3"/></svg>',
-    fire: '<svg viewBox="0 0 24 24"><path d="M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-5 3-7 0 2 1 3 2 3 0-3 0-5 1-8z" fill="#FF8C91" stroke="#0A1726" stroke-width="2" stroke-linejoin="round"/></svg>',
-    clock: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="#8EC5FF" stroke="#0A1726" stroke-width="2"/><path d="M12 7v5l3 2" fill="none" stroke="#0A1726" stroke-width="2.2" stroke-linecap="round"/></svg>',
-    tick: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="#56D9A4" stroke="#0A1726" stroke-width="2"/><path d="M8 12.5l3 3 5-6" fill="none" stroke="#0A1726" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
-    qs: '<svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="3" fill="#F6EBD0" stroke="#0A1726" stroke-width="2"/><path d="M8 9h8M8 13h8M8 17h5" stroke="#0A1726" stroke-width="2" stroke-linecap="round"/></svg>'
+    lock: PICI('i-lock'),
+    sound: PICI('i-sound'),
+    motion: PICI('i-motion'),
+    user: PICI('i-user'),
+    board: PICI('i-board'),
+    key: PICI('i-key'),
+    fire: PICI('i-fire'),
+    clock: PICI('i-clock'),
+    tick: PICI('i-tick'),
+    qs: PICI('i-qs')
   };
-  const cloudSVG = k => '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M9 25h14a5.5 5.5 0 0 0 .7-10.95A7.5 7.5 0 0 0 9.2 12.6 6.2 6.2 0 0 0 9 25z" fill="' + (k === 'saved' ? '#CFF5E3' : k === 'offline' ? '#FFD9DB' : '#E9DBB8') + '" stroke="#0A1726" stroke-width="2.4" stroke-linejoin="round"/>' +
-    (k === 'saved' ? '<path d="M11.5 18.5l3 3 6-6" fill="none" stroke="#1E9E6A" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>'
-      : k === 'offline' ? '<path d="M16 13.5v5" stroke="#C0404A" stroke-width="3" stroke-linecap="round"/><circle cx="16" cy="22" r="1.7" fill="#C0404A"/>'
-        : '<path d="M16 22v-7m-3 3l3-3 3 3" fill="none" stroke="#0A1726" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>') + '</svg>';
+  const cloudSVG = k => PICI(k === 'saved' ? 'i-saved' : k === 'offline' ? 'i-offline' : 'i-saving');
   function emblem(icon, color) {
     return '<svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="36" fill="' + (color || '#3E8EDE') + '" stroke="#0A1726" stroke-width="4"/>' +
       '<path d="M4.6,49 q8.9,-6 17.8,0 t17.8,0 t17.8,0 t17.4,0 A36,36 0 0 1 4.6,49Z" fill="#1C4469"/>' +
@@ -2279,10 +2334,7 @@ window.MXS = (() => {
   }
   
   function medal(rk) {
-    const c = rk === 1 ? ['#F4B63F', '#FFE08A', '#B97C0A'] : rk === 2 ? ['#C9D3DE', '#F1F5F9', '#7D8794'] : ['#E2A779', '#F6CFA9', '#9A5A2E'];
-    return '<svg viewBox="0 0 34 38" aria-label="Rank ' + rk + '"><path d="M10,22 L6,36 L12,33 L15,37 L17,24Z M24,22 L28,36 L22,33 L19,37 L17,24Z" fill="#3E8EDE" stroke="' + OL + '" stroke-width="2" stroke-linejoin="round"/>' +
-      '<circle cx="17" cy="15" r="13" fill="' + c[0] + '" stroke="' + OL + '" stroke-width="2.5"/><circle cx="17" cy="15" r="9" fill="' + c[1] + '" stroke="' + c[2] + '" stroke-width="2"/>' +
-      '<text x="17" y="20" text-anchor="middle" font-family="Trebuchet MS,sans-serif" font-weight="900" font-size="13" fill="' + OL + '">' + rk + '</text></svg>';
+    return PICI('i-m' + rk).replace('aria-hidden="true"', 'role="img" aria-label="Rank ' + rk + '"');
   }
   
   /* Picture islands (Dec 2026): 6 shapes × done (flag) / open / grey, plus the temple. [x, y, w, h] = where the picture sits in its 1000-wide drawing;
@@ -2357,8 +2409,8 @@ window.MXS = (() => {
   });
   function onCombo(f) { cmbWaiters.push(f); if (CMB) f(CMB); }
   
-  loadPics(['sea', 'isl-wide', 'isl-round', 'isl-long'], false, urls => {
-    SCENE = { sea: urls.sea, wide: urls['isl-wide'], round: urls['isl-round'], long: urls['isl-long'] };
+  loadPics(['sea'], false, urls => {
+    SCENE = { sea: urls.sea };
     document.documentElement.style.setProperty('--mx-sea', 'url("' + urls.sea + '")');
     document.documentElement.classList.add('mx-scene');
     if (screen === 'home') renderHome();
@@ -3197,7 +3249,7 @@ window.MXS = (() => {
   /* ===================== HOME: hello, continue your voyage, you, top voyagers ===================== */
   let homeIdx = -1, homeLv = null, homeLvKey = '', homeRightFn = null, HC = null;
   function homeRefreshRight() { const r = $('#mxHomeR'); if (screen === 'home' && r && homeRightFn) r.innerHTML = homeRightFn(); }
-  const TROPHY = '<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M12 6h16v8a8 8 0 0 1-16 0z" fill="#8EC5FF" stroke="#0A1726" stroke-width="2.6" stroke-linejoin="round"/><path d="M20 22v6M14 34h12" stroke="#0A1726" stroke-width="2.8" stroke-linecap="round"/></svg>';
+  const TROPHY = PICI('i-cup');
   const shortName = n => { const w = String(n || '').trim().split(/\s+/); return w.length > 1 ? w[0] + ' ' + w.slice(1).map(x => x[0] + '.').join('') : w[0] || ''; };
   const myLevelTag = () => levelOf(ME.profile && ME.profile.cls) || ((seas()[0] || {}).level) || '';
   function nextIsland(x) {
@@ -3243,7 +3295,7 @@ window.MXS = (() => {
     if (!u) { toast('Coming soon', 'info'); return; }
     goPage(u + '&daily=' + encodeURIComponent(d.day + ':' + d.items.map(x => x[0] + 'x' + x[1]).join(',')));
   }
-  const CAL = '<svg class="dic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3" fill="#F6EBD0" stroke="#0A1726" stroke-width="2"/><path d="M3 10h18" stroke="#0A1726" stroke-width="2"/><rect x="3" y="5" width="18" height="5" rx="2" fill="#E5533D" stroke="#0A1726" stroke-width="2"/><path d="M8 3v4M16 3v4" stroke="#0A1726" stroke-width="2.4" stroke-linecap="round"/><path d="M8.5 15.5l2.2 2.2 4.6-4.6" fill="none" stroke="#2E9B62" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const CAL = PICI('i-cal', 'dic');
   function renderHome() {
     const L = seas(), pr = ME.profile || {}, LL = myLevel(), T = totals();
     if (homeIdx < 0 || homeIdx >= L.length) { const last = APP && APP.lastSea ? APP.lastSea() : ''; homeIdx = Math.max(0, L.findIndex(x => x.id === (OPTS.sea || last))); }
@@ -3479,7 +3531,7 @@ window.MXS = (() => {
       else if (me) { const above = all.filter(r => r.rk < me.rk).pop(); if (above) goal = ((above[key] || 0) - (me[key] || 0) + 1) + unit + ' to pass #' + above.rk; }
       else if (meRaw) goal = 'Get 1' + unit + ' to join!';
     }
-    if (goal) aside += '<div class="goalcard"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17" fill="#2E86AB" stroke="#0A1726" stroke-width="3"/><path d="M20 29V12M12.5 19l7.5-7.5 7.5 7.5" fill="none" stroke="#FFF8E7" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg>' + goal + '</div>';
+    if (goal) aside += '<div class="goalcard">' + PICI('i-up') + goal + '</div>';
     $('#mxBoard').innerHTML = '<div class="band"><h1>Ranks</h1><div class="end">' + seg + '</div></div>' +
       '<main class="page boardpage" style="grid-template-columns:300px minmax(0,1fr)"><aside class="boardaside" style="display:flex;flex-direction:column;gap:12px;min-width:0">' + aside + '</aside>' +
       '<section style="display:flex;flex-direction:column;gap:12px;min-width:0;min-height:0;overflow-y:auto;overflow-x:hidden;padding-right:6px"><p class="label">Top ' + TOP_N + '</p>' + list + '</section></main>';
@@ -3537,7 +3589,7 @@ window.MXS = (() => {
 
   /* "Add to Home Screen": a short picture guide (it used to be a card at the bottom of Home) */
   const A2HS = {
-    home: '<svg viewBox="0 0 24 24" fill="none" stroke="#F5B82E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2.5" width="14" height="19" rx="3"/><path d="M12 8.5v7M8.5 12h7"/></svg>',
+    home: PICI('i-app'),
     share: '<svg viewBox="0 0 24 24" fill="none" stroke="#2F7BE0" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 9H6a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V10a1 1 0 0 0-1-1h-2"/><path d="M12 15V3M8 6.5L12 2.5l4 4"/></svg>',
     add: '<svg viewBox="0 0 24 24" fill="none" stroke="#0A1726" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path d="M12 8v8M8 12h8"/></svg>',
     tap: '<svg viewBox="0 0 24 24" fill="none" stroke="#1E9E6A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>'
@@ -3564,7 +3616,7 @@ window.MXS = (() => {
       (API && ME.email && ME.email !== 'local' ? row(ICON.qs, 'Account', '<span class="sv">' + esc(ME.email) + '</span>') : '') + '</div></section>';
     let right = '<section style="display:flex;flex-direction:column;gap:10px;min-width:0">';
     right += '<p class="label">This iPad</p><div class="group"><button class="srow" id="mxA2hs">' + sic(A2HS.home) + '<span class="sl">Add to Home Screen<small class="ssub">Use Mathlantis like an app</small></span>' + CHEV + '</button>' +
-      (APP && APP.signOut ? '<button class="srow" id="mxSignOut">' + sic(ICON.user) + '<span class="sl">Sign out</span>' + CHEV + '</button>' : '') + '</div>';
+      (APP && APP.signOut ? '<button class="srow" id="mxSignOut">' + sic(PICI('i-out')) + '<span class="sl">Sign out</span>' + CHEV + '</button>' : '') + '</div>';
     if (ME.teacher) right += '<p class="label" style="margin-top:8px;display:flex;align-items:center;gap:8px">Teacher <span class="tchip">Only teachers see this</span></p><div class="group" style="border-style:dashed;box-shadow:none">' +
       '<button class="srow" id="mxTeachBtn">' + sic(ICON.chart) + '<span class="sl">Teacher page<small class="ssub">Unlock islands · class progress</small></span>' + CHEV + '</button>' +
       (OPTS.unlockAll ? '<button class="srow" id="mxUnlockAll">' + sic(ICON.key) + '<span class="sl">Unlock all islands</span>' + CHEV + '</button>' : '') + '</div>';
@@ -4381,7 +4433,7 @@ window.MXS = (() => {
   }
   const wOk = () => wTone([[660, .09], [990, .16]]), wNo = () => wTone([[220, .14], [180, .18]]);
   function say(w) { try { const u = new SpeechSynthesisUtterance(w.replace(/-/g, ' ')); u.lang = 'en-GB'; u.rate = .85; speechSynthesis.cancel(); speechSynthesis.speak(u); } catch (e) { } }
-  const SPK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#F6EBD0" stroke="#0A1726" stroke-width="2" stroke-linejoin="round"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11" stroke="#0A1726" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
+  const SPK = PICI('i-sound');
   const canSay = () => 'speechSynthesis' in window;
   /* ---------- the Word Scrolls page: Play + My glossary ---------- */
   function renderWords() {
@@ -4432,11 +4484,7 @@ window.MXS = (() => {
       '<div class="wr-zh">' + esc(o.zh) + '</div><p class="wr-ex">' + o.ex + '</p><div class="wr-st">' + wPill(st) + (wrong > 0 ? '<span class="wr-pill wrn">Wrong ' + wrong + '×</span>' : '') + '</div></div>' },
       sh => { $$('.wr-say', sh).forEach(b => b.addEventListener('click', () => say(b.dataset.say))); });
   }
-  function wModeIc(m) {
-    const p = { match: '<path d="M4 7h6M14 17h6M10 7l4 10" stroke="#0A1726" stroke-width="2.4" stroke-linecap="round" fill="none"/>', cloze: '<path d="M3 15h5M16 15h5" stroke="#0A1726" stroke-width="2.4" stroke-linecap="round"/><rect x="9" y="11" width="6" height="7" rx="1.5" fill="#F4B63F" stroke="#0A1726" stroke-width="2"/>',
-      spell: '<rect x="3" y="7" width="8" height="10" rx="2" fill="#F6EBD0" stroke="#0A1726" stroke-width="2"/><rect x="13" y="7" width="8" height="10" rx="2" fill="#F4B63F" stroke="#0A1726" stroke-width="2"/>', pick: '<path d="M5 12l4 4 10-10" stroke="#1E9E6A" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>' }[m];
-    return '<svg class="wmi" viewBox="0 0 24 24" aria-hidden="true">' + p + '</svg>';
-  }
+  const wModeIc = m => PICI({ match: 'i-match', cloze: 'i-gap', spell: 'i-build', pick: 'i-spell' }[m], 'wmi');
   /* ---------- a round: 8 tasks, the words to fix first ---------- */
   const wShuf = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   const wCanSpell = w => /^[a-z]+(-[a-z]+)?$/.test(w) && w.replace('-', '').length <= 13;

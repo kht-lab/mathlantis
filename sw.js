@@ -5,7 +5,7 @@ const VERSION = 'mx-3.2.0';
 const FILES = [
   './', 'index.html', 'manifest.webmanifest',
   'app/config.js', 'app/app.js', 'app/shell.html', 'app/pics/pics.js',
-  'app/pics/logo-s.webp', 'app/pics/waves.png', 'app/pics/bg-sea.jpg', 'app/pics/bg-city.jpg', 'app/pics/bg-map.jpg', 'app/pics/bg-arena.jpg', 'app/pics/bg-storm.jpg', 'app/pics/fi-boat.png', 'app/fonts/stix-r7.woff2', 'app/fonts/stix-i7.woff2', 'app/fonts/stix-r4.woff2', 'app/fonts/stix-i4.woff2', 'app/pics/key-gold.png', 'app/pics/finn-wave.webp',
+  'app/pics/logo-s.webp', 'app/pics/bg-sea.jpg', 'app/pics/bg-city.jpg', 'app/pics/bg-map.jpg', 'app/pics/bg-arena.jpg', 'app/pics/bg-storm.jpg', 'app/pics/fi-boat.png', 'app/fonts/stix-r7.woff2', 'app/fonts/stix-i7.woff2', 'app/fonts/stix-r4.woff2', 'app/fonts/stix-i4.woff2', 'app/pics/finn-wave.webp',
   'seas/harbour.html',
   'icons/icon-192.png', 'icons/apple-touch-icon.png'
 ];
