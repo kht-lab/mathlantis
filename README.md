@@ -1,6 +1,6 @@
 # Mathlantis has moved
 
-The site is now https://play.mathlantis.workers.dev
+The site is now https://mathlantis.koolabo.workers.dev
 
 This branch only holds the "We moved!" page of the old address (`404.html` is the same page, for every other old link). `sw.js` clears the old copy kept on each iPad.
 
