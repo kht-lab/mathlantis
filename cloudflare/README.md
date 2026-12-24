@@ -6,4 +6,4 @@
 - `npm test` plays the same made-up game on the old and the new back end and compares every answer and every table.
 - Never put student data, the demo key or any secret in this repository. They live in D1 (`Props`).
 
-Still to do before real students: the Teacher page asks for everything every 30 seconds. That reads too many rows for the free plan, so it needs a lighter live update.
+The Teacher page works out its numbers on the teacher's own iPad (`client/teacher.js` runs Code.gs there). The server only sends new lines (`teacherRows`), so it stays far inside the free plan. The copy lives in that browser and is removed by Sign out.

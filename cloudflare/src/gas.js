@@ -1,7 +1,8 @@
 /* Stand-ins for the Google services that backend/Code.gs uses (Sheets, cache, properties, lock).
  * One request: db.js loads the rows it needs into a "book"; Code.gs runs on the book (no waiting inside);
  * then db.js writes only what changed to D1, all or nothing. */
-import { createHmac, randomUUID } from 'node:crypto';
+let hmac = null;                                                  // set by worker.js (only the server signs passes)
+export const useHmac = f => { hmac = f; };
 
 export const COLS = {
   Students: ['email', 'class', 'class_no', 'name', 'joined', 'last_seen', 'coins_spent', 'owned', 'using_items', 'xp'],
@@ -12,6 +13,13 @@ export const COLS = {
   Storm: ['time', 'email', 'class', 'class_no', 'name', 'sea', 'level', 'concepts', 'first_try', 'questions', 'first_pct', 'seconds', 'xp', 'coins', 'round_id', 'wrongs', 'by_concept', 'hearts'],
   Words: ['time', 'email', 'class', 'class_no', 'name', 'sea', 'word', 'mode', 'right_', 'picked', 'round_id']
 };
+const TIMES = { Students: [4, 5], Progress: [11], Log: [0], Grants: [0], Daily: [0], Storm: [0], Words: [0] };   // columns kept as milliseconds
+/** One stored line [id, …columns] → a row of the book. */
+export function bookRow(t, a) {
+  const v = a.slice(1).map(x => x == null ? '' : x);
+  for (const k of TIMES[t]) if (typeof v[k] === 'number') v[k] = new Date(v[k]);
+  return { id: a[0], v, dirty: null };
+}
 const cell = x => x == null ? '' : typeof x === 'string' && x[0] === "'" ? x.slice(1) : x;   // a leading ' only means "text" in a sheet
 
 class Sheet {
@@ -30,7 +38,8 @@ class Sheet {
   write(r, c, vals) {
     vals.forEach((line, i) => {
       let row = this.rows[r - 2 + i];
-      if (!row) { row = { id: null, v: Array(this.w).fill(''), dirty: new Set() }; this.rows.push(row); }
+      if (!row) { row = { id: null, v: Array(this.w).fill(''), dirty: null }; this.rows.push(row); }
+      row.dirty ||= new Set();
       line.forEach((x, k) => { row.v[c - 1 + k] = cell(x); row.dirty.add(c - 1 + k); });
     });
   }
@@ -58,8 +67,8 @@ export const LockService = { getScriptLock: () => ({ waitLock() { }, releaseLock
 export const Session = { getActiveUser: () => ({ getEmail: () => '' }), getEffectiveUser: () => ({ getEmail: () => B.owner }) };
 export const ScriptApp = { getService: () => ({ getUrl: () => B.origin }) };
 export const Utilities = {
-  getUuid: () => randomUUID(),
-  computeHmacSha256Signature: (t, k) => createHmac('sha256', k).update(t).digest(),
+  getUuid: () => crypto.randomUUID(),
+  computeHmacSha256Signature: (t, k) => hmac(t, k),
   base64EncodeWebSafe: b => Buffer.from(b).toString('base64').replace(/\+/g, '-').replace(/\//g, '_')
 };
 /* login_ asks Google about the token; worker.js has already checked its signature and left the answer here. */

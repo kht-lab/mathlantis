@@ -1,11 +1,13 @@
 /* Mathlantis on Cloudflare: the app files (dist/) + the back end (POST /api).
  * The rules (XP, coins, stars, Kraken …) are backend/Code.gs, word for word; build.mjs copies it into src/logic.js. */
-import { useBook } from './gas.js';
-import { newBook, loadProps, loadRows, loadCache, loadLocks, save } from './db.js';
+import { createHmac } from 'node:crypto';
+import { useBook, useHmac } from './gas.js';
+import { newBook, loadProps, loadRows, loadCache, loadLocks, save, teacherRows } from './db.js';
 import * as L from './logic.js';
 import { DEMO, demoLogin } from './demo.js';
 
-const json = o => new Response(JSON.stringify(o), { headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' } });
+useHmac((t, k) => createHmac('sha256', k).update(t).digest());
+const json = o => new Response(typeof o === 'string' ? o : JSON.stringify(o), { headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' } });
 const fail = (error, message) => ({ ok: false, error, message });
 const SELF = new Set(['register', 'saveProgress', 'buyItem', 'useItem', 'saveDaily', 'saveStorm', 'saveWords']);   // calls that change one student
 const PROPS = new Set(['setOpenSea', 'setStorm', 'setWordOpen', 'setWordSpell']);                                 // calls that change a teacher setting
@@ -59,6 +61,7 @@ async function once(env, book, fn, args, body) {
   const pass = String(body.pass || ''), me = run(book, () => L.passEmail_(pass));
   if (!me) return fail('expired', 'Please sign in again.');
 
+  if (fn === 'teacherRows') return run(book, () => L.isTeacherEmail_(me)) ? await teacherRows(env, book, args[0]) : fail('error', 'Teachers only.');
   const a0 = String(args[0] ?? '');
   let keys = SELF.has(fn) ? [me] : PROPS.has(fn) ? ['*props'] : [];
   if (fn === 'grantIslands') keys = [...new Set((Array.isArray(args[1]) ? args[1] : [args[1]]).map(e => String(e || '').trim().toLowerCase()).filter(Boolean))].slice(0, 200);
@@ -75,6 +78,7 @@ async function loadFor(env, book, fn, args, a0, me) {
   const mine = t => [t, 'email = ?', [me]], all = t => [t, '', []];
   const teacher = run(book, () => L.isTeacherEmail_(me));
   const load = w => loadRows(env, book, w);
+  const LIGHT = ['time', 'email', 'class', 'sea', 'island', 'stars', 'first_try', 'questions', 'seconds'];   // all the Kraken numbers need from Log
   const r = args[0] && typeof args[0] === 'object' ? args[0] : {};
   switch (fn) {
     case 'getMe': case 'buyItem': case 'useItem': return load([mine('Students'), mine('Progress'), mine('Storm')]);
@@ -96,7 +100,7 @@ async function loadFor(env, book, fn, args, a0, me) {
       await loadCache(env, book, scope.map(s => 'lb_' + s + '_' + want));
       const eff = run(book, () => args[0] !== 'ALL' && L.seaOpen_(a0, want) ? a0 : 'ALL');
       if (book.cache['lb_' + eff + '_' + want]) return;
-      return load([all('Students'), all('Progress')]);
+      return load([all('Students'), ['Progress', '', [], ['email', 'sea', 'stars', 'coins', 'stars_at', 'coins_at']]]);
     }
     case 'getStorm': case 'saveStorm': case 'setStorm': {
       const sea = fn === 'saveStorm' ? String(r.sea || '') : a0;
@@ -108,7 +112,7 @@ async function loadFor(env, book, fn, args, a0, me) {
         await loadCache(env, book, ['storm2_' + sea + '_' + lv]);
         if (book.cache['storm2_' + sea + '_' + lv]) return;
       }
-      return load([all('Students'), ['Progress', 'sea = ?', [sea]], ['Log', 'sea = ?', [sea]], ['Storm', 'sea = ?', [sea]]]);
+      return load([all('Students'), ['Progress', 'sea = ?', [sea]], ['Log', 'sea = ?', [sea], LIGHT], ['Storm', 'sea = ?', [sea]]]);
     }
     case 'getOpenSeas': case 'setOpenSea': case 'setWordOpen': case 'setWordSpell': return;
     case 'grantIslands': return teacher ? load([all('Students'), ['Progress', 'sea = ?', [a0]]]) : undefined;

@@ -1,8 +1,6 @@
 /* D1 <-> book: load only the rows one call needs, then save what changed. */
-import { COLS, newBook } from './gas.js';
+import { COLS, newBook, bookRow } from './gas.js';
 
-const TIMES = new Set(['Students.joined', 'Students.last_seen', 'Progress.updated', 'Log.time', 'Grants.time', 'Daily.time', 'Storm.time', 'Words.time']);
-const toCell = (t, c, x) => x == null ? '' : TIMES.has(t + '.' + c) && typeof x === 'number' ? new Date(x) : x;
 const toDb = x => x instanceof Date ? x.getTime() : typeof x === 'boolean' ? (x ? 1 : 0) : x === undefined ? '' : x;
 
 export async function loadProps(env, book) {
@@ -15,19 +13,30 @@ export async function loadProps(env, book) {
     book.props.MX_SECRET = await env.DB.prepare("SELECT v FROM Props WHERE k = 'MX_SECRET'").first('v');
   }
 }
-/** wants: [[table, where, [values], without the State column?], …] */
+/* D1 hands the rows over as ready-made JSON text, 1000 lines at a time: far less work for the Worker (10 ms on the free plan). */
+const packed = (t, from, cols) => `SELECT json_group_array(json_array(id,${COLS[t].map(c => cols && !cols.includes(c) ? 'NULL' : c).join(',')})) AS j FROM ${from} GROUP BY id / 1000 ORDER BY id / 1000`;
+/** wants: [[table, where, [values], only these columns?], …] */
 export async function loadRows(env, book, wants) {
   if (!wants.length) return;
-  const res = await env.DB.batch(wants.map(([t, where, args]) => env.DB.prepare(`SELECT * FROM ${t}${where ? ' WHERE ' + where : ''} ORDER BY id`).bind(...(args || []))));
+  const res = await env.DB.batch(wants.map(([t, where, args, cols]) => env.DB.prepare(packed(t, t + (where ? ' WHERE ' + where : ''), cols)).bind(...(args || []))));
   wants.forEach(([t], i) => {
     const sh = book.sheets[t];
-    res[i].results.forEach(r => {
-      if (sh.at[r.id]) return;
-      const row = { id: r.id, v: COLS[t].map(c => toCell(t, c, r[c])), dirty: new Set() };
-      sh.at[r.id] = row; sh.rows.push(row);
-    });
+    for (const { j } of res[i].results) for (const a of JSON.parse(j)) {
+      if (sh.at[a[0]]) continue;
+      sh.rows.push(sh.at[a[0]] = bookRow(t, a));
+    }
     sh.rows.sort((x, y) => x.id - y.id);                          // always the order of the table (ties on the leaderboard)
   });
+}
+/** Teacher page: only the lines this iPad does not have yet, passed on as text (the numbers are worked out on the iPad). */
+export async function teacherRows(env, book, have) {
+  const MAX = 8000, num = x => Math.max(0, Math.floor(Number(x) || 0)), H = have || {};
+  const q = [['Students', 'Students', []], ['Progress', 'Progress WHERE updated >= ?', [num(H.Progress)]]]
+    .concat(['Log', 'Daily', 'Storm', 'Words'].map(t => [t, `(SELECT * FROM ${t} WHERE id > ? ORDER BY id LIMIT ${MAX})`, [num(H[t])]]));
+  const res = await env.DB.batch(q.map(([t, from, a]) => env.DB.prepare(packed(t, from)).bind(...a)));
+  const props = Object.fromEntries(['OPEN_SEAS', 'STORM_SET', 'WORD_OPEN', 'WORD_SPELL'].filter(k => k in book.props).map(k => [k, book.props[k]]));
+  return '{"ok":true,"data":{"max":' + MAX + ',"now":' + Date.now() + ',"props":' + JSON.stringify(props) + ',"rows":{' +
+    q.map(([t], i) => `"${t}":[${res[i].results.map(r => r.j).join(',')}]`).join(',') + '}}}';
 }
 export async function loadCache(env, book, keys) {
   if (!keys.length) return;
@@ -48,7 +57,7 @@ export async function save(env, book, locks) {
   for (const [t, sh] of Object.entries(book.sheets)) {
     const fresh = [], groups = {};
     for (const row of sh.rows) {
-      if (!row.dirty.size) continue;
+      if (!row.dirty) continue;
       if (row.id === null) fresh.push(row.v.map(toDb));
       else { const c = [...row.dirty].sort((x, y) => x - y); (groups[c.join()] ||= { c, list: [] }).list.push([row.id, ...c.map(k => toDb(row.v[k]))]); }
     }

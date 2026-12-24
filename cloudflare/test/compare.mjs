@@ -3,6 +3,7 @@
 import fs from 'node:fs'; import vm from 'node:vm'; import crypto from 'node:crypto'; import path from 'node:path';
 import { execFileSync } from 'node:child_process'; import { Miniflare, convertV4MiniflareOptions } from 'miniflare';
 import { COLS } from '../src/gas.js';
+import { analytics } from '../client/teacher.js';
 const here = import.meta.dirname, root = path.join(here, '..');
 let seed = Number(process.argv[2]) || 7; const rnd = () => (seed = (seed * 48271) % 2147483647) / 2147483647, ri = n => Math.floor(rnd() * n), pick = a => a[ri(a.length)];
 const T = 'demo.teacher@test.invalid', SECRET = 'test-secret';
@@ -45,6 +46,16 @@ async function both(who, fn, args) {
   if (p !== q) { bad++; if (bad < 6) { let i = 0; while (p[i] === q[i]) i++; console.log('DIFF', fn, who, JSON.stringify(args).slice(0, 200), '\n old …' + p.slice(Math.max(0, i - 80), i + 160), '\n new …' + q.slice(Math.max(0, i - 80), i + 160)); } }
   return a;
 }
+/* the Teacher page's own sums (client/teacher.js) against the original getAnalytics */
+let tn = 0, sent = [];
+async function teacherSame() {
+  Object.keys(cache).forEach(k => { if (k.startsWith('storm2_')) delete cache[k]; });
+  const a = old({ fn: 'getAnalytics', args: ['*'], pass: X.makePass_(T, 5) }).data;
+  const c = await analytics(async (fn, args) => { const r = await cf({ fn, args, pass: X.makePass_(T, 5) }); if (!r.ok) throw new Error(r.message); sent.push(JSON.stringify(r).length); return r.data; }, T, '*');
+  Object.keys(cache).forEach(k => { if (k.startsWith('storm2_')) delete cache[k]; }); await DB.prepare("DELETE FROM Cache WHERE k LIKE 'storm2_%'").run();
+  const p = JSON.stringify(norm(a)), q = JSON.stringify(norm(c)); tn++;
+  if (p !== q) { bad++; let i = 0; while (p[i] === q[i]) i++; console.log('TEACHER DIFF\n old …' + p.slice(Math.max(0, i - 100), i + 150), '\n new …' + q.slice(Math.max(0, i - 100), i + 150)); }
+}
 const kids = [], seas = Object.keys(X.SEAS);
 for (let i = 0; i < 40; i++) kids.push({ e: `kid${i}@test.invalid`, cls: X.CLASSES[i % 5], no: i % 40 + 1, name: '測試' + String.fromCharCode(0x4e00 + i) });
 for (const k of kids) { await both(k.e, 'getMe', ['']); await both(k.e, 'register', [{ cls: k.cls, no: k.no, name: k.name }]); }
@@ -58,6 +69,7 @@ const state = (k, sea) => st[k.e + sea] ||= { unlocked: [], seen: [], stars: X.S
 for (const x of seas) await both(T, 'setStorm', [x, X.SEAS[x].level, { mode: 'on' }]);
 const STEPS = Number(process.argv[3]) || 1500;
 for (let i = 0; i < STEPS; i++) {
+  if (i % 100 === 0) await teacherSame();
   const k = pick(kids), sea = rnd() < .93 ? pick(seas.filter(s => X.SEAS[s].level === 'S' + k.cls[0])) : pick(seas), r = rnd(), nI = X.SEAS[sea].islands.length;
   if (r < .42) { const s = state(k, sea), isl = ri(nI), q = 8 + ri(5), f = Math.max(0, q - ri(6)), stars = ri(4); s.unlocked[isl] = true; s.stars[isl] = Math.max(s.stars[isl], stars); s.q[isl] += q; s.first[isl] += f; s.rounds[isl]++; s.acc += 60000;
     const rd = { id: rnd() < .08 && k.last ? k.last : (k.last = 'r' + (++id)), island: isl, stars, first: f, n: q, best: ri(9), sec: ri(200), skills: { 'a.b': [q, f], '=bad key': [1, 1] }, wrongs: [['x  y', '=1+1', 'z']] };
@@ -80,6 +92,8 @@ for (let i = 0; i < STEPS; i++) {
   else if (r < .99) await both(k.e, pick(['getAnalytics', 'setStorm', 'grantIslands', 'getTeacherData', 'nope']), ['*', [k.e], 3]);   // students must be refused
   else if (r < .995) await both(T, 'getTeacherData', [sea]); else await both(T, 'getAnalytics', ['*']);
 }
+await teacherSame(); console.log('teacher page:', tn, 'times checked, first', Math.round(sent[0] / 1024) + ' KB, then', Math.round(sent.slice(1).reduce((a, b) => a + b, 0) / (sent.length - 1) / 1024) + ' KB each');
+const no = await cf({ fn: 'teacherRows', args: [{}], pass: X.makePass_(kids[0].e, 5) }); if (no.ok) { bad++; console.log('a student got the teacher rows!'); }
 await both(T, 'getAnalytics', ['*']);
 for (const t of Object.keys(COLS)) {
   const { results } = await DB.prepare(`SELECT ${COLS[t].join(',')} FROM ${t} ORDER BY id`).all(), b = results.map(r => norm(COLS[t].map(c => r[c]))),
