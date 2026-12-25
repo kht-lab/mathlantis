@@ -448,7 +448,8 @@ button.tok:active{transform:translateY(2px)}
 @keyframes cmbPop{0%{transform:translateX(-50%) scale(0) rotate(-10deg)}100%{transform:translateX(-50%) scale(1) rotate(-4deg)}}
 .cmbov .cskip{position:absolute;bottom:calc(6vh + env(safe-area-inset-bottom,0px));left:0;right:0;text-align:center;font-weight:800;font-size:.85rem;color:#F6EBD0;opacity:0;transition:opacity .3s}
 .cmbov.on .cskip{opacity:.6}
-.app.cmbshake{animation:cmbShake .35s}
+/* shake the question screen itself, never #app: a moving #app becomes the frame of the fixed screens inside it, and they fold up to its small size */
+#gameScreen.cmbshake:not([hidden]){animation:cmbShake .35s}
 @keyframes cmbShake{20%{transform:translate(-6px,3px)}40%{transform:translate(5px,-4px)}60%{transform:translate(-4px,2px)}80%{transform:translate(3px,-1px)}}
  
 #gGator{position:relative}
@@ -2174,8 +2175,21 @@ html.calm .kmts .kmt.sink .kmb{animation:none;transform:translateY(130px)}
     show('gameScreen'); showQ();
   }
   function renderPips() {
-    $('#pips').innerHTML = G.qs.map((q, i) => '<i class="' + (G.res[i] || (i === G.qi ? 'cur' : '')) + (q.review ? ' rv' : '') + '"></i>').join('');
+    const p = $('#pips'), h = G.qs.map((q, i) => '<i class="' + (G.res[i] || (i === G.qi ? 'cur' : '')) + (q.review ? ' rv' : '') + '"></i>').join('');
+    if (!$('.pstep', p)) p.innerHTML = '<span class="pstep"></span><b class="pboat" aria-hidden="true"></b>';
+    $('.pstep', p).innerHTML = h;
+    sailPips();
   }
+  /* Finn's boat on the bar: one boat for the whole round. It waits on the question's step (right or wrong) and sails to the next one */
+  let pipRound = 0;
+  function sailPips(jump) {
+    const p = $('#pips'), at = $$('i', p)[G.qi], b = $('.pboat', p); if (!at || !b || !at.offsetWidth) return;
+    const still = jump || pipRound !== G.start; pipRound = G.start;      // a new round, or the window changed: straight to its place
+    if (still) b.style.transition = 'none';
+    b.style.transform = 'translateX(' + (at.offsetLeft + at.offsetWidth / 2).toFixed(1) + 'px)';
+    if (still) { void b.offsetWidth; b.style.transition = ''; }
+  }
+  addEventListener('resize', () => requestAnimationFrame(() => { if (G.qs.length) sailPips(true); }));
   function setGator(cls) { $('#gGator').innerHTML = gator(cls); finnFb(cls); }
   
   let CMB = null, cmbEl = null, cmbT = [];
@@ -2207,7 +2221,7 @@ html.calm .kmts .kmt.sink .kmb{animation:none;transform:translateY(130px)}
         show(i);
         if (i === 5) {                                
           big.classList.add('pop');
-          const app = $('#app'); app.classList.remove('cmbshake'); void app.offsetWidth; app.classList.add('cmbshake');
+          const gs = $('#gameScreen'); gs.classList.remove('cmbshake'); void gs.offsetWidth; gs.classList.add('cmbshake');
           tone([[1320, 0.08, 'triangle', .12], [988, 0.1, 'triangle', .1], [1568, 0.25, 'triangle', .12]]);
         }
       }, t));
