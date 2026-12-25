@@ -8,7 +8,7 @@
   "build": { "command": "node build.mjs --live" },
   "assets": { "directory": "./dist", "binding": "ASSETS", "run_worker_first": ["/api"] },
   "d1_databases": [{ "binding": "DB", "database_name": "mathlantis-live", "database_id": "bd0a51d8-b29b-4710-a63a-71e6ab220ce5" },
-    { "binding": "BACKUP", "database_name": "mathlantis-backup", "database_id": "86fab1c3-b679-41ce-b959-354c4cec0b7f" }],
+    { "binding": "BACKUP", "database_name": "shared-backup", "database_id": "95938bf3-5edb-4276-a1f7-0427250826fe" }],
   "triggers": { "crons": ["0 20 * * *"] },
   "observability": { "enabled": true }
 }
