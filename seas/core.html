@@ -2389,7 +2389,7 @@ html.calm .kmts .kmt.sink .kmb{animation:none;transform:translateY(130px)}
       const y0 = raftY();
       if (st.tap) { G.tapOn = false; $$(st.tap.sel + '.sel', $('#bwrap')).forEach(x => { x.classList.remove('sel'); x.classList.add('on'); }); if (st.right) st.right(o); }
       else if (st.right) st.right(o);
-      else if (st.why) [].concat(st.why).forEach(h => appendWork(h));      // the working: question = step = answer
+      else if (st.why) [].concat(st.why).forEach(h => appendWork(h));      // the working, one step per line
       else if (st.append !== undefined) appendWork(st.append);
       else if ($('#slot') && !st.stamp) { const s = $('#slot'); s.innerHTML = '<span>' + (st.fill || HS(o)) + '</span>'; s.classList.add('ok'); }   // one <span>: the spaces stay (a wide slot is a flex box)
       
@@ -2417,7 +2417,7 @@ html.calm .kmts .kmt.sink .kmb{animation:none;transform:translateY(130px)}
       S.bestCombo = Math.max(S.bestCombo, G.best); save(); renderPips();
       if (G.mistake) {
         const y1 = raftY(); $('#explain').innerHTML = G.q.explain(G.wrongSi === undefined ? G.si : G.wrongSi);
-        $('#explain').hidden = false; glide(y1); slideIn($('#explain'));
+        if ($('#explain').innerHTML) { $('#explain').hidden = false; glide(y1); slideIn($('#explain')); }      // a sea whose working says it all has no box here
         $('#tip').textContent = 'Got it!';
         $('#ammo').className = 'nextwrap';
         $('#ammo').innerHTML = '<button class="tbtn" id="nextBtn">Next →</button>';
@@ -2838,7 +2838,7 @@ html.calm .kmts .kmt.sink .kmb{animation:none;transform:translateY(130px)}
   function stormFull(q) {
     if (!q || !q.steps || !q.steps.length) return q;
     const q2 = Object.assign({}, q), st = Object.assign({}, q.steps[q.steps.length - 1]);
-    if (st.why) st.why = q.steps.map(s => s.why).filter(Boolean);           // the steps that were not asked are shown in the working
+    if (st.why) st.why = [].concat(...q.steps.map(s => s.why || []));           // the steps that were not asked are shown in the working
     q2.steps = [st];
     q2.explain = si => q2.steps[si].explain || '';
     q2.hint = si => (q2.steps[si].hint !== undefined ? q2.steps[si].hint : q2.steps[si].explain) || '';
