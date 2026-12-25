@@ -1263,7 +1263,7 @@ const WORD_CH = {                        // DSE 關鍵字（Paper 3 嘅「英文
   'JF-12': { level: 'S5', title: 'JF12 · Areas and Volumes', open: [] },
   'JF-13': { level: 'S5', title: 'JF13 · Similar Figures', open: [] },
   'JF-14': { level: 'S5', title: 'JF14 · Coordinates and Transformations', open: [] },
-  'JN-1': { level: 'S5', title: '3A Ch7 · Centres of Triangles', open: [] },
+  'JN-1': { level: 'S5', title: 'JN1 · Centres of Triangles', open: [] },
   'DSE-ASK': { level: 'S5', title: 'ALL · Question Words', open: [] }
 };
 const WORD_COIN_ROW = 'WORDS';   // Word Scrolls 賺嘅金幣入 Progress 表呢一行（Sea 欄 = WORDS），總金幣照計埋
