@@ -415,6 +415,10 @@ sub{font-size:.62em}
   }
 
   
+  /* y = (2)² − 4(2) + 3   and   y = 4 − 8 + 3 */
+  const co_ = k => (Math.abs(k) === 1 ? '' : Math.abs(k)), sg_ = k => (k < 0 ? ' ' + MINUS + ' ' : ' + ');
+  const subQ = (a, b, c, cTxt) => v => YV + ' = ' + (a < 0 ? MINUS : '') + co_(a) + '(' + num(v) + ')<sup>2</sup>' + (b ? sg_(b) + co_(b) + '(' + num(v) + ')' : '') + (cTxt ? ' + ' + cTxt : c ? sg_(c) + Math.abs(c) : '');
+  const valQ = (a, b, c, v, cTxt) => YV + ' = ' + num(a * v * v) + (b ? sg_(b * v) + Math.abs(b * v) : '') + (cTxt ? ' + ' + cTxt : c ? sg_(c) + Math.abs(c) : '');
   function genSym(kind) {
     kind = kind || pick(['rootsAxis', 'ptsAxis', 'simpleVertex']);
     const h = pick([-2, -1, 1, 2, 3]);
@@ -456,20 +460,22 @@ sub{font-size:.62em}
       pts: [{ x: r1, y: 0, label: pt(num(r1), '0'), dy: as > 0 ? -9 : 15 }, { x: r2, y: 0, label: pt(num(r2), '0'), dy: as > 0 ? -9 : 15 }]
     });
     const axRight = XV + ' = ' + num(hs);
-    const vRight = 'Vertex = ' + pt(num(hs), num(k));
+    const vRight = 'Vertex = ' + pt(num(hs), num(k)), inH = subQ(as, b, c);
     return mq(g + big(eq) + ask('Find the vertex') + work, [
       wstep('Step 1: Axis of symmetry?', axRight,
         [XV + ' = ' + num(r1 + r2), XV + ' = ' + num(-hs), XV + ' = ' + num(ds), XV + ' = ' + num(hs + 1), XV + ' = ' + num(hs - 1), YV + ' = ' + num(hs)],
         exl(XV + ' = ' + frac(num(r1) + ' + ' + par(r2), '2') + ' = ' + ok(num(hs))),
         { hint: chips([chip('Mid-point: ' + frac(num(r1) + ' + ' + par(r2), '2'), true)]) }),
-      wstep('Step 2: Put ' + XV + ' = ' + num(hs) + ' into ' + YV, vRight,
+      wstep('Step 2: Put ' + XV + ' = ' + num(hs) + ' in', inH(hs), [inH(-hs), inH(0), inH(k === hs ? hs + 1 : k)],
+        exl(inH(hs)), { hint: chips([chip('every ' + XV + ' becomes (' + num(hs) + ')', true)]) }),
+      wstep('Step 3: Vertex?', vRight,
         ['Vertex = ' + pt(num(hs), num(-k)), 'Vertex = ' + pt(num(k), num(hs)), 'Vertex = ' + pt(num(hs), num(k + 2)), 'Vertex = ' + pt(num(-hs), num(k)), 'Vertex = ' + pt(num(hs), num(k - 2))],
-        exl('Put ' + XV + ' = ' + num(hs) + ' → ' + YV + ' = ' + ok(num(k)) + ' → ' + ok(vRight)),
-        { hint: chips([chip('Substitute ' + XV + ' = ' + num(hs) + ' into ' + eq, true)]) })
+        exl(valQ(as, b, c, hs) + ' = ' + ok(num(k)) + ' → ' + ok(vRight)),
+        { hint: chips([chip(valQ(as, b, c, hs) + ' = ?', true), chip('Vertex = (' + num(hs) + ', that number)', true)]) })
     ]);
   }
   function round3() {
-    return [genSym('rootsAxis'), genSym('ptsAxis'), genSym('rootsAxis'), genSym('simpleVertex'), genSym('ptsAxis'), genSym('simpleVertex'), genSym('rootsAxis'), genSym('simpleVertex')];
+    return [genSym('rootsAxis'), genSym('rootsAxis'), genSym('rootsAxis'), genSym('ptsAxis'), genSym('ptsAxis'), genSym('simpleVertex'), genSym('simpleVertex'), genSym('simpleVertex')];
   }
 
   
@@ -501,13 +507,17 @@ sub{font-size:.62em}
         chips([chip(AV + ' > 0 → Min · ' + AV + ' < 0 → Max', true), chip('Value = ' + KV, true)]), { wide: true });
     }
     if (kind === 'yintTrap') {
-      const a2 = pick([1, -1, 2, -2]), h2 = NZ(-3, 3), k2 = NZ(-6, 6);
+      const a2 = pick([1, 1, -1, 2]), h2 = a2 === 2 ? NZ(-2, 2) : NZ(-3, 3), k2 = NZ(-6, 6);
       const yint = a2 * h2 * h2 + k2;
       const eq2 = vertexStr(a2, h2, k2, false);
-      return oneStep(big(eq2) + ask(YV + '-intercept = ?'), 'Trap! Put ' + XV + ' = 0 (NOT ' + KV + '!)',
-        num(yint), [num(k2), num(-yint), num(a2 * (-h2) + k2), num(h2 * h2 + k2), num(yint + 2), num(yint - 2), num(yint + 1)],
-        exl('Put ' + XV + ' = 0: ' + YV + ' = ' + num(a2) + '(' + num(-h2) + ')<sup>2</sup> ' + (k2 >= 0 ? '+ ' + num(k2) : MINUS + ' ' + num(-k2)) + ' = ' + ok(num(yint))),
-        chips([chip(KV + ' is vertex ' + YV + ', NOT ' + YV + '-intercept!', true), chip('Put ' + XV + ' = 0', true)]));
+      const co = a2 === 1 ? '' : a2 === -1 ? MINUS : num(a2), tail = k2 >= 0 ? ' + ' + num(k2) : ' ' + MINUS + ' ' + num(-k2), in0 = v => YV + ' = ' + co + '(' + num(v) + ')<sup>2</sup>' + tail;
+      return mq(big(eq2) + ask(YV + '-intercept = ?') + work, [
+        wstep('Put ' + XV + ' = 0', in0(-h2), [in0(-2 * h2), YV + ' = ' + num(k2), YV + ' = ' + co + '(0)<sup>2</sup>' + tail],
+          exl(in0(-h2)), { hint: chips([chip(YV + '-axis → ' + XV + ' = 0', true), chip('0 ' + (h2 > 0 ? MINUS + ' ' + h2 : '+ ' + -h2) + ' = ' + num(-h2), true)]) }),
+        wstep('Work it out', YV + ' = ' + num(yint), [num(k2), num(a2 * (-h2) + k2), num(-yint), num(yint + 2), num(yint - 2)].map(v => YV + ' = ' + v),
+          exl(num(a2 * h2 * h2) + tail + ' = ' + ok(num(yint))) + chips([chip(KV + ' is the vertex, NOT the ' + YV + '-intercept!', true)]),
+          { hint: chips([chip('( )<sup>2</sup> first → ' + h2 * h2), chip('then × ' + par(a2) + ', then ' + (k2 >= 0 ? '+ ' + k2 : MINUS + ' ' + -k2), true)]) })
+      ]);
     }
     const a3 = pick([1, -1]), h3 = pick([-2, 2]), k3 = pick([-2, 2]);
     const g = qGraph({ a: a3, h: h3, k: k3, xlo: -4.5, xhi: 4.5, ylo: -4.5, yhi: 4.5, sketch: true, showVertex: true, vLabel: '(h, k)' });
@@ -519,7 +529,7 @@ sub{font-size:.62em}
       chips([chip('Right → ' + HV + ' > 0 · Above → ' + KV + ' > 0', true)]), { wide: true });
   }
   function round4() {
-    return [genVForm('vertex'), genVForm('axis'), genVForm('ext'), genVForm('yintTrap'), genVForm('vertex'), genVForm('signGraph'), genVForm('ext'), genVForm('yintTrap')];
+    return [genVForm('vertex'), genVForm('vertex'), genVForm('axis'), genVForm('ext'), genVForm('ext'), genVForm('signGraph'), genVForm('yintTrap'), genVForm('yintTrap')];
   }
 
   
@@ -527,10 +537,10 @@ sub{font-size:.62em}
     kind = kind || pick(['int1', 'intA', 'negA', 'unordered', 'frac']);
     let a, b, c, ord = 'abc';
     if (kind === 'int1') { a = 1; b = pick([-10, -8, -6, -4, -2, 2, 4, 6, 8, 10]); c = NZ(-9, 9); }
-    else if (kind === 'intA') { a = pick([2, 3]); b = a * 2 * NZ(-4, 4); c = NZ(-9, 9); }
-    else if (kind === 'negA') { a = pick([-1, -2, -3]); b = Math.abs(a) * 2 * NZ(-4, 4); c = NZ(-9, 9); }
+    else if (kind === 'intA') { a = pick([2, 3]); b = a * 2 * NZ(-3, 3); c = NZ(-9, 9); }
+    else if (kind === 'negA') { a = pick([-1, -1, -2]); b = Math.abs(a) * 2 * NZ(-3, 3); c = NZ(-9, 9); }
     else if (kind === 'unordered') { a = pick([-1, -2, 2, 3]); b = Math.abs(a) * 2 * NZ(-3, 3); c = NZ(-9, 9); ord = pick(['cba', 'bca']); }
-    else { a = pick([1, 2, -1, -2]); b = pick([-5, -3, -1, 1, 3, 5]); c = NZ(-8, 8); }
+    else { a = pick([1, 2]); b = pick([-5, -3, -1, 1, 3, 5]); c = NZ(-8, 8); }
     const eq = quadStr(a, b, c, ord);
     const hStr = rat(-b, 2 * a);
     const wrongH = [rat(b, 2 * a), rat(-b, a), rat(b, a), rat(-b + 2 * a, 2 * a), rat(-b - 2 * a, 2 * a)];
@@ -554,42 +564,40 @@ sub{font-size:.62em}
           { hint: chips([chip(HV + ' = ' + MINUS + frac(BV, '2' + AV), true), chip('Watch the minus sign!')]) })
       ]);
     }
-    return oneStep(big(eq) + ask('Axis of symmetry?'), 'Use ' + HV + ' = ' + MINUS + frac(BV, '2' + AV),
-      XV + ' = ' + hStr, wrongH.map(w => XV + ' = ' + w),
-      exl(cA('a = ' + num(a)) + ', ' + cB('b = ' + num(b)) + ' → ' + HV + ' = ' + MINUS + frac(num(b), '2(' + num(a) + ')') + ' = ' + ok(hStr)),
-      chips([chip(HV + ' = ' + MINUS + frac(BV, '2' + AV), true), chip('2' + AV + ' = ' + num(2 * a), true)]));
+    const fH = (bb, aa, m) => HV + ' = ' + (m === '' ? '' : MINUS) + frac(num(bb), '2(' + num(aa) + ')');
+    return mq(big(eq) + ask('Axis of symmetry?') + work, [
+      wstep('Put in ' + cA(AV) + ' and ' + cB(BV), fH(b, a), [fH(a, b), fH(b, a, ''), fH(-b, a), fH(c, a)],
+        exl(cA('a = ' + num(a)) + ', ' + cB('b = ' + num(b))) + exl(fH(b, a)), { hint: chips([chip(HV + ' = ' + MINUS + frac(BV, '2' + AV), true), chip(cA('a') + ' before ' + X2 + ', ' + cB('b') + ' before ' + XV, true)]) }),
+      wstep('Work it out', XV + ' = ' + hStr, wrongH.map(w => XV + ' = ' + w),
+        exl(HV + ' = ' + MINUS + frac(num(b), num(2 * a)) + ' = ' + ok(hStr)), { hint: chips([chip('bottom: 2 × ' + par(a) + ' = ' + num(2 * a), true), chip('watch the signs')]) })
+    ]);
   }
   function round5() {
-    return [genFindH('int1'), genFindH('intA'), genFindH('negA'), genFindH('unordered'), genFindH('frac'), genFindH('negA'), genFindH('unordered'), genFindH('frac')];
+    return [genFindH('int1'), genFindH('int1'), genFindH('intA'), genFindH('intA'), genFindH('negA'), genFindH('negA'), genFindH('unordered'), genFindH('frac')];
   }
 
   
   function genFindK(kind) {
     kind = kind || pick(['steps', 'stepsNeg', 'vertexHK', 'findC']);
     if (kind === 'findC') {
-      const a = pick([1, -1, 2, -2, 3]);
-      const h = NZ(-3, 3);
+      let a, h, k, c;
+      do { a = pick([1, 1, -1]); h = NZ(-3, 3); k = NZ(-5, 6); c = a * h * h + k; } while (!c || h === k);
       const b = -2 * a * h;
-      const k = NZ(-6, 8);
-      const c = a * h * h + k;
       const word = a > 0 ? 'minimum' : 'maximum';
       const eq = YV + ' = ' + (a === 1 ? '' : a === -1 ? MINUS : num(a)) + X2 + (b > 0 ? ' + ' + num(b) : ' ' + MINUS + ' ' + num(-b)) + XV + ' + ' + CV;
+      const inC = subQ(a, b, 0, CV), put = (v, y) => num(y) + inC(v).slice(YV.length), n0 = a * h * h + b * h;
       return mq(big(eq) + say('The ' + word + ' value is <b>' + num(k) + '</b>.') + ask('Find ' + CV) + work, [
-        wstep('Step 1: Find ' + HV + ' = ' + MINUS + frac(BV, '2' + AV), HV + ' = ' + num(h),
-          [HV + ' = ' + num(-h), HV + ' = ' + num(2 * h), HV + ' = ' + num(b), HV + ' = ' + num(h + 1), HV + ' = ' + num(h - 1)],
-          exl(HV + ' = ' + MINUS + frac(num(b), '2(' + num(a) + ')') + ' = ' + ok(num(h))),
-          { hint: chips([chip(HV + ' = ' + MINUS + frac(BV, '2' + AV), true)]) }),
-        wstep('Step 2: Put (' + num(h) + ', ' + num(k) + ') or ' + KV + ' = ' + MINUS + frac('Δ', '4' + AV), CV + ' = ' + num(c),
-          [CV + ' = ' + num(-c), CV + ' = ' + num(k), CV + ' = ' + num(c + 4), CV + ' = ' + num(k - a * h * h), CV + ' = ' + num(c - 2), CV + ' = ' + num(c + 2)],
-          exl(num(k) + ' = ' + num(a) + '(' + num(h) + ')<sup>2</sup> ' + (b > 0 ? '+ ' : MINUS + ' ') + num(Math.abs(b)) + '(' + num(h) + ') + ' + CV + ' → ' + ok(CV + ' = ' + num(c))),
-          { hint: chips([chip('Vertex (' + num(h) + ', ' + num(k) + ') is on the graph', true), chip('Or solve ' + MINUS + frac('Δ', '4' + AV) + ' = ' + num(k), true)]) })
+        wstep('Step 1: ' + HV + ' = ' + MINUS + frac(BV, '2' + AV), HV + ' = ' + num(h), [-h, 2 * h, b, h + 1, h - 1].map(v => HV + ' = ' + num(v)),
+          exl(HV + ' = ' + MINUS + frac(num(b), '2(' + num(a) + ')') + ' = ' + ok(num(h))), { hint: chips([chip(HV + ' = ' + MINUS + frac(BV, '2' + AV), true)]) }),
+        wstep('Step 2: Put in the vertex (' + num(h) + ', ' + num(k) + ')', put(h, k), [put(k, h), put(h, 0), put(-h, k)],
+          exl(XV + ' = ' + num(h) + ', ' + YV + ' = ' + num(k)) + exl(put(h, k)), { hint: chips([chip('the ' + word + ' value is ' + YV, true), chip('the vertex is on the graph')]) }),
+        wstep('Step 3: So ' + CV + ' = ?', CV + ' = ' + num(c), [-c, k + n0, k, c + 2, c - 2].map(v => CV + ' = ' + num(v)),
+          exl(num(k) + ' = ' + num(n0) + ' + ' + CV) + exl(CV + ' = ' + ok(num(c))), { hint: chips([chip('work out the numbers first'), chip(num(k) + ' = ' + num(n0) + ' + ' + CV, true)]) })
       ]);
     }
-    const a = kind === 'stepsNeg' ? pick([-1, -2]) : pick([1, 2, -1]);
-    const h = NZ(-3, 3);
+    let a, h, k, c;                                              // small numbers only: b² ≤ 36 and 4ac ≤ 32
+    do { a = kind === 'stepsNeg' ? -1 : 1; h = NZ(-3, 3); k = NZ(-6, 6); c = a * h * h + k; } while (!c || Math.abs(c) > 8 || h === k);
     const b = -2 * a * h;
-    const k = NZ(-6, 7);
-    const c = a * h * h + k;
     const delta = b * b - 4 * a * c;
     const eq = quadStr(a, b, c);
     const lbl = a > 0 ? 'Min value' : 'Max value';
@@ -597,41 +605,45 @@ sub{font-size:.62em}
 
     if (kind === 'vertexHK') {
       const vRight = pt(num(h), num(k));
-      return oneStep(big(eq) + ask('Vertex (' + HV + ', ' + KV + ') = ?'), 'Use ' + HV + ' = ' + MINUS + frac(BV, '2' + AV) + ' and ' + KV + ' = ' + MINUS + frac('Δ', '4' + AV),
-        vRight, [pt(num(-h), num(k)), pt(num(h), num(-k)), pt(num(k), num(h)), pt(num(h), num(c)), pt(num(h + 1), num(k))],
-        exl(HV + ' = ' + num(h) + ', Δ = ' + num(delta) + ', ' + KV + ' = ' + MINUS + frac(num(delta), num(4 * a)) + ' = ' + num(k) + ' → ' + ok(vRight)),
-        chips([chip(HV + ' = ' + MINUS + frac(BV, '2' + AV), true), chip(KV + ' = ' + MINUS + frac('Δ', '4' + AV), true)]));
+      const inH = subQ(a, b, c);
+      return mq(big(eq) + ask('Vertex = ?') + work, [
+        wstep('Step 1: ' + HV + ' = ' + MINUS + frac(BV, '2' + AV), HV + ' = ' + num(h), [-h, 2 * h, b, h + 1, h - 1].map(v => HV + ' = ' + num(v)),
+          exl(HV + ' = ' + MINUS + frac(num(b), '2(' + num(a) + ')') + ' = ' + ok(num(h))), { hint: chips([chip(HV + ' = ' + MINUS + frac(BV, '2' + AV), true)]) }),
+        wstep('Step 2: Put ' + XV + ' = ' + num(h) + ' in', inH(h), [inH(-h), inH(0), inH(b)], exl(inH(h)), { hint: chips([chip('every ' + XV + ' becomes (' + num(h) + ')', true)]) }),
+        wstep('Step 3: Vertex?', vRight, [pt(num(-h), num(k)), pt(num(h), num(-k)), pt(num(k), num(h)), pt(num(h), num(c))],
+          exl(valQ(a, b, c, h) + ' = ' + num(k)) + exl(ok(vRight)), { hint: chips([chip(valQ(a, b, c, h) + ' = ?', true)]) })
+      ]);
     }
     const dRight = 'Δ = ' + num(delta);
     const dWrongs = ['Δ = ' + num(b * b + 4 * a * c), 'Δ = ' + num(-delta), 'Δ = ' + num(b * b - 2 * a * c), 'Δ = ' + num(delta + 4), 'Δ = ' + num(delta - 4), 'Δ = ' + num(delta + 8)];
     const kRight = lbl + ' = ' + num(k);
     const kWrongs = [oth + ' = ' + num(k), lbl + ' = ' + num(-k), lbl + ' = ' + num(h), lbl + ' = ' + num(c), lbl + ' = ' + num(k + 2), lbl + ' = ' + num(k - 2)];
-    return mq(big(eq) + ask('Find Max / Min value') + work, [
-      wstep('Step 1: Find Δ = ' + sq(BV) + ' ' + MINUS + ' 4' + AV + CV, dRight, dWrongs,
-        exl('Δ = (' + num(b) + ')<sup>2</sup> ' + MINUS + ' 4(' + num(a) + ')(' + num(c) + ') = ' + ok(num(delta))),
-        { hint: chips([chip('Δ = ' + sq(BV) + ' ' + MINUS + ' 4' + AV + CV, true), chip('a=' + num(a) + ', b=' + num(b) + ', c=' + num(c))]) }),
-      wstep('Step 2: ' + KV + ' = ' + MINUS + frac('Δ', '4' + AV), kRight, kWrongs,
+    const dS = (bb, aa, cc, op) => 'Δ = (' + num(bb) + ')<sup>2</sup> ' + (op || MINUS) + ' 4(' + num(aa) + ')(' + num(cc) + ')', ac4 = 4 * a * c;
+    return mq(big(eq) + ask('Find the Max / Min value') + work, [
+      wstep('Step 1: Put into Δ = ' + sq(BV) + ' ' + MINUS + ' 4' + AV + CV, dS(b, a, c), [dS(b, a, -c), dS(b, a, c, '+'), dS(c, a, b)],
+        exl(dS(b, a, c)), { hint: chips([chip('Δ = ' + sq(BV) + ' ' + MINUS + ' 4' + AV + CV, true), chip('a = ' + num(a) + ', b = ' + num(b) + ', c = ' + num(c))]) }),
+      wstep('Step 2: Δ = ?', dRight, dWrongs, exl('Δ = ' + b * b + (ac4 < 0 ? ' + ' + -ac4 : ' ' + MINUS + ' ' + ac4) + ' = ' + ok(num(delta))), { hint: chips([chip('( )<sup>2</sup> first'), chip('then 4 × ' + AV + ' × ' + CV, true)]) }),
+      wstep('Step 3: ' + KV + ' = ' + MINUS + frac('Δ', '4' + AV), kRight, kWrongs,
         exl(KV + ' = ' + MINUS + frac(num(delta), '4(' + num(a) + ')') + ' = ' + ok(num(k)) + ' (' + (a > 0 ? AV + ' > 0 → Min' : AV + ' < 0 → Max') + ')'),
-        { hint: chips([chip(KV + ' = ' + MINUS + frac('Δ', '4' + AV), true), chip(a > 0 ? AV + ' > 0 → Min' : AV + ' < 0 → Max', true)]) })
+        { hint: chips([chip(KV + ' = ' + MINUS + frac('Δ', '4' + AV), true), chip(AV + ' > 0 → Min, ' + AV + ' < 0 → Max', true)]) })
     ]);
   }
   function round6() {
-    return [genFindK('steps'), genFindK('stepsNeg'), genFindK('vertexHK'), genFindK('steps'), genFindK('findC'), genFindK('stepsNeg'), genFindK('vertexHK'), genFindK('findC')];
+    return [genFindK('steps'), genFindK('steps'), genFindK('stepsNeg'), genFindK('vertexHK'), genFindK('vertexHK'), genFindK('findC'), genFindK('findC')];
   }
 
   
   function round7() {
     return [
       genRead('yint'),
-      genAC('fromEq'),
       genAC('sketchSign'),
-      genAC('numXint'),
-      genSym('simpleVertex'),
-      genVForm('yintTrap'),
+      genAC('fromEq'),
+      genVForm(pick(['vertex', 'ext'])),
+      genSym('rootsAxis'),
       genVForm('signGraph'),
-      genFindH('unordered'),
-      genFindK('stepsNeg'),
-      genFindK('findC')
+      genFindH('intA'),
+      genFindK('vertexHK'),
+      genFindK(pick(['steps', 'stepsNeg']))
     ];
   }
 <!--@learn-->

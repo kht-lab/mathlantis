@@ -421,7 +421,7 @@ html:not(.mx-phone) #bwrap .ft,html:not(.mx-phone) #bwrap .stl,html:not(.mx-phon
     ], { meta: { kind: 'miss', x } });
   }
   function round1() {
-    return [genMean(), genMean(), genMissMean(), genTwoMean(), genMean(), genMissMean(), genTwoMean(), genMean(), genMissMean(), genTwoMean()];
+    return [genMean(), genMean(), genMean(), genMissMean(), genMissMean(), genMissMean(), genTwoMean(), genTwoMean()];
   }
 
   /* ---------- Island 2: Median ---------- */
@@ -476,7 +476,7 @@ html:not(.mx-phone) #bwrap .ft,html:not(.mx-phone) #bwrap .stl,html:not(.mx-phon
     ], { meta: { kind: 'miss' } });
   }
   function round2() {
-    return [genMedOdd(true), genMedPos(), genMedEven(), genMedOdd(false), genMedEven(), genMedPos(), genMedOdd(true), genMedMiss(), genMedEven(), genMedMiss()];
+    return [genMedPos(), genMedOdd(true), genMedOdd(true), genMedOdd(false), genMedPos(), genMedEven(), genMedEven(), genMedEven(), genMedMiss(), genMedMiss()];
   }
 
   /* ---------- Island 3: Mode & stem-and-leaf ---------- */
@@ -545,7 +545,7 @@ html:not(.mx-phone) #bwrap .ft,html:not(.mx-phone) #bwrap .stl,html:not(.mx-phon
     ], { meta: { kind: 'stem-med' } });
   }
   function round3() {
-    return [genMode('one'), genStemRead(), genMode('two'), genStemMode(), genMode('none'), genStemMed(), genStemRead(), genMode(pick(['one', 'two', 'none'])), genStemMode(), genStemMed()];
+    return [genMode('one'), genMode('two'), genMode('none'), genStemRead(), genStemRead(), genStemMode(), genStemMode(), genStemMed(), genStemMed()];
   }
 
   /* ---------- Island 4: Best measure ---------- */
@@ -635,7 +635,7 @@ html:not(.mx-phone) #bwrap .ft,html:not(.mx-phone) #bwrap .stl,html:not(.mx-phon
     ], { meta: { kind: 'teams' } });
   }
   function round4() {
-    return [genMatch(), genDot('median'), genTeams(), genDot('mean'), genMatch(), genDot('mode'), genTeams(), genDot('median'), genMatch(), genTeams()];
+    return [genMatch(), genDot('mean'), genDot('mode'), genDot('median'), genTeams(), genDot('median'), genTeams(), genTeams()];
   }
 
   /* ---------- Island 5: Frequency table ---------- */
@@ -691,7 +691,7 @@ html:not(.mx-phone) #bwrap .ft,html:not(.mx-phone) #bwrap .stl,html:not(.mx-phon
     ], { meta: { kind: 'mean' } });
   }
   function round5() {
-    return [genFtMode(true), genFtMed(), genFtMean(), genFtMode(false), genFtMed(), genFtMean(), genFtMed(), genFtMode(true), genFtMean(), genFtMed()];
+    return [genFtMode(true), genFtMode(true), genFtMode(false), genFtMean(), genFtMean(), genFtMed(), genFtMed(), genFtMed()];
   }
 
   /* ---------- Island 6: Grouped data ---------- */
@@ -734,7 +734,7 @@ html:not(.mx-phone) #bwrap .ft,html:not(.mx-phone) #bwrap .stl,html:not(.mx-phon
     ], { meta: { kind: 'mean' } });
   }
   function round6() {
-    return [genMark(), genModal(true), genGMean(), genModal(false), genMark(), genGMean(), genModal(true), genMark(), genModal(false), genGMean()];
+    return [genModal(true), genModal(true), genModal(false), genMark(), genMark(), genGMean(), genGMean(), genGMean()];
   }
 
   /* ---------- Island 7: Quartiles & percentiles ---------- */
@@ -807,7 +807,7 @@ html:not(.mx-phone) #bwrap .ft,html:not(.mx-phone) #bwrap .stl,html:not(.mx-phon
     ], { meta: { kind: 'top' } });
   }
   function round7() {
-    return [genQTerm(), genCF(0), genTop(), genCF(2), genQTerm(), genTop(), genCF(1), genCF(), genQTerm(), genTop()];
+    return [genQTerm(), genQTerm(), genCF(1), genCF(0), genCF(2), genCF(), genTop(), genTop()];
   }
 
   /* ---------- Island 8: Changing the data ---------- */
@@ -856,7 +856,7 @@ html:not(.mx-phone) #bwrap .ft,html:not(.mx-phone) #bwrap .stl,html:not(.mx-phon
     ], { meta: { kind: 'sym' } });
   }
   function round8() {
-    return [genShift(), genCombo(), genSym(), genCombo(), genShift(), genSym(), genCombo(), genShift(), genCombo(), genSym()];
+    return [genShift(), genShift(), genShift(), genCombo(), genCombo(), genCombo(), genSym(), genSym()];
   }
 
   /* ---------- Island 9: Weighted mean ---------- */
@@ -913,7 +913,7 @@ html:not(.mx-phone) #bwrap .ft,html:not(.mx-phone) #bwrap .stl,html:not(.mx-phon
     ], { meta: { kind: 'w-mental' } });
   }
   function round9() {
-    return [genWIdea('more'), genWForm(), genWMental(), genWIdea('closer'), genWForm(), genWIdea('equal'), genWMental(), genWForm(), genWMental(), genWForm()];
+    return [genWIdea('more'), genWIdea('closer'), genWIdea('equal'), genWForm(), genWForm(), genWMental(), genWMental(), genWMental()];
   }
 
   /* ---------- Island 10: Boss (one from each island + one more) ---------- */

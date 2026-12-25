@@ -520,7 +520,8 @@
       check: { ans: 'R' }
     };
   }
-  function round5() { return [genTransformTF(1), genSignTF(2), genTransformTF(3), genWhichTrue(4), genSignTF(5), genTransformTF(6), genWhichTrue(7), genSignTF(8), genTransformTF(9), genWhichTrue(10)]; }
+  /* change both sides → sign of y → which one is true (the exam question) */
+  function round5() { return [genTransformTF(1), genTransformTF(2), genTransformTF(3), genSignTF(4), genSignTF(5), genSignTF(6), genWhichTrue(7), genWhichTrue(8), genWhichTrue(9)]; }
 
    
   const XV = V('x');
@@ -568,12 +569,12 @@
   function genSolve(two) {
     let a, b, c, d, m, k;
     for (let n = 0; n < 500; n++) {
-      m = pick([-6, -5, -4, -3, -2, 2, 3, 4, 5, 6, 7, -7, 8]);
-      k = Math.random() < 0.75 ? ri(-6, 9) : ri(-35, 45) / 10;
+      m = pick([-5, -4, -3, -2, 2, 3, 4, 5]);
+      k = ri(-6, 8);                                             // whole numbers, small enough to do in the head
       if (!Number.isInteger(Math.round(m * k * 1e6) / 1e6)) continue;
       if (two) { c = pick([-5, -4, -3, -2, -1, 1, 2, 3, 4, 5]); a = c + m; if (a === 0) continue; } else { a = m; c = 0; }
-      b = ri(-15, 15); if (!two && b === 0) continue;
-      d = Math.round(b + m * k); if (Math.abs(d) > 40) continue;
+      b = ri(-9, 9); if (!b) continue;
+      d = Math.round(b + m * k); if (!d || Math.abs(d) > 20) continue;
       break;
     }
     const R = pick(SG4), R2 = m < 0 ? FLIP[R] : R, rhsTerms = two ? (Math.random() < 0.5 ? [[d, ''], [c, 'x']] : [[c, 'x'], [d, '']]) : [[d, '']];
@@ -595,10 +596,10 @@
   function genBrackets() {
     let a, b, c, d, M, RHS, k;
     for (let t = 0; t < 800; t++) {
-      a = ri(2, 6); c = ri(2, 6); if (a === c) continue;
-      b = pick([-6, -5, -4, -3, -2, -1, 1, 2, 3, 4, 5, 6]); d = pick([-6, -5, -4, -3, -2, -1, 1, 2, 3, 4, 5, 6]);
+      a = ri(2, 5); c = ri(2, 5); if (a === c) continue;
+      b = pick([-5, -4, -3, -2, -1, 1, 2, 3, 4, 5]); d = pick([-5, -4, -3, -2, -1, 1, 2, 3, 4, 5]);
       M = a - c; RHS = c * d - a * b; k = RHS / M;
-      if (nice1(k) && Math.abs(k) <= 20) break;
+      if (Number.isInteger(k) && Math.abs(k) <= 10 && RHS) break;
     }
     const R = pick(SG4);
     const top = iq(brk(a, ex([[1, 'x'], [b, '']])), R, brk(c, ex([[1, 'x'], [d, '']])));
@@ -612,17 +613,18 @@
       html: chips([chip('x terms left, numbers right'), chip(ex([[a, 'x'], [-c, 'x']]) + ' = ' + ex([[M, 'x']]), true)])
     })));
   }
-  function round6() { return [genSolve(false), genSolve(true), genBrackets(), genSolve(false), genSolve(true), genBrackets()]; }
+  function round6() { return [genSolve(false), genSolve(false), genSolve(true), genSolve(true), genBrackets(), genBrackets()]; }
 
    
   const crossChip = n => chip(num(n) + ' moves across → × ' + par(n));
-  function genFracOne(forceNeg) {
+  function genFracOne() {
     let n, p, q, k, r;
     for (let t = 0; t < 800; t++) {
-      n = forceNeg ? pick([-2, -3, -5]) : pick([2, 3, 5, 7, -2, -3]);
-      p = ri(1, 6); k = ri(-6, 9); q = ri(-9, 9);
+      n = pick([2, 3, 5]);                                       // no negative denominators (the exam has none)
+      p = ri(1, 5); k = ri(-6, 8); q = ri(-9, 9);
       if (!q || (p * k + q) % n !== 0) continue;
-      r = (p * k + q) / n; break;
+      r = (p * k + q) / n; if (!r || Math.abs(r) > 9) continue;
+      break;
     }
     const R = pick(SG4), Rn = n < 0 ? FLIP[R] : R, inner = ex([[p, 'x'], [q, '']]);
     const top = iq(frac(inner, num(n)), R, num(r));
@@ -630,7 +632,7 @@
       wstep('Move ' + num(n) + ' to the other side', iq(inner, Rn, num(n * r)),
         [iq(inner, FLIP[Rn], num(n * r)), iq(inner, Rn, num(r)), iq(inner, Rn, num(n + r))],
         chips([crossChip(n), chip(num(r) + ' × ' + par(n) + ' = ' + num(n * r), true)].concat(n < 0 ? [chip('× a NEGATIVE → FLIP!')] : [])),
-        { flip: n < 0, hint: chips([crossChip(n), chip('× a positive → sign stays · × a NEGATIVE → FLIP!')]) }),
+        { flip: n < 0, hint: chips([crossChip(n), chip('× a positive → sign stays')]) }),
       wstep('Move the terms', iq(ex([[p, 'x']]), Rn, num(n * r - q)),
         [iq(ex([[p, 'x']]), Rn, num(n * r + q)), iq(ex([[p, 'x']]), FLIP[Rn], num(n * r - q)), iq(ex([[p, 'x']]), Rn, num(q - n * r))],
         chips([chip('Change side → change sign')]) + '<div class="exl sml">' + iq(ex([[p, 'x']]), Rn, num(n * r - q)) + '</div>',
@@ -639,14 +641,14 @@
     if (p !== 1) steps.push(finalStep('Divide both sides by ' + p, Rn, k, [n * r - q - p, (n * r - q) * p], p, chips([divChip(p)]), n * r - q));
     return mq(workBoard(top), steps);
   }
-  function genFracLin(forceNeg) {   
+  function genFracLin() {   
     let n, p, q, s, t, M, RHS, k;
     for (let z = 0; z < 2000; z++) {
-      n = forceNeg ? pick([-2, -3]) : pick([2, 3, 5, 2, 3]);
-      p = ri(1, 7); q = ri(-9, 9); s = pick([-2, -1, 1, 2, 3]); t = ri(-9, 9);
+      n = pick([2, 3, 5, 2, 3]);
+      p = ri(1, 5); q = ri(-9, 9); s = pick([-1, 1, 2]); t = ri(-5, 5);
       if (!q || !t) continue;
-      M = p - n * s; RHS = n * t - q; if (!M) continue;
-      k = RHS / M; if (nice1(k) && Math.abs(k) <= 15) break;
+      M = p - n * s; RHS = n * t - q; if (!M || !RHS) continue;
+      k = RHS / M; if (Number.isInteger(k) && Math.abs(k) <= 10) break;
     }
     const R = pick(SG4), Rn = n < 0 ? FLIP[R] : R, i1 = ex([[p, 'x'], [q, '']]), i2 = ex([[s, 'x'], [t, '']]);
     const top = iq(frac(i1, num(n)), R, i2);
@@ -654,7 +656,7 @@
       wstep('Move ' + num(n) + ' to the other side', iq(i1, Rn, brk(n, i2)),
         [iq(i1, FLIP[Rn], brk(n, i2)), iq(i1, Rn, i2), iq(brk(n, i1), Rn, i2)],
         chips([crossChip(n), chip(brk(n, i2), true)].concat(n < 0 ? [chip('× a NEGATIVE → FLIP!')] : [])),
-        { flip: n < 0, hint: chips([crossChip(n), chip('× a positive → sign stays · × a NEGATIVE → FLIP!')]) }),
+        { flip: n < 0, hint: chips([crossChip(n), chip('× a positive → sign stays')]) }),
       wstep('Expand the brackets', iq(i1, Rn, ex([[n * s, 'x'], [n * t, '']])),
         [iq(i1, Rn, ex([[n * s, 'x'], [t, '']])), iq(i1, Rn, ex([[n * s, 'x'], [-n * t, '']])), iq(i1, Rn, ex([[s, 'x'], [n * t, '']]))],
         chips([chip('Multiply EVERY term inside'), chip(par(n) + ' × ' + par(t) + ' = ' + num(n * t), true)]),
@@ -666,12 +668,12 @@
   }
   function genFracTwo() {   
     let m, n, p, q, s, t, A, B, C, Dd, M, k;
-    const PAIRS = [[2, 3], [3, 2], [2, 5], [5, 2], [3, 5], [5, 3], [2, 7], [3, 7]];
+    const PAIRS = [[2, 3], [3, 2], [2, 5], [5, 2]];
     for (let z = 0; z < 2000; z++) {
       [m, n] = pick(PAIRS);
-      p = ri(1, 6); s = ri(1, 6); q = ri(-9, 9); t = ri(-9, 9); if (!q || !t) continue;
+      p = ri(1, 4); s = ri(1, 4); q = ri(-5, 5); t = ri(-5, 5); if (!q || !t) continue;
       A = n * p; B = n * q; C = m * s; Dd = m * t; M = A - C; if (!M) continue;
-      k = (Dd - B) / M; if (nice1(k) && Math.abs(k) <= 15) break;
+      k = (Dd - B) / M; if (k && Number.isInteger(k) && Math.abs(k) <= 10) break;
     }
     const R = pick(SG4), i1 = ex([[p, 'x'], [q, '']]), i2 = ex([[s, 'x'], [t, '']]);
     const top = iq(frac(i1, '<b class="dn1">' + m + '</b>'), R, frac(i2, '<b class="dn2">' + n + '</b>'));
@@ -689,7 +691,7 @@
       html: chips([chip('x terms left, numbers right'), chip(ex([[A, 'x'], [-C, 'x']]) + ' = ' + ex([[M, 'x']]), true)])
     })));
   }
-  function round7() { return [genFracOne(false), genFracLin(false), genFracTwo(), genFracOne(true), genFracLin(true), genFracTwo()]; }
+  function round7() { return [genFracOne(), genFracOne(), genFracLin(), genFracLin(), genFracTwo(), genFracTwo()]; }
 
    
   function intAnswer(R, k) {
@@ -744,7 +746,7 @@
   function round8() { return [genDig(), genDig(), genPositive(), genDig(), genPositive(), genDig()]; }
 
    
-  function round9() { return [genSolve(true), genBrackets(), genFracOne(true), genFracLin(false), genDig(), genFracTwo(), genPositive()]; }
+  function round9() { return [genSolve(true), genDig(), genBrackets(), genPositive(), genFracOne(), genFracLin(), genFracTwo()]; }
 
    
   const L42 = [
@@ -766,12 +768,6 @@
         later(900, () => { $$('#lcard .dn1, #lcard .dn2').forEach(e => e.classList.add('glow2')); $('#lx').innerHTML = '<span class="dn1">2</span> → right &nbsp;·&nbsp; <span class="dn2">3</span> → left'; });
         later(2000, () => { $('#lw').innerHTML = '<div class="wl"><b class="dn2">3</b>(5' + XV + ' + 8) &lt; <b class="dn1">2</b>(4' + XV + ' + 25)</div>'; SFX.right(); });
         later(2900, () => { $('#lsub').innerHTML = 'Then expand the brackets'; });
-      },
-      c => {
-        c.innerHTML = '<div class="raft" style="max-width:340px"><div class="board"><div class="expr sm qtop">' + frac('5' + XV + ' + 1', MINUS + '2') + ' &gt; 3</div><div class="work" id="lw"></div></div><div class="logs"></div></div>' + pondHTML('lg') +
-          '<p class="lcap">Negative crosses over? → <b>FLIP!</b></p><p class="lsub" id="lsub">&nbsp;</p>';
-        $('#lg').innerHTML = gator('shut look');
-        later(1100, () => { $('#lw').innerHTML = '<div class="wl">5' + XV + ' + 1 <b class="gc flipped" style="display:inline-block">&lt;</b> ' + MINUS + '6</div>'; $('#lg').innerHTML = gator('spin'); later(60, () => { const g = $('#lg .gator'); g && g.classList.add('chomp'); }); SFX.chomp(); $('#lsub').innerHTML = '3 × (−2) = −6, and <b>&gt;</b> becomes <b>&lt;</b>'; });
       }
     ],
     [ 

@@ -283,17 +283,17 @@ sub{font-size:.62em}
     }
     return genDiv('first');
   }
-  function round1() { return [genDiv('first'), genDiv('first'), genDiv('zero'), genDiv('second'), genDiv('first'), genDiv('second'), genDiv('first'), genDiv('zero')]; }
+  function round1() { return [genDiv('first'), genDiv('first'), genDiv('first'), genDiv('second'), genDiv('second'), genDiv('second'), genDiv('zero'), genDiv('zero')]; }
 
   /* ===== Island 2: Shape (dividend = divisor × quotient + remainder) ===== */
   const H_ALG = () => chips([chip(W_('dividend') + ' = ' + cD('divisor') + ' × ' + cQ('quotient') + ' + ' + cR('remainder'), true)]);
   const rTail = R => (typeof R === 'number' ? sgnN(R) : ' + (' + R + ')');
   const rWord = R => (typeof R === 'number' ? num(R) : R);
   const rFlip = R => (typeof R === 'number' ? sgnN(-R) : ' ' + MINUS + ' (' + R + ')');
-  function genShape(kind) {
+  function genShape(kind, simple) {
     kind = kind || pick(['dividend', 'divisor', 'name']);
     if (kind === 'dividend') {
-      const t = pick(['lin', 'lin', 'mx', 'quad']);
+      const t = simple ? 'lin' : pick(['mx', 'quad']);
       let D, Q, R;
       if (t === 'lin') { D = divH(NZ(-6, 6)); Q = Math.random() < .6 ? PH({ 2: pick([1, 2, 3]), 1: NZ(-7, 7), 0: NZ(-9, 9) }) : lin(pick([1, 2, 3, 5]), NZ(-9, 9)); R = NZ(-12, 12); }
       else if (t === 'mx') { D = lin(pick([2, 3]), NZ(-3, 3)); Q = PH({ 2: 1, 1: NZ(-5, 5), 0: NZ(-6, 6) }); R = NZ(-9, 9); }
@@ -330,7 +330,7 @@ sub{font-size:.62em}
         exl(W_('dividend') + ' = ' + cD('divisor') + ' × ' + cQ('quotient') + ' + ' + cR('remainder')) + exl(ok(right2)), H_ALG(), { target: '.ld' })
     ], { meta: { kind: 'shape', type: 'name', P, role } });
   }
-  function round2() { return [genShape('dividend'), genShape('name'), genShape('dividend'), genShape('divisor'), genShape('name'), genShape('dividend'), genShape('divisor'), genShape('divisor')]; }
+  function round2() { return [genShape('name'), genShape('name'), genShape('dividend', true), genShape('dividend', true), genShape('dividend', true), genShape('dividend'), genShape('dividend')]; }
 
   /* ===== Island 3: Remainder theorem ===== */
   const fv = h => fc('f', h);
@@ -356,9 +356,10 @@ sub{font-size:.62em}
   function pickCubic(vals) {
     for (let t = 0; t < 800; t++) {
       const v = pick(vals), big3 = Math.abs(v) <= 1;
-      const m = { 3: big3 ? pick([1, 2, 3, -1]) : 1, 2: Math.random() < .25 ? 0 : NZ(-4, 4), 1: Math.random() < .2 ? 0 : NZ(-6, 6), 0: NZ(-9, 9) };
+      const m = { 3: big3 ? pick([1, 1, 2]) : 1, 2: NZ(-3, 3), 1: NZ(-5, 5), 0: NZ(-9, 9) };
+      if (!big3 || Math.random() < .5) m[pick([1, 2])] = 0;       // three terms only when we put in 2 or −2
       const val = evalM(m, v);
-      if (Math.abs(val) > 30 || val === evalM(m, -v)) continue;
+      if (Math.abs(val) > 20 || val === evalM(m, -v)) continue;
       return { m, v, val };
     }
     return { m: { 3: 1, 2: -2, 1: 1, 0: 1 }, v: 2, val: 3 };
@@ -422,22 +423,22 @@ sub{font-size:.62em}
     const L = pick(['k', 'k', 'p', 'a']);
     for (let t = 0; t < 1500; t++) {
       let terms, v, K = NZ(-8, 9);
-      if (kind === 'c') { v = pick([1, 2, 3, -1, -2]); terms = [[1, 2], [NZ(-5, 5), 1], [{ L, s: pick([1, -1]) }, 0]]; }
+      if (kind === 'c') { v = pick([1, 2, 3, -1, -2]); terms = [[1, 2], [NZ(-5, 5), 1], [{ L, s: 1 }, 0]]; }
       else if (kind === 'p') { v = pick([1, 2, 3, -1, -2, -3]); terms = [[1, 2], [{ L, s: 1 }, 1], [NZ(-9, 9), 0]]; }
       else if (kind === 'lead') { v = pick([1, -1, 2, -2]); terms = [[{ L, s: 1 }, 2], [NZ(-6, 6), 1], [NZ(-9, 9), 0]]; }
-      else { v = pick([1, -1, 2, 2]); terms = [[1, 3], [{ L, s: 1 }, 2], [NZ(-7, 7), 1], [NZ(-9, 9), 0]]; }
+      else { v = pick([1, -1, 2, 2]); terms = [[1, 3], [{ L, s: 1 }, 2], [NZ(-5, 5), 1], [NZ(-9, 9), 0]]; }
       let known = 0, mU = 0;
       terms.forEach(([c, p]) => { if (isU(c)) mU = c.s * Math.pow(v, p); else known += c * Math.pow(v, p); });
       const r = kind === 'fac' ? 0 : known + mU * K;
       if (kind === 'fac') {   /* x³ + b x² + K x + c, divisible by x − v: choose K, then c */
-        v = pick([1, 2, -1, -2]); const b = NZ(-5, 5); K = NZ(-8, 8);
+        v = pick([1, 2, -1, -2]); const b = NZ(-3, 3); K = NZ(-6, 6);
         const c = -(Math.pow(v, 3) + b * v * v + K * v);
-        if (!c || Math.abs(c) > 40) continue;
+        if (!c || Math.abs(c) > 20 || v ** 3 + b * v * v + c === 0) continue;
         terms = [[1, 3], [b, 2], [{ L, s: 1 }, 1], [c, 0]];
         known = Math.pow(v, 3) + b * v * v + c; mU = v;
         return { terms, v, K, r: 0, known, mU, L };
       }
-      if (!mU || !r || Math.abs(r) > 30 || Math.abs(known) > 30 || r === known) continue;
+      if (!mU || !r || !known || Math.abs(r) > 20 || Math.abs(known) > 15 || r === known) continue;
       return { terms, v, K, r, known, mU, L };
     }
     return { terms: [[1, 2], [2, 1], [{ L: 'k', s: -1 }, 0]], v: 2, K: 7, r: 1, known: 8, mU: -1, L: 'k' };
@@ -457,12 +458,14 @@ sub{font-size:.62em}
       stp('Which equation?', eqR, eqWrong, exl(divH(v) + ' = 0 <span class="ar">→</span> ' + XV + ' = ' + vh) + exl(ok(eqR)),
         factor ? chips([chip('factor <span class="ar">→</span> remainder is 0', true), chip('divisor = 0, solve for ' + XV)]) : H_ZERO(), onWork(eqR)),
       stp('Put in ' + XV + ' = ' + vh, subR, subW, exl(ok(subR)), chips([chip('every ' + XV + ' becomes (' + vh + ')', true), chip('the right side: ' + num(r))]), onWork(subR)),
+      stp('Tidy up', tidy, [[mU, -known, r], [-mU, known, r], [mU, known, -r || v], [mU, known + 2, r]].map(q => coefL(q[0], U) + sgnN(q[1]) + ' = ' + num(q[2])),
+        exl(subR) + exl(ok(tidy)), chips([chip('work out the numbers: = ' + num(known)), chip('then the ' + U + ' term', true)]), onWork(tidy)),
       stp('So ' + U + ' = ?', U + ' = ' + num(K), ansW.map(x => U + ' = ' + num(x)),
-        exl(subR) + exl(tidy) + exl(U + ' = ' + ok(num(K))), chips([chip('work out the numbers first'), chip('move them to the other side, then ÷', true)]), onWork(tidy + ' <span class="ar">→</span> ' + U + ' = ' + num(K)))
+        exl(tidy) + exl(U + ' = ' + ok(num(K))), chips([chip('move the number to the other side'), chip('then ÷ the number in front of ' + U, true)]), onWork(U + ' = ' + num(K)))
     ], { meta: { kind: factor ? 'fac' : 'k', type: factor ? 'k' : 'find', v, K, r } });
   }
   function genK(kind) { kind = kind || pick(['c', 'p', 'lead', 'cub']); return kSteps(kProblem(kind), false); }
-  function round4() { return [genK('c'), genK('c'), genK('p'), genK('p'), genK('lead'), genK('cub'), genK('c'), genK('p')]; }
+  function round4() { return [genK('c'), genK('c'), genK('p'), genK('p'), genK('p'), genK('lead'), genK('cub')]; }
 
   /* ===== Island 5: Factor? ===== */
   function genFac(kind) {
@@ -472,10 +475,10 @@ sub{font-size:.62em}
       for (let t = 0; t < 2000; t++) {
         const tr = pick([1, 2, -1, -2, 3]), p = NZ(-4, 4), q = NZ(-5, 5);
         const m = { 3: 1, 2: p - tr, 1: q - p * tr, 0: -q * tr };
-        if (Object.keys(m).some(k => Math.abs(m[k]) > 15) || !m[0]) continue;
+        if (Object.keys(m).some(k => Math.abs(m[k]) > 9) || !m[0]) continue;
         const yes = Math.random() < .5, a = yes ? tr : pick([1, 2, -1, -2].filter(x => x !== tr));
         const val = evalM(m, a);
-        if (Math.abs(val) > 40 || (!yes && !val) || Math.abs(a) === 3 && !yes) continue;
+        if (Math.abs(val) > 20 || (!yes && !val) || Math.abs(a) === 3 || (Math.abs(a) === 2 && m[1] && m[2])) continue;   // easy numbers: no 3³, and three terms only for ±2
         const D = divH(a), vh = num(a);
         const working = exl(fv(vh) + ' = ' + subP(m, vh)) + exl('= ' + valLine(m, a)) + exl('= ' + ok(num(val)));
         const wv = wrongN(val, val ? [0, evalM(m, -a), -val] : [evalM(m, -a), 2, -2, 4].filter(x => x));
@@ -511,15 +514,15 @@ sub{font-size:.62em}
     let m, n;
     do { m = pick([2, 3, 4, 5]); n = NZ(-4, 4); } while (gcd(m, n) !== 1 || Math.abs(n) === m);
     return mq(ask(fv(fracH(n, m)) + ' = 0') + say('Which must be a factor of ' + FXF + '?'), [
-      stp('Which is a factor?', lin(m, -n), [lin(m, n), lin(n, -m), divH(n)],
+      stp('Which is a factor?', lin(m, -n), [lin(m, n), lin(Math.abs(n), n < 0 ? m : -m), divH(n)],
         exl(fv(fracH(n, m)) + ' = 0 <span class="ar">→</span> ' + ok(lin(m, -n)) + ' is a factor'), chips([chip('check: which one = 0 when ' + XV + ' = ' + fracH(n, m) + '?', true)]))
     ], { meta: { kind: 'fac', type: 'frac', m, n } });
   }
-  function round5() { return [genFac('zero'), genFac('zero'), genFac('test'), genFac('test'), genFac('k'), genFac('test'), genFac('k'), genFac('zero')]; }
+  function round5() { return [genFac('zero'), genFac('zero'), genFac('zero'), genFac('test'), genFac('test'), genFac('test'), genFac('k'), genFac('k')]; }
 
   /* ===== Boss: everything ===== */
   function round6() {
-    return shuffle([genDiv(pick(['first', 'second'])), genDiv('zero'), genShape(pick(['dividend', 'divisor'])), genShape('name'), genRem('mx'), genRem('calc'), genK(), genFac('test'), genFac(pick(['k', 'zero']))]);
+    return [genDiv('second'), genShape('name'), genShape('dividend', true), genRem(pick(['pm', 'mx'])), genFac('zero'), genRem('calc'), genFac('test'), genK('p'), genFac('k')];
   }
 
 <!--@learn-->

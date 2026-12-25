@@ -294,23 +294,33 @@ sub{font-size:.62em}
     return mq(garea(g(false)) + work + slotLine('Slope of AB ='), slopeSteps(P), { meta: { kind: 'calc', P } });
   }
   function round1() {
-    return shuffle([genSign('pos'), genSign('neg'), genSign('zero'), genSign('und'), genSign(pick(['pos', 'neg'])), genCalc(), genCalc(), genCalc(), genCalc()]);
+    return shuffle([genSign('pos'), genSign('neg'), genSign('zero'), genSign('und')]).concat([genCalc(), genCalc(), genCalc(), genCalc()]);
   }
 
    
-  function genMid() {
+  /* guided = x-coordinate first, then the y-coordinate; later the whole point at once */
+  function genMid(guided) {
     let x1, y1, x2, y2;
     do { x1 = ri(0, 8); x2 = ri(0, 8); y1 = ri(0, 8); y2 = ri(0, 8); } while ((x1 + x2) % 2 || (y1 + y2) % 2 || Math.abs(x1 - x2) < 2 || Math.abs(y1 - y2) < 2);
     const mx = (x1 + x2) / 2, my = (y1 + y2) / 2, right = pt(mx, my);
     const wrong = [pt(Math.abs(x2 - x1) / 2, Math.abs(y2 - y1) / 2), pt(x1 + x2, y1 + y2), pt(my, mx), pt(mx + 1, my), pt(mx, my - 1), pt(mx - 1, my + 1)];
     const g = (d, mid) => plane({ pts: [[x1, y1, 'A' + pp(x1, y1)], [x2, y2, 'B' + pp(x2, y2)]].concat(mid ? [[mx, my, 'M', '#1E9E6A']] : []), segs: [[x1, y1, x2, y2]], dark: d });
+    if (guided) {
+      const one = (v, p, q, m, last) => {
+        const ln = V(v) + ' = ' + frac(num(p) + ' + ' + num(q), 2) + ' = ' + num(m);
+        return { tip: v + '-coordinate of the mid-point?', layout: 'four', target: '#work', opts: lineOpts(num(m), [num(p + q), num(Math.abs(p - q) / 2), num(m + 1), num(m - 1)]), ans: 'R', append: ln,
+          right: () => { appendWork(ln); if (last) { appendWork('M = ' + right, 'ok'); setG(g(false, true)); } },
+          hint: chips([chip('ADD the two ' + v + '-coordinates, then ÷ 2'), chip(frac(num(p) + ' + ' + num(q), 2), true)]), explain: exl(ln) };
+      };
+      return mq(garea(g(false)) + work, [one('x', x1, x2, mx), one('y', y1, y2, my, true)], { meta: { kind: 'mid', ans: [mx, my] } });
+    }
     return mq(garea(g(false)) + slotLine('Mid-point of AB:'), [
       { tip: 'Find the mid-point', layout: 'four', opts: lineOpts(right, wrong), ans: 'R', right: () => { fillSlot(right); setG(g(false, true)); },
         hint: chips([chip('mid-point = (' + frac(XV + '<sub>1</sub> + ' + XV + '<sub>2</sub>', 2) + ', ' + frac(YV + '<sub>1</sub> + ' + YV + '<sub>2</sub>', 2) + ')', true), chip('ADD, then ÷ 2')]),
         explain: g(true, true) + '<div class="exl sml">(' + frac(num(x1) + ' + ' + num(x2), 2) + ', ' + frac(num(y1) + ' + ' + num(y2), 2) + ') = ' + right + '</div>' }
     ], { meta: { kind: 'mid', ans: [mx, my] } });
   }
-  function round2() { return [genMid(), genMid(), genMid(), genMid(), genMid(), genMid(), genMid(), genMid()]; }
+  function round2() { return [genMid(true), genMid(true), genMid(true), genMid(false), genMid(false), genMid(false), genMid(false)]; }
 
    
   const TM = [Q(2), Q(3), Q(-2), Q(-3), Q(4), Q(1, 2), Q(-1, 2), Q(1, 3), Q(-1, 3), Q(2, 3)];
@@ -338,7 +348,7 @@ sub{font-size:.62em}
           : '<div class="exl sml">' + qH(m) + ' × ' + qP(m2) + ' = ' + qH(prod) + '</div>' + chips([chip(ans === 'perp' ? '= −1' + ARR + 'perpendicular' : 'not the same, not −1' + ARR + 'neither')])) }
     ], { meta: { kind: 'check', ans } });
   }
-  function round3() { return shuffle([genPara(false), genPara(false), genPara(false), genPara(true), genPara(true), genPara(true), genCheck(), genCheck(), genCheck()]); }
+  function round3() { return [genPara(false), genPara(false), genPara(true), genPara(true), genPara(true), genCheck(), genCheck(), genCheck()]; }
 
    
   const LM = [Q(2), Q(3), Q(-2), Q(-3), Q(4), Q(-1), Q(1, 2)];
@@ -373,7 +383,7 @@ sub{font-size:.62em}
         explain: g(true) + chips([chip(V('m') + ' = ' + qH(m) + ', ' + V('c') + ' = ' + num(c), true)]) + '<div class="exl sml">' + right + '</div>' }
     ], { meta: { kind: 'eqmc' } });
   }
-  function round4() { return shuffle([genReadMC('m'), genReadMC('m', true), genReadMC('c'), genReadMC('c', true), genReadMC(pick(['m', 'c'])), genHV('h'), genHV('v'), genEqMC(), genEqMC()]); }
+  function round4() { return [genReadMC('m'), genReadMC('c'), genReadMC('m', true), genReadMC('c', true), genEqMC(), genEqMC(), genHV('h'), genHV('v')]; }
 
    
   const FM = [Q(1), Q(-1), Q(2), Q(-2), Q(3)];
@@ -388,7 +398,17 @@ sub{font-size:.62em}
     const m = pick(FM); let x1, y1; do { x1 = ri(1, 5); y1 = ri(1, 5); } while (x1 === y1);
     return mq(say('Slope = ' + qH(m)) + say('Through P' + pt(x1, y1)) + work, forgeSteps(m, x1, y1), { meta: { kind: 'forge', m, x1, y1 } });
   }
-  function round5() { return [genForge(), genForge(), genForge(), genForge(), genForge(), genForge(), genForge(), genForge()]; }
+  /* The exam question: a line // or ⊥ to a given line, through a given point. Slope first, then the same formula. */
+  function genLineTo(perp) {
+    const m1 = pick(perp ? [Q(2), Q(3), Q(-2), Q(1, 2), Q(-1, 3)] : [Q(2), Q(3), Q(-2), Q(-3), Q(4)]), m = perp ? perpQ(m1) : m1, SL = v => 'slope of ' + L2 + ' = ' + v;
+    let x1, y1; do { x1 = ri(1, 5); y1 = ri(1, 5); } while (x1 === y1);
+    return mq(say(L1 + ': ' + lin(m1, 0) + constT(pick([1, 3, 5, -2, -4]))) + say(L2 + ' ' + (perp ? '⊥' : '//') + ' ' + L1 + ', and ' + L2 + ' passes through P' + pt(x1, y1)) + work, [
+      wstep('Slope of L2?', SL(qH(m)), [m1, qneg(m1), Q(m1.d, m1.n), perpQ(m1)].map(v => SL(qH(v))),
+        (perp ? '<div class="exl sml">' + qH(m1) + ' × ' + qP(m) + ' = −1</div>' : '') + chips([chip(perp ? 'upside down + change the sign' : 'parallel lines: SAME slope')]),
+        { hint: chips([chip('slope of ' + L1 + ' = the number in front of ' + XV, true)]) + TWIN_HINT() })
+    ].concat(forgeSteps(m, x1, y1, 'Equation of L2?')), { meta: { kind: 'lineto', m, x1, y1 } });
+  }
+  function round5() { return [genForge(), genForge(), genForge(), genForge(), genLineTo(false), genLineTo(true), genLineTo(true)]; }
 
    
   const BM = [Q(1), Q(2), Q(3), Q(-1), Q(-2)];
@@ -397,7 +417,7 @@ sub{font-size:.62em}
     return mq(say('A' + pt(P0.x1, P0.y1) + ' and B' + pt(P0.x2, P0.y2)) + work,
       slopeSteps(P0, true).concat(forgeSteps(P0.m, P0.x1, P0.y1, 'Use m and point A')), { meta: { kind: 'bridge', P: P0 } });
   }
-  function round6() { return [genBridge(), genBridge(), genBridge(), genBridge(), genBridge(), genBridge()]; }
+  function round6() { return [genBridge(), genBridge(), genBridge(), genBridge(), genBridge()]; }
 
    
   function genGSlope() {
@@ -410,13 +430,17 @@ sub{font-size:.62em}
     ], { meta: { kind: 'gslope', A, B } });
   }
   function genGInt(ask) {
-    let a, b; do { a = NZ(-4, 4); b = NZ(-4, 4); } while (Math.abs(a) === Math.abs(b));   
+    let a, b; do { a = NZ(-4, 4); b = NZ(-4, 4); } while (Math.abs(a) === Math.abs(b) || Math.abs(gnorm(b, a, -a * b)[ask === 'x' ? 0 : 1]) === 1);   
     const [A, B, C] = gnorm(b, a, -a * b), r = ask === 'x' ? a : b, o = ask === 'x' ? b : a;
     const sub = ask === 'x' ? ex([[A, 'x'], [C, '']]) + ' = 0' : ex([[B, 'y'], [C, '']]) + ' = 0';
-    return mq(big(gTxt(A, B, C)) + slotLine(V(ask) + '-intercept ='), [
-      { tip: ask + '-intercept?', layout: 'four', opts: lineOpts(num(r), [num(o), num(-r), num(C), num(-o), num(r + 1)]), ans: 'R', fill: num(r),
-        hint: chips([chip(ask === 'x' ? XV + '-intercept' + ARR + 'put ' + YV + ' = 0' : YV + '-intercept' + ARR + 'put ' + XV + ' = 0', true), chip('then solve')]),
-        explain: '<div class="exl sml">put ' + (ask === 'x' ? YV : XV) + ' = 0:</div><div class="exl sml">' + sub + ARR + V(ask) + ' = <span class="okc">' + num(r) + '</span></div>' }
+    const zero = ask === 'x' ? 'y' : 'x', left = ask === 'x' ? A : B, other = ask === 'x' ? B : A, eq0 = (k, v) => ex([[k, v], [C, '']]) + ' = 0';
+    return mq(big(gTxt(A, B, C)) + say('Find the ' + V(ask) + '-intercept.') + work, [
+      wstep('Which one is 0?', 'put ' + V(zero) + ' = 0', ['put ' + V(ask) + ' = 0'], chips([chip('the ' + V(ask) + '-intercept is ON the ' + V(ask) + '-axis' + ARR + V(zero) + ' = 0', true)]),
+        { hint: chips([chip(XV + '-axis' + ARR + YV + ' = 0', true), chip(YV + '-axis' + ARR + XV + ' = 0', true)]) }),
+      wstep('Put it in', sub, [eq0(other, ask), eq0(-left, ask), eq0(other, zero)], '<div class="exl sml">' + V(zero) + ' = 0' + ARR + 'the ' + V(zero) + ' term is gone</div>',
+        { hint: chips([chip('the ' + V(zero) + ' term is gone', true), chip('keep the other two terms')]) }),
+      wstep(ask + '-intercept?', V(ask) + ' = ' + num(r), [num(-r), num(C), num(o), num(r + 1), num(r - 1)].map(v => V(ask) + ' = ' + v),
+        '<div class="exl sml">' + sub + ARR + V(ask) + ' = <span class="okc">' + num(r) + '</span></div>', { hint: chips([chip('move the number, then ÷ ' + par(left), true)]) })
     ], { meta: { kind: 'gint', ask, r } });
   }
   
@@ -453,7 +477,7 @@ sub{font-size:.62em}
       '<div class="exl sml">' + K + '(' + num(t) + ') = ' + num(-C) + ARR + K + ' = <span class="okc">' + num(k) + '</span></div>',
       { hint: chips([chip('which ' + K + ' makes it true?', true), chip(num(-C) + ' ÷ ' + par(t), true)]) });
   }
-  function round7() { return shuffle([genGSlope(), genGSlope(), genGSlope(), genGInt('x'), genGInt('x'), genGInt('y'), genGInt('y'), genGK('slope'), genGK('yint')]); }
+  function round7() { return [genGSlope(), genGSlope(), genGSlope(), genGInt('x'), genGInt('y'), genGInt('x'), genGInt('y'), genGK('slope'), genGK('yint')]; }
 
    
   const ynTF = () => [{ o: 'T', html: '<span class="ic t">✓</span>Yes', fly: '✓' }, { o: 'F', html: '<span class="ic f">✗</span>No', fly: '✗' }];
@@ -470,74 +494,64 @@ sub{font-size:.62em}
     ], { tf: true, meta: { kind: 'online', on } });
   }
   function genFindP() {
-    const A = ri(1, 2), B = NZ(-3, 3), p = NZ(-5, 5), py = ri(1, 3), C = -(A * p + B * py), Pv = V('p');
-    return mq(big(gTxt(A, B, C)) + say('P(' + Pv + ', ' + num(py) + ') is on the line.') + slotLine(Pv + ' ='), [
-      { tip: 'Find p', layout: 'four', opts: lineOpts(num(p), [num(-p), num(p + 1), num(p - 1), num(py)]), ans: 'R', fill: num(p),
-        hint: chips([chip('put ' + XV + ' = ' + Pv + ' and ' + YV + ' = ' + num(py), true), chip('then solve for ' + Pv, true)]),
-        explain: '<div class="exl sml">' + (A === 1 ? '' : A) + Pv + subTerm(B, py) + constT(C) + ' = 0' + ARR + Pv + ' = <span class="okc">' + num(p) + '</span></div>' }
+    let A, B, p, py, C; do { A = ri(1, 2); B = NZ(-3, 3); p = NZ(-5, 5); py = ri(1, 3); C = -(A * p + B * py); } while (!C || p === py || B * py === 0 || Math.abs(B * py + C) > 10); const Pv = V('p');
+    const n0 = B * py + C, aP = (A === 1 ? '' : A) + (A === 1 ? Pv : '(' + Pv + ')'), sub = aP + subTerm(B, py) + constT(C) + ' = 0';
+    return mq(big(gTxt(A, B, C)) + say('P(' + Pv + ', ' + num(py) + ') is on the line.') + say('Find ' + Pv + '.') + work, [
+      wstep('Put in the point', sub, [(A === 1 ? '' : A) + '(' + num(py) + ')' + (B < 0 ? ' ' + MINUS + ' ' : ' + ') + (Math.abs(B) === 1 ? '' : Math.abs(B)) + Pv + constT(C) + ' = 0', aP + subTerm(-B, py) + constT(C) + ' = 0', aP + subTerm(B, py) + constT(C) + ' = ' + num(py)],
+        '<div class="exl sml">' + sub + '</div>', { hint: chips([chip('on the line' + ARR + 'put it in, = 0'), chip(XV + ' = ' + Pv + ' and ' + YV + ' = ' + num(py), true)]) }),
+      wstep('So p = ?', Pv + ' = ' + num(p), [num(-p), num(p + 1), num(p - 1), num(n0)].map(v => Pv + ' = ' + v),
+        '<div class="exl sml">' + (A === 1 ? '' : A) + Pv + constT(n0) + ' = 0' + ARR + Pv + ' = <span class="okc">' + num(p) + '</span></div>', { hint: chips([chip('work out the numbers first'), chip((A === 1 ? '' : A) + Pv + constT(n0) + ' = 0', true)]) })
     ], { meta: { kind: 'findp', p } });
   }
-  function genMeet() {
-    let x, y, e1, e2, how;
+  /* guided = one step at a time; later: which point works in BOTH lines? (the MC way) */
+  function genMeet(guided) {
+    let x, y, e1, e2, how, st, k0 = 0;
     if (Math.random() < 0.5) {                       
-      const k = pick([2, 3]); x = ri(1, 3); y = k * x;
+      const k = pick([2, 3]); k0 = k; x = ri(1, 3); y = k * x;
       e1 = YV + ' = ' + ex([[k, 'x']]); e2 = XV + ' + ' + YV + ' = ' + num(x + y);
       how = 'put (1) into (2): ' + XV + ' + ' + k + XV + ' = ' + num(x + y);
+      st = { tip: 'Put (1) into (2)', r: XV + ' + ' + k + XV + ' = ' + num(x + y), w: [XV + ' + ' + k + ' = ' + num(x + y), k + XV + ' = ' + num(x + y), XV + ' ' + MINUS + ' ' + k + XV + ' = ' + num(x + y)], h: YV + ' = ' + k + XV + ARR + 'write ' + k + XV + ' in place of ' + YV, back: 'then ' + YV + ' = ' + k + '(' + x + ')' };
     } else {                                         
       do { x = ri(1, 6); y = ri(1, 5); } while (x <= y);
       e1 = XV + ' + ' + YV + ' = ' + num(x + y); e2 = XV + ' ' + MINUS + ' ' + YV + ' = ' + num(x - y);
       how = '(1) + (2): 2' + XV + ' = ' + num(2 * x);
+      st = { tip: 'Add: (1) + (2)', r: '2' + XV + ' = ' + num(2 * x), w: ['2' + YV + ' = ' + num(2 * x), '2' + XV + ' = ' + num(2 * y), XV + ' = ' + num(2 * x)], h: '+ ' + YV + ' and ' + MINUS + ' ' + YV + ' cancel', back: 'then ' + x + ' + ' + YV + ' = ' + num(x + y) };
     }
     const right = pt(x, y);
+    if (guided) return mq('<div class="expr sm qtop"><div>' + e1 + '<b class="n">(1)</b></div><div>' + e2 + '<b class="n">(2)</b></div></div>' + say('Where do the lines meet?') + work, [
+      wstep(st.tip, st.r, st.w, '<div class="exl sml">' + st.r + '</div>', { hint: chips([chip(st.h, true)]) }),
+      wstep('So x = ?', XV + ' = ' + num(x), [y, x + 1, x - 1, 2 * x].map(v => XV + ' = ' + num(v)), '<div class="exl sml">' + st.r + ARR + XV + ' = <span class="okc">' + num(x) + '</span></div>', { hint: chips([chip('how many ' + XV + '? then ÷', true)]) }),
+      wstep('They meet at…', right, [pt(y, x), pt(x, y + 1), pt(x, -y), pt(x, x)], chips([chip(st.back, true)]) + '<div class="exl sml">' + right + '</div>', { hint: chips([chip(st.back, true)]) })
+    ], { meta: { kind: 'meet', x, y } });
     return mq('<div class="expr sm qtop"><div>' + e1 + '<b class="n">(1)</b></div><div>' + e2 + '<b class="n">(2)</b></div></div>' + slotLine('They meet at'), [
-      { tip: 'Where do they meet?', layout: 'four', opts: lineOpts(right, [pt(y, x), pt(x, -y), pt(-x, y), pt(x + 1, y), pt(x, y + 1)]), ans: 'R', fill: right,
-        hint: chips([chip('solve (1) and (2) together'), chip('add · subtract · substitute'), chip('the point must work in BOTH')]),
+      { tip: 'Where do they meet?', layout: 'four', opts: lineOpts(right, [pt(y, x), pt(x + 1, y - 1), k0 ? pt(x + 1, k0 * (x + 1)) : pt(x + 1, y + 1), pt(x, y + 1)])   /* wrong points work in ONE line only */, ans: 'R', fill: right,
+        hint: chips([chip('the point must work in BOTH'), chip('put each point into (1), then (2)')]),
         explain: '<div class="exl sml">' + how + '</div><div class="exl sml">' + XV + ' = ' + num(x) + ', ' + YV + ' = ' + num(y) + '</div>' }
     ], { meta: { kind: 'meet', x, y } });
   }
-  function genAxis() {
-    const t = NZ(-4, 4), B1 = ri(1, 3), A1 = ri(1, 3), C1 = -B1 * t, k = NZ(-4, 4), A2 = NZ(-3, 3), C2 = -k * t, K = V('k');
-    return mq('<div class="expr sm qtop"><div>' + L1 + ': ' + gTxt(A1, B1, C1) + '</div><div>' + L2 + ': ' + ex([[A2, 'x']]) + ' + ' + K + YV + constT(C2) + ' = 0</div></div>' +
-      say('They meet on the <i>y</i>-axis.') + work, [
-      wstep('y-intercept of L1?', YV + '-intercept = ' + num(t), [num(-t), num(C1), num(-C1), num(t + 1), num(t - 1)].map(v => YV + '-intercept = ' + v),
-        '<div class="exl sml">' + L1 + ': put ' + XV + ' = 0' + ARR + ex([[B1, 'y'], [C1, '']]) + ' = 0' + ARR + YV + ' = ' + num(t) + '</div>',
-        { hint: chips([chip(YV + '-intercept' + ARR + 'put ' + XV + ' = 0 into ' + L1, true), chip('meet on the ' + YV + '-axis' + ARR + 'SAME ' + YV + '-intercept', true)]) }),
-      yintStep(K, t, C2),
-      kStep(K, t, C2, k)
-    ], { meta: { kind: 'axis', k } });
-  }
-  function round8() { return shuffle([genOnLine(), genOnLine(), genOnLine(), genFindP(), genFindP(), genMeet(), genMeet(), genMeet(), genAxis()]); }
+  function round8() { return [genOnLine(), genOnLine(), genFindP(), genFindP(), genMeet(true), genMeet(true), genMeet(false), genMeet(false)]; }
 
    
   const SIGN_VIEW = [[-5, -4], [5, 4]];
-  function genSignMC() {
+  function genSignMC(guided) {
     const m = pick([Q(1, 2), Q(1), Q(2), Q(-1, 2), Q(-1), Q(-2)]), c = NZ(-3, 3), sm = m.n > 0, sc = c > 0;
     const lab = (a, b) => V('m') + (a ? ' &gt; 0' : ' &lt; 0') + ', ' + V('c') + (b ? ' &gt; 0' : ' &lt; 0');
     const g = d => plane({ lines: [[0, c, m.d, c + m.n]], view: SIGN_VIEW, dark: d });
+    if (guided) {
+      const s1 = (v, pos) => V(v) + (pos ? ' &gt; 0' : ' &lt; 0');
+      return mq(eqDiv(LL + ': ' + MXC_F) + garea(g(false)) + work, [
+        wstep('m = slope. So…', s1('m', sm), [s1('m', !sm)], chips([chip(sm ? '↗ goes up' + ARR + 'slope is positive' : '↘ goes down' + ARR + 'slope is negative')]), { hint: chips([chip('↗ up' + ARR + 'positive'), chip('↘ down' + ARR + 'negative'), chip('positive' + ARR + '&gt; 0, negative' + ARR + '&lt; 0')]) }),
+        wstep('c = y-intercept. So…', s1('c', sc), [s1('c', !sc)], chips([chip('cuts the ' + YV + '-axis ' + (sc ? 'ABOVE O' + ARR + 'positive' : 'BELOW O' + ARR + 'negative'), true)]), { hint: chips([chip('look at the ' + YV + '-axis: above O or below O?', true), chip('above' + ARR + '&gt; 0, below' + ARR + '&lt; 0')]) })
+      ], { meta: { kind: 'signmc', sm, sc } });
+    }
     return mq(eqDiv(LL + ': ' + MXC_F) + garea(g(false)) + slotLine(''), [
       { tip: 'Which is true?', layout: 'four', wide: true, opts: fourOpts([[lab(sm, sc), 'R'], [lab(!sm, sc), 'W1'], [lab(sm, !sc), 'W2'], [lab(!sm, !sc), 'W3']]), ans: 'R', fill: lab(sm, sc),
         hint: chips([chip('↗ up' + ARR + V('m') + ' &gt; 0 · ↘ down' + ARR + V('m') + ' &lt; 0', true), chip('cuts the ' + YV + '-axis ABOVE O' + ARR + V('c') + ' &gt; 0 · BELOW O' + ARR + V('c') + ' &lt; 0', true)]),
         explain: g(true) + chips([chip((sm ? '↗ goes up' + ARR + V('m') + ' &gt; 0' : '↘ goes down' + ARR + V('m') + ' &lt; 0'), true), chip('cuts the ' + YV + '-axis ' + (sc ? 'above O' + ARR + V('c') + ' &gt; 0' : 'below O' + ARR + V('c') + ' &lt; 0'), true)]) }
     ], { meta: { kind: 'signmc', sm, sc } });
   }
-  function genSignAB() {
-    const a = NZ(-3, 3), b = NZ(-3, 3), c = -b, A = V('a'), Bv = V('b');
-    const g = d => plane({ lines: [[0, c, 1, c - a]], view: SIGN_VIEW, dark: d });
-    const gt = (h, pos) => h + (pos ? ' &gt; 0' : ' &lt; 0');
-    const mPos = -a > 0, cPos = c > 0;
-    return mq(eqDiv(LL + ': ' + A + XV + ' + ' + YV + ' + ' + Bv + ' = 0') + garea(g(false)) + work, [
-      wstep('Slope of L?', gt('slope', mPos), [gt('slope', !mPos)], chips([chip(mPos ? '↗ goes up' + ARR + 'slope &gt; 0' : '↘ goes down' + ARR + 'slope &lt; 0')]),
-        { hint: chips([chip('↗ up' + ARR + 'slope &gt; 0 · ↘ down' + ARR + 'slope &lt; 0')]) }),
-      wstep('So a is…?', gt(A, a > 0), [gt(A, a < 0)], chips([chip('slope = ' + MINUS + A + ' ' + (mPos ? '&gt;' : '&lt;') + ' 0' + ARR + gt(A, a > 0), true)]),
-        { hint: chips([chip('slope = ' + MINUS + frac(V('A'), V('B')) + ' = ' + MINUS + frac(A, '1') + ' = ' + MINUS + A, true), chip(MINUS + A + ' &gt; 0' + ARR + A + ' &lt; 0 · ' + MINUS + A + ' &lt; 0' + ARR + A + ' &gt; 0', true)]) }),
-      wstep('y-intercept of L?', gt(YV + '-intercept', cPos), [gt(YV + '-intercept', !cPos)], chips([chip(cPos ? 'cuts the y-axis ABOVE O' + ARR + '&gt; 0' : 'cuts the y-axis BELOW O' + ARR + '&lt; 0')]),
-        { hint: chips([chip('cuts the y-axis ABOVE O' + ARR + '&gt; 0 · BELOW O' + ARR + '&lt; 0')]) }),
-      wstep('So b is…?', gt(Bv, b > 0), [gt(Bv, b < 0)], chips([chip(YV + '-intercept = ' + MINUS + Bv + ' ' + (cPos ? '&gt;' : '&lt;') + ' 0' + ARR + gt(Bv, b > 0), true)]),
-        { hint: chips([chip('put ' + XV + ' = 0' + ARR + YV + ' = ' + MINUS + Bv, true), chip(MINUS + Bv + ' &gt; 0' + ARR + Bv + ' &lt; 0 · ' + MINUS + Bv + ' &lt; 0' + ARR + Bv + ' &gt; 0', true)]) })
-    ], { meta: { kind: 'signab', a, b } });
-  }
   function round9() {
-    return shuffle([genSignMC(), genSignMC(), genSignAB(), genSignAB(), genPara(true), genForge(), genGSlope(), genMeet()]);
+    return [genPara(true), genSignMC(true), genSignMC(false), genGSlope(), genGInt(pick(['x', 'y'])), genForge(), genMeet(false), genLineTo(true)];
   }
 <!--@learn-->
   
@@ -591,6 +605,10 @@ sub{font-size:.62em}
         later(1900, () => { $('#lsub').innerHTML = 'That is the <b>equation</b>!'; });
       },
       c => {
+        c.innerHTML = raftBox(say(L1 + ': ' + lin(Q(2), 1)) + say(L2 + ' ⊥ ' + L1 + ', through P(3, 4)') + '<div class="work" id="lw"></div>') + '<p class="lcap"><b>Slope first</b>, then the formula</p>';
+        steps(c, ['slope of ' + L2 + ' = ' + MINUS + frac(1, 2), psH(Q(-1, 2), 3, 4)], 1200);
+      },
+      c => {
         c.innerHTML = '<div class="signs">' + rowCard(V('m'), 'the <u>slope</u> on the left') + rowCard(YV + '<sub>1</sub>', YV + '-coordinate on <u>TOP</u>') + rowCard(XV + '<sub>1</sub>', XV + '-coordinate at the <u>BOTTOM</u>') + '</div><p class="lcap">Put in <b>m</b> and the <b>point</b></p>';
         rowsIn(c, 450);
       }
@@ -619,8 +637,7 @@ sub{font-size:.62em}
     ],
     [ 
       c => {
-        c.innerHTML = '<div class="signs">' + rowCard('P?', 'On the line? Put in <i>x</i> and <i>y</i>' + ARR + 'is it <u>0</u>?', '', true) + rowCard('✕', 'Where they meet' + ARR + 'solve <u>together</u>', '', true) +
-          rowCard(YV + '-axis', 'Meet on the <i>y</i>-axis' + ARR + '<u>same</u> <i>y</i>-intercept', '', true) + '</div>';
+        c.innerHTML = '<div class="signs">' + rowCard('P?', 'On the line? Put in <i>x</i> and <i>y</i>' + ARR + 'is it <u>0</u>?', '', true) + rowCard('✕', 'Where they meet' + ARR + 'solve <u>together</u>', '', true) + '</div>';
         rowsIn(c, 500);
       },
       c => {
@@ -651,6 +668,7 @@ sub{font-size:.62em}
   genHV = tagSkill(genHV, 'hv');
   genEqMC = tagSkill(genEqMC, 'eq-mc');
   genForge = tagSkill(genForge, 'forge');
+  genLineTo = tagSkill(genLineTo, perp => perp ? 'line-to.perp' : 'line-to.para');
   genBridge = tagSkill(genBridge, 'bridge');
   genGSlope = tagSkill(genGSlope, 'g-slope');
   genGInt = tagSkill(genGInt, 'g-int');
@@ -658,9 +676,7 @@ sub{font-size:.62em}
   genOnLine = tagSkill(genOnLine, 'on-line');
   genFindP = tagSkill(genFindP, 'find-p');
   genMeet = tagSkill(genMeet, 'meet');
-  genAxis = tagSkill(genAxis, 'axis');
   genSignMC = tagSkill(genSignMC, 'sign-mc');
-  genSignAB = tagSkill(genSignAB, 'sign-ab');
 <!--@rounds-->
   const ROUNDS = [round1, round2, round3, round4, round5, round6, round7, round8, round9];
 <!--@debug-->

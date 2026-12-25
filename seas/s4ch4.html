@@ -363,7 +363,7 @@ sub{font-size:.62em}
 
    
   function round4() {
-    return shuffle([genVal(pick(['quad', 'neg'])), genVal('fg'), genVal('mul'), genLet('ka'), genLet(pick(['negk', 'xp'])), genLet('lin'), genK('lin'), genK('quad'), genK(pick(['f0', 'setup']))]);
+    return [genVal('quad'), genVal('neg'), genVal('mul'), genLet('lin'), genLet(pick(['ka', 'negk'])), genLet('xp'), genK('lin'), genK('quad'), genK(pick(['f0', 'setup']))];
   }
 
 <!--@learn-->

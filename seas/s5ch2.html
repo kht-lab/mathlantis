@@ -425,8 +425,7 @@ b.n{font-family:var(--round);font-size:.55em;color:#2A6FB8;margin-left:6px;font-
     ], { meta: { kind: 'ao', conn, A, B, ans } });
   }
   function round1() {
-    return shuffle([genAO('and'), genAO('and', 'gap'), genAO('and', 'same'), genAO('and', 'cover'), genAO('and', 'para'),
-      genAO('or', 'para'), genAO('or', 'cover'), genAO('or', 'gap'), genAO('or', 'same'), genAO('or')]);
+    return [genAO('and', 'cover'), genAO('and', 'cover'), genAO('or', 'gap'), genAO('or', 'gap'), genAO('and', 'para'), genAO('or', 'para'), genAO('and', 'gap'), genAO('or', 'cover')];
   }
 
 
@@ -532,7 +531,7 @@ b.n{font-family:var(--round);font-size:.55em;color:#2A6FB8;margin-left:6px;font-
     ], { meta: { kind: 'chainE', ans, test: x => rel(lo, sL, f(x)) && rel(f(x), sU, hi) } });
   }
   function round2() {
-    return shuffle([genSS('and'), genSS('and'), genSS('or'), genSS('brace'), pick([genSS('and-none'), genSS('or-all')]), genSplit(), genSplit(), genChainE()]);
+    return [genSS('and'), genSS('and'), genSS('or'), genSS('or'), genSS('brace'), genChainE(), genSplit(), genSplit()];
   }
 
    
@@ -606,7 +605,7 @@ b.n{font-family:var(--round);font-size:.55em;color:#2A6FB8;margin-left:6px;font-
     const S1 = randSet(type || pick(['between', 'between', 'up', 'down', 'two'])), ask = askFor(S1);
     return mq('<div class="expr sm qtop">' + desc(S1) + '</div><div class="garea" id="garea">' + nlC({ sol: S1, ints: true }) + '</div>', [intStep(S1, ask)], { meta: { kind: 'ih', set: S1, ask } });
   }
-  function round3() { return shuffle([genIH('between'), genIH('between'), genIH('between'), genIH('between'), genIH('up'), genIH('up'), genIH('down'), genIH('down'), genIH('two'), genIH('two')]); }
+  function round3() { return [genIH('up'), genIH('down'), genIH('up'), genIH('down'), genIH('between'), genIH('between'), genIH('between'), genIH('two'), genIH('two')]; }
 
    
   const W1 = [['is at least', '≥'], ['is not less than', '≥'], ['exceeds', '>'], ['is more than', '>'], ['is greater than', '>'],
@@ -669,7 +668,7 @@ b.n{font-family:var(--round);font-size:.55em;color:#2A6FB8;margin-left:6px;font-
           chips([chip(T + ' ÷ ' + p + ' = ' + Nn), chip(incl(s) ? Nn + ' is OK (= is allowed)' : Nn + ' is NOT OK (no =)'), chip(word.toLowerCase() + ' <span class="ar">→</span> ' + ansN)]) }
     ], { meta: { kind: 'story', p, T, s, ansN, Nn } });
   }
-  function round4() { return shuffle([genWord1(), genWord1(), genWord1(), genWord2(), genWord2(), genStory('buy'), genStory('score'), genStory()]); }
+  function round4() { return [genWord1(), genWord1(), genWord1(), genWord2(), genWord2(), genStory('buy'), genStory('score'), genStory()]; }
 
    
   function genTriTF() {
@@ -723,7 +722,7 @@ b.n{font-family:var(--round);font-size:.55em;color:#2A6FB8;margin-left:6px;font-
         explain: chips([chip(b + ' ' + MINUS + ' ' + a + ' = ' + lo + ' &nbsp; ' + a + ' + ' + b + ' = ' + hi, true), chip(lo + ' &lt; 3rd side &lt; ' + hi + ' (NOT equal)', true)]) }
     ], { meta: { kind: 'tripick', lo, hi } });
   }
-  function round5() { return shuffle([genTriTF(), genTriTF(), genTriTF(), genTriSteps(), genTriSteps(), genTriX(), genTriPick(), genTriPick()]); }
+  function round5() { return [genTriTF(), genTriTF(), genTriPick(), genTriPick(), genTriSteps(), genTriSteps()]; }
 
    
   
@@ -808,7 +807,20 @@ b.n{font-family:var(--round);font-size:.55em;color:#2A6FB8;margin-left:6px;font-
       answerStep(qd, s)
     ], { meta: { kind: 'rearr', qd, s } });
   }
-  function round6() { return [genOpen(1), genOpen(-1)].concat(shuffle([genRead(1), genRead(-1), genFull(1), genFull(-1), genFull(pick([1, -1])), genRead(pick([1, -1]))])); }
+  /* the exam way: factors are given, students read the x-intercepts, then above / below, then the answer */
+  function genFactored() {
+    let qd; do { qd = quad2({ A: 1, noZero: true }); } while (!qd.B);
+    const s = pick(SG4), hl = isBig(s) ? 'above' : 'below', p = qd.r1.n, q = qd.r2.n;
+    const br = v => '(' + ex([[1, 'x'], [-v, '']]) + ')', two = (a, b) => num(Math.min(a, b)) + ' and ' + num(Math.max(a, b));
+    return mq('<div class="expr sm qtop">' + iq(polyH(qd.A, qd.B, qd.C), s, '0') + '</div><div class="expr sm">' + iq(br(p) + br(q), s, '0') + '</div><div class="garea" id="garea"></div>', [
+      { tip: 'x-intercepts?', layout: 'four', target: '#garea', opts: lineOpts(two(p, q), [two(-p, -q), two(-p, q), two(p, -q)]), ans: 'R', right: () => setG(parab({ A: 1, roots: [qd.r1, qd.r2] })),
+        hint: chips([chip('make each ( ) = 0', true), chip(br(p) + ' = 0 <span class="ar">→</span> ' + XV + ' = ?', true)]),
+        explain: '<div class="exl sml">' + br(p) + ' = 0 <span class="ar">→</span> ' + XV + ' = ' + num(p) + '</div><div class="exl sml">' + br(q) + ' = 0 <span class="ar">→</span> ' + XV + ' = ' + num(q) + '</div>' },
+      sideStep(s, () => setG(parab({ A: 1, roots: [qd.r1, qd.r2], hl }))),
+      answerStep(qd, s)
+    ], { meta: { kind: 'factored', qd, s } });
+  }
+  function round6() { return [genOpen(1), genOpen(-1), genRead(1), genRead(1), genRead(-1), genFull(1), genFull(-1), genFactored(), genFactored()]; }
 
    
   function quadTouch() {      
@@ -879,12 +891,11 @@ b.n{font-family:var(--round);font-size:.55em;color:#2A6FB8;margin-left:6px;font-
       tmAnswer(qd, s)
     ], { meta: { kind: 'tm', qd, s } });
   }
-  function round7() { return shuffle([genTMGraph('touch'), genTMGraph('touch'), genTMGraph('none'), genTMSquare(), genTMSquare(), genTMSquare(), genTMNone(), genTMNone()]); }
+  function round7() { return [genTMGraph('touch'), genTMGraph('touch'), genTMGraph('none'), genTMSquare(), genTMSquare(), genTMNone()]; }
 
    
   function round8() {
-    return [genAO(pick(['and', 'or']), pick(['', 'cover', 'gap'])), genSS(pick(['and', 'or', 'brace'])), genIH(), genStory(),
-      pick([genTriX(), genTriPick()]), genFull(pick([1, -1])), genTMSquare(), genTMNone()];
+    return [genAO('and', 'cover'), genIH(), genStory(), genSS('and'), genSS(pick(['or', 'brace'])), genRead(pick([1, -1])), genFull(pick([1, -1])), genFactored()];
   }
 <!--@learn-->
   const q = (n, d) => Q(n, d);
@@ -1042,7 +1053,7 @@ b.n{font-family:var(--round);font-size:.55em;color:#2A6FB8;margin-left:6px;font-
     [ 
       c => {
         c.innerHTML = '<div class="bossdemo">' + stormSVG() + '</div><p class="lcap">The <b>Temple Guardian</b> is here!</p>' +
-          '<div class="bosslist"><span>and / or</span><span>FLIP!</span><span>Integers</span><span>Words</span><span>Triangle</span><span>Graphs</span></div>' +
+          '<div class="bosslist"><span>and / or</span><span>FLIP!</span><span>Integers</span><span>Words</span><span>Graphs</span></div>' +
           '<p class="lsub">Every right answer = <b>one ZAP</b> ⚡</p>';
       }
     ]
@@ -1063,6 +1074,7 @@ b.n{font-family:var(--round);font-size:.55em;color:#2A6FB8;margin-left:6px;font-
   genOpen = tagSkill(genOpen, 'open');
   genRead = tagSkill(genRead, 'read');
   genFull = tagSkill(genFull, 'full');
+  genFactored = tagSkill(genFactored, 'factored');
   genRearr = tagSkill(genRearr, 'rearr');
   genTMGraph = tagSkill(genTMGraph, 'tm-graph');
   genTMSquare = tagSkill(genTMSquare, 'tm-square');

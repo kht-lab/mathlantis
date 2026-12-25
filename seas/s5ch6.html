@@ -346,7 +346,7 @@
   }
   function round1() {
     const sc = shuffle(SCALE.slice()), ce = shuffle(CEV.slice());
-    return shuffle([genBag(), genBag(), genDice(), genDice(), genCards(ce[0]), genCards(ce[1]), genCards(ce[2]), genWord(), genScale(sc[0]), genScale(sc[1])]);
+    return [genScale(sc[0]), genScale(sc[1]), genBag(), genBag(), genWord(), genDice(), genDice(), genCards(ce[0]), genCards(ce[1])];
   }
 
    
@@ -399,8 +399,8 @@
   }
   
   function round2() {
-    const ks = shuffle(SITK.slice());
-    return ks.slice(0, 7).map(genArea).concat(shuffle(SITK.filter(k => k !== 'nAoB')).slice(0, 3).map(genLists));
+    /* AND, OR, NOT alone → two together → real numbers */
+    return shuffle(['AB', 'AoB', pick(['nA', 'nB'])]).concat(shuffle(['AnB', 'nAB', pick(['nAnB', 'nAoB'])])).map(genArea).concat(['AB', 'AoB', pick(['nA', 'nB'])].map(genLists));
   }
 
    
@@ -452,8 +452,7 @@
   }
   function round3() {
     const yes = shuffle(EXW.filter(x => x.no)), no = shuffle(EXW.filter(x => !x.no));
-    return shuffle([genExDice(true), genExDice(true), genExDice(true), genExDice(false), genExDice(false), genExDice(false),
-      genExWord(yes[0]), genExWord(yes[1]), genExWord(no[0]), genExWord(no[1])]);
+    return shuffle([genExWord(yes[0]), genExWord(yes[1]), genExWord(no[0]), genExWord(no[1])]).concat(shuffle([genExDice(true), genExDice(true), genExDice(false), genExDice(false)]));
   }
 
    
@@ -496,7 +495,7 @@
         explain: exl(tenth(a) + ' + ' + tenth(b) + ' − ' + PR(AND) + ' = ' + tenth(u)) + chips([chip(PR(AND) + ' = ' + tenth(c))]) }
     ], { meta: { kind: 'addback', c } });
   }
-  function round4() { return shuffle([genAdd(), genAdd(), genAdd(), genAdd(), genAdd(), genAddME(false), genAddME(false), genAddME(true), genAddBack(), genAddBack()]); }
+  function round4() { return [genAdd(), genAdd(), genAdd(), genAdd(), genAddME(false), genAddME(false), genAddME(true), genAddBack(), genAddBack()]; }
 
    
   const BARCTX = [{ unit: 'pets', one: 'pet', who: 'students' }, { unit: 'books', one: 'book', who: 'students' }, { unit: 'goals', one: 'goal', who: 'football games' }];
@@ -543,7 +542,7 @@
   }
   function round5() {
     const cs = shuffle(COMP.slice());
-    return shuffle([genBars('least1'), genBars('least1'), genBars('most2'), genBars('fewer3'), genComp(cs[0]), genComp(cs[1]), genComp(cs[2]), genNeither(), genNeither(), genNeither()]);
+    return [genComp(cs[0]), genComp(cs[1]), genComp(cs[2]), genNeither(), genNeither(), genBars('least1'), genBars('least1'), genBars('most2'), genBars('fewer3')];
   }
 
    
@@ -584,14 +583,13 @@
     ], { meta: { kind: 'plates' } });
   }
   function round6() {
-    return shuffle([genTimes('both', 'one'), genTimes('neither', 'least'), genTimes('both', 'least'), genTimes('neither', 'one'), genPlates()]);
+    return [genPlates(), genTimes('both', 'least'), genTimes('neither', 'least'), genTimes('both', 'one'), genTimes('neither', 'one')];
   }
 
    
   function round7() {
-    return [pick([genBag, genDice, () => genCards(pick(CEV))])(), genArea(pick(SITK)), genExDice(Math.random() < 0.5), genAdd(),
-      pick([() => genBars(pick(['least1', 'most2', 'fewer3'])), () => genComp(pick(COMP)), genNeither])(),
-      genTimes(pick(['both', 'neither']), pick(['one', 'least'])), genLists(pick(['AnB', 'nAB', 'nAnB', 'AoB']))];
+    return [pick([genBag, genDice, () => genCards(pick(CEV))])(), genArea(pick(SITK)), genExWord(pick(EXW)), genLists(pick(['AB', 'AoB'])), genAdd(),
+      pick([() => genComp(pick(COMP)), genNeither])(), genBars(pick(['least1', 'most2', 'fewer3'])), genTimes(pick(['both', 'neither']), 'least')];
   }
 <!--@learn-->
   const q = (n, d) => Q(n, d);

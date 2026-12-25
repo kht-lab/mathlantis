@@ -327,7 +327,7 @@
 
   /* ---------- Boss: everything ---------- */
   function round4() {
-    return shuffle([genMove(pick(['x', 'y'])), genMove('two'), genRef(pick(['xaxis', 'yaxis'])), genRef('xline'), genRef('yline'), genRot('r180'), genRot('acw'), genRot('cw')])
+    return [genMove(pick(['x', 'y'])), genRef(pick(['xaxis', 'yaxis'])), genRot('r180'), genMove('two'), genRef('xline'), genRef('yline'), genRot('acw'), genRot('cw')]
       .concat([genRef(pick(['xline', 'yline']), false, true), genRot(pick(['acw', 'cw']), false, true)]);   // the last two: text only
   }
 <!--@learn-->
