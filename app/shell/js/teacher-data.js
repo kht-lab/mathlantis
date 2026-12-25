@@ -1,5 +1,5 @@
   /* ===================== Teacher page (opened from Settings): Unlock · Progress ===================== */
-  const TP = { page: 'unlock', lv: '', levels: [], data: {}, at: {}, sea: {}, isl: {}, pick: {}, sort: 'no', dir: 1, rep: null, timer: 0, busy: false, err: '' };
+  const TP = { page: 'unlock', lv: '', levels: [], data: {}, at: {}, sea: {}, isl: {}, pick: {}, sort: 'no', dir: 1, sub: 'over', ch: {}, cls: {}, flt: 'all', more: {}, rep: null, timer: 0, busy: false, err: '' };
   const TPD = 864e5, TP_LIVE = 15 * 6e4;
   const tpChap = t => { const c = String(t || '').split(' · '); if (c.length > 1) return c[0].replace(/Ch\s+/i, 'Ch'); const jf = String(t || '').match(/^JF\s*(\d+)/i); if (jf) return 'JF' + jf[1]; const m = String(t || '').match(/^(\d[A-Z])\s*Ch\s*(\d+)/i); return m ? m[1] + ' Ch' + m[2] : String(t || ''); };
   const tpPct = x => x == null || isNaN(x) ? '–' : Math.round(x * 100) + '%';
@@ -52,16 +52,16 @@
   }
   /* who needs the teacher, most urgent first */
   function tpFlags(x, D, medSecQ, now, withSea) {
-    const out = [], isl = j => 'Island ' + (j + 1) + ' ' + D.seas[x.k].islands[j], where = withSea ? tpChap(D.seas[x.k].title) + ' · ' : '';
+    const out = [], isl = j => 'Island ' + (j + 1) + ' ' + D.seas[x.k].islands[j], where = withSea ? tpChap(D.seas[x.k].title) + ' ' : '';
     if (!x.started) return withSea ? out : [{ sev: 1, tag: 'Not started', cls: 'info', why: 'No rounds in this chapter yet' }];
     for (let j = 0; j < x.n; j++) {
       const rj = x.rk.filter(r => r.isl === j);
-      if (rj.length >= 3 && x.st.s[j] <= 1 && !x.st.u[j + 1]) out.push({ sev: 4, tag: 'Stuck', cls: 'bad', why: where + isl(j) + ' · ' + tpN(rj.length, 'round') + ' · best ' + x.st.s[j] + '★' });
+      if (rj.length >= 3 && x.st.s[j] <= 1 && !x.st.u[j + 1]) out.push({ sev: 4, tag: 'Stuck', cls: 'bad', why: where + isl(j) + ': ' + tpN(rj.length, 'round') + ', best ' + x.st.s[j] + '★' });
     }
     const l5 = x.rk.slice(-5), a5 = tpAcc(l5);
     if (l5.length >= 3 && a5 < 0.5) out.push({ sev: 3, tag: 'Low accuracy', cls: 'bad', why: where + tpPct(a5) + ' first try in the last ' + l5.length + ' rounds' });
-    if (x.rk.length >= 3 && medSecQ && x.secq < medSecQ * 0.45 && x.acc < 0.6) out.push({ sev: 2, tag: 'Rushing', cls: 'warn', why: where + Math.round(x.secq) + ' s per question (group ' + Math.round(medSecQ) + ' s) · ' + tpPct(x.acc) + ' first try' });
-    if (!x.finished && x.last && now - x.last >= 7 * TPD) out.push({ sev: 2, tag: 'Inactive', cls: 'warn', why: where + 'Last played ' + tpAgo(x.last, now) + ' · open to Island ' + x.upTo });
+    if (x.rk.length >= 3 && medSecQ && x.secq < medSecQ * 0.45 && x.acc < 0.6) out.push({ sev: 2, tag: 'Rushing', cls: 'warn', why: where + Math.round(x.secq) + ' s per question (group ' + Math.round(medSecQ) + ' s), ' + tpPct(x.acc) + ' first try' });
+    if (!x.finished && x.last && now - x.last >= 7 * TPD) out.push({ sev: 2, tag: 'Inactive', cls: 'warn', why: where + 'Last played ' + tpAgo(x.last, now) + ', open to Island ' + x.upTo });
     return out;
   }
   const TP_ICON = {
@@ -127,7 +127,7 @@
     const R = $('#mxTeach'), D = TP.data[TP.lv];
     const keep = { main: R.querySelector('.tp-main') ? R.querySelector('.tp-main').scrollTop : 0, rep: R.querySelector('.tp-rep .tp-rb') ? R.querySelector('.tp-rep .tp-rb').scrollTop : 0 };
     const seg = '<div class="tp-seg" role="tablist">' + ['unlock', 'progress', 'seas', 'gloss'].map(p => '<button role="tab" data-p="' + p + '" aria-selected="' + (TP.page === p) + '"' + (TP.page === p ? ' class="on"' : '') + '>' + ({ unlock: 'Unlock', seas: 'Seas', gloss: 'Glossary' }[p] || 'Progress') + '</button>').join('') + '</div>';
-    const meta = TP.page === 'progress' && D ? '<span class="tp-meta">' + TP_ICON.live + 'Live · updated ' + new Date(TP.at[TP.lv]).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', second: '2-digit' }) +
+    const meta = TP.page === 'progress' && D ? '<span class="tp-meta">' + TP_ICON.live + 'Updated ' + new Date(TP.at[TP.lv]).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', second: '2-digit' }) +
       '<button class="tp-ref" aria-label="Refresh">' + TP_ICON.ref + '</button></span>' : '';
     let body;
     if (TP.page === 'seas') body = tpSeasPage();
@@ -139,9 +139,9 @@
       if (k === 'all') { if (TP.page === 'unlock') k = 0; }
       else if (typeof k !== 'number' || k >= D.seas.length) k = TP.sea[TP.lv] = 0;
       const lvRow = '<div class="tp-row"><span class="tp-lab">Level</span>' + TP.levels.map(l => '<button class="tp-chip tp-lv' + (l === TP.lv ? ' on' : '') + '" data-lv="' + esc(l) + '">' + esc(l) + '</button>').join('') + '</div>';
-      const chRow = '<div class="tp-row tp-chs"><span class="tp-lab">Chapter</span>' + (TP.page === 'progress' ? '<button class="tp-chip tp-ch' + (k === 'all' ? ' on' : '') + '" data-k="all"><b class="tp-all">All</b>All chapters</button>' : '') +
+      const chRow = '<div class="tp-row tp-chs"><span class="tp-lab">Chapter</span>' + 
         D.seas.map((x, i) => { const bc = bookColor(x.title); return '<button class="tp-chip tp-ch' + (k === i ? ' on' : '') + '" data-k="' + i + '" style="--bc:' + (bc ? bc.p : '#3E8EDE') + '"><b>' + esc(tpChap(x.title)) + '</b>' + esc(x.name) + '</button>'; }).join('') + '</div>';
-      body = lvRow + chRow + (TP.page === 'unlock' ? tpUnlock(D, k) : k === 'all' ? tpAll(D) : tpSea(D, k));
+      body = TP.page === 'unlock' ? lvRow + chRow + tpUnlock(D, k) : tpProgress(D, lvRow);
     }
     R.innerHTML = '<div class="band tp-band"><button class="tp-back" aria-label="Back to Settings">' + TP_ICON.back + '</button><h1>Teacher</h1>' + seg + meta + '</div>' +
       '<main class="tp-main' + (TP.page === 'unlock' ? ' tp-un' : '') + '">' + body + '</main>' + (TP.rep != null && D ? tpReport(D) : '');

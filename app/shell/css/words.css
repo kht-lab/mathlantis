@@ -14,7 +14,9 @@
 .wr-sea.on{opacity:1;outline:4px solid var(--gold);outline-offset:3px;transform:translateY(-1px)}
 .wr-books,.wr-seas,.wr-filt{flex:none}
 .wr-books{display:flex;gap:8px}
-.wr-b{flex:1;justify-content:center;max-width:150px;padding:0 10px}
+.wr-b{flex:1;justify-content:center;max-width:120px;min-width:0;padding:0 4px}
+html.mx-phone .wr-books{gap:5px}
+html.mx-phone .wr-b{font-size:15px;min-height:46px;border-radius:12px}
 .mxu .wr-ph h2.wr-nm{font:900 25px/1.15 Nunito,sans-serif;letter-spacing:0;margin-bottom:4px}
 .wr-pn b{display:inline-block;margin-right:9px;padding:1px 9px;border-radius:9px;background:var(--ink);color:var(--cream)}
 .wr-sea:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}

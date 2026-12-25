@@ -22,7 +22,7 @@
   const JF_COLOR = { p: '#C8912A', l: '#E9C77A', d: '#8A5E10' };   // JF junior review seas (e.g. JF14): one gold colour
   function bookColor(title) {
     if (/^J[FN]\s*\d+/i.test(String(title || ''))) return JF_COLOR;
-    const m = String(title || '').match(/^(\d)[A-Z]?\s*Ch\s*(\d+)/i);
+    const m = String(title || '').match(/^S?(\d)[A-Z]?\s*Ch\s*(\d+)/i);
     if (!m) return null;
     const pal = +m[1] <= 3 ? BOOK_COLORS.junior : BOOK_COLORS.senior;
     return pal[(Math.max(1, +m[2]) - 1) % pal.length];

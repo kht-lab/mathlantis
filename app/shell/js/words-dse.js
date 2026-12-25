@@ -1,4 +1,4 @@
-  /* The key words of the DSE past papers (the 英文關鍵字 list of Paper 3), sorted by textbook chapter (4A Ch2) or, where the textbook chapter is not known, by Paper 3 topic (JF6, SF13, SN1).
+  /* The key words of the DSE past papers (the 英文關鍵字 list of Paper 3), sorted by textbook chapter (Oxford, 4A to S6) or, for junior topics, by JF topic.
      quotient, remainder, divisible by, factor (4A Ch6) and slope, mid-point, parallel, perpendicular (4A Ch2) are in words-list.js. Same rules as words-list.js: never rename a word.
      One line = [word, 1 if it is a spelling word, Chinese, picture, exam sentence with ___ for the word, (family: words with nearly the same picture)] */
   {
@@ -150,7 +150,7 @@
         ['orthocentre', 0, '垂心（高的交點）', WI(PY('44,8 14,80 106,80', '#fff') + PA('M44 8V80M14 80L73 42M106 80L25 54', PK, 2.4) + D(44, 61, O)), 'The 3 heights of a triangle meet at the ___.', 'ce'],
         ['centroid', 0, '形心（中線的交點）', WI(PY('60,8 14,80 106,80', '#fff') + PA('M60 8V80M14 80L83 44M106 80L37 44', PK, 2.4) + D(60, 56, O)), 'The 3 medians of a triangle meet at the ___.', 'ce']
       ]],
-      'S4-CH5': ['4A Ch3, 5 · Quadratic Equations and Graphs', [
+      'S4-CH5': ['4A Ch3, 5 · Quadratic Equations and Functions', [
         ['equal roots', 0, '等根（Δ = 0）', par(1, L(10, 76, 110, 76) + D(60, 76)), 'Δ = 0, so the quadratic equation has ___.'],
         ['vertex', 1, '頂點', par(1, D(60, 76)), 'The ___ of the graph of y = (x − 1)² + 4 is (1, 4).'],
         ['axis of symmetry', 0, '對稱軸', par(1, PA('M60 6V86', PK, 3, '', DA)), 'The ___ of the graph of y = (x − 1)² + 4 is x = 1.'],
@@ -158,7 +158,7 @@
         ['opens downwards', 0, '開口向下', par(-1), 'a < 0, so the graph of y = ax² + bx + c ___.', 'op'],
         ['completing the square', 0, '配方法', F2('x² + 6x + 9', '= (x + 3)²'), 'Use the method of ___ to change x² + 6x into (x + 3)² − 9.']
       ]],
-      'S5-CH2': ['5A Ch2 · Inequalities', [
+      'S5-CH2': ['5A Ch2 · Inequalities in One Unknown', [
         ['inequality', 1, '不等式', F1('2x + 1 ' + W_PK('>') + ' 7'), '2x + 1 > 7 has the sign ">", so it is an ___.', 'iq'],
         ['compound inequality', 0, '複合不等式', F2('x > 1 and x < 5', '"and" / "or"'), '"x > 1 and x < 5" is a ___.', 'iq'],
         ['system of inequalities', 0, '不等式組', WI(PA('M20 16q-8 0-8 10v12q0 6-6 6q6 0 6 6v12q0 10 8 10', O, 3) + T(66, 26, 'x ≥ 0', 14) + T(66, 50, 'y ≥ 0', 14) + T(66, 74, 'x + y ≤ 6', 14)), 'The three inequalities x ≥ 0, y ≥ 0 and x + y ≤ 6 form a ___.', 'iq'],
@@ -174,7 +174,7 @@
         ['partly varies as', 0, '一部分隨……正變', F1('y = ' + W_PK('k₁x') + ' + k₂x²'), 'y = k₁x + k₂x². y ___ x and partly as x².', 'va'],
         ['partly constant', 0, '一部分為常數', F1('y = ' + W_PK('k₁') + ' + k₂x'), 'C = k₁ + k₂n. The cost C is ___ and partly varies as n.', 'va']
       ]],
-      'S5-CH6': ['5A Ch6 · Probability', [
+      'S5-CH6': ['5A Ch5, 6 · Permutations and Probability', [
         ['probability', 0, '概率（0 至 1）', F2('P(head)', '= 1/2'), 'The ___ of getting a head is 1/2.'],
         ['randomly', 0, '隨機（每個機會相同）', WI(BAG + DOTS([[46, 62], [60, 50], [74, 62]]) + T(60, 20, '?', 18, '#B23A52')), 'A ball is ___ drawn from the bag. Every ball has the same chance.'],
         ['with replacement', 0, '抽出後放回', WI(BAG + DOTS([[46, 66], [74, 66]]) + D(60, 10) + AR('M74 12A16 16 0 0 1 72 40m-6 -8l6 8l9 -5')), 'He draws a ball and puts it BACK. He draws ___.', 'rp'],
@@ -186,7 +186,7 @@
         ['expected', 0, '期望（值）', F2('10 × ½ + 4 × ½', '= 7'), 'Multiply each value by its probability, then add. This is the ___ value.'],
         ['token', 1, '代幣', WI(C(60, 46, 32, '#F4B63F') + C(60, 46, 24, '#F9D88A') + T(60, 53, 'T', 20)), 'You get one ___ in the game. It is like a coin.']
       ]],
-      'SF-7': ['SF7, 8 · Circles', [
+      'S4-CH11': ['4B Ch11, 12 · Basic Properties of Circles', [
         ['radius', 1, '半徑', WI(C(60, 46, 36, '#fff') + L(60, 46, 96, 46, PK, 4) + D(60, 46, O)), 'The distance from the centre to the circle is the ___.', 'rd'],
         ['diameter', 1, '直徑', WI(C(60, 46, 36, '#fff') + L(24, 46, 96, 46, PK, 4) + D(60, 46, O)), 'A ___ passes through the centre. It is 2 times the radius.', 'rd'],
         ['circumference', 0, '圓周', WI(C(60, 46, 34, '#fff', PK, 5) + D(60, 46, O)), 'The length around a circle is its ___.', 'rd'],
@@ -196,7 +196,7 @@
         ['cyclic quadrilateral', 0, '圓內接四邊形', WI(C(60, 46, 38, '#fff') + PY('40,14 92,26 84,75 26,63', '#FBD9E2')), 'A, B, C and D are on the same circle, so ABCD is a ___.', 'cy'],
         ['concyclic', 0, '共圓（在同一圓上）', WI(PA('M98 46A38 38 0 1 1 22 46A38 38 0 1 1 98 46', O, 2.4, '', DA) + D(40, 14) + D(92, 26) + D(84, 75) + D(26, 63)), 'A, B, C and D are points on the same circle. The 4 points are ___.', 'cy']
       ]],
-      'SF-11': ['SF11 · Locus', [
+      'S5-CH7': ['5B Ch7 · Locus', [
         ['locus', 1, '軌跡', WI(C(60, 46, 32, '', PK, 4) + W_D(60, 46) + D(92, 46) + PA('M60 46H86', O, 2, '', DA)), 'The path of a moving point P is the ___ of P.', 'lo'],
         ['moving point', 0, '動點', WI(PA('M14 66Q40 10 66 46T104 24', O, 2.6, '', DA) + D(66, 46) + T(66, 34, 'P', 14)), 'P is a ___. It can go to different places.', 'lo'],
         ['equidistant', 0, '等距（距離相等）', WI(L(18, 70, 60, 20) + L(102, 70, 60, 20) + PA('M34 41l9 8M86 41l-9 8', PK, 3) + W_D(18, 70) + W_D(102, 70) + D(60, 20)), 'PA = PB, so P is ___ from A and B.', 'lo'],
@@ -204,7 +204,7 @@
         ['perpendicular distance', 0, '垂直距離', WI(L(10, 72, 110, 72) + D(60, 16) + PA('M60 22V72', PK, 3, '', DA) + SQ(60, 72, 11)), 'The shortest distance from P to the line is the ___.', 'pp'],
         ['geometric relationship', 0, '幾何關係', F2('Γ and AB?', '⊥ or //'), 'Describe the ___ between the locus of P and AB. They are parallel.']
       ]],
-      'SF-13': ['SF13 · Statistics and Dispersion', [
+      'S5-CH11': ['5B Ch11 · Measures of Dispersion', [
         ['mean', 1, '平均數', W_FRAC('2 + 4 + 6', '3', '= 4', 13), 'Total ÷ number of data = ___.'],
         ['median', 1, '中位數', W_ROW(['2', '4', '6', '9', '10'], [2], true), 'Put the data in order. The middle one is the ___.', 'bx'],
         ['mode', 1, '眾數', W_ROW(['4', '7', '2', '7', '9'], [1, 3]), 'The datum that appears the most times is the ___.'],
@@ -220,14 +220,14 @@
         ['stem-and-leaf diagram', 0, '幹葉圖', WI(PA('M14 30H106M46 12V82', O, 2.5) + T(30, 25, 'Stem', 11) + T(76, 25, 'Leaf', 11) + T(30, 52, '1', 14) + T(76, 52, '6  8  9', 14) + T(30, 74, '2', 14) + T(76, 74, '0  2  5', 14)), 'In a ___, 2 | 5 means 25.'],
         ['distribution', 0, '分佈', W_BARS([20, 44, 58, 26], ['1', '2', '3', '4']), 'The table shows the ___ of the number of books read by the students.']
       ]],
-      'SN-1': ['SN1 · Complex Numbers', [
+      'S4-CH1': ['4A Ch1 · Number Systems', [
         ['real number', 0, '實數', WI(L(8, 46, 112, 46) + PA('M20 40v12M60 40v12M100 40v12', O, 2.4) + T(20, 70, '−1') + T(60, 70, '0') + T(100, 70, '1') + D(76, 46)), 'A number on the number line, like √2 or −3, is a ___.', 'nb'],
         ['rational number', 0, '有理數（可寫成分數）', F2('0.5 = 1/2', '3 = 3/1'), 'A number that can be written as a fraction of two integers is a ___.', 'nb'],
         ['irrational number', 0, '無理數（不可寫成分數）', F1('√2, π'), '√2 cannot be written as a fraction, so it is an ___.', 'nb'],
         ['real part', 0, '實部', F1(W_PK('3') + ' + 4i'), 'The ___ of 3 + 4i is 3.', 'cx'],
         ['imaginary part', 0, '虛部', F1('3 + ' + W_PK('4') + 'i'), 'The ___ of 3 + 4i is 4.', 'cx']
       ]],
-      'SN-15': ['SN15 · 3-D Trigonometry', [
+      'S5-CH9': ['5B Ch9, 10 · Applications of Trigonometry', [
         ['horizontal', 0, '水平', WI(PA('M12 46H108', PK, 5) + PA('M24 36l-12 10l12 10M96 36l12 10l-12 10', PK, 4)), 'A, B and C are on the same ___ ground.', 'hv'],
         ['vertical', 1, '鉛垂（上下方向）', WI(PA('M60 8V80', PK, 5) + PA('M50 20l10 -12l10 12M50 68l10 12l10 -12', PK, 4)), 'The ___ pole stands straight up from the ground.', 'hv'],
         ['angle of elevation', 0, '仰角（向上望）', WI(L(14, 74, 106, 74) + L(14, 74, 96, 18, '#2C6FB7') + PA('M50 74A36 36 0 0 0 44 54', PK, 4) + D(96, 18)), 'You look UP at the top of a building. The angle with the horizontal is the ___.', 'el'],
@@ -235,7 +235,7 @@
         ['inclination', 0, '傾角（與水平線的角）', WI(W_AX + W_L(40, 74, 100, 18) + PA('M62 74A22 22 0 0 0 55 60', PK, 4)), 'The angle between a line and the positive x-axis is the ___ of the line.'],
         ['tetrahedron', 0, '四面體', WI(PY('60,8 14,70 100,76', BL) + L(60, 8, 100, 76) + L(60, 8, 62, 58, O, 2) + PA('M14 70L62 58L100 76', O, 2, '', DA)), 'A solid with 4 triangles as its faces is a ___.', 'py']
       ]],
-      'SN-17': ['SN17, 18 · Sequences', [
+      'S6-CH1': ['S6 Ch1, 2 · Arithmetic and Geometric Sequences', [
         ['arithmetic sequence', 0, '等差數列（每次加同一個數）', F2('2, 5, 8, 11', '+3 every time'), '2, 5, 8, 11, … is an ___.', 'sq'],
         ['geometric sequence', 0, '等比數列（每次乘同一個數）', F2('2, 6, 18, 54', '×3 every time'), '2, 6, 18, 54, … is a ___.', 'sq'],
         ['common difference', 0, '公差', F2('2, 5, 8, 11', 'd = 3'), 'In 2, 5, 8, 11, …, the ___ is 3 (add 3 every time).', 'sq'],

@@ -1,0 +1,133 @@
+/* ===== Teacher page, Progress: Overview, What to teach, Students, Words, report (Dec 2026) ===== */
+.mxu{--t-low:#D2553F;--t-mid:#E3A92B;--t-good:#2F9E6B}
+.mxu .tn-tabs{flex:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:4px;border:3px solid var(--ink);border-radius:14px;background:#0D1F33}
+.mxu .tn-tabs button{height:46px;border:0;border-radius:10px;background:none;color:var(--cream);font:900 17px "Nunito",sans-serif}
+.mxu .tn-tabs button.on{background:var(--cream);color:var(--ink)}
+.mxu .tn-cl{width:auto;margin-left:14px}
+.mxu .tn-cls{min-width:56px;justify-content:center;padding:0 12px}
+.mxu .tp-card h2{flex-wrap:wrap}
+.mxu .tn-sum ul{margin:0;padding:0;list-style:none;display:grid;gap:7px}
+.mxu .tn-sum li,.mxu .tn-say{margin:0;font:700 17px/1.4 "Nunito",sans-serif;color:var(--ink)}
+.mxu .tn-sum li{padding-left:20px;position:relative}
+.mxu .tn-sum li::before{content:'';position:absolute;left:2px;top:8px;width:9px;height:9px;border-radius:50%;background:var(--gold);border:2px solid var(--ink)}
+.mxu .tn-sum b,.mxu .tn-say b{font-weight:900}
+.mxu .tn-sum .tp-finds{margin-top:10px}
+.mxu .tn-per{margin-left:auto;display:inline-flex;border:2px solid var(--ink);border-radius:10px;overflow:hidden}
+.mxu .tn-per button{min-height:40px;padding:0 14px;border:0;background:#fff;color:var(--ink);font:800 14px "Nunito",sans-serif}
+.mxu .tn-per button.on{background:var(--gold)}
+.mxu .tn-k4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.mxu .tn-k6{grid-template-columns:repeat(6,minmax(0,1fr))}
+.mx-port .mxu .tn-k4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.mxu .tn-d{margin-left:8px;font:800 14px "Nunito",sans-serif;color:#5B6675;white-space:nowrap}
+.mxu .tn-d.up{color:#1F7A4B}.mxu .tn-d.dn{color:#B3261E}
+.mxu .tn-go,.mxu .tn-more,.mxu .tn-copy{min-height:40px;padding:0 14px;border:2px solid var(--ink);border-radius:10px;background:#fff;color:var(--ink);font:800 14px "Nunito",sans-serif;box-shadow:0 2px 0 var(--ink)}
+.mxu .tn-go,.mxu .tn-copy{margin-left:auto}
+.mxu .tn-more{display:block;width:100%;margin-top:10px}
+.mxu .tn-hl{display:grid;gap:8px}
+.mxu .tn-h{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 10px;align-items:center;padding:9px 12px;border:2px solid rgba(10,23,38,.18);border-radius:12px;background:#FFF8E7;color:var(--ink);text-align:left}
+.mxu .tn-hn{font:900 17px "Nunito",sans-serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mxu .tn-hn small{margin-left:7px;font:700 13px "Nunito",sans-serif;color:#5B6675}
+.mxu .tn-ht{display:flex;gap:5px}
+.mxu .tn-hw{grid-column:1/-1;font:700 15px "Nunito",sans-serif;color:#4A5563}
+.mxu .tp-card h3.tn-h3{display:flex;align-items:center;gap:8px;margin:18px 0 8px;font:900 17px "Nunito",sans-serif;letter-spacing:0;text-transform:none;color:var(--ink)}
+.mxu .tn-who{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.mxu .tn-nm{min-height:36px;padding:0 11px;border:2px solid rgba(10,23,38,.25);border-radius:999px;background:#fff;color:var(--ink);font:800 15px "Nunito",sans-serif}
+.mxu .tn-l{font:800 13px "Nunito",sans-serif;color:#5B6675;margin-right:2px}
+/* one skill */
+.mxu .tn-gaps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
+.mxu .tn-gap{display:grid;gap:9px;padding:12px;border:2px solid rgba(10,23,38,.2);border-radius:14px;background:#FFF8E7;min-width:0}
+.mxu .tn-gap + .tn-gap{margin-top:10px}
+.mxu .tn-gaps .tn-gap + .tn-gap{margin-top:0}
+.mxu .tn-gap header{display:flex;align-items:center;flex-wrap:wrap;gap:6px 8px}
+.mxu .tn-gap header b{font:900 18px "Nunito",sans-serif}
+.mxu .tn-gap header .tp-cb{margin:0}
+.mxu .tn-gap header .tp-n{width:26px;height:26px;font-size:14px}
+.mxu .tn-of{margin-left:auto;font:800 14px "Nunito",sans-serif;color:#5B6675;white-space:nowrap}
+.mxu .tn-of em{font:900 20px "Nunito",sans-serif;color:#B3261E}
+.mxu .tn-sp{display:flex;gap:2px;height:26px;border-radius:7px;overflow:hidden}
+.mxu .tn-sp i{display:grid;place-items:center;min-width:20px;font:900 14px "Nunito",sans-serif}
+.mxu .tn-sp.sm{height:22px;width:130px;margin:0 auto}
+.mxu .tn-sp .low,.mxu .tn-key .low{background:var(--t-low);color:#fff}
+.mxu .tn-sp .mid,.mxu .tn-key .mid{background:var(--t-mid);color:var(--ink)}
+.mxu .tn-sp .good,.mxu .tn-key .good{background:var(--t-good);color:#fff}
+.mxu .tn-key{display:flex;flex-wrap:wrap;gap:4px 16px;margin:0 0 10px;font:700 14px "Nunito",sans-serif;color:#4A5563}
+.mxu .tn-key span{display:inline-flex;align-items:center;gap:6px}
+.mxu .tn-key i{width:14px;height:14px;border-radius:4px}
+.mxu .tn-key .no{background:#fff;border:2px dashed #B9AE93}.mxu .tn-key .lk{background:#C9C0A8}
+.mxu table + .tn-key,.mxu .tp-tw + .tn-key{margin:12px 0 0}
+.mxu .tn-ml{display:grid;gap:5px}
+.mxu .tn-mis{display:flex;flex-wrap:wrap;align-items:center;gap:5px 8px;padding:7px 10px;border-radius:10px;background:#fff;border:1.5px solid rgba(10,23,38,.15);font:700 15px "Nunito",sans-serif}
+.mxu .tp-card > .tn-mis{margin-top:6px}
+.mxu .tn-mis b{font-weight:800}
+.mxu .tn-mis .tp-cb{margin:0}
+.mxu .tn-mis .tn-w,.mxu .tn-mis .tn-r{padding:1px 9px;border-radius:8px;font-weight:800}
+.mxu .tn-mis .tn-w{background:#F9D9D2;color:#8A2418}.mxu .tn-mis .tn-r{background:#D5F1E2;color:#145C38}
+.mxu .tn-mis small{margin-left:auto;color:#5B6675;font-size:13px}
+/* number boxes: colour + number, never colour alone */
+.mxu .tn-c{display:inline-grid;place-items:center;min-width:38px;height:28px;padding:0 5px;border-radius:7px;font:900 14px "Nunito",sans-serif;font-style:normal;font-variant-numeric:tabular-nums;box-sizing:border-box}
+.mxu .tn-c.low{background:#F4B9AC;color:#7A1D10}.mxu .tn-c.mid{background:#FBE3A4;color:#674200}.mxu .tn-c.good{background:#B9E6CD;color:#0F4C2D}
+.mxu .tn-c.no{background:#fff;border:2px dashed #CFC4A8}.mxu .tn-c.lk{background:#DDD3B9}
+.mxu .tn-map td{padding:4px 3px}
+.mxu .tn-map .tn-c{width:100%;max-width:58px}
+.mxu .tn-cr{cursor:pointer}
+.mxu .tn-ct td.l{white-space:normal}
+.mxu .tn-cn{font-weight:800}
+.mxu .tn-now h2{margin-bottom:8px}
+.mxu .tn-nl{display:flex;flex-wrap:wrap;gap:8px}
+.mxu .tn-nl button{display:flex;align-items:center;gap:8px;min-height:40px;padding:4px 10px;border:2px solid rgba(10,23,38,.2);border-radius:10px;background:#fff;color:var(--ink);font:700 14px "Nunito",sans-serif}
+.mxu .tn-nl b{font-weight:900;font-size:15px}
+.mxu .tn-nl span{color:#5B6675}
+/* chapter buttons */
+.mxu .tn-chs{flex:none;display:flex;flex-wrap:wrap;gap:8px}
+.mxu .tn-ch{min-height:44px;padding:0 14px;border:3px solid var(--ink);border-radius:12px;background:var(--bc,#4A5A6E);color:#fff;font:900 16px "Nunito",sans-serif;box-shadow:0 3px 0 var(--ink)}
+.mxu .tn-ch.all{background:#13304C;color:var(--cream)}
+.mxu .tn-ch.on{outline:3px solid var(--gold);outline-offset:2px}
+.mxu .tn-title{flex:none;display:flex;align-items:center;gap:4px}
+.mxu .tn-title h2{margin:0;font:900 22px "Nunito",sans-serif;color:var(--cream)}
+.mxu .tn-title .tp-cb{font-size:15px;padding:3px 9px}
+/* students */
+.mxu .tn-flt{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.mxu .tn-flt button{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 12px;border:2px solid var(--ink);border-radius:12px;background:#fff;color:var(--ink);font:800 15px "Nunito",sans-serif}
+.mxu .tn-flt button.on{background:var(--gold)}
+.mxu .tn-flt b{padding:0 8px;border-radius:999px;background:var(--ink);color:var(--cream);font-size:13px;line-height:20px}
+.mxu .tn-st td{height:34px}
+.mxu .tn-dots{display:inline-flex;gap:4px}
+.mxu .tn-dots i{width:12px;height:12px;border-radius:50%;border:2px solid #B9AE93;box-sizing:border-box}
+.mxu .tn-dots i.on{background:#2F6FB0;border-color:#2F6FB0}
+.mxu .tn-zh{display:block;color:#5B6675;font:700 13px "Nunito","Noto Sans TC",sans-serif}
+.mxu .tn-wt{grid-template-columns:minmax(0,3fr) minmax(0,2fr)}
+/* report */
+.mxu .tp-rh > div{min-width:0}
+.mxu .tp-rh .tn-st{flex:none;width:46px;height:46px;display:grid;place-items:center;border:3px solid var(--ink);border-radius:12px;background:var(--cream);box-shadow:0 3px 0 var(--ink)}
+.mxu .tp-rh .tn-st svg{width:22px;height:22px}
+.mxu .tn-sl{display:grid;gap:6px}
+.mxu .tn-sl > div{display:flex;align-items:center;gap:8px;min-height:36px;border-bottom:1px solid rgba(10,23,38,.12);font:800 16px "Nunito",sans-serif}
+.mxu .tn-sl > div:last-child{border-bottom:0}
+.mxu .tn-sl .tn-c{min-width:50px}.mxu .tn-sl .tp-cb{margin:0}
+.mxu .tn-sl small{margin-left:auto;color:#5B6675;font:700 13px "Nunito",sans-serif}
+.mx-port .mxu .tn-gaps{grid-template-columns:repeat(2,minmax(0,1fr))}
+.mx-port .mxu .tn-k6{grid-template-columns:repeat(3,minmax(0,1fr))}
+html.mx-phone .mxu .tn-gaps,html.mx-phone .mxu .tn-wt{grid-template-columns:minmax(0,1fr)}
+html.mx-phone .mxu .tn-k4{grid-template-columns:repeat(2,minmax(0,1fr))}
+html.mx-phone .mxu .tn-k6{grid-template-columns:repeat(2,minmax(0,1fr))}
+html.mx-phone .mxu .tn-tabs button{font-size:14px;padding:0 2px;line-height:1.1}
+html.mx-phone .mxu .tn-hp{display:none}
+html.mx-phone .mxu .tp-row{flex-wrap:wrap}
+html.mx-phone .mxu .tp-row .tp-lab{width:100%}
+html.mx-phone .mxu .tn-cl{margin:2px 0 0}
+html.mx-phone .mxu .tn-h{grid-template-columns:minmax(0,1fr)}
+html.mx-phone .mxu .tn-map .tn-c,html.mx-phone .mxu .tn-st .tn-c{min-width:0;width:100%;padding:0 2px;font-size:13px}
+html.mx-phone .mxu .tn-st .tp-nmc{max-width:84px;font-size:15px !important}
+html.mx-phone .mxu .tn-st .tp-pill{padding:0 7px;font-size:12px}
+html.mx-phone .mxu .tn-st .tp-pill svg{display:none}
+html.mx-phone .mxu .tn-st th,html.mx-phone .mxu .tn-st td{padding-left:3px;padding-right:3px}
+html.mx-phone .mxu .tn-ct .tn-cn{display:none}
+html.mx-phone .mxu .tp-rh{padding:8px 12px;gap:8px}
+html.mx-phone .mxu .tp-rh h2{font-size:21px}
+html.mx-phone .mxu .tp-rb{padding:12px 12px 20px}
+.mxu .tn-mis em{flex:none;padding:1px 9px;border-radius:8px;background:#FBE3A4;color:#674200;font:800 14px "Nunito",sans-serif}
+.mxu .tn-mis > small{order:1}
+.mxu .tn-mis > em,.mxu .tn-mis > .tn-eg{order:2}
+.mxu .tn-mis::after{content:'';order:1;flex:1 0 100%;height:0}
+.mxu .tn-eg{display:inline-flex;flex-wrap:wrap;align-items:center;gap:5px;color:#5B6675;font-size:14px}
+.mxu .tn-eg span{color:inherit}

@@ -1233,21 +1233,20 @@ function setStorm(sea, level, o) {
 const WORDS = { xp: 10, xpRight: 2, coin: 2, coinRounds: 3, modes: ['match', 'cloze', 'spell', 'pick'] };
 /** Word Scrolls chapters（字表本身喺 app/shell.html 嘅 WORD_SETS）。同海分開：冇海嘅 chapter 都可以有字。
  *  open = 老師未改之前邊啲級見到：[] = 關住；'sea' = 跟返同名嗰片海開俾邊啲級。老師喺 Teacher → Glossary 改。 */
-const WORD_CH = {                        // DSE 關鍵字（Paper 3 嘅「英文關鍵字」）喺 app/shell/js/words-dse.js；SF / SN = 未有課本 chapter 號碼
+const WORD_CH = {                        // DSE 關鍵字（Paper 3 嘅「英文關鍵字」）喺 app/shell/js/words-dse.js；chapter 號碼跟 Oxford 課本，JF = 初中溫習
   'S3-CH6': { level: 'S3', title: '3B Ch6 · Measures of Central Tendency', open: [] },
-  'DSE-ASK': { level: 'S5', title: 'ALL · Question Words', open: ['S5'] },
+  'S4-CH1': { level: 'S5', title: '4A Ch1 · Number Systems', open: ['S5'] },
   'S4-CH2': { level: 'S4', title: '4A Ch2 · Equations of Straight Lines', open: ['S4', 'S5'] },
-  'S4-CH5': { level: 'S5', title: '4A Ch3, 5 · Quadratic Equations and Graphs', open: ['S5'] },
+  'S4-CH5': { level: 'S5', title: '4A Ch3, 5 · Quadratic Equations and Functions', open: ['S5'] },
   'S4-CH6': { level: 'S4', title: '4A Ch6 · More about Polynomials', open: ['S5'] },
-  'S5-CH2': { level: 'S5', title: '5A Ch2 · Inequalities', open: ['S5'] },
+  'S4-CH11': { level: 'S5', title: '4B Ch11, 12 · Basic Properties of Circles', open: ['S5'] },
+  'S5-CH2': { level: 'S5', title: '5A Ch2 · Inequalities in One Unknown', open: ['S5'] },
   'S5-CH4': { level: 'S5', title: '5A Ch4 · Variations', open: ['S5'] },
-  'S5-CH6': { level: 'S5', title: '5A Ch6 · Probability', open: ['S5'] },
-  'SF-7': { level: 'S5', title: 'SF7, 8 · Circles', open: ['S5'] },
-  'SF-11': { level: 'S5', title: 'SF11 · Locus', open: ['S5'] },
-  'SF-13': { level: 'S5', title: 'SF13 · Statistics and Dispersion', open: ['S5'] },
-  'SN-1': { level: 'S5', title: 'SN1 · Complex Numbers', open: ['S5'] },
-  'SN-15': { level: 'S5', title: 'SN15 · 3-D Trigonometry', open: ['S5'] },
-  'SN-17': { level: 'S5', title: 'SN17, 18 · Sequences', open: ['S5'] },
+  'S5-CH6': { level: 'S5', title: '5A Ch5, 6 · Permutations and Probability', open: ['S5'] },
+  'S5-CH7': { level: 'S5', title: '5B Ch7 · Locus', open: ['S5'] },
+  'S5-CH9': { level: 'S5', title: '5B Ch9, 10 · Applications of Trigonometry', open: ['S5'] },
+  'S5-CH11': { level: 'S5', title: '5B Ch11 · Measures of Dispersion', open: ['S5'] },
+  'S6-CH1': { level: 'S5', title: 'S6 Ch1, 2 · Arithmetic and Geometric Sequences', open: ['S5'] },
   'JF-1': { level: 'S5', title: 'JF1-5 · Algebra', open: ['S5'] },
   'JF-6': { level: 'S5', title: 'JF6 · Percentages', open: ['S5'] },
   'JF-8': { level: 'S5', title: 'JF7, 8 · Rates and Approximation', open: ['S5'] },
@@ -1255,7 +1254,8 @@ const WORD_CH = {                        // DSE 關鍵字（Paper 3 嘅「英文
   'JF-12': { level: 'S5', title: 'JF12 · Areas and Volumes', open: ['S5'] },
   'JF-13': { level: 'S5', title: 'JF13 · Similar Figures', open: ['S5'] },
   'JF-14': { level: 'S5', title: 'JF14 · Coordinates and Transformations', open: ['S5'] },
-  'JN-1': { level: 'S5', title: 'JN1 · Centres of Triangles', open: ['S5'] }
+  'JN-1': { level: 'S5', title: 'JN1 · Centres of Triangles', open: ['S5'] },
+  'DSE-ASK': { level: 'S5', title: 'ALL · Question Words', open: ['S5'] }
 };
 const WORD_COIN_ROW = 'WORDS';   // Word Scrolls 賺嘅金幣入 Progress 表呢一行（Sea 欄 = WORDS），總金幣照計埋
 function wordOpenMap_() {
@@ -1412,7 +1412,7 @@ function getAnalytics(level) {
       try { s = cleanState_(JSON.parse(pr[i][COL_STATE]), SEAS[ids[k]].islands.length); } catch (err) { continue; }
       prog.push([idx[e], k, s.unlocked.map(function (u) { return u ? 1 : 0; }).join(''), s.stars.map(function (x) { return Math.max(0, Math.min(3, Number(x) || 0)); }).join(''), ms_(pr[i][COL_UPDATED])]);
     }
-    const log = [], mc = {};                                  // mc: common wrong answers, sea|island|prompt|picked|right → { times, students }
+    const log = [], mc = {}, wmap = {};                                  // mc: common wrong answers, sea|island|prompt|picked|right → { times, students }
     for (let i = 0; i < lg.length; i++) {
       const e = String(lg[i][1]).trim().toLowerCase(), k = seaK[String(lg[i][5])];
       if (k === undefined || idx[e] === undefined) continue;
@@ -1423,6 +1423,8 @@ function getAnalytics(level) {
         if (!Array.isArray(x) || !x[1]) return;
         const key = k + '\u0001' + isl + '\u0001' + x[0] + '\u0001' + x[1] + '\u0001' + (x[2] || ''), m = mc[key] || (mc[key] = { k: k, j: isl, p: String(x[0] || ''), w: String(x[1]), r: String(x[2] || ''), t: 0, s: {} });
         m.t++; m.s[idx[e]] = 1;
+        const wk = idx[e] + '\u0001' + key, u = wmap[wk] || (wmap[wk] = [idx[e], k, isl, m.p, m.w, m.r, 0, 0]);
+        u[6]++; u[7] = Math.max(u[7], ms_(lg[i][0]));
       }); }
     }
     // the 3 wrong answers most students picked, for every island: [sea, island, prompt, picked, right, times, students]
@@ -1445,7 +1447,17 @@ function getAnalytics(level) {
     });
     const words = Object.keys(wm).map(function (key) { const o = wm[key]; return [o.k, o.w, o.t, o.x, Object.keys(o.s).length, o.m, Object.keys(o.p).map(function (p) { return [p, o.p[p]]; }).sort(function (a, b) { return b[1] - a[1]; }).slice(0, 3)]; })
       .sort(function (a, b) { return b[3] / b[2] - a[3] / a[2] || b[3] - a[3]; });
-    return { level: lv, seas: ids.map(function (id) { return { id: id, name: SEAS[id].name, title: SEAS[id].title, islands: SEAS[id].islands }; }), students: students, prog: prog, log: log, daily: daily, mist: mist, storm: storm, words: words, kstars: kstars };
+    // every word list (also the ones without a sea): [chapter id, word, tries, wrong, students, { mode: wrong }, [[picked, times] …]]; and each student: [student, words tried, words right the last time, tries, wrong, last time]
+    const wa = {}, ws = {};
+    wr.forEach(function (w) {
+      const si = idx[w[2]]; if (si === undefined || !WORD_CH[w[3]]) return;
+      const key = w[3] + '\u0001' + w[4], o = wa[key] || (wa[key] = { c: w[3], w: w[4], t: 0, x: 0, s: {}, m: {}, p: {} }), u = ws[si] || (ws[si] = { l: {}, t: 0, x: 0, at: 0 });
+      o.t++; o.s[si] = 1; u.t++; u.l[key] = w[6]; u.at = Math.max(u.at, w[0]);
+      if (!w[6]) { o.x++; u.x++; o.m[w[5]] = (o.m[w[5]] || 0) + 1; if (w[7]) o.p[w[7]] = (o.p[w[7]] || 0) + 1; }
+    });
+    const wordsAll = Object.keys(wa).map(function (key) { const o = wa[key]; return [o.c, o.w, o.t, o.x, Object.keys(o.s).length, o.m, Object.keys(o.p).map(function (p) { return [p, o.p[p]]; }).sort(function (a, b) { return b[1] - a[1]; }).slice(0, 3)]; });
+    const wordStu = Object.keys(ws).map(function (si) { const u = ws[si], ks = Object.keys(u.l); return [Number(si), ks.length, ks.filter(function (q) { return u.l[q]; }).length, u.t, u.x, u.at]; });
+    return { level: lv, seas: ids.map(function (id) { return { id: id, name: SEAS[id].name, title: SEAS[id].title, islands: SEAS[id].islands }; }), students: students, prog: prog, log: log, daily: daily, mist: mist, storm: storm, words: words, kstars: kstars, wrong: Object.keys(wmap).map(function (q) { return wmap[q]; }), wordsAll: wordsAll, wordStu: wordStu };
   };
   if (level === '*') return { levels: levels, now: Date.now(), parts: levels.map(part) };       // the Teacher page asks for every level at once
   if (levels.indexOf(level) < 0) level = levels[0];
