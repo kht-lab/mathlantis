@@ -94,8 +94,10 @@ html.mx-phone .mxu .hello{height:100px}
 #gameScreen .eqtop:not(:empty){padding-bottom:16px}
 #gameScreen::after{background:#0A2742}
 #gameScreen .pbar{overflow:visible;position:relative;background:#0F2438}
-#gameScreen .pbar i{position:relative}
-#gameScreen:not(.storm):not(.gband) .pbar i.cur::after{content:"";position:absolute;left:50%;bottom:-4px;width:50px;height:54px;margin-left:-25px;background:url(app/pics/map/fi-boat.png) center bottom/contain no-repeat;animation:hbob 1.6s ease-in-out infinite alternate}
+#gameScreen .pstep{display:contents}
+#gameScreen .pboat{position:absolute;left:0;bottom:0;width:0;height:0;pointer-events:none;transition:transform .9s cubic-bezier(.45,.05,.3,1)}
+#gameScreen.storm .pboat,#gameScreen.gband .pboat{display:none}
+#gameScreen .pboat::after{content:"";position:absolute;left:-25px;bottom:0;width:50px;height:54px;background:url(app/pics/map/fi-boat.png) center bottom/contain no-repeat;animation:hbob 1.6s ease-in-out infinite alternate}
 #gameScreen .board{box-shadow:0 6px 0 var(--ol)}
 .eqtop .qtop{text-shadow:0 3px 0 #0A1F36,0 0 10px rgba(8,34,60,.8)}
 #gameScreen .tip{text-shadow:0 3px 0 #0A1F36,0 0 10px rgba(8,34,60,.8)}
