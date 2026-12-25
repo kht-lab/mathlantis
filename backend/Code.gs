@@ -91,6 +91,14 @@ const SEAS = {                              // 每片海（課題）；以後加
     islands: ['AND / OR', 'Solve Both', 'Integers', 'Word Problems', 'Triangle',   // 島名要同 s5ch2.html 入面 LEVELS 一樣
       'Graphs', 'Touch / Miss', 'Boss']
   },
+  'S5-CH4': {                                 // 變分
+    file: 's5ch4',
+    level: 'S5',
+    icon: '∝', color: '#D9531E',
+    name: 'Sea of Change',
+    title: '5A Ch4 · Variations',
+    islands: ['Direct', 'Inverse', 'Joint', 'Find k', 'Partly', 'Two Equations', '% Change', 'Boss']   // 島名要同 s5ch4.html 入面 LEVELS 一樣
+  },
   'S5-CH6': {
     file: 's5ch6',
     level: 'S5',
@@ -98,6 +106,51 @@ const SEAS = {                              // 每片海（課題）；以後加
     name: 'Sea of Chance',
     title: '5A Ch6 · More about Probability',
     islands: ['Chance', 'Symbols', 'Exclusive', 'Add', 'Not', 'Times', 'Boss']   // 島名要同 s5ch6.html 入面 LEVELS 一樣
+  },
+  'JF-1': {                                   // 初中溫習（JF 補底）：指數定律
+    file: 'jf1',
+    level: 'S5',
+    noDaily: true,                            // 唔入 Daily Review（學生自己揀嚟溫）
+    icon: 'xⁿ', color: '#C8912A',
+    name: 'Sea of Powers',
+    title: 'JF1 · Laws of Indices',
+    islands: ['Multiply', 'Divide', 'Power', 'Negative Index', 'Exam Style', 'Same Base', 'Boss']   // 島名要同 jf1.html 入面 LEVELS 一樣
+  },
+  'JF-2': {                                   // 初中溫習（JF 補底）：公式主項變換
+    file: 'jf2',
+    level: 'S5',
+    noDaily: true,                            // 唔入 Daily Review（學生自己揀嚟溫）
+    icon: 'x=', color: '#C8912A',
+    name: 'Sea of Letters',
+    title: 'JF2 · Change of Subject',
+    islands: ['One Step', 'Two Steps', 'Fractions', 'Brackets', 'Appears Twice', 'Boss']   // 島名要同 jf2.html 入面 LEVELS 一樣
+  },
+  'JF-4': {                                   // 初中溫習（JF 補底）：展開同因式分解
+    file: 'jf4',
+    level: 'S5',
+    noDaily: true,                            // 唔入 Daily Review（學生自己揀嚟溫）
+    icon: '( )', color: '#C8912A',
+    name: 'Sea of Brackets',
+    title: 'JF4 · Expand and Factorize',
+    islands: ['Expand', 'Common Factor', 'Two Squares', 'Grouping', 'Cross-method', 'Use Part (a)', 'Boss']   // 島名要同 jf4.html 入面 LEVELS 一樣
+  },
+  'JF-6': {                                   // 初中溫習（JF 補底）：百分法
+    file: 'jf6',
+    level: 'S5',
+    noDaily: true,                            // 唔入 Daily Review（學生自己揀嚟溫）
+    icon: '%', color: '#C8912A',
+    name: 'Sea of Percent',
+    title: 'JF6 · Percentages',
+    islands: ['Increase', 'Decrease', '% Change', 'Old Value', 'Profit or Loss', 'Discount', 'Interest', 'Boss']   // 島名要同 jf6.html 入面 LEVELS 一樣
+  },
+  'JF-11': {                                   // 初中溫習（JF 補底）：角同三角形（未包證明題）
+    file: 'jf11',
+    level: 'S5',
+    noDaily: true,                            // 唔入 Daily Review（學生自己揀嚟溫）
+    icon: '∠', color: '#C8912A',
+    name: 'Sea of Angles',
+    title: 'JF11 · Angles and Triangles',
+    islands: ['Lines', 'Parallel', 'Triangles', 'Isosceles', 'Polygons', 'Pythagoras', 'sin cos tan', 'Boss']   // 島名要同 jf11.html 入面 LEVELS 一樣
   },
   'JF-14': {                                  // 初中溫習（JF 補底）：俾 S5 溫 S1 嘅 transformation
     file: 'jf14',

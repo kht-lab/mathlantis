@@ -1,0 +1,197 @@
+<!-- Mathlantis sea JF-6: only this sea's own parts. app/app.js puts each part into seas/core.html (the engine all seas share). -->
+<!--@css-->
+/* ===== JF-6 Percentages ===== */
+/* italic letters in answers, tall fractions, working lines */
+.eqlab i,.shell i,.wl i,.exl i,.chip i,.sent i,.signrow i,.lcap i,.pab i,.expr i{font-family:var(--serif);font-style:italic}
+.word{font-style:normal}
+.shell .word{font-family:var(--round);font-weight:900}
+sub{font-size:.62em}
+b.n{font-family:var(--round);font-size:.6em;color:#2A6FB8;margin-left:8px;font-style:normal}
+.signrow .big.s{font-size:1.15rem}
+.signrow .eg{white-space:nowrap}
+.explain .exl.sml{color:#EEF3F8}
+<!--@config-->
+  const SEA_ID = 'JF-6';
+  const SEA = { name: 'Sea of Percent', title: 'JF6 · Percentages', level: 'S5', icon: '%', color: '#C8912A' };
+  const SECTIONS = [
+    { id: 'JF6', name: 'Percentages', from: 0, to: 7, color: '#C8912A', dark: '#8A5E10' }
+  ];
+  const SAVE_KEY = 'mathlantis-jf6-v1';
+  const CLEAR_TEXT = 'JF6 CLEAR!';
+  const PASS_STARS = 1;
+  const SECRET_TAPS = 7;
+  const FAST_SEC = 8;
+<!--@levels-->
+  const LEVELS = [
+    { name: 'Increase', lm: 'temple', shape: 'wide' },
+    { name: 'Decrease', lm: 'temple', shape: 'round' },
+    { name: '% Change', lm: 'temple', shape: 'long' },
+    { name: 'Old Value', lm: 'temple', shape: 'wide' },
+    { name: 'Profit or Loss', lm: 'temple', shape: 'round' },
+    { name: 'Discount', lm: 'temple', shape: 'long' },
+    { name: 'Interest', lm: 'temple', shape: 'wide' },
+    { name: 'Boss', lm: 'temple', shape: 'wide', W: 224, boss: true }
+  ];
+<!--@landmarks-->
+  const LM_H = { temple: 72 };
+  const LMK = {
+    temple(x, y, mark) {
+      const pil = (dx, h, broken) => {
+        const px = x + dx, top = y - 12 - h;
+        return (broken ? '<path d="M' + (px - 6) + ',' + (y - 12) + ' V' + (top + 4) + ' l3,-4 l3,3 l3,-5 l3,4 V' + (y - 12) + 'z" fill="' + STN.hi + '" ' + S2W + '/>'
+          : '<rect x="' + (px - 6) + '" y="' + top + '" width="12" height="' + h + '" fill="' + STN.hi + '" ' + S2W + '/>') +
+          '<path d="M' + (px - 2) + ',' + (top + 5) + ' V' + (y - 15) + ' M' + (px + 2) + ',' + (top + 5) + ' V' + (y - 15) + '" stroke="' + STN.mid + '" stroke-width="1.5" stroke-linecap="round"/>';
+      };
+      return '<path d="M' + (x - 54) + ',' + (y + 1) + ' h108 v-7 h-108z" fill="' + STN.mid + '" ' + S2W + '/>' +
+        '<path d="M' + (x - 50) + ',' + (y - 6) + ' h100 v-6 h-100z" fill="' + STN.st + '" ' + S2W + '/>' +
+        pil(-36, 40) + pil(-12, 40) + pil(12, 22, true) + pil(36, 40) +
+        '<path d="M' + (x - 46) + ',' + (y - 52) + ' h56 l-6,-10 l-8,4 l-16,-14 z" fill="' + STN.st + '" ' + S3W + '/>' +
+        '<path d="M' + (x - 44) + ',' + (y - 54) + ' h48" stroke="#F4B63F" stroke-width="2.5" stroke-linecap="round"/>' +
+        block(x + 24, y - 20, 14, 8, STN.st) + rubble(x + 4, y - 8, 7) +
+        (mark ? '<text x="' + (x - 18) + '" y="' + (y - 55) + '" text-anchor="middle" ' + SERIF + ' font-size="13" fill="' + STN.bronze + '" stroke="' + OL + '" stroke-width=".7">' + mark + '</text>' : '') +
+        vine(x - 40, y - 52, 24, 9);
+    }
+  };
+<!--@content-->
+  const V = v => '<i>' + v + '</i>';
+  const NZ = (lo, hi) => { let v; do { v = ri(lo, hi); } while (!v); return v; };
+  const par = n => (n < 0 ? '(' + num(n) + ')' : num(n));
+  const ARR = ' <span class="ar">→</span> ', MN = ' ' + MINUS + ' ';
+  const sup = (b, e) => b + '<sup>' + e + '</sup>';
+  const W_ = t => '<span class="word">' + t + '</span>';
+  const ok = h => '<span class="okc">' + h + '</span>';
+  const say = t => '<div class="sent sml">' + t + '</div>';
+  const big = h => '<div class="expr sm qtop">' + h + '</div>';
+  const ask = h => '<div class="expr sm">' + h + '</div>';
+  const work = '<div class="work" id="work"></div>';
+  const lines = l => l.map(h => '<div class="exl sml">' + h + '</div>').join('');
+  function appendWork(html, cls) {
+    const w = $('#work'); if (!w) return;
+    $$('.wl', w).forEach(l => l.classList.add('old'));
+    w.insertAdjacentHTML('beforeend', '<div class="wl new' + (cls ? ' ' + cls : '') + '">' + html + '</div>');
+  }
+  /* one step: question, right answer, wrong answers, tips (never the answer), working (shown after two wrong tries) */
+  const st = (tip, right, wrong, hint, expl, extra) => Object.assign({ tip, layout: 'four', wide: true, target: '#work', opts: lineOpts(right, wrong), ans: 'R', append: right,
+    hint: chips(hint.map(h => chip(h, true))), explain: lines(expl && expl.length ? expl : [ok(right)]) }, extra || {});
+  const lab = (name, s) => Object.assign(s, { append: W_(name) + ' = ' + s.append });      // working line with a name: Profit = $20
+  const qn = (board, list, meta) => mq(board + work, [].concat(list), { meta: meta || {} });
+  /* 3x² − x + 5 : [[3, x²], [−1, x], [5, '']] */
+  function ex(terms) {
+    let out = '';
+    terms.forEach(([k, v]) => {
+      if (!k) return;
+      const abs = Math.abs(k), body = v ? (abs === 1 ? '' : num(abs)) + v : num(abs);
+      out += !out ? (k < 0 ? MINUS : '') + body : (k < 0 ? MN : ' + ') + body;
+    });
+    return out || '0';
+  }
+
+  const M = n => '$' + num(n), pct = r => r + '%', dec = r => num(+(r / 100).toFixed(4));
+  const THING = ['bag', 'phone', 'watch', 'shirt', 'toy', 'book', 'lamp'];
+  const N0 = () => pick([80, 200, 300, 400, 500, 600, 800]), R0 = () => pick([5, 10, 15, 20, 25, 30, 40]);
+  const X = V('x');
+  /* new = old × (1 ± r%), then the decimal */
+  function change(boardT, old, r, up, tip, kind) {
+    const s = up ? ' + ' : MN, o = up ? MN : ' + ', m = +((100 + (up ? r : -r)) / 100).toFixed(4), bad = [r / 100, 1 + (up ? 1 : -1) * r / 1000, up ? 1 - r / 100 : 1 + r / 100, 1 + (up ? 1 : -1) * r / 10].map(v => +v.toFixed(4)).filter(v => v > 0 && v !== m && v < 2.6);
+    return qn(say(boardT), [
+      st(tip, M(old) + ' × (1' + s + pct(r) + ')', [M(old) + ' × ' + pct(r), M(old) + ' × (1' + o + pct(r) + ')', M(old) + s + r], ['old = 100%', up ? 'more ' + ARR + 'ADD ' + pct(r) : 'less ' + ARR + 'TAKE AWAY ' + pct(r)], []),
+      st('Same as…', M(old) + ' × ' + num(m), bad.map(v => M(old) + ' × ' + num(v)), [pct(r) + ' = ' + dec(r), '1' + s + dec(r) + ' = ?'], ['1' + s + dec(r) + ' = ' + num(m)])
+    ], { kind });
+  }
+  /* ---------- 1 Increase / 2 Decrease ---------- */
+  function genUp() { const o = N0(), r = R0(); return change('A ' + pick(THING) + ' costs ' + M(o) + '. The price <b>increases</b> by ' + pct(r) + '.', o, r, true, 'New price?', 'up'); }
+  function genDown() { const o = N0(), r = R0(); return change('A ' + pick(THING) + ' costs ' + M(o) + '. The price <b>decreases</b> by ' + pct(r) + '.', o, r, false, 'New price?', 'down'); }
+  function round1() { return [genUp(), genUp(), genUp(), genUp(), genUp()]; }
+  function round2() { return [genDown(), genDown(), genDown(), genDown(), genDown()]; }
+
+  /* ---------- 3 Percentage change ---------- */
+  function genChg(up) {
+    const [o, r] = pick([[20, 10], [20, 25], [40, 25], [50, 10], [50, 20], [50, 40], [40, 50], [100, 30], [200, 10], [200, 25], [60, 50], [80, 25]]), d = o * r / 100, n = up ? o + d : o - d, f = (a, b) => frac(a, b) + ' × 100%', sg = up ? '' : MINUS;
+    const list = [
+      st('Which one is right?', f(n + MN + o, o), [f(n + MN + o, n), f(o + MN + n, n), f(n, o)], ['new − old on top', 'OLD at the bottom'], []),
+      st('Work it out', sg + pct(r), [(up ? MINUS : '') + pct(r), sg + pct(d === r ? r + 5 : d), sg + pct(r * 2)], [frac(sg + d, o) + ' = ?'], [frac(sg + d, o) + ' × 100% = ' + sg + pct(r)])];
+    if (!up) list.push(st('So it is…', W_('a decrease of ' + pct(r)), [W_('an increase of ' + pct(r)), W_('a decrease of ' + MINUS + pct(r))], ['negative ' + ARR + 'it goes down', 'do not write the minus sign again'], []));
+    return qn(say('The price changes from <b>' + M(o) + '</b> to <b>' + M(n) + '</b>.') + say('Find the percentage change.'), list, { kind: 'chg' });
+  }
+  function round3() { return [genChg(true), genChg(true), genChg(true), genChg(false), genChg(false), genChg(false)]; }
+
+  /* ---------- 4 Find the old value ---------- */
+  function genOld(up) {
+    const r = pick([10, 20, 25, 50]), o = pick([20, 40, 60, 80, 100, 200]), m = (100 + (up ? r : -r)) / 100, n = +(o * m).toFixed(4), s = up ? ' + ' : MN, back = +(n * (100 - (up ? r : -r)) / 100).toFixed(2);
+    return qn(say('After ' + (up ? 'an <b>increase</b>' : 'a <b>decrease</b>') + ' of ' + pct(r) + ', the price is ' + M(n) + '.') + say('Let ' + X + ' be the old price. Find ' + X + '.'), [
+      st('Which equation?', X + '(1' + s + pct(r) + ') = ' + num(n), [X + ' = ' + num(n) + '(1' + (up ? MN : ' + ') + pct(r) + ')', X + ' × ' + pct(r) + ' = ' + num(n), X + '(1' + (up ? MN : ' + ') + pct(r) + ') = ' + num(n)], [X + ' is the OLD price = 100%', 'old × (…) = new'], []),
+      st('As a decimal', num(m) + X + ' = ' + num(n), [num(+(r / 100).toFixed(2)) + X + ' = ' + num(n), num(+(2 - m).toFixed(2)) + X + ' = ' + num(n), X + ' = ' + num(n) + ' × ' + num(m)], ['1' + s + dec(r) + ' = ?'], []),
+      st('So x = ?', X + ' = ' + num(o), [back, o + 10, Math.abs(n - r), o + 5].map(v => X + ' = ' + num(v)), ['try each answer: × ' + num(m) + ' gives ' + num(n) + '?'], [num(o) + ' × ' + num(m) + ' = ' + num(n)])
+    ], { kind: 'old' });
+  }
+  function round4() { return [genOld(true), genOld(true), genOld(false), genOld(false), genOld(true)]; }
+
+  /* ---------- 5 Profit and loss: always based on the COST ---------- */
+  function genPL(kind) {
+    const t = pick(THING);
+    if (kind === 'sp' || kind === 'lsp') { const o = N0(), r = R0(), up = kind === 'sp'; return change('The <b>cost</b> of a ' + t + ' is ' + M(o) + '. It is sold at a <b>' + (up ? 'profit' : 'loss') + '</b> of ' + pct(r) + '.', o, r, up, 'Selling price?', 'pl'); }
+    const up = kind === 'pc', [o, r] = pick([[50, 20], [50, 10], [40, 25], [80, 25], [200, 10], [200, 30], [100, 40], [20, 50]]), d = o * r / 100, n = up ? o + d : o - d, w = up ? 'Profit' : 'Loss', f = (a, b) => frac(a, b) + ' × 100%';
+    return qn(say('The <b>cost</b> of a ' + t + ' is ' + M(o) + '. It is sold for ' + M(n) + '.') + say('Find the ' + w.toLowerCase() + ' %.'), [
+      lab(w, st(w + ' = ?', M(d), [M(n), M(d + 5), M(o + n)], [up ? 'selling price − cost' : 'cost − selling price'], [(up ? n + MN + o : o + MN + n) + ' = ' + d])),
+      lab(w + ' %', st(w + ' % = ?', f(d, o), [f(d, n), f(n, o), f(o, n)], [w.toLowerCase() + ' on top', 'COST at the bottom'], [])),
+      st('Work it out', pct(r), [pct(r + 5), pct(d === r ? r + 10 : d), pct(r * 2)], [frac(d, o) + ' = ?'], [frac(d, o) + ' × 100% = ' + pct(r)])
+    ], { kind: 'pl' });
+  }
+  function round5() { return [genPL('sp'), genPL('lsp'), genPL('sp'), genPL('pc'), genPL('pc'), genPL('lpc')]; }
+
+  /* ---------- 6 Discount ---------- */
+  function genDis(kind) {
+    const t = pick(THING);
+    if (kind === 'one') { const o = N0(), r = R0(); return change('The <b>marked price</b> of a ' + t + ' is ' + M(o) + '. It is sold at a <b>' + pct(r) + ' discount</b>.', o, r, false, 'Selling price?', 'dis'); }
+    const [m, d, c] = pick([[100, 10, 60], [100, 20, 50], [200, 20, 100], [500, 20, 200], [500, 10, 300], [200, 10, 120], [100, 40, 40], [400, 20, 200], [50, 20, 20], [300, 20, 200]]), s = m * (100 - d) / 100, p = s - c, f = (a, b) => frac(a, b) + ' × 100%', pv = Math.round(p / c * 100);
+    return qn(say('Marked price: ' + M(m) + '. Discount: ' + pct(d) + '. Cost: ' + M(c) + '.') + say('Find the profit %.'), [
+      st('Selling price?', M(m) + ' × (1' + MN + pct(d) + ')', [M(c) + ' × (1' + MN + pct(d) + ')', M(m) + ' × ' + pct(d), M(m) + ' × (1 + ' + pct(d) + ')'], ['discount: based on the MARKED PRICE'], []),
+      lab('Selling price', st('Selling price = ?', M(s), [M(m - d === s ? s - 10 : m - d), M(m * d / 100), M(s + 10)], [M(m) + ' × ' + num((100 - d) / 100)], [m + ' × ' + num((100 - d) / 100) + ' = ' + s])),
+      lab('Profit', st('Profit = ?', M(p), [M(m - c), M(p + 10), M(s + c)], ['selling price − cost'], [s + MN + c + ' = ' + p])),
+      st('Profit % = ?', f(p, c), [f(p, s), f(p, m), f(c, p)], ['profit: based on the COST'], [f(p, c) + ' = ' + pct(pv)])
+    ], { kind: 'dis' });
+  }
+  function round6() { return [genDis('one'), genDis('one'), genDis('one'), genDis('all'), genDis('all'), genDis('all')]; }
+
+  /* ---------- 7 Compound interest: set it up, no calculator ---------- */
+  function genCI(kind) {
+    const P = pick([1000, 2000, 5000, 8000]), A = (r, n) => M(P) + sup('(1 + ' + num(r) + '%)', n);
+    if (kind === 'year') { let r, n; do { r = ri(2, 8); n = ri(2, 6); } while (r === n); return qn(say(M(P) + ' is deposited at ' + r + '% p.a. for ' + n + ' years, <b>compounded yearly</b>.'), st('Amount = ?', A(r, n), [A(n, r), M(P) + '(1 + ' + r + '% × ' + n + ')', M(P) + ' × ' + r + '% × ' + n], ['compound ' + ARR + 'the index is the number of times', '× (1 + ' + r + '%) every year'], []), { kind: 'ci' }); }
+    if (kind === 'int') { const r = ri(2, 6), n = r === 3 ? 4 : 3; return qn(say(M(P) + ' is deposited at ' + r + '% p.a. for ' + n + ' years, compounded yearly.') + say('Find the <b>interest</b>.'), st('Interest = ?', A(r, n) + MN + M(P), [A(r, n), M(P) + ' × ' + r + '% × ' + n, A(r, n) + ' + ' + M(P)], ['the amount includes the ' + M(P), 'interest = amount − principal'], []), { kind: 'ci' }); }
+    const [w, k, each] = { half: ['half-yearly', 2, 'half-year'], quarter: ['quarterly', 4, 'quarter'], month: ['monthly', 12, 'month'] }[kind], r = kind === 'half' ? pick([4, 6, 8, 10]) : kind === 'quarter' ? pick([4, 8, 12]) : pick([6, 12, 24]), n = pick([2, 3, 5]), q = r / k;
+    return qn(say(M(P) + ' is deposited at ' + r + '% p.a. for ' + n + ' years, <b>compounded ' + w + '</b>.'), [
+      lab('Rate', st('Rate for each ' + each + '?', num(q) + '%', [r + '%', r * k + '%', num(q + 1) + '%'], [k + ' ' + (kind === 'half' ? 'half-years' : kind === 'quarter' ? 'quarters' : 'months') + ' in a year', r + '% ÷ ' + k], [r + ' ÷ ' + k + ' = ' + num(q)])),
+      lab('Times', st('How many times?', W_(n * k + ' times'), [n, n + k, k, n * k + 1].map(v => W_(v + ' times')), [n + ' years', k + ' times every year'], [n + ' × ' + k + ' = ' + n * k])),
+      st('Amount = ?', A(q, n * k), [A(r, n), A(r, n * k), A(q, n)], ['use the NEW rate', 'use the NEW number of times'], [])
+    ], { kind: 'ci' });
+  }
+  function round7() { return [genCI('year'), genCI('year'), genCI('int'), genCI('half'), genCI('half'), genCI('quarter'), genCI('month')]; }
+  function round8() { return [genUp(), genDis('one'), genChg(false), genOld(true), genPL('pc'), genCI('year'), genCI(pick(['half', 'quarter'])), genDis('all')]; }
+<!--@learn-->
+  function steps(c, list, gap) { list.forEach((h, k) => later(900 + k * (gap || 1100), () => { const w = $('#lw'); if (!w) return; $$('.wl', w).forEach(l => l.classList.add('old')); w.insertAdjacentHTML('beforeend', '<div class="wl new' + (k === list.length - 1 ? ' ok' : '') + '">' + h + '</div>'); SFX.right(); })); }
+  /* two kinds of Learn page: a few rule cards, or one worked example */
+  const RULES = (rows, cap) => c => { c.innerHTML = '<div class="signs">' + rows.map(r => rowCard(r[0], r[1], r[2] || '', true)).join('') + '</div>' + (cap ? '<p class="lcap">' + cap + '</p>' : ''); rowsIn(c, 500); };
+  const EG = (board, list, cap) => c => { c.innerHTML = raftBox(board + '<div class="work" id="lw"></div>', 440) + (cap ? '<p class="lcap">' + cap + '</p>' : ''); steps(c, list); };
+  const BOSSL = names => c => { c.innerHTML = '<div class="bossdemo">' + stormSVG() + '</div><p class="lcap">The <b>Temple Guardian</b> is here!</p><div class="bosslist">' + names.map(n => '<span>' + n + '</span>').join('') + '</div><p class="lsub">Every right answer = <b>one ZAP</b> ⚡</p>'; };
+  const LEARN = [
+    [RULES([['old', '= 100%', '1'], ['+ 20%', '100% + 20% = 120%', '1.2'], ['+ 5%', '100% + 5% = 105%', '1.05']], 'New = old × <b>(1 + %)</b>')],
+    [RULES([['old', '= 100%', '1'], [MINUS + ' 20%', '100% ' + MINUS + ' 20% = 80%', '0.8'], [MINUS + ' 5%', '100% ' + MINUS + ' 5% = 95%', '0.95']], 'New = old × <b>(1 − %)</b>')],
+    [EG(say('$50 ' + ARR + ' $60'), [frac('60 ' + MINUS + ' 50', 50) + ' × 100%', frac(10, 50) + ' × 100% = 20%'], frac('new ' + MINUS + ' old', 'old') + ' × 100%')],
+    [EG(say('+20% ' + ARR + ' $60. Old price?'), [X + '(1 + 20%) = 60', '1.2' + X + ' = 60', X + ' = 50'], 'Old = <b>' + X + '</b>')],
+    [RULES([['Profit', 'selling price ' + MINUS + ' cost'], ['Loss', 'cost ' + MINUS + ' selling price'], ['Profit %', frac('profit', 'COST') + ' × 100%']], 'Profit % and loss %: based on the <b>COST</b>')],
+    [RULES([['Marked price', 'the price on the label'], ['Discount', 'based on the <u>marked price</u>'], ['Selling price', 'marked price × (1 ' + MINUS + ' discount %)']], '<b>Discount</b>: pay less')],
+    [EG(say('$1000, 6% p.a., 2 years, yearly'), ['1000 × 1.06 × 1.06', '1000' + sup('(1 + 6%)', 2)], 'Every year <b>× (1 + 6%)</b>'), RULES([['half-yearly', '% ÷ 2', 'years × 2'], ['quarterly', '% ÷ 4', 'years × 4'], ['monthly', '% ÷ 12', 'years × 12']], 'Change the <b>rate</b> and the <b>times</b>')],
+    [BOSSL(['Increase', 'Decrease', '% change', 'Old value', 'Profit', 'Discount', 'Interest'])]
+  ];
+<!--@tags-->
+  genUp = tagSkill(genUp, 'up');
+  genDown = tagSkill(genDown, 'down');
+  genChg = tagSkill(genChg, 'chg');
+  genOld = tagSkill(genOld, 'old');
+  genPL = tagSkill(genPL, 'p-l');
+  genDis = tagSkill(genDis, 'dis');
+  genCI = tagSkill(genCI, 'c-i');
+<!--@rounds-->
+  const ROUNDS = [round1, round2, round3, round4, round5, round6, round7, round8];
+<!--@debug-->
+  window.__G = { S, G, P, makeRound, LEVELS, choose, sync, qGet, curIsland, startLevel, renderMap };

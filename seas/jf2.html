@@ -1,0 +1,197 @@
+<!-- Mathlantis sea JF-2: only this sea's own parts. app/app.js puts each part into seas/core.html (the engine all seas share). -->
+<!--@css-->
+/* ===== JF-2 Change of Subject ===== */
+/* italic letters in answers, tall fractions, working lines */
+.eqlab i,.shell i,.wl i,.exl i,.chip i,.sent i,.signrow i,.lcap i,.pab i,.expr i{font-family:var(--serif);font-style:italic}
+.word{font-style:normal}
+.shell .word{font-family:var(--round);font-weight:900}
+sub{font-size:.62em}
+b.n{font-family:var(--round);font-size:.6em;color:#2A6FB8;margin-left:8px;font-style:normal}
+.signrow .big.s{font-size:1.15rem}
+.signrow .eg{white-space:nowrap}
+.explain .exl.sml{color:#EEF3F8}
+<!--@config-->
+  const SEA_ID = 'JF-2';
+  const SEA = { name: 'Sea of Letters', title: 'JF2 · Change of Subject', level: 'S5', icon: 'x=', color: '#C8912A' };
+  const SECTIONS = [
+    { id: 'JF2', name: 'Change of Subject', from: 0, to: 5, color: '#C8912A', dark: '#8A5E10' }
+  ];
+  const SAVE_KEY = 'mathlantis-jf2-v1';
+  const CLEAR_TEXT = 'JF2 CLEAR!';
+  const PASS_STARS = 1;
+  const SECRET_TAPS = 7;
+  const FAST_SEC = 8;
+<!--@levels-->
+  const LEVELS = [
+    { name: 'One Step', lm: 'temple', shape: 'wide' },
+    { name: 'Two Steps', lm: 'temple', shape: 'round' },
+    { name: 'Fractions', lm: 'temple', shape: 'long' },
+    { name: 'Brackets', lm: 'temple', shape: 'wide' },
+    { name: 'Appears Twice', lm: 'temple', shape: 'round' },
+    { name: 'Boss', lm: 'temple', shape: 'wide', W: 224, boss: true }
+  ];
+<!--@landmarks-->
+  const LM_H = { temple: 72 };
+  const LMK = {
+    temple(x, y, mark) {
+      const pil = (dx, h, broken) => {
+        const px = x + dx, top = y - 12 - h;
+        return (broken ? '<path d="M' + (px - 6) + ',' + (y - 12) + ' V' + (top + 4) + ' l3,-4 l3,3 l3,-5 l3,4 V' + (y - 12) + 'z" fill="' + STN.hi + '" ' + S2W + '/>'
+          : '<rect x="' + (px - 6) + '" y="' + top + '" width="12" height="' + h + '" fill="' + STN.hi + '" ' + S2W + '/>') +
+          '<path d="M' + (px - 2) + ',' + (top + 5) + ' V' + (y - 15) + ' M' + (px + 2) + ',' + (top + 5) + ' V' + (y - 15) + '" stroke="' + STN.mid + '" stroke-width="1.5" stroke-linecap="round"/>';
+      };
+      return '<path d="M' + (x - 54) + ',' + (y + 1) + ' h108 v-7 h-108z" fill="' + STN.mid + '" ' + S2W + '/>' +
+        '<path d="M' + (x - 50) + ',' + (y - 6) + ' h100 v-6 h-100z" fill="' + STN.st + '" ' + S2W + '/>' +
+        pil(-36, 40) + pil(-12, 40) + pil(12, 22, true) + pil(36, 40) +
+        '<path d="M' + (x - 46) + ',' + (y - 52) + ' h56 l-6,-10 l-8,4 l-16,-14 z" fill="' + STN.st + '" ' + S3W + '/>' +
+        '<path d="M' + (x - 44) + ',' + (y - 54) + ' h48" stroke="#F4B63F" stroke-width="2.5" stroke-linecap="round"/>' +
+        block(x + 24, y - 20, 14, 8, STN.st) + rubble(x + 4, y - 8, 7) +
+        (mark ? '<text x="' + (x - 18) + '" y="' + (y - 55) + '" text-anchor="middle" ' + SERIF + ' font-size="13" fill="' + STN.bronze + '" stroke="' + OL + '" stroke-width=".7">' + mark + '</text>' : '') +
+        vine(x - 40, y - 52, 24, 9);
+    }
+  };
+<!--@content-->
+  const V = v => '<i>' + v + '</i>';
+  const NZ = (lo, hi) => { let v; do { v = ri(lo, hi); } while (!v); return v; };
+  const par = n => (n < 0 ? '(' + num(n) + ')' : num(n));
+  const ARR = ' <span class="ar">→</span> ', MN = ' ' + MINUS + ' ';
+  const sup = (b, e) => b + '<sup>' + e + '</sup>';
+  const W_ = t => '<span class="word">' + t + '</span>';
+  const ok = h => '<span class="okc">' + h + '</span>';
+  const say = t => '<div class="sent sml">' + t + '</div>';
+  const big = h => '<div class="expr sm qtop">' + h + '</div>';
+  const ask = h => '<div class="expr sm">' + h + '</div>';
+  const work = '<div class="work" id="work"></div>';
+  const lines = l => l.map(h => '<div class="exl sml">' + h + '</div>').join('');
+  function appendWork(html, cls) {
+    const w = $('#work'); if (!w) return;
+    $$('.wl', w).forEach(l => l.classList.add('old'));
+    w.insertAdjacentHTML('beforeend', '<div class="wl new' + (cls ? ' ' + cls : '') + '">' + html + '</div>');
+  }
+  /* one step: question, right answer, wrong answers, tips (never the answer), working (shown after two wrong tries) */
+  const st = (tip, right, wrong, hint, expl, extra) => Object.assign({ tip, layout: 'four', wide: true, target: '#work', opts: lineOpts(right, wrong), ans: 'R', append: right,
+    hint: chips(hint.map(h => chip(h, true))), explain: lines(expl && expl.length ? expl : [ok(right)]) }, extra || {});
+  const lab = (name, s) => Object.assign(s, { append: W_(name) + ' = ' + s.append });      // working line with a name: Profit = $20
+  const qn = (board, list, meta) => mq(board + work, [].concat(list), { meta: meta || {} });
+  /* 3x² − x + 5 : [[3, x²], [−1, x], [5, '']] */
+  function ex(terms) {
+    let out = '';
+    terms.forEach(([k, v]) => {
+      if (!k) return;
+      const abs = Math.abs(k), body = v ? (abs === 1 ? '' : num(abs)) + v : num(abs);
+      out += !out ? (k < 0 ? MINUS : '') + body : (k < 0 ? MN : ' + ') + body;
+    });
+    return out || '0';
+  }
+
+  const SETS = [['x', 'a', 'b', 'c'], ['h', 'a', 'b', 'c'], ['k', 'm', 'n', 'p'], ['y', 'p', 'q', 'r']];
+  const L4 = () => pick(SETS).map(V);
+  const EQ = (l, r) => l + ' = ' + r;
+  const make = s => 'Make ' + s + ' the subject.';
+  const H_MOVE = 'move it across ' + ARR + 'opposite sign';
+
+  /* ---------- 1 One step ---------- */
+  function genOne(kind) {
+    const [s, a, b] = L4(), Z = {
+      add: [EQ(s + ' + ' + a, b), b + MN + a, [a + MN + b, b + ' + ' + a, frac(b, a)], a + ' is ADDED to ' + s + ARR + 'take it away'],
+      sub: [EQ(s + MN + a, b), b + ' + ' + a, [b + MN + a, a + MN + b, a + b], a + ' is TAKEN AWAY ' + ARR + 'add it back'],
+      mul: [EQ(a + s, b), frac(b, a), [frac(a, b), a + b, b + MN + a], a + ' TIMES ' + s + ARR + 'divide by ' + a],
+      div: [EQ(frac(s, a), b), a + b, [frac(b, a), frac(a, b), b + ' + ' + a], s + ' is DIVIDED by ' + a + ARR + 'multiply by ' + a]
+    }[kind];
+    return qn(big(Z[0]) + say(make(s)), st('Which one?', EQ(s, Z[1]), Z[2].map(w => EQ(s, w)), [Z[3], 'do the same to both sides'], [EQ(s, ok(Z[1]))]), { kind: 'one' });
+  }
+  function round1() { return [genOne('add'), genOne('sub'), genOne('add'), genOne('mul'), genOne('div'), genOne('mul'), genOne('div')]; }
+
+  /* ---------- 2 Two steps: ax + b = c ---------- */
+  function genTwo(kind) {
+    const [s, a0, b, c] = L4(), a = kind === 'num' ? String(ri(2, 7)) : a0, neg = kind !== 'let' && Math.random() < .5 || kind === 'let' && Math.random() < .5, op = neg ? MN : ' + ', inv = neg ? ' + ' : MN;
+    return qn(big(EQ(a + s + op + b, c)) + say(make(s)), [
+      st('Move ' + b, EQ(a + s, c + inv + b), [EQ(a + s, c + op + b), EQ(a + s, b + c), EQ(a + s, frac(c, b))], [H_MOVE, 'keep ' + a + s + ' on the left'], [EQ(a + s, ok(c + inv + b))]),
+      st('Divide by ' + a, EQ(s, frac(c + inv + b, a)), [EQ(s, frac(c, a) + inv + b), EQ(s, a + '(' + c + inv + b + ')'), EQ(s, c + inv + b + MN + a)], ['divide the WHOLE right side'], [EQ(s, ok(frac(c + inv + b, a)))])
+    ], { kind: 'two' });
+  }
+  function round2() { return [genTwo('num'), genTwo('num'), genTwo('num'), genTwo('let'), genTwo('let'), genTwo('let')]; }
+
+  /* ---------- 3 Fractions: multiply first ---------- */
+  function genFr(kind) {
+    const [s, a, b, c] = L4(), neg = Math.random() < .5, op = neg ? MN : ' + ', inv = neg ? ' + ' : MN;
+    if (kind === 'under') return qn(big(EQ(frac(a, s), b)) + say(make(s)), [
+      st('Multiply by ' + s, EQ(a, b + s), [EQ(a, b + ' + ' + s), EQ(a, frac(b, s)), EQ(a + s, b)], [s + ' is at the bottom ' + ARR + 'multiply both sides by ' + s], [EQ(a, ok(b + s))]),
+      st('Divide by ' + b, EQ(s, frac(a, b)), [EQ(s, frac(b, a)), EQ(s, a + b), EQ(s, a + MN + b)], [b + ' TIMES ' + s + ARR + 'divide by ' + b], [EQ(s, ok(frac(a, b)))])
+    ], { kind: 'frac' });
+    if (kind === 'full') {
+      const n = String(ri(2, 5)), top = n + s + op + a;
+      return qn(big(EQ(frac(top, b), c)) + say(make(s)), [
+        st('Multiply by ' + b, EQ(top, b + c), [EQ(top, c + ' + ' + b), EQ(top, frac(c, b)), EQ(n + s + op + a + b, c)], ['get rid of the fraction first'], [EQ(top, ok(b + c))]),
+        st('Move ' + a, EQ(n + s, b + c + inv + a), [EQ(n + s, b + c + op + a), EQ(n + s, b + '(' + c + inv + a + ')'), EQ(n + s, a + b + c)], [H_MOVE], [EQ(n + s, ok(b + c + inv + a))]),
+        st('Divide by ' + n, EQ(s, frac(b + c + inv + a, n)), [EQ(s, b + c + inv + frac(a, n)), EQ(s, n + '(' + b + c + inv + a + ')'), EQ(s, frac(b + c, n) + inv + a)], ['divide the WHOLE right side'], [EQ(s, ok(frac(b + c + inv + a, n)))])
+      ], { kind: 'frac' });
+    }
+    return qn(big(EQ(frac(s + op + a, b), c)) + say(make(s)), [
+      st('Multiply by ' + b, EQ(s + op + a, b + c), [EQ(s + op + a, c + ' + ' + b), EQ(s + op + a, frac(c, b)), EQ(s + op + a + b, c)], ['get rid of the fraction first'], [EQ(s + op + a, ok(b + c))]),
+      st('Move ' + a, EQ(s, b + c + inv + a), [EQ(s, b + c + op + a), EQ(s, b + '(' + c + inv + a + ')'), EQ(s, frac(b + c, a))], [H_MOVE], [EQ(s, ok(b + c + inv + a))])
+    ], { kind: 'frac' });
+  }
+  function round3() { return [genFr('top'), genFr('top'), genFr('under'), genFr('under'), genFr('full'), genFr('full')]; }
+
+  /* ---------- 4 Brackets: expand first ---------- */
+  function genBr(kind) {
+    const [s, a0, b, c] = L4(), a = kind === 'num' ? String(ri(2, 6)) : a0, neg = Math.random() < .5, op = neg ? MN : ' + ', inv = neg ? ' + ' : MN, ab = a + b;
+    return qn(big(EQ(a + '(' + s + op + b + ')', c)) + say(make(s)), [
+      st('Expand', EQ(a + s + op + ab, c), [EQ(a + s + op + b, c), EQ(s + op + ab, c), EQ(a + s + inv + ab, c)], [a + ' multiplies BOTH terms'], [EQ(ok(a + s + op + ab), c)]),
+      st('Move ' + ab, EQ(a + s, c + inv + ab), [EQ(a + s, c + op + ab), EQ(a + s, frac(c, ab)), EQ(a + s, ab + c)], [H_MOVE], [EQ(a + s, ok(c + inv + ab))]),
+      st('Divide by ' + a, EQ(s, frac(c + inv + ab, a)), [EQ(s, c + inv + b), EQ(s, a + '(' + c + inv + ab + ')'), EQ(s, frac(c, a) + inv + ab)], ['divide the WHOLE right side'], [EQ(s, ok(frac(c + inv + ab, a)))])
+    ], { kind: 'brk' });
+  }
+  function round4() { return [genBr('num'), genBr('num'), genBr('num'), genBr('let'), genBr('let')]; }
+
+  /* ---------- 5 The subject appears twice ---------- */
+  function genTw(kind) {
+    const [s, a, b, c] = L4();
+    const fin = (l1, k1, k2, r, first) => first.concat([
+      st('Take out ' + s, EQ(s + '(' + l1 + ')', r), [EQ(s + '(' + k1 + ')', r), EQ(sup(s, 2) + '(' + l1 + ')', r), EQ(s + '(' + k2 + ')', r)], [s + ' is in both terms ' + ARR + 'common factor'], [EQ(ok(s + '(' + l1 + ')'), r)]),
+      st('Divide', EQ(s, frac(r, l1)), [EQ(s, frac(l1, r)), EQ(s, frac(r, k1)), EQ(s, r + MN + '(' + l1 + ')')], ['divide by the WHOLE bracket'], [EQ(s, ok(frac(r, l1)))])
+    ]);
+    if (kind === 'num') {
+      const n = String(ri(2, 7));
+      return qn(big(EQ(a + s, n + s + ' + ' + b)) + say(make(s)), fin(a + MN + n, a + ' + ' + n, n + a, b, [
+        st('All ' + s + ' to the left', EQ(a + s + MN + n + s, b), [EQ(a + s + ' + ' + n + s, b), EQ(a + s + MN + n, b + s), EQ(a + s + MN + b, n)], [H_MOVE, s + ' terms LEFT, the others RIGHT'], [EQ(ok(a + s + MN + n + s), b)])]), { kind: 'twice' });
+    }
+    if (kind === 'let') return qn(big(EQ(a + s + ' + ' + b, c + s)) + say(make(s)), [
+      st('All ' + s + ' to one side', EQ(b, c + s + MN + a + s), [EQ(b, c + s + ' + ' + a + s), EQ(b, a + s + MN + c + s), EQ(b + s, c + MN + a)], [H_MOVE, s + ' terms on ONE side, ' + b + ' on the other'], [EQ(b, ok(c + s + MN + a + s))]),
+      st('Take out ' + s, EQ(b, s + '(' + c + MN + a + ')'), [EQ(b, s + '(' + c + ' + ' + a + ')'), EQ(b, sup(s, 2) + '(' + c + MN + a + ')'), EQ(b, s + '(' + c + a + ')')], [s + ' is in both terms ' + ARR + 'common factor'], [EQ(b, ok(s + '(' + c + MN + a + ')'))]),
+      st('Divide', EQ(s, frac(b, c + MN + a)), [EQ(s, frac(c + MN + a, b)), EQ(s, frac(b, c + ' + ' + a)), EQ(s, b + MN + '(' + c + MN + a + ')')], ['divide by the WHOLE bracket'], [EQ(s, ok(frac(b, c + MN + a)))])
+    ], { kind: 'twice' });
+    /* exam style: a bracket first */
+    const n = String(ri(2, 5)), nb = n + b;
+    return qn(big(EQ(a + s, n + '(' + s + ' + ' + b + ')')) + say(make(s)), fin(a + MN + n, a + ' + ' + n, n + a, nb, [
+      st('Expand', EQ(a + s, n + s + ' + ' + nb), [EQ(a + s, n + s + ' + ' + b), EQ(a + s, s + ' + ' + nb), EQ(a + s, n + s + b)], [n + ' multiplies BOTH terms'], [EQ(a + s, ok(n + s + ' + ' + nb))]),
+      st('All ' + s + ' to the left', EQ(a + s + MN + n + s, nb), [EQ(a + s + ' + ' + n + s, nb), EQ(a + s + MN + n, nb + s), EQ(a + s + MN + nb, n)], [H_MOVE], [EQ(ok(a + s + MN + n + s), nb)])]), { kind: 'twice' });
+  }
+  function round5() { return [genTw('num'), genTw('num'), genTw('let'), genTw('let'), genTw('brk')]; }
+  function round6() { return [genOne('div'), genTwo('num'), genTwo('let'), genFr('top'), genFr('under'), genBr('num'), genFr('full'), genTw('num'), genTw('let')]; }
+<!--@learn-->
+  function steps(c, list, gap) { list.forEach((h, k) => later(900 + k * (gap || 1100), () => { const w = $('#lw'); if (!w) return; $$('.wl', w).forEach(l => l.classList.add('old')); w.insertAdjacentHTML('beforeend', '<div class="wl new' + (k === list.length - 1 ? ' ok' : '') + '">' + h + '</div>'); SFX.right(); })); }
+  /* two kinds of Learn page: a few rule cards, or one worked example */
+  const RULES = (rows, cap) => c => { c.innerHTML = '<div class="signs">' + rows.map(r => rowCard(r[0], r[1], r[2] || '', true)).join('') + '</div>' + (cap ? '<p class="lcap">' + cap + '</p>' : ''); rowsIn(c, 500); };
+  const EG = (board, list, cap) => c => { c.innerHTML = raftBox(board + '<div class="work" id="lw"></div>', 440) + (cap ? '<p class="lcap">' + cap + '</p>' : ''); steps(c, list); };
+  const BOSSL = names => c => { c.innerHTML = '<div class="bossdemo">' + stormSVG() + '</div><p class="lcap">The <b>Temple Guardian</b> is here!</p><div class="bosslist">' + names.map(n => '<span>' + n + '</span>').join('') + '</div><p class="lsub">Every right answer = <b>one ZAP</b> ⚡</p>'; };
+  const [x, a, b, c] = ['x', 'a', 'b', 'c'].map(V);
+  const LEARN = [
+    [RULES([['+ ' + a, 'becomes', MINUS + ' ' + a], ['× ' + a, 'becomes', '÷ ' + a], ['÷ ' + a, 'becomes', '× ' + a]], 'Move across: do the <b>opposite</b>'), EG(big(x + ' + ' + a + ' = ' + b), [x + ' = ' + b + MN + a], '<b>Subject</b> = the letter alone on one side')],
+    [EG(big('3' + x + ' + ' + b + ' = ' + c), ['3' + x + ' = ' + c + MN + b, x + ' = ' + frac(c + MN + b, 3)], 'Move first, then <b>divide</b>')],
+    [EG(big(frac(x + ' + ' + a, b) + ' = ' + c), [x + ' + ' + a + ' = ' + b + c, x + ' = ' + b + c + MN + a], '<b>Fraction</b>? Multiply first'), EG(big(frac(a, x) + ' = ' + b), [a + ' = ' + b + x, x + ' = ' + frac(a, b)], x + ' at the bottom? Multiply by ' + x)],
+    [EG(big('2(' + x + ' + ' + b + ') = ' + c), ['2' + x + ' + 2' + b + ' = ' + c, '2' + x + ' = ' + c + MN + '2' + b, x + ' = ' + frac(c + MN + '2' + b, 2)], '<b>Bracket</b>? Expand first')],
+    [EG(big(a + x + ' = 3' + x + ' + ' + b), [a + x + MN + '3' + x + ' = ' + b, x + '(' + a + MN + '3) = ' + b, x + ' = ' + frac(b, a + MN + '3')], x + ' twice? Put them <b>together</b>, then take ' + x + ' out')],
+    [BOSSL(['Move', 'Divide', 'Fractions', 'Brackets', 'Appears twice'])]
+  ];
+<!--@tags-->
+  genOne = tagSkill(genOne, 'one');
+  genTwo = tagSkill(genTwo, 'two');
+  genFr = tagSkill(genFr, 'fr');
+  genBr = tagSkill(genBr, 'br');
+  genTw = tagSkill(genTw, 'tw');
+<!--@rounds-->
+  const ROUNDS = [round1, round2, round3, round4, round5, round6];
+<!--@debug-->
+  window.__G = { S, G, P, makeRound, LEVELS, choose, sync, qGet, curIsland, startLevel, renderMap };

@@ -1,0 +1,218 @@
+<!-- Mathlantis sea S5-CH4: only this sea's own parts. app/app.js puts each part into seas/core.html (the engine all seas share). -->
+<!--@css-->
+/* ===== S5-CH4 Variations ===== */
+/* italic letters in answers, tall fractions, working lines */
+.eqlab i,.shell i,.wl i,.exl i,.chip i,.sent i,.signrow i,.lcap i,.pab i,.expr i{font-family:var(--serif);font-style:italic}
+.word{font-style:normal}
+.shell .word{font-family:var(--round);font-weight:900}
+sub{font-size:.62em}
+b.n{font-family:var(--round);font-size:.6em;color:#2A6FB8;margin-left:8px;font-style:normal}
+.signrow .big.s{font-size:1.15rem}
+.signrow .eg{white-space:nowrap}
+.explain .exl.sml{color:#EEF3F8}
+<!--@config-->
+  const SEA_ID = 'S5-CH4';
+  const SEA = { name: 'Sea of Change', title: '5A Ch4 · Variations', level: 'S5', icon: '∝', color: '#D9531E' };
+  const SECTIONS = [
+    { id: 'Ch4', name: 'Variations', from: 0, to: 7, color: '#D9531E', dark: '#9E0B0F' }
+  ];
+  const SAVE_KEY = 'mathlantis-s5ch4-v1';
+  const CLEAR_TEXT = 'CH4 CLEAR!';
+  const PASS_STARS = 1;
+  const SECRET_TAPS = 7;
+  const FAST_SEC = 8;
+<!--@levels-->
+  const LEVELS = [
+    { name: 'Direct', lm: 'temple', shape: 'wide' },
+    { name: 'Inverse', lm: 'temple', shape: 'round' },
+    { name: 'Joint', lm: 'temple', shape: 'long' },
+    { name: 'Find k', lm: 'temple', shape: 'wide' },
+    { name: 'Partly', lm: 'temple', shape: 'round' },
+    { name: 'Two Equations', lm: 'temple', shape: 'long' },
+    { name: '% Change', lm: 'temple', shape: 'wide' },
+    { name: 'Boss', lm: 'temple', shape: 'wide', W: 224, boss: true }
+  ];
+<!--@landmarks-->
+  const LM_H = { temple: 72 };
+  const LMK = {
+    temple(x, y, mark) {
+      const pil = (dx, h, broken) => {
+        const px = x + dx, top = y - 12 - h;
+        return (broken ? '<path d="M' + (px - 6) + ',' + (y - 12) + ' V' + (top + 4) + ' l3,-4 l3,3 l3,-5 l3,4 V' + (y - 12) + 'z" fill="' + STN.hi + '" ' + S2W + '/>'
+          : '<rect x="' + (px - 6) + '" y="' + top + '" width="12" height="' + h + '" fill="' + STN.hi + '" ' + S2W + '/>') +
+          '<path d="M' + (px - 2) + ',' + (top + 5) + ' V' + (y - 15) + ' M' + (px + 2) + ',' + (top + 5) + ' V' + (y - 15) + '" stroke="' + STN.mid + '" stroke-width="1.5" stroke-linecap="round"/>';
+      };
+      return '<path d="M' + (x - 54) + ',' + (y + 1) + ' h108 v-7 h-108z" fill="' + STN.mid + '" ' + S2W + '/>' +
+        '<path d="M' + (x - 50) + ',' + (y - 6) + ' h100 v-6 h-100z" fill="' + STN.st + '" ' + S2W + '/>' +
+        pil(-36, 40) + pil(-12, 40) + pil(12, 22, true) + pil(36, 40) +
+        '<path d="M' + (x - 46) + ',' + (y - 52) + ' h56 l-6,-10 l-8,4 l-16,-14 z" fill="' + STN.st + '" ' + S3W + '/>' +
+        '<path d="M' + (x - 44) + ',' + (y - 54) + ' h48" stroke="#F4B63F" stroke-width="2.5" stroke-linecap="round"/>' +
+        block(x + 24, y - 20, 14, 8, STN.st) + rubble(x + 4, y - 8, 7) +
+        (mark ? '<text x="' + (x - 18) + '" y="' + (y - 55) + '" text-anchor="middle" ' + SERIF + ' font-size="13" fill="' + STN.bronze + '" stroke="' + OL + '" stroke-width=".7">' + mark + '</text>' : '') +
+        vine(x - 40, y - 52, 24, 9);
+    }
+  };
+<!--@content-->
+  const V = v => '<i>' + v + '</i>';
+  const NZ = (lo, hi) => { let v; do { v = ri(lo, hi); } while (!v); return v; };
+  const par = n => (n < 0 ? '(' + num(n) + ')' : num(n));
+  const ARR = ' <span class="ar">→</span> ', MN = ' ' + MINUS + ' ';
+  const sup = (b, e) => b + '<sup>' + e + '</sup>';
+  const W_ = t => '<span class="word">' + t + '</span>';
+  const ok = h => '<span class="okc">' + h + '</span>';
+  const say = t => '<div class="sent sml">' + t + '</div>';
+  const big = h => '<div class="expr sm qtop">' + h + '</div>';
+  const ask = h => '<div class="expr sm">' + h + '</div>';
+  const work = '<div class="work" id="work"></div>';
+  const lines = l => l.map(h => '<div class="exl sml">' + h + '</div>').join('');
+  function appendWork(html, cls) {
+    const w = $('#work'); if (!w) return;
+    $$('.wl', w).forEach(l => l.classList.add('old'));
+    w.insertAdjacentHTML('beforeend', '<div class="wl new' + (cls ? ' ' + cls : '') + '">' + html + '</div>');
+  }
+  /* one step: question, right answer, wrong answers, tips (never the answer), working (shown after two wrong tries) */
+  const st = (tip, right, wrong, hint, expl, extra) => Object.assign({ tip, layout: 'four', wide: true, target: '#work', opts: lineOpts(right, wrong), ans: 'R', append: right,
+    hint: chips(hint.map(h => chip(h, true))), explain: lines(expl && expl.length ? expl : [ok(right)]) }, extra || {});
+  const lab = (name, s) => Object.assign(s, { append: W_(name) + ' = ' + s.append });      // working line with a name: Profit = $20
+  const qn = (board, list, meta) => mq(board + work, [].concat(list), { meta: meta || {} });
+  /* 3x² − x + 5 : [[3, x²], [−1, x], [5, '']] */
+  function ex(terms) {
+    let out = '';
+    terms.forEach(([k, v]) => {
+      if (!k) return;
+      const abs = Math.abs(k), body = v ? (abs === 1 ? '' : num(abs)) + v : num(abs);
+      out += !out ? (k < 0 ? MINUS : '') + body : (k < 0 ? MN : ' + ') + body;
+    });
+    return out || '0';
+  }
+
+  const NW = t => '<span style="white-space:nowrap">' + t + '</span>';
+  const K = V('k'), K1 = K + '<sub>1</sub>', K2 = K + '<sub>2</sub>';
+  const PAIR = [['y', 'x'], ['A', 'r'], ['s', 't'], ['W', 'n']];
+  const root = v => '√' + v;
+  const FORM = v => ({ x: [v, v], x2: ['the square of ' + v, sup(v, 2)], rt: ['the square root of ' + v, root(v)], x3: ['the cube of ' + v, sup(v, 3)] });
+  const EQ = (l, r) => l + ' = ' + r;
+  const key = t => '<b>' + t + '</b>';
+
+  /* ---------- 1 Direct ---------- */
+  function genDir(f) {
+    const [y, x] = pick(PAIR).map(V), F = FORM(x)[f], o = f === 'x' ? 'x2' : 'x', txt = Math.random() < .3 ? 'is ' + key('directly proportional') + ' to' : 'varies ' + key('directly') + ' as';
+    return qn(say(y + ' ' + txt + ' ' + F[0] + '.'), st('Which equation?', EQ(y, K + F[1]), [EQ(y, frac(K, F[1])), EQ(y, K + ' + ' + F[1]), EQ(y, K + FORM(x)[o][1])], ['directly ' + ARR + K + ' TIMES it', K + ' is a constant (a fixed number)'], [EQ(y, ok(K + F[1]))]), { kind: 'dir' });
+  }
+  function round1() { return [genDir('x'), genDir('x'), genDir('x2'), genDir('rt'), genDir('x2'), genDir('x3')]; }
+
+  /* ---------- 2 Inverse ---------- */
+  function genInv(f) {
+    const [y, x] = pick(PAIR).map(V), F = FORM(x)[f], o = f === 'x' ? 'x2' : 'x', txt = Math.random() < .3 ? 'is ' + key('inversely proportional') + ' to' : 'varies ' + key('inversely') + ' as';
+    return qn(say(y + ' ' + txt + ' ' + F[0] + '.'), st('Which equation?', EQ(y, frac(K, F[1])), [EQ(y, K + F[1]), EQ(y, frac(F[1], K)), EQ(y, frac(K, FORM(x)[o][1])), EQ(y, K + MN + F[1])], ['inversely ' + ARR + K + ' OVER it'], [EQ(y, ok(frac(K, F[1])))]), { kind: 'inv' });
+  }
+  function round2() { return [genInv('x'), genInv('x'), genInv('x2'), genDir('x2'), genInv('rt'), genInv('x3')]; }
+
+  /* ---------- 3 Joint ---------- */
+  function genJoint(kind) {
+    const z = V('z'), x = V('x'), y = V('y'), sq = Math.random() < .5, X = sq ? sup(x, 2) : x, xw = sq ? 'the square of ' + x : x;
+    if (kind === 'both') return qn(say(z + ' varies ' + key('jointly') + ' as ' + y + ' and ' + xw + '.'), st('Which equation?', EQ(z, K + X + y), [EQ(z, K + X + ' + ' + K + y), EQ(z, frac(K + X, y)), EQ(z, frac(K, X + y))], ['jointly ' + ARR + 'both on TOP, multiplied', 'only ONE ' + K], [EQ(z, ok(K + X + y))]), { kind: 'joint' });
+    const D = kind === 'rt' ? root(y) : y, dw = kind === 'rt' ? 'the square root of ' + y : y;
+    return qn(say(z + ' varies ' + key('directly') + ' as ' + xw + ' and ' + key('inversely') + ' as ' + dw + '.'), st('Which equation?', EQ(z, frac(K + X, D)), [EQ(z, frac(K + D, X)), EQ(z, K + X + D), EQ(z, K + X + ' + ' + frac(K, D))], ['directly ' + ARR + 'TOP', 'inversely ' + ARR + 'BOTTOM', 'only ONE ' + K], [EQ(z, ok(frac(K + X, D)))]), { kind: 'joint' });
+  }
+  function round3() { return [genJoint('both'), genJoint('both'), genJoint('div'), genJoint('div'), genJoint('div'), genJoint('rt')]; }
+
+  /* ---------- 4 Find k, then use it ---------- */
+  function genK(kind) {
+    const y = V('y'), x = V('x');
+    if (kind === 'inv') {
+      let k, a, b; do { a = ri(2, 6); b = ri(2, 6); k = a * b * ri(1, 3); } while (a === b || k > 36 || k === a * a);
+      const c = k / a, d = k / b;
+      return qn(say(y + ' varies ' + key('inversely') + ' as ' + x + '.') + say(NW('When ' + x + ' = ' + a + ', ' + y + ' = ' + c + '.')) + say('Find ' + y + ' when ' + x + ' = ' + b + '.'), [
+        st('Write the equation', EQ(y, frac(K, x)), [EQ(y, K + x), EQ(y, frac(x, K)), EQ(y, K + ' + ' + x)], ['inversely ' + ARR + K + ' OVER it'], []),
+        st('Put in the numbers', EQ(c, frac(K, a)), [EQ(a, frac(K, c)), EQ(c, K + '(' + a + ')'), EQ(b, frac(K, a))].filter((_, i) => i || a !== c), [x + ' = ' + a + ', ' + y + ' = ' + c], []),
+        st('So k = ?', EQ(K, k), [c + a, c - a > 0 ? c - a : k + a, k + 1].map(v => EQ(K, v)), ['multiply both sides by ' + a], [c + ' × ' + a + ' = ' + k]),
+        st('Now put ' + x + ' = ' + b, EQ(y, d), [k * b, c, d + 1, d + 2].map(v => EQ(y, v)), [y + ' = ' + frac(k, b)], [frac(k, b) + ' = ' + d])], { kind: 'findk' });
+    }
+    const sq = kind === 'sq'; let k, a, b; do { k = ri(2, 5); a = ri(2, sq ? 3 : 6); b = ri(2, sq ? 4 : 8); } while (a === b || k === a);
+    const f = t => (sq ? t * t : t), X = sq ? sup(x, 2) : x, P = t => (sq ? sup('(' + t + ')', 2) : '(' + t + ')'), c = k * f(a), d = k * f(b);
+    return qn(say(y + ' varies ' + key('directly') + ' as ' + (sq ? 'the square of ' : '') + x + '.') + say(NW('When ' + x + ' = ' + a + ', ' + y + ' = ' + c + '.')) + say('Find ' + y + ' when ' + x + ' = ' + b + '.'), [
+      st('Write the equation', EQ(y, K + X), [EQ(y, frac(K, X)), EQ(y, K + ' + ' + X), EQ(y, K + (sq ? x : sup(x, 2)))], ['directly ' + ARR + K + ' TIMES it'], []),
+      st('Put in the numbers', EQ(c, K + P(a)), [EQ(a, K + P(c)), EQ(b, K + P(a)), EQ(c, K + ' + ' + a)], [x + ' = ' + a + ', ' + y + ' = ' + c], []),
+      st('So k = ?', EQ(K, k), [c - f(a), c * f(a), k + 1, k + 2].map(v => EQ(K, v)), ['divide by ' + f(a)], [c + ' ÷ ' + f(a) + ' = ' + k]),
+      st('Now put ' + x + ' = ' + b, EQ(y, d), [k + b, c + b - a, k * b === d ? d + k : k * b, d + 1].map(v => EQ(y, v)), [y + ' = ' + k + P(b)], [k + ' × ' + f(b) + ' = ' + d])], { kind: 'findk' });
+  }
+  function round4() { return [genK('dir'), genK('dir'), genK('sq'), genK('sq'), genK('inv'), genK('inv')]; }
+
+  /* ---------- 5 Partial: two parts, two constants ---------- */
+  function genPar(kind) {
+    const [y, x] = pick(PAIR).map(V), x2 = sup(x, 2);
+    const Z = {
+      c1: [y + ' is ' + key('partly constant') + ' and ' + key('partly') + ' varies directly as ' + x + '.', K1 + ' + ' + K2 + x, [K1 + K2 + x, K + ' + ' + K + x, K1 + x + ' + ' + K2 + x2], 'constant part ' + ARR + K1 + ' only'],
+      c2: [y + ' is ' + key('partly constant') + ' and ' + key('partly') + ' varies as the square of ' + x + '.', K1 + ' + ' + K2 + x2, [K1 + K2 + x2, K1 + x + ' + ' + K2 + x2, K1 + ' + ' + K2 + x], 'constant part ' + ARR + K1 + ' only'],
+      x12: [y + ' varies ' + key('partly') + ' as ' + x + ' and ' + key('partly') + ' as the square of ' + x + '.', K1 + x + ' + ' + K2 + x2, [K1 + ' + ' + K2 + x2, K1 + K2 + sup(x, 3), K1 + x + ' + ' + K2 + x], 'one part has ' + x + ', one part has ' + x2],
+      sum: [V('f') + '(' + V('x') + ') is the sum of ' + key('two parts') + '. One part varies as ' + V('x') + ' and the other part varies as ' + sup(V('x'), 2) + '.', K1 + V('x') + ' + ' + K2 + sup(V('x'), 2), [K1 + ' + ' + K2 + sup(V('x'), 2), K1 + K2 + sup(V('x'), 3), K1 + ' + ' + K2 + V('x')], 'two parts ' + ARR + 'ADD them'],
+      ci: [y + ' is ' + key('partly constant') + ' and ' + key('partly') + ' varies inversely as ' + x + '.', K1 + ' + ' + frac(K2, x), [K1 + ' + ' + K2 + x, frac(K1 + ' + ' + K2, x), frac(K1 + K2, x)], 'inversely ' + ARR + 'over ' + x]
+    }[kind], L = kind === 'sum' ? V('f') + '(' + V('x') + ')' : y;
+    return qn(say(Z[0]), st('Which equation?', EQ(L, Z[1]), Z[2].map(w => EQ(L, w)), ['"partly" ' + ARR + 'ADD two parts', 'two different constants: ' + K1 + ' and ' + K2, Z[3]], [EQ(L, ok(Z[1]))]), { kind: 'par' });
+  }
+  function round5() { return [genPar('c1'), genPar('c1'), genPar('c2'), genPar('x12'), genPar('sum'), genPar('ci')]; }
+
+  /* ---------- 6 Two equations: find both constants ---------- */
+  function genTwoEq(kind) {
+    const y = V('y'), x = V('x'), nk = (n, k) => (n === 1 ? '' : n) + k, E2 = (a, b, r) => EQ(nk(a, K1) + ' + ' + nk(b, K2), r);
+    if (kind === 'fx') {                                   // f(x) = k1 x + k2 x²: only write the equation (then the calculator program)
+      const a = pick([2, 3, 4]), c = ri(5, 40), f = V('f');
+      return qn(big(EQ(f + '(' + x + ')', K1 + x + ' + ' + K2 + sup(x, 2))) + ask(EQ(f + '(' + a + ')', c)), st('Which equation?', E2(a, a * a, c), [E2(a, a, c), E2(a, 2 * a === a * a ? a * a + a : 2 * a, c), E2(a * a, a, c)], ['put ' + x + ' = ' + a, sup('(' + a + ')', 2) + ' = ?'], [EQ(K1 + '(' + a + ') + ' + K2 + sup('(' + a + ')', 2), c)]), { kind: 'two-eq' });
+    }
+    let k1, k2, a, b; do { k1 = ri(1, 9); k2 = ri(2, 6); a = ri(1, 3); b = a + ri(2, 3); } while (k1 === k2 || k1 === 1 && k2 === 1);
+    const c = k1 + k2 * a, d = k1 + k2 * b, D = b - a;
+    return qn(big(EQ(y, K1 + ' + ' + K2 + x)) + say(NW('When ' + x + ' = ' + a + ', ' + y + ' = ' + c + '.')) + say(NW('When ' + x + ' = ' + b + ', ' + y + ' = ' + d + '.')), [
+      st('From ' + x + ' = ' + a, E2(1, a, c), [EQ(nk(a, K1) + ' + ' + K2, a === 1 ? c + 1 : c), E2(1, c, a), EQ(K1 + ' + ' + K2, a === 1 ? c - 1 : c)], ['put ' + x + ' = ' + a + ' and ' + y + ' = ' + c], [], { append: E2(1, a, c) + '<b class="n">(1)</b>' }),
+      st('From ' + x + ' = ' + b, E2(1, b, d), [E2(b, 1, d), E2(1, b, c), E2(1, d, b)], ['put ' + x + ' = ' + b + ' and ' + y + ' = ' + d], [], { append: E2(1, b, d) + '<b class="n">(2)</b>' }),
+      st('(2) − (1)', EQ(nk(D, K2), d - c), [EQ(nk(D, K2), d + c), EQ(nk(b + a, K2), d - c), EQ(nk(D, K1), d - c)], [K1 + MN + K1 + ' = 0', 'subtract the ' + K2 + ' terms, subtract the numbers'], [b + MN + a + ' = ' + D + ', ' + d + MN + c + ' = ' + (d - c)]),
+      st('So…', EQ(K2, k2) + ', ' + EQ(K1, k1), [EQ(K2, k1) + ', ' + EQ(K1, k2), EQ(K2, k2) + ', ' + EQ(K1, c), EQ(K2, k2) + ', ' + EQ(K1, k1 + k2)], ['first ' + K2 + ': divide by ' + D, 'then put it into (1)'], [K2 + ' = ' + k2, K1 + ' = ' + c + MN + k2 * a])
+    ], { kind: 'two-eq' });
+  }
+  function round6() { return [genTwoEq('lin'), genTwoEq('lin'), genTwoEq('lin'), genTwoEq('fx'), genTwoEq('fx'), genTwoEq('fx')]; }
+
+  /* ---------- 7 Percentage change ---------- */
+  function genPc(kind) {
+    const y = V('y'), x = V('x');
+    if (kind === 'times') {
+      const n = pick([2, 3]), f = pick(['x', 'x2', 'inv']), txt = f === 'x' ? 'directly as ' + x : f === 'x2' ? 'directly as the square of ' + x : 'inversely as ' + x, T = t => W_('× ' + t);
+      return qn(say(y + ' varies ' + txt + '.') + say(x + ' becomes ' + n + ' times as big.'), st('What happens to y?', f === 'x' ? T(n) : f === 'x2' ? T(n * n) : T(frac(1, n)), [T(n), T(n * n), T(frac(1, n)), T(n + 2 === 4 ? 6 : n + 2)].filter(t => t !== (f === 'x' ? T(n) : f === 'x2' ? T(n * n) : T(frac(1, n)))), [f === 'inv' ? EQ(y, frac(K, x)) : EQ(y, K + (f === 'x2' ? sup(x, 2) : x)), 'put ' + n + x + ' in place of ' + x], [EQ('new ' + y, f === 'inv' ? frac(K, n + x) : K + (f === 'x2' ? sup('(' + n + x + ')', 2) : '(' + n + x + ')'))]), { kind: 'pc' });
+    }
+    const up = Math.random() < .6, r = pick(up ? [10, 20, 30, 50] : [10, 20, 50]), m = (100 + (up ? r : -r)) / 100, m2 = +(m * m).toFixed(4), p = Math.round((m2 - 1) * 100), W = v => (v > 0 ? 'increases' : 'decreases') + ' by ' + Math.abs(v) + '%';
+    return qn(say(y + ' varies directly as the square of ' + x + '.') + say(x + ' ' + W(up ? r : -r) + '.'), [
+      lab('new x', st('New x = ?', num(m) + x, [num(r / 100) + x, num(+(1 + (up ? r : -r) / 1000).toFixed(3)) + x, num(+(2 - m).toFixed(2)) + x], ['old = 100%', '100% ' + (up ? '+ ' : MINUS + ' ') + r + '% = ?'], [100 + (up ? ' + ' : MN) + r + ' = ' + Math.round(m * 100) + '%'])),
+      lab('new y', st('New y = ?', num(m2) + K + sup(x, 2), [num(m) + K + sup(x, 2), num(+(2 * m).toFixed(2)) + K + sup(x, 2), num(+(m2 + .1).toFixed(2)) + K + sup(x, 2)], [EQ('new ' + y, K + sup('(' + num(m) + x + ')', 2)), 'square the number too'], [num(m) + ' × ' + num(m) + ' = ' + num(m2)])),
+      st('So y…', W_(W(p)), [W(up ? r : -r), W(2 * (up ? r : -r)), W(-p)].map(W_), ['compare ' + num(m2) + ' with 1'], [num(m2) + MN + '1 = ' + num(+(m2 - 1).toFixed(2))])
+    ], { kind: 'pc' });
+  }
+  function round7() { return [genPc('times'), genPc('times'), genPc('times'), genPc('sq'), genPc('sq'), genPc('sq')]; }
+  function round8() { return [genDir(pick(['x2', 'rt'])), genInv('x2'), genJoint('div'), genPar('c1'), genK('sq'), genK('inv'), genPar('sum'), genTwoEq('lin'), genPc('sq')]; }
+<!--@learn-->
+  function steps(c, list, gap) { list.forEach((h, k) => later(900 + k * (gap || 1100), () => { const w = $('#lw'); if (!w) return; $$('.wl', w).forEach(l => l.classList.add('old')); w.insertAdjacentHTML('beforeend', '<div class="wl new' + (k === list.length - 1 ? ' ok' : '') + '">' + h + '</div>'); SFX.right(); })); }
+  /* two kinds of Learn page: a few rule cards, or one worked example */
+  const RULES = (rows, cap) => c => { c.innerHTML = '<div class="signs">' + rows.map(r => rowCard(r[0], r[1], r[2] || '', true)).join('') + '</div>' + (cap ? '<p class="lcap">' + cap + '</p>' : ''); rowsIn(c, 500); };
+  const EG = (board, list, cap) => c => { c.innerHTML = raftBox(board + '<div class="work" id="lw"></div>', 440) + (cap ? '<p class="lcap">' + cap + '</p>' : ''); steps(c, list); };
+  const BOSSL = names => c => { c.innerHTML = '<div class="bossdemo">' + stormSVG() + '</div><p class="lcap">The <b>Temple Guardian</b> is here!</p><div class="bosslist">' + names.map(n => '<span>' + n + '</span>').join('') + '</div><p class="lsub">Every right answer = <b>one ZAP</b> ⚡</p>'; };
+  const [y, x, z] = ['y', 'x', 'z'].map(V);
+  const LEARN = [
+    [RULES([['directly', 'as ' + x, y + ' = ' + K + x], ['directly', 'as the <u>square</u> of ' + x, y + ' = ' + K + sup(x, 2)], ['directly', 'as the <u>square root</u> of ' + x, y + ' = ' + K + root(x)]], '<b>Directly</b>: ' + K + ' times it')],
+    [RULES([['inversely', 'as ' + x, y + ' = ' + frac(K, x)], ['inversely', 'as the <u>square</u> of ' + x, y + ' = ' + frac(K, sup(x, 2))]], '<b>Inversely</b>: ' + K + ' over it')],
+    [RULES([['jointly', 'as ' + x + ' and ' + y, z + ' = ' + K + x + y], ['directly, inversely', 'as ' + x + ', as ' + y, z + ' = ' + frac(K + x, y)]], 'Only <b>one</b> ' + K)],
+    [EG(say(y + ' varies directly as ' + x + '.') + say(x + ' = 3, ' + y + ' = 12'), [y + ' = ' + K + x, '12 = ' + K + '(3)', K + ' = 4', y + ' = 4' + x], 'Find <b>' + K + '</b> first')],
+    [RULES([['constant', 'and ' + x, y + ' = ' + K1 + ' + ' + K2 + x], [x, 'and ' + sup(x, 2), y + ' = ' + K1 + x + ' + ' + K2 + sup(x, 2)]], '<b>Partly</b>: ADD two parts, two constants')],
+    [EG(big(y + ' = ' + K1 + ' + ' + K2 + x) + say(x + ' = 1, ' + y + ' = 7 and ' + x + ' = 3, ' + y + ' = 13'), [K1 + ' + ' + K2 + ' = 7 (1)', K1 + ' + 3' + K2 + ' = 13 (2)', '(2) ' + MINUS + ' (1): 2' + K2 + ' = 6', K2 + ' = 3, ' + K1 + ' = 4'], 'Two unknowns, <b>two</b> equations')],
+    [EG(say(y + ' = ' + K + sup(x, 2) + '. ' + x + ' increases by 20%.'), ['new ' + x + ' = 1.2' + x, 'new ' + y + ' = ' + K + sup('(1.2' + x + ')', 2) + ' = 1.44' + K + sup(x, 2), y + ' increases by 44%'], 'Old = <b>1</b>, so +20% = <b>1.2</b>')],
+    [BOSSL(['Direct', 'Inverse', 'Joint', 'Find ' + K, 'Partly', 'Two equations', '% change'])]
+  ];
+<!--@tags-->
+  genDir = tagSkill(genDir, 'dir');
+  genInv = tagSkill(genInv, 'inv');
+  genJoint = tagSkill(genJoint, 'joint');
+  genK = tagSkill(genK, 'k');
+  genPar = tagSkill(genPar, 'par');
+  genTwoEq = tagSkill(genTwoEq, 'two-eq');
+  genPc = tagSkill(genPc, 'pc');
+<!--@rounds-->
+  const ROUNDS = [round1, round2, round3, round4, round5, round6, round7, round8];
+<!--@debug-->
+  window.__G = { S, G, P, makeRound, LEVELS, choose, sync, qGet, curIsland, startLevel, renderMap };

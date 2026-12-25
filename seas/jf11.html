@@ -1,0 +1,259 @@
+<!-- Mathlantis sea JF-11: only this sea's own parts. app/app.js puts each part into seas/core.html (the engine all seas share). -->
+<!--@css-->
+/* ===== JF-11 Angles and Triangles ===== */
+/* italic letters in answers, tall fractions, working lines */
+.eqlab i,.shell i,.wl i,.exl i,.chip i,.sent i,.signrow i,.lcap i,.pab i,.expr i{font-family:var(--serif);font-style:italic}
+.word{font-style:normal}
+.shell .word{font-family:var(--round);font-weight:900}
+sub{font-size:.62em}
+b.n{font-family:var(--round);font-size:.6em;color:#2A6FB8;margin-left:8px;font-style:normal}
+.signrow .big.s{font-size:1.15rem}
+.signrow .eg{white-space:nowrap}
+.explain .exl.sml{color:#EEF3F8}
+.figw{display:flex;justify-content:center;width:100%}
+.fig{display:block;width:380px;max-width:100%;height:auto}
+.mx-phone .fig{width:290px}
+.lcard .fig{width:300px}
+<!--@config-->
+  const SEA_ID = 'JF-11';
+  const SEA = { name: 'Sea of Angles', title: 'JF11 · Angles and Triangles', level: 'S5', icon: '∠', color: '#C8912A' };
+  const SECTIONS = [
+    { id: 'JF11', name: 'Angles and Triangles', from: 0, to: 7, color: '#C8912A', dark: '#8A5E10' }
+  ];
+  const SAVE_KEY = 'mathlantis-jf11-v1';
+  const CLEAR_TEXT = 'JF11 CLEAR!';
+  const PASS_STARS = 1;
+  const SECRET_TAPS = 7;
+  const FAST_SEC = 8;
+<!--@levels-->
+  const LEVELS = [
+    { name: 'Lines', lm: 'temple', shape: 'wide' },
+    { name: 'Parallel', lm: 'temple', shape: 'round' },
+    { name: 'Triangles', lm: 'temple', shape: 'long' },
+    { name: 'Isosceles', lm: 'temple', shape: 'wide' },
+    { name: 'Polygons', lm: 'temple', shape: 'round' },
+    { name: 'Pythagoras', lm: 'temple', shape: 'long' },
+    { name: 'sin cos tan', lm: 'temple', shape: 'wide' },
+    { name: 'Boss', lm: 'temple', shape: 'wide', W: 224, boss: true }
+  ];
+<!--@landmarks-->
+  const LM_H = { temple: 72 };
+  const LMK = {
+    temple(x, y, mark) {
+      const pil = (dx, h, broken) => {
+        const px = x + dx, top = y - 12 - h;
+        return (broken ? '<path d="M' + (px - 6) + ',' + (y - 12) + ' V' + (top + 4) + ' l3,-4 l3,3 l3,-5 l3,4 V' + (y - 12) + 'z" fill="' + STN.hi + '" ' + S2W + '/>'
+          : '<rect x="' + (px - 6) + '" y="' + top + '" width="12" height="' + h + '" fill="' + STN.hi + '" ' + S2W + '/>') +
+          '<path d="M' + (px - 2) + ',' + (top + 5) + ' V' + (y - 15) + ' M' + (px + 2) + ',' + (top + 5) + ' V' + (y - 15) + '" stroke="' + STN.mid + '" stroke-width="1.5" stroke-linecap="round"/>';
+      };
+      return '<path d="M' + (x - 54) + ',' + (y + 1) + ' h108 v-7 h-108z" fill="' + STN.mid + '" ' + S2W + '/>' +
+        '<path d="M' + (x - 50) + ',' + (y - 6) + ' h100 v-6 h-100z" fill="' + STN.st + '" ' + S2W + '/>' +
+        pil(-36, 40) + pil(-12, 40) + pil(12, 22, true) + pil(36, 40) +
+        '<path d="M' + (x - 46) + ',' + (y - 52) + ' h56 l-6,-10 l-8,4 l-16,-14 z" fill="' + STN.st + '" ' + S3W + '/>' +
+        '<path d="M' + (x - 44) + ',' + (y - 54) + ' h48" stroke="#F4B63F" stroke-width="2.5" stroke-linecap="round"/>' +
+        block(x + 24, y - 20, 14, 8, STN.st) + rubble(x + 4, y - 8, 7) +
+        (mark ? '<text x="' + (x - 18) + '" y="' + (y - 55) + '" text-anchor="middle" ' + SERIF + ' font-size="13" fill="' + STN.bronze + '" stroke="' + OL + '" stroke-width=".7">' + mark + '</text>' : '') +
+        vine(x - 40, y - 52, 24, 9);
+    }
+  };
+<!--@content-->
+  const V = v => '<i>' + v + '</i>';
+  const NZ = (lo, hi) => { let v; do { v = ri(lo, hi); } while (!v); return v; };
+  const par = n => (n < 0 ? '(' + num(n) + ')' : num(n));
+  const ARR = ' <span class="ar">→</span> ', MN = ' ' + MINUS + ' ';
+  const sup = (b, e) => b + '<sup>' + e + '</sup>';
+  const W_ = t => '<span class="word">' + t + '</span>';
+  const ok = h => '<span class="okc">' + h + '</span>';
+  const say = t => '<div class="sent sml">' + t + '</div>';
+  const big = h => '<div class="expr sm qtop">' + h + '</div>';
+  const ask = h => '<div class="expr sm">' + h + '</div>';
+  const work = '<div class="work" id="work"></div>';
+  const lines = l => l.map(h => '<div class="exl sml">' + h + '</div>').join('');
+  function appendWork(html, cls) {
+    const w = $('#work'); if (!w) return;
+    $$('.wl', w).forEach(l => l.classList.add('old'));
+    w.insertAdjacentHTML('beforeend', '<div class="wl new' + (cls ? ' ' + cls : '') + '">' + html + '</div>');
+  }
+  /* one step: question, right answer, wrong answers, tips (never the answer), working (shown after two wrong tries) */
+  const st = (tip, right, wrong, hint, expl, extra) => Object.assign({ tip, layout: 'four', wide: true, target: '#work', opts: lineOpts(right, wrong), ans: 'R', append: right,
+    hint: chips(hint.map(h => chip(h, true))), explain: lines(expl && expl.length ? expl : [ok(right)]) }, extra || {});
+  const lab = (name, s) => Object.assign(s, { append: W_(name) + ' = ' + s.append });      // working line with a name: Profit = $20
+  const qn = (board, list, meta) => mq(board + work, [].concat(list), { meta: meta || {} });
+  /* 3x² − x + 5 : [[3, x²], [−1, x], [5, '']] */
+  function ex(terms) {
+    let out = '';
+    terms.forEach(([k, v]) => {
+      if (!k) return;
+      const abs = Math.abs(k), body = v ? (abs === 1 ? '' : num(abs)) + v : num(abs);
+      out += !out ? (k < 0 ? MINUS : '') + body : (k < 0 ? MN : ' + ') + body;
+    });
+    return out || '0';
+  }
+
+  const X = V('x'), D = '°', deg = n => n + D, xIs = n => X + ' = ' + deg(n);
+  /* ---------- drawings: every angle is drawn to its real size ---------- */
+  const INKC = '#0A1726', KC = '#2A6FB8', XC = '#D0602A';
+  const rad = a => a * Math.PI / 180;
+  const fig = (body, h) => '<div class="figw"><svg class="fig" viewBox="0 0 320 ' + (h || 190) + '" aria-label="Figure">' + body + '</svg></div>';
+  const ln = (x1, y1, x2, y2, c, w) => '<line x1="' + x1.toFixed(1) + '" y1="' + y1.toFixed(1) + '" x2="' + x2.toFixed(1) + '" y2="' + y2.toFixed(1) + '" stroke="' + (c || INKC) + '" stroke-width="' + (w || 3) + '" stroke-linecap="round"/>';
+  const tx = (x, y, t, c, s) => '<text x="' + x.toFixed(1) + '" y="' + (y + 5.5).toFixed(1) + '" text-anchor="middle" ' + SER + ' font-size="' + (s || 17) + '" fill="' + (c || INKC) + '"' + (/^[a-zθA-Z]$/.test(t) ? ' font-style="italic"' : '') + '>' + t + '</text>';
+  /* an angle at (x, y) from direction a to direction b (degrees, anticlockwise) */
+  function an(x, y, a, b, t, isX, r) {
+    const w = b - a; r = r || (w < 45 ? 34 : 24); const p = (q, s) => [x + s * Math.cos(rad(q)), y - s * Math.sin(rad(q))], [x1, y1] = p(a, r), [x2, y2] = p(b, r), [tx1, ty1] = p((a + b) / 2, r + (w < 45 ? 20 : 17));
+    return '<path d="M' + x1.toFixed(1) + ',' + y1.toFixed(1) + ' A' + r + ',' + r + ' 0 ' + (w > 180 ? 1 : 0) + ' 0 ' + x2.toFixed(1) + ',' + y2.toFixed(1) + '" fill="none" stroke="' + (isX ? XC : KC) + '" stroke-width="3"/>' + tx(tx1, ty1, t, isX ? XC : KC, 16);
+  }
+  const sq = (x, y, dx, dy) => '<path d="M' + x + ',' + y + ' h' + dx + ' v' + dy + '" fill="none" stroke="' + INKC + '" stroke-width="2.2"/>';
+  /* triangle with base angles b (left) and c (right); returns corners A (top), B, C and the picture */
+  function tri(b, c, x0, maxW, maxH) {
+    x0 = x0 || 40; maxW = maxW || 240; maxH = maxH || 135;
+    const h1 = 1 / (1 / Math.tan(rad(b)) + 1 / Math.tan(rad(c))), W = Math.min(maxW, maxH / h1), h = W * h1, by = 165, dx = h / Math.tan(rad(b)), sh = (maxW - W) / 2, B = [x0 + sh, by], C = [x0 + sh + W, by], A = [x0 + sh + dx, by - h];
+    return { A, B, C, s: ln(...A, ...B) + ln(...B, ...C) + ln(...C, ...A) };
+  }
+  const RS = W_;
+
+  /* ---------- 1 Angles on lines ---------- */
+  function genLine(kind) {
+    const cx = 160, cy = kind === 'st' ? 150 : 95;
+    if (kind === 'st') {
+      let a; do { a = 5 * ri(7, 29); } while (a === 90); const x = 180 - a, m = Math.random() < .5, t = m ? 180 - a : a;    // known angle on the left or right
+      const [cx1, cy1] = [cx + 120 * Math.cos(rad(t)), cy - 120 * Math.sin(rad(t))], K1 = m ? [t, 180] : [0, t], X1 = m ? [0, t] : [t, 180];
+      return qn(fig(ln(20, cy, 300, cy) + ln(cx, cy, cx1, cy1) + an(cx, cy, ...K1, deg(a)) + an(cx, cy, ...X1, 'x', true), 180), [
+        st('Which one is right?', X + ' + ' + deg(a) + ' = 180°', [X + ' = ' + deg(a), X + ' + ' + deg(a) + ' = 90°', X + ' + ' + deg(a) + ' = 360°'], ['the two angles make a STRAIGHT line'], ['adj. ∠s on st. line']),
+        st('So x = ?', xIs(x), [a, x + 10, x - 10, 360 - a].map(xIs), ['180 − ' + a], ['180' + MN + a + ' = ' + x])], { kind: 'line' });
+    }
+    if (kind === 'opp') {
+      let a; do { a = 5 * ri(7, 29); } while (a === 90); const u = [Math.cos(rad(a)) * 110, Math.sin(rad(a)) * 85 / Math.max(.6, Math.sin(rad(a)))];
+      const L = 90 / Math.sin(rad(a)) > 130 ? 130 : 90 / Math.sin(rad(a)), px = L * Math.cos(rad(a)), py = L * Math.sin(rad(a));
+      return qn(fig(ln(20, cy, 300, cy) + ln(cx - px, cy + py, cx + px, cy - py) + an(cx, cy, 0, a, deg(a)) + an(cx, cy, 180, 180 + a, 'x', true)), [
+        st('Which one is right?', X + ' = ' + deg(a), [X + ' + ' + deg(a) + ' = 180°', X + ' + ' + deg(a) + ' = 90°', X + ' + ' + deg(a) + ' = 360°'], ['the two angles are OPPOSITE each other'], ['vert. opp. ∠s'])], { kind: 'line' });
+    }
+    let a, b; do { a = 10 * ri(8, 14); b = 10 * ri(8, 14); } while (a + b < 180 || a + b > 280 || a === b); const x = 360 - a - b;
+    const ray = t => ln(cx, cy, cx + 85 * Math.cos(rad(t)), cy - 85 * Math.sin(rad(t)));
+    return qn(fig(ray(0) + ray(a) + ray(a + b) + an(cx, cy, 0, a, deg(a)) + an(cx, cy, a, a + b, deg(b)) + an(cx, cy, a + b, 360, 'x', true)), [
+      st('Which one is right?', X + ' + ' + deg(a) + ' + ' + deg(b) + ' = 360°', [X + ' + ' + deg(a) + ' + ' + deg(b) + ' = 180°', X + ' = ' + deg(a) + ' + ' + deg(b), X + ' = ' + deg(a) + MN + deg(b)], ['the angles go all the way ROUND a point'], ['∠s at a pt.']),
+      st('So x = ?', xIs(x), [x + 10, x - 10, x + 20].map(xIs), ['360 − (' + a + ' + ' + b + ')'], ['360' + MN + (a + b) + ' = ' + x])], { kind: 'line' });
+  }
+  function round1() { return [genLine('st'), genLine('opp'), genLine('st'), genLine('opp'), genLine('pt'), genLine('pt')]; }
+
+  /* ---------- 2 Parallel lines ---------- */
+  const REL = { corr: 'corr. ∠s', alt: 'alt. ∠s', int: 'int. ∠s' };
+  function genParl(kind) {
+    let a; do { a = 5 * ri(9, 27); } while (a === 90); const y1 = 55, y2 = 140, dx = (y2 - y1) / Math.tan(rad(a)) / 2, P = [160 + dx, y1], Q0 = [160 - dx, y2], e = 45 / Math.tan(rad(a));
+    const arrow = y => '<path d="M262,' + (y - 6) + ' l9,6 l-9,6" fill="none" stroke="' + INKC + '" stroke-width="2.4"/>';
+    const same = kind !== 'int', k = same ? a : 180 - a, x = a;
+    const known = kind === 'corr' ? an(...P, 0, a, deg(a)) : kind === 'alt' ? an(...P, 180, 180 + a, deg(a)) : an(...P, 180 + a, 360, deg(180 - a));
+    return qn(fig(ln(30, y1, 290, y1) + ln(30, y2, 290, y2) + arrow(y1) + arrow(y2) + ln(Q0[0] - e, y2 + 45, P[0] + e, y1 - 45) + known + an(...Q0, 0, a, 'x', true)), [
+      st('What kind of angles?', RS(REL[kind]), Object.keys(REL).filter(q => q !== kind).map(q => RS(REL[q])).concat([RS('vert. opp. ∠s')]), ['corr. ' + ARR + 'F shape', 'alt. ' + ARR + 'Z shape', 'int. ' + ARR + 'C shape'], []),
+      st('So…', same ? X + ' = ' + deg(k) : X + ' + ' + deg(k) + ' = 180°', [same ? X + ' + ' + deg(k) + ' = 180°' : X + ' = ' + deg(k), X + ' + ' + deg(k) + ' = 90°', X + ' + ' + deg(k) + ' = 360°'], ['corr. and alt. ' + ARR + 'EQUAL', 'int. ' + ARR + 'add up to 180°'], [])
+    ].concat(same ? [] : [st('So x = ?', xIs(x), [k, x + 10, x - 10].map(xIs), ['180 − ' + k], ['180' + MN + k + ' = ' + x])]), { kind: 'parl' });
+  }
+  function round2() { return [genParl('corr'), genParl('alt'), genParl('int'), genParl('corr'), genParl('alt'), genParl('int')]; }
+
+  /* ---------- 3 Triangles: angle sum and exterior angle ---------- */
+  function genTri(kind) {
+    let b, c; do { b = 5 * ri(7, 16); c = 5 * ri(7, 16); } while (b + c < 85 || b + c > 140 || b === c || 180 - b - c === c); const a = 180 - b - c, T = tri(b, c, kind === 'ext' ? 25 : 40, kind === 'ext' ? 190 : 240, 130);
+    if (kind === 'ext') return qn(fig(T.s + ln(...T.C, 305, 165) + an(...T.A, 180 + b, 360 - c, deg(a)) + an(...T.B, 0, b, deg(b)) + an(...T.C, 0, 180 - c, 'x', true)), [
+      st('Which one is right?', X + ' = ' + deg(a) + ' + ' + deg(b), [X + ' + ' + deg(a) + ' + ' + deg(b) + ' = 180°', X + ' = ' + deg(Math.max(a, b)) + MN + deg(Math.min(a, b)), X + ' = ' + deg(a)], [X + ' is OUTSIDE the triangle', 'exterior angle = the two far angles added'], ['ext. ∠ of △']),
+      st('So x = ?', xIs(a + b), [180 - a - b, a + b + 10, a + b - 10].map(xIs), [a + ' + ' + b], [a + ' + ' + b + ' = ' + (a + b)])], { kind: 'tri' });
+    return qn(fig(T.s + an(...T.A, 180 + b, 360 - c, 'x', true) + an(...T.B, 0, b, deg(b)) + an(...T.C, 180 - c, 180, deg(c))), [
+      st('Which one is right?', X + ' + ' + deg(b) + ' + ' + deg(c) + ' = 180°', [X + ' = ' + deg(b) + ' + ' + deg(c), X + ' + ' + deg(b) + ' + ' + deg(c) + ' = 360°', X + ' + ' + deg(b) + ' + ' + deg(c) + ' = 90°'], ['3 angles INSIDE a triangle'], ['∠ sum of △']),
+      st('So x = ?', xIs(a), [b + c, a + 10, a - 10].map(xIs), ['180 − (' + b + ' + ' + c + ')'], ['180' + MN + (b + c) + ' = ' + a])], { kind: 'tri' });
+  }
+  function round3() { return [genTri('sum'), genTri('sum'), genTri('sum'), genTri('ext'), genTri('ext'), genTri('ext')]; }
+
+  /* ---------- 4 Isosceles triangles ---------- */
+  function genIso(kind) {
+    const b = 5 * ri(8, 13), a = 180 - 2 * b, T = tri(b, b, 40, 240, 125), mk = (P, Q0) => { const mx = (P[0] + Q0[0]) / 2, my = (P[1] + Q0[1]) / 2, L = Math.hypot(Q0[0] - P[0], Q0[1] - P[1]), nx = -(Q0[1] - P[1]) / L * 8, ny = (Q0[0] - P[0]) / L * 8; return ln(mx - nx, my - ny, mx + nx, my + ny, INKC, 2.6); };
+    const nm = tx(T.A[0], T.A[1] - 14, 'A') + tx(T.B[0] - 14, T.B[1] + 2, 'B') + tx(T.C[0] + 14, T.C[1] + 2, 'C'), pics = T.s + mk(T.A, T.B) + mk(T.A, T.C) + nm, E = (p, q) => '∠' + p + ' = ∠' + q;
+    const s1 = st('Which angles are equal?', E('B', 'C'), [E('A', 'B'), E('A', 'C')], ['AB = AC (the marks)', 'look OPPOSITE the equal sides'], ['base ∠s, isos. △']);
+    if (kind === 'top') return qn(fig(pics + an(...T.A, 180 + b, 360 - b, 'x', true) + an(...T.B, 0, b, deg(b)), 185), [s1,
+      st('Which one is right?', X + ' + ' + deg(b) + ' + ' + deg(b) + ' = 180°', [X + ' + ' + deg(b) + ' = 180°', X + ' = ' + deg(b), X + ' + ' + X + ' + ' + deg(b) + ' = 180°'], ['∠C is also ' + deg(b), '3 angles add up to 180°'], []),
+      st('So x = ?', xIs(a), [180 - b, a + 10, a - 10, b].filter(v => v > 0).map(xIs), ['180 − ' + 2 * b], ['180' + MN + 2 * b + ' = ' + a])], { kind: 'iso' });
+    return qn(fig(pics + an(...T.A, 180 + b, 360 - b, deg(a)) + an(...T.B, 0, b, 'x', true), 185), [s1,
+      st('Which one is right?', X + ' + ' + X + ' + ' + deg(a) + ' = 180°', [X + ' + ' + deg(a) + ' = 180°', X + ' = ' + deg(a), X + ' + ' + deg(a) + ' + ' + deg(a) + ' = 180°'], ['∠B and ∠C are both ' + X], []),
+      st('So x = ?', xIs(b), [180 - a, b + 5, b - 5, a].map(xIs), ['180 − ' + a + ' first', 'then ÷ 2'], ['(180' + MN + a + ') ÷ 2 = ' + b])], { kind: 'iso' });
+  }
+  function round4() { return [genIso('top'), genIso('top'), genIso('base'), genIso('base'), genIso('top'), genIso('base')]; }
+
+  /* ---------- 5 Polygons ---------- */
+  function pgon(n, ext) {
+    const cx = ext ? 145 : 160, cy = 92, R = 76, p = Array.from({ length: n }, (_, i) => { const t = rad(-90 + 180 / n + i * 360 / n); return [cx + R * Math.cos(t), cy - R * Math.sin(t)]; });   // the side at the bottom is flat
+    let s = p.map((q, i) => ln(...q, ...p[(i + 1) % n])).join('');
+    if (ext) s += ln(...p[0], p[0][0] + 85, p[0][1], INKC, 3) + an(...p[0], 0, 360 / n, 'x', true, 36);
+    return fig(s);
+  }
+  const NAME = { 5: 'pentagon', 6: 'hexagon', 8: 'octagon', 10: 'decagon', 9: '9-sided polygon', 12: '12-sided polygon' };
+  function genPoly(kind) {
+    if (kind === 'sum') { const n = pick([5, 6, 7, 8]); return qn(pgon(n) + say('Find the sum of all the angles inside this ' + n + '-sided polygon.'), [
+      st('Which one is right?', '(' + n + MN + '2) × 180°', [n + ' × 180°', '(' + n + ' + 2) × 180°', '360° ÷ ' + n], ['cut it into triangles', 'number of triangles = sides − 2'], ['∠ sum of polygon']),
+      st('Work it out', deg((n - 2) * 180), [n * 180, (n - 1) * 180, 360].map(deg), [n - 2 + ' × 180'], [(n - 2) + ' × 180 = ' + (n - 2) * 180])], { kind: 'poly' }); }
+    const n = pick(kind === 'ext' ? [5, 6, 8, 9, 10, 12] : [5, 6, 8, 10]), e = 360 / n, s1 = st(kind === 'ext' ? 'Exterior angle x = ?' : 'First, the exterior angle', '360° ÷ ' + n, ['180° ÷ ' + n, n + ' × 180°', '(' + n + MN + '2) × 180°'], ['ALL exterior angles add up to 360°', n + ' equal angles'], ['sum of ext. ∠s of polygon']), s2 = st('Work it out', deg(e), [deg(180 / n), deg(e + 10), deg(180 - e)], ['360 ÷ ' + n], ['360 ÷ ' + n + ' = ' + e]);
+    if (kind === 'ext') return qn(pgon(n, true) + say('A regular ' + NAME[n] + ' (' + n + ' equal sides).'), [s1, s2], { kind: 'poly' });
+    return qn(pgon(n) + say('A regular ' + NAME[n] + ' (' + n + ' equal sides). Find each angle INSIDE.'), [s1, s2, st('Each angle inside?', deg(180 - e), [deg(e), deg(180 + e), deg(360 - e)], ['inside + outside = 180°'], ['180' + MN + e + ' = ' + (180 - e)])], { kind: 'poly' });
+  }
+  function round5() { return [genPoly('sum'), genPoly('sum'), genPoly('ext'), genPoly('ext'), genPoly('int'), genPoly('int')]; }
+
+  /* ---------- right-angled triangle: right angle at the bottom left, height p (left), base q, hypotenuse h ---------- */
+  function rt(p, q, lp, lq, lh, th) {
+    const k = Math.min(200 / q, 125 / p), w = Math.max(90, q * k), hh = Math.max(60, p * k), x0 = 160 - w / 2, y0 = 160, t = Math.atan2(hh, w) * 180 / Math.PI, c = s => (s === 'x' ? XC : INKC);
+    return fig(ln(x0, y0, x0 + w, y0) + ln(x0, y0, x0, y0 - hh) + ln(x0, y0 - hh, x0 + w, y0) + sq(x0, y0 - 13, 13, 13) + (lp ? tx(x0 - 16, y0 - hh / 2, lp, c(lp)) : '') + (lq ? tx(x0 + w / 2, y0 + 17, lq, c(lq)) : '') + (lh ? tx(x0 + w / 2 + 16, y0 - hh / 2 - 14, lh, c(lh)) : '') + (th ? an(x0 + w, y0, 180 - t, 180, th, false, 36) : ''), 190);
+  }
+  const TRIP = [[3, 4, 5], [6, 8, 10], [5, 12, 13], [4, 3, 5], [8, 6, 10], [8, 15, 17]];
+  /* ---------- 6 Pythagoras ---------- */
+  function genPyt(kind) {
+    const [p, q, h] = pick(TRIP.slice(0, kind === 'leg' ? 5 : 6)), S = n => sup(n, 2), x2 = S(X);
+    if (kind === 'hyp') return qn(rt(p, q, String(p), String(q), 'x'), [
+      st('Which one is right?', x2 + ' = ' + S(p) + ' + ' + S(q), [x2 + ' = ' + S(Math.max(p, q)) + MN + S(Math.min(p, q)), X + ' = ' + p + ' + ' + q, x2 + ' = ' + sup('(' + p + ' + ' + q + ')', 2)], [X + ' is the LONGEST side (opposite the right angle)', 'longest² = the other two squares ADDED'], ["Pyth. theorem"]),
+      st('So x = ?', X + ' = ' + h, [p + q, h + 1, h - 1, h * h].map(v => X + ' = ' + v), [x2 + ' = ' + (p * p) + ' + ' + (q * q), 'which number × itself?'], [x2 + ' = ' + h * h])], { kind: 'pyt' });
+    return qn(rt(p, q, 'x', String(q), String(h)), [
+      st('Which one is right?', x2 + ' = ' + S(h) + MN + S(q), [x2 + ' = ' + S(h) + ' + ' + S(q), X + ' = ' + h + MN + q, x2 + ' = ' + S(q) + MN + S(h)], [h + ' is the LONGEST side', 'a short side ' + ARR + 'SUBTRACT'], ["Pyth. theorem"]),
+      st('So x = ?', X + ' = ' + p, [h - q, p + 1, p + 2, p * p].map(v => X + ' = ' + v), [x2 + ' = ' + h * h + MN + q * q, 'which number × itself?'], [x2 + ' = ' + p * p])], { kind: 'pyt' });
+  }
+  function round6() { return [genPyt('hyp'), genPyt('hyp'), genPyt('hyp'), genPyt('leg'), genPyt('leg'), genPyt('leg')]; }
+
+  /* ---------- 7 sin, cos, tan ---------- */
+  const TH = V('θ'), FN3 = ['sin', 'cos', 'tan'], fnH = f => W_(f);
+  const SIDES = { sin: ['opposite', 'hypotenuse'], cos: ['adjacent', 'hypotenuse'], tan: ['opposite', 'adjacent'] };
+  const SOH = ['sin = ' + frac('opp', 'hyp'), 'cos = ' + frac('adj', 'hyp'), 'tan = ' + frac('opp', 'adj')];
+  function genTrig(kind) {
+    const f = pick(FN3);
+    if (kind === 'read') {
+      const [p, q, h] = pick(TRIP), v = { sin: frac(p, h), cos: frac(q, h), tan: frac(p, q) }, bad = { sin: frac(h, p), cos: frac(h, q), tan: frac(q, p) };
+      return qn(rt(p, q, String(p), String(q), String(h), 'θ'), st(fnH(f) + ' ' + TH + ' = ?', fnH(f) + ' ' + TH + ' = ' + v[f], [v[FN3.find(z => z !== f)], v[FN3.filter(z => z !== f)[1]], bad[f]].map(z => fnH(f) + ' ' + TH + ' = ' + z), ['opp = opposite ' + TH + ', adj = next to ' + TH + ', hyp = longest', SOH[FN3.indexOf(f)]], [SIDES[f][0] + ' = ' + (f === 'cos' ? q : p) + ', ' + SIDES[f][1] + ' = ' + (f === 'tan' ? q : h)]), { kind: 'trig' });
+    }
+    const t = pick([25, 35, 40, 50, 55]), n = ri(5, 12), p = Math.sin(rad(t)), q = Math.cos(rad(t)), top = kind === 'top', a = f === 'cos' ? 'q' : 'p', b = f === 'tan' ? 'q' : 'h', lab = { p: '', q: '', h: '' }; lab[a] = top ? 'x' : String(n); lab[b] = top ? String(n) : 'x';
+    const F = g => fnH(g) + ' ' + deg(t), fr = top ? frac(X, n) : frac(n, X), fr2 = top ? frac(n, X) : frac(X, n), o = FN3.filter(z => z !== f);
+    return qn(rt(p, q, lab.p, lab.q, lab.h, deg(t)), [
+      st('Which one is right?', F(f) + ' = ' + fr, [F(o[0]) + ' = ' + fr, F(o[1]) + ' = ' + fr, F(f) + ' = ' + fr2], ['which two sides? opp, adj or hyp', SOH.join(', ')], ['we have ' + SIDES[f][0] + ' and ' + SIDES[f][1]]),
+      st('So x = ?', X + ' = ' + (top ? n + ' ' + F(f) : frac(n, F(f))), [top ? frac(n, F(f)) : n + ' ' + F(f), frac(F(f), n), n + ' + ' + F(f)].map(z => X + ' = ' + z), [top ? X + ' is on TOP ' + ARR + 'multiply by ' + n : X + ' is at the BOTTOM ' + ARR + 'swap ' + X + ' and ' + F(f)], [])], { kind: 'trig' });
+  }
+  function round7() { return [genTrig('read'), genTrig('read'), genTrig('read'), genTrig('top'), genTrig('top'), genTrig('bot'), genTrig('bot')]; }
+  function round8() { return [genLine('st'), genParl('alt'), genTri('ext'), genParl('int'), genIso('base'), genPoly('ext'), genPyt('hyp'), genPyt('leg'), genTrig('top')]; }
+<!--@learn-->
+  function steps(c, list, gap) { list.forEach((h, k) => later(900 + k * (gap || 1100), () => { const w = $('#lw'); if (!w) return; $$('.wl', w).forEach(l => l.classList.add('old')); w.insertAdjacentHTML('beforeend', '<div class="wl new' + (k === list.length - 1 ? ' ok' : '') + '">' + h + '</div>'); SFX.right(); })); }
+  /* two kinds of Learn page: a few rule cards, or one worked example */
+  const RULES = (rows, cap) => c => { c.innerHTML = '<div class="signs">' + rows.map(r => rowCard(r[0], r[1], r[2] || '', true)).join('') + '</div>' + (cap ? '<p class="lcap">' + cap + '</p>' : ''); rowsIn(c, 500); };
+  const EG = (board, list, cap) => c => { c.innerHTML = raftBox(board + '<div class="work" id="lw"></div>', 440) + (cap ? '<p class="lcap">' + cap + '</p>' : ''); steps(c, list); };
+  const BOSSL = names => c => { c.innerHTML = '<div class="bossdemo">' + stormSVG() + '</div><p class="lcap">The <b>Temple Guardian</b> is here!</p><div class="bosslist">' + names.map(n => '<span>' + n + '</span>').join('') + '</div><p class="lsub">Every right answer = <b>one ZAP</b> ⚡</p>'; };
+  const LEARN = [
+    [RULES([['adj. ∠s on st. line', 'one straight line', '180°'], ['vert. opp. ∠s', 'opposite each other', 'equal'], ['∠s at a pt.', 'all the way round', '360°']], 'Angles on <b>lines</b>')],
+    [RULES([['corr. ∠s', '<b>F</b> shape', 'equal'], ['alt. ∠s', '<b>Z</b> shape', 'equal'], ['int. ∠s', '<b>C</b> shape', '180°']], 'Only for <b>parallel</b> lines')],
+    [RULES([['∠ sum of △', '3 angles inside', '180°'], ['ext. ∠ of △', 'outside = two far angles', 'ADD']], 'Inside or <b>outside</b>?')],
+    [EG(genIso('base').board.replace(work, ''), ['AB = AC', '∠B = ∠C'], 'Equal sides, equal <b>base angles</b>')],
+    [RULES([['∠ sum of polygon', '(sides ' + MINUS + ' 2) × 180°'], ['sum of ext. ∠s', 'always', '360°'], ['regular', 'all sides equal, all angles equal']], 'Regular: ext. ∠ = <b>360° ÷ sides</b>')],
+    [EG(rt(3, 4, '3', '4', 'x'), [sup(X, 2) + ' = ' + sup(3, 2) + ' + ' + sup(4, 2) + ' = 25', X + ' = 5'], '<b>Longest</b> side: ADD'), EG(rt(3, 4, 'x', '4', '5'), [sup(X, 2) + ' = ' + sup(5, 2) + MN + sup(4, 2) + ' = 9', X + ' = 3'], '<b>Short</b> side: SUBTRACT')],
+    [RULES([['sin', frac('opposite', 'hypotenuse')], ['cos', frac('adjacent', 'hypotenuse')], ['tan', frac('opposite', 'adjacent')]], 'Opposite ' + TH + ', next to ' + TH + ', or <b>longest</b>?'), EG(rt(3, 4, '3', '4', '5', 'θ'), ['sin ' + TH + ' = ' + frac(3, 5), 'cos ' + TH + ' = ' + frac(4, 5), 'tan ' + TH + ' = ' + frac(3, 4)])],
+    [BOSSL(['Lines', 'Parallel', 'Triangles', 'Isosceles', 'Polygons', 'Pythagoras', 'sin cos tan'])]
+  ];
+<!--@tags-->
+  genLine = tagSkill(genLine, 'line');
+  genParl = tagSkill(genParl, 'parl');
+  genTri = tagSkill(genTri, 'tri');
+  genIso = tagSkill(genIso, 'iso');
+  genPoly = tagSkill(genPoly, 'poly');
+  genPyt = tagSkill(genPyt, 'pyt');
+  genTrig = tagSkill(genTrig, 'trig');
+<!--@rounds-->
+  const ROUNDS = [round1, round2, round3, round4, round5, round6, round7, round8];
+<!--@debug-->
+  window.__G = { S, G, P, makeRound, LEVELS, choose, sync, qGet, curIsland, startLevel, renderMap };
