@@ -895,7 +895,7 @@ b.n{font-family:var(--round);font-size:.55em;color:#2A6FB8;margin-left:6px;font-
 
    
   function round8() {
-    return [genAO('and', 'cover'), genIH(), genStory(), genSS('and'), genSS(pick(['or', 'brace'])), genRead(pick([1, -1])), genFull(pick([1, -1])), genFactored()];
+    return [genAO('and', 'cover'), genIH(), genStory(), genTriPick(), genSS('and'), genSS(pick(['or', 'brace'])), genRead(pick([1, -1])), genFull(pick([1, -1])), genFactored()];
   }
 <!--@learn-->
   const q = (n, d) => Q(n, d);
@@ -1053,7 +1053,7 @@ b.n{font-family:var(--round);font-size:.55em;color:#2A6FB8;margin-left:6px;font-
     [ 
       c => {
         c.innerHTML = '<div class="bossdemo">' + stormSVG() + '</div><p class="lcap">The <b>Temple Guardian</b> is here!</p>' +
-          '<div class="bosslist"><span>and / or</span><span>FLIP!</span><span>Integers</span><span>Words</span><span>Graphs</span></div>' +
+          '<div class="bosslist"><span>and / or</span><span>FLIP!</span><span>Integers</span><span>Words</span><span>Triangle</span><span>Graphs</span></div>' +
           '<p class="lsub">Every right answer = <b>one ZAP</b> ⚡</p>';
       }
     ]
