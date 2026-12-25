@@ -14,7 +14,7 @@ b.n{font-family:var(--round);font-size:.6em;color:#2A6FB8;margin-left:8px;font-s
   const SEA_ID = 'JF-2';
   const SEA = { name: 'Sea of Letters', title: 'JF2 · Change of Subject', level: 'S5', icon: 'x=', color: '#C8912A' };
   const SECTIONS = [
-    { id: 'JF2', name: 'Change of Subject', from: 0, to: 5, color: '#C8912A', dark: '#8A5E10' }
+    { id: 'JF2', name: 'Change of Subject', from: 0, to: 4, color: '#C8912A', dark: '#8A5E10' }
   ];
   const SAVE_KEY = 'mathlantis-jf2-v1';
   const CLEAR_TEXT = 'JF2 CLEAR!';
@@ -23,11 +23,10 @@ b.n{font-family:var(--round);font-size:.6em;color:#2A6FB8;margin-left:8px;font-s
   const FAST_SEC = 8;
 <!--@levels-->
   const LEVELS = [
-    { name: 'One Step', lm: 'temple', shape: 'wide' },
-    { name: 'Two Steps', lm: 'temple', shape: 'round' },
-    { name: 'Fractions', lm: 'temple', shape: 'long' },
-    { name: 'Brackets', lm: 'temple', shape: 'wide' },
-    { name: 'Appears Twice', lm: 'temple', shape: 'round' },
+    { name: 'Move Terms', lm: 'temple', shape: 'wide' },
+    { name: 'Fractions', lm: 'temple', shape: 'round' },
+    { name: 'Brackets', lm: 'temple', shape: 'long' },
+    { name: 'Appears Twice', lm: 'temple', shape: 'wide' },
     { name: 'Boss', lm: 'temple', shape: 'wide', W: 224, boss: true }
   ];
 <!--@landmarks-->
@@ -100,7 +99,6 @@ b.n{font-family:var(--round);font-size:.6em;color:#2A6FB8;margin-left:8px;font-s
     }[kind];
     return qn(big(Z[0]) + say(make(s)), st('Which one?', EQ(s, Z[1]), Z[2].map(w => EQ(s, w)), [Z[3], 'do the same to both sides'], [EQ(s, ok(Z[1]))]), { kind: 'one' });
   }
-  function round1() { return [genOne('add'), genOne('sub'), genOne('add'), genOne('mul'), genOne('div'), genOne('mul'), genOne('div')]; }
 
   /* ---------- 2 Two steps: ax + b = c ---------- */
   function genTwo(kind) {
@@ -110,7 +108,6 @@ b.n{font-family:var(--round);font-size:.6em;color:#2A6FB8;margin-left:8px;font-s
       st('Divide by ' + a, EQ(s, frac(c + inv + b, a)), [EQ(s, frac(c, a) + inv + b), EQ(s, a + '(' + c + inv + b + ')'), EQ(s, c + inv + b + MN + a)], ['divide the WHOLE right side'], [EQ(s, ok(frac(c + inv + b, a)))])
     ], { kind: 'two' });
   }
-  function round2() { return [genTwo('num'), genTwo('num'), genTwo('num'), genTwo('let'), genTwo('let'), genTwo('let')]; }
 
   /* ---------- 3 Fractions: multiply first ---------- */
   function genFr(kind) {
@@ -132,7 +129,6 @@ b.n{font-family:var(--round);font-size:.6em;color:#2A6FB8;margin-left:8px;font-s
       st('Move ' + a, EQ(s, b + c + inv + a), [EQ(s, b + c + op + a), EQ(s, b + '(' + c + inv + a + ')'), EQ(s, frac(b + c, a))], [H_MOVE], [EQ(s, ok(b + c + inv + a))])
     ], { kind: 'frac' });
   }
-  function round3() { return [genFr('top'), genFr('top'), genFr('under'), genFr('under'), genFr('full'), genFr('full')]; }
 
   /* ---------- 4 Brackets: expand first ---------- */
   function genBr(kind) {
@@ -143,7 +139,6 @@ b.n{font-family:var(--round);font-size:.6em;color:#2A6FB8;margin-left:8px;font-s
       st('Divide by ' + a, EQ(s, frac(c + inv + ab, a)), [EQ(s, c + inv + b), EQ(s, a + '(' + c + inv + ab + ')'), EQ(s, frac(c, a) + inv + ab)], ['divide the WHOLE right side'], [EQ(s, ok(frac(c + inv + ab, a)))])
     ], { kind: 'brk' });
   }
-  function round4() { return [genBr('num'), genBr('num'), genBr('num'), genBr('let'), genBr('let')]; }
 
   /* ---------- 5 The subject appears twice ---------- */
   function genTw(kind) {
@@ -168,8 +163,13 @@ b.n{font-family:var(--round);font-size:.6em;color:#2A6FB8;margin-left:8px;font-s
       st('Expand', EQ(a + s, n + s + ' + ' + nb), [EQ(a + s, n + s + ' + ' + b), EQ(a + s, s + ' + ' + nb), EQ(a + s, n + s + b)], [n + ' multiplies BOTH terms'], [EQ(a + s, ok(n + s + ' + ' + nb))]),
       st('All ' + s + ' to the left', EQ(a + s + MN + n + s, nb), [EQ(a + s + ' + ' + n + s, nb), EQ(a + s + MN + n, nb + s), EQ(a + s + MN + nb, n)], [H_MOVE], [EQ(ok(a + s + MN + n + s), nb)])]), { kind: 'twice' });
   }
-  function round5() { return [genTw('num'), genTw('num'), genTw('let'), genTw('let'), genTw('brk')]; }
-  function round6() { return [genOne('div'), genTwo('num'), genTwo('let'), genFr('top'), genFr('under'), genBr('num'), genFr('full'), genTw('num'), genTw('let')]; }
+
+  /* ---------- the rounds: easy → middle → exam style ---------- */
+  function round1() { return [genOne('add'), genOne('sub'), genOne('mul'), genOne('div'), genTwo('num'), genTwo('num'), genTwo('let'), genTwo('let')]; }
+  function round2() { return [genFr('top'), genFr('top'), genFr('under'), genFr('under'), genFr('full'), genFr('full')]; }
+  function round3() { return [genBr('num'), genBr('num'), genBr('num'), genBr('let'), genBr('let')]; }
+  function round4() { return [genTw('num'), genTw('num'), genTw('let'), genTw('let'), genTw('brk')]; }
+  function round5() { return [genOne('div'), genTwo('num'), genTwo('let'), genFr('top'), genFr('under'), genBr('num'), genFr('full'), genTw('num'), genTw('let')]; }
 <!--@learn-->
   function steps(c, list, gap) { list.forEach((h, k) => later(900 + k * (gap || 1100), () => { const w = $('#lw'); if (!w) return; $$('.wl', w).forEach(l => l.classList.add('old')); w.insertAdjacentHTML('beforeend', '<div class="wl new' + (k === list.length - 1 ? ' ok' : '') + '">' + h + '</div>'); SFX.right(); })); }
   /* two kinds of Learn page: a few rule cards, or one worked example */
@@ -178,12 +178,11 @@ b.n{font-family:var(--round);font-size:.6em;color:#2A6FB8;margin-left:8px;font-s
   const BOSSL = names => c => { c.innerHTML = '<div class="bossdemo">' + stormSVG() + '</div><p class="lcap">The <b>Temple Guardian</b> is here!</p><div class="bosslist">' + names.map(n => '<span>' + n + '</span>').join('') + '</div><p class="lsub">Every right answer = <b>one ZAP</b> ⚡</p>'; };
   const [x, a, b, c] = ['x', 'a', 'b', 'c'].map(V);
   const LEARN = [
-    [RULES([['+ ' + a, 'becomes', MINUS + ' ' + a], ['× ' + a, 'becomes', '÷ ' + a], ['÷ ' + a, 'becomes', '× ' + a]], 'Move across: do the <b>opposite</b>'), EG(big(x + ' + ' + a + ' = ' + b), [x + ' = ' + b + MN + a], '<b>Subject</b> = the letter alone on one side')],
-    [EG(big('3' + x + ' + ' + b + ' = ' + c), ['3' + x + ' = ' + c + MN + b, x + ' = ' + frac(c + MN + b, 3)], 'Move first, then <b>divide</b>')],
+    [RULES([['+ ' + a, 'becomes', MINUS + ' ' + a], ['× ' + a, 'becomes', '÷ ' + a], ['÷ ' + a, 'becomes', '× ' + a]], 'Move across: do the <b>opposite</b>'), EG(big(x + ' + ' + a + ' = ' + b), [x + ' = ' + b + MN + a], '<b>Subject</b> = the letter alone on one side'), EG(big('3' + x + ' + ' + b + ' = ' + c), ['3' + x + ' = ' + c + MN + b, x + ' = ' + frac(c + MN + b, 3)], 'Move first, then <b>divide</b>')],
     [EG(big(frac(x + ' + ' + a, b) + ' = ' + c), [x + ' + ' + a + ' = ' + b + c, x + ' = ' + b + c + MN + a], '<b>Fraction</b>? Multiply first'), EG(big(frac(a, x) + ' = ' + b), [a + ' = ' + b + x, x + ' = ' + frac(a, b)], x + ' at the bottom? Multiply by ' + x)],
     [EG(big('2(' + x + ' + ' + b + ') = ' + c), ['2' + x + ' + 2' + b + ' = ' + c, '2' + x + ' = ' + c + MN + '2' + b, x + ' = ' + frac(c + MN + '2' + b, 2)], '<b>Bracket</b>? Expand first')],
     [EG(big(a + x + ' = 3' + x + ' + ' + b), [a + x + MN + '3' + x + ' = ' + b, x + '(' + a + MN + '3) = ' + b, x + ' = ' + frac(b, a + MN + '3')], x + ' twice? Put them <b>together</b>, then take ' + x + ' out')],
-    [BOSSL(['Move', 'Divide', 'Fractions', 'Brackets', 'Appears twice'])]
+    [BOSSL(['Move terms', 'Fractions', 'Brackets', 'Appears twice'])]
   ];
 <!--@tags-->
   genOne = tagSkill(genOne, 'one');
@@ -192,6 +191,6 @@ b.n{font-family:var(--round);font-size:.6em;color:#2A6FB8;margin-left:8px;font-s
   genBr = tagSkill(genBr, 'br');
   genTw = tagSkill(genTw, 'tw');
 <!--@rounds-->
-  const ROUNDS = [round1, round2, round3, round4, round5, round6];
+  const ROUNDS = [round1, round2, round3, round4, round5];
 <!--@debug-->
   window.__G = { S, G, P, makeRound, LEVELS, choose, sync, qGet, curIsland, startLevel, renderMap };

@@ -97,7 +97,7 @@ const SEAS = {                              // 每片海（課題）；以後加
     icon: '∝', color: '#D9531E',
     name: 'Sea of Change',
     title: '5A Ch4 · Variations',
-    islands: ['Direct', 'Inverse', 'Joint', 'Find k', 'Partly', 'Two Equations', '% Change', 'Boss']   // 島名要同 s5ch4.html 入面 LEVELS 一樣
+    islands: ['Write Equation', 'Find k', 'Partly', 'Two Equations', '% Change', 'Boss']   // 島名要同 s5ch4.html 入面 LEVELS 一樣
   },
   'S5-CH6': {
     file: 's5ch6',
@@ -114,7 +114,7 @@ const SEAS = {                              // 每片海（課題）；以後加
     icon: 'xⁿ', color: '#C8912A',
     name: 'Sea of Powers',
     title: 'JF1 · Laws of Indices',
-    islands: ['Multiply', 'Divide', 'Power', 'Negative Index', 'Exam Style', 'Same Base', 'Boss']   // 島名要同 jf1.html 入面 LEVELS 一樣
+    islands: ['Multiply, Divide', 'Power', 'Negative Index', 'Same Base', 'Boss']   // 島名要同 jf1.html 入面 LEVELS 一樣
   },
   'JF-2': {                                   // 初中溫習（JF 補底）：公式主項變換
     file: 'jf2',
@@ -123,7 +123,7 @@ const SEAS = {                              // 每片海（課題）；以後加
     icon: 'x=', color: '#C8912A',
     name: 'Sea of Letters',
     title: 'JF2 · Change of Subject',
-    islands: ['One Step', 'Two Steps', 'Fractions', 'Brackets', 'Appears Twice', 'Boss']   // 島名要同 jf2.html 入面 LEVELS 一樣
+    islands: ['Move Terms', 'Fractions', 'Brackets', 'Appears Twice', 'Boss']   // 島名要同 jf2.html 入面 LEVELS 一樣
   },
   'JF-4': {                                   // 初中溫習（JF 補底）：展開同因式分解
     file: 'jf4',
@@ -132,7 +132,7 @@ const SEAS = {                              // 每片海（課題）；以後加
     icon: '( )', color: '#C8912A',
     name: 'Sea of Brackets',
     title: 'JF4 · Expand and Factorize',
-    islands: ['Expand', 'Common Factor', 'Two Squares', 'Grouping', 'Cross-method', 'Use Part (a)', 'Boss']   // 島名要同 jf4.html 入面 LEVELS 一樣
+    islands: ['Expand', 'Common Factor', 'Two Squares', 'Cross-method', 'Use Part (a)', 'Boss']   // 島名要同 jf4.html 入面 LEVELS 一樣
   },
   'JF-6': {                                   // 初中溫習（JF 補底）：百分法
     file: 'jf6',
@@ -141,7 +141,7 @@ const SEAS = {                              // 每片海（課題）；以後加
     icon: '%', color: '#C8912A',
     name: 'Sea of Percent',
     title: 'JF6 · Percentages',
-    islands: ['Increase', 'Decrease', '% Change', 'Old Value', 'Profit or Loss', 'Discount', 'Interest', 'Boss']   // 島名要同 jf6.html 入面 LEVELS 一樣
+    islands: ['Up and Down', '% Change', 'Old Value', 'Profit, Discount', 'Interest', 'Boss']   // 島名要同 jf6.html 入面 LEVELS 一樣
   },
   'JF-11': {                                   // 初中溫習（JF 補底）：角同三角形（未包證明題）
     file: 'jf11',
@@ -150,7 +150,7 @@ const SEAS = {                              // 每片海（課題）；以後加
     icon: '∠', color: '#C8912A',
     name: 'Sea of Angles',
     title: 'JF11 · Angles and Triangles',
-    islands: ['Lines', 'Parallel', 'Triangles', 'Isosceles', 'Polygons', 'Pythagoras', 'sin cos tan', 'Boss']   // 島名要同 jf11.html 入面 LEVELS 一樣
+    islands: ['Lines', 'Parallel', 'Triangles', 'Polygons', 'Pythagoras', 'sin cos tan', 'Boss']   // 島名要同 jf11.html 入面 LEVELS 一樣
   },
   'JF-14': {                                  // 初中溫習（JF 補底）：俾 S5 溫 S1 嘅 transformation
     file: 'jf14',
@@ -1233,23 +1233,29 @@ function setStorm(sea, level, o) {
 const WORDS = { xp: 10, xpRight: 2, coin: 2, coinRounds: 3, modes: ['match', 'cloze', 'spell', 'pick'] };
 /** Word Scrolls chapters（字表本身喺 app/shell.html 嘅 WORD_SETS）。同海分開：冇海嘅 chapter 都可以有字。
  *  open = 老師未改之前邊啲級見到：[] = 關住；'sea' = 跟返同名嗰片海開俾邊啲級。老師喺 Teacher → Glossary 改。 */
-const WORD_CH = {
+const WORD_CH = {                        // DSE 關鍵字（Paper 3 嘅「英文關鍵字」）喺 app/shell/js/words-dse.js；SF / SN = 未有課本 chapter 號碼
   'S3-CH6': { level: 'S3', title: '3B Ch6 · Measures of Central Tendency', open: [] },
-  'S4-CH2': { level: 'S4', title: '4A Ch2 · Equations of Straight Lines', open: 'sea' },
-  'S4-CH6': { level: 'S4', title: '4A Ch6 · More about Polynomials', open: [] },
-  // DSE 歷屆試題關鍵字（Paper 3 嘅「英文關鍵字」）：字喺 app/shell/js/words-dse.js
-  'DSE-MONEY': { level: 'S5', title: 'DSE · Money and Percentages', open: ['S5'] },
-  'DSE-ASK': { level: 'S5', title: 'DSE · Question Words', open: ['S5'] },
-  'DSE-APPROX': { level: 'S5', title: 'DSE · Rounding and Rates', open: ['S5'] },
-  'DSE-ALG': { level: 'S5', title: 'DSE · Algebra', open: ['S5'] },
-  'DSE-VAR': { level: 'S5', title: 'DSE · Variation and Sequences', open: ['S5'] },
-  'DSE-GRAPH': { level: 'S5', title: 'DSE · Lines and Graphs', open: ['S5'] },
-  'DSE-MOVE': { level: 'S5', title: 'DSE · Moves and Directions', open: ['S5'] },
-  'DSE-SHAPE': { level: 'S5', title: 'DSE · Triangles and Polygons', open: ['S5'] },
-  'DSE-CIRCLE': { level: 'S5', title: 'DSE · Circles and Areas', open: ['S5'] },
-  'DSE-SOLID': { level: 'S5', title: 'DSE · Solids', open: ['S5'] },
-  'DSE-STAT': { level: 'S5', title: 'DSE · Statistics', open: ['S5'] },
-  'DSE-PROB': { level: 'S5', title: 'DSE · Probability', open: ['S5'] }
+  'DSE-ASK': { level: 'S5', title: 'ALL · Question Words', open: ['S5'] },
+  'S4-CH2': { level: 'S4', title: '4A Ch2 · Equations of Straight Lines', open: ['S4', 'S5'] },
+  'S4-CH5': { level: 'S5', title: '4A Ch3, 5 · Quadratic Equations and Graphs', open: ['S5'] },
+  'S4-CH6': { level: 'S4', title: '4A Ch6 · More about Polynomials', open: ['S5'] },
+  'S5-CH2': { level: 'S5', title: '5A Ch2 · Inequalities', open: ['S5'] },
+  'S5-CH4': { level: 'S5', title: '5A Ch4 · Variations', open: ['S5'] },
+  'S5-CH6': { level: 'S5', title: '5A Ch6 · Probability', open: ['S5'] },
+  'SF-7': { level: 'S5', title: 'SF7, 8 · Circles', open: ['S5'] },
+  'SF-11': { level: 'S5', title: 'SF11 · Locus', open: ['S5'] },
+  'SF-13': { level: 'S5', title: 'SF13 · Statistics and Dispersion', open: ['S5'] },
+  'SN-1': { level: 'S5', title: 'SN1 · Complex Numbers', open: ['S5'] },
+  'SN-15': { level: 'S5', title: 'SN15 · 3-D Trigonometry', open: ['S5'] },
+  'SN-17': { level: 'S5', title: 'SN17, 18 · Sequences', open: ['S5'] },
+  'JF-1': { level: 'S5', title: 'JF1-5 · Algebra', open: ['S5'] },
+  'JF-6': { level: 'S5', title: 'JF6 · Percentages', open: ['S5'] },
+  'JF-8': { level: 'S5', title: 'JF7, 8 · Rates and Approximation', open: ['S5'] },
+  'JF-11': { level: 'S5', title: 'JF11 · Plane Geometry', open: ['S5'] },
+  'JF-12': { level: 'S5', title: 'JF12 · Areas and Volumes', open: ['S5'] },
+  'JF-13': { level: 'S5', title: 'JF13 · Similar Figures', open: ['S5'] },
+  'JF-14': { level: 'S5', title: 'JF14 · Coordinates and Transformations', open: ['S5'] },
+  'JN-1': { level: 'S5', title: 'JN1 · Centres of Triangles', open: ['S5'] }
 };
 const WORD_COIN_ROW = 'WORDS';   // Word Scrolls 賺嘅金幣入 Progress 表呢一行（Sea 欄 = WORDS），總金幣照計埋
 function wordOpenMap_() {

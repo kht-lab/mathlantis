@@ -1,7 +1,7 @@
   /* ===================== Teacher page (opened from Settings): Unlock · Progress ===================== */
   const TP = { page: 'unlock', lv: '', levels: [], data: {}, at: {}, sea: {}, isl: {}, pick: {}, sort: 'no', dir: 1, rep: null, timer: 0, busy: false, err: '' };
   const TPD = 864e5, TP_LIVE = 15 * 6e4;
-  const tpChap = t => { const jf = String(t || '').match(/^JF\s*(\d+)/i); if (jf) return 'JF' + jf[1]; const m = String(t || '').match(/^(\d[A-Z])\s*Ch\s*(\d+)/i); return m ? m[1] + ' Ch' + m[2] : String(t || ''); };
+  const tpChap = t => { const c = String(t || '').split(' · '); if (c.length > 1) return c[0].replace(/Ch\s+/i, 'Ch'); const jf = String(t || '').match(/^JF\s*(\d+)/i); if (jf) return 'JF' + jf[1]; const m = String(t || '').match(/^(\d[A-Z])\s*Ch\s*(\d+)/i); return m ? m[1] + ' Ch' + m[2] : String(t || ''); };
   const tpPct = x => x == null || isNaN(x) ? '–' : Math.round(x * 100) + '%';
   const tpAcc = rs => { let f = 0, q = 0; rs.forEach(r => { f += r.f; q += r.q; }); return q ? f / q : null; };
   const tpSecQ = rs => { let s = 0, q = 0; rs.forEach(r => { s += r.sec; q += r.q; }); return q ? s / q : null; };

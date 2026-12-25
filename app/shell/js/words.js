@@ -84,12 +84,17 @@
     const L = wordSeas(); if (L.length && !L.some(y => y.id === WR.sea)) WR.sea = L[0].id;     // that chapter was closed
     const sea = WR.sea, set = WORD_SETS[sea] || [], x = L.find(y => y.id === sea) || {};
     const cnt = { new: 0, got: 0, fix: 0 }; set.forEach(o => cnt[wState(sea, o.w)]++);
-    const t = String(x.title || ''), m = t.match(/^(\w+)\s+Ch\s*(\d+)/i);
-    const chipsH = L.length > 1 ? '<div class="wr-seas' + (L.length > 5 ? ' many' : '') + '">' + L.map(y => { const mm = String(y.title || '').match(/^(\w+)\s+Ch\s*(\d+)/i); const bc = bookColor(y.title); return '<button class="wr-sea' + (y.id === sea ? ' on' : '') + '" data-sea="' + y.id + '"' + (bc ? ' style="--bc:' + bc.p + '"' : '') + '>' + (mm ? '<small>' + esc(mm[1]) + '</small>' + esc('Ch ' + mm[2]) : esc(y.name)) + '</button>'; }).join('') + '</div>' : '';
+    /* the code in front of the name: 4A Ch2, JF6, SF13 */
+    const code = y => { const c = String(y.title || '').split(' · '); return c.length > 1 ? c[0] : ''; };
+    const book = y => { const c = code(y); return /^\d[A-Z]/.test(c) ? c.slice(0, 2) : /^J/.test(c) ? 'JF' : 'More'; };
+    const books = L.length > 6 ? ['JF', '4A', '4B', '5A', '5B', 'More'].concat(L.map(book)).filter((b, i, a) => a.indexOf(b) === i && L.some(y => book(y) === b)) : [], bk = book(x);
+    const chip = y => { const c = code(y), mm = c.match(/^(\w+)\s+Ch\s*(.+)/i), bc = bookColor(y.title); return '<button class="wr-sea' + (y.id === sea ? ' on' : '') + '" data-sea="' + y.id + '" aria-label="' + esc(c + ' ' + y.name) + '"' + (bc ? ' style="--bc:' + bc.p + '"' : '') + '>' + (mm ? '<small>' + esc(mm[1]) + '</small>' + esc('Ch ' + mm[2]) : esc(c === 'ALL' ? y.name : c || y.name)) + '</button>'; };
+    const chipsH = L.length > 1 ? (books.length > 1 ? '<div class="wr-books">' + books.map(b => '<button class="wr-f wr-b' + (b === bk ? ' on' : '') + '" data-b="' + b + '">' + b + '</button>').join('') + '</div>' : '') +
+      '<div class="wr-seas">' + L.filter(y => books.length < 2 || book(y) === bk).map(chip).join('') + '</div>' : '';
     const left = WR.data ? WR.data.coinRoundsLeft : 3;
     let body;
     if (WR.view === 'play') body =
-      '<div class="card wr-play"><div class="wr-ph">' + SCROLL_ART() + '<div class="wr-pt"><h2>WORD SCROLLS</h2><p class="wr-pn">' + (m ? esc(m[1] + ' Ch ' + m[2]) + ' · ' : '') + set.length + ' words</p>' +
+      '<div class="card wr-play"><div class="wr-ph">' + SCROLL_ART() + '<div class="wr-pt"><h2 class="wr-nm">' + esc(x.name || 'WORD SCROLLS') + '</h2><p class="wr-pn">' + (code(x) && code(x) !== 'ALL' ? '<b>' + esc(code(x)) + '</b>' : '') + set.length + ' words</p>' +
         '<div class="wr-cnt">' + wPills(cnt) + '</div></div></div>' +
         '<div class="wr-modes"><span>' + wModeIc('match') + 'Match</span><span>' + wModeIc('cloze') + 'Fill the gap</span><span>' + wModeIc('spell') + 'Build the word</span><span>' + wModeIc('pick') + 'Spelling</span></div>' +
         '<button class="btn play wr-go" id="wrGo">PLAY ›<i class="shine" aria-hidden="true"></i></button>' +
@@ -107,11 +112,11 @@
     $('#wrBack', R).addEventListener('click', wordsBack);
     $$('.wr-seg button', R).forEach(b => b.addEventListener('click', () => { WR.view = b.dataset.v; renderWords(); }));
     $$('.wr-sea', R).forEach(b => b.addEventListener('click', () => { WR.sea = b.dataset.sea; renderWords(); }));
-    $$('.wr-f', R).forEach(b => b.addEventListener('click', () => { WR.filter = b.dataset.f; renderWords(); }));
+    $$('.wr-filt .wr-f', R).forEach(b => b.addEventListener('click', () => { WR.filter = b.dataset.f; renderWords(); }));
     $$('.wr-say', R).forEach(b => b.addEventListener('click', () => say(b.dataset.say)));
     $$('.wr-tile', R).forEach(b => b.addEventListener('click', () => wCardPop(sea, b.dataset.w)));
     const go = $('#wrGo', R); if (go) go.addEventListener('click', wStart);
-    const row = $('.wr-seas.many', R), on = row && $('.wr-sea.on', row); if (on) row.scrollLeft = on.offsetLeft - (row.clientWidth - on.offsetWidth) / 2;   // many lists: one row that slides
+    $$('.wr-b', R).forEach(b => b.addEventListener('click', () => { WR.sea = (L.find(y => book(y) === b.dataset.b) || {}).id; renderWords(); }));
   }
   /* New / To fix / Got it as words (no icons): c = counts, or one state */
   const WPL = { new: 'New', fix: 'To fix', got: 'Got it' };

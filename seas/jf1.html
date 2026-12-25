@@ -14,7 +14,7 @@ b.n{font-family:var(--round);font-size:.6em;color:#2A6FB8;margin-left:8px;font-s
   const SEA_ID = 'JF-1';
   const SEA = { name: 'Sea of Powers', title: 'JF1 · Laws of Indices', level: 'S5', icon: 'xⁿ', color: '#C8912A' };
   const SECTIONS = [
-    { id: 'JF1', name: 'Laws of Indices', from: 0, to: 6, color: '#C8912A', dark: '#8A5E10' }
+    { id: 'JF1', name: 'Laws of Indices', from: 0, to: 4, color: '#C8912A', dark: '#8A5E10' }
   ];
   const SAVE_KEY = 'mathlantis-jf1-v1';
   const CLEAR_TEXT = 'JF1 CLEAR!';
@@ -23,12 +23,10 @@ b.n{font-family:var(--round);font-size:.6em;color:#2A6FB8;margin-left:8px;font-s
   const FAST_SEC = 8;
 <!--@levels-->
   const LEVELS = [
-    { name: 'Multiply', lm: 'temple', shape: 'wide' },
-    { name: 'Divide', lm: 'temple', shape: 'round' },
-    { name: 'Power', lm: 'temple', shape: 'long' },
-    { name: 'Negative Index', lm: 'temple', shape: 'wide' },
-    { name: 'Exam Style', lm: 'temple', shape: 'round' },
-    { name: 'Same Base', lm: 'temple', shape: 'long' },
+    { name: 'Multiply, Divide', lm: 'temple', shape: 'wide' },
+    { name: 'Power', lm: 'temple', shape: 'round' },
+    { name: 'Negative Index', lm: 'temple', shape: 'long' },
+    { name: 'Same Base', lm: 'temple', shape: 'wide' },
     { name: 'Boss', lm: 'temple', shape: 'wide', W: 224, boss: true }
   ];
 <!--@landmarks-->
@@ -108,7 +106,6 @@ b.n{font-family:var(--round);font-size:.6em;color:#2A6FB8;margin-left:8px;font-s
     }
     return one(pw(v, m) + ' × ' + pw(v, n), pw(v, m + n), [pw(v, m * n), mono(2, [[v, m + n]]), pw(v, Math.abs(m - n))], H, [m + ' + ' + n + ' = ' + (m + n)], 'mul');
   }
-  function round1() { return [genMul('one'), genMul('one'), genMul('one'), genMul('num'), genMul('num'), genMul('two'), genMul('two')]; }
 
   /* ---------- 2 Divide: subtract the indices ---------- */
   function genDiv(kind) {
@@ -125,7 +122,6 @@ b.n{font-family:var(--round);font-size:.6em;color:#2A6FB8;margin-left:8px;font-s
     }
     return one(frac(pw(v, m), pw(v, n)), pw(v, m - n), [m % n ? pw(v, m - n + 1) : pw(v, m / n), pw(v, m + n), frac(1, pw(v, m - n))], ['same base, ÷ ' + ARR + 'SUBTRACT the indices', 'top − bottom'], [m + MN + n + ' = ' + (m - n)], 'div');
   }
-  function round2() { return [genDiv('one'), genDiv('one'), genDiv('one'), genDiv('num'), genDiv('num'), genDiv('two'), genDiv('two')]; }
 
   /* ---------- 3 Power of a power: multiply the indices ---------- */
   function genPow(kind) {
@@ -143,7 +139,6 @@ b.n{font-family:var(--round);font-size:.6em;color:#2A6FB8;margin-left:8px;font-s
     }
     return one(sup(br(pw(v, m)), n), pw(v, m * n), [pw(v, m + n), mono(n, [[v, m]]), pw(v, m * n + n)], ['power of a power ' + ARR + 'MULTIPLY the indices'], [m + ' × ' + n + ' = ' + m * n], 'pow');
   }
-  function round3() { return [genPow('one'), genPow('one'), genPow('one'), genPow('two'), genPow('two'), genPow('num'), genPow('num')]; }
 
   /* ---------- 4 Negative index (and index 0) ---------- */
   function genNeg(kind) {
@@ -156,7 +151,6 @@ b.n{font-family:var(--round);font-size:.6em;color:#2A6FB8;margin-left:8px;font-s
       st('Positive index?', frac(1, pw(v, k - m)), [pw(v, k - m), MINUS + pw(v, k - m), MINUS + frac(1, pw(v, k - m))], H, [pw(v, m - k) + ' = ' + ok(frac(1, pw(v, k - m)))])], { kind: 'neg' }); }
     return qn(big(pw(v, -n)), st('Positive index?', frac(1, pw(v, n)), [pw(v, n), MINUS + pw(v, n), MINUS + frac(1, pw(v, n))], H, [pw(v, -n) + ' = ' + ok(frac(1, pw(v, n)))]), { kind: 'neg' });
   }
-  function round4() { return [genNeg('one'), genNeg('one'), genNeg('up'), genNeg('zero'), genNeg('two'), genNeg('two'), genNeg('div'), genNeg('div')]; }
 
   /* ---------- 5 Exam style: brackets → combine → positive indices ---------- */
   function genMix() {
@@ -170,7 +164,6 @@ b.n{font-family:var(--round);font-size:.6em;color:#2A6FB8;margin-left:8px;font-s
       st('Positive indices', r3, w3, ['negative index ' + ARR + 'move it to the bottom', 'positive index ' + ARR + 'stays on top'], [ok(r3)])
     ], { kind: 'mix' });
   }
-  function round5() { return [genMix(), genMix(), genMix(), genMix(), genMix()]; }
 
   /* ---------- 6 Same base ---------- */
   const PWR = [[2, 2], [2, 3], [2, 4], [3, 2], [3, 3], [5, 2], [2, 5]];
@@ -186,8 +179,13 @@ b.n{font-family:var(--round);font-size:.6em;color:#2A6FB8;margin-left:8px;font-s
       st('Now simplify', P(k_(t)), [P(k_(div ? a + m : a * m)), P(k_(t + 1)), div ? P(k_(t + 2)) : sup(N * b, k_(t))], [div ? '÷ ' + ARR + 'SUBTRACT' : '× ' + ARR + 'ADD', 'keep the base ' + b], [a + n + (div ? MN : ' + ') + k_(m) + ' = ' + k_(t)])
     ], { kind: 'base' });
   }
-  function round6() { return [genBase('num'), genBase('num'), genBase('pow'), genBase('pow'), genBase('mul'), genBase('mul'), genBase('div')]; }
-  function round7() { return [genMul('num'), genDiv('two'), genPow('num'), genNeg('two'), genNeg('div'), genBase('pow'), genBase('mul'), genMix(), genMix()]; }
+
+  /* ---------- the rounds: easy → middle → exam style ---------- */
+  function round1() { return [genMul('one'), genMul('one'), genDiv('one'), genDiv('one'), genMul('num'), genDiv('num'), genMul('two'), genDiv('two')]; }
+  function round2() { return [genPow('one'), genPow('one'), genPow('one'), genPow('two'), genPow('two'), genPow('num'), genPow('num')]; }
+  function round3() { return [genNeg('one'), genNeg('one'), genNeg('up'), genNeg('zero'), genNeg('two'), genNeg('div'), genMix(), genMix()]; }
+  function round4() { return [genBase('num'), genBase('num'), genBase('pow'), genBase('pow'), genBase('mul'), genBase('mul'), genBase('div')]; }
+  function round5() { return [genMul('num'), genDiv('two'), genPow('num'), genNeg('two'), genNeg('div'), genBase('pow'), genBase('mul'), genMix(), genMix()]; }
 <!--@learn-->
   function steps(c, list, gap) { list.forEach((h, k) => later(900 + k * (gap || 1100), () => { const w = $('#lw'); if (!w) return; $$('.wl', w).forEach(l => l.classList.add('old')); w.insertAdjacentHTML('beforeend', '<div class="wl new' + (k === list.length - 1 ? ' ok' : '') + '">' + h + '</div>'); SFX.right(); })); }
   /* two kinds of Learn page: a few rule cards, or one worked example */
@@ -196,13 +194,11 @@ b.n{font-family:var(--round);font-size:.6em;color:#2A6FB8;margin-left:8px;font-s
   const BOSSL = names => c => { c.innerHTML = '<div class="bossdemo">' + stormSVG() + '</div><p class="lcap">The <b>Temple Guardian</b> is here!</p><div class="bosslist">' + names.map(n => '<span>' + n + '</span>').join('') + '</div><p class="lsub">Every right answer = <b>one ZAP</b> ⚡</p>'; };
   const X = n => pw('x', n);
   const LEARN = [
-    [RULES([[X(2) + ' × ' + X(3), V('x') + V('x') + ' × ' + V('x') + V('x') + V('x'), X(5)]], 'Multiply: <b>ADD</b> the indices'), EG(big('2' + X(3) + ' × 5' + X(4)), ['2 × 5 = 10', '3 + 4 = 7', '10' + X(7)], 'Numbers <b>×</b>, indices <b>+</b>')],
-    [EG(big(frac(X(7), X(3))), ['7 ' + MINUS + ' 3 = 4', X(4)], 'Divide: <b>SUBTRACT</b> the indices'), EG(big(frac('12' + X(8), '3' + X(2))), ['12 ÷ 3 = 4', '8 ' + MINUS + ' 2 = 6', '4' + X(6)], 'Numbers <b>÷</b>, indices <b>−</b>')],
+    [RULES([[X(2) + ' × ' + X(3), V('x') + V('x') + ' × ' + V('x') + V('x') + V('x'), X(5)]], 'Multiply: <b>ADD</b> the indices'), EG(big('2' + X(3) + ' × 5' + X(4)), ['2 × 5 = 10', '3 + 4 = 7', '10' + X(7)], 'Numbers <b>×</b>, indices <b>+</b>'), EG(big(frac(X(7), X(3))), ['7 ' + MINUS + ' 3 = 4', X(4)], 'Divide: <b>SUBTRACT</b> the indices'), EG(big(frac('12' + X(8), '3' + X(2))), ['12 ÷ 3 = 4', '8 ' + MINUS + ' 2 = 6', '4' + X(6)], 'Numbers <b>÷</b>, indices <b>−</b>')],
     [EG(big(sup(br(X(3)), 2)), [X(3) + ' × ' + X(3), X(6)], 'Power of a power: <b>MULTIPLY</b>'), EG(big(sup(br('2' + X(4)), 3)), [sup(2, 3) + ' = 8', '4 × 3 = 12', '8' + X(12)], 'The <b>number</b> gets the index too')],
-    [RULES([[X(-3), 'move it down', frac(1, X(3))], [frac(1, X(-3)), 'move it up', X(3)], [sup(V('x'), 0), 'always', '1']], '<b>Move</b> it, change the sign')],
-    [EG(big(frac(sup(br(X(3) + pw('y', -2)), 2), X(4))), [frac(X(6) + pw('y', -4), X(4)), X(2) + pw('y', -4), frac(X(2), pw('y', 4))], 'Bracket, divide, then <b>positive</b>')],
+    [RULES([[X(-3), 'move it down', frac(1, X(3))], [frac(1, X(-3)), 'move it up', X(3)], [sup(V('x'), 0), 'always', '1']], '<b>Move</b> it, change the sign'), EG(big(frac(sup(br(X(3) + pw('y', -2)), 2), X(4))), [frac(X(6) + pw('y', -4), X(4)), X(2) + pw('y', -4), frac(X(2), pw('y', 4))], 'Bracket, divide, then <b>positive</b>')],
     [RULES([['4 = ' + sup(2, 2), '8 = ' + sup(2, 3), '16 = ' + sup(2, 4)], ['9 = ' + sup(3, 2), '27 = ' + sup(3, 3), '25 = ' + sup(5, 2)]], 'Remember these'), EG(big(sup(4, V('n')) + ' × ' + sup(2, '3' + V('n'))), [sup(2, '2' + V('n')) + ' × ' + sup(2, '3' + V('n')), sup(2, '5' + V('n'))], '<b>Same base</b> first')],
-    [BOSSL(['Multiply', 'Divide', 'Powers', 'Negative index', 'Same base'])]
+    [BOSSL(['Multiply, divide', 'Power', 'Negative index', 'Same base'])]
   ];
 <!--@tags-->
   genMul = tagSkill(genMul, 'mul');
@@ -212,6 +208,6 @@ b.n{font-family:var(--round);font-size:.6em;color:#2A6FB8;margin-left:8px;font-s
   genMix = tagSkill(genMix, 'mix');
   genBase = tagSkill(genBase, 'base');
 <!--@rounds-->
-  const ROUNDS = [round1, round2, round3, round4, round5, round6, round7];
+  const ROUNDS = [round1, round2, round3, round4, round5];
 <!--@debug-->
   window.__G = { S, G, P, makeRound, LEVELS, choose, sync, qGet, curIsland, startLevel, renderMap };

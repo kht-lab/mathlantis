@@ -14,7 +14,7 @@ b.n{font-family:var(--round);font-size:.6em;color:#2A6FB8;margin-left:8px;font-s
   const SEA_ID = 'S5-CH4';
   const SEA = { name: 'Sea of Change', title: '5A Ch4 · Variations', level: 'S5', icon: '∝', color: '#D9531E' };
   const SECTIONS = [
-    { id: 'Ch4', name: 'Variations', from: 0, to: 7, color: '#D9531E', dark: '#9E0B0F' }
+    { id: 'Ch4', name: 'Variations', from: 0, to: 5, color: '#D9531E', dark: '#9E0B0F' }
   ];
   const SAVE_KEY = 'mathlantis-s5ch4-v1';
   const CLEAR_TEXT = 'CH4 CLEAR!';
@@ -23,13 +23,11 @@ b.n{font-family:var(--round);font-size:.6em;color:#2A6FB8;margin-left:8px;font-s
   const FAST_SEC = 8;
 <!--@levels-->
   const LEVELS = [
-    { name: 'Direct', lm: 'temple', shape: 'wide' },
-    { name: 'Inverse', lm: 'temple', shape: 'round' },
-    { name: 'Joint', lm: 'temple', shape: 'long' },
-    { name: 'Find k', lm: 'temple', shape: 'wide' },
-    { name: 'Partly', lm: 'temple', shape: 'round' },
-    { name: 'Two Equations', lm: 'temple', shape: 'long' },
-    { name: '% Change', lm: 'temple', shape: 'wide' },
+    { name: 'Write Equation', lm: 'temple', shape: 'wide' },
+    { name: 'Find k', lm: 'temple', shape: 'round' },
+    { name: 'Partly', lm: 'temple', shape: 'long' },
+    { name: 'Two Equations', lm: 'temple', shape: 'wide' },
+    { name: '% Change', lm: 'temple', shape: 'round' },
     { name: 'Boss', lm: 'temple', shape: 'wide', W: 224, boss: true }
   ];
 <!--@landmarks-->
@@ -99,14 +97,12 @@ b.n{font-family:var(--round);font-size:.6em;color:#2A6FB8;margin-left:8px;font-s
     const [y, x] = pick(PAIR).map(V), F = FORM(x)[f], o = f === 'x' ? 'x2' : 'x', txt = Math.random() < .3 ? 'is ' + key('directly proportional') + ' to' : 'varies ' + key('directly') + ' as';
     return qn(say(y + ' ' + txt + ' ' + F[0] + '.'), st('Which equation?', EQ(y, K + F[1]), [EQ(y, frac(K, F[1])), EQ(y, K + ' + ' + F[1]), EQ(y, K + FORM(x)[o][1])], ['directly ' + ARR + K + ' TIMES it', K + ' is a constant (a fixed number)'], [EQ(y, ok(K + F[1]))]), { kind: 'dir' });
   }
-  function round1() { return [genDir('x'), genDir('x'), genDir('x2'), genDir('rt'), genDir('x2'), genDir('x3')]; }
 
   /* ---------- 2 Inverse ---------- */
   function genInv(f) {
     const [y, x] = pick(PAIR).map(V), F = FORM(x)[f], o = f === 'x' ? 'x2' : 'x', txt = Math.random() < .3 ? 'is ' + key('inversely proportional') + ' to' : 'varies ' + key('inversely') + ' as';
     return qn(say(y + ' ' + txt + ' ' + F[0] + '.'), st('Which equation?', EQ(y, frac(K, F[1])), [EQ(y, K + F[1]), EQ(y, frac(F[1], K)), EQ(y, frac(K, FORM(x)[o][1])), EQ(y, K + MN + F[1])], ['inversely ' + ARR + K + ' OVER it'], [EQ(y, ok(frac(K, F[1])))]), { kind: 'inv' });
   }
-  function round2() { return [genInv('x'), genInv('x'), genInv('x2'), genDir('x2'), genInv('rt'), genInv('x3')]; }
 
   /* ---------- 3 Joint ---------- */
   function genJoint(kind) {
@@ -115,7 +111,6 @@ b.n{font-family:var(--round);font-size:.6em;color:#2A6FB8;margin-left:8px;font-s
     const D = kind === 'rt' ? root(y) : y, dw = kind === 'rt' ? 'the square root of ' + y : y;
     return qn(say(z + ' varies ' + key('directly') + ' as ' + xw + ' and ' + key('inversely') + ' as ' + dw + '.'), st('Which equation?', EQ(z, frac(K + X, D)), [EQ(z, frac(K + D, X)), EQ(z, K + X + D), EQ(z, K + X + ' + ' + frac(K, D))], ['directly ' + ARR + 'TOP', 'inversely ' + ARR + 'BOTTOM', 'only ONE ' + K], [EQ(z, ok(frac(K + X, D)))]), { kind: 'joint' });
   }
-  function round3() { return [genJoint('both'), genJoint('both'), genJoint('div'), genJoint('div'), genJoint('div'), genJoint('rt')]; }
 
   /* ---------- 4 Find k, then use it ---------- */
   function genK(kind) {
@@ -137,7 +132,6 @@ b.n{font-family:var(--round);font-size:.6em;color:#2A6FB8;margin-left:8px;font-s
       st('So k = ?', EQ(K, k), [c - f(a), c * f(a), k + 1, k + 2].map(v => EQ(K, v)), ['divide by ' + f(a)], [c + ' ÷ ' + f(a) + ' = ' + k]),
       st('Now put ' + x + ' = ' + b, EQ(y, d), [k + b, c + b - a, k * b === d ? d + k : k * b, d + 1].map(v => EQ(y, v)), [y + ' = ' + k + P(b)], [k + ' × ' + f(b) + ' = ' + d])], { kind: 'findk' });
   }
-  function round4() { return [genK('dir'), genK('dir'), genK('sq'), genK('sq'), genK('inv'), genK('inv')]; }
 
   /* ---------- 5 Partial: two parts, two constants ---------- */
   function genPar(kind) {
@@ -151,7 +145,6 @@ b.n{font-family:var(--round);font-size:.6em;color:#2A6FB8;margin-left:8px;font-s
     }[kind], L = kind === 'sum' ? V('f') + '(' + V('x') + ')' : y;
     return qn(say(Z[0]), st('Which equation?', EQ(L, Z[1]), Z[2].map(w => EQ(L, w)), ['"partly" ' + ARR + 'ADD two parts', 'two different constants: ' + K1 + ' and ' + K2, Z[3]], [EQ(L, ok(Z[1]))]), { kind: 'par' });
   }
-  function round5() { return [genPar('c1'), genPar('c1'), genPar('c2'), genPar('x12'), genPar('sum'), genPar('ci')]; }
 
   /* ---------- 6 Two equations: find both constants ---------- */
   function genTwoEq(kind) {
@@ -169,7 +162,6 @@ b.n{font-family:var(--round);font-size:.6em;color:#2A6FB8;margin-left:8px;font-s
       st('So…', EQ(K2, k2) + ', ' + EQ(K1, k1), [EQ(K2, k1) + ', ' + EQ(K1, k2), EQ(K2, k2) + ', ' + EQ(K1, c), EQ(K2, k2) + ', ' + EQ(K1, k1 + k2)], ['first ' + K2 + ': divide by ' + D, 'then put it into (1)'], [K2 + ' = ' + k2, K1 + ' = ' + c + MN + k2 * a])
     ], { kind: 'two-eq' });
   }
-  function round6() { return [genTwoEq('lin'), genTwoEq('lin'), genTwoEq('lin'), genTwoEq('fx'), genTwoEq('fx'), genTwoEq('fx')]; }
 
   /* ---------- 7 Percentage change ---------- */
   function genPc(kind) {
@@ -185,8 +177,14 @@ b.n{font-family:var(--round);font-size:.6em;color:#2A6FB8;margin-left:8px;font-s
       st('So y…', W_(W(p)), [W(up ? r : -r), W(2 * (up ? r : -r)), W(-p)].map(W_), ['compare ' + num(m2) + ' with 1'], [num(m2) + MN + '1 = ' + num(+(m2 - 1).toFixed(2))])
     ], { kind: 'pc' });
   }
-  function round7() { return [genPc('times'), genPc('times'), genPc('times'), genPc('sq'), genPc('sq'), genPc('sq')]; }
-  function round8() { return [genDir(pick(['x2', 'rt'])), genInv('x2'), genJoint('div'), genPar('c1'), genK('sq'), genK('inv'), genPar('sum'), genTwoEq('lin'), genPc('sq')]; }
+
+  /* ---------- the rounds: easy → middle → exam style ---------- */
+  function round1() { return [genDir('x'), genInv('x'), genDir('x2'), genInv('x2'), genDir('rt'), genInv('rt'), genJoint('both'), genJoint('div'), genJoint('div')]; }
+  function round2() { return [genK('dir'), genK('dir'), genK('sq'), genK('sq'), genK('inv'), genK('inv')]; }
+  function round3() { return [genPar('c1'), genPar('c1'), genPar('c2'), genPar('x12'), genPar('sum'), genPar('ci')]; }
+  function round4() { return [genTwoEq('lin'), genTwoEq('lin'), genTwoEq('lin'), genTwoEq('fx'), genTwoEq('fx'), genTwoEq('fx')]; }
+  function round5() { return [genPc('times'), genPc('times'), genPc('times'), genPc('sq'), genPc('sq'), genPc('sq')]; }
+  function round6() { return [genDir(pick(['x2', 'rt'])), genInv('x2'), genJoint('div'), genPar('c1'), genK('sq'), genK('inv'), genPar('sum'), genTwoEq('lin'), genPc('sq')]; }
 <!--@learn-->
   function steps(c, list, gap) { list.forEach((h, k) => later(900 + k * (gap || 1100), () => { const w = $('#lw'); if (!w) return; $$('.wl', w).forEach(l => l.classList.add('old')); w.insertAdjacentHTML('beforeend', '<div class="wl new' + (k === list.length - 1 ? ' ok' : '') + '">' + h + '</div>'); SFX.right(); })); }
   /* two kinds of Learn page: a few rule cards, or one worked example */
@@ -195,14 +193,12 @@ b.n{font-family:var(--round);font-size:.6em;color:#2A6FB8;margin-left:8px;font-s
   const BOSSL = names => c => { c.innerHTML = '<div class="bossdemo">' + stormSVG() + '</div><p class="lcap">The <b>Temple Guardian</b> is here!</p><div class="bosslist">' + names.map(n => '<span>' + n + '</span>').join('') + '</div><p class="lsub">Every right answer = <b>one ZAP</b> ⚡</p>'; };
   const [y, x, z] = ['y', 'x', 'z'].map(V);
   const LEARN = [
-    [RULES([['directly', 'as ' + x, y + ' = ' + K + x], ['directly', 'as the <u>square</u> of ' + x, y + ' = ' + K + sup(x, 2)], ['directly', 'as the <u>square root</u> of ' + x, y + ' = ' + K + root(x)]], '<b>Directly</b>: ' + K + ' times it')],
-    [RULES([['inversely', 'as ' + x, y + ' = ' + frac(K, x)], ['inversely', 'as the <u>square</u> of ' + x, y + ' = ' + frac(K, sup(x, 2))]], '<b>Inversely</b>: ' + K + ' over it')],
-    [RULES([['jointly', 'as ' + x + ' and ' + y, z + ' = ' + K + x + y], ['directly, inversely', 'as ' + x + ', as ' + y, z + ' = ' + frac(K + x, y)]], 'Only <b>one</b> ' + K)],
+    [RULES([['directly', 'as ' + x, y + ' = ' + K + x], ['directly', 'as the <u>square</u> of ' + x, y + ' = ' + K + sup(x, 2)], ['directly', 'as the <u>square root</u> of ' + x, y + ' = ' + K + root(x)]], '<b>Directly</b>: ' + K + ' times it'), RULES([['inversely', 'as ' + x, y + ' = ' + frac(K, x)], ['inversely', 'as the <u>square</u> of ' + x, y + ' = ' + frac(K, sup(x, 2))]], '<b>Inversely</b>: ' + K + ' over it'), RULES([['jointly', 'as ' + x + ' and ' + y, z + ' = ' + K + x + y], ['directly, inversely', 'as ' + x + ', as ' + y, z + ' = ' + frac(K + x, y)]], 'Only <b>one</b> ' + K)],
     [EG(say(y + ' varies directly as ' + x + '.') + say(x + ' = 3, ' + y + ' = 12'), [y + ' = ' + K + x, '12 = ' + K + '(3)', K + ' = 4', y + ' = 4' + x], 'Find <b>' + K + '</b> first')],
     [RULES([['constant', 'and ' + x, y + ' = ' + K1 + ' + ' + K2 + x], [x, 'and ' + sup(x, 2), y + ' = ' + K1 + x + ' + ' + K2 + sup(x, 2)]], '<b>Partly</b>: ADD two parts, two constants')],
     [EG(big(y + ' = ' + K1 + ' + ' + K2 + x) + say(x + ' = 1, ' + y + ' = 7 and ' + x + ' = 3, ' + y + ' = 13'), [K1 + ' + ' + K2 + ' = 7 (1)', K1 + ' + 3' + K2 + ' = 13 (2)', '(2) ' + MINUS + ' (1): 2' + K2 + ' = 6', K2 + ' = 3, ' + K1 + ' = 4'], 'Two unknowns, <b>two</b> equations')],
     [EG(say(y + ' = ' + K + sup(x, 2) + '. ' + x + ' increases by 20%.'), ['new ' + x + ' = 1.2' + x, 'new ' + y + ' = ' + K + sup('(1.2' + x + ')', 2) + ' = 1.44' + K + sup(x, 2), y + ' increases by 44%'], 'Old = <b>1</b>, so +20% = <b>1.2</b>')],
-    [BOSSL(['Direct', 'Inverse', 'Joint', 'Find ' + K, 'Partly', 'Two equations', '% change'])]
+    [BOSSL(['Write equation', 'Find ' + K, 'Partly', 'Two equations', '% change'])]
   ];
 <!--@tags-->
   genDir = tagSkill(genDir, 'dir');
@@ -213,6 +209,6 @@ b.n{font-family:var(--round);font-size:.6em;color:#2A6FB8;margin-left:8px;font-s
   genTwoEq = tagSkill(genTwoEq, 'two-eq');
   genPc = tagSkill(genPc, 'pc');
 <!--@rounds-->
-  const ROUNDS = [round1, round2, round3, round4, round5, round6, round7, round8];
+  const ROUNDS = [round1, round2, round3, round4, round5, round6];
 <!--@debug-->
   window.__G = { S, G, P, makeRound, LEVELS, choose, sync, qGet, curIsland, startLevel, renderMap };

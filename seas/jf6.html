@@ -14,7 +14,7 @@ b.n{font-family:var(--round);font-size:.6em;color:#2A6FB8;margin-left:8px;font-s
   const SEA_ID = 'JF-6';
   const SEA = { name: 'Sea of Percent', title: 'JF6 · Percentages', level: 'S5', icon: '%', color: '#C8912A' };
   const SECTIONS = [
-    { id: 'JF6', name: 'Percentages', from: 0, to: 7, color: '#C8912A', dark: '#8A5E10' }
+    { id: 'JF6', name: 'Percentages', from: 0, to: 5, color: '#C8912A', dark: '#8A5E10' }
   ];
   const SAVE_KEY = 'mathlantis-jf6-v1';
   const CLEAR_TEXT = 'JF6 CLEAR!';
@@ -23,13 +23,11 @@ b.n{font-family:var(--round);font-size:.6em;color:#2A6FB8;margin-left:8px;font-s
   const FAST_SEC = 8;
 <!--@levels-->
   const LEVELS = [
-    { name: 'Increase', lm: 'temple', shape: 'wide' },
-    { name: 'Decrease', lm: 'temple', shape: 'round' },
-    { name: '% Change', lm: 'temple', shape: 'long' },
-    { name: 'Old Value', lm: 'temple', shape: 'wide' },
-    { name: 'Profit or Loss', lm: 'temple', shape: 'round' },
-    { name: 'Discount', lm: 'temple', shape: 'long' },
-    { name: 'Interest', lm: 'temple', shape: 'wide' },
+    { name: 'Up and Down', lm: 'temple', shape: 'wide' },
+    { name: '% Change', lm: 'temple', shape: 'round' },
+    { name: 'Old Value', lm: 'temple', shape: 'long' },
+    { name: 'Profit, Discount', lm: 'temple', shape: 'wide' },
+    { name: 'Interest', lm: 'temple', shape: 'round' },
     { name: 'Boss', lm: 'temple', shape: 'wide', W: 224, boss: true }
   ];
 <!--@landmarks-->
@@ -101,8 +99,6 @@ b.n{font-family:var(--round);font-size:.6em;color:#2A6FB8;margin-left:8px;font-s
   /* ---------- 1 Increase / 2 Decrease ---------- */
   function genUp() { const o = N0(), r = R0(); return change('A ' + pick(THING) + ' costs ' + M(o) + '. The price <b>increases</b> by ' + pct(r) + '.', o, r, true, 'New price?', 'up'); }
   function genDown() { const o = N0(), r = R0(); return change('A ' + pick(THING) + ' costs ' + M(o) + '. The price <b>decreases</b> by ' + pct(r) + '.', o, r, false, 'New price?', 'down'); }
-  function round1() { return [genUp(), genUp(), genUp(), genUp(), genUp()]; }
-  function round2() { return [genDown(), genDown(), genDown(), genDown(), genDown()]; }
 
   /* ---------- 3 Percentage change ---------- */
   function genChg(up) {
@@ -113,7 +109,6 @@ b.n{font-family:var(--round);font-size:.6em;color:#2A6FB8;margin-left:8px;font-s
     if (!up) list.push(st('So it is…', W_('a decrease of ' + pct(r)), [W_('an increase of ' + pct(r)), W_('a decrease of ' + MINUS + pct(r))], ['negative ' + ARR + 'it goes down', 'do not write the minus sign again'], []));
     return qn(say('The price changes from <b>' + M(o) + '</b> to <b>' + M(n) + '</b>.') + say('Find the percentage change.'), list, { kind: 'chg' });
   }
-  function round3() { return [genChg(true), genChg(true), genChg(true), genChg(false), genChg(false), genChg(false)]; }
 
   /* ---------- 4 Find the old value ---------- */
   function genOld(up) {
@@ -124,7 +119,6 @@ b.n{font-family:var(--round);font-size:.6em;color:#2A6FB8;margin-left:8px;font-s
       st('So x = ?', X + ' = ' + num(o), [back, o + 10, Math.abs(n - r), o + 5].map(v => X + ' = ' + num(v)), ['try each answer: × ' + num(m) + ' gives ' + num(n) + '?'], [num(o) + ' × ' + num(m) + ' = ' + num(n)])
     ], { kind: 'old' });
   }
-  function round4() { return [genOld(true), genOld(true), genOld(false), genOld(false), genOld(true)]; }
 
   /* ---------- 5 Profit and loss: always based on the COST ---------- */
   function genPL(kind) {
@@ -137,7 +131,6 @@ b.n{font-family:var(--round);font-size:.6em;color:#2A6FB8;margin-left:8px;font-s
       st('Work it out', pct(r), [pct(r + 5), pct(d === r ? r + 10 : d), pct(r * 2)], [frac(d, o) + ' = ?'], [frac(d, o) + ' × 100% = ' + pct(r)])
     ], { kind: 'pl' });
   }
-  function round5() { return [genPL('sp'), genPL('lsp'), genPL('sp'), genPL('pc'), genPL('pc'), genPL('lpc')]; }
 
   /* ---------- 6 Discount ---------- */
   function genDis(kind) {
@@ -151,7 +144,6 @@ b.n{font-family:var(--round);font-size:.6em;color:#2A6FB8;margin-left:8px;font-s
       st('Profit % = ?', f(p, c), [f(p, s), f(p, m), f(c, p)], ['profit: based on the COST'], [f(p, c) + ' = ' + pct(pv)])
     ], { kind: 'dis' });
   }
-  function round6() { return [genDis('one'), genDis('one'), genDis('one'), genDis('all'), genDis('all'), genDis('all')]; }
 
   /* ---------- 7 Compound interest: set it up, no calculator ---------- */
   function genCI(kind) {
@@ -165,8 +157,14 @@ b.n{font-family:var(--round);font-size:.6em;color:#2A6FB8;margin-left:8px;font-s
       st('Amount = ?', A(q, n * k), [A(r, n), A(r, n * k), A(q, n)], ['use the NEW rate', 'use the NEW number of times'], [])
     ], { kind: 'ci' });
   }
-  function round7() { return [genCI('year'), genCI('year'), genCI('int'), genCI('half'), genCI('half'), genCI('quarter'), genCI('month')]; }
-  function round8() { return [genUp(), genDis('one'), genChg(false), genOld(true), genPL('pc'), genCI('year'), genCI(pick(['half', 'quarter'])), genDis('all')]; }
+
+  /* ---------- the rounds: easy → middle → exam style ---------- */
+  function round1() { return [genUp(), genUp(), genUp(), genDown(), genDown(), genDown()]; }
+  function round2() { return [genChg(true), genChg(true), genChg(true), genChg(false), genChg(false), genChg(false)]; }
+  function round3() { return [genOld(true), genOld(true), genOld(false), genOld(false), genOld(true)]; }
+  function round4() { return [genPL('sp'), genPL('pc'), genPL('lpc'), genDis('one'), genDis('one'), genDis('all'), genDis('all')]; }
+  function round5() { return [genCI('year'), genCI('year'), genCI('int'), genCI('half'), genCI('half'), genCI('quarter'), genCI('month')]; }
+  function round6() { return [genUp(), genDis('one'), genChg(false), genOld(true), genPL('pc'), genCI('year'), genCI(pick(['half', 'quarter'])), genDis('all')]; }
 <!--@learn-->
   function steps(c, list, gap) { list.forEach((h, k) => later(900 + k * (gap || 1100), () => { const w = $('#lw'); if (!w) return; $$('.wl', w).forEach(l => l.classList.add('old')); w.insertAdjacentHTML('beforeend', '<div class="wl new' + (k === list.length - 1 ? ' ok' : '') + '">' + h + '</div>'); SFX.right(); })); }
   /* two kinds of Learn page: a few rule cards, or one worked example */
@@ -174,14 +172,12 @@ b.n{font-family:var(--round);font-size:.6em;color:#2A6FB8;margin-left:8px;font-s
   const EG = (board, list, cap) => c => { c.innerHTML = raftBox(board + '<div class="work" id="lw"></div>', 440) + (cap ? '<p class="lcap">' + cap + '</p>' : ''); steps(c, list); };
   const BOSSL = names => c => { c.innerHTML = '<div class="bossdemo">' + stormSVG() + '</div><p class="lcap">The <b>Temple Guardian</b> is here!</p><div class="bosslist">' + names.map(n => '<span>' + n + '</span>').join('') + '</div><p class="lsub">Every right answer = <b>one ZAP</b> ⚡</p>'; };
   const LEARN = [
-    [RULES([['old', '= 100%', '1'], ['+ 20%', '100% + 20% = 120%', '1.2'], ['+ 5%', '100% + 5% = 105%', '1.05']], 'New = old × <b>(1 + %)</b>')],
-    [RULES([['old', '= 100%', '1'], [MINUS + ' 20%', '100% ' + MINUS + ' 20% = 80%', '0.8'], [MINUS + ' 5%', '100% ' + MINUS + ' 5% = 95%', '0.95']], 'New = old × <b>(1 − %)</b>')],
+    [RULES([['old', '= 100%', '1'], ['+ 20%', '100% + 20% = 120%', '1.2'], ['+ 5%', '100% + 5% = 105%', '1.05']], 'New = old × <b>(1 + %)</b>'), RULES([['old', '= 100%', '1'], [MINUS + ' 20%', '100% ' + MINUS + ' 20% = 80%', '0.8'], [MINUS + ' 5%', '100% ' + MINUS + ' 5% = 95%', '0.95']], 'New = old × <b>(1 − %)</b>')],
     [EG(say('$50 ' + ARR + ' $60'), [frac('60 ' + MINUS + ' 50', 50) + ' × 100%', frac(10, 50) + ' × 100% = 20%'], frac('new ' + MINUS + ' old', 'old') + ' × 100%')],
     [EG(say('+20% ' + ARR + ' $60. Old price?'), [X + '(1 + 20%) = 60', '1.2' + X + ' = 60', X + ' = 50'], 'Old = <b>' + X + '</b>')],
-    [RULES([['Profit', 'selling price ' + MINUS + ' cost'], ['Loss', 'cost ' + MINUS + ' selling price'], ['Profit %', frac('profit', 'COST') + ' × 100%']], 'Profit % and loss %: based on the <b>COST</b>')],
-    [RULES([['Marked price', 'the price on the label'], ['Discount', 'based on the <u>marked price</u>'], ['Selling price', 'marked price × (1 ' + MINUS + ' discount %)']], '<b>Discount</b>: pay less')],
+    [RULES([['Profit', 'selling price ' + MINUS + ' cost'], ['Loss', 'cost ' + MINUS + ' selling price'], ['Profit %', frac('profit', 'COST') + ' × 100%']], 'Profit % and loss %: based on the <b>COST</b>'), RULES([['Marked price', 'the price on the label'], ['Discount', 'based on the <u>marked price</u>'], ['Selling price', 'marked price × (1 ' + MINUS + ' discount %)']], '<b>Discount</b>: pay less')],
     [EG(say('$1000, 6% p.a., 2 years, yearly'), ['1000 × 1.06 × 1.06', '1000' + sup('(1 + 6%)', 2)], 'Every year <b>× (1 + 6%)</b>'), RULES([['half-yearly', '% ÷ 2', 'years × 2'], ['quarterly', '% ÷ 4', 'years × 4'], ['monthly', '% ÷ 12', 'years × 12']], 'Change the <b>rate</b> and the <b>times</b>')],
-    [BOSSL(['Increase', 'Decrease', '% change', 'Old value', 'Profit', 'Discount', 'Interest'])]
+    [BOSSL(['Up, down', '% change', 'Old value', 'Profit, discount', 'Interest'])]
   ];
 <!--@tags-->
   genUp = tagSkill(genUp, 'up');
@@ -192,6 +188,6 @@ b.n{font-family:var(--round);font-size:.6em;color:#2A6FB8;margin-left:8px;font-s
   genDis = tagSkill(genDis, 'dis');
   genCI = tagSkill(genCI, 'c-i');
 <!--@rounds-->
-  const ROUNDS = [round1, round2, round3, round4, round5, round6, round7, round8];
+  const ROUNDS = [round1, round2, round3, round4, round5, round6];
 <!--@debug-->
   window.__G = { S, G, P, makeRound, LEVELS, choose, sync, qGet, curIsland, startLevel, renderMap };

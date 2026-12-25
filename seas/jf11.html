@@ -18,7 +18,7 @@ b.n{font-family:var(--round);font-size:.6em;color:#2A6FB8;margin-left:8px;font-s
   const SEA_ID = 'JF-11';
   const SEA = { name: 'Sea of Angles', title: 'JF11 · Angles and Triangles', level: 'S5', icon: '∠', color: '#C8912A' };
   const SECTIONS = [
-    { id: 'JF11', name: 'Angles and Triangles', from: 0, to: 7, color: '#C8912A', dark: '#8A5E10' }
+    { id: 'JF11', name: 'Angles and Triangles', from: 0, to: 6, color: '#C8912A', dark: '#8A5E10' }
   ];
   const SAVE_KEY = 'mathlantis-jf11-v1';
   const CLEAR_TEXT = 'JF11 CLEAR!';
@@ -30,10 +30,9 @@ b.n{font-family:var(--round);font-size:.6em;color:#2A6FB8;margin-left:8px;font-s
     { name: 'Lines', lm: 'temple', shape: 'wide' },
     { name: 'Parallel', lm: 'temple', shape: 'round' },
     { name: 'Triangles', lm: 'temple', shape: 'long' },
-    { name: 'Isosceles', lm: 'temple', shape: 'wide' },
-    { name: 'Polygons', lm: 'temple', shape: 'round' },
-    { name: 'Pythagoras', lm: 'temple', shape: 'long' },
-    { name: 'sin cos tan', lm: 'temple', shape: 'wide' },
+    { name: 'Polygons', lm: 'temple', shape: 'wide' },
+    { name: 'Pythagoras', lm: 'temple', shape: 'round' },
+    { name: 'sin cos tan', lm: 'temple', shape: 'long' },
     { name: 'Boss', lm: 'temple', shape: 'wide', W: 224, boss: true }
   ];
 <!--@landmarks-->
@@ -133,7 +132,6 @@ b.n{font-family:var(--round);font-size:.6em;color:#2A6FB8;margin-left:8px;font-s
       st('Which one is right?', X + ' + ' + deg(a) + ' + ' + deg(b) + ' = 360°', [X + ' + ' + deg(a) + ' + ' + deg(b) + ' = 180°', X + ' = ' + deg(a) + ' + ' + deg(b), X + ' = ' + deg(a) + MN + deg(b)], ['the angles go all the way ROUND a point'], ['∠s at a pt.']),
       st('So x = ?', xIs(x), [x + 10, x - 10, x + 20].map(xIs), ['360 − (' + a + ' + ' + b + ')'], ['360' + MN + (a + b) + ' = ' + x])], { kind: 'line' });
   }
-  function round1() { return [genLine('st'), genLine('opp'), genLine('st'), genLine('opp'), genLine('pt'), genLine('pt')]; }
 
   /* ---------- 2 Parallel lines ---------- */
   const REL = { corr: 'corr. ∠s', alt: 'alt. ∠s', int: 'int. ∠s' };
@@ -147,7 +145,6 @@ b.n{font-family:var(--round);font-size:.6em;color:#2A6FB8;margin-left:8px;font-s
       st('So…', same ? X + ' = ' + deg(k) : X + ' + ' + deg(k) + ' = 180°', [same ? X + ' + ' + deg(k) + ' = 180°' : X + ' = ' + deg(k), X + ' + ' + deg(k) + ' = 90°', X + ' + ' + deg(k) + ' = 360°'], ['corr. and alt. ' + ARR + 'EQUAL', 'int. ' + ARR + 'add up to 180°'], [])
     ].concat(same ? [] : [st('So x = ?', xIs(x), [k, x + 10, x - 10].map(xIs), ['180 − ' + k], ['180' + MN + k + ' = ' + x])]), { kind: 'parl' });
   }
-  function round2() { return [genParl('corr'), genParl('alt'), genParl('int'), genParl('corr'), genParl('alt'), genParl('int')]; }
 
   /* ---------- 3 Triangles: angle sum and exterior angle ---------- */
   function genTri(kind) {
@@ -159,7 +156,6 @@ b.n{font-family:var(--round);font-size:.6em;color:#2A6FB8;margin-left:8px;font-s
       st('Which one is right?', X + ' + ' + deg(b) + ' + ' + deg(c) + ' = 180°', [X + ' = ' + deg(b) + ' + ' + deg(c), X + ' + ' + deg(b) + ' + ' + deg(c) + ' = 360°', X + ' + ' + deg(b) + ' + ' + deg(c) + ' = 90°'], ['3 angles INSIDE a triangle'], ['∠ sum of △']),
       st('So x = ?', xIs(a), [b + c, a + 10, a - 10].map(xIs), ['180 − (' + b + ' + ' + c + ')'], ['180' + MN + (b + c) + ' = ' + a])], { kind: 'tri' });
   }
-  function round3() { return [genTri('sum'), genTri('sum'), genTri('sum'), genTri('ext'), genTri('ext'), genTri('ext')]; }
 
   /* ---------- 4 Isosceles triangles ---------- */
   function genIso(kind) {
@@ -173,7 +169,6 @@ b.n{font-family:var(--round);font-size:.6em;color:#2A6FB8;margin-left:8px;font-s
       st('Which one is right?', X + ' + ' + X + ' + ' + deg(a) + ' = 180°', [X + ' + ' + deg(a) + ' = 180°', X + ' = ' + deg(a), X + ' + ' + deg(a) + ' + ' + deg(a) + ' = 180°'], ['∠B and ∠C are both ' + X], []),
       st('So x = ?', xIs(b), [180 - a, b + 5, b - 5, a].map(xIs), ['180 − ' + a + ' first', 'then ÷ 2'], ['(180' + MN + a + ') ÷ 2 = ' + b])], { kind: 'iso' });
   }
-  function round4() { return [genIso('top'), genIso('top'), genIso('base'), genIso('base'), genIso('top'), genIso('base')]; }
 
   /* ---------- 5 Polygons ---------- */
   function pgon(n, ext) {
@@ -191,7 +186,6 @@ b.n{font-family:var(--round);font-size:.6em;color:#2A6FB8;margin-left:8px;font-s
     if (kind === 'ext') return qn(pgon(n, true) + say('A regular ' + NAME[n] + ' (' + n + ' equal sides).'), [s1, s2], { kind: 'poly' });
     return qn(pgon(n) + say('A regular ' + NAME[n] + ' (' + n + ' equal sides). Find each angle INSIDE.'), [s1, s2, st('Each angle inside?', deg(180 - e), [deg(e), deg(180 + e), deg(360 - e)], ['inside + outside = 180°'], ['180' + MN + e + ' = ' + (180 - e)])], { kind: 'poly' });
   }
-  function round5() { return [genPoly('sum'), genPoly('sum'), genPoly('ext'), genPoly('ext'), genPoly('int'), genPoly('int')]; }
 
   /* ---------- right-angled triangle: right angle at the bottom left, height p (left), base q, hypotenuse h ---------- */
   function rt(p, q, lp, lq, lh, th) {
@@ -209,7 +203,6 @@ b.n{font-family:var(--round);font-size:.6em;color:#2A6FB8;margin-left:8px;font-s
       st('Which one is right?', x2 + ' = ' + S(h) + MN + S(q), [x2 + ' = ' + S(h) + ' + ' + S(q), X + ' = ' + h + MN + q, x2 + ' = ' + S(q) + MN + S(h)], [h + ' is the LONGEST side', 'a short side ' + ARR + 'SUBTRACT'], ["Pyth. theorem"]),
       st('So x = ?', X + ' = ' + p, [h - q, p + 1, p + 2, p * p].map(v => X + ' = ' + v), [x2 + ' = ' + h * h + MN + q * q, 'which number × itself?'], [x2 + ' = ' + p * p])], { kind: 'pyt' });
   }
-  function round6() { return [genPyt('hyp'), genPyt('hyp'), genPyt('hyp'), genPyt('leg'), genPyt('leg'), genPyt('leg')]; }
 
   /* ---------- 7 sin, cos, tan ---------- */
   const TH = V('θ'), FN3 = ['sin', 'cos', 'tan'], fnH = f => W_(f);
@@ -227,8 +220,15 @@ b.n{font-family:var(--round);font-size:.6em;color:#2A6FB8;margin-left:8px;font-s
       st('Which one is right?', F(f) + ' = ' + fr, [F(o[0]) + ' = ' + fr, F(o[1]) + ' = ' + fr, F(f) + ' = ' + fr2], ['which two sides? opp, adj or hyp', SOH.join(', ')], ['we have ' + SIDES[f][0] + ' and ' + SIDES[f][1]]),
       st('So x = ?', X + ' = ' + (top ? n + ' ' + F(f) : frac(n, F(f))), [top ? frac(n, F(f)) : n + ' ' + F(f), frac(F(f), n), n + ' + ' + F(f)].map(z => X + ' = ' + z), [top ? X + ' is on TOP ' + ARR + 'multiply by ' + n : X + ' is at the BOTTOM ' + ARR + 'swap ' + X + ' and ' + F(f)], [])], { kind: 'trig' });
   }
-  function round7() { return [genTrig('read'), genTrig('read'), genTrig('read'), genTrig('top'), genTrig('top'), genTrig('bot'), genTrig('bot')]; }
-  function round8() { return [genLine('st'), genParl('alt'), genTri('ext'), genParl('int'), genIso('base'), genPoly('ext'), genPyt('hyp'), genPyt('leg'), genTrig('top')]; }
+
+  /* ---------- the rounds: easy → middle → exam style ---------- */
+  function round1() { return [genLine('st'), genLine('opp'), genLine('st'), genLine('opp'), genLine('pt'), genLine('pt')]; }
+  function round2() { return [genParl('corr'), genParl('alt'), genParl('int'), genParl('corr'), genParl('alt'), genParl('int')]; }
+  function round3() { return [genTri('sum'), genTri('sum'), genTri('ext'), genTri('ext'), genIso('top'), genIso('top'), genIso('base'), genIso('base')]; }
+  function round4() { return [genPoly('sum'), genPoly('sum'), genPoly('ext'), genPoly('ext'), genPoly('int'), genPoly('int')]; }
+  function round5() { return [genPyt('hyp'), genPyt('hyp'), genPyt('hyp'), genPyt('leg'), genPyt('leg'), genPyt('leg')]; }
+  function round6() { return [genTrig('read'), genTrig('read'), genTrig('read'), genTrig('top'), genTrig('top'), genTrig('bot'), genTrig('bot')]; }
+  function round7() { return [genLine('st'), genParl('alt'), genTri('ext'), genParl('int'), genIso('base'), genPoly('ext'), genPyt('hyp'), genPyt('leg'), genTrig('top')]; }
 <!--@learn-->
   function steps(c, list, gap) { list.forEach((h, k) => later(900 + k * (gap || 1100), () => { const w = $('#lw'); if (!w) return; $$('.wl', w).forEach(l => l.classList.add('old')); w.insertAdjacentHTML('beforeend', '<div class="wl new' + (k === list.length - 1 ? ' ok' : '') + '">' + h + '</div>'); SFX.right(); })); }
   /* two kinds of Learn page: a few rule cards, or one worked example */
@@ -238,12 +238,11 @@ b.n{font-family:var(--round);font-size:.6em;color:#2A6FB8;margin-left:8px;font-s
   const LEARN = [
     [RULES([['adj. ∠s on st. line', 'one straight line', '180°'], ['vert. opp. ∠s', 'opposite each other', 'equal'], ['∠s at a pt.', 'all the way round', '360°']], 'Angles on <b>lines</b>')],
     [RULES([['corr. ∠s', '<b>F</b> shape', 'equal'], ['alt. ∠s', '<b>Z</b> shape', 'equal'], ['int. ∠s', '<b>C</b> shape', '180°']], 'Only for <b>parallel</b> lines')],
-    [RULES([['∠ sum of △', '3 angles inside', '180°'], ['ext. ∠ of △', 'outside = two far angles', 'ADD']], 'Inside or <b>outside</b>?')],
-    [EG(genIso('base').board.replace(work, ''), ['AB = AC', '∠B = ∠C'], 'Equal sides, equal <b>base angles</b>')],
+    [RULES([['∠ sum of △', '3 angles inside', '180°'], ['ext. ∠ of △', 'outside = two far angles', 'ADD']], 'Inside or <b>outside</b>?'), EG(genIso('base').board.replace(work, ''), ['AB = AC', '∠B = ∠C'], 'Equal sides, equal <b>base angles</b>')],
     [RULES([['∠ sum of polygon', '(sides ' + MINUS + ' 2) × 180°'], ['sum of ext. ∠s', 'always', '360°'], ['regular', 'all sides equal, all angles equal']], 'Regular: ext. ∠ = <b>360° ÷ sides</b>')],
     [EG(rt(3, 4, '3', '4', 'x'), [sup(X, 2) + ' = ' + sup(3, 2) + ' + ' + sup(4, 2) + ' = 25', X + ' = 5'], '<b>Longest</b> side: ADD'), EG(rt(3, 4, 'x', '4', '5'), [sup(X, 2) + ' = ' + sup(5, 2) + MN + sup(4, 2) + ' = 9', X + ' = 3'], '<b>Short</b> side: SUBTRACT')],
     [RULES([['sin', frac('opposite', 'hypotenuse')], ['cos', frac('adjacent', 'hypotenuse')], ['tan', frac('opposite', 'adjacent')]], 'Opposite ' + TH + ', next to ' + TH + ', or <b>longest</b>?'), EG(rt(3, 4, '3', '4', '5', 'θ'), ['sin ' + TH + ' = ' + frac(3, 5), 'cos ' + TH + ' = ' + frac(4, 5), 'tan ' + TH + ' = ' + frac(3, 4)])],
-    [BOSSL(['Lines', 'Parallel', 'Triangles', 'Isosceles', 'Polygons', 'Pythagoras', 'sin cos tan'])]
+    [BOSSL(['Lines', 'Parallel', 'Triangles', 'Polygons', 'Pythagoras', 'sin cos tan'])]
   ];
 <!--@tags-->
   genLine = tagSkill(genLine, 'line');
@@ -254,6 +253,6 @@ b.n{font-family:var(--round);font-size:.6em;color:#2A6FB8;margin-left:8px;font-s
   genPyt = tagSkill(genPyt, 'pyt');
   genTrig = tagSkill(genTrig, 'trig');
 <!--@rounds-->
-  const ROUNDS = [round1, round2, round3, round4, round5, round6, round7, round8];
+  const ROUNDS = [round1, round2, round3, round4, round5, round6, round7];
 <!--@debug-->
   window.__G = { S, G, P, makeRound, LEVELS, choose, sync, qGet, curIsland, startLevel, renderMap };
