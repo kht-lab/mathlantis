@@ -85,7 +85,7 @@
     const sea = WR.sea, set = WORD_SETS[sea] || [], x = L.find(y => y.id === sea) || {};
     const cnt = { new: 0, got: 0, fix: 0 }; set.forEach(o => cnt[wState(sea, o.w)]++);
     const t = String(x.title || ''), m = t.match(/^(\w+)\s+Ch\s*(\d+)/i);
-    const chipsH = L.length > 1 ? '<div class="wr-seas">' + L.map(y => { const mm = String(y.title || '').match(/^(\w+)\s+Ch\s*(\d+)/i); const bc = bookColor(y.title); return '<button class="wr-sea' + (y.id === sea ? ' on' : '') + '" data-sea="' + y.id + '"' + (bc ? ' style="--bc:' + bc.p + '"' : '') + '>' + (mm ? '<small>' + esc(mm[1]) + '</small>' + esc('Ch ' + mm[2]) : esc(y.name)) + '</button>'; }).join('') + '</div>' : '';
+    const chipsH = L.length > 1 ? '<div class="wr-seas' + (L.length > 5 ? ' many' : '') + '">' + L.map(y => { const mm = String(y.title || '').match(/^(\w+)\s+Ch\s*(\d+)/i); const bc = bookColor(y.title); return '<button class="wr-sea' + (y.id === sea ? ' on' : '') + '" data-sea="' + y.id + '"' + (bc ? ' style="--bc:' + bc.p + '"' : '') + '>' + (mm ? '<small>' + esc(mm[1]) + '</small>' + esc('Ch ' + mm[2]) : esc(y.name)) + '</button>'; }).join('') + '</div>' : '';
     const left = WR.data ? WR.data.coinRoundsLeft : 3;
     let body;
     if (WR.view === 'play') body =
@@ -111,6 +111,7 @@
     $$('.wr-say', R).forEach(b => b.addEventListener('click', () => say(b.dataset.say)));
     $$('.wr-tile', R).forEach(b => b.addEventListener('click', () => wCardPop(sea, b.dataset.w)));
     const go = $('#wrGo', R); if (go) go.addEventListener('click', wStart);
+    const row = $('.wr-seas.many', R), on = row && $('.wr-sea.on', row); if (on) row.scrollLeft = on.offsetLeft - (row.clientWidth - on.offsetWidth) / 2;   // many lists: one row that slides
   }
   /* New / To fix / Got it as words (no icons): c = counts, or one state */
   const WPL = { new: 'New', fix: 'To fix', got: 'Got it' };
@@ -182,7 +183,7 @@
       T.bad = {};
     } else if (T.m === 'cloze') {
       head = 'Fill the gap';
-      const opts = wShuf([T.o].concat(wShuf(set.filter(o => o !== T.o)).slice(0, 3)));
+      const opts = wShuf([T.o].concat(wShuf(set.filter(o => o !== T.o && !(T.o.no || []).includes(o.w))).slice(0, 3)));
       inner = '<div class="card wr-q scr"><p class="wr-sent">' + esc(T.o.cl).replace('___', '<span class="wr-gap" id="wrGap">?</span>') + '</p></div>' +
         '<div class="wr-opts">' + opts.map(o => '<button class="wr-ob" data-w="' + esc(o.w) + '">' + esc(o.w) + '</button>').join('') + '</div>';
     } else if (T.m === 'pick') {

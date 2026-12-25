@@ -12,6 +12,9 @@
 .wr-sea{display:inline-flex;align-items:center;gap:6px;min-height:58px;padding:0 20px;border-radius:16px;border:3px solid var(--ink);background:var(--bc,#3E8EDE);color:#fff;font:900 22px Nunito,sans-serif;box-shadow:0 4px 0 var(--ink);cursor:pointer}
 .wr-sea small{font:900 15px Nunito,sans-serif;opacity:.9}
 .wr-sea.on{opacity:1;outline:4px solid var(--gold);outline-offset:3px;transform:translateY(-1px)}
+.wr-seas.many{flex-wrap:nowrap;overflow-x:auto;position:relative;padding:8px 8px 12px;margin:-8px -8px 0;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.wr-seas.many::-webkit-scrollbar{display:none}
+.wr-seas.many .wr-sea{flex:none;white-space:nowrap;font-size:19px}
 .wr-sea:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
 .wr-f{display:inline-flex;align-items:center;gap:6px;min-height:52px;font-size:17px}
 .wr-f .wsc{width:30px;height:30px;object-fit:contain;margin-left:-6px}

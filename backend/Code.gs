@@ -1236,7 +1236,20 @@ const WORDS = { xp: 10, xpRight: 2, coin: 2, coinRounds: 3, modes: ['match', 'cl
 const WORD_CH = {
   'S3-CH6': { level: 'S3', title: '3B Ch6 · Measures of Central Tendency', open: [] },
   'S4-CH2': { level: 'S4', title: '4A Ch2 · Equations of Straight Lines', open: 'sea' },
-  'S4-CH6': { level: 'S4', title: '4A Ch6 · More about Polynomials', open: [] }
+  'S4-CH6': { level: 'S4', title: '4A Ch6 · More about Polynomials', open: [] },
+  // DSE 歷屆試題關鍵字（Paper 3 嘅「英文關鍵字」）：字喺 app/shell/js/words-dse.js
+  'DSE-MONEY': { level: 'S5', title: 'DSE · Money and Percentages', open: ['S5'] },
+  'DSE-ASK': { level: 'S5', title: 'DSE · Question Words', open: ['S5'] },
+  'DSE-APPROX': { level: 'S5', title: 'DSE · Rounding and Rates', open: ['S5'] },
+  'DSE-ALG': { level: 'S5', title: 'DSE · Algebra', open: ['S5'] },
+  'DSE-VAR': { level: 'S5', title: 'DSE · Variation and Sequences', open: ['S5'] },
+  'DSE-GRAPH': { level: 'S5', title: 'DSE · Lines and Graphs', open: ['S5'] },
+  'DSE-MOVE': { level: 'S5', title: 'DSE · Moves and Directions', open: ['S5'] },
+  'DSE-SHAPE': { level: 'S5', title: 'DSE · Triangles and Polygons', open: ['S5'] },
+  'DSE-CIRCLE': { level: 'S5', title: 'DSE · Circles and Areas', open: ['S5'] },
+  'DSE-SOLID': { level: 'S5', title: 'DSE · Solids', open: ['S5'] },
+  'DSE-STAT': { level: 'S5', title: 'DSE · Statistics', open: ['S5'] },
+  'DSE-PROB': { level: 'S5', title: 'DSE · Probability', open: ['S5'] }
 };
 const WORD_COIN_ROW = 'WORDS';   // Word Scrolls 賺嘅金幣入 Progress 表呢一行（Sea 欄 = WORDS），總金幣照計埋
 function wordOpenMap_() {
