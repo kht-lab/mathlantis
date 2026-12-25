@@ -11,7 +11,7 @@
 The Teacher page works out its numbers on the teacher's own iPad (`client/teacher.js` runs Code.gs there). The server only sends new lines (`teacherRows`), so it stays far inside the free plan. The copy lives in that browser and is removed by Sign out.
 
 ## The real site
-- Worker `play`, database `mathlantis-live`, branch `live` (config `wrangler.live.jsonc`). Only push `live` after the teacher says so.
+- Worker `mathlantis`, database `mathlantis-live`, branch `live` (config `wrangler.live.jsonc`). Only push `live` after the teacher says so.
 - `Props.OPEN = 1` means open for students. Any other value shuts the site for them (teachers can still go in).
 - The data came from a Google Sheet on 24 Dec 2026. The scripts of that move are in the git history (`cloudflare/move.gs`, `src/import.js`).
 

@@ -2,8 +2,8 @@
 
 A maths practice game for secondary students: sail between islands, answer multiple-choice questions, and earn stars, coins and levels.
 
-- **Live site:** https://play.mathlantis.workers.dev
-- **Test site** (invented students only): https://mathlantis-test.mathlantis.workers.dev
+- **Live site:** https://mathlantis.koolabo.workers.dev
+- **Test site** (invented students only): https://mathlantis-test.koolabo.workers.dev
 - **Old address:** https://kht-lab.github.io/mathlantis/ only shows "We moved!"
 
 ## Privacy rule
