@@ -36,6 +36,8 @@
     const ox = Math.max(0, (W / s - rw) / 2), oy = Math.max(0, (H / s - rh) / 2);
     de.style.setProperty('--app-ox', ox.toFixed(1) + 'px');
     de.style.setProperty('--app-oy', oy.toFixed(1) + 'px');
+    de.style.setProperty('--vw', (W / s).toFixed(2) + 'px');
+    de.style.setProperty('--vh', (H / s).toFixed(2) + 'px');
     de.classList.toggle('mx-gapx', ox >= 24);
     de.classList.toggle('mx-gapy', oy >= 24);
     window.MX_ZOOM = s;
@@ -253,6 +255,7 @@
     const at = $('#mxLoader');
     Array.from(sd.body.childNodes).concat(Array.from(pd.body.childNodes)).forEach(n => { const c = document.importNode(n, true); body.insertBefore(c, at); added.push(c); });
     const fix = document.createElement('style'); fix.textContent = FIX_CSS; head.appendChild(fix);
+    ['a', 'z'].forEach(k => { const e = document.createElement('div'); e.className = 'mx-edge ' + k; e.setAttribute('aria-hidden', 'true'); e.innerHTML = '<b></b>'; document.documentElement.appendChild(e); });
     $('#mxSplash').hidden = true;
     // scripts made by DOMParser do not run: make fresh ones, in page order (Shell first, then the page)
     added.forEach(n => {
@@ -274,8 +277,14 @@
     /* one fixed canvas: everything (also fixed bars and pop-ups) lives inside this box, so only the size changes */
     'html{height:100%;overflow:hidden}' +
     'body{position:relative;box-sizing:border-box;width:var(--app-w);height:var(--app-h);margin:var(--app-oy,0) 0 0 var(--app-ox,0);overflow:hidden;transform:translateZ(0)}' +
-    '.mx-gapx body{-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}' +
-    '.mx-gapy body{-webkit-mask-image:linear-gradient(180deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(180deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}' +
+    /* the page fades into the background at its two outer sides: two narrow strips of that background lie over the edges.
+       (A mask on the whole page looked the same, but every 4:3 iPad then had to draw the full screen twice for each frame.) */
+    '.mx-edge{display:none;position:fixed;overflow:hidden;pointer-events:none;z-index:99990}.mx-edge b{position:absolute;width:var(--vw);height:var(--vh)}' +
+    '.mx-gapy .mx-edge,.mx-gapx .mx-edge{display:block}' +
+    '.mx-gapy .mx-edge{left:0;width:var(--vw);height:29px}.mx-gapy .mx-edge.a{top:var(--app-oy);-webkit-mask-image:linear-gradient(180deg,#000 1px,transparent);mask-image:linear-gradient(180deg,#000 1px,transparent)}.mx-gapy .mx-edge.a b{left:0;top:calc(var(--app-oy)*-1)}' +
+    '.mx-gapy .mx-edge.z{bottom:var(--app-oy);-webkit-mask-image:linear-gradient(0deg,#000 1px,transparent);mask-image:linear-gradient(0deg,#000 1px,transparent)}.mx-gapy .mx-edge.z b{left:0;bottom:calc(var(--app-oy)*-1)}' +
+    '.mx-gapx .mx-edge{top:0;height:var(--vh);width:29px}.mx-gapx .mx-edge.a{left:var(--app-ox);-webkit-mask-image:linear-gradient(90deg,#000 1px,transparent);mask-image:linear-gradient(90deg,#000 1px,transparent)}.mx-gapx .mx-edge.a b{top:0;left:calc(var(--app-ox)*-1)}' +
+    '.mx-gapx .mx-edge.z{right:var(--app-ox);-webkit-mask-image:linear-gradient(270deg,#000 1px,transparent);mask-image:linear-gradient(270deg,#000 1px,transparent)}.mx-gapx .mx-edge.z b{top:0;right:calc(var(--app-ox)*-1)}' +
     /* a long press must never select text (it stops scrolling on the iPad) */
     'html,body,body *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}' +
     'input,textarea,select,[contenteditable]{-webkit-user-select:text;user-select:text}';

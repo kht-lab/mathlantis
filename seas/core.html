@@ -400,11 +400,11 @@ button.tok:active{transform:translateY(2px)}
 .isl.locked .art{filter:grayscale(1) brightness(.5)}
 .isl.locked .nameplate{opacity:.75}
 .isl.cur .hop{animation:curhop 1.8s ease-in-out infinite}
-@keyframes curhop{50%{transform:translateY(-6px)}}
+@keyframes curhop{50%{transform:translateY(-7px)}}
 .isl.cur.locked .hop{transform:none}
 .isl.cur.locked .art{filter:grayscale(.55) brightness(.75)}
-.startb .bnc{animation:bubble 1.1s ease-in-out infinite}
-@keyframes bubble{50%{transform:translateY(-5px)}}
+.m-play{animation:bubble 1.1s ease-in-out infinite}
+@keyframes bubble{50%{transform:translateY(-7px)}}
 .startb .sbt{font-family:var(--round);font-weight:900;font-size:15px;fill:#0A1726;letter-spacing:.06em}
 .curglow{animation:cur 1.6s ease-in-out infinite}
 
@@ -518,9 +518,9 @@ html.mx-finn .pond{height:132px}
 .isl.cur.locked .art{filter:saturate(.6) brightness(.85)}
 .isl.boss.locked .art{filter:none}
 .base.dark{filter:brightness(.5) saturate(.55)}
-.halo{animation:halo 4s ease-in-out infinite}
+.halo{animation:halo 4s steps(3) infinite}
 @keyframes halo{50%{opacity:.25}}
-.foamring{animation:foamring 14s linear infinite}
+.foamring{animation:foamring 14s steps(200) infinite}
 @keyframes foamring{to{stroke-dashoffset:-200}}
 .flag{animation:flag 1.4s ease-in-out infinite;transform-box:fill-box;transform-origin:left center}
 @keyframes flag{50%{transform:skewY(-8deg) scaleX(.9)}}
@@ -573,7 +573,7 @@ html.calm .vdots .vdot{animation:none !important}
 .startb{cursor:pointer}
 .startb .sbt{font-size:20px}
 .isl.locked{cursor:default}
-html.calm .startb .bnc,html.calm .isl.cur .hop,html.calm .bob{animation:none !important}
+html.calm .m-play,html.calm .isl.cur .hop,html.calm .bob{animation:none !important}
 #mapSvg .isl:focus{outline:none}
 .codebox.open .done{display:block;margin-top:6px;font-family:var(--round);font-size:24px;font-weight:900;letter-spacing:0;color:#F6EBD0;line-height:1.2}
 .vscroll{position:absolute;inset:0;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
@@ -721,10 +721,18 @@ html.calm #gameScreen .fbfinn,html.calm #gameScreen .tip{transition:none}
 .rc-xp .rc-bar .shn{position:absolute;top:0;bottom:0;left:-60px;width:44px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.85),transparent);pointer-events:none}
 .rc-next .codebox span.hl{display:inline;font:inherit;color:#FFE08A;letter-spacing:inherit;background:linear-gradient(rgba(244,182,63,.55),rgba(244,182,63,.55)) 0 100%/100% 42% no-repeat;padding:0 2px;border-radius:2px}
 /* map: islands float, earned stars twinkle, the sea drifts, bubbles and sparkles */
-#mapSvg .isl{transform-box:fill-box;transform-origin:50% 60%;animation:isfloat 3.8s ease-in-out infinite alternate}
+/* Safari can move a whole <svg> box on the graphics chip, but not a part inside one (it paints the map again for every frame).
+   So each moving part has its own <svg class="ml"> (mapLayer), and only the islands in view move (mapWatch). */
+#mapSvg{position:relative !important}
+#mapSvg .mbase{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#mapSvg .isl,#mapSvg .ml{position:absolute;display:block;margin:0;padding:0;min-width:0;max-width:none;min-height:0;max-height:none;overflow:visible;pointer-events:none}
+#mapSvg .ml>*{pointer-events:auto}
+#mapSvg .m-ring,#mapSvg .m-plate{will-change:transform}
+#mapSvg .off,#mapSvg .off *{animation:none !important;will-change:auto !important}
+#mapSvg .isl{transform-origin:50% 60%;animation:isfloat 3.8s ease-in-out infinite alternate}
 #mapSvg .isl:nth-child(3n){animation-delay:-1.3s}
 #mapSvg .isl:nth-child(3n+1){animation-delay:-2.6s}
-@keyframes isfloat{from{transform:translateY(0)}to{transform:translateY(-5px)}}
+@keyframes isfloat{from{transform:translateY(0)}to{transform:translateY(-6px)}}
 #mapSvg .pstars path[fill="#F4B63F"]{transform-box:fill-box;transform-origin:center;animation:twk 3.2s ease-in-out infinite}
 #mapSvg .pstars path:nth-child(2){animation-delay:.35s}
 #mapSvg .pstars path:nth-child(3){animation-delay:.7s}
@@ -783,20 +791,20 @@ html.calm .vwater,html.calm .vamb{display:none}
 .vstorm em{position:relative;margin-top:-9px;display:flex;align-items:center;gap:3px;padding:3px 8px;border:2.5px solid #0A1726;border-radius:9px;background:#F6EBD0;color:#0A1726;font:900 14px/1.1 "Nunito",sans-serif;white-space:nowrap}
 .vstorm em svg{width:13px;height:13px}
 .vstorm.open .vs-r{background:#8870C8}
-.vstorm.ready .vs-r{background:#F4B63F;animation:vsPulse 1.6s ease-in-out infinite}.vstorm.ready em{background:#F4B63F}
+.vstorm.ready .vs-r{background:#F4B63F}.vstorm.ready::before{content:"";position:absolute;left:0;top:0;width:66px;height:66px;border-radius:50%;background:rgba(244,182,63,.35);animation:vsPulse 1.6s ease-in-out infinite}.vstorm.ready em{background:#F4B63F}
 .vstorm .kst{margin-top:3px;padding:2px 6px;border-radius:8px;background:rgba(10,23,38,.82)}
 .kst{display:inline-flex;gap:1px;font-style:normal;line-height:1;white-space:nowrap}
 .kst i{font-style:normal;color:#3A4A66;-webkit-text-stroke:1px #0A1726}
 .kst i.on{color:#F5B82E}
 .vstorm .kst{font-size:13px}
 .stormcard .kst{font-size:20px;vertical-align:-3px;margin-left:4px}
-@keyframes vsPulse{50%{box-shadow:0 4px 0 #0A1726,0 0 0 6px rgba(244,182,63,.35)}}
-html.calm .vstorm.ready .vs-r{animation:none}
-@media (prefers-reduced-motion:reduce){.vstorm.ready .vs-r{animation:none}}
+@keyframes vsPulse{50%{transform:scale(1.18)}}
+html.calm .vstorm.ready::before{animation:none}
+@media (prefers-reduced-motion:reduce){.vstorm.ready::before{animation:none}}
 .vwords .vw-ic{display:grid;place-items:center;width:30px;height:30px;border-radius:9px;background:#0F2438;color:#F4B63F;font:700 15px/1 'Noto Serif',serif}
 .vwords b{font-size:13px;letter-spacing:.08em}
 html.mx-phone .vpills{top:8px;right:10px;gap:8px}
-html.mx-phone .vstorm,html.mx-phone .vstorm .vs-r{width:58px}html.mx-phone .vstorm .vs-r{height:58px}html.mx-phone .vstorm .vs-ic{width:40px;height:40px}
+html.mx-phone .vstorm,html.mx-phone .vstorm .vs-r,html.mx-phone .vstorm.ready::before{width:58px}html.mx-phone .vstorm .vs-r,html.mx-phone .vstorm.ready::before{height:58px}html.mx-phone .vstorm .vs-ic{width:40px;height:40px}
 html.mx-phone .vwords{padding:4px 7px}
 html.mx-phone .vwords b{display:none}
 
@@ -880,7 +888,9 @@ html.mx-phone .boss .storm.kraken{transform:scale(.8);margin:-14px 0 -18px}
 .mx-port #gameScreen.storm:not([hidden]),.mx-port #gameScreen.gband:not([hidden]){grid-template-rows:auto 286px minmax(0,1fr) auto auto minmax(0,.15fr);grid-template-areas:"hud" "band" "stage" "tip" "ammo" "."}
 html.mx-phone #gameScreen.storm:not([hidden]),html.mx-phone #gameScreen.gband:not([hidden]){grid-template-rows:auto 156px minmax(0,1fr) auto auto !important;grid-template-areas:"hud" "band" "stage" "tip" "ammo" !important}
 #gameScreen.storm .hud,#gameScreen.gband .hud{position:relative;z-index:6}
-.bt{grid-column:1/-1;grid-row:1/3;position:relative;z-index:1;margin:-18px -28px 14px;pointer-events:none;clip-path:inset(-80px calc(var(--sd,0px)*-1 - 4px) 0)}
+.bt{grid-column:1/-1;grid-row:1/3;position:relative;z-index:1;margin:-18px -28px 14px;pointer-events:none}
+/* the scene is cut off with overflow, not clip-path: a clip-path makes an old iPad draw the whole scene twice for every frame */
+.bt-clip{position:absolute;inset:-80px calc(var(--sd,0px)*-1 - 4px) 0;overflow:hidden}.bt-room{position:absolute;inset:80px calc(var(--sd,0px) + 4px) 0}
 .mx-port .bt{margin:-18px -24px 16px}html.mx-phone .bt{margin:-8px calc(var(--pad)*-1) 10px}
 .bt i,.bt span{font-style:normal}
 .bt-bg{position:absolute;top:-70px;bottom:0;left:calc(var(--sd,0px)*-1);right:calc(var(--sd,0px)*-1);overflow:hidden;background:#0A2C56;border-bottom:4px solid #0A1726}
@@ -901,7 +911,6 @@ html.mx-phone #gameScreen.storm:not([hidden]),html.mx-phone #gameScreen.gband:no
 .bt-art{position:absolute;inset:0;transform-origin:50% 100%;animation:btBreath 3.2s ease-in-out infinite}
 .bt-art>img{position:absolute;inset:0;width:100%;height:100%}
 @keyframes btBreath{50%{transform:scale(1.012,.985)}}
-.bt.gd .bt-art>img,.bt.gd .bt-pc{filter:brightness(1.28) saturate(1.12)}
 .bt-eye{position:absolute;width:15%;aspect-ratio:1;margin:-7.5% 0 0 -7.5%;border-radius:50%;background:radial-gradient(circle,rgba(255,214,92,.75),rgba(255,176,40,.28) 38%,transparent 68%);animation:btEye 2.4s ease-in-out infinite}
 .bt.gd .bt-eye{width:13%;margin:-6.5% 0 0 -6.5%}
 @keyframes btEye{50%{opacity:.35}}
@@ -923,8 +932,8 @@ html.mx-phone #gameScreen.storm:not([hidden]),html.mx-phone #gameScreen.gband:no
 @keyframes btBub{to{transform:translateY(-260px)}}
 .bt.gd .bt-bub{bottom:-300px}
 /* the storm */
-.bt-rain{position:absolute;inset:-60px -160px;opacity:.42;background:repeating-linear-gradient(104deg,transparent 0 23px,rgba(206,218,255,.75) 23px 25px,transparent 25px 61px);-webkit-mask:repeating-linear-gradient(180deg,#000 0 34px,transparent 34px 78px);mask:repeating-linear-gradient(180deg,#000 0 34px,transparent 34px 78px);animation:btRain .5s linear infinite}
-@keyframes btRain{from{transform:translate(19px,-78px)}to{transform:none}}
+.bt-rain{position:absolute;inset:-60px -160px;opacity:.42;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='63' height='234'%3E%3Cpath d='M4.0 0h2.1L-3.1 34h-2.1zM67.0 0h2.1L59.9 34h-2.1zM46.0 78h2.1L38.9 112h-2.1zM25.0 156h2.1L17.9 190h-2.1z' fill='%23CEDAFF' fill-opacity='.75'/%3E%3C/svg%3E");animation:btRain .5s linear infinite}
+@keyframes btRain{from{transform:translate(21px,-78px)}to{transform:none}}
 .bt-flash{position:absolute;inset:0;background:#CFC6FF;opacity:0;animation:btFlash 7s linear infinite}
 @keyframes btFlash{0%,60%,61.5%,63%,100%{opacity:0}60.5%{opacity:.42}62%{opacity:.26}}
 .bt-bolt{position:absolute;bottom:calc(var(--u)*296);width:calc(var(--u)*110);opacity:0;animation:btBolt 7s linear infinite}.bt-bolt svg{display:block;width:100%}
@@ -933,10 +942,10 @@ html.mx-phone #gameScreen.storm:not([hidden]),html.mx-phone #gameScreen.gband:no
 @keyframes btBolt2{0%,61.5%,65%,100%{opacity:0}62%,64%{opacity:1}}
 .bt.down .bt-rain,.bt.down .bt-flash,.bt.down .bt-bolt{animation:none;opacity:0;transition:opacity .8s}
 .bt-w{position:absolute;left:calc(var(--sd,0px)*-1 - 4px);right:calc(var(--sd,0px)*-1 - 4px);overflow:hidden;transition:filter 1.6s}
-.bt-w::before{content:"";position:absolute;inset:0 -520px 0 0;background:var(--w1) 0 0/calc(var(--s)*260) calc(var(--s)*120) repeat-x;animation:btSea 7s linear infinite}
+.bt-w::before{content:"";position:absolute;top:0;bottom:0;left:0;width:calc(var(--s)*4160);background:var(--w1) 0 0/calc(var(--s)*260) calc(var(--s)*120) repeat-x;animation:btSea 7s linear infinite}
 .bt-w.w1{bottom:calc(var(--s)*2);height:calc(var(--s)*120);z-index:3}
 .bt-w.w2{bottom:calc(var(--s)*-46);height:calc(var(--s)*120);z-index:5}.bt-w.w2::before{background-image:var(--w2);animation-duration:4.5s;animation-direction:reverse}
-@keyframes btSea{to{transform:translateX(calc(var(--s)*-260))}}
+@keyframes btSea{to{transform:translateX(-6.25%)}}   /* one of the 16 waves. No var() here: Safari then paints every frame itself */
 .bt.down .bt-w{filter:brightness(1.35) saturate(1.1)}
 .bt-kr{position:absolute;left:36%;width:62%;bottom:calc(var(--s)*58);height:calc(var(--s)*330);z-index:2}
 .mx-port .bt-kr{left:34%;width:64%}
@@ -1004,7 +1013,7 @@ html.mx-phone .bt-intro b,html.mx-phone .bt-win b{font-size:25px;-webkit-text-st
 .bt.down .bt-win{animation:btWinT 3.8s .8s ease both}
 @keyframes btWinT{0%{opacity:0}10%,82%{opacity:1}100%{opacity:0}}.bt.down .bt-win b{animation:btSlamT .5s 1s cubic-bezier(.2,.9,.3,1.2) both}
 .bt.gd.down .bt-art>img,.bt.gd.down .bt-eye,.bt.gd.down .bt-b>.bt-sh{opacity:0}
-.bt-pc{position:absolute;inset:0;background:center/100% 100% no-repeat}
+.bt-pc{position:absolute}
 .bt.kr.down .bt-b{animation:btSink 2s ease-in both}
 @keyframes btSink{0%{transform:translateX(-50%)}15%{transform:translateX(-54%) rotate(-4deg)}30%{transform:translateX(-46%) rotate(4deg)}100%{transform:translate(-50%,112%) rotate(-12deg)}}
 .bt.kr.down .bt-eye,.bt.down .bt-t{opacity:0}
@@ -1064,7 +1073,7 @@ html.calm .kr-stars i.on{animation:none}
 
 /* map: Kraken tentacles beside the route (inside the map, they scroll with it) */
 .kmts .kmt{cursor:pointer}
-.kmts .kmt{animation:kmtRise .9s cubic-bezier(.34,1.4,.64,1) both,kmtSway 3.4s ease-in-out .9s infinite;transform-box:view-box}
+.kmts .kmt{animation:kmtRise .9s cubic-bezier(.34,1.4,.64,1) both,kmtSway 3.4s ease-in-out .9s infinite}
 .kmts:not(.awake) .kmt image{filter:brightness(.78) saturate(.75)}
 @keyframes kmtRise{from{transform:translateY(40px) scaleY(.3);opacity:0}}
 @keyframes kmtSway{50%{transform:rotate(5deg)}}
@@ -1099,7 +1108,7 @@ html.calm .kmts .kmt.sink .kmb{animation:none;transform:translateY(130px)}
   <section id="mapScreen" class="tabscreen vmap">
     <div class="vsea" id="vSea">
       <div class="vwater" aria-hidden="true"></div>
-      <div class="vscroll" id="vScroll"><svg id="mapSvg" class="vsvg" role="group" aria-label="Island map"></svg></div>
+      <div class="vscroll" id="vScroll"><div id="mapSvg" class="vsvg" role="group" aria-label="Island map"></div></div>
       <div class="vamb" aria-hidden="true"><i class="bb" style="left:6%;animation-delay:0.0s;animation-duration:6.0s;width:8px;height:8px"></i><i class="bb" style="left:17%;animation-delay:1.1s;animation-duration:7.4s;width:12px;height:12px"></i><i class="bb" style="left:29%;animation-delay:2.2s;animation-duration:8.8s;width:16px;height:16px"></i><i class="bb" style="left:44%;animation-delay:3.3s;animation-duration:6.0s;width:8px;height:8px"></i><i class="bb" style="left:58%;animation-delay:4.4s;animation-duration:7.4s;width:12px;height:12px"></i><i class="bb" style="left:71%;animation-delay:5.5s;animation-duration:8.8s;width:16px;height:16px"></i><i class="bb" style="left:85%;animation-delay:6.6s;animation-duration:6.0s;width:8px;height:8px"></i><i class="bb" style="left:94%;animation-delay:7.7s;animation-duration:7.4s;width:12px;height:12px"></i><i class="du" style="left:10%;top:12%;animation-delay:0.0s"></i><i class="du" style="left:26%;top:31%;animation-delay:0.8s"></i><i class="du" style="left:48%;top:50%;animation-delay:1.6s"></i><i class="du" style="left:63%;top:69%;animation-delay:2.4s"></i><i class="du" style="left:80%;top:28%;animation-delay:3.2s"></i><i class="du" style="left:92%;top:47%;animation-delay:4.0s"></i></div>
       <div class="vsec" id="vSec" aria-live="polite"></div>
       <div class="vpills" id="vPills"><div class="vstars" id="vStars"></div></div>
@@ -1389,33 +1398,37 @@ html.calm .kmts .kmt.sink .kmb{animation:none;transform:translateY(130px)}
     });
   }
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (!$('#mapScreen').hidden) { fitPlates(); fitDividers(); } });
+  /* one moving part of the map = its own <svg>, placed in % of its box P (default: the whole sea). Numbers inside stay map numbers. */
+  const mapWorld = () => [0, 0, Math.max(VM.worldW, VM.VW), Math.max(VM.worldH, VM.VH)];
+  const mapBox = (b, P) => { P = P || mapWorld(); const w = P[2] - P[0], h = P[3] - P[1], q = (v, t) => (v / t * 100).toFixed(3) + '%'; return 'left:' + q(b[0] - P[0], w) + ';top:' + q(b[1] - P[1], h) + ';width:' + q(b[2] - b[0], w) + ';height:' + q(b[3] - b[1], h); };
+  const mapLayer = (cls, x0, y0, x1, y1, html, css, P) => '<svg class="ml ' + cls + '" viewBox="' + [x0, y0, x1 - x0, y1 - y0].map(v => v.toFixed(1)).join(' ') + '" style="' + mapBox([x0, y0, x1, y1], P) + (css ? ';' + css : '') + '">' + html + '</svg>';
+  /* islands, tentacles and the boat stand still while they are out of view */
+  const mapEye = window.IntersectionObserver ? new IntersectionObserver(l => l.forEach(e => e.target.classList.toggle('off', !e.isIntersecting)), { root: $('#vScroll'), rootMargin: '90px' }) : null;
+  function mapWatch(fresh) { if (!mapEye) return; if (fresh) mapEye.disconnect(); $$('#mapSvg .isl,#mapSvg .kmt,#mapSvg .mswim').forEach(e => mapEye.observe(e)); }
   function islandSVG(i) {
     const L = LEVELS[i], g = geo(L), x = L.x, y = L.y, locked = !S.unlocked[i], cur = i === curIsland();
-    let s = '<g class="isl' + (locked ? ' locked' : '') + (cur ? ' cur' : '') + (S.stars[i] ? ' done' : '') + (L.boss ? ' boss' : '') + '" data-i="' + i + '"' + (cur ? ' data-cur="1"' : '') + ' tabindex="0" role="button" aria-label="Island ' + (i + 1) + ' ' + esc(L.name) + (locked ? ' locked' : '') + '">';
+    const layer = (cls, x0, y0, x1, y1, html, css) => mapLayer(cls, x0, y0, x1, y1, html, css, B);
+    const pic = artOf(L, 'n').a, k = AK(L), top = g.bottom - artH(L), B = [x - g.W * .8, top - 60, x + g.W * .8, g.bottom + 72];
+    let s = '<div class="isl' + (locked ? ' locked' : '') + (cur ? ' cur' : '') + (S.stars[i] ? ' done' : '') + (L.boss ? ' boss' : '') + '" data-i="' + i + '"' + (cur ? ' data-cur="1"' : '') + ' tabindex="0" role="button" aria-label="Island ' + (i + 1) + ' ' + esc(L.name) + (locked ? ' locked' : '') + '" style="' + mapBox(B) + '">';
     
-    s += '<path class="halo" d="' + blob(x, g.wl, g.W * .7, g.W * .22, L.seed + 1, 12, .1) + '" fill="' + (cur ? '#F4B63F' : '#78CDE2') + '" opacity="' + (cur ? .30 : .28) + '"/>';
-    s += '<path class="foamring" d="' + blob(x, g.wl, g.W * .58, g.W * .16, L.seed + 2, 13, .08) + '" fill="none" stroke="' + (cur ? '#F4C45A' : '#CDF2FA') + '" stroke-opacity=".7" stroke-width="2.6" stroke-dasharray="9 9" stroke-linecap="round"/>';
-    s += '<g class="hop" style="transform-origin:' + x + 'px ' + g.wl.toFixed(1) + 'px"><g class="art">' + islandArt(L, locked ? 'g' : S.stars[i] ? 'd' : 'n') + '</g>';
-    if (false) {   
-      const busy = [L.tree, L.ruin, L.rub].some(t => t && t[0] > 0);
-      s += flagSVG(x + g.W * (busy ? -.4 : .36), y + 4);
-    }
-    if (locked) s += mistSVG(L) + padSVG(L);
-    s += '</g>';
-    if (false) s += '<g class="mapstorm"><g transform="translate(' + (x - 55) + ',' + (y - 150) + ') scale(.44)">' + stormInner() + '</g></g>';
+    let r = '<path class="halo" d="' + blob(x, g.wl, g.W * .7, g.W * .22, L.seed + 1, 12, .1) + '" fill="' + (cur ? '#F4B63F' : '#78CDE2') + '" opacity="' + (cur ? .30 : .28) + '"/>';
+    r += '<path class="foamring" d="' + blob(x, g.wl, g.W * .58, g.W * .16, L.seed + 2, 13, .08) + '" fill="none" stroke="' + (cur ? '#F4C45A' : '#CDF2FA') + '" stroke-opacity=".7" stroke-width="2.6" stroke-dasharray="9 9" stroke-linecap="round"/>';
+    s += layer('m-ring', x - g.W * .78, g.wl - g.W * .25, x + g.W * .78, g.wl + g.W * .25, r);
+    let h = '<g class="art">' + islandArt(L, locked ? 'g' : S.stars[i] ? 'd' : 'n') + '</g>';
+    if (locked) h += mistSVG(L) + padSVG(L);
+    s += layer('hop', x + (pic[0] - 500) * k, top, x + (pic[0] - 500 + pic[2]) * k, g.bottom, h, 'transform-origin:50% ' + ((g.wl - top) / (g.bottom - top) * 100).toFixed(1) + '%');
     if (cur && !locked) {   
       const by0 = g.bottom - artH(L) - 6, label = 'PLAY ›', w = 128;
-      s += '<g class="startb" transform="translate(' + x + ',' + by0 + ') scale(1.2)"><g class="bnc">' +
+      s += layer('startb m-play', x - w * .6 - 3, by0 - 48, x + w * .6 + 3, by0 + 11, '<g transform="translate(' + x + ',' + by0 + ') scale(1.2)">' +
         '<rect x="' + (-w / 2) + '" y="-34" width="' + w + '" height="34" rx="10" fill="' + OL + '"/>' +
         '<path d="M-9,-4 l9,11 l9,-11z" fill="#F4B63F" stroke="#0A1726" stroke-width="3" stroke-linejoin="round"/>' +
         '<rect x="' + (-w / 2) + '" y="-38" width="' + w + '" height="34" rx="10" fill="#F4B63F" stroke="#0A1726" stroke-width="3"/>' +
         '<path d="M' + (-w / 2 + 6) + ',-10 h' + (w - 12) + '" stroke="#C98F1C" stroke-width="3" stroke-linecap="round" opacity=".55"/>' +
         (locked ? '<g color="#0A1726">' + ICON.lock.replace('<svg ', '<svg x="' + (-w / 2 + 9) + '" y="-33" width="22" height="22" ') + '</g>' : '') +
-        '<text class="sbt" x="' + (locked ? 12 : 0) + '" y="-15" text-anchor="middle">' + label + '</text></g></g>';
+        '<text class="sbt" x="' + (locked ? 12 : 0) + '" y="-15" text-anchor="middle">' + label + '</text></g>');
     }
-    s += plateSVG(i, L, locked, g.bottom + 6);
-    s += '</g>';
-    return s;
+    s += layer('m-plate', x - g.W * .5, g.bottom + 2, x + g.W * .5, g.bottom + 72, plateSVG(i, L, locked, g.bottom + 6));
+    return s + '</div>';
   }
   
   function routeStones(curI) {
@@ -1450,8 +1463,9 @@ html.calm .kmts .kmt.sink .kmb{animation:none;transform:translateY(130px)}
     const ci = curIsland(), reach = ci < 0 ? BOSS : ci;
     let all = 'M' + LEVELS[0].x + ',' + LEVELS[0].y, done = all;
     for (let i = 1; i < LEVELS.length; i++) { const seg = routeD(LEVELS[i - 1], LEVELS[i]); all += seg; if (i <= reach - (VM.half ? 1 : 0)) done += seg; }
-    let s = '<path d="' + all + '" fill="none" stroke="#CFE3F5" stroke-opacity=".32" stroke-width="7" stroke-linecap="round" stroke-dasharray="0.1 22"/>';
+    let s = '<svg class="mbase" viewBox="' + mapWorld().map(v => v.toFixed(1)).join(' ') + '"><path d="' + all + '" fill="none" stroke="#CFE3F5" stroke-opacity=".32" stroke-width="7" stroke-linecap="round" stroke-dasharray="0.1 22"/>';
     if (reach > 0) s += '<path d="' + done + '" fill="none" stroke="#F6EBD0" stroke-width="9" stroke-linecap="round" stroke-dasharray="0.1 22"/>';
+    s += '</svg>';
     for (let i = LEVELS.length - 1; i >= 0; i--) s += islandSVG(i);
 
     const L = LEVELS[reach], g = geo(L), side = VM.land ? -1 : (L.boss || L.x > VM.VW / 2 ? -1 : 1);
@@ -1461,7 +1475,7 @@ html.calm .kmts .kmt.sink .kmb{animation:none;transform:translateY(130px)}
       const SW = (window.MX_PICS || {})['finn-swim'];
       if (SW) {                                  // Finn swims beside the island: a 6-frame strip that loops (finnSwimTick)
         const z = 58, bw = 96, bx = side > 0 ? L.x + g.W / 2 - 16 : L.x - g.W / 2 - bw + 16, bh = 105, byy = wy + 18 - bh, sx = bx + 45, sy = byy + 21;   // Finn sails: his boat waits beside the island
-        s += '<g class="mswim"><g class="mascot"><image href="' + ((window.MX_PICS || {})['fi-boat'] || '') + '" x="' + bx + '" y="' + byy + '" width="' + bw + '" height="' + bh + '"/><svg class="fsw" x="' + sx + '" y="' + sy + '" width="' + z + '" height="' + z + '" viewBox="0 0 240 240"><image href="' + ((window.MX_PICS || {})['finn-happy'] || SW) + '" width="1440" height="240"/></svg></g></g>';
+        s += mapLayer('mswim', bx, byy, bx + bw, byy + bh, '<g class="mascot"><image href="' + ((window.MX_PICS || {})['fi-boat'] || '') + '" x="' + bx + '" y="' + byy + '" width="' + bw + '" height="' + bh + '"/><svg class="fsw" x="' + sx + '" y="' + sy + '" width="' + z + '" height="' + z + '" viewBox="0 0 240 240"><image href="' + ((window.MX_PICS || {})['finn-happy'] || SW) + '" width="1440" height="240"/></svg></g>');
       }
       if (false) { const z = 124, sx = 0, sy = 0;
         s += '<defs><clipPath id="finnWater"><rect x="' + (sx - 10) + '" y="' + (sy - 10) + '" width="' + (z + 20) + '" height="' + Math.round(z * .76 + 10) + '"/></clipPath></defs>' +
@@ -1476,6 +1490,7 @@ html.calm .kmts .kmt.sink .kmb{animation:none;transform:translateY(130px)}
       el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
       if (+el.dataset.i === freshIdx) el.classList.add('fresh');
     });
+    mapWatch(true);
     renderBar(ci);
     VM.foc = -1; VM.pin = -1;
     sizeWorld();
@@ -1516,7 +1531,6 @@ html.calm .kmts .kmt.sink .kmb{animation:none;transform:translateY(130px)}
   const calm = () => document.documentElement.classList.contains('calm') || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
   function sizeWorld() {
     const svg = $('#mapSvg'), w = Math.max(VM.worldW, VM.VW), h = Math.max(VM.worldH, VM.VH);
-    svg.setAttribute('viewBox', '0 0 ' + w.toFixed(1) + ' ' + h.toFixed(1));
     svg.style.width = (w * VM.K).toFixed(1) + 'px'; svg.style.height = (h * VM.K).toFixed(1) + 'px';
     const sc = $('#vScroll');
     sc.classList.toggle('x', VM.land); sc.classList.toggle('y', !VM.land);
@@ -1678,11 +1692,10 @@ html.calm .kmts .kmt.sink .kmb{animation:none;transform:translateY(130px)}
     if (!P || !L || !isl || !FX || FX.calm()) { if (VM.half) { VM.half = false; renderMap(); } return; }
     const NS = 'http://www.w3.org/2000/svg', g = geo(L), sb = $('.startb', isl), sw = $('#mapSvg .mswim');
     if (sb) sb.style.opacity = 0;
-    const off = 'translate(' + (P.x - L.x) + 'px,' + (P.y - L.y) + 'px)';
+    const off = 'translate(' + (P.x - L.x) * VM.K + 'px,' + (P.y - L.y) * VM.K + 'px)';
     if (sw) sw.style.transform = off;
-    const ov = document.createElementNS(NS, 'g'); ov.setAttribute('class', 'ulk');
-    ov.innerHTML = '<g class="old">' + islandArt(L, 'g') + '</g>' + mistSVG(L) + padSVG(L);
-    svg.appendChild(ov);
+    svg.insertAdjacentHTML('beforeend', mapLayer('ulk', L.x - g.W * .6, g.bottom - artH(L), L.x + g.W * .6, g.bottom + 10, '<g class="old">' + islandArt(L, 'g') + '</g>' + mistSVG(L) + padSVG(L)));
+    const ov = svg.lastElementChild;
     await sleep2(500);
     // I4: the path lights up, dot by dot, while the camera sails to the new island
     panTo(camFor(i));
@@ -1692,7 +1705,7 @@ html.calm .kmts .kmt.sink .kmb{animation:none;transform:translateY(130px)}
       const c1 = VM.land ? [mx, P.y] : [P.x, my], c2 = VM.land ? [mx, L.y] : [L.x, my];
       pts.push([u * u * u * P.x + 3 * u * u * t * c1[0] + 3 * u * t * t * c2[0] + t * t * t * L.x, u * u * u * P.y + 3 * u * u * t * c1[1] + 3 * u * t * t * c2[1] + t * t * t * L.y]);
     }
-    const dots = document.createElementNS(NS, 'g'); svg.insertBefore(dots, svg.firstChild.nextSibling);
+    const dots = document.createElementNS(NS, 'g'); $('.mbase', svg).appendChild(dots);
     for (const q of pts) {
       const c = document.createElementNS(NS, 'circle'); c.setAttribute('cx', q[0].toFixed(1)); c.setAttribute('cy', q[1].toFixed(1)); c.setAttribute('r', '5'); c.setAttribute('fill', '#F6EBD0');
       c.style.transformBox = 'fill-box'; c.style.transformOrigin = 'center'; dots.appendChild(c);
@@ -1713,7 +1726,7 @@ html.calm .kmts .kmt.sink .kmb{animation:none;transform:translateY(130px)}
     FX.A(isl, [{ transform: 'scale(1)' }, { transform: 'scale(1.08)', offset: .4 }, { transform: 'scale(1)' }], { d: 560, dl: 200 });
     // I5: Finn swims over
     if (sw) {
-      const mid = 'translate(' + ((P.x - L.x) / 2) + 'px,' + ((P.y - L.y) / 2 - 60) + 'px)';
+      const mid = 'translate(' + (P.x - L.x) / 2 * VM.K + 'px,' + ((P.y - L.y) / 2 - 60) * VM.K + 'px)';
       await FX.A(sw, [{ transform: off }, { transform: mid, offset: .5 }, { transform: 'translate(0px,0px)' }], { d: 1100, dl: 250, e: 'cubic-bezier(.77,0,.175,1)', f: 'forwards' }).finished;
       sw.style.transform = '';
     }
@@ -2704,18 +2717,17 @@ html.calm .kmts .kmt.sink .kmb{animation:none;transform:translateY(130px)}
     if (old && old.dataset.sig === sig) { old.classList.toggle('awake', !!I.open); return; }      // already there: no second rise
     if (old) old.remove();
     const firstTime = !window.__kmtShown; window.__kmtShown = 1;
-    let g = '<g class="kmts' + (I.open ? ' awake' : '') + (firstTime ? '' : ' still') + '" data-sig="' + sig + '">';
+    let g = '<div class="kmts' + (I.open ? ' awake' : '') + (firstTime ? '' : ' still') + '" data-sig="' + sig + '">';
     spots.forEach((p, k) => {
       if (KMT_SUNK[k]) return;                                         // tapped away: stays under water until the map is opened again
       const h = Math.round((96 + (k % 3) * 12) * .8), x = p[0], y = p[1];
-      g += '<g class="kmt" data-k="' + k + '" style="transform-origin:' + x.toFixed(0) + 'px ' + y.toFixed(0) + 'px;animation-delay:-' + (k * .8).toFixed(1) + 's">' +
-        '<clipPath id="kmc' + k + '"><rect x="' + (x - h).toFixed(0) + '" y="' + (y - h - 40).toFixed(0) + '" width="' + (2 * h) + '" height="' + (h + 42) + '"/></clipPath>' +
+      g += mapLayer('kmt" data-k="' + k, x - h * .5, y - h, x + h * .5, y + 10, '<clipPath id="kmc' + k + '"><rect x="' + (x - h).toFixed(0) + '" y="' + (y - h - 40).toFixed(0) + '" width="' + (2 * h) + '" height="' + (h + 42) + '"/></clipPath>' +
         '<rect x="' + (x - h * .4).toFixed(0) + '" y="' + (y - h).toFixed(0) + '" width="' + (h * .8).toFixed(0) + '" height="' + h + '" fill="transparent"/>' +
         '<g clip-path="url(#kmc' + k + ')"><g class="kmb" style="transform-origin:' + x.toFixed(0) + 'px ' + y.toFixed(0) + 'px"><image href="' + PIC('kraken-t' + (k % 8 + 1)) + '" x="' + (x - h / 2).toFixed(0) + '" y="' + (y - h).toFixed(0) + '" width="' + h + '" height="' + h + '" preserveAspectRatio="xMidYMax meet"' + (p[2] < 0 ? ' transform="translate(' + (2 * x).toFixed(0) + ',0) scale(-1,1)"' : '') + '/></g></g>' +
         '<ellipse class="kms" cx="' + x.toFixed(0) + '" cy="' + y.toFixed(0) + '" rx="30" ry="8" fill="none" stroke="#BFE3FF" stroke-width="3"/>' +
-        '<path d="M' + (x - 34) + ',' + (y - 2) + ' q9,-6 17,0 t17,0 t17,0 t17,0" fill="none" stroke="#8EC5FF" stroke-width="3" stroke-opacity=".7" stroke-linecap="round"/></g>';
+        '<path d="M' + (x - 34) + ',' + (y - 2) + ' q9,-6 17,0 t17,0 t17,0 t17,0" fill="none" stroke="#8EC5FF" stroke-width="3" stroke-opacity=".7" stroke-linecap="round"/>', 'transform-origin:50% ' + (h / (h + 10) * 100).toFixed(1) + '%;animation-delay:-' + (k * .8).toFixed(1) + 's');
     });
-    svg.insertAdjacentHTML('beforeend', g + '</g>');
+    svg.insertAdjacentHTML('beforeend', g + '</div>'); mapWatch();
     $$('.kmt', svg).forEach(t => t.addEventListener('click', e => {       // tap: it shakes, then sinks; it comes back later
       e.stopPropagation(); if (t.classList.contains('sink')) return;
       KMT_SUNK[t.dataset.k] = 1;
@@ -2984,8 +2996,8 @@ html.calm .kmts .kmt.sink .kmb{animation:none;transform:translateY(130px)}
   (function finnSwimTick() {                       // map Finn: step the swim frames (still in calm mode)
     let f = 0;
     setInterval(() => {
-      if (document.hidden || document.documentElement.classList.contains('calm') || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-      f = (f + 1) % 6; document.querySelectorAll('#mapSvg .fsw').forEach(v => v.setAttribute('viewBox', (f * 240) + ' 0 240 240'));
+      if (document.hidden || $('#mapScreen').hidden || document.documentElement.classList.contains('calm') || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      f = (f + 1) % 6; document.querySelectorAll('#mapSvg .mswim:not(.off) .fsw').forEach(v => v.setAttribute('viewBox', (f * 240) + ' 0 240 240'));
     }, 170);
   })();
   const guardianSvg0 = guardianInner;
@@ -3065,7 +3077,8 @@ html.calm .kmts .kmt.sink .kmb{animation:none;transform:translateY(130px)}
     /* the effect player (app/fx/openvfx.js: OpenVFX, zlib licence). One canvas over the scene; it only runs while something plays.
        If it cannot load, the fight goes on with the drawn water frames (FX.sprite) alone. */
     const VX = (() => {
-      let fx = null, host = null, bad = false, cv = null, feel = null, raf = 0, last = 0, until = 0, B = null, sd = 0, tag = null;
+      let fx = null, host = null, bad = false, cv = null, feel = null, raf = 0, last = 0, until = 0, B = null, sd = 0, tag = null, drawn = false, warmT = 0;
+      let q = 1.5; const dts = [];      // q = sharpness of the canvas (pixels per point). A slow iPad gets a softer canvas, never fewer effects
       const UP = 70, NONE = { stop() { } };
       function load(cb) {
         if (window.OV) { cb(); return; }
@@ -3083,23 +3096,43 @@ html.calm .kmts .kmt.sink .kmb{animation:none;transform:translateY(130px)}
       function place() {
         if (!cv || !B || !B.offsetWidth) return;
         sd = parseFloat(B.style.getPropertyValue('--sd')) || 0;
-        const w = B.offsetWidth + sd * 2, h = B.offsetHeight + UP, r = Math.min(1.5, (devicePixelRatio || 1) * zoomOf(B));
-        if (cv.parentNode !== B) B.appendChild(cv);
-        cv.style.cssText = 'left:' + -sd + 'px;top:' + -UP + 'px;width:' + w + 'px;height:' + h + 'px';
+        const w = B.offsetWidth + sd * 2, h = B.offsetHeight + UP, r = Math.min(q, (devicePixelRatio || 1) * zoomOf(B));
+        const room = $('.bt-room', B); if (cv.parentNode !== room) room.appendChild(cv);
+        cv.style.cssText = 'left:' + -sd + 'px;top:' + -UP + 'px;width:' + w + 'px;height:' + h + 'px;visibility:' + (raf ? 'visible' : 'hidden');
         host.resize(w, h, r);
       }
       function step(t) {
         const dt = Math.min(.05, (t - last) / 1000), f = feel.update(dt), inn = B && $('.bt-in', B); last = t;
         if (!f.frozen) fx.update(dt);
         if (inn) inn.style.transform = Math.abs(f.x) + Math.abs(f.y) > .05 || f.zoom > 1.0005 ? 'translate(' + f.x.toFixed(1) + 'px,' + f.y.toFixed(1) + 'px) scale(' + f.zoom.toFixed(4) + ')' : '';
-        if (t < until && B && B.isConnected) { host.render(); raf = requestAnimationFrame(step); return; }
-        raf = 0; fx.clear(); if (inn) inn.style.transform = ''; host.render();
+        const live = fx.active > 0;
+        if (t < until && B && B.isConnected) {
+          if (live || drawn) host.render(); drawn = live;      // only the shake is left: nothing to draw
+          if (live) pace(dt); raf = requestAnimationFrame(step); return;
+        }
+        raf = 0; fx.clear(); if (inn) inn.style.transform = ''; host.render(); drawn = false; cv.style.visibility = 'hidden';      // an empty canvas over the scene still costs time
       }
-      const run = ms => { until = Math.max(until, performance.now() + ms); if (!raf) { last = performance.now(); raf = requestAnimationFrame(step); } };
+      /* the middle of the last 9 frames is slower than 40 a second: one step softer */
+      function pace(dt) {
+        if (dts.push(dt) < 9) return;
+        const m = dts.slice().sort((a, b) => a - b)[4]; dts.length = 0;
+        if (m > .025 && q > .6) { q = q > 1 ? 1 : q > .8 ? .8 : .6; place(); }
+      }
+      /* the first time an effect plays, the iPad has to build it, and the hit stops for a moment. So each one is built once, unseen, while the student reads the question. */
+      function warm(b, ids) {
+        clearTimeout(warmT);
+        const next = () => {
+          if (!ids.length || B !== b || !b.isConnected || !fx) return;
+          if (!raf) { try { fx.play(ids.shift(), { x: b.offsetWidth / 2, y: b.offsetHeight / 2, scale: .3 }); fx.update(.12); host.render(); fx.update(.25); host.render(); fx.clear(); host.render(); } catch (e) { return; } }
+          warmT = setTimeout(next, 350);
+        };
+        warmT = setTimeout(next, 2300);
+      }
+      const run = ms => { until = Math.max(until, performance.now() + ms); if (!raf) { last = performance.now(); dts.length = 0; cv.style.visibility = 'visible'; raf = requestAnimationFrame(step); } };
       return {
-        on(b) { B = b; if (!still()) load(() => { if (B !== b || !b.isConnected) return; try { build(); place(); } catch (e) { fx = null; bad = true; if (cv) cv.remove(); cv = null; } }); },
+        on(b) { B = b; if (!still()) load(() => { if (B !== b || !b.isConnected) return; try { build(); place(); warm(b, b.classList.contains('kr') ? ['water.splash', 'water.whirlpool'] : ['impact.ground-slam', 'impact.parry', 'destruction.stone-crumble', 'water.bubbles', 'celebration.victory-rays']); } catch (e) { fx = null; bad = true; if (cv) cv.remove(); cv = null; } }); },
         ok: () => !!fx,
-        off() { B = null; },
+        off() { B = null; clearTimeout(warmT); },
         place,
         /* x, y in the scene; size grows with the scene */
         play(id, x, y, o) {
@@ -3138,7 +3171,7 @@ html.calm .kmts .kmt.sink .kmb{animation:none;transform:translateY(130px)}
     }
     function html(K, n) {
       const mark = !K && LEVELS[G.level] && LEVELS[G.level].mark ? ' ' + LEVELS[G.level].mark : '';
-      let s = '<div class="bt-bg">' + (K ? '<i class="bt-pic" style="background-image:url(' + PIC('bg-storm') + ')"></i><i class="bt-clear" style="background-image:url(' + PIC('bg-sea') + ')"></i><i class="bt-flash"></i><i class="bt-bolt b1">' + BOLT + '</i><i class="bt-bolt b2">' + BOLT + '</i><i class="bt-rain"></i>'
+      let s = '<div class="bt-clip"><div class="bt-room"><div class="bt-bg">' + (K ? '<i class="bt-pic" style="background-image:url(' + PIC('bg-storm') + ')"></i><i class="bt-clear" style="background-image:url(' + PIC('bg-sea') + ')"></i><i class="bt-flash"></i><i class="bt-bolt b1">' + BOLT + '</i><i class="bt-bolt b2">' + BOLT + '</i><i class="bt-rain"></i>'
         : '<i class="bt-pic" style="background-image:url(' + PIC('bg-arena') + ')"></i><i class="bt-bub"></i>') + '</div><div class="bt-in">';
       if (K) {
         const T = Math.max(0, Math.min(8, n - 1)); let t = '';
@@ -3148,11 +3181,11 @@ html.calm .kmts .kmt.sink .kmb{animation:none;transform:translateY(130px)}
           '<div class="bt-ht" aria-label="5 hearts">' + [0, 1, 2, 3, 4].map(i => '<i data-i="' + i + '">' + HEART + '</i>').join('') + '</div>';
       } else {
         s += '<i class="bt-fire f1"><b></b><em></em></i><i class="bt-fire f2"><b></b><em></em></i>' +
-          '<div class="bt-b"><i class="bt-sh"></i><div class="bt-art"><img src="' + PIC('boss-guardian') + '" alt=""><i class="bt-eye" style="left:40.8%;top:18.6%"></i><i class="bt-eye" style="left:45.6%;top:18.2%"></i><img class="bt-shield" src="' + PIC('boss-guardian') + '" alt=""></div></div>' +
+          '<div class="bt-b"><i class="bt-sh"></i><div class="bt-art"><img src="' + PIC('boss-guardian-lit') + '" alt=""><i class="bt-eye" style="left:40.8%;top:18.6%"></i><i class="bt-eye" style="left:45.6%;top:18.2%"></i><img class="bt-shield" src="' + PIC('boss-guardian-lit') + '" alt=""></div></div>' +
           '<div class="bt-f"><i class="bt-sh"></i><div class="bt-finn">' + finnBox() + '</div></div>';
       }
       return s + '</div>' + hpBar(K, n, K ? 'The Kraken' : 'Temple Guardian' + mark) + '<div class="bt-top"></div>' +
-        '<div class="bt-intro"><b>' + (K ? 'THE KRAKEN' : 'TEMPLE GUARDIAN' + mark) + '</b></div><div class="bt-win"><b>' + (K ? 'KRAKEN DEFEATED!' : 'GUARDIAN DOWN!') + '</b></div>';
+        '<div class="bt-intro"><b>' + (K ? 'THE KRAKEN' : 'TEMPLE GUARDIAN' + mark) + '</b></div><div class="bt-win"><b>' + (K ? 'KRAKEN DEFEATED!' : 'GUARDIAN DOWN!') + '</b></div></div></div>';
     }
     function open() {
       const gs = $('#gameScreen'), K = stormOn() && !!PIC('boss-kraken'), GD = !K && gOn();
@@ -3249,12 +3282,21 @@ html.calm .kmts .kmt.sink .kmb{animation:none;transform:translateY(130px)}
       VX.shake(.9, 110); VX.play('destruction.stone-crumble', x, y - 70 * Z, { colors: C_STONE, scale: 1.7, offset: .16 });
       setTimeout(() => { if (here()) VX.play('impact.ground-slam', x, y, { colors: C_STONE, scale: 1.5, params: { sparks: 0 } }); }, 650);
       setTimeout(() => { if (!here()) return; const q = [.07, .43, .92].map((v, i) => VX.play('water.bubbles', W * v, H * .97, { colors: ['#CDEFF9', '#8FD6EC', '#FFFFFF', '#FFFFFF'], scale: .75 + i % 2 * .15, density: .45, ms: 4200 })); setTimeout(() => q.forEach(h => h.stop()), 2400); }, 900);
-      const u = PIC('boss-guardian');
+      const whole = $('img', art);
       PCS.forEach((c, n) => {
-        const d = document.createElement('i'); d.className = 'bt-pc'; d.style.backgroundImage = 'url(' + u + ')'; d.style.clipPath = 'polygon(' + c + ')'; art.appendChild(d);
-        const sx = (n % 3 - 1) * 46 + (Math.random() - .5) * 20, r = (n % 3 - 1) * 26 + (Math.random() - .5) * 20, row = Math.floor(n / 3), T = (a, dy, q) => 'translate(' + sx * a + '%,' + dy + '%) rotate(' + r * q + 'deg)';
+        const d = stone(whole, c); if (!d) return; art.appendChild(d);
+        const sx = (n % 3 - 1) * 46 + (Math.random() - .5) * 20, r = (n % 3 - 1) * 26 + (Math.random() - .5) * 20, row = Math.floor(n / 3), T = (a, dy, q) => 'translate(' + (sx * a * d.across).toFixed(1) + '%,' + (dy * d.down).toFixed(1) + '%) rotate(' + r * q + 'deg)';
         d.animate([{ transform: 'none', opacity: 1 }, { transform: T(.25, -3, .2), opacity: 1, offset: .22 }, { transform: T(.7, 58 - row * 22, 1), opacity: 1, offset: .8 }, { transform: T(.8, 60 - row * 22, 1), opacity: 0 }], { duration: 1500, delay: (2 - row) * 70, easing: 'cubic-bezier(.5,0,.8,.6)', fill: 'both' });
       });
+    }
+    /* one stone piece, cut out once on its own small canvas (a clip-path on nine moving pictures is slow on an old iPad). across, down: the whole Guardian measured in pieces */
+    function stone(im, c) {
+      const P = c.split(',').map(p => p.trim().split(' ').map(v => parseFloat(v) / 100)), X = P.map(p => p[0]), Y = P.map(p => p[1]), x = Math.min(...X), y = Math.min(...Y), w = Math.max(...X) - x, h = Math.max(...Y) - y, W = im && im.naturalWidth, H = im && im.naturalHeight;
+      if (!W) return null;
+      const d = document.createElement('canvas'), g = d.getContext('2d'); d.className = 'bt-pc'; d.width = Math.ceil(w * W); d.height = Math.ceil(h * H); d.across = 1 / w; d.down = 1 / h;
+      d.style.cssText = 'left:' + x * 100 + '%;top:' + y * 100 + '%;width:' + w * 100 + '%;height:' + h * 100 + '%;transform-origin:' + (.5 - x) / w * 100 + '% ' + (.5 - y) / h * 100 + '%';      // turns round the middle of the Guardian, as before
+      g.beginPath(); P.forEach((p, i) => g[i ? 'lineTo' : 'moveTo']((p[0] - x) * W, (p[1] - y) * H)); g.closePath(); g.clip(); g.drawImage(im, -x * W, -y * H);
+      return d;
     }
     /* a wrong answer: the Guardian lifts its shield; the Kraken hits the boat (the first wrong of a question breaks one heart) */
     function miss() {

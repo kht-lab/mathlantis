@@ -98,6 +98,7 @@ window.MX_PICS = {
  "finn-combo": "app/pics/finn/finn-combo.webp",
  "finn-oops": "app/pics/finn/finn-oops.webp",
  "boss-guardian": "app/pics/boss/boss-guardian.png",
+ "boss-guardian-lit": "app/pics/boss/boss-guardian-lit.png",
  "boss-kraken": "app/pics/boss/boss-kraken.webp",
  "kraken-t1": "app/pics/boss/kraken-t1.webp",
  "kraken-t2": "app/pics/boss/kraken-t2.webp",
