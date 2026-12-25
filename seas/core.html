@@ -163,6 +163,7 @@ select.field{appearance:auto}
 .explain svg{width:100%;max-width:380px;height:auto;display:block;margin:0 auto}
 .exl{font-family:var(--serif);font-size:1.9rem;font-weight:700;margin-top:4px}
 .exl .okc{color:var(--good)}
+.slip{color:#FFB3C4;font-weight:800;font-size:1.15rem;margin-top:2px}.slip b{color:#FF7E9B}.slip i{font-family:var(--serif);font-style:italic}
 .exl.sml{font-size:1.3rem;color:var(--ink)}
 .chiprow{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:6px}
 .chip{padding:3px 12px;border-radius:12px;border:2px solid var(--gold);color:var(--gold);font-weight:800;font-size:1rem}
@@ -1652,6 +1653,9 @@ html.calm .kmts .kmt.sink .kmb{animation:none;transform:translateY(130px)}
     const g = $('#gGator');
     if (g) FX.A(g, [{ transform: 'rotate(0)' }, { transform: 'rotate(-5deg)', offset: .4 }, { transform: 'none' }], { d: 700, e: 'cubic-bezier(.4,0,.2,1)' });
   }
+  /* the hint or a new working line makes the question move up: let it glide there, not jump. y0 = raftY() before the change */
+  const raftY = () => { const e = $('#stage .raft'); return e ? pageRect(e).top : 0; };
+  function glide(y0) { const d = y0 - raftY(); if (FX && Math.abs(d) > 3) FX.A($('#stage .raft'), [{ transform: 'translateY(' + d + 'px)' }, { transform: 'none' }], { d: 280 }); }
   function slideIn(el) { if (FX && el) FX.A(el, [{ opacity: 0, transform: 'translateY(22px)' }, { opacity: 1, transform: 'none' }], { d: 380, dl: 60, f: 'backwards' }); }
   /* C: combo: the number punches, colours climb (5 gold, 10 fire), sparks, big words, edge glow */
   function updateCombo(bump) {
@@ -2382,12 +2386,14 @@ html.calm .kmts .kmt.sink .kmb{animation:none;transform:translateY(130px)}
     if (right) {
       flyer.remove();
       const ring = document.createElement('div'); ring.className = 'splash'; ring.style.left = fx + 'px'; ring.style.top = (fy + Math.min(tr.height / 2, 40)) + 'px'; stage.appendChild(ring); setTimeout(() => ring.remove(), 700);
+      const y0 = raftY();
       if (st.tap) { G.tapOn = false; $$(st.tap.sel + '.sel', $('#bwrap')).forEach(x => { x.classList.remove('sel'); x.classList.add('on'); }); if (st.right) st.right(o); }
       else if (st.right) st.right(o);
+      else if (st.why) [].concat(st.why).forEach(h => appendWork(h));      // the working: question = step = answer
       else if (st.append !== undefined) appendWork(st.append);
       else if ($('#slot') && !st.stamp) { const s = $('#slot'); s.innerHTML = '<span>' + (st.fill || HS(o)) + '</span>'; s.classList.add('ok'); }   // one <span>: the spaces stay (a wide slot is a flex box)
       
-      $('#explain').hidden = true;
+      $('#explain').hidden = true; glide(y0);
       if (st.flip) { const wl = $('#work .wl:last-child'); if (wl) wl.classList.add('flipped'); setTimeout(() => floatAt('FLIP!', fx, fy + 30, 'flip'), 100); }
       if (G.si < G.q.steps.length - 1) {          
         if (st.flip) { setGator('spin'); setTimeout(() => { const g = $('#gGator .gator'); g && g.classList.add('chomp'); }, 30); }
@@ -2410,13 +2416,13 @@ html.calm .kmts .kmt.sink .kmb{animation:none;transform:translateY(130px)}
       S.q[G.level]++; if (!G.mistake) S.first[G.level]++;
       S.bestCombo = Math.max(S.bestCombo, G.best); save(); renderPips();
       if (G.mistake) {
-        $('#explain').innerHTML = G.q.explain(G.wrongSi === undefined ? G.si : G.wrongSi);
-        $('#explain').hidden = false; slideIn($('#explain'));
+        const y1 = raftY(); $('#explain').innerHTML = G.q.explain(G.wrongSi === undefined ? G.si : G.wrongSi);
+        $('#explain').hidden = false; glide(y1); slideIn($('#explain'));
         $('#tip').textContent = 'Got it!';
         $('#ammo').className = 'nextwrap';
         $('#ammo').innerHTML = '<button class="tbtn" id="nextBtn">Next →</button>';
         $('#nextBtn').addEventListener('click', nextQ);
-      } else G.timer = setTimeout(nextQ, Math.max(isBoss(G.level) && G.qi === G.qs.length - 1 ? 2600 : 1300, G.fxMs || 0));
+      } else { const w = Math.max(isBoss(G.level) && G.qi === G.qs.length - 1 ? 2600 : st.why ? 3200 : 1300, G.fxMs || 0); G.skipAt = st.why ? Date.now() + Math.max(600, G.fxMs || 0) : 0; G.timer = setTimeout(nextQ, w); }
       return;
     }
     
@@ -2425,7 +2431,7 @@ html.calm .kmts .kmt.sink .kmb{animation:none;transform:translateY(130px)}
     tEl.classList.remove('shake'); void tEl.offsetWidth; tEl.classList.add('shake');
     setGator('shut no');
     
-    const ex = $('#explain'); ex.innerHTML = (G.q.hint || G.q.explain)(G.si, o); ex.hidden = false; G.wrongSi = G.si; slideIn(ex);
+    const y0 = raftY(), ex = $('#explain'); ex.innerHTML = (opt.slip ? '<div class="slip"><b>✗</b> ' + opt.html + ' <span class="ar">←</span> ' + opt.slip + '</div>' : '') + (G.q.hint || G.q.explain)(G.si, o); ex.hidden = false; G.wrongSi = G.si; glide(y0); slideIn(ex);
     $$('#bwrap .kp').forEach(k => k.classList.add('glow'));
     $('#tip').textContent = shown ? 'Tap the green answer.' : 'Look, then try again!';
     G.locked = false;
@@ -2462,8 +2468,10 @@ html.calm .kmts .kmt.sink .kmb{animation:none;transform:translateY(130px)}
     tone([[110, 0.16, 'sawtooth', .12], [70, 0.22, 'sawtooth', .1]]);
     if (!G.hp) setTimeout(() => { b.classList.add('down'); SFX.star(); confetti(); }, 450);
   }
+  /* a right answer with its working stays a little longer to be read: a tap goes on */
+  $('#gameScreen').addEventListener('click', e => { if (G.skipAt && Date.now() > G.skipAt && !e.target.closest('.hud')) nextQ(); });
   function nextQ() {
-    clearTimeout(G.timer);
+    clearTimeout(G.timer); G.skipAt = 0;
     if (G.qi < G.qs.length - 1) { G.qi++; showQ(); return; }
     finishRound();
   }
@@ -2830,6 +2838,7 @@ html.calm .kmts .kmt.sink .kmb{animation:none;transform:translateY(130px)}
   function stormFull(q) {
     if (!q || !q.steps || !q.steps.length) return q;
     const q2 = Object.assign({}, q), st = Object.assign({}, q.steps[q.steps.length - 1]);
+    if (st.why) st.why = q.steps.map(s => s.why).filter(Boolean);           // the steps that were not asked are shown in the working
     q2.steps = [st];
     q2.explain = si => q2.steps[si].explain || '';
     q2.hint = si => (q2.steps[si].hint !== undefined ? q2.steps[si].hint : q2.steps[si].explain) || '';
