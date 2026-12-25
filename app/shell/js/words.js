@@ -87,7 +87,7 @@
     /* the code in front of the name: 4A Ch2, JF6 */
     const code = y => { const c = String(y.title || '').split(' · '); return c.length > 1 ? c[0] : ''; };
     const book = y => { const c = code(y); return /^(\d[A-Z]|S\d)/.test(c) ? c.slice(0, 2) : /^J/.test(c) ? 'JF' : 'More'; };
-    const books = L.length > 6 ? ['JF', '3A', '4A', '4B', '5A', '5B', 'S6', 'More'].concat(L.map(book)).filter((b, i, a) => a.indexOf(b) === i && L.some(y => book(y) === b)) : [], bk = book(x);
+    const books = L.length > 6 ? ['JF', '4A', '4B', '5A', '5B', 'S6', 'More'].concat(L.map(book)).filter((b, i, a) => a.indexOf(b) === i && L.some(y => book(y) === b)) : [], bk = book(x);
     const chip = y => { const c = code(y), mm = c.match(/^(\w+)\s+Ch\s*(.+)/i), bc = bookColor(y.title); return '<button class="wr-sea' + (y.id === sea ? ' on' : '') + '" data-sea="' + y.id + '" aria-label="' + esc(c + ' ' + y.name) + '"' + (bc ? ' style="--bc:' + bc.p + '"' : '') + '>' + (mm ? '<small>' + esc(mm[1]) + '</small>' + esc('Ch ' + mm[2]) : esc(c === 'ALL' ? y.name : c || y.name)) + '</button>'; };
     const chipsH = L.length > 1 ? (books.length > 1 ? '<div class="wr-books">' + books.map(b => '<button class="wr-f wr-b' + (b === bk ? ' on' : '') + '" data-b="' + b + '">' + b + '</button>').join('') + '</div>' : '') +
       '<div class="wr-seas">' + L.filter(y => books.length < 2 || book(y) === bk).map(chip).join('') + '</div>' : '';
