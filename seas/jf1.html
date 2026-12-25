@@ -10,6 +10,11 @@ b.n{font-family:var(--round);font-size:.6em;color:#2A6FB8;margin-left:8px;font-s
 .signrow .big.s{font-size:1.15rem}
 .signrow .eg{white-space:nowrap}
 .explain .exl.sml{color:#EEF3F8}
+/* working like a marking scheme: '=' under '=' , nothing fades */
+.work.ms{width:max-content;max-width:100%;margin:0 auto;align-items:flex-start;gap:5px}
+.work.ms .wl,.work.ms .wl.old{font-size:clamp(1.15rem,4.6vw,1.45rem);opacity:1;text-align:left;border:2px solid transparent;padding:0 10px 0 6px}
+.work.ms .wl.ok{border-color:#1E9E6A}
+.work.ms .eq{display:inline-block;margin-right:.4em}
 /* picture hint: letters as tiles (a × a × a), groups in two colours, a crossed-out tile = cancelled */
 .ph{display:flex;flex-direction:column;align-items:center;gap:9px;margin-top:4px}
 .ph .pr{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:5px 9px;font-family:var(--serif);font-weight:700;font-size:1.45rem;line-height:1.2;color:#EEF3F8}
@@ -26,7 +31,6 @@ b.n{font-family:var(--round);font-size:.6em;color:#2A6FB8;margin-left:8px;font-s
 .ph .lad{display:inline-flex;flex-direction:column;align-items:center;gap:2px;min-width:44px}
 .ph .hi{color:var(--gold)}
 .ph .pt{font-family:var(--round);font-size:.72em}
-.ph .okc{color:var(--good)}
 .ph sup{font-size:.72em}
 .ph sup .qm{font-size:1.05em;line-height:1.1;min-width:1em}
 <!--@config-->
@@ -72,9 +76,8 @@ b.n{font-family:var(--round);font-size:.6em;color:#2A6FB8;margin-left:8px;font-s
   const V = v => '<i>' + v + '</i>';
   const NZ = (lo, hi) => { let v; do { v = ri(lo, hi); } while (!v); return v; };
   const EQ = ' = ', QM = '<span class="qm">?</span>';
-  const BX = v => '{{' + v + '}}';                                      // a box: ? while the student is trying, the value after the right answer
   /* ---------- picture hints ---------- */
-  const ph = (rows, q, done) => '<div class="ph">' + [].concat(rows).map(r => '<div class="pr">' + r.replace(/\{\{(.*?)\}\}/g, (m, v) => (done ? '<span class="okc">' + v + '</span>' : QM)) + '</div>').join('') + (q ? '<div class="pq">' + q + '</div>' : '') + '</div>';
+  const ph = (rows, q) => '<div class="ph">' + [].concat(rows).map(r => '<div class="pr">' + r + '</div>').join('') + (q ? '<div class="pq">' + q + '</div>' : '') + '</div>';
   const op = t => '<span>' + t + '</span>';
   /* n tiles with the letter v, the last x of them crossed out */
   const tiles = (v, n, cls, x) => '<span class="tg ' + (cls || '') + '">' + Array.from({ length: n }, (_, i) => '<span class="tl' + (i >= n - (x || 0) ? ' x' : '') + '">' + V(v) + '</span>').join('') + '</span>';
@@ -94,20 +97,22 @@ b.n{font-family:var(--round);font-size:.6em;color:#2A6FB8;margin-left:8px;font-s
   const lines = l => l.map(h => '<div class="exl sml">' + h + '</div>').join('');
   function appendWork(html, cls) {
     const w = $('#work'); if (!w) return;
+    w.classList.toggle('ms', html.indexOf('class="eq"') >= 0);
     $$('.wl', w).forEach(l => l.classList.add('old'));
     w.insertAdjacentHTML('beforeend', '<div class="wl new' + (cls ? ' ' + cls : '') + '">' + html + '</div>');
   }
   /* one step.
      wrong: html, or [html, what the student did, e.g. '3 × 2'] = shown after that wrong answer (slip)
      pic:   picture hint, never the answer; pq = the short question under it (only while the student is still trying)
-     why:   the working line shown after the right answer: question = step = answer */
+     why:   the working after the right answer, written like an HKDSE marking scheme: it goes on from the question,
+            one step per line, every line starts with '=', the answer is the last line. No loose sums (2 + 3 = 5) and no words. */
   const st = (tip, right, wrong, pic, pq, why, extra) => {
     const W = wrong.map(w => (Array.isArray(w) ? w : [w])), slip = {};
     W.forEach(([h, s]) => { if (s && !slip[h]) slip[h] = s; });
     const opts = lineOpts(right, W.map(w => w[0]));
     opts.forEach(o => { if (o.o !== 'R' && slip[o.html]) o.slip = slip[o.html]; });
-    return Object.assign({ tip, layout: 'four', wide: true, target: '#work', opts, ans: 'R', append: right, why,
-      hint: ph(pic, pq), explain: ph(pic, '', true) }, extra || {});
+    return Object.assign({ tip, layout: 'four', wide: true, target: '#work', opts, ans: 'R', append: right, why: why.map(h => '<span class="eq">=</span>' + h),
+      hint: ph(pic, pq), explain: '' }, extra || {});
   };
   const lab = (name, s) => Object.assign(s, { append: W_(name) + ' = ' + s.append });      // working line with a name: Profit = $20
   const qn = (board, list, meta) => mq(board + work, [].concat(list), { meta: meta || {} });
@@ -127,7 +132,7 @@ b.n{font-family:var(--round);font-size:.6em;color:#2A6FB8;margin-left:8px;font-s
   /* 6x³y² : mono(6, [['x', 3], ['y', 2]]) */
   const mono = (c, p) => { const b = p.map(([v, n]) => pw(v, n)).join(''); return !b ? num(c) : c === 1 ? b : c === -1 ? MINUS + b : num(c) + b; };
   const br = h => '(' + h + ')';
-  const one = (board, right, wrong, pic, pq, mid, kind) => qn(big(board), st('Simplify', right, wrong, pic, pq, board + EQ + mid + EQ + right), { kind });
+  const one = (board, right, wrong, pic, pq, mid, kind) => qn(big(board), st('Simplify', right, wrong, pic, pq, [mid, right]), { kind });
 
   /* ---------- 1 Multiply: add the indices ---------- */
   function genMul(kind) {
@@ -136,7 +141,7 @@ b.n{font-family:var(--round);font-size:.6em;color:#2A6FB8;margin-left:8px;font-s
     if (kind === 'num') {
       let a, b; do { a = ri(2, 5); b = ri(2, 5); } while (a * b === a + b);
       return one(mono(a, [[v, m]]) + ' × ' + mono(b, [[v, n]]), mono(a * b, [[v, m + n]]), [[mono(a + b, [[v, m + n]]), a + ' + ' + b], [mono(a * b, [[v, m * n]]), pw(v, m + ' × ' + n)], [mono(a + b, [[v, m * n]]), a + ' + ' + b + ' and ' + pw(v, m + ' × ' + n)]],
-        [op(a + ' × ' + b + EQ + BX(a * b)), row(v, m, n)], many(v), br(a + ' × ' + b) + pw(v, add), 'mul');
+        [op(a + ' × ' + b + EQ + QM), row(v, m, n)], many(v), a * b + pw(v, add), 'mul');
     }
     if (kind === 'two') {
       const p = ri(2, 5); let q; do { q = ri(2, 5); } while (m + p === n + q || m * p === m + p && n * q === n + q);
@@ -153,7 +158,7 @@ b.n{font-family:var(--round);font-size:.6em;color:#2A6FB8;margin-left:8px;font-s
     if (kind === 'num') {
       let a, b; do { a = ri(2, 5); b = ri(2, 5); } while (a * b - b === a);
       return one(frac(mono(a * b, [[v, m]]), mono(b, [[v, n]])), mono(a, [[v, m - n]]), [[mono(a * b - b, [[v, m - n]]), a * b + MN + b], [mono(a, [[v, m + n]]), pw(v, m + ' + ' + n)], [mono(a * b, [[v, m - n]]), a * b + ', not ÷ ' + b]],
-        [op(a * b + ' ÷ ' + b + EQ + BX(a)) + '<span style="width:22px"></span>' + tfrac(v, m, n)], left(v), br(a * b + ' ÷ ' + b) + pw(v, m + MN + n), 'div');
+        [op(a * b + ' ÷ ' + b + EQ + QM) + '<span style="width:22px"></span>' + tfrac(v, m, n)], left(v), a + pw(v, m + MN + n), 'div');
     }
     if (kind === 'two') {
       const q = ri(1, 3); let p; do { p = q + ri(2, 4); } while (p - q === m - n);
@@ -170,7 +175,7 @@ b.n{font-family:var(--round);font-size:.6em;color:#2A6FB8;margin-left:8px;font-s
       const c = pick([2, 3, 5]); n = c === 5 ? 2 : pick([2, 3]); m = n + ri(1, 2);
       const cn = Math.pow(c, n), pl = pw(v, m + ' + ' + n), B = sup(br(mono(c, [[v, m]])), n);
       return one(B, mono(cn, [[v, m * n]]), [[mono(c, [[v, m * n]]), c + ' only once'], c * n === cn ? [mono(cn, [[v, m + n]]), pl] : [mono(c * n, [[v, m * n]]), c + ' × ' + n], [mono(cn, [[v, m + n]]), pl], [mono(c, [[v, m + n]]), pl]],
-        [op(B + EQ) + times(mono(c, [[v, m]]), n), op(times(String(c), n) + EQ + BX(cn)) + '<span style="width:22px"></span>' + op(times(pw(v, m), n) + EQ + BX(pw(v, m * n)))], '', sup(c, n) + pw(v, m + ' × ' + n), 'pow');
+        [op(B + EQ) + times(mono(c, [[v, m]]), n), op(times(String(c), n) + EQ + QM) + '<span style="width:22px"></span>' + op(times(pw(v, m), n) + EQ + QM)], '', sup(c, n) + pw(v, m + ' × ' + n), 'pow');
     }
     if (kind === 'two') {
       let q; do { q = ri(2, 5); } while (q === m || q === n && n === 2);
@@ -190,37 +195,38 @@ b.n{font-family:var(--round);font-size:.6em;color:#2A6FB8;margin-left:8px;font-s
     const DOWN = [ladder(v)], dq = low + EQ + QM, minus = 'extra ' + MINUS;
     if (kind === 'zero') {
       const c = pick([1, 1, 2, 5]), b = c === 1 ? V(v) : br(c + V(v)), P = k => sup(b, k);
-      return qn(big(P(0)) + say('(' + V(v) + ' is not 0)'), st('What is it?', '1', ['0', V(v), String(c === 1 ? 10 : c)], [op(P(0) + EQ + P('3' + MN + '3') + EQ + frac(P(3), P(3)))], 'Same ÷ same = ' + QM, P(0) + EQ + frac(P(3), P(3)) + EQ + '1'), { kind: 'neg' });
+      return qn(big(P(0)) + say('(' + V(v) + ' is not 0)'), st('What is it?', '1', ['0', V(v), String(c === 1 ? 10 : c)], [op(P(0) + EQ + P('3' + MN + '3') + EQ + frac(P(3), P(3)))], 'Same ÷ same = ' + QM, ['1']), { kind: 'neg' });
     }
     if (kind === 'up') {
       const B = frac(1, low);
-      return qn(big(B), st('Positive index?', pw(v, n), [[one_, 'not moved'], [MINUS + pw(v, n), minus], [MINUS + one_, minus]], [op(frac(1, pw(v, -1)) + EQ + '1 ÷ ' + frac(1, V(v)) + EQ + '1 × ' + V(v) + EQ + V(v))], B + EQ + QM, B + EQ + '1 × ' + pw(v, n) + EQ + pw(v, n)), { kind: 'neg' });
+      return qn(big(B), st('Positive index?', pw(v, n), [[one_, 'not moved'], [MINUS + pw(v, n), minus], [MINUS + one_, minus]], [op(frac(1, pw(v, -1)) + EQ + '1 ÷ ' + frac(1, V(v)) + EQ + '1 × ' + V(v) + EQ + V(v))], B + EQ + QM, [pw(v, n)]), { kind: 'neg' });
     }
     if (kind === 'two') {
       const m = ri(2, 5), X = pw('x', -n), Y = pw('y', m), B = X + Y, R = frac(Y, pw('x', n));
       return qn(big(B), st('Positive indices?', R, [[frac(pw('x', n), Y), pw('y', m) + ' moved, not ' + X], [frac(1, pw('x', n) + Y), pw('y', m) + ' moved too'], [MINUS + pw('x', n) + Y, minus]],
-        [op(pw('x', -1) + EQ + frac(1, V('x'))), mv(X) + '<span style="width:14px"></span>' + stay(Y)], '', B + EQ + frac(1, pw('x', n)) + ' × ' + Y + EQ + R), { kind: 'neg' });
+        [op(pw('x', -1) + EQ + frac(1, V('x'))), mv(X) + '<span style="width:14px"></span>' + stay(Y)], '', [frac(1, pw('x', n)) + ' × ' + Y, R]), { kind: 'neg' });
     }
     if (kind === 'div') {
       const m = ri(2, 4), k = m + ri(2, 4), F = frac(pw(v, m), pw(v, k)), a = pw(v, m - k), R = frac(1, pw(v, k - m));
       return qn(big(F), [
-        st('Subtract the indices', a, [[pw(v, k - m), pw(v, k + MN + m)], [pw(v, m + k), pw(v, m + ' + ' + k)], pw(v, -(m + k))], [op(F) + op(EQ) + op(sup(V(v), 'top' + MN + 'bottom'))], m + MN + k + EQ + QM, F + EQ + pw(v, m + MN + k) + EQ + a),
-        st('Positive index?', R, [[pw(v, k - m), 'not moved'], [MINUS + pw(v, k - m), minus], [MINUS + R, minus]], DOWN, a + EQ + QM, a + EQ + '1 ÷ ' + pw(v, k - m) + EQ + R)], { kind: 'neg' });
+        st('Subtract the indices', a, [[pw(v, k - m), pw(v, k + MN + m)], [pw(v, m + k), pw(v, m + ' + ' + k)], pw(v, -(m + k))], [op(F) + op(EQ) + op(sup(V(v), 'top' + MN + 'bottom'))], m + MN + k + EQ + QM, [pw(v, m + MN + k), a]),
+        st('Positive index?', R, [[pw(v, k - m), 'not moved'], [MINUS + pw(v, k - m), minus], [MINUS + R, minus]], DOWN, a + EQ + QM, [R])], { kind: 'neg' });
     }
-    return qn(big(low), st('Positive index?', one_, [[pw(v, n), 'not moved'], [MINUS + pw(v, n), minus], [MINUS + one_, minus]], DOWN, dq, low + EQ + '1 ÷ ' + pw(v, n) + EQ + one_), { kind: 'neg' });
+    return qn(big(low), st('Positive index?', one_, [[pw(v, n), 'not moved'], [MINUS + pw(v, n), minus], [MINUS + one_, minus]], DOWN, dq, [one_]), { kind: 'neg' });
   }
 
   /* ---------- 5 Exam style: brackets → combine → positive indices ---------- */
   function genMix() {
     let a, b, c, d, k; do { a = ri(2, 4); b = ri(1, 3); c = pick([2, 3]); d = ri(2, 9); k = a * c - d; } while (!k || a * c === a + c || Math.abs(k) > 7 || b * c === k);
     const X = n => pw('x', n), Y = n => pw('y', n), ac = a * c, bc = b * c, xy = (p, q) => X(p) + Y(q), minus = 'extra ' + MINUS;
+    /* the working is the usual three to four lines of a DSE Paper 1 marking scheme (the bracket in one line, as there) */
     const r3 = k > 0 ? frac(X(k), Y(bc)) : frac(1, X(-k) + Y(bc));
     const w3 = k > 0 ? [[xy(k, bc), Y(-bc) + ' not moved'], [frac(Y(bc), X(k)), X(k) + ' moved, not ' + Y(-bc)], [frac(1, X(k) + Y(bc)), X(k) + ' moved too']] : [[frac(X(-k), Y(bc)), X(k) + ' not moved'], [xy(-k, bc), 'not moved'], [frac(Y(bc), X(-k)), Y(-bc) + ' not moved']];
     const B = sup(br(xy(a, -b)), c), F = frac(B, X(d)), s1 = frac(xy(ac, -bc), X(d)), s2 = xy(k, -bc);
     return qn(big(F) + say('Simplify. Use positive indices.'), [
-      st('First, the bracket', s1, [[frac(xy(a + c, c - b === 0 ? 1 : c - b), X(d)), X(a + ' + ' + c)], [frac(xy(ac, -b), X(d)), Y(-b) + ' only once'], [frac(xy(ac, bc), X(d)), 'the ' + MINUS + ' is lost']], [op(B + EQ) + times(xy(a, -b), c)], many('x') + ' ' + num(-b) + ' × ' + c + EQ + QM, B + EQ + sup(V('x'), a + ' × ' + c) + sup(V('y'), num(-b) + ' × ' + c) + EQ + xy(ac, -bc)),
-      st('Now divide', s2, [[xy(ac + d, -bc), X(ac + ' + ' + d)], [xy(-k, -bc), X(d + MN + ac)], [xy(k, bc), 'the ' + MINUS + ' of ' + Y(-bc) + ' is lost']], [op(frac(X(ac), X(d)) + EQ + sup(V('x'), 'top' + MN + 'bottom')) + '<span style="width:18px"></span>' + op('no ' + V('y') + ' below: ' + Y(-bc) + ' stays')], ac + MN + d + EQ + QM, s1 + EQ + X(ac + MN + d) + Y(-bc) + EQ + s2),
-      st('Positive indices', r3, w3, [op(pw('x', -1) + EQ + frac(1, V('x'))), (k < 0 ? mv : stay)(X(k)) + '<span style="width:14px"></span>' + mv(Y(-bc))], '', s2 + EQ + r3)
+      st('First, the bracket', s1, [[frac(xy(a + c, c - b === 0 ? 1 : c - b), X(d)), X(a + ' + ' + c)], [frac(xy(ac, -b), X(d)), Y(-b) + ' only once'], [frac(xy(ac, bc), X(d)), 'the ' + MINUS + ' is lost']], [op(B + EQ) + times(xy(a, -b), c)], many('x') + ' ' + num(-b) + ' × ' + c + EQ + QM, [s1]),
+      st('Now divide', s2, [[xy(ac + d, -bc), X(ac + ' + ' + d)], [xy(-k, -bc), X(d + MN + ac)], [xy(k, bc), 'the ' + MINUS + ' of ' + Y(-bc) + ' is lost']], [op(frac(X(ac), X(d)) + EQ + sup(V('x'), 'top' + MN + 'bottom')) + '<span style="width:18px"></span>' + op('no ' + V('y') + ' below: ' + Y(-bc) + ' stays')], ac + MN + d + EQ + QM, [X(ac + MN + d) + Y(-bc), s2]),
+      st('Positive indices', r3, w3, [(k < 0 ? mv : stay)(X(k)) + '<span style="width:14px"></span>' + mv(Y(-bc))], '', [r3])
     ], { kind: 'mix' });
   }
 
@@ -228,15 +234,15 @@ b.n{font-family:var(--round);font-size:.6em;color:#2A6FB8;margin-left:8px;font-s
   const PWR = [[2, 2], [2, 3], [2, 4], [3, 2], [3, 3], [5, 2], [2, 5]];
   function genBase(kind) {
     const [b, e] = pick(kind === 'num' ? PWR : [[2, 2], [2, 3], [3, 2], [3, 3], [5, 2]]), N = Math.pow(b, e), n = V('n'), P = x => sup(b, x), k_ = k => (k === 1 ? '' : k) + n;
-    const prod = Array(e).fill(b).join(' × '), cnt = 'How many ' + b + 's?', Nq = op(N + EQ + prod + EQ + sup(b, BX(e)));
-    if (kind === 'num') return qn(big(String(N)) + say('Write it as a power of ' + b + '.'), st('Which one?', P(e), [P(e + 1), [P(N / b), N + ' ÷ ' + b], P(e + 2), P(e + 3)], [op(N + EQ + prod)], cnt, N + EQ + prod + EQ + P(e)), { kind: 'base' });
-    if (kind === 'pow') return qn(big(sup(N, n)) + say('Write it as a power of ' + b + '.'), st('Which one?', P(e + n), [[P(n + ' + ' + e), P(e + ' + ' + n)], [P(sup(n, e)), ''], P((e + 1) + n)], [Nq, op(sup(N, n) + EQ + sup(br(sup(b, BX(e))), n))], cnt, sup(N, n) + EQ + sup(br(P(e)), n) + EQ + P(e + n)), { kind: 'base' });
+    const prod = Array(e).fill(b).join(' × '), cnt = 'How many ' + b + 's?', Nq = op(N + EQ + prod + EQ + sup(b, QM));
+    if (kind === 'num') return qn(big(String(N)) + say('Write it as a power of ' + b + '.'), st('Which one?', P(e), [P(e + 1), [P(N / b), N + ' ÷ ' + b], P(e + 2), P(e + 3)], [op(N + EQ + prod)], cnt, [prod, P(e)]), { kind: 'base' });
+    if (kind === 'pow') return qn(big(sup(N, n)) + say('Write it as a power of ' + b + '.'), st('Which one?', P(e + n), [[P(n + ' + ' + e), P(e + ' + ' + n)], [P(sup(n, e)), ''], P((e + 1) + n)], [Nq, op(sup(N, n) + EQ + sup(br(sup(b, QM)), n))], cnt, [sup(br(P(e)), n), P(e + n)]), { kind: 'base' });
     const m = pick([1, 2, 3].filter(x => x !== e)), div = kind === 'div', t = div ? e * 2 - m : e + m, A = div ? sup(N, '2' + n) : sup(N, n), a = div ? e * 2 : e;
     if (t <= 0 || a * m === t) return genBase(kind);
     const B = P(k_(m)), top = div ? frac(A, B) : A + ' × ' + B, mk = x => (div ? frac(P(x), B) : P(x) + ' × ' + B), ns = div ? '2' + n : n, s1 = mk(a + n), sum = a + n + (div ? MN : ' + ') + k_(m);
     return qn(big(top), [
-      st('Same base first', s1, [[mk(ns + ' + ' + e), P(e + ' + ' + ns)], mk((a + 1) + n), mk((a + 2) + n)], [Nq, op(A + EQ + sup(br(sup(b, BX(e))), ns))], cnt, A + EQ + sup(br(P(e)), ns) + EQ + P(a + n)),
-      st('Now simplify', P(k_(t)), [[P(k_(div ? a + m : a * m)), div ? P(a + n + ' + ' + k_(m)) : P(a + ' × ' + m + n)], P(k_(t + 1)), div ? P(k_(t + 2)) : [sup(N * b, k_(t)), N + ' × ' + b]], [div ? tiles('n', a, '', m) + op(MINUS) + tiles('n', m, 'b', m) : tiles('n', a) + op('+') + tiles('n', m, 'b')], many('n', div ? ' left' : ''), s1 + EQ + P(sum) + EQ + P(k_(t)))
+      st('Same base first', s1, [[mk(ns + ' + ' + e), P(e + ' + ' + ns)], mk((a + 1) + n), mk((a + 2) + n)], [Nq, op(A + EQ + sup(br(sup(b, QM)), ns))], cnt, [div ? frac(sup(br(P(e)), ns), B) : sup(br(P(e)), ns) + ' × ' + B, s1]),
+      st('Now simplify', P(k_(t)), [[P(k_(div ? a + m : a * m)), div ? P(a + n + ' + ' + k_(m)) : P(a + ' × ' + m + n)], P(k_(t + 1)), div ? P(k_(t + 2)) : [sup(N * b, k_(t)), N + ' × ' + b]], [div ? tiles('n', a, '', m) + op(MINUS) + tiles('n', m, 'b', m) : tiles('n', a) + op('+') + tiles('n', m, 'b')], many('n', div ? ' left' : ''), [P(sum), P(k_(t))])
     ], { kind: 'base' });
   }
 
