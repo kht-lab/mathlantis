@@ -44,13 +44,13 @@
       '</tbody></table></section>';
   }
 
-  /* ---------- Seas: which seas each level can play (a sea is always open to its own level) ---------- */
+  /* ---------- Seas: which seas each level can play (always open to its own level, except new seas: x.fixed === false) ---------- */
   function tpSeasPage() {
     if (!TP.open) { if (!TP.openBusy) tpOpenLoad(); return '<div class="empty tp-empty">' + esc(TP.openErr || 'Loading…') + '</div>'; }
     const O = TP.open;
-    return '<p class="tp-foot tp-seas-intro">Open a sea to another level, e.g. an S4 chapter for S5 revision. Students see it on Home and the map; Ranks stay inside each level.</p>' +
+    return '<p class="tp-foot tp-seas-intro">Tap to open or close a sea for a level. New seas start closed. Students see it on Home and the map; Ranks stay inside each level.</p>' +
       O.levels.map(lv => '<section class="tp-card"><h2>' + esc(lv) + ' can play</h2><div class="tp-ops">' +
-        O.seas.map(x => { const own = x.level === lv, on = own || x.open.indexOf(lv) >= 0, bc = bookColor(x.title);
+        O.seas.map(x => { const own = x.level === lv && x.fixed !== false, on = own || x.open.indexOf(lv) >= 0, bc = bookColor(x.title);
           return '<button class="tp-op' + (on ? ' on' : '') + (own ? ' own' : '') + '" data-sea="' + esc(x.id) + '" data-lv="' + esc(lv) + '"' + (own ? ' disabled' : '') + ' style="--bc:' + (bc ? bc.p : '#3E8EDE') + '">' +
             '<b>' + esc(tpChap(x.title)) + '</b><span>' + esc(x.name) + '</span><i>' + (own ? 'Own level' : on ? 'Open' : 'Closed') + '</i></button>'; }).join('') +
         '</div></section>').join('');

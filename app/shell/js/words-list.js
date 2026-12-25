@@ -1,7 +1,7 @@
   /* one list per chapter (not per sea: a chapter may have words but no sea): w = the word, zh = Chinese, cl = a sentence with ___ for the word, ex = a sentence in exam English.
      Students only see the chapters the teacher opened to their level (Teacher → Glossary; Code.gs WORD_CH). Never rename a word: its record is kept by the word. */
   const WORD_CH = {                 // label of each chapter (same as Code.gs WORD_CH); old: true = shown with its sea before the new Code.gs answers
-    'S3-CH6': { level: 'S3', title: '3B Ch6 · Measures of Central Tendency' },
+    'S3-CH6': { level: 'S3', title: '3A Ch6 · Measures of Central Tendency' },
     'S4-CH2': { level: 'S4', title: '4A Ch2 · Equations of Straight Lines', old: true },
     'S4-CH6': { level: 'S4', title: '4A Ch6 · More about Polynomials' }
   };

@@ -36,7 +36,7 @@ const SEAS = {                              // 每片海（課題）；以後加
     level: 'S3',
     icon: 'Σ', color: '#8E82B8',
     name: 'Sea of Averages',
-    title: '3B Ch6 · Measures of Central Tendency',
+    title: '3A Ch6 · Measures of Central Tendency',
     islands: ['Mean', 'Median', 'Mode & Stem', 'Best Measure', 'Freq. Table',   // 島名要同 s3ch6.html 入面 LEVELS 一樣
       'Grouped', 'Quartiles', 'Data Shift', 'Weighted', 'Boss']
   },
@@ -94,6 +94,7 @@ const SEAS = {                              // 每片海（課題）；以後加
   'S5-CH4': {                                 // 變分
     file: 's5ch4',
     level: 'S5',
+    closed: true,                             // 未開：老師喺 Teacher → Seas 開咗先有學生見到
     icon: '∝', color: '#D9531E',
     name: 'Sea of Change',
     title: '5A Ch4 · Variations',
@@ -110,6 +111,7 @@ const SEAS = {                              // 每片海（課題）；以後加
   'JF-1': {                                   // 初中溫習（JF 補底）：指數定律
     file: 'jf1',
     level: 'S5',
+    closed: true,                             // 未開：老師喺 Teacher → Seas 開咗先有學生見到
     noDaily: true,                            // 唔入 Daily Review（學生自己揀嚟溫）
     icon: 'xⁿ', color: '#C8912A',
     name: 'Sea of Powers',
@@ -119,6 +121,7 @@ const SEAS = {                              // 每片海（課題）；以後加
   'JF-2': {                                   // 初中溫習（JF 補底）：公式主項變換
     file: 'jf2',
     level: 'S5',
+    closed: true,                             // 未開：老師喺 Teacher → Seas 開咗先有學生見到
     noDaily: true,                            // 唔入 Daily Review（學生自己揀嚟溫）
     icon: 'x=', color: '#C8912A',
     name: 'Sea of Letters',
@@ -128,6 +131,7 @@ const SEAS = {                              // 每片海（課題）；以後加
   'JF-4': {                                   // 初中溫習（JF 補底）：展開同因式分解
     file: 'jf4',
     level: 'S5',
+    closed: true,                             // 未開：老師喺 Teacher → Seas 開咗先有學生見到
     noDaily: true,                            // 唔入 Daily Review（學生自己揀嚟溫）
     icon: '( )', color: '#C8912A',
     name: 'Sea of Brackets',
@@ -137,6 +141,7 @@ const SEAS = {                              // 每片海（課題）；以後加
   'JF-6': {                                   // 初中溫習（JF 補底）：百分法
     file: 'jf6',
     level: 'S5',
+    closed: true,                             // 未開：老師喺 Teacher → Seas 開咗先有學生見到
     noDaily: true,                            // 唔入 Daily Review（學生自己揀嚟溫）
     icon: '%', color: '#C8912A',
     name: 'Sea of Percent',
@@ -146,6 +151,7 @@ const SEAS = {                              // 每片海（課題）；以後加
   'JF-11': {                                   // 初中溫習（JF 補底）：角同三角形（未包證明題）
     file: 'jf11',
     level: 'S5',
+    closed: true,                             // 未開：老師喺 Teacher → Seas 開咗先有學生見到
     noDaily: true,                            // 唔入 Daily Review（學生自己揀嚟溫）
     icon: '∠', color: '#C8912A',
     name: 'Sea of Angles',
@@ -399,7 +405,8 @@ function levelOk_(sea, email) {
 function levels_() { const o = []; Object.keys(SEAS).forEach(function (id) { if (o.indexOf(SEAS[id].level) < 0) o.push(SEAS[id].level); }); return o.sort(); }
 
 /* ---------- which levels may play each sea ----------
-   Every sea is always open to its own level (SEAS[…].level). On the Teacher page (Seas) the teacher can also open it to other
+   Every sea is always open to its own level (SEAS[…].level), except the seas marked closed: true (new seas): nobody sees them until
+   the teacher opens them, also for their own level. On the Teacher page (Seas) the teacher can also open it to other
    levels, e.g. S4-CH2 for S5 revision. Kept in Script Properties as { seaId: ['S5', …] }. */
 let OPEN_MAP_ = null;
 function openMap_() {
@@ -409,23 +416,24 @@ function openMap_() {
 }
 function seaLevels_(id) {
   if (!SEAS[id]) return [];
-  const own = SEAS[id].level, extra = (openMap_()[id] || []).filter(function (l) { return l !== own && levels_().indexOf(l) >= 0; });
-  return [own].concat(extra);
+  const own = SEAS[id].level, shut = !!SEAS[id].closed, set = openMap_()[id] || [];
+  const extra = set.filter(function (l) { return l !== own && levels_().indexOf(l) >= 0; });
+  return (!shut || set.indexOf(own) >= 0 ? [own] : []).concat(extra);
 }
 function seaOpen_(id, lv) { return !!lv && !(SEAS[id] && SEAS[id].test) && seaLevels_(id).indexOf(lv) >= 0; }   // test seas: teachers only
 function seasFor_(lv) { return Object.keys(SEAS).filter(function (id) { return seaOpen_(id, lv); }); }
 /** Teacher page → Seas: every sea with the levels it is open to. */
 function getOpenSeas() {
   if (!isTeacher_()) throw new Error('Teachers only.');
-  return { levels: levels_(), seas: Object.keys(SEAS).map(function (id) { return { id: id, name: SEAS[id].name, title: SEAS[id].title, level: SEAS[id].level, open: seaLevels_(id) }; }), spell: wordSpell_(), words: wordChapters_(true, '') };
+  return { levels: levels_(), seas: Object.keys(SEAS).map(function (id) { return { id: id, name: SEAS[id].name, title: SEAS[id].title, level: SEAS[id].level, fixed: !SEAS[id].closed, open: seaLevels_(id) }; }), spell: wordSpell_(), words: wordChapters_(true, '') };
 }
-/** Teacher: open (on = true) or close one sea for one more level. A sea's own level can not be closed. */
+/** Teacher: open (on = true) or close one sea for one more level. The own level can only be closed for a sea marked closed: true. */
 function setOpenSea(sea, level, on) {
   if (!isTeacher_()) throw new Error('Teachers only.');
   if (!SEAS[sea]) throw new Error('Unknown sea: ' + sea);
   level = String(level || '');
   if (levels_().indexOf(level) < 0) throw new Error('Unknown level: ' + level);
-  if (level === SEAS[sea].level) return getOpenSeas();
+  if (level === SEAS[sea].level && !SEAS[sea].closed) return getOpenSeas();
   return withLock_(function () {
     const props = PropertiesService.getScriptProperties();
     let m = {}; try { m = JSON.parse(props.getProperty('OPEN_SEAS') || '{}') || {}; } catch (e) { }
@@ -1234,28 +1242,29 @@ const WORDS = { xp: 10, xpRight: 2, coin: 2, coinRounds: 3, modes: ['match', 'cl
 /** Word Scrolls chapters（字表本身喺 app/shell.html 嘅 WORD_SETS）。同海分開：冇海嘅 chapter 都可以有字。
  *  open = 老師未改之前邊啲級見到：[] = 關住；'sea' = 跟返同名嗰片海開俾邊啲級。老師喺 Teacher → Glossary 改。 */
 const WORD_CH = {                        // DSE 關鍵字（Paper 3 嘅「英文關鍵字」）喺 app/shell/js/words-dse.js；chapter 號碼跟 Oxford 課本，JF = 初中溫習
-  'S3-CH6': { level: 'S3', title: '3B Ch6 · Measures of Central Tendency', open: [] },
-  'S4-CH1': { level: 'S5', title: '4A Ch1 · Number Systems', open: ['S5'] },
+  'S3-CH6': { level: 'S3', title: '3A Ch6 · Measures of Central Tendency', open: [] },
+  'S4-CH1': { level: 'S5', title: '4A Ch1 · Number Systems', open: [] },
   'S4-CH2': { level: 'S4', title: '4A Ch2 · Equations of Straight Lines', open: ['S4', 'S5'] },
-  'S4-CH5': { level: 'S5', title: '4A Ch3, 5 · Quadratic Equations and Functions', open: ['S5'] },
-  'S4-CH6': { level: 'S4', title: '4A Ch6 · More about Polynomials', open: ['S5'] },
-  'S4-CH11': { level: 'S5', title: '4B Ch11, 12 · Basic Properties of Circles', open: ['S5'] },
-  'S5-CH2': { level: 'S5', title: '5A Ch2 · Inequalities in One Unknown', open: ['S5'] },
-  'S5-CH4': { level: 'S5', title: '5A Ch4 · Variations', open: ['S5'] },
-  'S5-CH6': { level: 'S5', title: '5A Ch5, 6 · Permutations and Probability', open: ['S5'] },
-  'S5-CH7': { level: 'S5', title: '5B Ch7 · Locus', open: ['S5'] },
-  'S5-CH9': { level: 'S5', title: '5B Ch9, 10 · Applications of Trigonometry', open: ['S5'] },
-  'S5-CH11': { level: 'S5', title: '5B Ch11 · Measures of Dispersion', open: ['S5'] },
-  'S6-CH1': { level: 'S5', title: 'S6 Ch1, 2 · Arithmetic and Geometric Sequences', open: ['S5'] },
-  'JF-1': { level: 'S5', title: 'JF1-5 · Algebra', open: ['S5'] },
-  'JF-6': { level: 'S5', title: 'JF6 · Percentages', open: ['S5'] },
-  'JF-8': { level: 'S5', title: 'JF7, 8 · Rates and Approximation', open: ['S5'] },
-  'JF-11': { level: 'S5', title: 'JF11 · Plane Geometry', open: ['S5'] },
-  'JF-12': { level: 'S5', title: 'JF12 · Areas and Volumes', open: ['S5'] },
-  'JF-13': { level: 'S5', title: 'JF13 · Similar Figures', open: ['S5'] },
-  'JF-14': { level: 'S5', title: 'JF14 · Coordinates and Transformations', open: ['S5'] },
-  'JN-1': { level: 'S5', title: 'JN1 · Centres of Triangles', open: ['S5'] },
-  'DSE-ASK': { level: 'S5', title: 'ALL · Question Words', open: ['S5'] }
+  'S4-CH2B': { level: 'S5', title: '4A Ch2 II · Graphs and Axes', open: [] },
+  'S4-CH5': { level: 'S5', title: '4A Ch3, 5 · Quadratic Equations and Functions', open: [] },
+  'S4-CH6': { level: 'S4', title: '4A Ch6 · More about Polynomials', open: [] },
+  'S4-CH11': { level: 'S5', title: '4B Ch11, 12 · Basic Properties of Circles', open: [] },
+  'S5-CH2': { level: 'S5', title: '5A Ch2 · Inequalities in One Unknown', open: [] },
+  'S5-CH4': { level: 'S5', title: '5A Ch4 · Variations', open: [] },
+  'S5-CH6': { level: 'S5', title: '5A Ch5, 6 · Permutations and Probability', open: [] },
+  'S5-CH7': { level: 'S5', title: '5B Ch7 · Locus', open: [] },
+  'S5-CH9': { level: 'S5', title: '5B Ch9, 10 · Applications of Trigonometry', open: [] },
+  'S5-CH11': { level: 'S5', title: '5B Ch11 · Measures of Dispersion', open: [] },
+  'S6-CH1': { level: 'S5', title: 'S6 Ch1, 2 · Arithmetic and Geometric Sequences', open: [] },
+  'JF-1': { level: 'S5', title: 'JF1-5 · Algebra', open: [] },
+  'JF-6': { level: 'S5', title: 'JF6 · Percentages', open: [] },
+  'JF-8': { level: 'S5', title: 'JF7, 8 · Rates and Approximation', open: [] },
+  'JF-11': { level: 'S5', title: 'JF11 · Plane Geometry', open: [] },
+  'JF-12': { level: 'S5', title: 'JF12 · Areas and Volumes', open: [] },
+  'JF-13': { level: 'S5', title: 'JF13 · Similar Figures', open: [] },
+  'JF-14': { level: 'S5', title: 'JF14 · Coordinates and Transformations', open: [] },
+  'JN-1': { level: 'S5', title: 'JN1 · Centres of Triangles', open: [] },
+  'DSE-ASK': { level: 'S5', title: 'ALL · Question Words', open: [] }
 };
 const WORD_COIN_ROW = 'WORDS';   // Word Scrolls 賺嘅金幣入 Progress 表呢一行（Sea 欄 = WORDS），總金幣照計埋
 function wordOpenMap_() {

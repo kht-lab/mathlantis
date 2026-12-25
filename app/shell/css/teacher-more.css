@@ -6,7 +6,7 @@
 .mxu .tp-mq{flex:1 1 100%;font-size:14px;color:#5A6472}
 .mxu .tp-mr .tp-pill{white-space:normal;height:auto;min-height:26px;padding:3px 10px 3px 8px;max-width:100%}
 .mxu .tp-mn{margin-left:auto;font-size:14px;color:var(--ink);white-space:nowrap}
-.mxu .tp-seas-intro{margin:0 0 4px}
+.mxu .tp-seas-intro{margin:0 0 4px;color:#F6EBD0}
 .mxu .tp-ops{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
 .mxu .tp-op{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto;column-gap:10px;align-items:center;text-align:left;min-height:64px;padding:8px 12px;border:3px solid var(--ink);border-radius:14px;background:#FFF8E7;box-shadow:0 3px 0 var(--ink);color:var(--ink);cursor:pointer}
 .mxu .tp-op b{grid-row:1 / 3;display:grid;place-items:center;min-width:58px;height:44px;padding:0 6px;border-radius:10px;background:var(--bc);color:#fff;font-size:14px;border:2px solid var(--ink)}

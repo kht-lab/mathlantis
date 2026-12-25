@@ -242,7 +242,7 @@
         ['common ratio', 0, '公比', F2('2, 6, 18, 54', 'r = 3'), 'In 2, 6, 18, 54, …, the ___ is 3 (times 3 every time).', 'sq'],
         ['general term', 0, '通項（第 n 項）', F2('2, 5, 8, 11', 'T(n) = 3n − 1'), 'T(n) = 3n − 1 is the ___ of the sequence 2, 5, 8, 11, ….', 'sq']
       ]],
-      'S4-CH2': [null, [                                       // more words for a list that is in words-list.js
+      'S4-CH2B': ['4A Ch2 II · Graphs and Axes', [            // its own list: 4A Ch2 is already open to students
         ['straight line', 0, '直線', WI(L(12, 74, 108, 16, '#2C6FB7', 4)), 'The graph of y = 2x + 1 is a ___.'],
         ['intercept', 0, '截距', WI(W_AX + W_L(16, 24, 100, 84) + D(28, 33)), 'The line cuts the y-axis at (0, 5). Its y-___ is 5.'],
         ['point of intersection', 0, '交點', WI(L(14, 74, 106, 18, '#2C6FB7', 4) + L(14, 18, 106, 74, '#2C6FB7', 4) + D(60, 46)), 'The ___ of the two lines is (2, 3).', 'ix'],
