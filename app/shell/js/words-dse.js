@@ -142,7 +142,7 @@
         ['clockwise', 0, '順時針方向 ↻', WI(C(60, 46, 34, '#fff') + PA('M60 46V24M60 46L74 54', O, 3) + AR('M42 28A25 25 0 0 1 82 34m-1 -11l1 11l-10 1')), 'The hands of a clock turn ___.', 'cl'],
         ['anticlockwise', 0, '逆時針方向 ↺', WI(C(60, 46, 34, '#fff') + PA('M60 46V24M60 46L46 54', O, 3) + AR('M78 28A25 25 0 0 0 38 34m1 -11l-1 11l10 1')), 'A turn that is opposite to a clock is ___.', 'cl']
       ]],
-      'JN-1': ['JN1 · Centres of Triangles', [
+      'JN-1': ['3A Ch7 · Centres of Triangles', [
         ['inscribed circle', 0, '內切圓', WI(PY('60,6 12,82 108,82', '#fff') + C(60, 56, 25, '#FBD9E2', PK)), 'The circle INSIDE a triangle that touches all 3 sides is the ___.', 'ic'],
         ['circumcircle', 0, '外接圓', WI(C(60, 46, 38, '#FBD9E2', PK) + PY('60,8 27,65 93,65', '#fff')), 'The circle OUTSIDE a triangle that passes through its 3 corners is the ___.', 'ic'],
         ['in-centre', 0, '內心（角平分線的交點）', WI(PY('60,6 12,82 108,82', '#fff') + C(60, 56, 25) + D(60, 56)), 'The centre of the inscribed circle is the ___.', 'ce'],
