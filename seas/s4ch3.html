@@ -167,12 +167,7 @@ sub{font-size:.62em}
   const ARR = ' <span class="ar">→</span> ';
   
   
-  const wstep = (tip, right, wrong, explain, extra) => Object.assign({ tip, layout: 'four', wide: true, target: '#work', opts: lineOpts(right, wrong), ans: 'R', append: right, explain }, extra || {});
-  function appendWork(html, cls) {
-    const w = $('#work'); if (!w) return;
-    $$('.wl', w).forEach(l => l.classList.add('old'));
-    w.insertAdjacentHTML('beforeend', '<div class="wl new' + (cls ? ' ' + cls : '') + '">' + html + '</div>');
-  }
+  const wstep = msStep, MN = ' ' + MINUS + ' ';                         // tip, right, wrong [html, slip], hint rows, working: see core
   const fillSlot = html => { const s = $('#slot'); if (s) { s.innerHTML = '<span>' + html + '</span>'; s.classList.add('ok'); } };   
 
    
@@ -290,10 +285,10 @@ sub{font-size:.62em}
   }
 
    
-  const ABC_HINT = () => chips([chip(AV + ': in front of ' + X2, true), chip(BV + ': in front of ' + XV, true), chip(CV + ': the number alone', true), chip('keep the sign'), chip('no ' + XV + ' term' + ARR + BV + ' = 0', true)]);
-  const abcStep = (a, b, c) => wstep('a, b and c?', abcH(a, b, c, 'l'), [abcH(a, -b, c, 'l'), abcH(a, b, -c, 'l'), abcH(a, c, b, 'l'), abcH(a, -b, -c, 'l')],
-        '<div class="exl sml">' + gen0(a, b, c, 'd') + '</div><div class="exl sml">' + abcH(a, b, c, 'd') + '</div>',
-        { hint: ABC_HINT() });
+  const DC = COL.d, tA = h => tint(h, DC[0]), tB = h => tint(h, DC[1]), tC = h => tint(h, DC[2]);        // a, b, c always in the same three colours
+  const GENT = tA(AV) + X2 + ' + ' + tB(BV) + XV + ' + ' + tC(CV) + ' = 0';
+  const abcStep = (a, b, c) => wstep('a, b and c?', abcH(a, b, c, 'l'), [[abcH(a, -b, c, 'l'), 'sign of ' + BV], [abcH(a, b, -c, 'l'), 'sign of ' + CV], [abcH(a, c, b, 'l'), BV + ' and ' + CV + ' swapped'], [abcH(a, -b, -c, 'l'), 'signs']],
+    [GENT, gen0(a, b, c, 'd')], undefined, { ask: b && c ? 'Keep the signs' : 'No ' + (b ? 'number alone: ' + CV : XV + ' term: ' + BV) + ' = 0' });
   /* lv 'read': already in general form, only read a, b, c;  'move': move one or two terms;  '' : x² may be negative or on the right */
   function genGeneral(lv) {
     let a, b, c;
@@ -307,9 +302,8 @@ sub{font-size:.62em}
     if (Math.random() < 0.4) shuffle(move);
     const eq = lv === 'move' || Math.random() < 0.5 ? poly(stay) + ' = ' + poly(move) : poly(move) + ' = ' + poly(stay);
     return mq(big(eq) + eqDiv('Goal: ' + GEN0) + work, [
-      wstep('General form?', gen0(a, b, c), [gen0(a, -b, c), gen0(a, b, -c), gen0(a, -b, -c), gen0(a, c, b)],
-        '<div class="exl sml">' + gen0(a, b, c, 'd') + '</div>' + chips([chip('move ALL terms to the ' + X2 + ' side', true), chip('change side' + ARR + 'change sign')]),
-        { hint: chips([chip('move ALL terms to ONE side'), chip('change side' + ARR + 'change sign'), chip('keep ' + X2 + ' positive', true)]) }),
+      wstep('General form?', gen0(a, b, c), [[gen0(a, -b, c), 'sign of the ' + XV + ' term'], [gen0(a, b, -c), 'sign of the number'], [gen0(a, -b, -c), 'signs'], [gen0(a, c, b), 'the ' + XV + ' term and the number swapped']],
+        [X2 + ' = ' + hi1('3' + XV) + hi2(MN + '5') + ARR + X2 + hi1(MN + '3' + XV) + hi2(' + 5') + ' = 0', poly(stay) + ' = ' + hi1(poly(move)) + ARR + poly(stay) + ' ' + hi1(QM) + ' = 0'], undefined, { ask: 'Change side, change sign' }),
       abcStep(a, b, c)
     ], { meta: { kind: 'general', a, b, c, eq } });
   }
@@ -330,38 +324,34 @@ sub{font-size:.62em}
       const p = NZ(-9, 9), k = pick([1, 1, 1, 2, 3]);
       A = k; B = k * p; C = 0; roots = [Q(0), Q(-p)];
       F = [[(k === 1 ? '' : k) + XV, Q(0)], [br(1, p), Q(-p)]];
-      wrong = [rootsH([Q(-p)]), rootsH([Q(0), Q(p)]), rootsH([Q(k), Q(-p)]), rootsH([Q(1), Q(-p)])];
+      wrong = [[rootsH([Q(-p)]), XV + ' = 0 is lost'], [rootsH([Q(0), Q(p)]), 'sign'], [rootsH([Q(k), Q(-p)]), (k === 1 ? '' : k) + XV + ' = 0, not ' + XV + ' = ' + k], [rootsH([Q(1), Q(-p)]), XV + ' = 0, not 1']];
     } else if (kind === 'dos') {                         
       let r, p; do { r = pick([1, 1, 2, 3]); p = ri(1, 9); } while (gcd(r, p) > 1 || (r === 1 && p === 1));
       A = r * r; B = 0; C = -p * p; roots = [Q(-p, r), Q(p, r)];
       F = [[br(r, p), Q(-p, r)], [br(r, -p), Q(p, r)]];
-      wrong = [rootsH([Q(p, r)]), rootsH([Q(-p, r)]), r > 1 ? rootsH([Q(-p), Q(p)]) : rootsH([Q(-p * p), Q(p * p)]), rootsH([Q(0), Q(p, r)])];
+      wrong = [[rootsH([Q(p, r)]), 'one root is lost'], [rootsH([Q(-p, r)]), 'one root is lost'], r > 1 ? [rootsH([Q(-p), Q(p)]), 'not ÷ ' + r] : [rootsH([Q(-p * p), Q(p * p)]), 'look at the brackets, not ' + p * p], [rootsH([Q(0), Q(p, r)]), 'no ' + XV + ' alone']];
     } else if (kind === 'non') {                         
       let r, s, q; do { r = pick([2, 3]); s = NZ(-7, 7); q = NZ(-6, 6); } while (s % r === 0 || r * q + s === 0);
       A = r; B = r * q + s; C = s * q; roots = [Q(-s, r), Q(-q)];
       F = [[br(r, s), Q(-s, r)], [br(1, q), Q(-q)]];
-      wrong = [rootsH([Q(s, r), Q(q)]), rootsH([Q(-s), Q(-q)]), rootsH([Q(s, r), Q(-q)]), rootsH([Q(-s, r), Q(q)]), rootsH([Q(-r, s), Q(-q)])];
+      wrong = [[rootsH([Q(s, r), Q(q)]), 'signs'], [rootsH([Q(-s), Q(-q)]), 'not ÷ ' + r], [rootsH([Q(s, r), Q(-q)]), 'sign of ' + qH(Q(s, r))], [rootsH([Q(-s, r), Q(q)]), 'sign of ' + num(q)], [rootsH([Q(-r, s), Q(-q)]), 'upside down']];
     } else if (kind === 'rep') {                         
       let r, p; do { r = pick([1, 1, 1, 2]); p = NZ(-6, 6); } while (gcd(r, p) > 1);
       A = r * r; B = 2 * r * p; C = p * p; roots = [Q(-p, r)]; rep = true;
       F = [[br(r, p), Q(-p, r)]];
-      wrong = [rootsH([Q(p, r)], true), rootsH([Q(-p, r), Q(p, r)]), rootsH([Q(0), Q(-p, r)]), rootsH([Q(-p * p, r * r)], true)];
+      wrong = [[rootsH([Q(p, r)], true), 'sign'], [rootsH([Q(-p, r), Q(p, r)]), 'same bracket two times: only one root'], [rootsH([Q(0), Q(-p, r)]), 'same bracket two times: only one root'], [rootsH([Q(-p * p, r * r)], true), 'look at the bracket, not ' + p * p]];
     } else {                                              
       let p, q; do { p = NZ(-9, 9); q = NZ(-9, 9); } while (Math.abs(p) === Math.abs(q) || Math.abs(p * q) > 60);
       A = 1; B = p + q; C = p * q; roots = [Q(-p), Q(-q)];
       F = [[br(1, p), Q(-p)], [br(1, q), Q(-q)]];
-      wrong = [rootsH([Q(p), Q(q)]), rootsH([Q(p), Q(-q)]), rootsH([Q(-p), Q(q)])];
+      wrong = [[rootsH([Q(p), Q(q)]), 'signs'], [rootsH([Q(p), Q(-q)]), 'sign of ' + num(p)], [rootsH([Q(-p), Q(q)]), 'sign of ' + num(q)]];
     }
     const right = rootsH(roots, rep);
     const fH = rep ? kp(F[0][0]) + '<sup>2</sup>' : kp(F[0][0]) + kp(F[1][0]);
-    const gates = '<div class="gates">' + (rep ? [F[0], F[0]] : F).map(([fh, r]) => '<div class="gate">' + fh + ' = 0<b>' + xIs(r) + '</b></div>').join('') + '</div>';
-    const hintL = [chip('make EACH bracket = 0'), chip('then solve for ' + XV, true)];
-    if (kind === 'cf') hintL.push(chip(XV + ' on its own is a factor too', true));
-    if (rep) hintL.push(chip('same bracket twice' + ARR + 'write (repeated)'));
-    return mq(big(gen0(A, B, C)) + '<div class="expr sm"><span class="ar">↓</span></div><div class="expr sm">' + fH + ' = 0</div>' + slotLine(''), [
-      { tip: 'Roots?', layout: 'four', wide: true, opts: lineOpts(right, wrong), ans: 'R', fill: right,
-        hint: chips(hintL),
-        explain: gates + (rep ? chips([chip('same bracket twice' + ARR + '(repeated)')]) : '') }
+    const bare = h => (h[0] === '(' ? h.slice(1, -1) : h), Fs = rep ? [F[0]] : F, eg = kind === 'non' || kind === 'dos' && A > 1 || rep && A > 1 ? '2' + XV + MN + '5 = 0' + ARR + XV + ' = ' + frac(5, 2) : XV + MN + '8 = 0' + ARR + XV + ' = 8';
+    return mq(big(gen0(A, B, C)) + '<div class="expr sm"><span class="ar">↓</span></div><div class="expr sm">' + fH + ' = 0</div>' + work, [
+      wstep('Roots?', right, wrong, [eg].concat(Fs.map(([h], i) => (i ? hi2 : hi1)(bare(h) + ' = 0') + ARR + XV + ' = ' + QM)),
+        [Fs.map(([h]) => bare(h) + ' = 0').join(' ' + W_('or') + ' '), right], { fill: right, ask: rep ? 'Same bracket two times: (repeated)' : 'Each bracket = 0' })
     ], { meta: { kind: 'zero', type: kind, A, B, C, roots: roots.map(qv), rep } });
   }
   function round2() { return [genZero('mon'), genZero('mon'), genZero('cf'), genZero('cf'), genZero('rep'), genZero('rep'), genZero('non'), genZero('non'), genZero('dos')]; }
@@ -378,20 +368,18 @@ sub{font-size:.62em}
     1: [['eq', 'has <b>two equal real roots</b>.'], ['eq', 'has <b>one double real root</b>.'], ['g', 'has <b>1</b> <i>x</i>-intercept.'], ['g', '<b>touches</b> the <i>x</i>-axis.']],
     0: [['eq', 'has <b>no real roots</b>.'], ['g', 'has <b>no</b> <i>x</i>-intercepts.'], ['g', '<b>does not meet</b> the <i>x</i>-axis.']]
   };
-  const CURVE_HINT = () => chips([chip('count where the curve meets the ' + XV + '-axis', true), chip(XV + '-intercepts = real roots', true), chip('just touching = 1 point')]);
-  function rootCards(hl, dark) {
-    return '<div class="gates">' + [2, 1, 0].map(n => '<div class="gate' + (hl === undefined || hl === n ? '' : ' dim') + '">' + paraIcon(n, false, '', dark !== false) +
-      '<span class="word">' + nWord(n, 'point', 'points') + ARR + nWord(n, 'root', 'roots') + '</span></div>').join('') + '</div>';
-  }
+  /* the three pictures with their number of ● on the x-axis; lab(n) goes under each */
+  const icons = lab => ({ raw: [2, 1, 0].map(n => '<span class="mw">' + paraIcon(n, false, 'mini sm', false) + '<b class="mc">' + lab(n) + '</b></span>').join('') });
+  const cntI = () => icons(n => n + ' ●'), rootI = () => icons(n => nWord(n, 'root', 'roots')), deltaI = () => icons(n => DV + [' &lt; 0', ' = 0', ' &gt; 0'][n]);
   function genCurveF(n) {
     n = n === undefined ? pick([0, 1, 2]) : n;
     const sp = curveSpec(n, pick([1, -1])), ask = pick(CURVE_ASK);
     const opts = fourOpts([2, 1, 0].map(k => ['<span class="oh">' + k + '</span>', k === n ? 'R' : 'W' + k]));
-    return mq((ask.eq ? '' : eqDiv(YV + ' = ' + GENL)) + garea(para(sp)) + say(ask.q) + (ask.eq ? eqDiv(GEN0) : '') + slotLine(''), [
+    return mq((ask.eq ? '' : eqDiv(YV + ' = ' + GENL)) + garea(para(sp)) + say(ask.q) + (ask.eq ? eqDiv(GEN0) : '') + work, [
       { tip: ask.eq ? 'Count the roots' : 'Count the points', layout: 'num3', opts, ans: 'R',
-        right: () => { fillSlot(nWord(n, ask.w[0], ask.w[1])); setG(para(sp, { hits: true })); },
-        hint: CURVE_HINT(),
-        explain: para(sp, { dark: true, hits: true }) + chips([chip('meets the ' + XV + '-axis at ' + nWord(n, 'point', 'points') + ARR + nWord(n, 'real root', 'real roots'), true)]) }
+        right: () => setG(para(sp, { hits: true })), target: '#work', fill: String(n), explain: '',
+        why: (ask.eq ? [XV + W_('-intercepts') + ' = ' + n] : []).concat('∴ ' + nWord(n, ask.w[0], ask.w[1])),
+        hint: ph([ask.eq ? rootI() : cntI()], 'Count ● on the ' + XV + '-axis') }
     ], { meta: { kind: 'curveF', n } });
   }
   function genCurveR(n) {
@@ -400,10 +388,9 @@ sub{font-size:.62em}
     const sps = [0, 1, 2].map(k => curveSpec(k, pick([1, -1])));
     const opts = fourOpts(sps.map(sp => [para(sp, { mini: true }), sp.n === n ? 'R' : 'W' + sp.n]));
     const stmt = type === 'eq' ? '<span class="math"><b>' + GEN0 + '</b></span> ' + text : 'The graph of <span class="math"><b>' + YV + ' = ' + GENL + '</b></span> ' + text;
-    return mq(say(stmt) + slotLine(''), [
-      { tip: 'Which graph?', layout: 'pic3', opts, ans: 'R', right: () => fillSlot(para(sps[n], { mini: true, hits: true })),
-        hint: CURVE_HINT(),
-        explain: rootCards(n) }
+    return mq(say(stmt) + slotLine('') + work, [
+      { tip: 'Which graph?', layout: 'pic3', opts, ans: 'R', right: () => fillSlot(para(sps[n], { mini: true, hits: true })), explain: '',
+        why: XV + W_('-intercepts') + ' = ' + n, hint: ph([type === 'eq' ? rootI() : cntI()], 'Count ● on the ' + XV + '-axis') }
     ], { meta: { kind: 'curveR', n } });
   }
   function round3() { return shuffle([genCurveF(2), genCurveF(1), genCurveF(0)]).concat([genCurveF(), genCurveF()], shuffle([genCurveR(2), genCurveR(1), genCurveR(0)])); }
@@ -421,14 +408,14 @@ sub{font-size:.62em}
     if (o.form === 'b2only') return '<span class="qf">' + frac(nb + ' ' + pm + ' <span class="rt">√<span class="rb">' + b2 + '</span></span> ' + op + ' ' + ac, den) + '</span>';
     return '<span class="qf">' + frac(nb + ' ' + pm + ' ' + rt, den) + '</span>';
   }
-  const QF_WRONG = () => [{ nb: BV }, { pm: '+' }, { op: '+' }, { ac: '2' + AV + CV }, { den: AV }, { form: 'short' }, { form: 'b2only' }, { rad: '4' + AV + CV + ' ' + MINUS + ' ' + B2 }];
-  const QF_EXPLAIN = () => '<div class="exl sml">' + XV + ' = ' + qf() + '</div>' + chips([chip(MINUS + BV + ': the opposite of ' + BV, true), chip('±: two roots'), chip('√ covers ' + B2 + ' ' + MINUS + ' 4' + AV + CV, true), chip('2' + AV + ' is under EVERYTHING', true)]);
+  const QF_WRONG = () => [[{ nb: BV }, 'look at the front: ' + BV], [{ pm: '+' }, 'two roots, not one'], [{ op: '+' }, 'look at the sign in √'], [{ ac: '2' + AV + CV }, 'look at 2' + AV + CV], [{ den: AV }, 'look at the bottom'], [{ form: 'short' }, 'the long line is too short'], [{ form: 'b2only' }, 'the √ is too short'], [{ rad: '4' + AV + CV + MN + B2 }, 'look at the order in √']];
+  /* the same formula with numbers: read a, b, c back into it */
+  const QF_EG = () => [tA('2') + X2 + ' + ' + tB('7') + XV + ' + ' + tC('3') + ' = 0', XV + ' = <span class="qf">' + frac(MINUS + tB('7') + ' ± <span class="rt">√<span class="rb">' + tB('7') + '<sup>2</sup>' + MN + '4(' + tA('2') + ')(' + tC('3') + ')</span></span>', '2(' + tA('2') + ')') + '</span>'];
+  const QF_ASK = tA(AV + ' = 2') + ', ' + tB(BV + ' = 7') + ', ' + tC(CV + ' = 3');
   function genFormulaWhole() {
-    const right = qf(), wrong = shuffle(QF_WRONG()).map(qf);
+    const right = qf(), wrong = shuffle(QF_WRONG()).map(([o, s]) => [qf(o), s]);
     return mq(eqDiv('For ' + GEN0 + ':') + say('Which is the quadratic formula?') + '<div class="qfline">' + XV + ' = ' + SLOT + '</div>', [
-      { tip: 'Pick the formula', layout: 'four', wide: true, opts: lineOpts(right, wrong), ans: 'R', fill: right,
-        hint: chips([chip('check the sign in front of ' + BV, true), chip('check: + or ±?'), chip('check what is inside √'), chip('check the bottom')]),
-        explain: QF_EXPLAIN() }
+      { tip: 'Pick the formula', layout: 'four', wide: true, opts: slipOpts(right, wrong), ans: 'R', fill: right, hint: ph(QF_EG(), QF_ASK), explain: '' }
     ], { meta: { kind: 'qfWhole' } });
   }
   const GAPS = {
@@ -443,8 +430,7 @@ sub{font-size:.62em}
     const G0 = GAPS[kind], o = {}; o[kind] = SLOT;
     return mq(eqDiv('For ' + GEN0 + ':') + '<div class="qfline">' + XV + ' = ' + qf(o) + '</div>', [
       { tip: 'Fill the gap', layout: 'four', opts: lineOpts(G0.right, G0.wrong), ans: 'R', fill: G0.right,
-        hint: chips([chip(G0.hint, true)]),
-        explain: QF_EXPLAIN() }
+        hint: ph(QF_EG(), QF_ASK), explain: '' }
     ], { meta: { kind: 'qfGap', gap: kind } });
   }
   
@@ -460,12 +446,10 @@ sub{font-size:.62em}
     let a, b, c;
     do { a = pick([1, 1, 2, 3]); b = NZ(-7, 7); c = NZ(-9, 9); } while (a === c || Math.abs(b) === Math.abs(c) || Math.abs(b) === a);
     const right = subF(a, b, c);
-    const wrong = shuffle([subF(a, b, c, { nb: num(b) }), b < 0 ? subF(a, b, c, { bb: num(b) + '<sup>2</sup>' }) : '', subF(a, b, c, { c: -c }), subF(a, b, c, { op: '+' }), subF(a, b, c, { den: c })]);
+    const wrong = shuffle([[subF(a, b, c, { nb: num(b) }), 'the front is ' + MINUS + BV], b < 0 ? [subF(a, b, c, { bb: num(b) + '<sup>2</sup>' }), 'no ( ) for ' + num(b)] : '', [subF(a, b, c, { c: -c }), 'sign of ' + CV], [subF(a, b, c, { op: '+' }), MINUS + ' 4' + AV + CV + ', not +'], [subF(a, b, c, { den: c }), '2' + AV + ', not 2' + CV]]);
     return mq(big(gen0(a, b, c)) + say('Put ' + AV + ', ' + BV + ', ' + CV + ' into the formula') + '<div class="qfline">' + XV + ' = ' + SLOT + '</div>', [
-      { tip: 'Put in a, b, c', layout: 'four', wide: true, opts: lineOpts(right, wrong), ans: 'R', fill: right,
-        hint: chips([chip(XV + ' = ' + qf(), true), chip(abcH(a, b, c), true), chip('negative number' + ARR + 'put it in ( )')]),
-        explain: '<div class="exl sml">' + gen0(a, b, c, 'd') + '</div><div class="exl sml">' + abcH(a, b, c, 'd') + '</div><div class="exl sml">' + XV + ' = ' + right + '</div>' +
-          chips([chip(MINUS + BV + ' = ' + (b < 0 ? MINUS + '(' + num(b) + ')' : MINUS + num(b)), true), chip('negative number' + ARR + 'put it in ( )')]) }
+      { tip: 'Put in a, b, c', layout: 'four', wide: true, opts: slipOpts(right, wrong.filter(Boolean)), ans: 'R', fill: right, explain: '',
+        hint: ph([XV + ' = <span class="qf">' + frac(MINUS + tB(BV) + ' ± <span class="rt">√<span class="rb">' + tB(BV) + '<sup>2</sup>' + MN + '4' + tA(AV) + tC(CV) + '</span></span>', '2' + tA(AV)) + '</span>', abcH(a, b, c, 'd')], b < 0 || c < 0 ? 'Negative number: use ( )' : '') }
     ], { meta: { kind: 'qfSub', a, b, c } });
   }
   function round4() { return [genFormulaGap(), genFormulaGap(), genFormulaWhole(), genFormulaWhole(), genFormulaSub(), genFormulaSub(), genFormulaSub(), genFormulaSub()]; }
@@ -484,26 +468,28 @@ sub{font-size:.62em}
     return t === 'pos' ? [1, -3, -4] : [1, -2, 5];
   }
   const kOf = d => (d > 0 ? 'gt' : d < 0 ? 'lt' : 'eq');
+  /* a number line with 0 and Δ */
+  function dLine(d) {
+    const px = d === 0 ? 145 : 145 + Math.sign(d) * Math.min(110, 34 + Math.abs(d) * 2), t = (x, y, h, c) => '<text x="' + x + '" y="' + y + '" text-anchor="middle" font-family="Cambria,Georgia,serif" font-weight="700" font-size="17" fill="' + c + '">' + h + '</text>';
+    return '<svg viewBox="0 0 290 64"><path d="M10,40 H280 M272,34 l8,6 l-8,6" fill="none" stroke="#8EC5FF" stroke-width="3" stroke-linecap="round"/><path d="M145,32 V48" stroke="#F6EBD0" stroke-width="3"/>' + t(145, 63, '0', '#F6EBD0') + '<circle cx="' + px + '" cy="40" r="7" fill="#F4B63F" stroke="#0A1726" stroke-width="2"/>' + t(px, 22, 'Δ = ' + num(d), '#F4B63F') + '</svg>';
+  }
   function genDelta(t) {
     t = t || pick(['pos', 'zero', 'neg']);
     const [a, b, c] = deltaABC(t), d = b * b - 4 * a * c, k = kOf(d), ac4 = 4 * a * c;
     const sub = DV + ' = ' + par(b) + '<sup>2</sup> ' + MINUS + ' 4(' + num(a) + ')(' + num(c) + ')';
-    const line2 = '= ' + num(b * b) + (ac4 >= 0 ? ' ' + MINUS + ' ' + ac4 : ' + ' + (-ac4));
+    const line2 = num(b * b) + (ac4 >= 0 ? MN + ac4 : ' + ' + (-ac4)), D_T = DV + ' = ' + tB(BV) + '<sup>2</sup>' + MN + '4' + tA(AV) + tC(CV);
     const DIs = v => DV + ' = ' + num(v);
     const subL = (bb, a2, c2, op, k4) => DV + ' = ' + bb + '<sup>2</sup> ' + (op || MINUS) + ' ' + (k4 || '4') + '(' + num(a2) + ')(' + num(c2) + ')';
+    const cmp = { gt: ' &gt; 0', eq: ' = 0', lt: ' &lt; 0' };
     return mq(big(gen0(a, b, c)) + work, [
-      wstep('Put in a, b, c', sub, shuffle([b < 0 ? subL(num(b), a, c) : '', subL(par(b), a, -c), subL(par(b), a, c, '+'), subL(par(b), a, c, MINUS, '2'), subL(par(b), -a, c)]),
-        '<div class="exl sml">' + abcH(a, b, c, 'd') + '</div><div class="exl sml">' + sub + '</div>',
-        { hint: chips([chip(DELTA_F, true), chip(abcH(a, b, c), true), chip('negative number' + ARR + 'put it in ( )')]) }),
-      wstep('Work out Δ', DIs(d), [b * b + ac4, -b * b - ac4, b * b - 2 * a * c, ac4 - b * b, d + 4, d - 4].map(DIs),
-        '<div class="exl sml">' + sub + '</div><div class="exl sml">' + line2 + ' = <span class="okc">' + num(d) + '</span></div>',
-        { hint: chips([chip('work out the ( )² first'), chip('(negative)² is positive'), chip('then 4 × ' + AV + ' × ' + CV, true)]) }),
-      wstep('Δ is…?', DCLS[k], ['gt', 'eq', 'lt'].filter(x => x !== k).map(x => DCLS[x]),
-        meter(d, true) + chips([chip(num(d) + (d > 0 ? ' &gt; 0' : d < 0 ? ' &lt; 0' : ' = 0'))]),
-        { hint: chips([chip('compare ' + DV + ' with 0')]) }),
-      wstep('How many real roots?', W_(NATURE[k]), ['gt', 'eq', 'lt'].filter(x => x !== k).map(x => W_(NATURE[x])),
-        meter(d, true, [k]) + chips([chip(DCLS[k] + ARR + NATURE[k])]),
-        { hint: chips([chip('think of the graph'), chip(DV + ' tells how many times it meets the ' + XV + '-axis', true)]) })
+      wstep('Put in a, b, c', sub, shuffle([b < 0 ? [subL(num(b), a, c), 'no ( ) for ' + num(b)] : '', [subL(par(b), a, -c), 'sign of ' + CV], [subL(par(b), a, c, '+'), MINUS + ' 4' + AV + CV + ', not +'], [subL(par(b), a, c, MINUS, '2'), '4' + AV + CV + ', not 2' + AV + CV], [subL(par(b), -a, c), 'sign of ' + AV]].filter(Boolean)),
+        [D_T, abcH(a, b, c, 'd'), DV + ' = ' + tB('( ' + QM + ' )') + '<sup>2</sup>' + MN + '4' + tA('( ' + QM + ' )') + tC('( ' + QM + ' )')]),
+      wstep('Work out Δ', DIs(d), [[b * b + ac4, num(b * b) + ' + ' + par(ac4)], [-b * b - ac4, par(b) + '<sup>2</sup> is +'], [b * b - 2 * a * c, '2' + AV + CV + ', not 4' + AV + CV], [ac4 - b * b, 'wrong order: ' + B2 + ' first'], [d + 4, ''], [d - 4, '']].map(([v, s]) => [DIs(v), s]),
+        [tB(par(b) + '<sup>2</sup> = ' + QM) + GP + '4(' + num(a) + ')(' + num(c) + ') = ' + QM, DV + ' = ' + tB(QM) + MN + '( ' + QM + ' )'], '= ' + line2 + ' = ' + num(d)),
+      wstep('Δ is…?', DCLS[k], ['gt', 'eq', 'lt'].filter(x => x !== k).map(x => [DCLS[x], d ? DV + ' = ' + num(d) : '']),
+        [{ raw: '<span style="display:block;width:min(290px,72vw)">' + dLine(d) + '</span>' }], k === 'eq' ? [] : cmp[k].trim()),
+      wstep('How many real roots?', W_(NATURE[k]), ['gt', 'eq', 'lt'].filter(x => x !== k).map(x => [W_(NATURE[x]), 'this is ' + DCLS[x]]),
+        [deltaI()], '∴ ' + W_(NATURE[k]), { ask: 'How many ● on the ' + XV + '-axis?' })
     ], { meta: { kind: 'delta', a, b, c, d, k } });
   }
   function round5() { return [genDelta('neg'), genDelta('zero'), genDelta('pos'), genDelta('zero'), genDelta('neg'), genDelta('pos')]; }
@@ -511,34 +497,31 @@ sub{font-size:.62em}
    
   const WEQ = { gt: ['two distinct real roots'], eq: ['two equal real roots', 'one double real root', 'a repeated root'], lt: ['no real roots'], ge: ['real root(s)'] };
   const WGR = { gt: ['cuts the <i>x</i>-axis at two points'], eq: ['touches the <i>x</i>-axis at one point'], lt: ['does not meet the <i>x</i>-axis'], ge: ['meets the <i>x</i>-axis'] };
-  const HL = { gt: ['gt'], eq: ['eq'], lt: ['lt'], ge: ['eq', 'gt'] };
-  const WORD_HINT = () => chips([chip('think: how many times does the graph meet the ' + XV + '-axis?', true), chip('"real root(s)" means 1 OR 2')]);
+  const wordH = () => ph([deltaI()], '“real root(s)” = 1 or 2 roots');
+  const dSlip = (opts, f) => { opts.forEach(o => { if (o.o !== 'R') o.slip = f(o.o.slice(1)); }); return opts; };
   function genWordA(k) {                             
     k = k || pick(['gt', 'eq', 'lt', 'ge']);
     const g = Math.random() < 0.4, ph = pick(g ? WGR[k] : WEQ[k]);
     const stmt = g ? 'The graph of <span class="math"><b>' + YV + ' = ' + GENL + '</b></span> <b>' + ph + '</b>.' : '<span class="math"><b>' + GEN0 + '</b></span> has <b>' + ph + '</b>.';
-    const opts = fourOpts(Object.keys(DCLS).map(x => [DCLS[x], x === k ? 'R' : 'W' + x]));
-    return mq(say(stmt) + slotLine(''), [
-      { tip: 'Which Δ?', layout: 'four', opts, ans: 'R', fill: DCLS[k], hint: WORD_HINT(),
-        explain: meter(null, true, HL[k]) + chips([chip(ph + ARR + DCLS[k], true)]) }
+    const opts = dSlip(fourOpts(Object.keys(DCLS).map(x => [DCLS[x], x === k ? 'R' : 'W' + x])), x => (g ? WGR : WEQ)[x][0]);
+    return mq(say(stmt) + work, [
+      { tip: 'Which Δ?', layout: 'four', opts, ans: 'R', target: '#work', fill: DCLS[k], append: DCLS[k], why: DCLS[k], hint: wordH(), explain: '' }
     ], { meta: { kind: 'wordA', k } });
   }
   function genWordB(k) {                             
     k = k || pick(['gt', 'eq', 'lt', 'ge']);
-    const opts = fourOpts(Object.keys(WEQ).map(x => [W_(pick(WEQ[x])), x === k ? 'R' : 'W' + x]));
+    const opts = dSlip(fourOpts(Object.keys(WEQ).map(x => [W_(pick(WEQ[x])), x === k ? 'R' : 'W' + x])), x => 'this is ' + DCLS[x]);
     const right = opts.find(x => x.o === 'R').html;
-    return mq(big(DCLS[k]) + say('<span class="math"><b>' + GEN0 + '</b></span> has…') + slotLine(''), [
-      { tip: 'What does it mean?', layout: 'four', wide: true, opts, ans: 'R', fill: right, hint: WORD_HINT(),
-        explain: meter(null, true, HL[k]) + chips([chip(DCLS[k] + ARR + WEQ[k].join(' / '))]) }
+    return mq(big(DCLS[k]) + say('<span class="math"><b>' + GEN0 + '</b></span> has…') + work, [
+      { tip: 'What does it mean?', layout: 'four', wide: true, opts, ans: 'R', target: '#work', fill: right, append: right, why: '∴ ' + right, hint: wordH(), explain: '' }
     ], { meta: { kind: 'wordB', k } });
   }
   function genWordC(n) {                             
     n = n === undefined ? pick([0, 1, 2]) : n;
     const sp = curveSpec(n, pick([1, -1])), k = ['lt', 'eq', 'gt'][n];
-    const opts = fourOpts(['gt', 'eq', 'lt'].map(x => [DCLS[x], x === k ? 'R' : 'W' + x]));
-    return mq(eqDiv(YV + ' = ' + GENL) + garea(para(sp)) + say('Δ of ' + '<span class="math">' + GEN0 + '</span>?') + slotLine(''), [
-      { tip: 'Which Δ?', layout: 'four', opts, ans: 'R', right: () => { fillSlot(DCLS[k]); setG(para(sp, { hits: true })); }, hint: WORD_HINT(),
-        explain: para(sp, { dark: true, hits: true }) + meter(null, true, [k]) }
+    const opts = dSlip(fourOpts(['gt', 'eq', 'lt'].map(x => [DCLS[x], x === k ? 'R' : 'W' + x])), x => ({ gt: '2 ● on the ', eq: '1 ● on the ', lt: 'no ● on the ' }[x]) + XV + '-axis');
+    return mq(eqDiv(YV + ' = ' + GENL) + garea(para(sp)) + say('Δ of ' + '<span class="math">' + GEN0 + '</span>?') + work, [
+      { tip: 'Which Δ?', layout: 'four', opts, ans: 'R', target: '#work', fill: DCLS[k], append: DCLS[k], right: () => setG(para(sp, { hits: true })), why: [XV + W_('-intercepts') + ' = ' + n, DCLS[k]], hint: ph([deltaI()], 'Count ● on the ' + XV + '-axis'), explain: '' }
     ], { meta: { kind: 'wordC', k } });
   }
   function round6() { return shuffle([genWordC(2), genWordC(1), genWordC(0)]).concat([genWordB(), genWordB()], shuffle([genWordA('gt'), genWordA('eq'), genWordA('lt')]), [genWordA('ge')]); }
@@ -564,9 +547,9 @@ sub{font-size:.62em}
     rs.forEach(r => { const v = qv(r), lab = r.d === 1 ? num(r.n) : num(r.n) + '/' + r.d; s += '<circle cx="' + X(v) + '" cy="38" r="6.5" fill="#F4B63F" stroke="#0A1726" stroke-width="2"/><text x="' + X(v) + '" y="22" text-anchor="middle" font-size="15" fill="#0A1726" ' + f + '>' + lab + '</text>'; });
     return s + '</svg>';
   }
-  const BRK_HINT = () => chips([chip('root ' + V('a') + ARR + '(' + XV + ' ' + MINUS + ' ' + V('a') + ')', true), chip('so the sign CHANGES'), chip('root 0' + ARR + XV, true), chip("don't forget = 0")]);
-  const BRK_HINT_F = () => chips([chip('no fraction inside a bracket'), chip(XV + ' = ' + frac(V('p'), V('q')) + ARR + V('q') + XV + ' = ' + V('p') + ARR + '(' + V('q') + XV + ' ' + MINUS + ' ' + V('p') + ')', true)]);
-  const gate = (top, h) => '<div class="gate">' + top + '<b>' + h + '</b></div>';
+  const xm = v => '(' + XV + MN + v + ')';                                       // (x − (−2)): the first line of the working
+  /* 5 → x − 5 = 0 → (x − 5); then this question's roots with a ? */
+  const brkH = rs => [hi1('8') + ARR + '(' + XV + MN + hi1('8') + ')' + GP + hi1(MINUS + '8') + ARR + '(' + XV + ' + ' + hi1('8') + ')', rs.map(h => hi2(h) + ARR + '( ' + QM + ' )').join(GP)];
   function genBrk(kind) {
     kind = kind || pick(['int', 'zero', 'rep', 'frac', 'k']);
     if (kind === 'frac') {                                        
@@ -575,35 +558,30 @@ sub{font-size:.62em}
       const up = Math.abs(p) > 1 ? brQ(Q(q * Math.sign(p), Math.abs(p))) : br(1, -q * Math.sign(p));
       const right = EQ0(B1 + B2r);
       return mq(say('Roots: ' + rootTxt(r) + ' and ' + rootTxt(rm)) + garea(nline([r, rm])) + work, [
-        wstep('Bracket for ' + num(p) + '/' + q + '?', B1, [brFracBad(r), brQ(qneg(r)), up],
-          gate(XV + ' = ' + qH(r), q + XV + ' = ' + num(p)) + chips([chip('no fraction inside a bracket'), chip(q + XV + ' ' + (p > 0 ? MINUS + ' ' + p : '+ ' + (-p)) + ' = 0', true)]),
-          { hint: BRK_HINT_F() }),
-        wstep('Equation?', right, [EQ0(B1 + brQ(qneg(rm))), EQ0(brQ(qneg(r)) + B2r), B1 + B2r, EQ0(up + B2r)],
-          '<div class="gates">' + gate(XV + ' = ' + qH(r), B1) + gate(XV + ' = ' + qH(rm), B2r) + '</div><div class="exl sml">' + right + '</div>',
-          { hint: BRK_HINT() })
+        wstep('Bracket for ' + num(p) + '/' + q + '?', B1, [[brFracBad(r), 'no fraction in the bracket'], [brQ(qneg(r)), 'sign'], [up, num(q) + ' and ' + Math.abs(p) + ' swapped']],
+          [XV + ' = ' + frac(hi2('7'), hi1('9')) + ARR + hi1('9') + XV + ' = ' + hi2('7') + ARR + '(' + hi1('9') + XV + MN + hi2('7') + ')', XV + ' = ' + qH(r) + ARR + hi1(QM) + XV + ' = ' + hi2(QM) + ARR + '( ' + QM + ' )'], [XV + ' = ' + qH(r), q + XV + ' = ' + num(p), B1.slice(1, -1) + ' = 0'], { append: B1 }),
+        wstep('Equation?', right, [[EQ0(B1 + brQ(qneg(rm))), 'sign of ' + num(m)], [EQ0(brQ(qneg(r)) + B2r), 'sign of ' + num(p)], [B1 + B2r, '= 0 is lost'], [EQ0(up + B2r), num(q) + ' and ' + Math.abs(p) + ' swapped']],
+          brkH([num(m)]).concat(hi1(B1) + '( ' + QM + ' ) = 0'))
       ], { meta: { kind: 'brk', type: 'frac', roots: [qv(r), m], brs: [[q, -p], [1, -m]] } });
     }
     let rs, right, wrong, brs, label;
     if (kind === 'k') {                                           
       const a = NZ(-9, 9), neg = Math.random() < 0.4, Ba = brQ(Q(a));
       right = EQ0(Ba + brK(neg));
-      wrong = [EQ0(brQ(Q(-a)) + brK(neg)), EQ0(Ba + brK(!neg)), EQ0(brQ(Q(-a)) + brK(!neg)), Ba + brK(neg)];
+      wrong = [[EQ0(brQ(Q(-a)) + brK(neg)), 'sign of ' + num(a)], [EQ0(Ba + brK(!neg)), 'sign of ' + KV], [EQ0(brQ(Q(-a)) + brK(!neg)), 'signs'], [Ba + brK(neg), '= 0 is lost']]; const kH = (neg ? MINUS : '') + KV;
       label = 'Roots: ' + rootTxt(Q(a)) + ' and <b>' + (neg ? MINUS : '') + KV + '</b>';
-      return mq(say(label) + slotLine(''), [
-        { tip: 'Which equation?', layout: 'four', wide: true, opts: lineOpts(right, shuffle(wrong)), ans: 'R', fill: right, hint: BRK_HINT(),
-          explain: '<div class="gates">' + gate(XV + ' = ' + num(a), Ba) + gate(XV + ' = ' + (neg ? MINUS : '') + KV, brK(neg)) + '</div>' + chips([chip('treat ' + KV + ' like a number', true)]) }
+      return mq(say(label) + work, [
+        wstep('Which equation?', right, shuffle(wrong), brkH([num(a), kH]), (a < 0 || neg ? [EQ0(xm(par(a)) + xm(neg ? '(' + kH + ')' : kH))] : []).concat(right), { fill: right })
       ], { meta: { kind: 'brk', type: 'k', a, neg } });
     }
-    if (kind === 'zero') { const q = NZ(-9, 9); rs = [Q(0), Q(q)]; right = EQ0(XV + brQ(Q(q))); wrong = [EQ0(XV + brQ(Q(-q))), EQ0(brQ(Q(q))), XV + brQ(Q(q)), EQ0(brQ(Q(1)) + brQ(Q(q)))]; brs = [[1, 0], [1, -q]]; }
-    else if (kind === 'rep') { const p = NZ(-9, 9); rs = [Q(p), Q(p)]; right = EQ0(brQ(Q(p)) + '<sup>2</sup>'); wrong = [EQ0(brQ(Q(-p)) + '<sup>2</sup>'), EQ0(brQ(Q(p)) + brQ(Q(-p))), brQ(Q(p)) + '<sup>2</sup>', EQ0(brQ(Q(p)))]; brs = [[1, -p], [1, -p]]; }
+    if (kind === 'zero') { const q = NZ(-9, 9); rs = [Q(0), Q(q)]; right = EQ0(XV + brQ(Q(q))); wrong = [[EQ0(XV + brQ(Q(-q))), 'sign of ' + num(q)], [EQ0(brQ(Q(q))), 'the root 0 is lost'], [XV + brQ(Q(q)), '= 0 is lost'], [EQ0(brQ(Q(1)) + brQ(Q(q))), 'this is root 1, not 0']]; brs = [[1, 0], [1, -q]]; }
+    else if (kind === 'rep') { const p = NZ(-9, 9); rs = [Q(p), Q(p)]; right = EQ0(brQ(Q(p)) + '<sup>2</sup>'); wrong = [[EQ0(brQ(Q(-p)) + '<sup>2</sup>'), 'sign'], [EQ0(brQ(Q(p)) + brQ(Q(-p))), 'the same bracket two times'], [brQ(Q(p)) + '<sup>2</sup>', '= 0 is lost'], [EQ0(brQ(Q(p))), 'repeated: two brackets']]; brs = [[1, -p], [1, -p]]; }
     else { let p, q; do { p = NZ(-9, 9); q = NZ(-9, 9); } while (Math.abs(p) === Math.abs(q) || Math.abs(p - q) < 2); if (p > q && Math.random() < 0.5) [p, q] = [q, p];
       rs = [Q(p), Q(q)]; const Bp = brQ(rs[0]), Bq = brQ(rs[1]);
-      right = EQ0(Bp + Bq); wrong = [EQ0(brQ(Q(-p)) + brQ(Q(-q))), EQ0(brQ(Q(-p)) + Bq), EQ0(Bp + brQ(Q(-q))), Bp + Bq]; brs = [[1, -p], [1, -q]]; }
+      right = EQ0(Bp + Bq); wrong = [[EQ0(brQ(Q(-p)) + brQ(Q(-q))), 'signs'], [EQ0(brQ(Q(-p)) + Bq), 'sign of ' + num(p)], [EQ0(Bp + brQ(Q(-q))), 'sign of ' + num(q)], [Bp + Bq, '= 0 is lost']]; brs = [[1, -p], [1, -q]]; }
     const rep = kind === 'rep';
-    return mq(say(rep ? 'Root: ' + rootTxt(rs[0]) + ' <b>(repeated)</b>' : 'Roots: ' + rootTxt(rs[0]) + ' and ' + rootTxt(rs[1])) + garea(nline(rep ? [rs[0]] : rs)) + slotLine(''), [
-      { tip: 'Which equation?', layout: 'four', wide: true, opts: lineOpts(right, shuffle(wrong)), ans: 'R', fill: right,
-        hint: chips([chip('root ' + V('a') + ARR + '(' + XV + ' ' + MINUS + ' ' + V('a') + ')', true), chip('so the sign CHANGES')].concat(kind === 'zero' ? [chip('root 0' + ARR + XV, true)] : rep ? [chip('repeated' + ARR + 'the same bracket twice')] : []).concat([chip("don't forget = 0")])),
-        explain: '<div class="gates">' + (rep ? [rs[0]] : rs).map(r => gate(XV + ' = ' + qH(r), brQ(r))).join('') + '</div><div class="exl sml">' + right + '</div>' + (rep ? chips([chip('repeated' + ARR + '( )<sup>2</sup>')]) : '') }
+    return mq(say(rep ? 'Root: ' + rootTxt(rs[0]) + ' <b>(repeated)</b>' : 'Roots: ' + rootTxt(rs[0]) + ' and ' + rootTxt(rs[1])) + garea(nline(rep ? [rs[0]] : rs)) + work, [
+      wstep('Which equation?', right, shuffle(wrong), brkH(rs.map(r => num(r.n))), (rs.some(r => r.n <= 0) || rep ? [EQ0(rs.map(r => xm(par(r.n))).join(''))] : []).concat(right), { fill: right })
     ], { meta: { kind: 'brk', type: kind, roots: rs.map(qv), brs } });
   }
   function round8() { return [genBrk('int'), genBrk('int'), genBrk('zero'), genBrk('rep'), genBrk('k'), genBrk('k'), genBrk('frac'), genBrk('frac')]; }
@@ -611,7 +589,9 @@ sub{font-size:.62em}
    
   const AL = '<i>α</i>', BE = '<i>β</i>', SUMG = AL + ' + ' + BE, PRODG = AL + BE;
   const SPF = { sum: [MINUS + frac(BV, AV), frac(BV, AV), frac(CV, AV), MINUS + frac(CV, AV)], prod: [frac(CV, AV), MINUS + frac(CV, AV), MINUS + frac(BV, AV), frac(BV, AV)] };
-  const SP_HINT = () => chips([chip('sum of roots: uses ' + BV + ' and ' + AV, true), chip('product of roots: uses ' + CV + ' and ' + AV, true), chip('only ONE of them has a minus sign')]);
+  /* the rule seen in one example: x² − 5x + 6 = 0 has roots 2 and 3 */
+  const SP_EG = sum => ['(' + XV + MN + '2)(' + XV + MN + '3) = 0' + ARR + X2 + MN + hi1('5') + XV + ' + ' + hi2('6') + ' = 0', sum ? '2 + 3 = ' + hi1('5') + GP + BV + ' = ' + hi1(MINUS + '5') : '2 × 3 = ' + hi2('6') + GP + CV + ' = ' + hi2('6')];
+  const SUM_T = L => L(MINUS + frac(tB(BV), tA(AV))), PRO_T = L => L(frac(tC(CV), tA(AV)));
   const constT = c => (c ? (c < 0 ? ' ' + MINUS + ' ' + Math.abs(c) : ' + ' + c) : '');
   const coefT = (a, v) => (a === 1 ? '' : a) + v;
   function genSP(kind, simple) {
@@ -627,40 +607,34 @@ sub{font-size:.62em}
         const eq = coefT(a, X2) + ' + ' + KV + XV + constT(c) + ' = 0';
         const kHas = a === 1 ? MINUS + KV : MINUS + frac(KV, a), kPos = a === 1 ? KV : frac(KV, a);
         return mq(big(eq) + head + say(greek ? SUMG + ' = <b>' + num(s0) + '</b>' : 'The sum of roots is <b>' + num(s0) + '</b>.') + work, [
-          wstep('Sum in terms of k?', L_(kHas), [L_(kPos), L_(qH(Q(c, a))), L_(qH(Q(-c, a)))],
-            '<div class="exl sml">' + AV + ' = ' + a + ', ' + BV + ' = ' + KV + '</div><div class="exl sml">' + L_(MINUS + frac(BV, AV) + ' = ' + kHas) + '</div>', { hint: SP_HINT() }),
-          wstep('So k = ?', KV + ' = ' + num(k), [num(-k), num(s0), num(-s0), num(k + a)].map(v => KV + ' = ' + v),
-            '<div class="exl sml">' + kHas + ' = ' + num(s0) + ARR + KV + ' = <span class="okc">' + num(k) + '</span></div>',
-            { hint: chips([chip('which ' + KV + ' makes it true?', true), chip('watch the minus sign')]) })
+          wstep('Sum in terms of k?', L_(kHas), [[L_(kPos), 'the ' + MINUS + ' is lost'], [L_(qH(Q(c, a))), num(c) + ' is ' + CV], [L_(qH(Q(-c, a))), num(c) + ' is ' + CV]], [SUM_T(L_), tA(AV + ' = ' + a) + ', ' + tB(BV + ' = ' + QM) + ', ' + tC(CV + ' = ' + num(c))]),
+          wstep('So k = ?', KV + ' = ' + num(k), [-k, s0, -s0, k + a].map(v => [KV + ' = ' + num(v), (a === 1 ? MINUS + par(v) : MINUS + frac(num(v), a)) + ' = ' + qH(Q(-v, a))]), [kHas + ' = ' + num(s0), a === 1 ? KV + ' = ' + QM : MINUS + KV + ' = ' + num(s0) + ' × ' + a + ' = ' + QM], [kHas + ' = ' + num(s0), KV + ' = ' + num(k)])
         ], { meta: { kind: 'sp', type: 'ksum', a, k, c, s: s0 } });
       }
       const a = pick([1, 2, 3]), p0 = NZ(-6, 6), k = a * p0; let b; do { b = NZ(-9, 9); } while (Math.abs(b) === Math.abs(k) || Math.abs(b) === a);
       const eq = coefT(a, X2) + (b < 0 ? ' ' + MINUS + ' ' : ' + ') + coefT(Math.abs(b), XV) + ' + ' + KV + ' = 0';
       const kHas = a === 1 ? KV : frac(KV, a), kNeg = a === 1 ? MINUS + KV : MINUS + frac(KV, a);
       return mq(big(eq) + head + say(greek ? PRODG + ' = <b>' + num(p0) + '</b>' : 'The product of roots is <b>' + num(p0) + '</b>.') + work, [
-        wstep('Product in terms of k?', L_(kHas), [L_(kNeg), L_(qH(Q(-b, a))), L_(qH(Q(b, a)))],
-          '<div class="exl sml">' + AV + ' = ' + a + ', ' + CV + ' = ' + KV + '</div><div class="exl sml">' + L_(frac(CV, AV) + ' = ' + kHas) + '</div>', { hint: SP_HINT() }),
-        wstep('So k = ?', KV + ' = ' + num(k), [num(-k), num(p0 + a), num(-p0), a > 1 ? num(p0) : num(k + 2)].map(v => KV + ' = ' + v),
-          '<div class="exl sml">' + kHas + ' = ' + num(p0) + ARR + KV + ' = <span class="okc">' + num(k) + '</span></div>',
-          { hint: chips([chip('which ' + KV + ' makes it true?', true)]) })
+        wstep('Product in terms of k?', L_(kHas), [[L_(kNeg), 'no ' + MINUS + ' for the product'], [L_(qH(Q(-b, a))), num(b) + ' is ' + BV], [L_(qH(Q(b, a))), num(b) + ' is ' + BV]], [PRO_T(L_), tA(AV + ' = ' + a) + ', ' + tB(BV + ' = ' + num(b)) + ', ' + tC(CV + ' = ' + QM)]),
+        wstep('So k = ?', KV + ' = ' + num(k), [-k, p0 + a, -p0, a > 1 ? p0 : k + 2].map(v => [KV + ' = ' + num(v), (a === 1 ? '' : num(v) + ' ÷ ' + a + ' = ') + qH(Q(v, a)) + ', not ' + num(p0)]), a === 1 ? [L_(KV), L_(num(p0))] : [kHas + ' = ' + num(p0), KV + ' = ' + num(p0) + ' × ' + QM], (a === 1 ? [] : [kHas + ' = ' + num(p0)]).concat(KV + ' = ' + num(k)))
       ], { meta: { kind: 'sp', type: 'kprod', a, k, b, p: p0 } });
     }
     let a, b, c;
     do { a = simple ? 1 : pick([1, 2, 3, 4]); b = NZ(-9, 9); c = NZ(-9, 9); } while (Math.abs(b) === Math.abs(c) || a === Math.abs(b) || a === Math.abs(c));
     const val = isSum ? Q(-b, a) : Q(c, a);
-    const wrongV = isSum ? [Q(b, a), Q(c, a), Q(-c, a), Q(-b)] : [Q(-c, a), Q(-b, a), Q(b, a), Q(c)];
+    const wrongV = isSum ? [[Q(b, a), 'the ' + MINUS + ' is lost'], [Q(c, a), 'this is the product'], [Q(-c, a), CV + ' is for the product'], [Q(-b), 'not ÷ ' + a]] : [[Q(-c, a), 'no ' + MINUS + ' for the product'], [Q(-b, a), 'this is the sum'], [Q(b, a), BV + ' is for the sum'], [Q(c), 'not ÷ ' + a]];
+    const mid = isSum ? MINUS + frac(num(b), a) : frac(num(c), a), ownS = isSum ? ['the ' + MINUS + ' is lost', 'this is the product', CV + ' is for the product'] : ['no ' + MINUS + ' for the product', 'this is the sum', BV + ' is for the sum'];
     return mq(big(gen0(a, b, c, 'l')) + head + work, [
-      wstep(isSum ? 'Sum of roots: which?' : 'Product of roots: which?', L_(F[0]), F.slice(1).map(L_),
-        '<div class="exl sml">' + L_(F[0]) + '</div>', { hint: SP_HINT() }),
-      wstep('Work it out', L_(qH(val)), wrongV.map(v => L_(qH(v))),
-        '<div class="exl sml">' + abcH(a, b, c, 'd') + '</div><div class="exl sml">' + L_((isSum ? MINUS + frac(par(b), a) : frac(num(c), a)) + ' = <span class="okc">' + qH(val) + '</span>') + '</div>',
-        { hint: chips([chip(abcH(a, b, c), true), chip('put them in'), chip('a fraction: simplify it')]) })
+      wstep(isSum ? 'Sum of roots: which?' : 'Product of roots: which?', L_(F[0]), F.slice(1).map((f, i) => [L_(f), ownS[i]]), SP_EG(isSum)),
+      wstep('Work it out', L_(qH(val)), wrongV.map(([v, s]) => [L_(qH(v)), s]),
+        [abcH(a, b, c, 'd'), isSum ? L_(MINUS + frac(tB('( ' + QM + ' )'), tA(QM))) : L_(frac(tC(QM), tA(QM)))], (mid === qH(val) ? [] : ['= ' + mid]).concat('= ' + qH(val)))
     ], { meta: { kind: 'sp', type: kind, a, b, c, val: qv(val) } });
   }
   function round9() { return [genSP('sum', true), genSP('prod', true), genSP('sum', true), genSP('prod', true), genSP('sum'), genSP('prod'), genSP('ksum'), genSP('kprod')]; }
 
    
   const ME_F = X2 + ' ' + MINUS + ' (sum)' + XV + ' + (product) = 0';
+  const S_ = hi1(W_('sum')), P_2 = hi2(W_('product')), ME_H = X2 + MN + '( ' + S_ + ' )' + XV + ' + ( ' + P_2 + ' ) = 0';
   function mePair() {
     for (let t = 0; t < 500; t++) {
       const p = NZ(-5, 5), q = NZ(-5, 5), s0 = p + q, P0 = p * q;
@@ -673,29 +647,25 @@ sub{font-size:.62em}
     kind = kind || 'norm';
     const [p, q] = mePair(), s0 = p + q, P0 = p * q;
     const roots = say('Roots: ' + rootTxt(Q(p)) + ' and ' + rootTxt(Q(q)));
-    const sumStep = wstep('Sum of roots?', 'sum = ' + num(s0), [num(-s0), num(p - q), num(q - p), num(P0)].map(v => 'sum = ' + v),
-      '<div class="exl sml">sum = ' + par(p) + ' + ' + par(q) + ' = <span class="okc">' + num(s0) + '</span></div>', { hint: chips([chip('sum: ADD the two roots'), chip('watch the signs')]) });
-    const prodStep = wstep('Product of roots?', 'product = ' + num(P0), [num(-P0), num(s0), num(P0 + 1), num(P0 - 1)].map(v => 'product = ' + v),
-      '<div class="exl sml">product = ' + par(p) + ' × ' + par(q) + ' = <span class="okc">' + num(P0) + '</span></div>', { hint: chips([chip('product: MULTIPLY the two roots'), chip('(−) × (−) = (+)')]) });
+    const lineS = W_('Sum') + ' = ' + num(p) + ' + ' + par(q) + ' = ' + num(s0), lineP = W_('Product') + ' = ' + num(p) + ' × ' + par(q) + ' = ' + num(P0);
+    const sumStep = wstep('Sum of roots?', 'sum = ' + num(s0), [[-s0, 'sign'], [p - q, MINUS + ' , not +'], [q - p, MINUS + ' , not +'], [P0, 'this is the product']].map(([v, s]) => ['sum = ' + num(v), s]), [S_ + ' = ' + pw_('root + root'), num(p) + ' + ' + par(q) + ' = ' + QM], lineS);
+    const prodStep = wstep('Product of roots?', 'product = ' + num(P0), [[-P0, 'sign'], [s0, 'this is the sum'], [P0 + 1, ''], [P0 - 1, '']].map(([v, s]) => ['product = ' + num(v), s]), [P_2 + ' = ' + pw_('root × root'), num(p) + ' × ' + par(q) + ' = ' + QM].concat(p < 0 || q < 0 ? ['(' + MINUS + ')(' + MINUS + ') = +' + GP + '(+)(' + MINUS + ') = ' + MINUS] : []), lineP);
     if (kind === 'ks') {                                          
       return mq(roots + big(X2 + ' + ' + KV + XV + constT(P0) + ' = 0') + work, [sumStep,
-        wstep('So k = ?', KV + ' = ' + num(-s0), [num(s0), num(P0), num(-P0)].map(v => KV + ' = ' + v),
-          '<div class="exl sml">' + ME_F + '</div><div class="exl sml">' + gen0(1, -s0, P0) + ARR + KV + ' = <span class="okc">' + num(-s0) + '</span></div>',
-          { hint: chips([chip(ME_F, true), chip('compare the ' + XV + ' terms', true)]) })
+        wstep('So k = ?', KV + ' = ' + num(-s0), [[s0, 'the ' + MINUS + ' is lost'], [P0, 'this is the product'], [-P0, 'look at the ' + XV + ' term']].map(([v, s]) => [KV + ' = ' + num(v), s]),
+          [ME_H, X2 + hi1(' + ' + KV) + XV + constT(P0) + ' = 0', hi1(KV) + ' = ' + MINUS + '( ' + S_ + ' ) = ' + QM], [KV + ' = ' + MINUS + (s0 < 0 ? par(s0) : s0)].concat(s0 < 0 ? KV + ' = ' + num(-s0) : []))
       ], { meta: { kind: 'me', type: 'ks', p, q, k: -s0 } });
     }
     if (kind === 'kp') {                                          
       return mq(roots + big(gen0(1, -s0, 0).replace(' = 0', '') + ' + ' + KV + ' = 0') + work, [prodStep,
-        wstep('So k = ?', KV + ' = ' + num(P0), [num(-P0), num(s0), num(-s0)].map(v => KV + ' = ' + v),
-          '<div class="exl sml">' + ME_F + '</div><div class="exl sml">' + gen0(1, -s0, P0) + ARR + KV + ' = <span class="okc">' + num(P0) + '</span></div>',
-          { hint: chips([chip(ME_F, true), chip('compare the numbers alone')]) })
+        wstep('So k = ?', KV + ' = ' + num(P0), [[-P0, 'sign'], [s0, 'this is the sum'], [-s0, 'look at the number alone']].map(([v, s]) => [KV + ' = ' + num(v), s]),
+          [ME_H, gen0(1, -s0, 0).replace(' = 0', '') + hi2(' + ' + KV) + ' = 0'], KV + ' = ' + num(P0))
       ], { meta: { kind: 'me', type: 'kp', p, q, k: P0 } });
     }
     const right = gen0(1, -s0, P0);
     return mq(roots + work, [sumStep, prodStep,
-      wstep('Equation?', right, [gen0(1, s0, P0), gen0(1, -s0, -P0), gen0(1, -P0, s0), gen0(1, s0, -P0)],
-        '<div class="exl sml">' + ME_F + '</div><div class="exl sml">' + X2 + ' ' + MINUS + ' (' + num(s0) + ')' + XV + ' + (' + num(P0) + ') = 0</div><div class="exl sml"><span class="okc">' + right + '</span></div>',
-        { hint: chips([chip(ME_F, true), chip('MINUS the sum, PLUS the product')]) })
+      wstep('Equation?', right, [[gen0(1, s0, P0), 'sign of the ' + XV + ' term'], [gen0(1, -s0, -P0), 'sign of the number'], [gen0(1, -P0, s0), 'sum and product swapped'], [gen0(1, s0, -P0), 'signs']],
+        [ME_H, S_ + ' = ' + hi1(num(s0)) + GP + P_2 + ' = ' + hi2(num(P0)), X2 + MN + '( ' + hi1(QM) + ' )' + XV + ' + ( ' + hi2(QM) + ' ) = 0'], [X2 + MN + '(' + num(s0) + ')' + XV + ' + (' + num(P0) + ') = 0', right])
     ], { meta: { kind: 'me', type: 'norm', p, q } });
   }
   function round10() { return [genME(), genME(), genME(), genME('kp'), genME('ks'), genME()]; }

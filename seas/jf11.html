@@ -67,16 +67,9 @@ b.n{font-family:var(--round);font-size:.6em;color:#2A6FB8;margin-left:8px;font-s
   const big = h => '<div class="expr sm qtop">' + h + '</div>';
   const ask = h => '<div class="expr sm">' + h + '</div>';
   const work = '<div class="work" id="work"></div>';
-  const lines = l => l.map(h => '<div class="exl sml">' + h + '</div>').join('');
-  function appendWork(html, cls) {
-    const w = $('#work'); if (!w) return;
-    $$('.wl', w).forEach(l => l.classList.add('old'));
-    w.insertAdjacentHTML('beforeend', '<div class="wl new' + (cls ? ' ' + cls : '') + '">' + html + '</div>');
-  }
-  /* one step: question, right answer, wrong answers, tips (never the answer), working (shown after two wrong tries) */
-  const st = (tip, right, wrong, hint, expl, extra) => Object.assign({ tip, layout: 'four', wide: true, target: '#work', opts: lineOpts(right, wrong), ans: 'R', append: right,
-    hint: chips(hint.map(h => chip(h, true))), explain: lines(expl && expl.length ? expl : [ok(right)]) }, extra || {});
-  const lab = (name, s) => Object.assign(s, { append: W_(name) + ' = ' + s.append });      // working line with a name: Profit = $20
+  const st = msStep;                                                   // tip, right, wrong [html, slip], hint rows, working: see core
+  /* working lines with a name: Profit = 50 − 40, then = $10 */
+  const lab = (name, s) => { const n = W_(name) + ' = '; return Object.assign(s, { append: n + s.append, why: s.why.map((h, i) => (i ? '= ' : n) + h) }); };
   const qn = (board, list, meta) => mq(board + work, [].concat(list), { meta: meta || {} });
   /* 3x² − x + 5 : [[3, x²], [−1, x], [5, '']] */
   function ex(terms) {
@@ -109,82 +102,105 @@ b.n{font-family:var(--round);font-size:.6em;color:#2A6FB8;margin-left:8px;font-s
     return { A, B, C, s: ln(...A, ...B) + ln(...B, ...C) + ln(...C, ...A) };
   }
   const RS = W_;
+  /* small pictures of the rules, for the hints: angle a gold-blue, angle b orange */
+  const mini = (body, h) => ({ raw: '<svg class="mini" viewBox="0 0 200 ' + (h || 100) + '">' + body + '</svg>' });
+  const aB = hi2(V('a')), bO = hi1(V('b')), cC = V('c');
+  const mSt = mini(ln(12, 80, 188, 80) + ln(100, 80, 145, 18) + an(100, 80, 54, 180, 'a') + an(100, 80, 0, 54, 'b', true, 26), 98),
+    mOpp = mini(ln(25, 82, 175, 18) + ln(25, 18, 175, 82) + an(100, 50, -23, 23, 'a', false, 30) + an(100, 50, 157, 203, 'b', true, 30)),
+    mPt = mini(ln(100, 52, 165, 52) + ln(100, 52, 62, 8) + ln(100, 52, 70, 98) + an(100, 52, 0, 131, 'a', false, 18) + an(100, 52, 131, 237, 'b', true, 18) + an(100, 52, 237, 360, 'c', false, 18), 106);
+  const mPar = k => {
+    const t = 62, e = 34 / Math.tan(rad(t)), P = [100 + e / 2, 30], Q0 = [100 - e / 2 - 5, 78], x = y => P[0] - (y - 30) / Math.tan(rad(t));
+    const far = ln(20, 30, 180, 30, '#B9AF93') + ln(20, 78, 180, 78, '#B9AF93') + ln(x(5), 5, x(103), 103, '#B9AF93'), hv = k === 'corr' ? ln(...P, 180, 30, INKC, 5) + ln(x(78), 78, 180, 78, INKC, 5) + ln(x(5), 5, x(103), 103, INKC, 5) : k === 'alt' ? ln(...P, 20, 30, INKC, 5) + ln(x(78), 78, 180, 78, INKC, 5) + ln(...P, x(78), 78, INKC, 5) : ln(...P, 180, 30, INKC, 5) + ln(x(78), 78, 180, 78, INKC, 5) + ln(...P, x(78), 78, INKC, 5);
+    return mini(far + hv + (k === 'corr' ? an(...P, 0, t, 'a', false, 15) : k === 'alt' ? an(...P, 180, 180 + t, 'a', false, 15) : an(...P, 180 + t, 360, 'a', false, 13)) + an(x(78), 78, 0, t, 'b', true, 15), 108);
+  };
+  const mTri = (() => { const T = tri(52, 44, 30, 140, 74), sh = 165 - 90, up = p => [p[0], p[1] - sh]; const A = up(T.A), B = up(T.B), C = up(T.C); return ext => mini(ln(...A, ...B) + ln(...B, ...C) + ln(...C, ...A) + (ext ? ln(...C, 194, C[1]) + an(...A, 232, 316, 'a', false, 14) + an(...B, 0, 52, 'b', true, 18) + an(...C, 0, 136, 'c', false, 14) : an(...A, 232, 316, 'a', false, 14) + an(...B, 0, 52, 'b', true, 18) + an(...C, 136, 180, 'c', false, 22)), 100); })();
+  const mIso = mini(ln(100, 12, 50, 90) + ln(100, 12, 150, 90) + ln(50, 90, 150, 90) + ln(69, 47, 81, 55, KC, 4) + ln(131, 47, 119, 55, KC, 4) + an(50, 90, 0, 57, 'a', false, 16) + an(150, 90, 123, 180, 'a', false, 16), 102);
+
+  const got = (n, l) => [X + ' = ' + l, xIs(n)];                                  // x = 180° − 50°, then x = 130°
+  const chk = (l, tot) => v => [xIs(v), deg(v) + l.map(k => ' + ' + deg(k)).join('') + ' = ' + deg(v + l.reduce((p, q) => p + q, 0))];   // slip: put it back
 
   /* ---------- 1 Angles on lines ---------- */
   function genLine(kind) {
-    const cx = 160, cy = kind === 'st' ? 150 : 95;
+    const cx = 160, cy = kind === 'st' ? 150 : 95, S = a => X + ' + ' + deg(a);
     if (kind === 'st') {
       let a; do { a = 5 * ri(7, 29); } while (a === 90); const x = 180 - a, m = Math.random() < .5, t = m ? 180 - a : a;    // known angle on the left or right
       const [cx1, cy1] = [cx + 120 * Math.cos(rad(t)), cy - 120 * Math.sin(rad(t))], K1 = m ? [t, 180] : [0, t], X1 = m ? [0, t] : [t, 180];
       return qn(fig(ln(20, cy, 300, cy) + ln(cx, cy, cx1, cy1) + an(cx, cy, ...K1, deg(a)) + an(cx, cy, ...X1, 'x', true), 180), [
-        st('Which one is right?', X + ' + ' + deg(a) + ' = 180°', [X + ' = ' + deg(a), X + ' + ' + deg(a) + ' = 90°', X + ' + ' + deg(a) + ' = 360°'], ['the two angles make a STRAIGHT line'], ['adj. ∠s on st. line']),
-        st('So x = ?', xIs(x), [a, x + 10, x - 10, 360 - a].map(xIs), ['180 − ' + a], ['180' + MN + a + ' = ' + x])], { kind: 'line' });
+        st('Which one is right?', S(a) + ' = 180°', [[X + ' = ' + deg(a), 'they are not equal'], [S(a) + ' = 90°', '90° is a right angle ∟'], [S(a) + ' = 360°', '360° is a full turn ↻']], [mSt, aB + ' + ' + bO + ' = 180°'], S(a) + ' = 180°' + rsn('adj. ∠s on st. line')),
+        st('So x = ?', xIs(x), [a, x + 10, x - 10, 360 - a].map(chk([a])), [S(a) + ' = 180°', X + ' = 180°' + MN + QM], got(x, '180°' + MN + deg(a)))], { kind: 'line' });
     }
     if (kind === 'opp') {
       let a; do { a = 5 * ri(7, 29); } while (a === 90); const u = [Math.cos(rad(a)) * 110, Math.sin(rad(a)) * 85 / Math.max(.6, Math.sin(rad(a)))];
       const L = 90 / Math.sin(rad(a)) > 130 ? 130 : 90 / Math.sin(rad(a)), px = L * Math.cos(rad(a)), py = L * Math.sin(rad(a));
       return qn(fig(ln(20, cy, 300, cy) + ln(cx - px, cy + py, cx + px, cy - py) + an(cx, cy, 0, a, deg(a)) + an(cx, cy, 180, 180 + a, 'x', true)), [
-        st('Which one is right?', X + ' = ' + deg(a), [X + ' + ' + deg(a) + ' = 180°', X + ' + ' + deg(a) + ' = 90°', X + ' + ' + deg(a) + ' = 360°'], ['the two angles are OPPOSITE each other'], ['vert. opp. ∠s'])], { kind: 'line' });
+        st('Which one is right?', X + ' = ' + deg(a), [[S(a) + ' = 180°', '180° is for a straight line'], [S(a) + ' = 90°', '90° is a right angle ∟'], [S(a) + ' = 360°', '360° is a full turn ↻']], [mOpp, aB + ' = ' + bO], X + ' = ' + deg(a) + rsn('vert. opp. ∠s'))], { kind: 'line' });
     }
     let a, b; do { a = 10 * ri(8, 14); b = 10 * ri(8, 14); } while (a + b < 180 || a + b > 280 || a === b); const x = 360 - a - b;
-    const ray = t => ln(cx, cy, cx + 85 * Math.cos(rad(t)), cy - 85 * Math.sin(rad(t)));
+    const ray = t => ln(cx, cy, cx + 85 * Math.cos(rad(t)), cy - 85 * Math.sin(rad(t))), S2 = S(a) + ' + ' + deg(b);
     return qn(fig(ray(0) + ray(a) + ray(a + b) + an(cx, cy, 0, a, deg(a)) + an(cx, cy, a, a + b, deg(b)) + an(cx, cy, a + b, 360, 'x', true)), [
-      st('Which one is right?', X + ' + ' + deg(a) + ' + ' + deg(b) + ' = 360°', [X + ' + ' + deg(a) + ' + ' + deg(b) + ' = 180°', X + ' = ' + deg(a) + ' + ' + deg(b), X + ' = ' + deg(a) + MN + deg(b)], ['the angles go all the way ROUND a point'], ['∠s at a pt.']),
-      st('So x = ?', xIs(x), [x + 10, x - 10, x + 20].map(xIs), ['360 − (' + a + ' + ' + b + ')'], ['360' + MN + (a + b) + ' = ' + x])], { kind: 'line' });
+      st('Which one is right?', S2 + ' = 360°', [[S2 + ' = 180°', '180° is for a straight line'], [X + ' = ' + deg(a) + ' + ' + deg(b), ''], [X + ' = ' + deg(a) + MN + deg(b), '']], [mPt, aB + ' + ' + bO + ' + ' + cC + ' = 360°'], S2 + ' = 360°' + rsn('∠s at a pt.')),
+      st('So x = ?', xIs(x), [x + 10, x - 10, x + 20].map(chk([a, b])), [X + ' + ' + deg(a + b) + ' = 360°', X + ' = 360°' + MN + QM], got(x, '360°' + MN + deg(a) + MN + deg(b)))], { kind: 'line' });
   }
 
   /* ---------- 2 Parallel lines ---------- */
-  const REL = { corr: 'corr. ∠s', alt: 'alt. ∠s', int: 'int. ∠s' };
+  const REL = { corr: 'corr. ∠s', alt: 'alt. ∠s', int: 'int. ∠s' }, LET = { corr: 'F', alt: 'Z', int: 'C' };
+  const lets = ks => ks.map(k => hi1(LET[k]) + ARR + pw_(REL[k])).join(GP);
   function genParl(kind) {
     let a; do { a = 5 * ri(9, 27); } while (a === 90); const y1 = 55, y2 = 140, dx = (y2 - y1) / Math.tan(rad(a)) / 2, P = [160 + dx, y1], Q0 = [160 - dx, y2], e = 45 / Math.tan(rad(a));
     const arrow = y => '<path d="M262,' + (y - 6) + ' l9,6 l-9,6" fill="none" stroke="' + INKC + '" stroke-width="2.4"/>';
-    const same = kind !== 'int', k = same ? a : 180 - a, x = a;
+    const same = kind !== 'int', k = same ? a : 180 - a, x = a, S = X + ' + ' + deg(k), R = same ? X + ' = ' + deg(k) : S + ' = 180°';
     const known = kind === 'corr' ? an(...P, 0, a, deg(a)) : kind === 'alt' ? an(...P, 180, 180 + a, deg(a)) : an(...P, 180 + a, 360, deg(180 - a));
+    const bothIn = kind === 'corr' ? 'not between the lines' : 'between the lines';
     return qn(fig(ln(30, y1, 290, y1) + ln(30, y2, 290, y2) + arrow(y1) + arrow(y2) + ln(Q0[0] - e, y2 + 45, P[0] + e, y1 - 45) + known + an(...Q0, 0, a, 'x', true)), [
-      st('What kind of angles?', RS(REL[kind]), Object.keys(REL).filter(q => q !== kind).map(q => RS(REL[q])).concat([RS('vert. opp. ∠s')]), ['corr. ' + ARR + 'F shape', 'alt. ' + ARR + 'Z shape', 'int. ' + ARR + 'C shape'], []),
-      st('So…', same ? X + ' = ' + deg(k) : X + ' + ' + deg(k) + ' = 180°', [same ? X + ' + ' + deg(k) + ' = 180°' : X + ' = ' + deg(k), X + ' + ' + deg(k) + ' = 90°', X + ' + ' + deg(k) + ' = 360°'], ['corr. and alt. ' + ARR + 'EQUAL', 'int. ' + ARR + 'add up to 180°'], [])
-    ].concat(same ? [] : [st('So x = ?', xIs(x), [k, x + 10, x - 10].map(xIs), ['180 − ' + k], ['180' + MN + k + ' = ' + x])]), { kind: 'parl' });
+      st('What kind of angles?', RS(REL[kind]), Object.keys(REL).filter(q => q !== kind).map(q => [RS(REL[q]), LET[q] + ' shape']).concat([[RS('vert. opp. ∠s'), '✕ shape']]), [mPar('corr'), mPar('alt'), mPar('int')].map((m, i) => m.raw.replace('class="mini"', 'class="mini sm"') + '<b class="mc">' + ['corr.', 'alt.', 'int.'][i] + '</b>').reduce((p, h) => [{ raw: (p[0] ? p[0].raw : '') + '<span class="mw">' + h + '</span>' }], []), [], { ask: 'F, Z or C: which one do you see?' }),
+      st('So…', R, [[same ? S + ' = 180°' : X + ' = ' + deg(k), same ? '180° is for int. ∠s' : 'equal is for corr. and alt. ∠s'], [S + ' = 90°', '90° is a right angle ∟'], [S + ' = 360°', '360° is a full turn ↻']], [mPar(kind), same ? aB + ' = ' + bO : aB + ' + ' + bO + ' = 180°'], R + rsn(REL[kind]))
+    ].concat(same ? [] : [st('So x = ?', xIs(x), [k, x + 10, x - 10].map(chk([k])), [S + ' = 180°', X + ' = 180°' + MN + QM], got(x, '180°' + MN + deg(k)))]), { kind: 'parl' });
   }
 
   /* ---------- 3 Triangles: angle sum and exterior angle ---------- */
   function genTri(kind) {
     let b, c; do { b = 5 * ri(7, 16); c = 5 * ri(7, 16); } while (b + c < 85 || b + c > 140 || b === c || 180 - b - c === c); const a = 180 - b - c, T = tri(b, c, kind === 'ext' ? 25 : 40, kind === 'ext' ? 190 : 240, 130);
-    if (kind === 'ext') return qn(fig(T.s + ln(...T.C, 305, 165) + an(...T.A, 180 + b, 360 - c, deg(a)) + an(...T.B, 0, b, deg(b)) + an(...T.C, 0, 180 - c, 'x', true)), [
-      st('Which one is right?', X + ' = ' + deg(a) + ' + ' + deg(b), [X + ' + ' + deg(a) + ' + ' + deg(b) + ' = 180°', X + ' = ' + deg(Math.max(a, b)) + MN + deg(Math.min(a, b)), X + ' = ' + deg(a)], [X + ' is OUTSIDE the triangle', 'exterior angle = the two far angles added'], ['ext. ∠ of △']),
-      st('So x = ?', xIs(a + b), [180 - a - b, a + b + 10, a + b - 10].map(xIs), [a + ' + ' + b], [a + ' + ' + b + ' = ' + (a + b)])], { kind: 'tri' });
+    if (kind === 'ext') { const S = X + ' = ' + deg(a) + ' + ' + deg(b); return qn(fig(T.s + ln(...T.C, 305, 165) + an(...T.A, 180 + b, 360 - c, deg(a)) + an(...T.B, 0, b, deg(b)) + an(...T.C, 0, 180 - c, 'x', true)), [
+      st('Which one is right?', S, [[X + ' + ' + deg(a) + ' + ' + deg(b) + ' = 180°', X + ' is outside the △'], [X + ' = ' + deg(Math.max(a, b)) + MN + deg(Math.min(a, b)), 'add, not ' + MINUS], [X + ' = ' + deg(a), deg(b) + ' is lost']], [mTri(true), cC + ' = ' + aB + ' + ' + bO], S + rsn('ext. ∠ of △')),
+      st('So x = ?', xIs(a + b), [[xIs(180 - a - b), 'this is the angle inside'], [xIs(a + b + 10), deg(a) + ' + ' + deg(b + 10)], [xIs(a + b - 10), deg(a) + ' + ' + deg(b - 10)]], [S, deg(a) + ' + ' + deg(b) + ' = ' + QM], xIs(a + b))], { kind: 'tri' }); }
+    const S = X + ' + ' + deg(b) + ' + ' + deg(c);
     return qn(fig(T.s + an(...T.A, 180 + b, 360 - c, 'x', true) + an(...T.B, 0, b, deg(b)) + an(...T.C, 180 - c, 180, deg(c))), [
-      st('Which one is right?', X + ' + ' + deg(b) + ' + ' + deg(c) + ' = 180°', [X + ' = ' + deg(b) + ' + ' + deg(c), X + ' + ' + deg(b) + ' + ' + deg(c) + ' = 360°', X + ' + ' + deg(b) + ' + ' + deg(c) + ' = 90°'], ['3 angles INSIDE a triangle'], ['∠ sum of △']),
-      st('So x = ?', xIs(a), [b + c, a + 10, a - 10].map(xIs), ['180 − (' + b + ' + ' + c + ')'], ['180' + MN + (b + c) + ' = ' + a])], { kind: 'tri' });
+      st('Which one is right?', S + ' = 180°', [[X + ' = ' + deg(b) + ' + ' + deg(c), 'this is for an outside angle'], [S + ' = 360°', '360° is a full turn ↻'], [S + ' = 90°', '90° is a right angle ∟']], [mTri(false), aB + ' + ' + bO + ' + ' + cC + ' = 180°'], S + ' = 180°' + rsn('∠ sum of △')),
+      st('So x = ?', xIs(a), [b + c, a + 10, a - 10].map(chk([b, c])), [X + ' + ' + deg(b + c) + ' = 180°', X + ' = 180°' + MN + QM], got(a, '180°' + MN + deg(b) + MN + deg(c)))], { kind: 'tri' });
   }
 
   /* ---------- 4 Isosceles triangles ---------- */
   function genIso(kind) {
     const b = 5 * ri(8, 13), a = 180 - 2 * b, T = tri(b, b, 40, 240, 125), mk = (P, Q0) => { const mx = (P[0] + Q0[0]) / 2, my = (P[1] + Q0[1]) / 2, L = Math.hypot(Q0[0] - P[0], Q0[1] - P[1]), nx = -(Q0[1] - P[1]) / L * 8, ny = (Q0[0] - P[0]) / L * 8; return ln(mx - nx, my - ny, mx + nx, my + ny, INKC, 2.6); };
     const nm = tx(T.A[0], T.A[1] - 14, 'A') + tx(T.B[0] - 14, T.B[1] + 2, 'B') + tx(T.C[0] + 14, T.C[1] + 2, 'C'), pics = T.s + mk(T.A, T.B) + mk(T.A, T.C) + nm, E = (p, q) => '∠' + p + ' = ∠' + q;
-    const s1 = st('Which angles are equal?', E('B', 'C'), [E('A', 'B'), E('A', 'C')], ['AB = AC (the marks)', 'look OPPOSITE the equal sides'], ['base ∠s, isos. △']);
+    const s1 = st('Which angles are equal?', E('B', 'C'), [[E('A', 'B'), 'AC and BC are not marked equal'], [E('A', 'C'), 'AB and BC are not marked equal']], [mIso, pw_('equal sides') + ARR + pw_('equal angles at the bottom')], E('B', 'C') + rsn('base ∠s, isos. △'));
     if (kind === 'top') return qn(fig(pics + an(...T.A, 180 + b, 360 - b, 'x', true) + an(...T.B, 0, b, deg(b)), 185), [s1,
-      st('Which one is right?', X + ' + ' + deg(b) + ' + ' + deg(b) + ' = 180°', [X + ' + ' + deg(b) + ' = 180°', X + ' = ' + deg(b), X + ' + ' + X + ' + ' + deg(b) + ' = 180°'], ['∠C is also ' + deg(b), '3 angles add up to 180°'], []),
-      st('So x = ?', xIs(a), [180 - b, a + 10, a - 10, b].filter(v => v > 0).map(xIs), ['180 − ' + 2 * b], ['180' + MN + 2 * b + ' = ' + a])], { kind: 'iso' });
+      st('Which one is right?', X + ' + ' + deg(b) + ' + ' + deg(b) + ' = 180°', [[X + ' + ' + deg(b) + ' = 180°', 'only 2 angles, ∠C is lost'], [X + ' = ' + deg(b), X + ' is at the top'], [X + ' + ' + X + ' + ' + deg(b) + ' = 180°', 'only one ' + X]], ['∠A + ∠B + ∠C = 180°', '∠A = ' + X + GP + '∠B = ' + deg(b) + GP + '∠C = ' + QM], X + ' + ' + deg(b) + ' + ' + deg(b) + ' = 180°' + rsn('∠ sum of △')),
+      st('So x = ?', xIs(a), [180 - b, a + 10, a - 10, b].filter(v => v > 0).map(chk([b, b])), [X + ' + ' + deg(2 * b) + ' = 180°', X + ' = 180°' + MN + QM], xIs(a))], { kind: 'iso' });
     return qn(fig(pics + an(...T.A, 180 + b, 360 - b, deg(a)) + an(...T.B, 0, b, 'x', true), 185), [s1,
-      st('Which one is right?', X + ' + ' + X + ' + ' + deg(a) + ' = 180°', [X + ' + ' + deg(a) + ' = 180°', X + ' = ' + deg(a), X + ' + ' + deg(a) + ' + ' + deg(a) + ' = 180°'], ['∠B and ∠C are both ' + X], []),
-      st('So x = ?', xIs(b), [180 - a, b + 5, b - 5, a].map(xIs), ['180 − ' + a + ' first', 'then ÷ 2'], ['(180' + MN + a + ') ÷ 2 = ' + b])], { kind: 'iso' });
+      st('Which one is right?', X + ' + ' + X + ' + ' + deg(a) + ' = 180°', [[X + ' + ' + deg(a) + ' = 180°', 'only 2 angles, ∠C is lost'], [X + ' = ' + deg(a), deg(a) + ' is at the top'], [X + ' + ' + deg(a) + ' + ' + deg(a) + ' = 180°', 'only one ' + deg(a)]], ['∠A + ∠B + ∠C = 180°', '∠A = ' + deg(a) + GP + '∠B = ' + X + GP + '∠C = ' + QM], X + ' + ' + X + ' + ' + deg(a) + ' = 180°' + rsn('∠ sum of △')),
+      st('So x = ?', xIs(b), [180 - a, b + 5, b - 5, a].map(v => [xIs(v), deg(v) + ' + ' + deg(v) + ' + ' + deg(a) + ' = ' + deg(2 * v + a)]), ['2' + X + ' = 180°' + MN + deg(a) + ' = ' + QM, X + ' = ' + QM + ' ÷ 2'], ['2' + X + ' = ' + deg(180 - a), xIs(b)])], { kind: 'iso' });
   }
 
   /* ---------- 5 Polygons ---------- */
-  function pgon(n, ext) {
+  function pgon(n, ext, cut) {
     const cx = ext ? 145 : 160, cy = 92, R = 76, p = Array.from({ length: n }, (_, i) => { const t = rad(-90 + 180 / n + i * 360 / n); return [cx + R * Math.cos(t), cy - R * Math.sin(t)]; });   // the side at the bottom is flat
     let s = p.map((q, i) => ln(...q, ...p[(i + 1) % n])).join('');
+    if (cut) return { raw: '<svg class="mini" viewBox="70 8 180 170">' + p.slice(2, n - 1).map(q => ln(...p[0], ...q, XC, 3)).join('') + s + '</svg>' };
     if (ext) s += ln(...p[0], p[0][0] + 85, p[0][1], INKC, 3) + an(...p[0], 0, 360 / n, 'x', true, 36);
     return fig(s);
   }
   const NAME = { 5: 'pentagon', 6: 'hexagon', 8: 'octagon', 10: 'decagon', 9: '9-sided polygon', 12: '12-sided polygon' };
+  const TRI = hi1('△'), INS = W_('Inside ∠'), OUT = W_('Ext. ∠');
   function genPoly(kind) {
-    if (kind === 'sum') { const n = pick([5, 6, 7, 8]); return qn(pgon(n) + say('Find the sum of all the angles inside this ' + n + '-sided polygon.'), [
-      st('Which one is right?', '(' + n + MN + '2) × 180°', [n + ' × 180°', '(' + n + ' + 2) × 180°', '360° ÷ ' + n], ['cut it into triangles', 'number of triangles = sides − 2'], ['∠ sum of polygon']),
-      st('Work it out', deg((n - 2) * 180), [n * 180, (n - 1) * 180, 360].map(deg), [n - 2 + ' × 180'], [(n - 2) + ' × 180 = ' + (n - 2) * 180])], { kind: 'poly' }); }
-    const n = pick(kind === 'ext' ? [5, 6, 8, 9, 10, 12] : [5, 6, 8, 10]), e = 360 / n, s1 = st(kind === 'ext' ? 'Exterior angle x = ?' : 'First, the exterior angle', '360° ÷ ' + n, ['180° ÷ ' + n, n + ' × 180°', '(' + n + MN + '2) × 180°'], ['ALL exterior angles add up to 360°', n + ' equal angles'], ['sum of ext. ∠s of polygon']), s2 = st('Work it out', deg(e), [deg(180 / n), deg(e + 10), deg(180 - e)], ['360 ÷ ' + n], ['360 ÷ ' + n + ' = ' + e]);
+    if (kind === 'sum') { const n = pick([5, 6, 7, 8]), N = n - 2; return qn(pgon(n) + say('Find the sum of all the angles inside this ' + n + '-sided polygon.'), [
+      st('Which one is right?', '(' + n + MN + '2) × 180°', [[n + ' × 180°', n + ' sides, not ' + n + ' triangles'], ['(' + n + ' + 2) × 180°', '+ 2, not ' + MINUS + ' 2'], ['360° ÷ ' + n, 'this is an outside angle']], [pgon(n, false, true), pw_('each') + ' ' + TRI + ' = 180°'], W_('Sum') + ' = (' + n + MN + '2) × 180°' + rsn('∠ sum of polygon'), { ask: 'How many triangles?' }),
+      st('Work it out', deg(N * 180), [[deg(n * 180), n + ' × 180°'], [deg((n - 1) * 180), (n - 1) + ' × 180°'], [deg(360), '2 × 180°']], ['(' + n + MN + '2) × 180° = ' + QM + ' × 180°', N + ' × 18 = ' + QM], '= ' + deg(N * 180))], { kind: 'poly' }); }
+    const n = pick(kind === 'ext' ? [5, 6, 8, 9, 10, 12] : [5, 6, 8, 10]), e = 360 / n, nm = kind === 'ext' ? X : OUT;
+    const s1 = st(kind === 'ext' ? 'Exterior angle x = ?' : 'First, the exterior angle', '360° ÷ ' + n, [['180° ÷ ' + n, 'all outside angles = 360°'], [n + ' × 180°', '× , not ÷'], ['(' + n + MN + '2) × 180°', 'this is the sum inside']], [pw_('all outside angles') + ' = 360° ↻', n + ' ' + pw_('equal angles') + ARR + pw_('each') + ' = 360° ÷ ' + QM], nm + ' = 360° ÷ ' + n + rsn('sum of ext. ∠s of polygon')),
+      s2 = st('Work it out', deg(e), [180 / n, e + 10, 180 - e].map(v => [deg(v), n + ' × ' + deg(v) + ' = ' + deg(n * v)]), [n + ' × ' + QM + ' = 360°'], (kind === 'ext' ? X + ' = ' : '= ') + deg(e));
     if (kind === 'ext') return qn(pgon(n, true) + say('A regular ' + NAME[n] + ' (' + n + ' equal sides).'), [s1, s2], { kind: 'poly' });
-    return qn(pgon(n) + say('A regular ' + NAME[n] + ' (' + n + ' equal sides). Find each angle INSIDE.'), [s1, s2, st('Each angle inside?', deg(180 - e), [deg(e), deg(180 + e), deg(360 - e)], ['inside + outside = 180°'], ['180' + MN + e + ' = ' + (180 - e)])], { kind: 'poly' });
+    return qn(pgon(n) + say('A regular ' + NAME[n] + ' (' + n + ' equal sides). Find each angle INSIDE.'), [s1, s2, st('Each angle inside?', deg(180 - e), [[deg(e), 'this is the outside angle'], [deg(180 + e), 'more than a straight line'], [deg(360 - e), '360°, not 180°']], [mSt, aB + ' ' + pw_('inside') + ' + ' + bO + ' ' + pw_('outside') + ' = 180°'], [INS + ' = 180°' + MN + deg(e), '= ' + deg(180 - e)])], { kind: 'poly' });
   }
 
   /* ---------- right-angled triangle: right angle at the bottom left, height p (left), base q, hypotenuse h ---------- */
@@ -194,31 +210,34 @@ b.n{font-family:var(--round);font-size:.6em;color:#2A6FB8;margin-left:8px;font-s
   }
   const TRIP = [[3, 4, 5], [6, 8, 10], [5, 12, 13], [4, 3, 5], [8, 6, 10], [8, 15, 17]];
   /* ---------- 6 Pythagoras ---------- */
+  const mPyt = mini(ln(55, 85, 150, 85) + ln(55, 85, 55, 20) + ln(55, 20, 150, 85, XC, 5) + sq(55, 73, 12, 12) + tx(40, 52, 'a', KC) + tx(100, 100, 'b', KC) + tx(118, 42, 'c', XC), 112), cO = hi1(V('c'));
   function genPyt(kind) {
-    const [p, q, h] = pick(TRIP.slice(0, kind === 'leg' ? 5 : 6)), S = n => sup(n, 2), x2 = S(X);
-    if (kind === 'hyp') return qn(rt(p, q, String(p), String(q), 'x'), [
-      st('Which one is right?', x2 + ' = ' + S(p) + ' + ' + S(q), [x2 + ' = ' + S(Math.max(p, q)) + MN + S(Math.min(p, q)), X + ' = ' + p + ' + ' + q, x2 + ' = ' + sup('(' + p + ' + ' + q + ')', 2)], [X + ' is the LONGEST side (opposite the right angle)', 'longest² = the other two squares ADDED'], ["Pyth. theorem"]),
-      st('So x = ?', X + ' = ' + h, [p + q, h + 1, h - 1, h * h].map(v => X + ' = ' + v), [x2 + ' = ' + (p * p) + ' + ' + (q * q), 'which number × itself?'], [x2 + ' = ' + h * h])], { kind: 'pyt' });
+    const [p, q, h] = pick(TRIP.slice(0, kind === 'leg' ? 5 : 6)), S = n => sup(n, 2), x2 = S(X), sqs = v => [X + ' = ' + v, v + ' × ' + v + ' = ' + v * v];
+    if (kind === 'hyp') { const R = x2 + ' = ' + S(p) + ' + ' + S(q); return qn(rt(p, q, String(p), String(q), 'x'), [
+      st('Which one is right?', R, [[x2 + ' = ' + S(Math.max(p, q)) + MN + S(Math.min(p, q)), X + ' is the longest side' + ARR + '+'], [X + ' = ' + p + ' + ' + q, 'no squares'], [x2 + ' = ' + sup('(' + p + ' + ' + q + ')', 2), 'square first, then add']], [mPyt, S(cO) + ' = ' + S(hi2(V('a'))) + ' + ' + S(hi2(V('b')))], R + rsn('Pyth. theorem'), { ask: 'Which side is ' + V('c') + '?' }),
+      st('So x = ?', X + ' = ' + h, [[X + ' = ' + (p + q), p + ' + ' + q + ', no squares'], sqs(h + 1), sqs(h - 1)], [x2 + ' = ' + p * p + ' + ' + q * q + ' = ' + QM, QM + ' × ' + QM + ' = ' + h * h], [x2 + ' = ' + h * h, X + ' = ' + h])], { kind: 'pyt' }); }
+    const R = x2 + ' = ' + S(h) + MN + S(q);
     return qn(rt(p, q, 'x', String(q), String(h)), [
-      st('Which one is right?', x2 + ' = ' + S(h) + MN + S(q), [x2 + ' = ' + S(h) + ' + ' + S(q), X + ' = ' + h + MN + q, x2 + ' = ' + S(q) + MN + S(h)], [h + ' is the LONGEST side', 'a short side ' + ARR + 'SUBTRACT'], ["Pyth. theorem"]),
-      st('So x = ?', X + ' = ' + p, [h - q, p + 1, p + 2, p * p].map(v => X + ' = ' + v), [x2 + ' = ' + h * h + MN + q * q, 'which number × itself?'], [x2 + ' = ' + p * p])], { kind: 'pyt' });
+      st('Which one is right?', R, [[x2 + ' = ' + S(h) + ' + ' + S(q), h + ' is the longest side' + ARR + MINUS], [X + ' = ' + h + MN + q, 'no squares'], [x2 + ' = ' + S(q) + MN + S(h), 'big' + MN + 'small']], [mPyt, S(hi2(V('a'))) + ' = ' + S(cO) + MN + S(hi2(V('b')))], R + rsn('Pyth. theorem'), { ask: 'Which side is ' + V('c') + '?' }),
+      st('So x = ?', X + ' = ' + p, [[X + ' = ' + (h - q), h + MN + q + ', no squares'], sqs(p + 1), sqs(p + 2)], [x2 + ' = ' + h * h + MN + q * q + ' = ' + QM, QM + ' × ' + QM + ' = ' + p * p], [x2 + ' = ' + p * p, X + ' = ' + p])], { kind: 'pyt' });
   }
 
   /* ---------- 7 sin, cos, tan ---------- */
   const TH = V('θ'), FN3 = ['sin', 'cos', 'tan'], fnH = f => W_(f);
-  const SIDES = { sin: ['opposite', 'hypotenuse'], cos: ['adjacent', 'hypotenuse'], tan: ['opposite', 'adjacent'] };
-  const SOH = ['sin = ' + frac('opp', 'hyp'), 'cos = ' + frac('adj', 'hyp'), 'tan = ' + frac('opp', 'adj')];
+  const SD = { sin: ['opp', 'hyp'], cos: ['adj', 'hyp'], tan: ['opp', 'adj'] }, COL = { opp: '#D0602A', adj: '#2A6FB8', hyp: '#0E6B45' };
+  const mTrig = mini(ln(45, 88, 160, 88, COL.adj, 5) + ln(45, 88, 45, 18, COL.opp, 5) + ln(45, 18, 160, 88, COL.hyp, 5) + sq(45, 76, 12, 12) + an(160, 88, 149, 180, 'θ', false, 34) + tx(24, 54, 'opp', COL.opp, 15) + tx(102, 104, 'adj', COL.adj, 15) + tx(120, 44, 'hyp', COL.hyp, 15), 114);
+  const RUL = f => pw_(f) + ' ' + TH + ' = ' + frac(pw_(SD[f][0]), pw_(SD[f][1]));
   function genTrig(kind) {
     const f = pick(FN3);
     if (kind === 'read') {
-      const [p, q, h] = pick(TRIP), v = { sin: frac(p, h), cos: frac(q, h), tan: frac(p, q) }, bad = { sin: frac(h, p), cos: frac(h, q), tan: frac(q, p) };
-      return qn(rt(p, q, String(p), String(q), String(h), 'θ'), st(fnH(f) + ' ' + TH + ' = ?', fnH(f) + ' ' + TH + ' = ' + v[f], [v[FN3.find(z => z !== f)], v[FN3.filter(z => z !== f)[1]], bad[f]].map(z => fnH(f) + ' ' + TH + ' = ' + z), ['opp = opposite ' + TH + ', adj = next to ' + TH + ', hyp = longest', SOH[FN3.indexOf(f)]], [SIDES[f][0] + ' = ' + (f === 'cos' ? q : p) + ', ' + SIDES[f][1] + ' = ' + (f === 'tan' ? q : h)]), { kind: 'trig' });
+      const [p, q, h] = pick(TRIP), v = { sin: frac(p, h), cos: frac(q, h), tan: frac(p, q) }, bad = { sin: frac(h, p), cos: frac(h, q), tan: frac(q, p) }, L = fnH(f) + ' ' + TH + ' = ', o = FN3.filter(z => z !== f), num3 = { opp: p, adj: q, hyp: h };
+      return qn(rt(p, q, String(p), String(q), String(h), 'θ'), st(fnH(f) + ' ' + TH + ' = ?', L + v[f], [[L + v[o[0]], 'this is ' + o[0]], [L + v[o[1]], 'this is ' + o[1]], [L + bad[f], 'upside down']], [mTrig, RUL(f)], [L + frac(W_(SD[f][0]), W_(SD[f][1])), '= ' + v[f]], { ask: SD[f][0] + ' = ' + QM + GP + SD[f][1] + ' = ' + QM }), { kind: 'trig' });
     }
     const t = pick([25, 35, 40, 50, 55]), n = ri(5, 12), p = Math.sin(rad(t)), q = Math.cos(rad(t)), top = kind === 'top', a = f === 'cos' ? 'q' : 'p', b = f === 'tan' ? 'q' : 'h', lab = { p: '', q: '', h: '' }; lab[a] = top ? 'x' : String(n); lab[b] = top ? String(n) : 'x';
-    const F = g => fnH(g) + ' ' + deg(t), fr = top ? frac(X, n) : frac(n, X), fr2 = top ? frac(n, X) : frac(X, n), o = FN3.filter(z => z !== f);
+    const F = g => fnH(g) + ' ' + deg(t), fr = top ? frac(X, n) : frac(n, X), fr2 = top ? frac(n, X) : frac(X, n), o = FN3.filter(z => z !== f), uses = g => [F(g) + ' = ' + fr, g + ' = ' + frac(SD[g][0], SD[g][1])], R = X + ' = ' + (top ? n + ' ' + F(f) : frac(n, F(f)));
     return qn(rt(p, q, lab.p, lab.q, lab.h, deg(t)), [
-      st('Which one is right?', F(f) + ' = ' + fr, [F(o[0]) + ' = ' + fr, F(o[1]) + ' = ' + fr, F(f) + ' = ' + fr2], ['which two sides? opp, adj or hyp', SOH.join(', ')], ['we have ' + SIDES[f][0] + ' and ' + SIDES[f][1]]),
-      st('So x = ?', X + ' = ' + (top ? n + ' ' + F(f) : frac(n, F(f))), [top ? frac(n, F(f)) : n + ' ' + F(f), frac(F(f), n), n + ' + ' + F(f)].map(z => X + ' = ' + z), [top ? X + ' is on TOP ' + ARR + 'multiply by ' + n : X + ' is at the BOTTOM ' + ARR + 'swap ' + X + ' and ' + F(f)], [])], { kind: 'trig' });
+      st('Which one is right?', F(f) + ' = ' + fr, [uses(o[0]), uses(o[1]), [F(f) + ' = ' + fr2, 'upside down']], [mTrig, FN3.map(RUL).join(GP)], F(f) + ' = ' + fr, { ask: X + ' and ' + n + ': opp, adj or hyp?' }),
+      st('So x = ?', R, (top ? [[frac(n, F(f)), '÷ , not ×'], [frac(F(f), n), F(f) + ' ÷ ' + n], [n + ' + ' + F(f), '+ , not ×']] : [[n + ' ' + F(f), '× , not ÷'], [frac(F(f), n), 'upside down'], [n + ' + ' + F(f), '+ , not ÷']]).map(([z, s]) => [X + ' = ' + z, s]), top ? ['2 = ' + frac(X, 6) + ARR + X + ' = 6 × 2', F(f) + ' = ' + fr + ARR + X + ' = ' + QM + ' × ' + QM] : ['2 = ' + frac(6, X) + ARR + X + ' = ' + frac(6, 2), F(f) + ' = ' + fr + ARR + X + ' = ' + frac(QM, QM)], R)], { kind: 'trig' });
   }
 
   /* ---------- the rounds: easy → middle → exam style ---------- */

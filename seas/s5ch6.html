@@ -262,6 +262,14 @@
 
    
   const ASK = '<div class="bigq ask" id="ask"></div>';
+  const WK = '<div class="work" id="work"></div>', MN = ' ' + MINUS + ' ', W_ = t => '<span class="word">' + t + '</span>', row = (...a) => ({ raw: a.join('') });
+  const YES = '<span style="color:#56D9A4">✓</span>', NOO = '<span style="color:#FF8C91">✗</span>';
+  const mv = (o, lab) => '<span class="mw">' + venn(o).replace('class="vsvg"', 'class="mini sm"') + (lab ? '<b class="mc">' + lab + '</b>' : '') + '</span>';       // a small Venn diagram for a hint
+  /* P = wanted / all. lab: P(…); not: what a wrong top counts */
+  const P_R = 'P = ' + frac(hi1(pw_('what we want')), hi2(pw_('all')));
+  const pStep = (tip, lab, a, n, not, all, extra) => msStep(tip, fq(a, n), [[fq(n - a, n), 'this is ' + not], [fq(a, n - a), 'the bottom is all ' + n], [fq(1, n), 'count again'], fq(a + 1, n)].concat(extra || []),
+    [P_R, 'P = ' + frac(hi1(QM), hi2(QM)) + GP + pw_(all)], [lab + ' = ' + frac(a, n)].concat(gcd(a, n) > 1 ? '= ' + fq(a, n) : []), { wide: false });
+  const listW = (t, L) => W_(t + ': ') + L.join(', ');
 
    
   function genBag() {
@@ -271,47 +279,46 @@
     const w = ri(0, 2), k = cols[w], a = cnt[w];
     const list = shuffle([].concat(...cols.map((c, i) => Array(cnt[i]).fill(c))));
     const ans = list.map((c, i) => (c === k ? String(i) : '')).filter(Boolean), pw = PR(colWord(k));
-    return mq('<div class="sent sml qtop">A ball is drawn at random.</div>' + ASK + ballsHTML(list, true), [
+    return mq('<div class="sent sml qtop">A ball is drawn at random.</div>' + ASK + ballsHTML(list, true) + WK, [
       { tip: 'Tap all the ' + colWord(k) + ' balls.', tap: { sel: '.tok', ans },
-        hint: chips([chip('Look at the letter on each ball')]), explain: chips([chip(a + ' ' + k + ' ball' + (a > 1 ? 's' : ''))]) },
-      { tip: 'Find ' + pw + '.', layout: 'four', opts: lineOpts(fq(a, n), [fq(n - a, n), fq(a, n - a), fq(1, n), fq(a + 1, n)]), ans: 'R',
-        hint: chips([chip('P = <u>wanted</u> ÷ <u>total</u>'), chip('total = ALL the balls')]), explain: exl(pw + ' = ' + fqWork(a, n)) + chips([chip(a + ' ' + k + ' ÷ ' + n + ' balls')]) }
+        hint: ph([row(ballsHTML([k])), pw_('Tap every one like this')]), explain: '' },
+      pStep('Find ' + pw + '.', pw, a, n, 'not ' + k, 'count all the balls')
     ], { meta: { kind: 'bag', a, n } });
   }
+  /* r: the words tried on other numbers */
+  const PRIME_R = () => ['13 = 1 × 13 ' + YES + GP + '15 = 3 × 5 ' + NOO, '1 ' + NOO + pw_(' 1 is not prime')], FAC_R = n => [n + ' = 1 × ' + QM, n + ' = 2 × ' + QM + GP + pw_('and so on')], MUL_R = n => [n + ' × 1, ' + n + ' × 2, ' + n + ' × 3, …'];
   const DEV = [
-    { t: 'an odd number', f: n => n % 2 === 1 }, { t: 'an even number', f: n => n % 2 === 0 },
-    { t: 'greater than 4', f: n => n > 4 }, { t: 'greater than 2', f: n => n > 2 },
-    { t: 'less than 3', f: n => n < 3 }, { t: 'less than 5', f: n => n < 5 },
-    { t: 'a multiple of 3', f: n => n % 3 === 0 }, { t: 'a factor of 6', f: n => 6 % n === 0 },
-    { t: 'a prime number', f: n => n === 2 || n === 3 || n === 5 },
+    { t: 'an odd number', f: n => n % 2 === 1, r: () => ['7 ' + YES + GP + '8 ' + NOO + GP + '9 ' + YES + GP + '10 ' + NOO] }, { t: 'an even number', f: n => n % 2 === 0, r: () => ['7 ' + NOO + GP + '8 ' + YES + GP + '9 ' + NOO + GP + '10 ' + YES] },
+    { t: 'greater than 4', f: n => n > 4, r: () => [pw_('greater than 8:'), '7 ' + NOO + GP + '8 ' + NOO + GP + '9 ' + YES] }, { t: 'greater than 2', f: n => n > 2, r: () => [pw_('greater than 8:'), '7 ' + NOO + GP + '8 ' + NOO + GP + '9 ' + YES] },
+    { t: 'less than 3', f: n => n < 3, r: () => [pw_('less than 8:'), '7 ' + YES + GP + '8 ' + NOO + GP + '9 ' + NOO] }, { t: 'less than 5', f: n => n < 5, r: () => [pw_('less than 8:'), '7 ' + YES + GP + '8 ' + NOO + GP + '9 ' + NOO] },
+    { t: 'a multiple of 3', f: n => n % 3 === 0, r: () => MUL_R(3) }, { t: 'a factor of 6', f: n => 6 % n === 0, r: () => FAC_R(6) },
+    { t: 'a prime number', f: n => n === 2 || n === 3 || n === 5, r: PRIME_R },
     { t: 'the number 1', f: n => n === 1 }, { t: 'the number 2', f: n => n === 2 }, { t: 'the number 6', f: n => n === 6 }
   ];
   function genDice() {
     const e = pick([DEV[6], DEV[8], DEV[7], pick(DEV.slice(0, 6))]), ok = D6.filter(e.f), m = ok.length;   
-    return mq('<div class="sent sml qtop">A fair dice is thrown.</div>' + ASK + diceToks(true), [
+    return mq('<div class="sent sml qtop">A fair dice is thrown.</div>' + ASK + diceToks(true) + WK, [
       { tip: 'Tap every number that is ' + e.t + '.', tap: { sel: '.tok', ans: ok.map(String) },
-        hint: chips([chip('Check the numbers 1 to 6 one by one')]), explain: chips([chip(e.t + ': ' + ok.join(', '))]) },
-      { tip: 'Find P(' + e.t + ').', layout: 'four', opts: lineOpts(fq(m, 6), [fq(6 - m, 6), fq(m, 6 - m), fq(1, 6), fq(m + 1, 6)]), ans: 'R',
-        hint: chips([chip('P = <u>wanted</u> ÷ <u>total</u>'), chip('a dice has 6 numbers')]), explain: exl('P = ' + fqWork(m, 6)) + chips([chip(m + ' number' + (m > 1 ? 's' : '') + ' out of 6')]) }
+        why: listW(e.t, ok), hint: ph(e.r()), explain: '' },
+      pStep('Find P(' + e.t + ').', 'P', m, 6, '“not ' + e.t + '”', 'a dice has 6 numbers')
     ], { meta: { kind: 'dice', m } });
   }
   
   const CEV = [
-    { t: 'a prime number', f: n => [2, 3, 5, 7, 11, 13, 17, 19].indexOf(n) >= 0, rule: 'prime: only 1 and itself are factors (1 is NOT prime)' },
-    { t: 'a multiple of 3', f: n => n % 3 === 0, rule: 'multiple of 3: 3, 6, 9, …' },
-    { t: 'a multiple of 4', f: n => n % 4 === 0, rule: 'multiple of 4: 4, 8, 12, …' },
-    { t: 'a multiple of 5', f: n => n % 5 === 0, rule: 'multiple of 5: 5, 10, 15, …' },
-    { t: 'a factor of 12', f: n => 12 % n === 0, rule: 'factor of 12: divides 12 exactly' },
-    { t: 'a factor of 10', f: n => 10 % n === 0, rule: 'factor of 10: divides 10 exactly' }
+    { t: 'a prime number', f: n => [2, 3, 5, 7, 11, 13, 17, 19].indexOf(n) >= 0, r: PRIME_R },
+    { t: 'a multiple of 3', f: n => n % 3 === 0, r: () => MUL_R(3) },
+    { t: 'a multiple of 4', f: n => n % 4 === 0, r: () => MUL_R(4) },
+    { t: 'a multiple of 5', f: n => n % 5 === 0, r: () => MUL_R(5) },
+    { t: 'a factor of 12', f: n => 12 % n === 0, r: () => FAC_R(12) },
+    { t: 'a factor of 10', f: n => 10 % n === 0, r: () => FAC_R(10) }
   ];
   const numToks = list => '<div class="toks">' + list.map(n => '<button class="tok card" data-t="' + n + '">' + n + '</button>').join('') + '</div>';
   function genCards(e) {
     const N = pick([10, 12]), all = Array.from({ length: N }, (_, i) => i + 1), ok = all.filter(e.f), m = ok.length;
-    return mq('<div class="sent sml qtop">Cards numbered 1 to ' + N + '.<br>One card is drawn at random.</div>' + ASK + numToks(all), [
+    return mq('<div class="sent sml qtop">Cards numbered 1 to ' + N + '.<br>One card is drawn at random.</div>' + ASK + numToks(all) + WK, [
       { tip: 'Tap every card that is ' + e.t + '.', tap: { sel: '.tok', ans: ok.map(String) },
-        hint: chips([chip(e.rule)]), explain: chips([chip(e.t + ': ' + ok.join(', '))]) },
-      { tip: 'Find P(' + e.t + ').', layout: 'four', opts: lineOpts(fq(m, N), [fq(N - m, N), fq(m, N - m), fq(1, N), fq(m + 1, N)]), ans: 'R',
-        hint: chips([chip('P = <u>wanted</u> ÷ <u>total</u>'), chip('total = ' + N + ' cards')]), explain: exl('P = ' + fqWork(m, N)) + chips([chip(m + ' card' + (m > 1 ? 's' : '') + ' out of ' + N)]) }
+        why: listW(e.t, ok), hint: ph(e.r()), explain: '' },
+      pStep('Find P(' + e.t + ').', 'P', m, N, '“not ' + e.t + '”', 'count all the cards')
     ], { meta: { kind: 'cards', m, N } });
   }
   const WORDS = ['BANANA', 'APPLE', 'CHEESE', 'LETTER', 'COFFEE', 'SCHOOL', 'PEPPER', 'DINNER', 'BALLOON', 'GOOGLE'];
@@ -319,29 +326,28 @@
     const w = pick(WORDS), Ls = w.split(''), reps = [...new Set(Ls)].filter(c => Ls.filter(x => x === c).length >= 2);
     const c = pick(reps), a = Ls.filter(x => x === c).length, n = Ls.length;
     return mq('<div class="sent sml qtop">One letter is chosen at random.</div>' + ASK + '<div class="toks">' +
-      Ls.map((x, i) => '<button class="tok letter" data-t="' + i + '">' + x + '</button>').join('') + '</div>', [
+      Ls.map((x, i) => '<button class="tok letter" data-t="' + i + '">' + x + '</button>').join('') + '</div>' + WK, [
       { tip: 'Tap every letter ' + c + '.', tap: { sel: '.tok', ans: Ls.map((x, i) => (x === c ? String(i) : '')).filter(Boolean) },
-        hint: chips([chip('Look for the same letter everywhere')]), explain: chips([chip(a + ' letters ' + c)]) },
-      { tip: 'Find P(' + c + ').', layout: 'four', opts: lineOpts(fq(a, n), [fq(1, n), fq(a, n - a), fq(n - a, n), fq(a, n + 1)]), ans: 'R',
-        hint: chips([chip('P = <u>wanted</u> ÷ <u>total</u>'), chip('count ALL the letters')]), explain: exl('P(' + c + ') = ' + fqWork(a, n)) + chips([chip(a + ' out of ' + n + ' letters')]) }
+        hint: ph([hi1(c) + ' ' + hi1(c) + ' …', pw_('Tap every ') + hi1(c)]), explain: '' },
+      pStep('Find P(' + c + ').', 'P(' + c + ')', a, n, 'not ' + c, 'count all the letters')
     ], { meta: { kind: 'word', a, n } });
   }
-  const SCALE = [
-    ['A bag has 5 red balls.<br>Draw a <b>red</b> ball.', '1'], ['A bag has 5 red balls.<br>Draw a <b>blue</b> ball.', '0'],
-    ['Throw a dice.<br>Get a <b>7</b>.', '0'], ['Throw a dice.<br>Get a number <b>less than 7</b>.', '1'],
-    ['Throw a coin.<br>Get a <b>head</b>.', 'M'], ['Throw a dice.<br>Get a <b>6</b>.', 'M'],
-    ['A bag has 3 red and 2 blue balls.<br>Draw a <b>blue</b> ball.', 'M'], ['Throw a dice.<br>Get a number <b>greater than 0</b>.', '1'],
-    ['A bag has 4 blue balls.<br>Draw a <b>green</b> ball.', '0']
+  const SCALE = [                                       // text, answer, how many ways, all
+    ['A bag has 5 red balls.<br>Draw a <b>red</b> ball.', '1', 5, 5], ['A bag has 5 red balls.<br>Draw a <b>blue</b> ball.', '0', 0, 5],
+    ['Throw a dice.<br>Get a <b>7</b>.', '0', 0, 6], ['Throw a dice.<br>Get a number <b>less than 7</b>.', '1', 6, 6],
+    ['Throw a coin.<br>Get a <b>head</b>.', 'M', 1, 2], ['Throw a dice.<br>Get a <b>6</b>.', 'M', 1, 6],
+    ['A bag has 3 red and 2 blue balls.<br>Draw a <b>blue</b> ball.', 'M', 2, 5], ['Throw a dice.<br>Get a number <b>greater than 0</b>.', '1', 6, 6],
+    ['A bag has 4 blue balls.<br>Draw a <b>green</b> ball.', '0', 0, 4]
   ];
   const SCPOS = { 0: 0, M: 0.5, 1: 1 };
   function genScale(item) {
-    const [t, a] = item;
-    return mq('<div class="sent sml qtop">' + t + '</div>' + ASK + '<div class="garea" id="garea">' + scaleSVG() + '</div>', [
+    const [t, a, w, n] = item;
+    return mq('<div class="sent sml qtop">' + t + '</div>' + ASK + '<div class="garea" id="garea">' + scaleSVG() + '</div>' + WK, [
       { tip: 'What is the probability?', layout: 'three', target: '#garea',
         opts: [{ o: '0', html: '0<br><small>impossible</small>', fly: '0', key: 'A' }, { o: 'M', html: '<small>between</small><br>0 and 1', fly: '½', key: 'B' }, { o: '1', html: '1<br><small>certain</small>', fly: '1', key: 'C' }], ans: a,
         right: () => setG(scaleSVG(SCPOS[a])),
-        hint: chips([chip('0 = can NEVER happen'), chip('1 = ALWAYS happens')]),
-        explain: scaleSVG(SCPOS[a], true) + chips([chip(a === '0' ? 'It can never happen <span class="ar">→</span> 0' : a === '1' ? 'It always happens <span class="ar">→</span> 1' : 'It may happen <span class="ar">→</span> between 0 and 1')]) }
+        why: 'P = ' + frac(w, n) + (a === 'M' ? '' : ' = ' + a), explain: '', append: a,
+        hint: ph([P_R + ' = ' + frac(hi1(QM), hi2(n)), hi1('0') + pw_(' never') + GP + hi1('1') + pw_(' always')]) }
     ], { meta: { kind: 'scale', a } });
   }
   function round1() {
@@ -363,14 +369,17 @@
   };
   const SITK = Object.keys(SIT);
   const sitHTML = k => '<span class="math">' + SIT[k].h + '</span> ' + cw(/or/.test(SIT[k].w) && !/not \(/.test(SIT[k].w) ? 'or' : /not/.test(SIT[k].w) ? 'not' : 'and', SIT[k].w);
-  const symChips = () => chips([chip('∩ = AND: in BOTH'), chip('∪ = OR: in A, in B or in both'), chip('′ = NOT: outside')]);
+  /* the two parts as pictures, then how to join them */
+  const PARTS = { AB: ['A', 'B'], AnB: ['A', 'nB'], nAB: ['nA', 'B'], nAnB: ['nA', 'nB'], AoB: ['A', 'B'], nA: ['A'], nB: ['B'], nAoB: ['AoB'] };
+  const PREG = { A: [['a', 'ab'], E('A')], B: [['ab', 'b'], E('B')], nA: [['b', 'o'], E('A') + '′'], nB: [['a', 'o'], E('B') + '′'], AoB: [['a', 'ab', 'b'], E('A') + ' ∪ ' + E('B')] };
+  const symH = k => ph([row(...PARTS[k].map(p => mv({ shade: PREG[p][0] }, PREG[p][1]))), PARTS[k].length === 1 ? hi1('′') + pw_(' = not: the other part') : k === 'AoB' ? hi1('∪') + pw_(' = or: yellow in one or both') : hi1('∩') + pw_(' = and: yellow in both')]);
   
   function genArea(k) {
     const S1 = SIT[k];
-    return mq('<div class="expr sm qtop">' + sitHTML(k) + '</div>' + ASK + '<div class="garea" id="garea">' + venn({ tap: true }) + '</div>', [
+    return mq('<div class="expr sm qtop">' + sitHTML(k) + '</div>' + ASK + '<div class="garea" id="garea">' + venn({ tap: true }) + '</div>' + WK, [
       { tip: 'Tap the part(s) for ' + S1.h + '.', target: '#garea', tap: { sel: '.vr', ans: S1.reg },
         right: () => setG(venn({ shade: S1.reg })),
-        hint: symChips(), explain: venn({ shade: S1.reg, dark: true }) + chips([chip(S1.h + ' = ' + S1.w)]) }
+        why: '<span class="math">' + S1.h + '</span>' + W_(' : ' + S1.w), hint: symH(k), explain: '' }
     ], { meta: { kind: 'area', k } });
   }
   
@@ -389,12 +398,11 @@
   function genLists(k) {
     const { A, B, d } = twoLists(), S1 = SIT[k], ans = [].concat(...S1.reg.map(r => d[r])).sort((x, y) => x - y), m = ans.length;
     return mq('<div class="sent sml qtop">A number from 1 to 8 is chosen at random.</div>' + givens([E('A') + ': ' + A.join(', '), E('B') + ': ' + B.join(', ')]) +
-      ASK + '<div class="garea" id="garea">' + numToks(N8) + '</div>', [
+      ASK + '<div class="garea" id="garea">' + numToks(N8) + '</div>' + WK, [
       { tip: 'Tap the numbers in ' + sitHTML(k) + '.', tap: { sel: '.tok', ans: ans.map(String) },
         right: () => setG(venn({ dots: d, shade: S1.reg })),
-        hint: symChips(), explain: venn({ dots: d, shade: S1.reg, dark: true }) + chips([chip(S1.h + ': ' + ans.join(', '))]) },
-      { tip: 'Find P(' + S1.h + ').', layout: 'four', opts: lineOpts(fq(m, 8), [fq(8 - m, 8), fq(m, 8 - m), fq(1, 8), fq(m + 1, 8)]), ans: 'R',
-        hint: chips([chip('P = <u>wanted</u> ÷ <u>total</u>'), chip('total = 8 numbers')]), explain: exl(PR(S1.h) + ' = ' + fqWork(m, 8)) }
+        why: S1.h + ' : ' + ans.join(', '), hint: symH(k), explain: '' },
+      pStep('Find P(' + S1.h + ').', PR(S1.h), m, 8, 'the other numbers', 'all the numbers from 1 to 8')
     ], { meta: { kind: 'lists', k, ans } });
   }
   
@@ -409,6 +417,7 @@
       : '<circle cx="34" cy="36" r="21" fill="#DCEBF8" stroke="#0A1726" stroke-width="2.5"/><circle cx="86" cy="36" r="21" fill="#DCEBF8" stroke="#0A1726" stroke-width="2.5"/>') +
     '<text x="14" y="20" ' + SER + ' font-style="italic" font-size="13" fill="#0A1726">A</text><text x="100" y="20" ' + SER + ' font-style="italic" font-size="13" fill="#0A1726">B</text></svg>';
   const pickOpts = () => [{ o: 'O', html: vennPick(true), fly: '?', key: 'A' }, { o: 'X', html: vennPick(false), fly: '?', key: 'B' }];
+  const ARR_ = ' <span class="ar">→</span> ', togetherH = (y, n) => row(mv({ shade: ['ab'] }, y), mv({ m: 'apart' }, n));
   function genExDice(apart) {
     let A, B, both;
     for (let t = 0; t < 400; t++) {
@@ -420,14 +429,13 @@
     }
     const no = !both.length, d = dotsFor(D6, A.f, B.f), m = no ? 'apart' : 'two';
     return mq('<div class="sent sml qtop">A fair dice is thrown.</div><div class="evs">' + evCard('A', 'dice', A.t) + evCard('B', 'dice', B.t) + '</div>' + ASK +
-      '<div class="garea" id="garea">' + diceToks(true, true) + '</div>', [
+      '<div class="garea" id="garea">' + diceToks(true, true) + '</div>' + WK, [
       { tip: 'Choose the numbers in A <u>and</u> B.', tap: { sel: '.tok', ans: no ? ['none'] : both.map(String) },
-        hint: chips([chip('A and B: the number must fit A AND fit B'), chip('no number? <span class="ar">→</span> tap None')]),
-        explain: chips([chip(no ? 'No number is in both' : 'In both: ' + both.join(', '))]) },
+        why: [E('A') + ' : ' + D6.filter(A.f).join(', '), E('B') + ' : ' + D6.filter(B.f).join(', '), W_('A and B : ') + (no ? W_('none') : both.join(', '))], explain: '',
+        hint: ph(['A ' + YES + GP + 'B ' + YES + ARR_ + pw_('tap'), 'A ' + YES + GP + 'B ' + NOO + ARR_ + pw_('do not tap'), pw_('No number? Tap None')]) },
       { tip: 'Which Venn diagram is right?', layout: 'tf', target: '#garea', opts: pickOpts(), ans: no ? 'X' : 'O',
         right: () => setG(venn({ m, dots: d })),
-        hint: chips([chip('Numbers in A and B <span class="ar">→</span> they go in the middle')]),
-        explain: venn({ m, dots: d, dark: true }) + chips([chip(no ? 'No number in both <span class="ar">→</span> no overlap' : 'Numbers in both <span class="ar">→</span> overlap')]) }
+        hint: ph([togetherH('a number in both', 'none in both')]), explain: '' }
     ], { meta: { kind: 'exdice', no } });
   }
   
@@ -443,11 +451,10 @@
     { a: 'A card drawn is a heart.', b: 'The same card is a Q.', ia: 'heart', ib: 'q', no: false }
   ];
   function genExWord(it) {
-    return mq('<div class="evs qtop">' + evCard('A', it.ia, it.a) + evCard('B', it.ib, it.b) + '</div>' + ASK + '<div class="garea" id="garea"></div>', [
+    return mq('<div class="evs qtop">' + evCard('A', it.ia, it.a) + evCard('B', it.ib, it.b) + '</div>' + ASK + '<div class="garea" id="garea"></div>' + WK, [
       { tip: 'Which Venn diagram is right?', layout: 'tf', opts: pickOpts(), ans: it.no ? 'X' : 'O',
         right: () => setG(venn({ m: it.no ? 'apart' : 'two' })),
-        hint: chips([chip('Can A and B happen at the SAME time?')]),
-        explain: venn({ m: it.no ? 'apart' : 'two', dark: true }) + chips([chip(it.no ? 'They cannot happen together <span class="ar">→</span> no overlap' : 'They can happen together <span class="ar">→</span> overlap')]) }
+        why: W_('A and B ' + (it.no ? 'cannot' : 'can') + ' happen together'), hint: ph([togetherH('together ✓', 'never together')], 'Can both be true?'), explain: '' }
     ], { meta: { kind: 'exword', no: it.no } });
   }
   function round3() {
@@ -457,18 +464,19 @@
 
    
   const LAW = PR(E('A')) + ' + ' + PR(E('B')) + ' − ' + PR(AND);
-  const lawChip = () => chips([chip(PR(OR) + ' = ' + LAW)]);
+  const SHA = () => mv({ shade: ['a', 'ab'] }, E('A')), SHB = () => mv({ shade: ['ab', 'b'] }, E('B'));
+  const LAW_H = () => PR(OR) + ' = ' + hi1(PR(E('A'))) + ' + ' + hi1(PR(E('B'))) + MN + hi2(PR(AND));
   function addNums() {
     for (;;) { const a = ri(3, 6), b = ri(2, 5), c = ri(1, Math.min(a, b) - 1); if (a + b - c <= 9 && c >= 1) return { a, b, c }; }
   }
   function genAdd() {
     const { a, b, c } = addNums(), u = a + b - c;
     return mq(givens([PR(E('A')) + ' = ' + tenth(a), PR(E('B')) + ' = ' + tenth(b), PR(AND) + ' = ' + tenth(c)]) + ASK +
-      '<div class="garea" id="garea">' + venn({}) + '</div>', [
-      { tip: 'Find ' + PR(OR) + '.', layout: 'four', target: '#garea', opts: lineOpts(tenth(u), [tenth(a + b), tenth(a + b + c), tenth(a + b - 2 * c), tenth(Math.abs(a - b))]), ans: 'R',
+      '<div class="garea" id="garea">' + venn({}) + '</div>' + WK, [
+      { tip: 'Find ' + PR(OR) + '.', layout: 'four', target: '#garea', opts: slipOpts(tenth(u), [[tenth(a + b), 'the middle is counted two times'], [tenth(a + b + c), 'take the middle away, not add'], [tenth(a + b - 2 * c), 'take the middle away once only'], [tenth(Math.abs(a - b)), 'this is ' + PR('A') + MN + PR('B')]]), ans: 'R',
         right: () => setG(venn({ shade: ['a', 'ab', 'b'] })),
-        hint: lawChip(),
-        explain: venn({ shade: ['a', 'ab', 'b'], dbl: true, dark: true }) + exl(tenth(a) + ' + ' + tenth(b) + ' − ' + tenth(c) + ' = ' + tenth(u)) + chips([chip('the middle is in A and in B <span class="ar">→</span> take it away once')]) }
+        append: tenth(u), explain: '', why: [PR(OR) + ' = ' + tenth(a) + ' + ' + tenth(b) + MN + tenth(c), '= ' + tenth(u)],
+        hint: ph([row(SHA(), '<b class="mc" style="font-size:1.4rem">+</b>', SHB(), '<b class="mc" style="font-size:1.4rem">' + MINUS + '</b>', mv({ shade: ['ab'] }, 'middle')), hi1(tenth(a)) + ' + ' + hi1(tenth(b)) + MN + hi2(QM)]) }
     ], { meta: { kind: 'add', u } });
   }
   function genAddME(story) {
@@ -476,23 +484,23 @@
     const top = story ? givens([PR('grade A') + ' = ' + tenth(a), PR('grade B') + ' = ' + tenth(b)]) + '<div class="sent sml">Ken gets ONE grade in the test.</div>'
       : givens([PR(E('A')) + ' = ' + tenth(a), PR(E('B')) + ' = ' + tenth(b)]) + '<div class="sent sml">' + E('A') + ' and ' + E('B') + ' cannot happen together.</div>';
     const lab = story ? ['grade A', 'grade B'] : ['A', 'B'];
-    return mq(top + ASK + '<div class="garea" id="garea">' + venn({ m: 'apart', lab }) + '</div>', [
-      { tip: 'Find ' + (story ? 'P(grade A and grade B)' : PR(AND)) + '.', layout: 'four', target: '#garea', opts: lineOpts('0', [hund(a * b), tenth(a + b), '1']), ans: 'R',
-        hint: story ? chips([chip('Can Ken get grade A AND grade B in one test?')]) : chips([chip('Look at the middle of the Venn diagram')]),
-        explain: venn({ m: 'apart', lab, dark: true }) + chips([chip('No overlap <span class="ar">→</span> 0')]) },
-      { tip: 'Find ' + (story ? 'P(grade A or grade B)' : PR(OR)) + '.', layout: 'four', target: '#garea', opts: lineOpts(tenth(a + b), [hund(a * b), tenth(Math.abs(a - b)), tenth(10 - a - b), tenth(a + b + 1)]), ans: 'R',
+    return mq(top + ASK + '<div class="garea" id="garea">' + venn({ m: 'apart', lab }) + '</div>' + WK, [
+      { tip: 'Find ' + (story ? 'P(grade A and grade B)' : PR(AND)) + '.', layout: 'four', target: '#garea', opts: slipOpts('0', [[hund(a * b), 'this is ×'], [tenth(a + b), 'this is +'], ['1', '1 = always']]), ans: 'R',
+        append: '0', explain: '', why: (story ? 'P(grade A and grade B)' : PR(AND)) + ' = 0',
+        hint: ph([togetherH('the middle', 'no middle')], 'Can both be true?') },
+      { tip: 'Find ' + (story ? 'P(grade A or grade B)' : PR(OR)) + '.', layout: 'four', target: '#garea', opts: slipOpts(tenth(a + b), [[hund(a * b), 'this is ×'], [tenth(Math.abs(a - b)), 'this is ' + MINUS], [tenth(10 - a - b), 'this is the outside'], tenth(a + b + 1)]), ans: 'R',
         right: () => setG(venn({ m: 'apart', lab, shade: ['a', 'b'] })),
-        hint: chips([chip('Nothing in the middle <span class="ar">→</span> nothing to take away')]),
-        explain: exl(tenth(a) + ' + ' + tenth(b) + ' − 0 = ' + tenth(a + b)) }
+        append: tenth(a + b), explain: '', why: [(story ? 'P(grade A or grade B)' : PR(OR)) + ' = ' + tenth(a) + ' + ' + tenth(b) + MN + '0', '= ' + tenth(a + b)],
+        hint: ph([row(mv({ m: 'apart', shade: ['a'] }), '<b class="mc" style="font-size:1.4rem">+</b>', mv({ m: 'apart', shade: ['b'] })), hi1(tenth(a)) + ' + ' + hi1(tenth(b)) + MN + hi2('0') + ' = ' + QM]) }
     ], { meta: { kind: 'addme', u: a + b } });
   }
   function genAddBack() {
     const { a, b, c } = addNums(), u = a + b - c;
     return mq(givens([PR(E('A')) + ' = ' + tenth(a), PR(E('B')) + ' = ' + tenth(b), PR(OR) + ' = ' + tenth(u)]) + ASK +
-      '<div class="garea" id="garea">' + venn({ cnt: { ab: '?' } }) + '</div>', [
-      { tip: 'Find ' + PR(AND) + '.', layout: 'four', opts: lineOpts(tenth(c), [tenth(10 - u), tenth(a + b), tenth(c + 1), hund(a * b)]), ans: 'R',
-        hint: lawChip(),
-        explain: exl(tenth(a) + ' + ' + tenth(b) + ' − ' + PR(AND) + ' = ' + tenth(u)) + chips([chip(PR(AND) + ' = ' + tenth(c))]) }
+      '<div class="garea" id="garea">' + venn({ cnt: { ab: '?' } }) + '</div>' + WK, [
+      { tip: 'Find ' + PR(AND) + '.', layout: 'four', opts: slipOpts(tenth(c), [[tenth(10 - u), 'this is the outside'], [tenth(a + b), 'not finished: ' + tenth(a + b) + MN + QM + ' = ' + tenth(u)], tenth(c + 1), [hund(a * b), 'this is ×']]), ans: 'R',
+        target: '#work', append: tenth(c), explain: '', why: [tenth(u) + ' = ' + tenth(a) + ' + ' + tenth(b) + MN + PR(AND), PR(AND) + ' = ' + tenth(a + b) + MN + tenth(u), '= ' + tenth(c)],
+        hint: ph([LAW_H(), tenth(u) + ' = ' + hi1(tenth(a)) + ' + ' + hi1(tenth(b)) + MN + hi2(QM)]) }
     ], { meta: { kind: 'addback', c } });
   }
   function round4() { return [genAdd(), genAdd(), genAdd(), genAdd(), genAddME(false), genAddME(false), genAddME(true), genAddBack(), genAddBack()]; }
@@ -500,44 +508,45 @@
    
   const BARCTX = [{ unit: 'pets', one: 'pet', who: 'students' }, { unit: 'books', one: 'book', who: 'students' }, { unit: 'goals', one: 'goal', who: 'football games' }];
   const BARK = {
-    least1: { t: 'at least 1', no: 0, rule: 'at least 1 <span class="ar">→</span> 1 or more' },
-    most2: { t: 'at most 2', no: 3, rule: 'at most 2 <span class="ar">→</span> 2 or fewer' },
-    fewer3: { t: '&lt;3', no: 3, rule: '&lt;3 <span class="ar">→</span> fewer than 3' }
+    least1: { t: 'at least 1', no: 0, w: 'at least 6', r: [0, 1, 1] },
+    most2: { t: 'at most 2', no: 3, w: 'at most 6', r: [1, 1, 0] },
+    fewer3: { t: '&lt;3', no: 3, w: '&lt;6', r: [1, 0, 0] }
   };
+  /* the whole bar is 1: the part we want and the part we do not want */
+  const oneBar = (l, r, w) => ({ raw: '<span class="pctb"><span style="width:' + w + '%">' + l + '</span><span class="dn" style="width:' + (100 - w) + '%">' + r + '</span></span>' });
   function genBars(kind) {
     const cx = pick(BARCTX), K = BARK[kind], cnt = [1, 1, 1, 1];
     for (let i = 0; i < 6; i++) { let v; do { v = ri(0, 3); } while (cnt[v] >= 5); cnt[v]++; }
     const u = K.no, cu = cnt[u], other = pick([0, 1, 2, 3].filter(v => v !== u));
     const lbl = v => v + ' ' + (v === 1 ? cx.one : cx.unit), pq = PR(K.t + ' ' + (kind === 'least1' ? cx.one : cx.unit));
-    return mq('<div class="sent sml qtop">10 ' + cx.who + '. One is chosen at random.<br>Find <b>' + pq + '</b>.</div>' + ASK + '<div class="garea" id="garea">' + bars({ cnt, unit: cx.unit, tap: true }) + '</div>', [
+    return mq('<div class="sent sml qtop">10 ' + cx.who + '. One is chosen at random.<br>Find <b>' + pq + '</b>.</div>' + ASK + '<div class="garea" id="garea">' + bars({ cnt, unit: cx.unit, tap: true }) + '</div>' + WK, [
       { tip: 'Tap the bar we do NOT want.', target: '#garea', tap: { sel: '.bar', ans: [String(u)] },
         right: () => setG(bars({ cnt, unit: cx.unit, no: [u], on: [0, 1, 2, 3].filter(v => v !== u) })),
-        hint: chips([chip(K.rule)]), explain: bars({ cnt, unit: cx.unit, no: [u], dark: true }) + chips([chip(K.rule)]) },
-      { tip: pq + ' = ?', layout: 'four', opts: lineOpts('1 − ' + PR(lbl(u)), ['1 − ' + PR(lbl(other)), PR(lbl(u)), '1 + ' + PR(lbl(u))]), ans: 'R',
-        hint: chips([chip('wanted = 1 − NOT wanted')]), explain: exl(pq + ' = 1 − ' + PR(lbl(u))) },
-      { tip: 'Find ' + pq + '.', layout: 'four', opts: lineOpts(tenth(10 - cu), [tenth(cu), tenth(10 - cnt[other]), tenth(9 - cu), tenth(11 - cu)]), ans: 'R',
-        hint: chips([chip(PR(lbl(u)) + ' = ' + cu + ' ÷ 10')]),
-        explain: exl(PR(lbl(u)) + ' = ' + tenth(cu)) + exl('1 − ' + tenth(cu) + ' = ' + tenth(10 - cu)) }
+        why: [], explain: '', hint: ph([pw_(K.w + ':'), K.r.map((y, i) => (5 + i) + ' ' + (y ? YES : NOO)).join(GP)], 'Which number is ✗ here?') },
+      msStep(pq + ' = ?', '1 − ' + PR(lbl(u)), [['1 − ' + PR(lbl(other)), 'we want ' + lbl(other)], [PR(lbl(u)), 'this is what we do not want'], ['1 + ' + PR(lbl(u)), '1 ' + MINUS + ' , not 1 +']],
+        [oneBar('want ?', '✗', 72), pw_('want + ✗ = ') + '1', pw_('want') + ' = 1' + MN + QM], pq + ' = 1' + MN + PR(lbl(u)), { wide: false }),
+      msStep('Find ' + pq + '.', tenth(10 - cu), [[tenth(cu), 'this is ' + PR(lbl(u))], [tenth(10 - cnt[other]), 'look at the ✗ bar'], [tenth(9 - cu), tenth(9 - cu) + ' + ' + tenth(cu) + ' ≠ 1'], [tenth(11 - cu), tenth(11 - cu) + ' + ' + tenth(cu) + ' ≠ 1']],
+        [PR(lbl(u)) + ' = ' + frac(cu, 10) + ' = ' + QM, '1' + MN + QM], ['= 1' + MN + tenth(cu), '= ' + tenth(10 - cu)], { wide: false })
     ], { meta: { kind: 'bars', ans: 10 - cu } });
   }
   const COMP = [{ t: 'Ken is late for school.', not: 'Ken is NOT late' }, { t: 'It rains tomorrow.', not: 'it does NOT rain' },
     { t: 'Amy wins the game.', not: 'Amy does NOT win' }, { t: 'Tom passes the test.', not: 'Tom does NOT pass' }, { t: 'The bus is full.', not: 'the bus is NOT full' }];
   function genComp(it) {
     const p = pick([10, 20, 30, 40, 15, 25, 35, 45, 5, 65, 75]);
-    return mq(given(E('E') + ': ' + it.t) + '<div class="sent sml">' + PR(E('E')) + ' = ' + hund(p) + '</div>' + ASK + '<div class="garea" id="garea">' + venn({ m: 'one', lab: ['E'] }) + '</div>', [
-      { tip: 'Find ' + PR(E('E') + '′') + ', the probability that ' + it.not + '.', layout: 'four', target: '#garea', opts: lineOpts(hund(100 - p), [hund(p), hund(110 - p), hund(90 - p), hund(100 - p + 1)]), ans: 'R',
+    return mq(given(E('E') + ': ' + it.t) + '<div class="sent sml">' + PR(E('E')) + ' = ' + hund(p) + '</div>' + ASK + '<div class="garea" id="garea">' + venn({ m: 'one', lab: ['E'] }) + '</div>' + WK, [
+      { tip: 'Find ' + PR(E('E') + '′') + ', the probability that ' + it.not + '.', layout: 'four', target: '#garea', opts: slipOpts(hund(100 - p), [[p, 'this is ' + PR(E('E'))], [110 - p, 0], [90 - p, 0], [100 - p + 1, 0]].map(([v, s]) => [hund(v), s || hund(v) + ' + ' + hund(p) + ' ≠ 1'])), ans: 'R',
         right: () => setG(venn({ m: 'one', lab: ['E'], shade: ['o'] })),
-        hint: chips([chip(PR(E('E')) + ' + ' + PR(E('E') + '′') + ' = 1')]),
-        explain: venn({ m: 'one', lab: ['E'], shade: ['o'], dark: true }) + exl(PR(E('E') + '′') + ' = 1 − ' + hund(p) + ' = ' + hund(100 - p)) }
+        append: hund(100 - p), explain: '', why: [PR(E('E') + '′') + ' = 1' + MN + hund(p), '= ' + hund(100 - p)],
+        hint: ph([row(mv({ m: 'one', lab: ['E'], shade: ['a'] }, hund(p)), mv({ m: 'one', lab: ['E'], shade: ['o'] }, QM)), hund(p) + ' + ' + QM + ' = 1']) }
     ], { meta: { kind: 'comp', ans: 100 - p } });
   }
   function genNeither() {
     const u = ri(4, 8);
-    return mq(given(PR(OR) + ' = ' + tenth(u)) + ASK + '<div class="garea" id="garea">' + venn({}) + '</div>', [
-      { tip: 'Find P(neither ' + E('A') + ' nor ' + E('B') + ').', layout: 'four', target: '#garea', opts: lineOpts(tenth(10 - u), [tenth(u), tenth(11 - u), tenth(9 - u), '1']), ans: 'R',
+    return mq(given(PR(OR) + ' = ' + tenth(u)) + ASK + '<div class="garea" id="garea">' + venn({}) + '</div>' + WK, [
+      { tip: 'Find P(neither ' + E('A') + ' nor ' + E('B') + ').', layout: 'four', target: '#garea', opts: slipOpts(tenth(10 - u), [[tenth(u), 'this is A or B'], [tenth(11 - u), tenth(11 - u) + ' + ' + tenth(u) + ' ≠ 1'], [tenth(9 - u), tenth(9 - u) + ' + ' + tenth(u) + ' ≠ 1'], ['1', '1 is everything']]), ans: 'R',
         right: () => setG(venn({ shade: ['o'] })),
-        hint: chips([chip('neither A nor B <span class="ar">→</span> outside both circles'), chip('everything = 1')]),
-        explain: venn({ shade: ['o'], dark: true }) + exl('1 − ' + PR(OR) + ' = 1 − ' + tenth(u) + ' = ' + tenth(10 - u)) }
+        append: tenth(10 - u), explain: '', why: ['P(neither ' + E('A') + ' nor ' + E('B') + ') = 1' + MN + PR(OR), '= 1' + MN + tenth(u), '= ' + tenth(10 - u)],
+        hint: ph([row(mv({ shade: ['a', 'ab', 'b'] }, tenth(u)), mv({ shade: ['o'] }, pw_('neither ') + QM)), tenth(u) + ' + ' + QM + ' = 1']) }
     ], { meta: { kind: 'neither', ans: 10 - u } });
   }
   function round5() {
@@ -552,20 +561,19 @@
   function genTimes(mid, last) {
     let p, q; do { p = ri(1, 9); q = ri(1, 9); } while (p === 5 || q === 5 || p === q || p + q === 10);
     const ns = pick(PEOPLE), act = pick(ACTS), np = 10 - p, nq = 10 - q, who = ri(0, 1), wp = who ? q : p;
+    const ck = i => PR(ns[i] + ' ✓'), cx_ = i => PR(ns[i] + ' ✗');
     const midS = mid === 'both'
-      ? { tip: 'Find P(both ✓).', r: tx(p, q), w: [tenth(p) + ' + ' + tenth(q), '1 − ' + tx(p, q), tx(np, nq)], h: 'both ✓ <span class="ar">→</span> multiply' }
-      : { tip: 'Find P(both ✗).', r: tx(np, nq), w: ['1 − ' + tx(p, q), tx(p, q), tenth(np) + ' + ' + tenth(nq)], h: '✗ <span class="ar">→</span> 1 − P, then multiply' };
+      ? { tip: 'Find P(both ✓).', r: tx(p, q), w: [[tenth(p) + ' + ' + tenth(q), 'both: ×, not +'], ['1 − ' + tx(p, q), 'this is “not both ✓”'], [tx(np, nq), 'this is both ✗']], l: 'P(both ✓)', h: [pw_('both') + ' = ' + hi1(pw_('1st')) + ' × ' + hi2(pw_('2nd')), hi1(ck(0)) + ' × ' + hi2(ck(1))] }
+      : { tip: 'Find P(both ✗).', r: tx(np, nq), w: [['1 − ' + tx(p, q), 'this is “not both ✓”'], [tx(p, q), 'this is both ✓'], [tenth(np) + ' + ' + tenth(nq), 'both: ×, not +']], l: 'P(both ✗)', h: [pw_('both') + ' = ' + hi1(pw_('1st')) + ' × ' + hi2(pw_('2nd')), hi1(cx_(0)) + ' × ' + hi2(cx_(1)), pw_('✗ = 1 ' + MINUS + ' ✓')] };
     const lastS = last === 'one'
-      ? { tip: 'Find P(exactly one ✓).', r: tx(p, nq) + ' + ' + tx(np, q), w: [tx(p, q) + ' + ' + tx(np, nq), tx(p, nq), tenth(p) + ' + ' + tenth(q)], h: 'exactly one: ✓✗ or ✗✓ <span class="ar">→</span> 2 cases, add' }
-      : { tip: 'Find P(at least one ✓).', r: '1 − ' + tx(np, nq), w: ['1 − ' + tx(p, q), tx(p, q), tx(np, nq)], h: 'at least one ✓ = 1 − P(both ✗)' };
+      ? { tip: 'Find P(exactly one ✓).', r: tx(p, nq) + ' + ' + tx(np, q), w: [[tx(p, q) + ' + ' + tx(np, nq), 'this is ✓✓ or ✗✗'], [tx(p, nq), 'one more case: ✗✓'], [tenth(p) + ' + ' + tenth(q), 'this also has ✓✓']], l: 'P(exactly one ✓)', h: [hi1('✓ ✗') + pw_(' or ') + hi2('✗ ✓'), hi1('( ' + QM + ' × ' + QM + ' )') + ' + ' + hi2('( ' + QM + ' × ' + QM + ' )')] }
+      : { tip: 'Find P(at least one ✓).', r: '1 − ' + tx(np, nq), w: [['1 − ' + tx(p, q), 'take away ✗✗, not ✓✓'], [tx(p, q), 'this is both ✓'], [tx(np, nq), 'this is both ✗']], l: 'P(at least one ✓)', h: [hi1('✓✓') + GP + hi1('✓✗') + GP + hi1('✗✓') + GP + '<span style="color:#FF8C91">✗✗</span>', hi1(pw_('at least one ✓')) + ' = 1' + MN + 'P(<span style="color:#FF8C91">✗✗</span>)'] };
     return mq('<div class="sent sml qtop">' + ns[0] + ' and ' + ns[1] + ' each try to ' + act + ', independently.</div>' +
-      givens([PR(ns[0] + ' ✓') + ' = ' + tenth(p), PR(ns[1] + ' ✓') + ' = ' + tenth(q)]) + ASK, [
-      { tip: 'Find P(' + ns[who] + ' ✗).', layout: 'four', opts: lineOpts(tenth(10 - wp), [tenth(wp), tenth(who ? np : nq), tenth(who ? p : q)]), ans: 'R',
-        hint: chips([chip('✗ = does NOT <span class="ar">→</span> 1 − P(✓)')]), explain: exl('1 − ' + tenth(wp) + ' = ' + tenth(10 - wp)) },
-      { tip: midS.tip, layout: 'four', opts: lineOpts(midS.r, midS.w), ans: 'R',
-        hint: chips([chip('independent <span class="ar">→</span> multiply'), chip(midS.h)]), explain: exl(midS.r) },
-      { tip: lastS.tip, layout: 'four', wide: true, opts: lineOpts(lastS.r, lastS.w), ans: 'R',
-        hint: chips([chip(lastS.h)]), explain: exl(lastS.r) }
+      givens([PR(ns[0] + ' ✓') + ' = ' + tenth(p), PR(ns[1] + ' ✓') + ' = ' + tenth(q)]) + ASK + WK, [
+      msStep('Find P(' + ns[who] + ' ✗).', tenth(10 - wp), [[tenth(wp), 'this is ✓'], [tenth(who ? np : nq), 'this is ' + ns[1 - who]], [tenth(who ? p : q), 'this is ' + ns[1 - who]]],
+        ['✓ + ✗ = 1', tenth(wp) + ' + ' + QM + ' = 1'], cx_(who) + ' = 1' + MN + tenth(wp) + ' = ' + tenth(10 - wp), { wide: false }),
+      msStep(midS.tip, midS.r, midS.w, midS.h, midS.l + ' = ' + midS.r, { wide: false }),
+      msStep(lastS.tip, lastS.r, lastS.w, lastS.h, lastS.l + ' = ' + lastS.r)
     ], { meta: { kind: 'times:' + mid + ':' + last } });
   }
   function genPlates() {
@@ -573,13 +581,13 @@
     do { a1 = ri(1, 3); t1 = ri(1, 4); a2 = ri(1, 3); t2 = ri(1, 4); } while (a1 + t1 < 3 || a2 + t2 < 3 || a1 + t1 > 6 || a2 + t2 > 6 || a1 === t1);
     const n1 = a1 + t1, n2 = a2 + t2;
     const pl = (k, a, t) => 'Plate ' + k + ': ' + a + ' cake' + (a > 1 ? 's' : '') + ', ' + t + ' tart' + (t > 1 ? 's' : '');
-    return mq('<div class="sent sml story qtop">' + pl('A', a1, t1) + '<br>' + pl('B', a2, t2) + '<br>Take one item from each plate at random.</div>' + ASK, [
-      { tip: 'Find P(cake from plate A).', layout: 'four', opts: lineOpts(frac(a1, n1), [frac(a1, t1), frac(t1, n1), frac(a1, n1 + n2)]), ans: 'R',
-        hint: chips([chip('cakes ÷ ALL items on plate A')]), explain: exl(frac(a1, n1)) },
-      { tip: 'Find P(cake from both plates).', layout: 'four', opts: lineOpts(frac(a1, n1) + ' × ' + frac(a2, n2), [frac(a1, n1) + ' + ' + frac(a2, n2), frac(a1, t1) + ' × ' + frac(a2, t2), frac(a1 + a2, n1 + n2)]), ans: 'R',
-        hint: chips([chip('both <span class="ar">→</span> multiply')]), explain: exl(frac(a1, n1) + ' × ' + frac(a2, n2)) },
-      { tip: 'Find P(tart from both plates).', layout: 'four', opts: lineOpts(frac(t1, n1) + ' × ' + frac(t2, n2), [frac(a1, n1) + ' × ' + frac(a2, n2), frac(t1, n1) + ' + ' + frac(t2, n2), '1 − ' + frac(a1, n1) + ' × ' + frac(a2, n2)]), ans: 'R',
-        hint: chips([chip('tarts ÷ ALL items, then multiply')]), explain: exl(frac(t1, n1) + ' × ' + frac(t2, n2)) }
+    return mq('<div class="sent sml story qtop">' + pl('A', a1, t1) + '<br>' + pl('B', a2, t2) + '<br>Take one item from each plate at random.</div>' + ASK + WK, [
+      msStep('Find P(cake from plate A).', frac(a1, n1), [[frac(a1, t1), 'the bottom is cakes + tarts'], [frac(t1, n1), 'this is a tart'], [frac(a1, n1 + n2), 'plate A only']],
+        [P_R, pw_('Plate A') + ' = ' + frac(hi1(QM), a1 + ' + ' + t1)], W_('P(cake from A)') + ' = ' + frac(a1, n1), { wide: false }),
+      msStep('Find P(cake from both plates).', frac(a1, n1) + ' × ' + frac(a2, n2), [[frac(a1, n1) + ' + ' + frac(a2, n2), 'both: ×, not +'], [frac(a1, t1) + ' × ' + frac(a2, t2), 'the bottom is cakes + tarts'], [frac(a1 + a2, n1 + n2), 'two plates: two fractions']],
+        [pw_('both') + ' = ' + hi1(pw_('A')) + ' × ' + hi2(pw_('B')), hi1(frac(QM, QM)) + ' × ' + hi2(frac(QM, QM))], W_('P(both cakes)') + ' = ' + frac(a1, n1) + ' × ' + frac(a2, n2), { wide: false }),
+      msStep('Find P(tart from both plates).', frac(t1, n1) + ' × ' + frac(t2, n2), [[frac(a1, n1) + ' × ' + frac(a2, n2), 'this is both cakes'], [frac(t1, n1) + ' + ' + frac(t2, n2), 'both: ×, not +'], ['1 − ' + frac(a1, n1) + ' × ' + frac(a2, n2), 'this also has 1 cake + 1 tart']],
+        [pw_('both') + ' = ' + hi1(pw_('A')) + ' × ' + hi2(pw_('B')), hi1(frac(pw_('tarts'), pw_('all'))) + ' × ' + hi2(frac(pw_('tarts'), pw_('all')))], W_('P(both tarts)') + ' = ' + frac(t1, n1) + ' × ' + frac(t2, n2), { wide: false })
     ], { meta: { kind: 'plates' } });
   }
   function round6() {

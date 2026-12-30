@@ -82,12 +82,7 @@ sub{font-size:.62em}
   const ARR = ' <span class="ar">→</span> ';
   
   
-  const wstep = (tip, right, wrong, explain, extra) => Object.assign({ tip, layout: 'four', wide: true, target: '#work', opts: lineOpts(right, wrong), ans: 'R', append: right, explain }, extra || {});
-  function appendWork(html, cls) {
-    const w = $('#work'); if (!w) return;
-    $$('.wl', w).forEach(l => l.classList.add('old'));
-    w.insertAdjacentHTML('beforeend', '<div class="wl new' + (cls ? ' ' + cls : '') + '">' + html + '</div>');
-  }
+  const wstep = msStep;                                                // tip, right, wrong [html, slip], hint rows, working: see core
   const fillSlot = html => { const s = $('#slot'); if (s) { s.innerHTML = '<span>' + html + '</span>'; s.classList.add('ok'); } };   
 
    
@@ -146,15 +141,11 @@ sub{font-size:.62em}
   const cf = k => (k === 1 ? '' : k === -1 ? MINUS : num(k));                                                               
 
   
-  const H_SUB = () => chips([chip('put the number in ( )'), chip('replace EVERY ' + XV, true), chip(X2 + ARR + '( )<sup>2</sup>', true)]);
-  const H_VAL = () => chips([chip('( )<sup>2</sup> first', true), chip('(negative)<sup>2</sup> is positive'), chip('then ×, then + and ' + MINUS)]);
-  const H_LET = () => chips([chip('put the WHOLE thing in ( )'), chip('replace EVERY ' + XV, true)]);
-  const H_SQ = () => chips([chip('( )<sup>2</sup>: square the number AND the letter'), chip('(' + MINUS + ')(' + MINUS + ') = (+)')]);
-  const H_EQ = () => chips([chip('the number in ( ) goes in for ' + XV, true), chip('the number after = is the answer')]);
-  const H_SOLVE = () => chips([chip('move the number to the other side'), chip('change side' + ARR + 'change sign')]);
+  /* hints: the rule with x in colour, then the same rule with ( ? ) */
+  const XG = hi1(XV), BQ = '( ' + QM + ' )';
+  const ruleH = (n, terms, vh) => [fc(n, XG) + ' = ' + polyT(terms, XG), fc(n, hi1(vh)) + ' = ' + subX(terms, ' ' + QM + ' ')];
+  const valH = (terms, v) => { const b = '(' + num(v) + ')', r = []; terms.forEach(([k, p]) => { if (!k) return; const c = Math.abs(k) === 1 ? '' : num(Math.abs(k)); if (p === 2) r.push(sq(b) + ' = ' + b + ' × ' + b + ' = ' + QM); if (p === 1) r.push(c + b + ' = ' + QM); }); return [r.join(GP)]; };
 
-   
-  
   function pickFn(kind) {
     for (let t = 0; t < 500; t++) {
       let terms, v;
@@ -168,25 +159,25 @@ sub{font-size:.62em}
     return { terms: [[4, 1], [-2, 0]], v: 3, val: 10 };
   }
   
-  function subSteps(n, terms, v, valTip) {
+  function subSteps(n, terms, v, valTip, brief) {
     const vh = num(v), pre = fc(n, vh) + ' = ', val = evalT(terms, v);
     const has2 = terms.some(([k, p]) => p === 2 && k), hasB = terms.some(([k, p]) => p === 1 && k), a1 = terms.some(([k, p]) => p === 2 && k === 1);
-    const W = [], WV = [];
-    if (v < 0 && a1) { W.push(subX(terms, vh, { noBr: 1 })); WV.push(val - 2 * v * v); }
-    if (v !== 0) { W.push(subX(terms, num(-v))); WV.push(evalT(terms, -v)); }
-    if (has2) { W.push(subX(terms, vh, { sq2: 1 })); WV.push(val + terms.filter(([, p]) => p === 2).reduce((s, [k]) => s + k * (2 * v - v * v), 0)); }
-    if (hasB) { W.push(subX(terms, vh, { flip: 1 })); WV.push(val - 2 * terms.filter(([, p]) => p === 1).reduce((s, [k]) => s + k * v, 0)); }
-    if (!has2 && v > 0) W.push(subX(terms, vh, { cat: 1 }));
-    if (hasB && v !== 0 && terms.some(([k, p]) => p === 1 && Math.abs(k) > 1)) W.push(subX(terms, vh, { noK: 1 }));
-    if (v === 0) { W.unshift('0'); WV.unshift(0); W.push(polyT(terms.map(([k]) => [k, 0]))); WV.push(terms.reduce((s, [k]) => s + k, 0)); }
-    WV.push(-val, val + 2, val - 2, val + 10);
-    const working = exl(pre + subX(terms, vh)) + (terms.filter(([k]) => k).length > 1 ? exl('= ' + termLine(terms, v)) : '') + exl('= ' + ok(num(val)));
+    const W = [], WV = [], neg = '(' + num(v) + ')';
+    if (v < 0 && a1) { W.push([subX(terms, vh, { noBr: 1 }), 'no ( )']); WV.push([val - 2 * v * v, sq(neg) + ' is +']); }
+    if (v !== 0) { W.push([subX(terms, num(-v)), XV + ' = ' + vh + ', not ' + num(-v)]); WV.push([evalT(terms, -v), 'this is ' + XV + ' = ' + num(-v)]); }
+    if (has2) { W.push([subX(terms, vh, { sq2: 1 }), '( )<sup>2</sup> is not ( ) × 2']); WV.push([val + terms.filter(([, p]) => p === 2).reduce((s, [k]) => s + k * (2 * v - v * v), 0), sq(neg) + ' is not ' + neg + ' × 2']); }
+    if (hasB) { W.push([subX(terms, vh, { flip: 1 }), 'sign of the ' + XV + ' term']); WV.push([val - 2 * terms.filter(([, p]) => p === 1).reduce((s, [k]) => s + k * v, 0), v ? 'sign of the ' + XV + ' term' : '']); }
+    if (!has2 && v > 0) W.push([subX(terms, vh, { cat: 1 }), '4' + XV + ' = 4 × ' + XV + ', so use ( )']);
+    if (hasB && v !== 0 && terms.some(([k, p]) => p === 1 && Math.abs(k) > 1)) W.push([subX(terms, vh, { noK: 1 }), 'the number in front of ' + XV + ' is lost']);
+    if (v === 0) { W.unshift(['0', 'only ' + XV + ' is 0']); WV.unshift([0, 'only ' + XV + ' is 0']); W.push([polyT(terms.map(([k]) => [k, 0])), 'this is ' + XV + ' = 1']); WV.push([terms.reduce((s, [k]) => s + k, 0), 'this is ' + XV + ' = 1']); }
+    WV.push([-val, 'sign'], [val + 2, ''], [val - 2, ''], [val + 10, '']);
+    const mid = terms.filter(([k]) => k).length > 1 && !brief ? ['= ' + termLine(terms, v)] : [];
     return [
-      wstep('Put in ' + XV + ' = ' + vh, pre + subX(terms, vh), shuffle(W.slice(0, 4)).map(w => pre + w),
-        exl(pre + subX(terms, vh)) + chips([chip(XV + ' = ' + vh, true), chip('every ' + XV + ' becomes (' + vh + ')', true)]), { hint: H_SUB() }),
-      wstep(valTip || 'Work it out', pre + num(val), WV.map(w => pre + num(w)), working, { hint: H_VAL() })
+      wstep('Put in ' + XV + ' = ' + vh, pre + subX(terms, vh), shuffle(W.slice(0, 4)).map(([w, s]) => [pre + w, s]), ruleH(n, terms, vh)),
+      wstep(valTip || 'Work it out', pre + num(val), WV.map(([w, s]) => [pre + num(w), s]), valH(terms, v).concat(pre + termQ(terms)), mid.concat('= ' + num(val)))
     ];
   }
+  const termQ = terms => terms.filter(([k]) => k).map(([k, p], i) => (i ? (k < 0 ? ' ' + MINUS + ' ' : ' + ') : k < 0 ? MINUS : '') + (p ? (p === 2 && Math.abs(k) > 1 ? num(Math.abs(k)) + ' × ' : '') + QM : num(Math.abs(k)))).join('');
   function genVal(kind) {
     kind = kind || pick(['lin', 'quad', 'neg', 'zero', 'mul', 'fg']);
     if (kind === 'mul') {                                   
@@ -200,12 +191,11 @@ sub{font-size:.62em}
       const fkv = evalT(terms, k * v);
       return mq(big(defn('f', terms)) + ask(kf + ' = ?') + work, [
         wstep('What does ' + k + FN('f') + '(' + v + ') mean?', pre + k + ' × ' + fc('f', num(v)),
-          [pre + fc('f', num(k * v)), v > 0 ? pre + fc('f', String(k) + String(v)) : '', pre + fc('f', num(v)) + ' + ' + k, pre + fc('f', num(k + v))],
-          exl(pre + k + ' × ' + fc('f', num(v))) + chips([chip(k + FN('y') + ' means ' + k + ' × ' + FN('y'), true)]),
-          { hint: chips([chip(FN('f') + '(' + v + ') is a number'), chip('think: what does 5' + FN('y') + ' mean?', true)]) })
-      ].concat(subSteps('f', terms, v, 'So ' + fc('f', num(v)) + ' = ?')).concat([
-        wstep('So ' + kf + ' = ?', pre + num(k * val), [k * val + 2, val + k, fkv, -k * val, val].filter(x => Math.abs(x) < 400).map(x => pre + num(x)),
-          exl(pre + k + ' × ' + par(val) + ' = ' + ok(num(k * val))), { hint: chips([chip(k + ' × ' + fc('f', num(v)), true), chip('use the value you found')]) })
+          [[pre + fc('f', num(k * v)), k + ' is outside ( )'], [v > 0 ? pre + fc('f', String(k) + String(v)) : '', k + ' is outside ( )'], [pre + fc('f', num(v)) + ' + ' + k, '+ , not ×'], [pre + fc('f', num(k + v)), k + ' is outside ( )']],
+          ['5' + FN('y') + ' = 5 × ' + FN('y'), kf + ' = ' + k + ' × ' + QM])
+      ].concat(subSteps('f', terms, v, 'So ' + fc('f', num(v)) + ' = ?', true)).concat([
+        wstep('So ' + kf + ' = ?', pre + num(k * val), [[k * val + 2, ''], [val + k, '+ ' + k + ', not × ' + k], [fkv, 'this is ' + fc('f', num(k * v))], [-k * val, 'sign'], [val, 'this is ' + fc('f', num(v))]].filter(([x]) => Math.abs(x) < 400).map(([x, s]) => [pre + num(x), s]),
+          [fc('f', num(v)) + ' = ' + hi1(num(val)), kf + ' = ' + k + ' × ' + QM], pre + k + ' × ' + par(val) + ' = ' + num(k * val))
       ]), { meta: { kind: 'val', type: 'mul', terms, v, k, ans: k * val } });
     }
     if (kind === 'fg') {                                    
@@ -220,17 +210,15 @@ sub{font-size:.62em}
       }
       const qh = fc('f', num(a)) + ' ' + op + ' ' + fc('g', num(b)), preF = fc('f', num(a)) + ' = ', preG = fc('g', num(b)) + ' = ';
       const lineF = (w, val) => preF + w + ' = ' + num(val), lineG = (w, val) => preG + w + ' = ' + num(val);
-      const fWrong = [lineF(subX(f, num(a)), fa + 2), lineF(subX(g, num(a)), evalT(g, a)), a ? lineF(subX(f, num(-a)), evalT(f, -a)) : lineF(subX(f, num(a), { flip: 1 }), -fa), lineF(subX(f, num(a)), fa - 2)];
-      const gWrong = [lineG(subX(f, num(b)), evalT(f, b)), b < 0 ? lineG(subX(g, num(b), { noBr: 1 }), gb - 2 * b * b) : b !== 0 && b !== 2 ? lineG(subX(g, num(b), { sq2: 1 }), evalT(g, b) + 2 * b - b * b) : lineG(subX(g, num(b)), gb + 2), lineG(subX(g, num(b)), gb + 1), lineG(subX(g, num(b)), gb - 2)];
-      const comb = x => qh + ' = ' + num(x);
-      const others = [fa + gb, fa - gb, fa * gb, gb - fa, -res, res + 2, res - 2].filter(x => x !== res);
+      const fWrong = [[lineF(subX(f, num(a)), fa + 2), ''], [lineF(subX(g, num(a)), evalT(g, a)), 'this is the ' + FN('g') + ' rule'], a ? [lineF(subX(f, num(-a)), evalT(f, -a)), XV + ' = ' + num(a) + ', not ' + num(-a)] : [lineF(subX(f, num(a), { flip: 1 }), -fa), 'sign'], [lineF(subX(f, num(a)), fa - 2), '']];
+      const gWrong = [[lineG(subX(f, num(b)), evalT(f, b)), 'this is the ' + FN('f') + ' rule'], b < 0 ? [lineG(subX(g, num(b), { noBr: 1 }), gb - 2 * b * b), 'no ( )'] : b !== 0 && b !== 2 ? [lineG(subX(g, num(b), { sq2: 1 }), evalT(g, b) + 2 * b - b * b), '( )<sup>2</sup> is not ( ) × 2'] : [lineG(subX(g, num(b)), gb + 2), ''], [lineG(subX(g, num(b)), gb + 1), ''], [lineG(subX(g, num(b)), gb - 2), '']];
+      const comb = x => qh + ' = ' + num(x), show = (p, o, q) => num(p) + ' ' + o + ' ' + par(q);
+      const others = [[fa + gb, show(fa, '+', gb)], [fa - gb, show(fa, MINUS, gb)], [fa * gb, show(fa, '×', gb)], [gb - fa, show(gb, MINUS, fa)], [-res, 'sign'], [res + 2, ''], [res - 2, '']].filter(([x], i, l) => x !== res && l.findIndex(z => z[0] === x) === i);
       return mq('<div class="expr sm qtop defs"><div>' + defn('f', f) + '</div><div>' + defn('g', g) + '</div></div>' + ask(qh + ' = ?') + work, [
-        wstep('First, ' + fc('f', num(a)) + ' = ?', lineF(subX(f, num(a)), fa), fWrong,
-          exl(lineF(subX(f, num(a)), fa)) + chips([chip('use the ' + FN('f') + ' rule for ' + FN('f'), true)]), { hint: chips([chip('use the rule of ' + FN('f'), true), chip('put ' + num(a) + ' in ( )')]) }),
-        wstep('Next, ' + fc('g', num(b)) + ' = ?', lineG(subX(g, num(b)), gb), gWrong,
-          exl(lineG(subX(g, num(b)), gb)) + chips([chip('use the ' + FN('g') + ' rule for ' + FN('g'), true)]), { hint: chips([chip('use the rule of ' + FN('g'), true), chip('( )<sup>2</sup> first')]) }),
-        wstep('Now put them together', comb(res), shuffle(others).map(comb),
-          exl(qh + ' = ' + num(fa) + ' ' + op + ' ' + par(gb) + ' = ' + ok(num(res))), { hint: chips([chip('use the two values you found'), chip('look at the sign: ' + op)]) })
+        wstep('First, ' + fc('f', num(a)) + ' = ?', lineF(subX(f, num(a)), fa), fWrong, ruleH('f', f, num(a)).concat(valH(f, a))),
+        wstep('Next, ' + fc('g', num(b)) + ' = ?', lineG(subX(g, num(b)), gb), gWrong, ruleH('g', g, num(b)).concat(valH(g, b))),
+        wstep('Now put them together', comb(res), shuffle(others).map(([x, s]) => [comb(x), s]),
+          [fc('f', num(a)) + ' = ' + hi1(num(fa)) + GP + fc('g', num(b)) + ' = ' + hi2(num(gb)), qh + ' = ' + QM + ' ' + op + ' ' + QM], qh + ' = ' + num(fa) + ' ' + op + ' ' + par(gb) + ' = ' + num(res))
       ], { meta: { kind: 'val', type: 'fg', f, g, a, b, op, ans: res } });
     }
     const { terms, v, val } = pickFn(kind);
@@ -250,11 +238,9 @@ sub{font-size:.62em}
       const right1 = num(m) + '(' + inH + ')' + sgnN(c);
       const right2 = polyT([[m, 1], [m * p + c, 0]], L);
       return mq(big(defn('f', terms)) + ask(fc('f', inH) + ' = ?') + work, [
-        wstep('Replace ' + XV + ' with (' + inH + ')', pre + right1, [num(m) + L + sgnN(p) + sgnN(c), num(m) + '(' + inH + ')' + sgnN(-c), num(m) + L + sgnN(c), '(' + inH + ')' + sgnN(c)].map(w => pre + w),
-          exl(pre + right1) + chips([chip(XV + ' becomes (' + inH + ')', true)]), { hint: H_LET() }),
-        wstep('Simplify', pre + right2, [polyT([[m, 1], [p + c, 0]], L), polyT([[m, 1], [m * p, 0]], L), polyT([[m, 1], [m * p - c, 0]], L), polyT([[m, 1], [m + p + c, 0]], L), polyT([[m, 1], [-(m * p + c), 0]], L)].map(w => pre + w),
-          exl(pre + right1) + exl('= ' + num(m) + L + sgnN(m * p) + sgnN(c)) + exl('= ' + ok(right2)),
-          { hint: chips([chip(num(m) + '( ) : times EVERY term inside', true), chip('then add the numbers')]) })
+        wstep('Replace ' + XV + ' with (' + inH + ')', pre + right1, [[num(m) + L + sgnN(p) + sgnN(c), 'no ( )'], [num(m) + '(' + inH + ')' + sgnN(-c), 'sign of ' + num(Math.abs(c))], [num(m) + L + sgnN(c), 'the ' + sgnN(p).trim() + ' is lost'], ['(' + inH + ')' + sgnN(c), 'the ' + num(m) + ' is lost']].map(([w, s]) => [pre + w, s]), ruleH('f', terms, inH)),
+        wstep('Simplify', pre + right2, [[polyT([[m, 1], [p + c, 0]], L), num(p) + ' not × ' + num(m)], [polyT([[m, 1], [m * p, 0]], L), 'the ' + sgnN(c).trim() + ' is lost'], [polyT([[m, 1], [m * p - c, 0]], L), 'sign of ' + num(Math.abs(c))], [polyT([[m, 1], [m + p + c, 0]], L), num(m) + ' + ' + par(p) + ', not ×'], [polyT([[m, 1], [-(m * p + c), 0]], L), 'sign']].map(([w, s]) => [pre + w, s]),
+          [hi1(num(m)) + '(' + inH + ') = ' + hi1(num(m) + ' × ') + L + ' + ' + hi1(par(m) + ' × ') + QM, 'then ' + sgnN(c).trim()].map((h, i) => (i ? pw_('then') + ' ' + sgnN(c).trim() : h)), ['= ' + num(m) + L + sgnN(m * p) + sgnN(c), '= ' + right2])
       ], { meta: { kind: 'let', type: 'lin', m, c, p } });
     }
     const b = NZ(-6, 6), terms = [[1, 2], [b, 1]];
@@ -263,33 +249,32 @@ sub{font-size:.62em}
       const right = sq(B) + signed(b, B);
       return mq(big(defn('f', terms)) + ask(fc('f', inH) + ' = ?') + work, [
         wstep('Replace ' + XV + ' with (' + inH + ')', pre + right,
-          [XV + sgnN(p) + '<sup>2</sup>' + signed(b, B), sq(B) + signed(b, XV) + sgnN(p), X2 + sgnN(p) + signed(b, B), sq(B) + signed(-b, B)].map(w => pre + w),
-          exl(pre + right) + chips([chip('every ' + XV + ' becomes ' + B, true), chip('no need to expand')]), { hint: H_LET() })
+          [[XV + sgnN(p) + '<sup>2</sup>' + signed(b, B), 'no ( ) for the square'], [sq(B) + signed(b, XV) + sgnN(p), 'no ( ) for the ' + XV + ' term'], [X2 + sgnN(p) + signed(b, B), 'square ALL of ' + B], [sq(B) + signed(-b, B), 'sign of the ' + XV + ' term']].map(([w, s]) => [pre + w, s]), ruleH('f', terms, inH))
       ], { meta: { kind: 'let', type: 'xp', b, p } });
     }
     if (kind === 'negk') {                                  
       const inH = MINUS + L, B = '(' + inH + ')', pre = fc('f', inH) + ' = ';
       const right1 = sq(B) + signed(b, B), right2 = polyT([[1, 2], [-b, 1]], L);
       return mq(big(defn('f', terms)) + ask(fc('f', inH) + ' = ?') + work, [
-        wstep('Replace ' + XV + ' with (' + inH + ')', pre + right1, [MINUS + sq(L) + signed(b, B), sq(B) + signed(b, L), sq(B) + signed(-b, B), MINUS + sq(L) + signed(b, L)].map(w => pre + w),
-          exl(pre + right1) + chips([chip('every ' + XV + ' becomes ' + B, true)]), { hint: H_LET() }),
-        wstep('Simplify', pre + right2, [polyT([[-1, 2], [-b, 1]], L), polyT([[1, 2], [b, 1]], L), polyT([[-1, 2], [b, 1]], L), polyT([[2, 2], [-b, 1]], L)].map(w => pre + w),
-          exl(sq(B) + ' = ' + sq(L) + ',  ' + cf(b) + B + ' = ' + polyT([[-b, 1]], L)) + exl(pre + ok(right2)), { hint: H_SQ() })
+        wstep('Replace ' + XV + ' with (' + inH + ')', pre + right1, [[MINUS + sq(L) + signed(b, B), 'no ( ) for the square'], [sq(B) + signed(b, L), 'the ' + MINUS + ' is lost'], [sq(B) + signed(-b, B), 'sign changed too early'], [MINUS + sq(L) + signed(b, L), 'no ( )']].map(([w, s]) => [pre + w, s]), ruleH('f', terms, inH)),
+        wstep('Simplify', pre + right2, [[polyT([[-1, 2], [-b, 1]], L), sq(B) + ' is +'], [polyT([[1, 2], [b, 1]], L), 'sign of the ' + L + ' term'], [polyT([[-1, 2], [b, 1]], L), 'both signs'], [polyT([[2, 2], [-b, 1]], L), '( )<sup>2</sup> is not ( ) × 2']].map(([w, s]) => [pre + w, s]),
+          ['(' + MINUS + '3)<sup>2</sup> = (' + MINUS + '3)(' + MINUS + '3) = 9', sq(B) + ' = ' + B + B + ' = ' + QM + GP + num(b) + B + ' = ' + QM], '= ' + right2)
       ], { meta: { kind: 'let', type: 'negk', b } });
     }
     
     const k = pick([2, 3]), inH = k + L, B = '(' + inH + ')', pre = fc('f', inH) + ' = ';
     const right1 = sq(B) + signed(b, B), right2 = polyT([[k * k, 2], [b * k, 1]], L);
     return mq(big(defn('f', terms)) + ask(fc('f', inH) + ' = ?') + work, [
-      wstep('Replace ' + XV + ' with (' + inH + ')', pre + right1, [inH + '<sup>2</sup>' + signed(b, B), sq(B) + signed(b, L), sq(B) + signed(-b, B), inH + '<sup>2</sup>' + signed(b, L)].map(w => pre + w),
-        exl(pre + right1) + chips([chip('every ' + XV + ' becomes ' + B, true)]), { hint: H_LET() }),
-      wstep('Simplify', pre + right2, [polyT([[k, 2], [b * k, 1]], L), polyT([[k * k, 2], [-b * k, 1]], L), polyT([[2 * k, 2], [b * k, 1]], L), polyT([[k * k, 2], [b + k, 1]], L), polyT([[k * k, 2], [b, 1]], L)].map(w => pre + w),
-        exl(sq(B) + ' = ' + inH + ' × ' + inH + ' = ' + polyT([[k * k, 2]], L)) + exl(cf(b) + B + ' = ' + polyT([[b * k, 1]], L)) + exl(pre + ok(right2)), { hint: H_SQ() })
+      wstep('Replace ' + XV + ' with (' + inH + ')', pre + right1, [[inH + '<sup>2</sup>' + signed(b, B), 'no ( ) for the square'], [sq(B) + signed(b, L), 'the ' + k + ' is lost'], [sq(B) + signed(-b, B), 'sign of the ' + XV + ' term'], [inH + '<sup>2</sup>' + signed(b, L), 'no ( )']].map(([w, s]) => [pre + w, s]), ruleH('f', terms, inH)),
+      wstep('Simplify', pre + right2, [[polyT([[k, 2], [b * k, 1]], L), k + ' not squared'], [polyT([[k * k, 2], [-b * k, 1]], L), 'sign of the ' + L + ' term'], [polyT([[2 * k, 2], [b * k, 1]], L), '( )<sup>2</sup> is not ( ) × 2'], [polyT([[k * k, 2], [b + k, 1]], L), num(b) + ' + ' + k + ', not ×'], [polyT([[k * k, 2], [b, 1]], L), num(b) + ' not × ' + k]].map(([w, s]) => [pre + w, s]),
+        ['(5' + L + ')<sup>2</sup> = 5' + L + ' × 5' + L + ' = 25' + sq(L), sq(B) + ' = ' + inH + ' × ' + inH + ' = ' + QM + GP + num(b) + B + ' = ' + QM], '= ' + right2)
     ], { meta: { kind: 'let', type: 'ka', b, k } });
   }
   function round2() { return [genLet('lin'), genLet('ka'), genLet('lin'), genLet('ka'), genLet('negk'), genLet('negk'), genLet('xp'), genLet('xp')]; }
 
    
+  /* f(3) = 17: 3 goes in for x, the answer is 17 */
+  const kHint = (rule, put, v, r) => [fc('f', XG) + ' = ' + rule, fc('f', hi1(num(v))) + ' = ' + hi2(num(r)) + ARR + put + ' = ' + QM];
   function genK(kind) {
     kind = kind || pick(['lin', 'quad', 'f0', 'setup']);
     if (kind === 'lin') {                                   
@@ -299,10 +284,10 @@ sub{font-size:.62em}
       const eq = mv + ' + ' + U + ' = ' + num(r);
       return mq(big(fx) + ask(fc('f', num(v)) + ' = ' + num(r)) + work, [
         wstep('Put in ' + XV + ' = ' + num(v), eq,
-          [num(m) + '(' + num(r) + ') + ' + U + ' = ' + num(v), mv + ' + ' + U + ' = 0', mv + U + ' = ' + num(r), v !== 1 ? num(m) + ' + ' + U + ' = ' + num(r) : mv + ' ' + MINUS + ' ' + U + ' = ' + num(r)],
-          exl(eq) + chips([chip(fc('f', num(v)) + ': ' + XV + ' = ' + num(v), true), chip('the answer is ' + num(r))]), { hint: H_EQ() }),
-        wstep('So ' + U + ' = ?', U + ' = ' + num(K), [r + m * v, m * v - r, -K, K + 2, K - 2].map(x => U + ' = ' + num(x)),
-          exl(eq) + exl(num(m * v) + ' + ' + U + ' = ' + num(r)) + exl(U + ' = ' + num(r) + sgnN(-m * v) + ' = ' + ok(num(K))), { hint: H_SOLVE() })
+          [[num(m) + '(' + num(r) + ') + ' + U + ' = ' + num(v), num(v) + ' and ' + num(r) + ' swapped'], [mv + ' + ' + U + ' = 0', fc('f', num(v)) + ' is ' + num(r) + ', not 0'], [mv + U + ' = ' + num(r), 'the + is lost'], v !== 1 ? [num(m) + ' + ' + U + ' = ' + num(r), 'the (' + num(v) + ') is lost'] : [mv + ' ' + MINUS + ' ' + U + ' = ' + num(r), '+ , not ' + MINUS]],
+          kHint(polyT([[m, 1]], XG) + ' + ' + U, num(m) + BQ + ' + ' + U, v, r)),
+        wstep('So ' + U + ' = ?', U + ' = ' + num(K), [r + m * v, m * v - r, -K, K + 2, K - 2].map(x => [U + ' = ' + num(x), num(m * v) + ' + ' + par(x) + ' = ' + num(m * v + x)]),
+          [num(m * v) + ' + ' + U + ' = ' + num(r), U + ' = ' + num(r) + (m * v < 0 ? ' + ' : ' ' + MINUS + ' ') + QM], [num(m * v) + ' + ' + U + ' = ' + num(r), U + ' = ' + num(K)])
       ], { meta: { kind: 'k', type: 'lin', m, v, K, r } });
     }
     if (kind === 'quad') {                                  
@@ -316,13 +301,13 @@ sub{font-size:.62em}
       const wrongP = [Number.isInteger((r + K) / v) ? (r + K) / v : Pv + 2, r - K, -Pv, Pv + 1, Pv - 1].filter(x => x !== Pv);
       return mq(big(fx) + ask(fc('f', num(v)) + ' = ' + num(r)) + work, [
         wstep('Put in ' + XV + ' = ' + num(v), eq1,
-          [num(2 * a) + '(' + num(v) + ') + ' + uv + sgnN(c) + ' = ' + num(r), aSq + ' + ' + U + sgnN(c) + ' = ' + num(r), aSq + ' + ' + uv + sgnN(c) + ' = 0',
-            v < 0 && a === 1 ? sq(num(v)) + ' + ' + uv + sgnN(c) + ' = ' + num(r) : aSq + ' + ' + uv + sgnN(-c) + ' = ' + num(r)],
-          exl(eq1) + chips([chip('every ' + XV + ' becomes (' + num(v) + ')', true)]), { hint: H_EQ() }),
-        wstep('Tidy up', eq2, [K2 !== K ? tidy(v, K2) : '', tidy(v, a * v * v - c), tidy(-v, K), tidy(v, -K)],
-          exl(eq1) + exl(ok(eq2)), { hint: H_VAL() }),
-        wstep('So ' + U + ' = ?', U + ' = ' + num(Pv), wrongP.map(x => U + ' = ' + num(x)),
-          exl(eq2) + exl(coefL(v, U) + ' = ' + num(r - K)) + exl(U + ' = ' + ok(num(Pv))), { hint: chips([chip('move the number to the other side'), chip('then ÷ the number in front of ' + U, true)]) })
+          [[num(2 * a) + '(' + num(v) + ') + ' + uv + sgnN(c) + ' = ' + num(r), '( )<sup>2</sup> is not ( ) × 2'], [aSq + ' + ' + U + sgnN(c) + ' = ' + num(r), U + ' not × (' + num(v) + ')'], [aSq + ' + ' + uv + sgnN(c) + ' = 0', fc('f', num(v)) + ' is ' + num(r) + ', not 0'],
+            v < 0 && a === 1 ? [sq(num(v)) + ' + ' + uv + sgnN(c) + ' = ' + num(r), 'no ( ) for the square'] : [aSq + ' + ' + uv + sgnN(-c) + ' = ' + num(r), 'sign of ' + num(Math.abs(c))]],
+          kHint(polyT([[a, 2]], XG) + ' + ' + U + XG + sgnN(c), (a === 1 ? '' : a) + BQ + '<sup>2</sup> + ' + U + BQ + sgnN(c), v, r)),
+        wstep('Tidy up', eq2, [[K2 !== K ? tidy(v, K2) : '', '( )<sup>2</sup> is not ( ) × 2'], [tidy(v, a * v * v - c), 'sign of ' + num(Math.abs(c))], [tidy(-v, K), 'sign of the ' + U + ' term'], [tidy(v, -K), 'sign of ' + num(Math.abs(K))]],
+          [aSq + ' = ' + (a === 1 ? '' : a + ' × ') + num(v * v) + (a === 1 ? '' : ' = ' + QM) + GP + uv + ' = ' + QM, aSq + sgnN(c) + ' = ' + QM]),
+        wstep('So ' + U + ' = ?', U + ' = ' + num(Pv), wrongP.map(x => [U + ' = ' + num(x), num(v) + ' × ' + par(x) + sgnN(K) + ' = ' + num(v * x + K)]),
+          [coefL(v, U) + ' = ' + num(r) + sgnN(-K) + ' = ' + QM].concat(Math.abs(v) > 1 || v < 0 ? U + ' = ' + QM + ' ÷ ' + par(v) : []), [coefL(v, U) + ' = ' + num(r - K)].concat(v === 1 ? [] : U + ' = ' + num(Pv)))
       ], { meta: { kind: 'k', type: 'quad', a, v, c, P: Pv, r } });
     }
     if (kind === 'f0') {                                    
@@ -331,13 +316,13 @@ sub{font-size:.62em}
       const eq2 = coefL(m, AV) + sgnN(B) + ' = ' + num(R);
       const wrongA = [R - B, Number.isInteger((R + B) / m) ? (R + B) / m : a + 2, -a, a + 1, a - 1].filter(x => x !== a);
       return mq(big(fc('f', XV) + ' = ' + AV + XV + ' + ' + BV) + '<div class="expr sm defs"><div>' + fc('f', '0') + ' = ' + num(B) + '</div><div>' + fc('f', num(m)) + ' = ' + num(R) + '</div></div>' + work, [
-        wstep(fc('f', '0') + ' = ' + num(B) + ' tells us…', BV + ' = ' + num(B), [AV + ' = ' + num(B), BV + ' = 0', AV + ' + ' + BV + ' = ' + num(B)],
-          exl(fc('f', '0') + ' = ' + AV + '(0) + ' + BV + ' = ' + BV) + exl(ok(BV + ' = ' + num(B))), { hint: chips([chip('put ' + XV + ' = 0', true), chip(AV + ' × 0 = 0', true)]) }),
+        wstep(fc('f', '0') + ' = ' + num(B) + ' tells us…', BV + ' = ' + num(B), [[AV + ' = ' + num(B), AV + '(0) = 0'], [BV + ' = 0', XV + ' = 0, not ' + BV], [AV + ' + ' + BV + ' = ' + num(B), 'this is ' + XV + ' = 1']],
+          [fc('f', hi1('0')) + ' = ' + AV + hi1('(0)') + ' + ' + BV, AV + ' × 0 = ' + QM], [AV + '(0) + ' + BV + ' = ' + num(B), BV + ' = ' + num(B)]),
         wstep(fc('f', num(m)) + ' = ' + num(R) + ' gives…', eq2,
-          [coefL(R, AV) + sgnN(B) + ' = ' + num(m), coefL(m, AV) + sgnN(-B) + ' = ' + num(R), coefL(m, AV) + sgnN(B) + ' = 0', m !== 1 ? AV + sgnN(B) + ' = ' + num(R) : coefL(m, BV) + sgnN(B) + ' = ' + num(R)],
-          exl(fc('f', num(m)) + ' = ' + AV + '(' + num(m) + ') + ' + num(B)) + exl(ok(eq2)), { hint: chips([chip('put ' + XV + ' = ' + num(m), true), chip('use ' + BV + ' = ' + num(B), true)]) }),
-        wstep('So ' + AV + ' = ?', AV + ' = ' + num(a), wrongA.map(x => AV + ' = ' + num(x)),
-          exl(eq2) + exl(coefL(m, AV) + ' = ' + num(R - B)) + exl(AV + ' = ' + ok(num(a))), { hint: chips([chip('move the number to the other side'), chip('then ÷ the number in front of ' + AV, true)]) })
+          [[coefL(R, AV) + sgnN(B) + ' = ' + num(m), num(m) + ' and ' + num(R) + ' swapped'], [coefL(m, AV) + sgnN(-B) + ' = ' + num(R), 'sign of ' + num(Math.abs(B))], [coefL(m, AV) + sgnN(B) + ' = 0', fc('f', num(m)) + ' is ' + num(R) + ', not 0'], m !== 1 ? [AV + sgnN(B) + ' = ' + num(R), AV + ' not × (' + num(m) + ')'] : [coefL(m, BV) + sgnN(B) + ' = ' + num(R), AV + ', not ' + BV]],
+          [fc('f', XG) + ' = ' + AV + XG + ' + ' + hi2(BV) + GP + hi2(BV + ' = ' + num(B)), fc('f', hi1(num(m))) + ' = ' + AV + BQ + ' + ' + QM + ' = ' + num(R)], m === 1 ? eq2 : [AV + '(' + num(m) + ')' + sgnN(B) + ' = ' + num(R)]),
+        wstep('So ' + AV + ' = ?', AV + ' = ' + num(a), wrongA.map(x => [AV + ' = ' + num(x), num(m) + ' × ' + par(x) + sgnN(B) + ' = ' + num(m * x + B)]),
+          [coefL(m, AV) + ' = ' + num(R) + sgnN(-B) + ' = ' + QM].concat(m === 1 ? [] : AV + ' = ' + QM + ' ÷ ' + par(m)), (m === 1 ? [] : [coefL(m, AV) + ' = ' + num(R - B)]).concat(AV + ' = ' + num(a)))
       ], { meta: { kind: 'k', type: 'f0', a, B, m, R } });
     }
     
@@ -347,16 +332,16 @@ sub{font-size:.62em}
       const line = (ka, kb, rr) => coefL(ka, AV) + (kb < 0 ? ' ' + MINUS + ' ' : ' + ') + coefL(Math.abs(kb), BV) + ' = ' + num(rr);
       const right = line(m * m, m, R);
       return mq(big(fc('f', XV) + ' = ' + AV + X2 + ' + ' + BV + XV) + ask(fc('f', num(m)) + ' = ' + num(R)) + say('Which equation is right?') + work, [
-        wstep('Which equation?', right, [line(m, m, R), line(m * m, -m, R), line(m, m * m, R), line(2 * m, m, R)],
-          exl(AV + sq('(' + num(m) + ')') + ' + ' + BV + '(' + num(m) + ') = ' + num(R)) + exl(ok(right)), { hint: chips([chip('put ' + XV + ' = ' + num(m) + ' in ( )', true), chip('( )<sup>2</sup> first')]) })
+        wstep('Which equation?', right, [[line(m, m, R), 'no square'], [line(m * m, -m, R), 'sign of the ' + BV + ' term'], [line(m, m * m, R), 'square on ' + AV + ', not ' + BV], [line(2 * m, m, R), '( )<sup>2</sup> is not ( ) × 2']],
+          kHint(AV + sq(XG) + ' + ' + BV + XG, AV + BQ + '<sup>2</sup> + ' + BV + BQ, m, R), [AV + sq('(' + num(m) + ')') + ' + ' + BV + '(' + num(m) + ') = ' + num(R), right])
       ], { meta: { kind: 'k', type: 'setupQ', m, R } });
     }
     const m = pick([2, 3, 4, -1, -2, -3]); let R; do { R = NZ(-12, 12); } while (R === m);
     const line = (ka, kb, rr) => coefL(ka, AV) + (kb < 0 ? ' ' + MINUS + ' ' : ' + ') + coefL(Math.abs(kb), BV) + ' = ' + num(rr);
     const right = line(m, 1, R);
     return mq(big(fc('f', XV) + ' = ' + AV + XV + ' + ' + BV) + ask(fc('f', num(m)) + ' = ' + num(R)) + say('Which equation is right?') + work, [
-      wstep('Which equation?', right, [line(1, m, R), line(R, 1, m), line(m, 1, 0), line(1, 1, R), line(m, -1, R)],
-        exl(AV + '(' + num(m) + ') + ' + BV + ' = ' + num(R)) + exl(ok(right)), { hint: H_EQ() })
+      wstep('Which equation?', right, [[line(1, m, R), XV + ' is next to ' + AV], [line(R, 1, m), num(m) + ' and ' + num(R) + ' swapped'], [line(m, 1, 0), fc('f', num(m)) + ' is ' + num(R) + ', not 0'], [line(1, 1, R), 'the (' + num(m) + ') is lost'], [line(m, -1, R), '+ ' + BV + ', not ' + MINUS]],
+        kHint(AV + XG + ' + ' + BV, AV + BQ + ' + ' + BV, m, R), [AV + '(' + num(m) + ') + ' + BV + ' = ' + num(R), right])
     ], { meta: { kind: 'k', type: 'setupL', m, R } });
   }
   function round3() { return [genK('lin'), genK('lin'), genK('quad'), genK('quad'), genK('f0'), genK('f0'), genK('setup'), genK('setup')]; }

@@ -62,16 +62,9 @@ b.n{font-family:var(--round);font-size:.6em;color:#2A6FB8;margin-left:8px;font-s
   const big = h => '<div class="expr sm qtop">' + h + '</div>';
   const ask = h => '<div class="expr sm">' + h + '</div>';
   const work = '<div class="work" id="work"></div>';
-  const lines = l => l.map(h => '<div class="exl sml">' + h + '</div>').join('');
-  function appendWork(html, cls) {
-    const w = $('#work'); if (!w) return;
-    $$('.wl', w).forEach(l => l.classList.add('old'));
-    w.insertAdjacentHTML('beforeend', '<div class="wl new' + (cls ? ' ' + cls : '') + '">' + html + '</div>');
-  }
-  /* one step: question, right answer, wrong answers, tips (never the answer), working (shown after two wrong tries) */
-  const st = (tip, right, wrong, hint, expl, extra) => Object.assign({ tip, layout: 'four', wide: true, target: '#work', opts: lineOpts(right, wrong), ans: 'R', append: right,
-    hint: chips(hint.map(h => chip(h, true))), explain: lines(expl && expl.length ? expl : [ok(right)]) }, extra || {});
-  const lab = (name, s) => Object.assign(s, { append: W_(name) + ' = ' + s.append });      // working line with a name: Profit = $20
+  const st = msStep;                                                   // tip, right, wrong [html, slip], hint rows, working: see core
+  /* working lines with a name: Profit = 50 − 40, then = $10 */
+  const lab = (name, s) => { const n = W_(name) + ' = '; return Object.assign(s, { append: n + s.append, why: s.why.map((h, i) => (i ? '= ' : n) + h) }); };
   const qn = (board, list, meta) => mq(board + work, [].concat(list), { meta: meta || {} });
   /* 3x² − x + 5 : [[3, x²], [−1, x], [5, '']] */
   function ex(terms) {
@@ -90,10 +83,11 @@ b.n{font-family:var(--round);font-size:.6em;color:#2A6FB8;margin-left:8px;font-s
   const X = V('x');
   /* new = old × (1 ± r%), then the decimal */
   function change(boardT, old, r, up, tip, kind) {
-    const s = up ? ' + ' : MN, o = up ? MN : ' + ', m = +((100 + (up ? r : -r)) / 100).toFixed(4), bad = [r / 100, 1 + (up ? 1 : -1) * r / 1000, up ? 1 - r / 100 : 1 + r / 100, 1 + (up ? 1 : -1) * r / 10].map(v => +v.toFixed(4)).filter(v => v > 0 && v !== m && v < 2.6);
+    const s = up ? ' + ' : MN, o = up ? MN : ' + ', d1 = dec(r), name = W_(tip.replace('?', '')) + ' = ', m = +((100 + (up ? r : -r)) / 100).toFixed(4),
+      bad = [[r / 100, 'only ' + pct(r)], [1 + (up ? 1 : -1) * r / 1000, '1' + s + num(r / 1000)], [up ? 1 - r / 100 : 1 + r / 100, '1' + o + d1], [1 + (up ? 1 : -1) * r / 10, '1' + s + num(r / 10)]].map(([v, t]) => [+v.toFixed(4), t]).filter(([v]) => v > 0 && v !== m && v < 2.6);
     return qn(say(boardT), [
-      st(tip, M(old) + ' × (1' + s + pct(r) + ')', [M(old) + ' × ' + pct(r), M(old) + ' × (1' + o + pct(r) + ')', M(old) + s + r], ['old = 100%', up ? 'more ' + ARR + 'ADD ' + pct(r) : 'less ' + ARR + 'TAKE AWAY ' + pct(r)], []),
-      st('Same as…', M(old) + ' × ' + num(m), bad.map(v => M(old) + ' × ' + num(v)), [pct(r) + ' = ' + dec(r), '1' + s + dec(r) + ' = ?'], ['1' + s + dec(r) + ' = ' + num(m)])
+      st(tip, M(old) + ' × (1' + s + pct(r) + ')', [[M(old) + ' × ' + pct(r), 'only the change'], [M(old) + ' × (1' + o + pct(r) + ')', (up ? 'more' : 'less') + ARR + s.trim() + ', not ' + o.trim()], [M(old) + s + r, pct(r) + ' is not $' + r]], [pbar(r, up, M(old)), M(old) + ' × ( 100%' + hi1(s + QM) + ' )'], name + M(old) + ' × (1' + s + pct(r) + ')'),
+      st('Same as…', M(old) + ' × ' + num(m), bad.map(([v, t]) => [M(old) + ' × ' + num(v), t]), [hi1(pct(r)) + ' = ' + frac(r, 100) + ' = ' + hi1(d1), '1' + s + hi1(pct(r)) + ' = 1' + s + hi1(d1) + ' = ' + QM], ['= ' + M(old) + ' × ' + num(m), '= ' + M(+(old * m).toFixed(2))])
     ], { kind });
   }
   /* ---------- 1 Increase / 2 Decrease ---------- */
@@ -101,22 +95,25 @@ b.n{font-family:var(--round);font-size:.6em;color:#2A6FB8;margin-left:8px;font-s
   function genDown() { const o = N0(), r = R0(); return change('A ' + pick(THING) + ' costs ' + M(o) + '. The price <b>decreases</b> by ' + pct(r) + '.', o, r, false, 'New price?', 'down'); }
 
   /* ---------- 3 Percentage change ---------- */
+  const over100 = (a, b) => [frac(a, b) + ' = ' + frac(QM, 100), frac(QM, 100) + ' = ' + QM + '%'];
+  const isPct = (v, base) => [pct(v), pct(v) + ' × ' + M(base) + ' = ' + M(+(base * v / 100).toFixed(2))];     // slip: what that % really gives
   function genChg(up) {
     const [o, r] = pick([[20, 10], [20, 25], [40, 25], [50, 10], [50, 20], [50, 40], [40, 50], [100, 30], [200, 10], [200, 25], [60, 50], [80, 25]]), d = o * r / 100, n = up ? o + d : o - d, f = (a, b) => frac(a, b) + ' × 100%', sg = up ? '' : MINUS;
+    const chk = v => [sg + pct(v), pct(v) + ' × ' + M(o) + ' = ' + M(+(o * v / 100).toFixed(2))], N1 = hi1(W_('new')), O1 = hi2(W_('old'));
     const list = [
-      st('Which one is right?', f(n + MN + o, o), [f(n + MN + o, n), f(o + MN + n, n), f(n, o)], ['new − old on top', 'OLD at the bottom'], []),
-      st('Work it out', sg + pct(r), [(up ? MINUS : '') + pct(r), sg + pct(d === r ? r + 5 : d), sg + pct(r * 2)], [frac(sg + d, o) + ' = ?'], [frac(sg + d, o) + ' × 100% = ' + sg + pct(r)])];
-    if (!up) list.push(st('So it is…', W_('a decrease of ' + pct(r)), [W_('an increase of ' + pct(r)), W_('a decrease of ' + MINUS + pct(r))], ['negative ' + ARR + 'it goes down', 'do not write the minus sign again'], []));
+      st('Which one is right?', f(n + MN + o, o), [[f(n + MN + o, n), 'new at the bottom'], [f(o + MN + n, n), 'old' + MN + 'new'], [f(n, o), 'no' + MN + 'on top']], [O1 + ' ' + M(o) + ARR + N1 + ' ' + M(n), frac(N1 + MN + O1, O1) + ' × 100%'], W_('% change') + ' = ' + f(n + MN + o, o)),
+      st('Work it out', sg + pct(r), [[(up ? MINUS : '') + pct(r), n + MN + o + ' = ' + num(n - o)], chk(d === r ? r + 5 : d), chk(r * 2)], over100(sg + d, o), '= ' + sg + pct(r))];
+    if (!up) list.push(st('So it is…', W_('a decrease of ' + pct(r)), [[W_('an increase of ' + pct(r)), MINUS + ' is down ↓'], [W_('a decrease of ' + MINUS + pct(r)), MINUS + ' two times']], ['+5%' + ARR + '↑ ' + pw_('increase of 5%'), MINUS + '5%' + ARR + '↓ ' + pw_('decrease of 5%')], W_('a decrease of ' + pct(r))));
     return qn(say('The price changes from <b>' + M(o) + '</b> to <b>' + M(n) + '</b>.') + say('Find the percentage change.'), list, { kind: 'chg' });
   }
 
   /* ---------- 4 Find the old value ---------- */
   function genOld(up) {
-    const r = pick([10, 20, 25, 50]), o = pick([20, 40, 60, 80, 100, 200]), m = (100 + (up ? r : -r)) / 100, n = +(o * m).toFixed(4), s = up ? ' + ' : MN, back = +(n * (100 - (up ? r : -r)) / 100).toFixed(2);
+    const r = pick([10, 20, 25, 50]), o = pick([20, 40, 60, 80, 100, 200]), m = (100 + (up ? r : -r)) / 100, n = +(o * m).toFixed(4), s = up ? ' + ' : MN, no = up ? MN : ' + ', back = +(n * (100 - (up ? r : -r)) / 100).toFixed(2), d1 = dec(r), k = Number.isInteger(n * 10) && Number.isInteger(m * 10) ? 10 : 100;
     return qn(say('After ' + (up ? 'an <b>increase</b>' : 'a <b>decrease</b>') + ' of ' + pct(r) + ', the price is ' + M(n) + '.') + say('Let ' + X + ' be the old price. Find ' + X + '.'), [
-      st('Which equation?', X + '(1' + s + pct(r) + ') = ' + num(n), [X + ' = ' + num(n) + '(1' + (up ? MN : ' + ') + pct(r) + ')', X + ' × ' + pct(r) + ' = ' + num(n), X + '(1' + (up ? MN : ' + ') + pct(r) + ') = ' + num(n)], [X + ' is the OLD price = 100%', 'old × (…) = new'], []),
-      st('As a decimal', num(m) + X + ' = ' + num(n), [num(+(r / 100).toFixed(2)) + X + ' = ' + num(n), num(+(2 - m).toFixed(2)) + X + ' = ' + num(n), X + ' = ' + num(n) + ' × ' + num(m)], ['1' + s + dec(r) + ' = ?'], []),
-      st('So x = ?', X + ' = ' + num(o), [back, o + 10, Math.abs(n - r), o + 5].map(v => X + ' = ' + num(v)), ['try each answer: × ' + num(m) + ' gives ' + num(n) + '?'], [num(o) + ' × ' + num(m) + ' = ' + num(n)])
+      st('Which equation?', X + '(1' + s + pct(r) + ') = ' + num(n), [[X + ' = ' + num(n) + '(1' + no + pct(r) + ')', M(n) + ' is the new price, not 100%'], [X + ' × ' + pct(r) + ' = ' + num(n), 'only the change'], [X + '(1' + no + pct(r) + ') = ' + num(n), (up ? 'increase' : 'decrease') + ARR + s.trim() + ', not ' + no.trim()]], [pbar(r, up, X), hi1(W_('old')) + ' × (1' + s + pct(r) + ') = ' + hi2(W_('new')), hi1(W_('old')) + ' = ' + X + GP + hi2(W_('new')) + ' = ' + QM]),
+      st('As a decimal', num(m) + X + ' = ' + num(n), [[num(+(r / 100).toFixed(2)) + X + ' = ' + num(n), 'the 1 is lost'], [num(+(2 - m).toFixed(2)) + X + ' = ' + num(n), '1' + no + d1], [X + ' = ' + num(n) + ' × ' + num(m), X + ' is × ' + num(m) + ', not ' + num(n)]], [hi1(pct(r)) + ' = ' + hi1(d1), X + '(1' + s + hi1(d1) + ') = ' + QM + X]),
+      st('So x = ?', X + ' = ' + num(o), [back, o + 10, Math.abs(n - r), o + 5].map(v => [X + ' = ' + num(v), num(m) + ' × ' + num(v) + ' = ' + num(+(m * v).toFixed(4))]), [X + ' = ' + frac(num(n), num(m)) + ' = ' + frac(num(+(n * k).toFixed(0)), num(+(m * k).toFixed(0))) + ' = ' + QM], [X + ' = ' + frac(num(n), num(m)), X + ' = ' + num(o)])
     ], { kind: 'old' });
   }
 
@@ -125,10 +122,11 @@ b.n{font-family:var(--round);font-size:.6em;color:#2A6FB8;margin-left:8px;font-s
     const t = pick(THING);
     if (kind === 'sp' || kind === 'lsp') { const o = N0(), r = R0(), up = kind === 'sp'; return change('The <b>cost</b> of a ' + t + ' is ' + M(o) + '. It is sold at a <b>' + (up ? 'profit' : 'loss') + '</b> of ' + pct(r) + '.', o, r, up, 'Selling price?', 'pl'); }
     const up = kind === 'pc', [o, r] = pick([[50, 20], [50, 10], [40, 25], [80, 25], [200, 10], [200, 30], [100, 40], [20, 50]]), d = o * r / 100, n = up ? o + d : o - d, w = up ? 'Profit' : 'Loss', f = (a, b) => frac(a, b) + ' × 100%';
+    const SP = hi1(W_('selling price')), CP = hi2(W_('cost')), rule = up ? SP + MN + CP : CP + MN + SP, dif = up ? M(n) + MN + M(o) : M(o) + MN + M(n);
     return qn(say('The <b>cost</b> of a ' + t + ' is ' + M(o) + '. It is sold for ' + M(n) + '.') + say('Find the ' + w.toLowerCase() + ' %.'), [
-      lab(w, st(w + ' = ?', M(d), [M(n), M(d + 5), M(o + n)], [up ? 'selling price − cost' : 'cost − selling price'], [(up ? n + MN + o : o + MN + n) + ' = ' + d])),
-      lab(w + ' %', st(w + ' % = ?', f(d, o), [f(d, n), f(n, o), f(o, n)], [w.toLowerCase() + ' on top', 'COST at the bottom'], [])),
-      st('Work it out', pct(r), [pct(r + 5), pct(d === r ? r + 10 : d), pct(r * 2)], [frac(d, o) + ' = ?'], [frac(d, o) + ' × 100% = ' + pct(r)])
+      lab(w, st(w + ' = ?', M(d), [[M(n), 'the selling price'], [M(d + 5), M(o) + (up ? ' + ' : MN) + M(d + 5) + ' = ' + M(up ? o + d + 5 : o - d - 5)], [M(o + n), 'added, not ' + MINUS]], [W_(w) + ' = ' + rule, SP + ' = ' + M(n) + GP + CP + ' = ' + M(o)], dif + ' = ' + M(d))),
+      lab(w + ' %', st(w + ' % = ?', f(d, o), [[f(d, n), 'selling price at the bottom'], [f(n, o), 'selling price on top'], [f(o, n), 'no ' + w.toLowerCase() + ' on top']], [W_(w + ' %') + ' = ' + frac(W_(w.toLowerCase()), CP) + ' × 100%'])),
+      st('Work it out', pct(r), [isPct(r + 5, o), isPct(d === r ? r + 10 : d, o), isPct(r * 2, o)], over100(d, o), '= ' + pct(r))
     ], { kind: 'pl' });
   }
 
@@ -136,25 +134,32 @@ b.n{font-family:var(--round);font-size:.6em;color:#2A6FB8;margin-left:8px;font-s
   function genDis(kind) {
     const t = pick(THING);
     if (kind === 'one') { const o = N0(), r = R0(); return change('The <b>marked price</b> of a ' + t + ' is ' + M(o) + '. It is sold at a <b>' + pct(r) + ' discount</b>.', o, r, false, 'Selling price?', 'dis'); }
-    const [m, d, c] = pick([[100, 10, 60], [100, 20, 50], [200, 20, 100], [500, 20, 200], [500, 10, 300], [200, 10, 120], [100, 40, 40], [400, 20, 200], [50, 20, 20], [300, 20, 200]]), s = m * (100 - d) / 100, p = s - c, f = (a, b) => frac(a, b) + ' × 100%', pv = Math.round(p / c * 100);
+    const [m, d, c] = pick([[100, 10, 60], [100, 20, 50], [200, 20, 100], [500, 20, 200], [500, 10, 300], [200, 10, 120], [100, 40, 40], [400, 20, 200], [50, 20, 20], [300, 20, 200]]), s = m * (100 - d) / 100, p = s - c, f = (a, b) => frac(a, b) + ' × 100%', pv = Math.round(p / c * 100), k = (100 - d) / 100, first = m + ' × (1' + MN + pct(d) + ')';
+    const SP = hi1(W_('selling price')), CP = hi2(W_('cost')), v3 = m - d === s ? s - 10 : m - d;
     return qn(say('Marked price: ' + M(m) + '. Discount: ' + pct(d) + '. Cost: ' + M(c) + '.') + say('Find the profit %.'), [
-      st('Selling price?', M(m) + ' × (1' + MN + pct(d) + ')', [M(c) + ' × (1' + MN + pct(d) + ')', M(m) + ' × ' + pct(d), M(m) + ' × (1 + ' + pct(d) + ')'], ['discount: based on the MARKED PRICE'], []),
-      lab('Selling price', st('Selling price = ?', M(s), [M(m - d === s ? s - 10 : m - d), M(m * d / 100), M(s + 10)], [M(m) + ' × ' + num((100 - d) / 100)], [m + ' × ' + num((100 - d) / 100) + ' = ' + s])),
-      lab('Profit', st('Profit = ?', M(p), [M(m - c), M(p + 10), M(s + c)], ['selling price − cost'], [s + MN + c + ' = ' + p])),
-      st('Profit % = ?', f(p, c), [f(p, s), f(p, m), f(c, p)], ['profit: based on the COST'], [f(p, c) + ' = ' + pct(pv)])
+      st('Selling price?', '$' + first, [[M(c) + ' × (1' + MN + pct(d) + ')', M(c) + ' is the cost'], [M(m) + ' × ' + pct(d), 'only the discount'], [M(m) + ' × (1 + ' + pct(d) + ')', 'discount' + ARR + MINUS + ', not +']], [pbar(d, false), hi1(W_('marked price')) + ' × ( 100%' + MN + QM + ' )'], W_('Selling price') + ' = $' + first),
+      Object.assign(lab('Selling price', st('Selling price = ?', M(s), [[M(v3), v3 === m - d ? pct(d) + ' is not $' + d : ''], [M(m * d / 100), 'only the discount'], M(s + 10)], ['1' + MN + pct(d) + ' = ' + num(k), M(m) + ' × ' + num(k) + ' = ' + QM])), { why: ['= ' + M(s)] }),
+      lab('Profit', st('Profit = ?', M(p), [[M(m - c), 'marked price' + MN + 'cost'], [M(p + 10), M(c) + ' + ' + M(p + 10) + ' = ' + M(s + 10)], [M(s + c), 'added, not ' + MINUS]], [W_('Profit') + ' = ' + SP + MN + CP, SP + ' = ' + M(s) + GP + CP + ' = ' + M(c)], M(s) + MN + M(c) + ' = ' + M(p))),
+      st('Profit % = ?', f(p, c), [[f(p, s), 'selling price at the bottom'], [f(p, m), 'marked price at the bottom'], [f(c, p), 'upside down']], [W_('Profit %') + ' = ' + frac(W_('profit'), CP) + ' × 100%'], W_('Profit %') + ' = ' + f(p, c) + ' = ' + pct(pv))
     ], { kind: 'dis' });
   }
 
   /* ---------- 7 Compound interest: set it up, no calculator ---------- */
   function genCI(kind) {
-    const P = pick([1000, 2000, 5000, 8000]), A = (r, n) => M(P) + sup('(1 + ' + num(r) + '%)', n);
-    if (kind === 'year') { let r, n; do { r = ri(2, 8); n = ri(2, 6); } while (r === n); return qn(say(M(P) + ' is deposited at ' + r + '% p.a. for ' + n + ' years, <b>compounded yearly</b>.'), st('Amount = ?', A(r, n), [A(n, r), M(P) + '(1 + ' + r + '% × ' + n + ')', M(P) + ' × ' + r + '% × ' + n], ['compound ' + ARR + 'the index is the number of times', '× (1 + ' + r + '%) every year'], []), { kind: 'ci' }); }
-    if (kind === 'int') { const r = ri(2, 6), n = r === 3 ? 4 : 3; return qn(say(M(P) + ' is deposited at ' + r + '% p.a. for ' + n + ' years, compounded yearly.') + say('Find the <b>interest</b>.'), st('Interest = ?', A(r, n) + MN + M(P), [A(r, n), M(P) + ' × ' + r + '% × ' + n, A(r, n) + ' + ' + M(P)], ['the amount includes the ' + M(P), 'interest = amount − principal'], []), { kind: 'ci' }); }
-    const [w, k, each] = { half: ['half-yearly', 2, 'half-year'], quarter: ['quarterly', 4, 'quarter'], month: ['monthly', 12, 'month'] }[kind], r = kind === 'half' ? pick([4, 6, 8, 10]) : kind === 'quarter' ? pick([4, 8, 12]) : pick([6, 12, 24]), n = pick([2, 3, 5]), q = r / k;
+    const P = pick([1000, 2000, 5000, 8000]), A = (r, n) => M(P) + sup('(1 + ' + num(r) + '%)', n), AM = W_('Amount') + ' = ';
+    if (kind === 'year') {
+      let r, n; do { r = ri(2, 8); n = ri(2, 6); } while (r === n); const g = hi1(' × (1 + ' + r + '%)');
+      return qn(say(M(P) + ' is deposited at ' + r + '% p.a. for ' + n + ' years, <b>compounded yearly</b>.'), st('Amount = ?', A(r, n), [[A(n, r), r + '% and ' + n + ' years swapped'], [M(P) + '(1 + ' + r + '% × ' + n + ')', 'simple interest'], [M(P) + ' × ' + r + '% × ' + n, 'simple interest, no ' + M(P)]], [pw_('1 year') + ARR + M(P) + g, pw_('2 years') + ARR + M(P) + g + g], AM + A(r, n), { ask: n + ' years' + ARR + 'how many × (1 + ' + r + '%)?' }), { kind: 'ci' });
+    }
+    if (kind === 'int') {
+      const r = ri(2, 6), n = r === 3 ? 4 : 3;
+      return qn(say(M(P) + ' is deposited at ' + r + '% p.a. for ' + n + ' years, compounded yearly.') + say('Find the <b>interest</b>.'), st('Interest = ?', A(r, n) + MN + M(P), [[A(r, n), 'this is the amount'], [M(P) + ' × ' + r + '% × ' + n, 'simple interest'], [A(r, n) + ' + ' + M(P), 'added, not ' + MINUS]], [hi1(W_('amount')) + ' = ' + A(r, n), W_('interest') + ' = ' + hi1(W_('amount')) + MN + QM], W_('Interest') + ' = ' + A(r, n) + MN + M(P)), { kind: 'ci' });
+    }
+    const [w, k, each, many] = { half: ['half-yearly', 2, 'half-year', 'half-years'], quarter: ['quarterly', 4, 'quarter', 'quarters'], month: ['monthly', 12, 'month', 'months'] }[kind], r = kind === 'half' ? pick([4, 6, 8, 10]) : kind === 'quarter' ? pick([4, 8, 12]) : pick([6, 12, 24]), n = pick([2, 3, 5]), q = r / k;
     return qn(say(M(P) + ' is deposited at ' + r + '% p.a. for ' + n + ' years, <b>compounded ' + w + '</b>.'), [
-      lab('Rate', st('Rate for each ' + each + '?', num(q) + '%', [r + '%', r * k + '%', num(q + 1) + '%'], [k + ' ' + (kind === 'half' ? 'half-years' : kind === 'quarter' ? 'quarters' : 'months') + ' in a year', r + '% ÷ ' + k], [r + ' ÷ ' + k + ' = ' + num(q)])),
-      lab('Times', st('How many times?', W_(n * k + ' times'), [n, n + k, k, n * k + 1].map(v => W_(v + ' times')), [n + ' years', k + ' times every year'], [n + ' × ' + k + ' = ' + n * k])),
-      st('Amount = ?', A(q, n * k), [A(r, n), A(r, n * k), A(q, n)], ['use the NEW rate', 'use the NEW number of times'], [])
+      lab('Rate', st('Rate for each ' + each + '?', num(q) + '%', [[r + '%', 'this is for 1 year'], [r * k + '%', '× ' + k + ', not ÷ ' + k], [num(q + 1) + '%', num(q + 1) + '% × ' + k + ' = ' + num((q + 1) * k) + '%']], [pw_('1 year') + ' = ' + hi1(k) + ' ' + pw_(many), r + '% ÷ ' + hi1(k) + ' = ' + QM], r + '% ÷ ' + k + ' = ' + num(q) + '%')),
+      lab('Times', st('How many times?', W_(n * k + ' times'), [[n, 'this is the years'], [n + k, n + ' + ' + k], [k, 'this is only 1 year'], [n * k + 1, '']].map(([v, t]) => [W_(v + ' times'), t]), [pw_('1 year') + ' = ' + hi1(k) + ' ' + pw_(many), pw_(n + ' years') + ' = ' + n + ' × ' + hi1(k) + ' = ' + QM], n + ' × ' + k + ' = ' + n * k)),
+      st('Amount = ?', A(q, n * k), [[A(r, n), 'yearly rate, years'], [A(r, n * k), r + '% is for 1 year'], [A(q, n), n + ' is the years']], [M(P) + sup('(1 + ' + hi1(W_('rate')) + ')', hi2(W_('times')))], AM + A(q, n * k), { ask: 'Use the new rate and the new times' })
     ], { kind: 'ci' });
   }
 

@@ -61,16 +61,9 @@ b.n{font-family:var(--round);font-size:.6em;color:#2A6FB8;margin-left:8px;font-s
   const big = h => '<div class="expr sm qtop">' + h + '</div>';
   const ask = h => '<div class="expr sm">' + h + '</div>';
   const work = '<div class="work" id="work"></div>';
-  const lines = l => l.map(h => '<div class="exl sml">' + h + '</div>').join('');
-  function appendWork(html, cls) {
-    const w = $('#work'); if (!w) return;
-    $$('.wl', w).forEach(l => l.classList.add('old'));
-    w.insertAdjacentHTML('beforeend', '<div class="wl new' + (cls ? ' ' + cls : '') + '">' + html + '</div>');
-  }
-  /* one step: question, right answer, wrong answers, tips (never the answer), working (shown after two wrong tries) */
-  const st = (tip, right, wrong, hint, expl, extra) => Object.assign({ tip, layout: 'four', wide: true, target: '#work', opts: lineOpts(right, wrong), ans: 'R', append: right,
-    hint: chips(hint.map(h => chip(h, true))), explain: lines(expl && expl.length ? expl : [ok(right)]) }, extra || {});
-  const lab = (name, s) => Object.assign(s, { append: W_(name) + ' = ' + s.append });      // working line with a name: Profit = $20
+  const st = msStep;                                                   // tip, right, wrong [html, slip], hint rows, working: see core
+  /* working lines with a name: Profit = 50 − 40, then = $10 */
+  const lab = (name, s) => { const n = W_(name) + ' = '; return Object.assign(s, { append: n + s.append, why: s.why.map((h, i) => (i ? '= ' : n) + h) }); };
   const qn = (board, list, meta) => mq(board + work, [].concat(list), { meta: meta || {} });
   /* 3x² − x + 5 : [[3, x²], [−1, x], [5, '']] */
   function ex(terms) {
@@ -87,81 +80,95 @@ b.n{font-family:var(--round);font-size:.6em;color:#2A6FB8;margin-left:8px;font-s
   const L4 = () => pick(SETS).map(V);
   const EQ = (l, r) => l + ' = ' + r;
   const make = s => 'Make ' + s + ' the subject.';
-  const H_MOVE = 'move it across ' + ARR + 'opposite sign';
+  /* hints: first the same step with easy numbers (2x + 3 = 11), then this question with a ? : the same thing is done to both sides */
+  const eg = (l, r) => EQ(l[0], l[1]) + ARR + EQ(r[0], r[1]);
+  const both = (l, r, o) => EQ(l + hi1(o + QM), r + hi1(o + QM));                // x + a − ? = b − ?
+  const under = (l, r, d) => EQ(frac(l, hi1(d)), frac(r, QM));                    // ax over a = (c − b) over ?
 
   /* ---------- 1 One step ---------- */
   function genOne(kind) {
     const [s, a, b] = L4(), Z = {
-      add: [EQ(s + ' + ' + a, b), b + MN + a, [a + MN + b, b + ' + ' + a, frac(b, a)], a + ' is ADDED to ' + s + ARR + 'take it away'],
-      sub: [EQ(s + MN + a, b), b + ' + ' + a, [b + MN + a, a + MN + b, a + b], a + ' is TAKEN AWAY ' + ARR + 'add it back'],
-      mul: [EQ(a + s, b), frac(b, a), [frac(a, b), a + b, b + MN + a], a + ' TIMES ' + s + ARR + 'divide by ' + a],
-      div: [EQ(frac(s, a), b), a + b, [frac(b, a), frac(a, b), b + ' + ' + a], s + ' is DIVIDED by ' + a + ARR + 'multiply by ' + a]
+      add: [EQ(s + ' + ' + a, b), b + MN + a, [[a + MN + b, a + ' and ' + b + ' swapped'], [b + ' + ' + a, '+ ' + a + ' did not change'], [frac(b, a), '÷ ' + a + ', but it was + ' + a]],
+        [eg([s + hi1(' + 3'), 7], [s, '7' + hi1(MN + '3')]), both(s + ' + ' + a, b, MN)]],
+      sub: [EQ(s + MN + a, b), b + ' + ' + a, [[b + MN + a, MINUS + ' ' + a + ' did not change'], [a + MN + b, a + ' and ' + b + ' swapped'], [a + b, '× ' + a + ', but it was ' + MINUS + ' ' + a]],
+        [eg([s + hi1(MN + '3'), 7], [s, '7' + hi1(' + 3')]), both(s + MN + a, b, ' + ')]],
+      mul: [EQ(a + s, b), frac(b, a), [[frac(a, b), 'upside down'], [a + b, '× ' + a + ' did not change'], [b + MN + a, MINUS + ' ' + a + ', but it was × ' + a]],
+        [EQ('2' + s, 6) + ARR + EQ(s, frac(6, hi1(2))), under(a + s, b, a)]],
+      div: [EQ(frac(s, a), b), a + b, [[frac(b, a), '÷ ' + a + ' did not change'], [frac(a, b), a + ' over ' + b + ', not ×'], [b + ' + ' + a, '+ ' + a + ', but it was ÷ ' + a]],
+        [EQ(frac(s, 2), 6) + ARR + EQ(s, hi1('2 × ') + '6'), EQ(frac(s, a) + hi1(' × ' + a), b + hi1(' × ' + QM))]]
     }[kind];
-    return qn(big(Z[0]) + say(make(s)), st('Which one?', EQ(s, Z[1]), Z[2].map(w => EQ(s, w)), [Z[3], 'do the same to both sides'], [EQ(s, ok(Z[1]))]), { kind: 'one' });
+    return qn(big(Z[0]) + say(make(s)), st('Which one?', EQ(s, Z[1]), Z[2].map(([w, sl]) => [EQ(s, w), sl]), Z[3]), { kind: 'one' });
   }
 
   /* ---------- 2 Two steps: ax + b = c ---------- */
+  const egMove = (s, op, inv) => eg(['2' + s + hi1(op + '3'), 11], ['2' + s, '11' + hi1(inv + '3')]);
+  const egDiv = (s, inv) => EQ('2' + s, '11' + inv + '3') + ARR + EQ(s, frac('11' + inv + '3', hi1(2)));
   function genTwo(kind) {
     const [s, a0, b, c] = L4(), a = kind === 'num' ? String(ri(2, 7)) : a0, neg = kind !== 'let' && Math.random() < .5 || kind === 'let' && Math.random() < .5, op = neg ? MN : ' + ', inv = neg ? ' + ' : MN;
     return qn(big(EQ(a + s + op + b, c)) + say(make(s)), [
-      st('Move ' + b, EQ(a + s, c + inv + b), [EQ(a + s, c + op + b), EQ(a + s, b + c), EQ(a + s, frac(c, b))], [H_MOVE, 'keep ' + a + s + ' on the left'], [EQ(a + s, ok(c + inv + b))]),
-      st('Divide by ' + a, EQ(s, frac(c + inv + b, a)), [EQ(s, frac(c, a) + inv + b), EQ(s, a + '(' + c + inv + b + ')'), EQ(s, c + inv + b + MN + a)], ['divide the WHOLE right side'], [EQ(s, ok(frac(c + inv + b, a)))])
+      st('Move ' + b, EQ(a + s, c + inv + b), [[EQ(a + s, c + op + b), op.trim() + ' ' + b + ' did not change'], [EQ(a + s, b + c), '× ' + b + ', but it was ' + op.trim() + ' ' + b], [EQ(a + s, frac(c, b)), '÷ ' + b + ', but it was ' + op.trim() + ' ' + b]], [egMove(s, op, inv), both(a + s + op + b, c, inv)]),
+      st('Divide by ' + a, EQ(s, frac(c + inv + b, a)), [[EQ(s, frac(c, a) + inv + b), 'only ' + c + ' was ÷ ' + a], [EQ(s, a + '(' + c + inv + b + ')'), '× ' + a + ', not ÷ ' + a], [EQ(s, c + inv + b + MN + a), MINUS + ' ' + a + ', but it was × ' + a]], [egDiv(s, inv), under(a + s, c + inv + b, a)])
     ], { kind: 'two' });
   }
 
   /* ---------- 3 Fractions: multiply first ---------- */
   function genFr(kind) {
     const [s, a, b, c] = L4(), neg = Math.random() < .5, op = neg ? MN : ' + ', inv = neg ? ' + ' : MN;
+    const up = (l, d, r) => EQ(frac(l, d) + hi1(' × ' + d), r + hi1(' × ' + QM));
     if (kind === 'under') return qn(big(EQ(frac(a, s), b)) + say(make(s)), [
-      st('Multiply by ' + s, EQ(a, b + s), [EQ(a, b + ' + ' + s), EQ(a, frac(b, s)), EQ(a + s, b)], [s + ' is at the bottom ' + ARR + 'multiply both sides by ' + s], [EQ(a, ok(b + s))]),
-      st('Divide by ' + b, EQ(s, frac(a, b)), [EQ(s, frac(b, a)), EQ(s, a + b), EQ(s, a + MN + b)], [b + ' TIMES ' + s + ARR + 'divide by ' + b], [EQ(s, ok(frac(a, b)))])
+      st('Multiply by ' + s, EQ(a, b + s), [[EQ(a, b + ' + ' + s), '+ ' + s + ', not × ' + s], [EQ(a, frac(b, s)), 'right side ÷ ' + s + ', not × ' + s], [EQ(a + s, b), 'right side not × ' + s]], [EQ(frac(6, s), 2) + ARR + EQ('6', '2' + hi1(' × ' + s)), up(a, s, b)]),
+      st('Divide by ' + b, EQ(s, frac(a, b)), [[EQ(s, frac(b, a)), 'upside down'], [EQ(s, a + b), '× ' + b + ', not ÷ ' + b], [EQ(s, a + MN + b), MINUS + ' ' + b + ', but it was × ' + b]], [EQ('6', '2' + s) + ARR + EQ(frac(6, hi1(2)), s), EQ(frac(a, QM), frac(b + s, hi1(b)))])
     ], { kind: 'frac' });
+    const slipX = (l) => [[EQ(l, c + ' + ' + b), '+ ' + b + ', not × ' + b], [EQ(l, frac(c, b)), '÷ ' + b + ', but it was ÷ ' + b + ' already']];
     if (kind === 'full') {
       const n = String(ri(2, 5)), top = n + s + op + a;
       return qn(big(EQ(frac(top, b), c)) + say(make(s)), [
-        st('Multiply by ' + b, EQ(top, b + c), [EQ(top, c + ' + ' + b), EQ(top, frac(c, b)), EQ(n + s + op + a + b, c)], ['get rid of the fraction first'], [EQ(top, ok(b + c))]),
-        st('Move ' + a, EQ(n + s, b + c + inv + a), [EQ(n + s, b + c + op + a), EQ(n + s, b + '(' + c + inv + a + ')'), EQ(n + s, a + b + c)], [H_MOVE], [EQ(n + s, ok(b + c + inv + a))]),
-        st('Divide by ' + n, EQ(s, frac(b + c + inv + a, n)), [EQ(s, b + c + inv + frac(a, n)), EQ(s, n + '(' + b + c + inv + a + ')'), EQ(s, frac(b + c, n) + inv + a)], ['divide the WHOLE right side'], [EQ(s, ok(frac(b + c + inv + a, n)))])
+        st('Multiply by ' + b, EQ(top, b + c), slipX(top).concat([[EQ(n + s + op + a + b, c), 'right side not × ' + b]]), [EQ(frac('2' + s + op + '3', 5), 7) + ARR + EQ('2' + s + op + '3', hi1('5 × ') + '7'), up(top, b, c)]),
+        st('Move ' + a, EQ(n + s, b + c + inv + a), [[EQ(n + s, b + c + op + a), op.trim() + ' ' + a + ' did not change'], [EQ(n + s, b + '(' + c + inv + a + ')'), b + ' × ' + a + '? only ' + b + ' × ' + c], [EQ(n + s, a + b + c), '× ' + a + ', but it was ' + op.trim() + ' ' + a]], [egMove(s, op, inv), both(top, b + c, inv)]),
+        st('Divide by ' + n, EQ(s, frac(b + c + inv + a, n)), [[EQ(s, b + c + inv + frac(a, n)), 'only ' + a + ' was ÷ ' + n], [EQ(s, n + '(' + b + c + inv + a + ')'), '× ' + n + ', not ÷ ' + n], [EQ(s, frac(b + c, n) + inv + a), 'only ' + b + c + ' was ÷ ' + n]], [egDiv(s, inv), under(n + s, b + c + inv + a, n)])
       ], { kind: 'frac' });
     }
     return qn(big(EQ(frac(s + op + a, b), c)) + say(make(s)), [
-      st('Multiply by ' + b, EQ(s + op + a, b + c), [EQ(s + op + a, c + ' + ' + b), EQ(s + op + a, frac(c, b)), EQ(s + op + a + b, c)], ['get rid of the fraction first'], [EQ(s + op + a, ok(b + c))]),
-      st('Move ' + a, EQ(s, b + c + inv + a), [EQ(s, b + c + op + a), EQ(s, b + '(' + c + inv + a + ')'), EQ(s, frac(b + c, a))], [H_MOVE], [EQ(s, ok(b + c + inv + a))])
+      st('Multiply by ' + b, EQ(s + op + a, b + c), slipX(s + op + a).concat([[EQ(s + op + a + b, c), 'right side not × ' + b]]), [EQ(frac(s + op + '3', 5), 7) + ARR + EQ(s + op + '3', hi1('5 × ') + '7'), up(s + op + a, b, c)]),
+      st('Move ' + a, EQ(s, b + c + inv + a), [[EQ(s, b + c + op + a), op.trim() + ' ' + a + ' did not change'], [EQ(s, b + '(' + c + inv + a + ')'), b + ' × ' + a + '? only ' + b + ' × ' + c], [EQ(s, frac(b + c, a)), '÷ ' + a + ', but it was ' + op.trim() + ' ' + a]], [eg([s + hi1(op + '3'), 35], [s, '35' + hi1(inv + '3')]), both(s + op + a, b + c, inv)])
     ], { kind: 'frac' });
   }
 
   /* ---------- 4 Brackets: expand first ---------- */
+  const open = (a, s, op, b) => EQ(hi1(a) + '(' + s + op + b + ')', hi1(a + ' × ') + s + op + hi1(a + ' × ') + QM);
   function genBr(kind) {
     const [s, a0, b, c] = L4(), a = kind === 'num' ? String(ri(2, 6)) : a0, neg = Math.random() < .5, op = neg ? MN : ' + ', inv = neg ? ' + ' : MN, ab = a + b;
     return qn(big(EQ(a + '(' + s + op + b + ')', c)) + say(make(s)), [
-      st('Expand', EQ(a + s + op + ab, c), [EQ(a + s + op + b, c), EQ(s + op + ab, c), EQ(a + s + inv + ab, c)], [a + ' multiplies BOTH terms'], [EQ(ok(a + s + op + ab), c)]),
-      st('Move ' + ab, EQ(a + s, c + inv + ab), [EQ(a + s, c + op + ab), EQ(a + s, frac(c, ab)), EQ(a + s, ab + c)], [H_MOVE], [EQ(a + s, ok(c + inv + ab))]),
-      st('Divide by ' + a, EQ(s, frac(c + inv + ab, a)), [EQ(s, c + inv + b), EQ(s, a + '(' + c + inv + ab + ')'), EQ(s, frac(c, a) + inv + ab)], ['divide the WHOLE right side'], [EQ(s, ok(frac(c + inv + ab, a)))])
+      st('Expand', EQ(a + s + op + ab, c), [[EQ(a + s + op + b, c), b + ' not × ' + a], [EQ(s + op + ab, c), s + ' not × ' + a], [EQ(a + s + inv + ab, c), op.trim() + ' changed to ' + inv.trim()]], [open(a, s, op, b)]),
+      st('Move ' + ab, EQ(a + s, c + inv + ab), [[EQ(a + s, c + op + ab), op.trim() + ' ' + ab + ' did not change'], [EQ(a + s, frac(c, ab)), '÷ ' + ab + ', but it was ' + op.trim() + ' ' + ab], [EQ(a + s, ab + c), '× ' + ab + ', but it was ' + op.trim() + ' ' + ab]], [egMove(s, op, inv), both(a + s + op + ab, c, inv)]),
+      st('Divide by ' + a, EQ(s, frac(c + inv + ab, a)), [[EQ(s, c + inv + b), c + ' not ÷ ' + a], [EQ(s, a + '(' + c + inv + ab + ')'), '× ' + a + ', not ÷ ' + a], [EQ(s, frac(c, a) + inv + ab), 'only ' + c + ' was ÷ ' + a]], [egDiv(s, inv), under(a + s, c + inv + ab, a)])
     ], { kind: 'brk' });
   }
 
   /* ---------- 5 The subject appears twice ---------- */
   function genTw(kind) {
     const [s, a, b, c] = L4();
+    const egOut = o => EQ('5' + hi1(s) + o + '3' + hi1(s), hi1(s) + '(5' + o + '3)');
     const fin = (l1, k1, k2, r, first) => first.concat([
-      st('Take out ' + s, EQ(s + '(' + l1 + ')', r), [EQ(s + '(' + k1 + ')', r), EQ(sup(s, 2) + '(' + l1 + ')', r), EQ(s + '(' + k2 + ')', r)], [s + ' is in both terms ' + ARR + 'common factor'], [EQ(ok(s + '(' + l1 + ')'), r)]),
-      st('Divide', EQ(s, frac(r, l1)), [EQ(s, frac(l1, r)), EQ(s, frac(r, k1)), EQ(s, r + MN + '(' + l1 + ')')], ['divide by the WHOLE bracket'], [EQ(s, ok(frac(r, l1)))])
+      st('Take out ' + s, EQ(s + '(' + l1 + ')', r), [[EQ(s + '(' + k1 + ')', r), MINUS + ' changed to +'], [EQ(sup(s, 2) + '(' + l1 + ')', r), 'take out ' + s + ' once, not ' + sup(s, 2)], [EQ(s + '(' + k2 + ')', r), 'the ' + MINUS + ' is lost']], [egOut(MN), EQ(a + hi1(s) + MN + l1.split(MN)[1] + hi1(s), hi1(s) + '( ' + QM + MN + QM + ' )')]),
+      st('Divide', EQ(s, frac(r, l1)), [[EQ(s, frac(l1, r)), 'upside down'], [EQ(s, frac(r, k1)), MINUS + ' changed to +'], [EQ(s, r + MN + '(' + l1 + ')'), MINUS + ' the bracket, but it was ×']], [EQ(s + hi1('(5' + MN + '3)'), 8) + ARR + EQ(s, frac(8, hi1('5' + MN + '3'))), EQ(frac(s + '(' + l1 + ')', hi1(l1)), frac(r, QM))])
     ]);
+    const left = (n, r) => [EQ('5' + s, hi1('3' + s) + ' + 8') + ARR + EQ('5' + s + hi1(MN + '3' + s), 8), EQ(a + s + hi1(MN + QM), n + s + ' + ' + r + hi1(MN + QM))];
     if (kind === 'num') {
       const n = String(ri(2, 7));
       return qn(big(EQ(a + s, n + s + ' + ' + b)) + say(make(s)), fin(a + MN + n, a + ' + ' + n, n + a, b, [
-        st('All ' + s + ' to the left', EQ(a + s + MN + n + s, b), [EQ(a + s + ' + ' + n + s, b), EQ(a + s + MN + n, b + s), EQ(a + s + MN + b, n)], [H_MOVE, s + ' terms LEFT, the others RIGHT'], [EQ(ok(a + s + MN + n + s), b)])]), { kind: 'twice' });
+        st('All ' + s + ' to the left', EQ(a + s + MN + n + s, b), [[EQ(a + s + ' + ' + n + s, b), '+ ' + n + s + ' did not change'], [EQ(a + s + MN + n, b + s), 'only ' + n + ' moved, not ' + n + s], [EQ(a + s + MN + b, n), n + s + ' lost its ' + s]], left(n, b))]), { kind: 'twice' });
     }
     if (kind === 'let') return qn(big(EQ(a + s + ' + ' + b, c + s)) + say(make(s)), [
-      st('All ' + s + ' to one side', EQ(b, c + s + MN + a + s), [EQ(b, c + s + ' + ' + a + s), EQ(b, a + s + MN + c + s), EQ(b + s, c + MN + a)], [H_MOVE, s + ' terms on ONE side, ' + b + ' on the other'], [EQ(b, ok(c + s + MN + a + s))]),
-      st('Take out ' + s, EQ(b, s + '(' + c + MN + a + ')'), [EQ(b, s + '(' + c + ' + ' + a + ')'), EQ(b, sup(s, 2) + '(' + c + MN + a + ')'), EQ(b, s + '(' + c + a + ')')], [s + ' is in both terms ' + ARR + 'common factor'], [EQ(b, ok(s + '(' + c + MN + a + ')'))]),
-      st('Divide', EQ(s, frac(b, c + MN + a)), [EQ(s, frac(c + MN + a, b)), EQ(s, frac(b, c + ' + ' + a)), EQ(s, b + MN + '(' + c + MN + a + ')')], ['divide by the WHOLE bracket'], [EQ(s, ok(frac(b, c + MN + a)))])
+      st('All ' + s + ' to one side', EQ(b, c + s + MN + a + s), [[EQ(b, c + s + ' + ' + a + s), '+ ' + a + s + ' did not change'], [EQ(b, a + s + MN + c + s), a + s + ' and ' + c + s + ' swapped'], [EQ(b + s, c + MN + a), 'the ' + s + ' is mixed up']], [EQ(hi1('3' + s) + ' + 8', '5' + s) + ARR + EQ('8', '5' + s + hi1(MN + '3' + s)), EQ(a + s + ' + ' + b + hi1(MN + QM), c + s + hi1(MN + QM))]),
+      st('Take out ' + s, EQ(b, s + '(' + c + MN + a + ')'), [[EQ(b, s + '(' + c + ' + ' + a + ')'), MINUS + ' changed to +'], [EQ(b, sup(s, 2) + '(' + c + MN + a + ')'), 'take out ' + s + ' once, not ' + sup(s, 2)], [EQ(b, s + '(' + c + a + ')'), 'the ' + MINUS + ' is lost']], [egOut(MN), EQ(c + hi1(s) + MN + a + hi1(s), hi1(s) + '( ' + QM + MN + QM + ' )')]),
+      st('Divide', EQ(s, frac(b, c + MN + a)), [[EQ(s, frac(c + MN + a, b)), 'upside down'], [EQ(s, frac(b, c + ' + ' + a)), MINUS + ' changed to +'], [EQ(s, b + MN + '(' + c + MN + a + ')'), MINUS + ' the bracket, but it was ×']], [EQ('8', s + hi1('(5' + MN + '3)')) + ARR + EQ(frac(8, hi1('5' + MN + '3')), s), EQ(frac(b, QM), frac(s + '(' + c + MN + a + ')', hi1(c + MN + a)))])
     ], { kind: 'twice' });
     /* exam style: a bracket first */
     const n = String(ri(2, 5)), nb = n + b;
     return qn(big(EQ(a + s, n + '(' + s + ' + ' + b + ')')) + say(make(s)), fin(a + MN + n, a + ' + ' + n, n + a, nb, [
-      st('Expand', EQ(a + s, n + s + ' + ' + nb), [EQ(a + s, n + s + ' + ' + b), EQ(a + s, s + ' + ' + nb), EQ(a + s, n + s + b)], [n + ' multiplies BOTH terms'], [EQ(a + s, ok(n + s + ' + ' + nb))]),
-      st('All ' + s + ' to the left', EQ(a + s + MN + n + s, nb), [EQ(a + s + ' + ' + n + s, nb), EQ(a + s + MN + n, nb + s), EQ(a + s + MN + nb, n)], [H_MOVE], [EQ(ok(a + s + MN + n + s), nb)])]), { kind: 'twice' });
+      st('Expand', EQ(a + s, n + s + ' + ' + nb), [[EQ(a + s, n + s + ' + ' + b), b + ' not × ' + n], [EQ(a + s, s + ' + ' + nb), s + ' not × ' + n], [EQ(a + s, n + s + b), 'the + is lost']], [open(n, s, ' + ', b)]),
+      st('All ' + s + ' to the left', EQ(a + s + MN + n + s, nb), [[EQ(a + s + ' + ' + n + s, nb), '+ ' + n + s + ' did not change'], [EQ(a + s + MN + n, nb + s), 'only ' + n + ' moved, not ' + n + s], [EQ(a + s + MN + nb, n), n + s + ' lost its ' + s]], left(n, nb))]), { kind: 'twice' });
   }
 
   /* ---------- the rounds: easy → middle → exam style ---------- */
