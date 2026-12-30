@@ -10,29 +10,6 @@ b.n{font-family:var(--round);font-size:.6em;color:#2A6FB8;margin-left:8px;font-s
 .signrow .big.s{font-size:1.15rem}
 .signrow .eg{white-space:nowrap}
 .explain .exl.sml{color:#EEF3F8}
-/* working like a marking scheme: '=' under '=' , nothing fades */
-.work.ms{width:max-content;max-width:100%;margin:0 auto;align-items:flex-start;gap:5px}
-.work.ms .wl,.work.ms .wl.old{font-size:clamp(1.15rem,4.6vw,1.45rem);opacity:1;text-align:left;border:2px solid transparent;padding:0 10px 0 6px}
-.work.ms .wl.ok{border-color:#1E9E6A}
-.work.ms .eq{display:inline-block;margin-right:.4em}
-/* picture hint: letters as tiles (a × a × a), groups in two colours, a crossed-out tile = cancelled */
-.ph{display:flex;flex-direction:column;align-items:center;gap:9px;margin-top:4px}
-.ph .pr{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:5px 9px;font-family:var(--serif);font-weight:700;font-size:1.45rem;line-height:1.2;color:#EEF3F8}
-.ph i{font-family:var(--serif);font-style:italic}
-.ph .tg{display:inline-flex;gap:3px;padding:3px;border-radius:9px;background:rgba(127,182,232,.28)}
-.ph .tg.b{background:rgba(244,182,63,.34)}
-.ph .tl{position:relative;display:inline-flex;align-items:center;justify-content:center;min-width:25px;height:27px;padding:0 3px;box-sizing:border-box;border-radius:6px;background:#FBF3DF;color:#0A1726;font-size:1.2rem;line-height:1}
-.ph .tl.x{background:#8794A3}
-.ph .tl.x::after{content:"";position:absolute;left:1px;right:1px;top:50%;height:3px;margin-top:-1.5px;background:#E0567A;transform:rotate(-42deg)}
-.ph .tf{display:inline-flex;flex-direction:column;align-items:center;gap:4px}
-.ph .tf>span:first-child{padding-bottom:5px;border-bottom:3px solid #EEF3F8}
-.ph .qm{display:inline-flex;align-items:center;justify-content:center;min-width:1.2em;padding:0 .15em;border:2px dashed var(--gold);border-radius:7px;color:var(--gold);font-family:var(--round);font-size:.8em;line-height:1.25}
-.ph .pq{color:var(--gold);font-family:var(--round);font-weight:900;font-size:1.2rem}
-.ph .lad{display:inline-flex;flex-direction:column;align-items:center;gap:2px;min-width:44px}
-.ph .hi{color:var(--gold)}
-.ph .pt{font-family:var(--round);font-size:.72em}
-.ph sup{font-size:.72em}
-.ph sup .qm{font-size:1.05em;line-height:1.1;min-width:1em}
 <!--@config-->
   const SEA_ID = 'JF-1';
   const SEA = { name: 'Sea of Powers', title: 'JF1 · Laws of Indices', level: 'S5', icon: 'xⁿ', color: '#C8912A' };
@@ -75,9 +52,8 @@ b.n{font-family:var(--round);font-size:.6em;color:#2A6FB8;margin-left:8px;font-s
 <!--@content-->
   const V = v => '<i>' + v + '</i>';
   const NZ = (lo, hi) => { let v; do { v = ri(lo, hi); } while (!v); return v; };
-  const EQ = ' = ', QM = '<span class="qm">?</span>';
+  const EQ = ' = ';
   /* ---------- picture hints ---------- */
-  const ph = (rows, q) => '<div class="ph">' + [].concat(rows).map(r => '<div class="pr">' + r + '</div>').join('') + (q ? '<div class="pq">' + q + '</div>' : '') + '</div>';
   const op = t => '<span>' + t + '</span>';
   /* n tiles with the letter v, the last x of them crossed out */
   const tiles = (v, n, cls, x) => '<span class="tg ' + (cls || '') + '">' + Array.from({ length: n }, (_, i) => '<span class="tl' + (i >= n - (x || 0) ? ' x' : '') + '">' + V(v) + '</span>').join('') + '</span>';
@@ -95,25 +71,8 @@ b.n{font-family:var(--round);font-size:.6em;color:#2A6FB8;margin-left:8px;font-s
   const ask = h => '<div class="expr sm">' + h + '</div>';
   const work = '<div class="work" id="work"></div>';
   const lines = l => l.map(h => '<div class="exl sml">' + h + '</div>').join('');
-  function appendWork(html, cls) {
-    const w = $('#work'); if (!w) return;
-    w.classList.toggle('ms', html.indexOf('class="eq"') >= 0);
-    $$('.wl', w).forEach(l => l.classList.add('old'));
-    w.insertAdjacentHTML('beforeend', '<div class="wl new' + (cls ? ' ' + cls : '') + '">' + html + '</div>');
-  }
-  /* one step.
-     wrong: html, or [html, what the student did, e.g. '3 × 2'] = shown after that wrong answer (slip)
-     pic:   picture hint, never the answer; pq = the short question under it (only while the student is still trying)
-     why:   the working after the right answer, written like an HKDSE marking scheme: it goes on from the question,
-            one step per line, every line starts with '=', the answer is the last line. No loose sums (2 + 3 = 5) and no words. */
-  const st = (tip, right, wrong, pic, pq, why, extra) => {
-    const W = wrong.map(w => (Array.isArray(w) ? w : [w])), slip = {};
-    W.forEach(([h, s]) => { if (s && !slip[h]) slip[h] = s; });
-    const opts = lineOpts(right, W.map(w => w[0]));
-    opts.forEach(o => { if (o.o !== 'R' && slip[o.html]) o.slip = slip[o.html]; });
-    return Object.assign({ tip, layout: 'four', wide: true, target: '#work', opts, ans: 'R', append: right, why: why.map(h => '<span class="eq">=</span>' + h),
-      hint: ph(pic, pq), explain: '' }, extra || {});
-  };
+  /* one step: see msStep in core. Every line of the working goes on from the question, so it starts with '=' */
+  const st = (tip, right, wrong, pic, pq, why, extra) => msStep(tip, right, wrong, pic.map(raw => ({ raw })), why.map(h => '= ' + h), Object.assign({ ask: pq }, extra || {}));
   const lab = (name, s) => Object.assign(s, { append: W_(name) + ' = ' + s.append });      // working line with a name: Profit = $20
   const qn = (board, list, meta) => mq(board + work, [].concat(list), { meta: meta || {} });
   /* 3x² − x + 5 : [[3, x²], [−1, x], [5, '']] */

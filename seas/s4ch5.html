@@ -124,14 +124,7 @@ sub{font-size:.62em}
   const ARR = ' <span class="ar">→</span> ';
   
   
-  const wstep = (tip, right, wrong, explain, extra) => Object.assign({ tip, layout: 'four', wide: true, target: '#work', opts: lineOpts(right, wrong), ans: 'R', append: right, explain }, extra || {});
-  function appendWork(html, cls) {
-    const w = $('#work'); if (!w) return;
-    $$('.wl', w).forEach(l => l.classList.add('old'));
-    w.insertAdjacentHTML('beforeend', '<div class="wl new' + (cls ? ' ' + cls : '') + '">' + html + '</div>');
-  }
-  const fillSlot = html => { const s = $('#slot'); if (s) { s.innerHTML = '<span>' + html + '</span>'; s.classList.add('ok'); } };   
-
+  const wstep = msStep, MN = ' ' + MINUS + ' ';                         // tip, right, wrong [html, slip], hint rows, working: see core
    
   const NZ = (lo, hi) => { let v; do { v = ri(lo, hi); } while (!v); return v; };
   const X2 = XV + '<sup>2</sup>';
@@ -271,28 +264,36 @@ sub{font-size:.62em}
     return s + '</svg></div>';
   }
 
-  function oneStep(board, tip, right, wrongs, explain, hint, extra) {
-    const opts = lineOpts(right, wrongs);
-    return mq(board, [Object.assign({
-      tip, layout: (extra && extra.layout) || 'four', wide: !!(extra && extra.wide),
-      opts, ans: 'R', stamp: true, explain, hint: hint || explain
-    }, extra || {})]);
-  }
+  const oneStep = (board, tip, right, wrongs, hint, why, extra) => mq(board + work, [msStep(tip, right, wrongs, hint, why, Object.assign({ wide: false }, extra || {}))]);
+  /* small pictures for the hints: a curve on two axes, with what to look at in orange */
+  const pic = (inner, lab, big_) => '<span class="mw"><svg class="mini' + (big_ ? '' : ' sm') + '" viewBox="0 0 64 44">' + inner + '</svg>' + (lab ? '<b class="mc">' + lab + '</b>' : '') + '</span>';
+  const AX = (x, y) => '<path d="M3,' + y + ' H61 M' + x + ',42 V2" stroke="#2A6FB8" stroke-width="2" fill="none"/>', dot = (x, y) => '<circle cx="' + x + '" cy="' + y + '" r="4.5" fill="#D9505A" stroke="#0A1726" stroke-width="1.5"/>';
+  const cv = d => '<path d="' + d + '" fill="none" stroke="#D0602A" stroke-width="3" stroke-linecap="round"/>', UP_ = 'M12,6 Q32,66 52,6', DN_ = 'M12,38 Q32,-22 52,38';
+  const row = (...a) => ({ raw: a.join('') });
+  const picA = (l1, l2) => row(pic(cv(UP_), l1), pic(cv(DN_), l2));                                                                          // ∪ and ∩
+  const picM = () => row(pic(cv(UP_) + dot(32, 36), 'min'), pic(cv(DN_) + dot(32, 8), 'max'));
+  const picC = () => pic(AX(32, 24) + dot(32, 10), CV + ' &gt; 0') + pic(AX(32, 24) + dot(32, 37), CV + ' &lt; 0');
+  const picS = (h, k, lab) => pic(AX(h ? (h > 0 ? 18 : 46) : 32, k ? (k > 0 ? 34 : 10) : 22) + dot(32, 22), lab);                             // the vertex right / left of, above / below the axes
+  const picMid = () => row(pic(cv(DN_) + '<path d="M12,30 H52" stroke="#2872C2" stroke-width="2" stroke-dasharray="3 3"/><path d="M32,3 V43" stroke="#2872C2" stroke-width="2.5" stroke-dasharray="4 3"/>' + dot(15, 30) + dot(49, 30), 'the middle'));
+  const dotT = '<span style="color:#FF8C91">●</span>';
+  const signSlip = (r, w) => { const R_ = r.split(', '), D = w.split(', ').filter((t, i) => t !== R_[i]).map(t => t.replace(/ [<>].*/, '')); return 'look at ' + D.join(' and ') + ' again'; };
+  const xLineS = '— is ' + YV + ' = …, | is ' + XV + ' = …';
+  const VTX = 'Vertex = ', VT_H = hi1(XV) + ', ' + hi2(YV);
 
-  function twoChoice(board, tip, right, wrong, explain, hint) {
+  function twoChoice(board, tip, right, wrong, hint, why) {
     const opts = shuffle([{ o: 'R', html: right, fly: '1', key: '1' }, { o: 'W0', html: wrong, fly: '2', key: '2' }]);
     opts.forEach((x, i) => { x.key = String(i + 1); x.fly = LETTERS[i]; });
-    return mq(board, [{ tip, layout: 'two', opts, ans: 'R', stamp: true, explain, hint: hint || explain }]);
+    return mq(board + work, [{ tip, layout: 'two', target: '#work', opts, ans: 'R', explain: '', hint, append: right, why }]);
   }
 
-  function openStep(up, exp, hnt) {
+  function openStep(up, a) {
     const right = up ? 'Opens upwards' : 'Opens downwards';
-    const wrong = up ? 'Opens downwards' : 'Opens upwards';
     const opts = [
       { o: up ? 'R' : 'W0', html: '∪ Upwards', fly: '∪', key: '1' },
       { o: up ? 'W0' : 'R', html: '∩ Downwards', fly: '∩', key: '2' }
     ];
-    return { tip: 'Step 1: Direction of opening?', layout: 'two', target: '#work', opts, ans: 'R', append: right, explain: exp, hint: hnt };
+    return { tip: 'Step 1: Direction of opening?', layout: 'two', target: '#work', opts, ans: 'R', append: right, why: [cA('a') + ' = ' + num(a) + (up ? ' &gt; 0' : ' &lt; 0'), '∴ ' + right], explain: '',
+      hint: ph([YV + ' = ' + hi1(AV) + X2 + ' + ' + BV + XV + ' + ' + CV, picA(AV + ' &gt; 0', AV + ' &lt; 0')]) };
   }
 
   
@@ -311,8 +312,7 @@ sub{font-size:.62em}
       return twoChoice(g + ask('Direction of opening?'), 'Look at the two ends of the curve',
         up ? '∪ Opens upwards' : '∩ Opens downwards',
         up ? '∩ Opens downwards' : '∪ Opens upwards',
-        exl(up ? 'Arms point <b>up</b> → opens upwards (min point)' : 'Arms point <b>down</b> → opens downwards (max point)'),
-        chips([chip('∪ = upwards'), chip('∩ = downwards')]));
+        ph([row(pic(cv(UP_) + '<path d="M12,3 l-5,8 h10z M52,3 l-5,8 h10z" fill="#D9505A"/>', '∪ upwards'), pic(cv(DN_) + '<path d="M12,41 l-5,-8 h10z M52,41 l-5,-8 h10z" fill="#D9505A"/>', '∩ downwards'))]), '∴ ' + (up ? 'Opens upwards' : 'Opens downwards'));
     }
     if (kind === 'yint') {
       
@@ -333,32 +333,28 @@ sub{font-size:.62em}
         ]
       });
       return oneStep(g + ask(YV + '-intercept = ?'), 'Find where the curve meets the ' + YV + '-axis (NOT ' + XV + '-axis!)',
-        num(c1), [num(r1), num(r2), num(-c1), num(k1), num(c1 + 2), num(c1 - 2)],
-        exl('Meets the ' + YV + '-axis at (0, ' + ok(num(c1)) + ') → ' + YV + '-intercept = ' + ok(num(c1))),
-        chips([chip(YV + '-intercept is on the vertical ' + YV + '-axis', true)]));
+        num(c1), [[num(r1), 'this is on the ' + XV + '-axis'], [num(r2), 'this is on the ' + XV + '-axis'], [num(-c1), 'sign'], [num(k1), 'this is the vertex'], num(c1 + 2), num(c1 - 2)],
+        [row(pic(AX(24, 28) + dot(24, 12), YV + '-axis ✓'), pic(AX(24, 28) + dot(46, 28), XV + '-axis ✗'))], ['When ' + XV + ' = 0, ' + YV + ' = ' + num(c1), YV + '-intercept = ' + num(c1)], { ask: 'Go up and down only' });
     }
     if (kind === 'axis') {
       const g = qGraph({ a, h, k, xlo, xhi, ylo, yhi, showVertex: true, showAxis: true, vTicks: true });
       return oneStep(g + ask('Axis of symmetry?'), 'Vertical line through the vertex',
-        XV + ' = ' + num(h), [XV + ' = ' + num(-h), YV + ' = ' + num(k), XV + ' = ' + num(k), YV + ' = ' + num(h), XV + ' = ' + num(h + 1), XV + ' = ' + num(h - 1)],
-        exl('Vertical line through vertex: ' + ok(XV + ' = ' + num(h))),
-        chips([chip('Always ' + XV + ' = number', true), chip('Passes through the vertex')]));
+        XV + ' = ' + num(h), [[XV + ' = ' + num(-h), 'sign'], [YV + ' = ' + num(k), xLineS], [XV + ' = ' + num(k), num(k) + ' is ' + YV], [YV + ' = ' + num(h), xLineS], XV + ' = ' + num(h + 1), XV + ' = ' + num(h - 1)],
+        [row(pic(cv(UP_) + '<path d="M32,3 V43" stroke="#2872C2" stroke-width="2.5" stroke-dasharray="4 3"/>' + dot(32, 36), XV + ' = ' + QM)), hi1(XV) + pw_(' of the vertex')], [VTX + pt(num(h), num(k)), '∴ ' + XV + ' = ' + num(h)]);
     }
     if (kind === 'vertex') {
       const g = qGraph({ a, h, k, xlo, xhi, ylo, yhi, showVertex: true, showAxis: true, vTicks: true });
       return oneStep(g + ask('Vertex = ?'), 'Read (x, y) of the turning point',
-        pt(num(h), num(k)), [pt(num(k), num(h)), pt(num(-h), num(k)), pt(num(h), num(-k)), pt(num(-h), num(-k)), pt(num(h + 1), num(k)), pt(num(h), num(k + 1))],
-        exl('Turning point is at ' + XV + ' = ' + num(h) + ', ' + YV + ' = ' + num(k) + ' → ' + ok(pt(num(h), num(k)))),
-        chips([chip('Read ' + XV + ' first, then ' + YV, true)]));
+        pt(num(h), num(k)), [[pt(num(k), num(h)), XV + ' first, then ' + YV], [pt(num(-h), num(k)), 'sign of ' + XV], [pt(num(h), num(-k)), 'sign of ' + YV], [pt(num(-h), num(-k)), 'signs'], pt(num(h + 1), num(k)), pt(num(h), num(k + 1))],
+        ['( ' + hi1(XV + ' ↔') + ', ' + hi2(YV + ' ↕') + ' )', hi1('left −, right +') + GP + hi2('up +, down −')].map(s => s.replace(/(left|right|up|down)/g, m => pw_(m))), [XV + ' = ' + num(h) + ', ' + YV + ' = ' + num(k), VTX + pt(num(h), num(k))]);
     }
     const g = qGraph({ a, h, k, xlo, xhi, ylo, yhi, showVertex: true, vTicks: true });
     const label = a > 0 ? 'Minimum value' : 'Maximum value';
     const other = a > 0 ? 'Maximum value' : 'Minimum value';
     return oneStep(g + ask('Max or Min value?'), 'Lowest point = Min · Highest point = Max',
       label + ' = ' + num(k),
-      [other + ' = ' + num(k), label + ' = ' + num(h), other + ' = ' + num(h), label + ' = ' + num(-k), label + ' = ' + num(k + 1)],
-      exl((a > 0 ? 'Opens upwards → lowest point → ' : 'Opens downwards → highest point → ') + ok(label + ' = ' + num(k))),
-      chips([chip('Max / Min value = ' + YV + ' of vertex', true)]), { wide: true });
+      [[other + ' = ' + num(k), 'look at ∪ or ∩'], [label + ' = ' + num(h), num(h) + ' is ' + XV], [other + ' = ' + num(h), num(h) + ' is ' + XV], [label + ' = ' + num(-k), 'sign'], label + ' = ' + num(k + 1)],
+      [picM(), pw_('value = ') + hi2(YV) + pw_(' of ') + dotT], [VTX + pt(num(h), num(k)), '∴ ' + label + ' = ' + num(k)], { wide: true });
   }
   function round1() {
     return [genRead('open'), genRead('yint'), genRead('axis'), genRead('vertex'), genRead('ext'), genRead('yint'), genRead('vertex'), genRead('ext')];
@@ -374,13 +370,10 @@ sub{font-size:.62em}
       const eq = quadStr(a, b, c, ord);
       const up = a > 0;
       return mq(big(eq) + ask('Opening & ' + YV + '-intercept?') + work, [
-        openStep(up,
-          exl(cA('a = ' + num(a)) + (up ? ' > 0 → Opens upwards' : ' < 0 → Opens downwards')),
-          chips([chip(cA('a') + ' = coeff. of ' + X2, true), chip('a > 0 → ∪ · a < 0 → ∩', true)])),
+        openStep(up, a),
         wstep('Step 2: ' + YV + '-intercept = ?', YV + '-intercept = ' + num(c),
-          [YV + '-intercept = ' + num(b), YV + '-intercept = ' + num(a), YV + '-intercept = ' + num(-c), YV + '-intercept = ' + num(c + 2), YV + '-intercept = ' + num(c - 2), YV + '-intercept = ' + num(c + 1), YV + '-intercept = ' + num(c + 3)],
-          exl(cC('c = ' + num(c)) + ' (the constant term) → ' + ok(YV + '-intercept = ' + num(c))),
-          { hint: chips([chip(cC('c') + ' = constant term (no ' + XV + ')', true)]) })
+          [[b, num(b) + ' is with ' + XV], [a, num(a) + ' is with ' + X2], [-c, 'sign'], [c + 2, ''], [c - 2, ''], [c + 1, ''], [c + 3, '']].map(([v, s]) => [YV + '-intercept = ' + num(v), s]),
+          [YV + ' = ' + AV + X2 + ' + ' + BV + XV + ' + ' + hi1(CV), hi2(XV + ' = 0') + ARR + YV + ' = ' + AV + '(' + hi2('0') + ')<sup>2</sup> + ' + BV + '(' + hi2('0') + ') + ' + hi1(CV) + ' = ' + hi1(CV)], ['When ' + XV + ' = 0, ' + YV + ' = ' + num(c), YV + '-intercept = ' + num(c)])
       ]);
     }
     if (kind === 'sketchSign') {
@@ -392,9 +385,8 @@ sub{font-size:.62em}
       const ans = (a > 0 ? AV + ' > 0' : AV + ' < 0') + ', ' + (cPos ? CV + ' > 0' : CV + ' < 0');
       const all = [AV + ' > 0, ' + CV + ' > 0', AV + ' > 0, ' + CV + ' < 0', AV + ' < 0, ' + CV + ' > 0', AV + ' < 0, ' + CV + ' < 0'].filter(x => x !== ans);
       return oneStep(g + ask(YV + ' = ' + AV + X2 + ' + ' + BV + XV + ' + ' + CV), 'Check opening (' + AV + ') and ' + YV + '-intercept (' + CV + ')',
-        ans, all,
-        exl((a > 0 ? 'Opens upwards → ' + cA('a > 0') : 'Opens downwards → ' + cA('a < 0')) + ' · ' + (cPos ? 'Above O on ' + YV + '-axis → ' + cC('c > 0') : 'Below O on ' + YV + '-axis → ' + cC('c < 0'))),
-        chips([chip('Up → ' + AV + ' > 0 · Down → ' + AV + ' < 0', true), chip('Above O → ' + CV + ' > 0', true)]), { wide: true });
+        ans, all.map(x => [x, signSlip(ans, x)]),
+        [row(pic(cv(UP_), AV + ' &gt; 0'), pic(cv(DN_), AV + ' &lt; 0'), picC())], [AV + (a > 0 ? ' &gt; 0' : ' &lt; 0') + rsn(a > 0 ? 'opens upwards' : 'opens downwards'), CV + (cPos ? ' &gt; 0' : ' &lt; 0') + rsn(cPos ? 'above O' : 'below O')], { wide: true });
     }
     
     const nHits = pick([0, 1, 2]);
@@ -403,11 +395,10 @@ sub{font-size:.62em}
     const g = qGraph({ a, h, k, xlo: -4, xhi: 4, ylo: -4.5, yhi: 4.5, sketch: true });
     const dNote = nHits === 2 ? 'Δ > 0' : nHits === 1 ? 'Δ = 0' : 'Δ < 0';
     const opts = [0, 1, 2].map((v, i) => ({ o: v === nHits ? 'R' : 'W' + v, html: String(v), fly: String(v), key: String(i + 1) }));
-    return mq(g + ask('How many ' + XV + '-intercepts?'), [{
+    return mq(g + ask('How many ' + XV + '-intercepts?') + work, [{
       tip: 'Count how many points touch or cross the ' + XV + '-axis',
-      layout: 'three', opts, ans: 'R', stamp: true,
-      explain: exl('Meets the ' + XV + '-axis at ' + ok(String(nHits)) + ' point' + (nHits === 1 ? '' : 's') + ' (' + dNote + ')'),
-      hint: chips([chip('Count points on the ' + XV + '-axis', true)])
+      layout: 'three', opts, ans: 'R', target: '#work', explain: '', append: String(nHits), why: '∴ ' + nHits + ' ' + XV + '-intercept' + (nHits === 1 ? '' : 's'),
+      hint: ph([row(pic(AX(8, 28) + cv(UP_) + dot(20, 28) + dot(44, 28), '2'), pic(AX(8, 36) + cv(UP_) + dot(32, 36), '1'), pic(AX(8, 41) + cv('M12,2 Q32,56 52,2'), '0'))], 'Count ' + dotT + ' on the ' + XV + '-axis')
     }]);
   }
   function round2() {
@@ -419,6 +410,11 @@ sub{font-size:.62em}
   const co_ = k => (Math.abs(k) === 1 ? '' : Math.abs(k)), sg_ = k => (k < 0 ? ' ' + MINUS + ' ' : ' + ');
   const subQ = (a, b, c, cTxt) => v => YV + ' = ' + (a < 0 ? MINUS : '') + co_(a) + '(' + num(v) + ')<sup>2</sup>' + (b ? sg_(b) + co_(b) + '(' + num(v) + ')' : '') + (cTxt ? ' + ' + cTxt : c ? sg_(c) + Math.abs(c) : '');
   const valQ = (a, b, c, v, cTxt) => YV + ' = ' + num(a * v * v) + (b ? sg_(b * v) + Math.abs(b * v) : '') + (cTxt ? ' + ' + cTxt : c ? sg_(c) + Math.abs(c) : '');
+  /* put x = h into the function, then read the vertex */
+  const eqH = (a, b, c) => YV + ' = ' + (a < 0 ? MINUS : '') + co_(a) + '(' + hi1(XV) + ')<sup>2</sup>' + (b ? sg_(b) + co_(b) + '(' + hi1(XV) + ')' : '') + (c ? sg_(c) + Math.abs(c) : '');
+  const putStep = (a, b, c, h, wrong) => wstep('Step 2: Put ' + XV + ' = ' + num(h) + ' in', subQ(a, b, c)(h), wrong, [eqH(a, b, c), hi1(XV + ' = ' + num(h)) + pw_(' in every ( )')]);
+  const vtxStep = (a, b, c, h, k, right, more, pre) => wstep('Step 3: Vertex?', right, [[pre + pt(num(h), num(-k)), 'sign of ' + YV], [pre + pt(num(k), num(h)), XV + ' first, then ' + YV], [pre + pt(num(-h), num(k)), 'sign of ' + XV]].concat(more),
+    [valQ(a, b, c, h) + ' = ' + hi2(QM), VTX + '( ' + hi1(num(h)) + ', ' + hi2(QM) + ' )'], [valQ(a, b, c, h).slice(YV.length + 1) + ' = ' + num(k), VTX + pt(num(h), num(k))]);
   function genSym(kind) {
     kind = kind || pick(['rootsAxis', 'ptsAxis', 'simpleVertex']);
     const h = pick([-2, -1, 1, 2, 3]);
@@ -433,9 +429,8 @@ sub{font-size:.62em}
         pts: [{ x: x1, y: 0, label: num(x1), dy: a > 0 ? -9 : 15 }, { x: x2, y: 0, label: num(x2), dy: a > 0 ? -9 : 15 }]
       });
       return oneStep(g + ask('Axis of symmetry?'), 'Mid-point of the two ' + XV + '-intercepts',
-        XV + ' = ' + num(h), [XV + ' = ' + num(x1 + x2), XV + ' = ' + num(-h), XV + ' = ' + num(d), YV + ' = ' + num(h), XV + ' = ' + num(h + 1), XV + ' = ' + num(h - 1)],
-        exl(XV + ' = ' + frac(num(x1) + ' + ' + par(x2), '2') + ' = ' + ok(num(h))),
-        chips([chip('Axis = ' + frac(XV + '<sub>1</sub> + ' + XV + '<sub>2</sub>', '2'), true)]));
+        XV + ' = ' + num(h), [[XV + ' = ' + num(x1 + x2), 'not ÷ 2'], [XV + ' = ' + num(-h), 'sign'], [XV + ' = ' + num(d), num(d) + ' is how far, not where'], [YV + ' = ' + num(h), xLineS], XV + ' = ' + num(h + 1), XV + ' = ' + num(h - 1)],
+        [picMid(), XV + ' = ' + frac(hi1(num(x1)) + ' + ' + hi1(par(x2)), '2') + ' = ' + frac(QM, '2')], [XV + ' = ' + frac(num(x1) + ' + ' + par(x2), '2'), '= ' + num(h)]);
     }
     if (kind === 'ptsAxis') {
       const y0 = a > 0 ? ri(2, 5) : ri(-5, -2);
@@ -445,9 +440,8 @@ sub{font-size:.62em}
         pts: [{ x: x1, y: y0, label: 'A' + pt(num(x1), num(y0)), dy: -9 }, { x: x2, y: y0, label: 'B' + pt(num(x2), num(y0)), dy: -9 }]
       });
       return oneStep(g + ask('Axis of symmetry?'), 'Same ' + YV + ' → mid-point of ' + XV,
-        XV + ' = ' + num(h), [XV + ' = ' + num(x1 + x2), XV + ' = ' + num(-h), XV + ' = ' + num(y0), XV + ' = ' + num(d), XV + ' = ' + num(h + 1), XV + ' = ' + num(h - 1)],
-        exl('Same ' + YV + ' (' + num(y0) + ') → ' + XV + ' = ' + frac(num(x1) + ' + ' + par(x2), '2') + ' = ' + ok(num(h))),
-        chips([chip('Same height → mid-point of ' + XV, true)]));
+        XV + ' = ' + num(h), [[XV + ' = ' + num(x1 + x2), 'not ÷ 2'], [XV + ' = ' + num(-h), 'sign'], [XV + ' = ' + num(y0), num(y0) + ' is ' + YV], [XV + ' = ' + num(d), num(d) + ' is how far, not where'], XV + ' = ' + num(h + 1), XV + ' = ' + num(h - 1)],
+        [picMid(), 'A(' + hi1(num(x1)) + ', ' + num(y0) + ')' + GP + 'B(' + hi1(num(x2)) + ', ' + num(y0) + ')', XV + ' = ' + frac(hi1(QM) + ' + ' + hi1(QM), '2')], [XV + ' = ' + frac(num(x1) + ' + ' + par(x2), '2'), '= ' + num(h)]);
     }
     
     const hs = pick([-2, -1, 1, 2]), ds = pick([1, 2]), as = pick([1, -1]);
@@ -463,15 +457,10 @@ sub{font-size:.62em}
     const vRight = 'Vertex = ' + pt(num(hs), num(k)), inH = subQ(as, b, c);
     return mq(g + big(eq) + ask('Find the vertex') + work, [
       wstep('Step 1: Axis of symmetry?', axRight,
-        [XV + ' = ' + num(r1 + r2), XV + ' = ' + num(-hs), XV + ' = ' + num(ds), XV + ' = ' + num(hs + 1), XV + ' = ' + num(hs - 1), YV + ' = ' + num(hs)],
-        exl(XV + ' = ' + frac(num(r1) + ' + ' + par(r2), '2') + ' = ' + ok(num(hs))),
-        { hint: chips([chip('Mid-point: ' + frac(num(r1) + ' + ' + par(r2), '2'), true)]) }),
-      wstep('Step 2: Put ' + XV + ' = ' + num(hs) + ' in', inH(hs), [inH(-hs), inH(0), inH(k === hs ? hs + 1 : k)],
-        exl(inH(hs)), { hint: chips([chip('every ' + XV + ' becomes (' + num(hs) + ')', true)]) }),
-      wstep('Step 3: Vertex?', vRight,
-        ['Vertex = ' + pt(num(hs), num(-k)), 'Vertex = ' + pt(num(k), num(hs)), 'Vertex = ' + pt(num(hs), num(k + 2)), 'Vertex = ' + pt(num(-hs), num(k)), 'Vertex = ' + pt(num(hs), num(k - 2))],
-        exl(valQ(as, b, c, hs) + ' = ' + ok(num(k)) + ' → ' + ok(vRight)),
-        { hint: chips([chip(valQ(as, b, c, hs) + ' = ?', true), chip('Vertex = (' + num(hs) + ', that number)', true)]) })
+        [[XV + ' = ' + num(r1 + r2), 'not ÷ 2'], [XV + ' = ' + num(-hs), 'sign'], [XV + ' = ' + num(ds), num(ds) + ' is how far, not where'], XV + ' = ' + num(hs + 1), XV + ' = ' + num(hs - 1), [YV + ' = ' + num(hs), xLineS]],
+        [picMid(), XV + ' = ' + frac(hi1(num(r1)) + ' + ' + hi1(par(r2)), '2') + ' = ' + frac(QM, '2')], XV + ' = ' + frac(num(r1) + ' + ' + par(r2), '2') + ' = ' + num(hs), { append: axRight }),
+      putStep(as, b, c, hs, [[inH(-hs), 'sign'], [inH(0), 'this is ' + XV + ' = 0'], [inH(k === hs ? hs + 1 : k), k === hs ? '' : num(k) + ' is not ' + XV]]),
+      vtxStep(as, b, c, hs, k, vRight, ['Vertex = ' + pt(num(hs), num(k + 2)), 'Vertex = ' + pt(num(hs), num(k - 2))], 'Vertex = ')
     ]);
   }
   function round3() {
@@ -485,26 +474,26 @@ sub{font-size:.62em}
     const h = NZ(-6, 6), k = NZ(-8, 8);
     const flipped = kind !== 'signGraph' && Math.random() < .25;
     const eq = vertexStr(a, h, k, flipped);
+    const stdF = YV + ' = ' + (a === 1 ? '' : a === -1 ? MINUS : num(a)) + '(' + XV + MN + par(h) + ')<sup>2</sup> + ' + par(k), std1 = flipped || h < 0 || k < 0 ? [stdF] : [];      // the form a(x − h)² + k
+    const inB = XV + (h > 0 ? MN + h : ' + ' + -h);
+    const FORM = YV + ' = ' + AV + '(' + XV + MN + hi1(HV) + ')<sup>2</sup> + ' + hi2(KV);
 
     if (kind === 'vertex') {
       return oneStep(big(eq) + ask('Vertex = ?'), 'Remember: flip the sign inside ( )!',
-        pt(num(h), num(k)), [pt(num(-h), num(k)), pt(num(h), num(-k)), pt(num(-h), num(-k)), pt(num(k), num(h)), pt(num(h + 1), num(k))],
-        exl('Compare with ' + AV + '(' + XV + ' ' + MINUS + ' ' + HV + ')<sup>2</sup> + ' + KV + ' → ' + HV + ' = ' + ok(num(h)) + ', ' + KV + ' = ' + ok(num(k))),
-        chips([chip('(' + XV + ' ' + MINUS + ' ' + HV + ')<sup>2</sup>: flip sign!', true), chip('Keep sign of ' + KV, true)]));
+        pt(num(h), num(k)), [[pt(num(-h), num(k)), 'sign of ' + XV], [pt(num(h), num(-k)), 'sign of ' + YV], [pt(num(-h), num(-k)), 'signs'], [pt(num(k), num(h)), XV + ' first, then ' + YV], pt(num(h + 1), num(k))],
+        [FORM + ARR + '( ' + hi1(HV) + ', ' + hi2(KV) + ' )', h < 0 ? '(' + XV + ' + 9)' + ARR + '(' + XV + MN + '(' + hi1(MINUS + '9') + '))' + ARR + hi1(HV + ' = ' + MINUS + '9') : '(' + XV + MN + hi1('9') + ')' + ARR + hi1(HV + ' = 9')], std1.concat(VTX + pt(num(h), num(k))));
     }
     if (kind === 'axis') {
       return oneStep(big(eq) + ask('Axis of symmetry?'), 'Axis is ' + XV + ' = ' + HV,
-        XV + ' = ' + num(h), [XV + ' = ' + num(-h), XV + ' = ' + num(k), YV + ' = ' + num(k), YV + ' = ' + num(h), XV + ' = ' + num(h + 1), XV + ' = ' + num(h - 1)],
-        exl('Inside ( ) is zero when ' + XV + ' = ' + ok(num(h)) + ' → ' + ok(XV + ' = ' + num(h))),
-        chips([chip('Make ( ) = 0 to get ' + XV, true)]));
+        XV + ' = ' + num(h), [[XV + ' = ' + num(-h), 'sign'], [XV + ' = ' + num(k), num(k) + ' is ' + YV], [YV + ' = ' + num(k), xLineS], [YV + ' = ' + num(h), xLineS], XV + ' = ' + num(h + 1), XV + ' = ' + num(h - 1)],
+        [YV + ' = ' + AV + '( ' + hi1('this = 0') + ' )<sup>2</sup> + ' + KV, inB + ' = 0' + ARR + XV + ' = ' + QM], [inB + ' = 0', XV + ' = ' + num(h)]);
     }
     if (kind === 'ext') {
       const lbl = a > 0 ? 'Min value' : 'Max value';
       const oth = a > 0 ? 'Max value' : 'Min value';
       return oneStep(big(eq) + ask('Max or Min value?'), 'Check sign of ' + AV + ', then read ' + KV,
-        lbl + ' = ' + num(k), [oth + ' = ' + num(k), lbl + ' = ' + num(h), lbl + ' = ' + num(-k), oth + ' = ' + num(h), lbl + ' = ' + num(k + 1)],
-        exl(AV + ' = ' + num(a) + (a > 0 ? ' > 0 (Min)' : ' < 0 (Max)') + ', ' + KV + ' = ' + ok(num(k))),
-        chips([chip(AV + ' > 0 → Min · ' + AV + ' < 0 → Max', true), chip('Value = ' + KV, true)]), { wide: true });
+        lbl + ' = ' + num(k), [[oth + ' = ' + num(k), AV + ' = ' + num(a)], [lbl + ' = ' + num(h), 'this is ' + XV], [lbl + ' = ' + num(-k), 'sign'], [oth + ' = ' + num(h), 'this is ' + XV], lbl + ' = ' + num(k + 1)],
+        [row(pic(cv(UP_) + dot(32, 36), AV + ' &gt; 0'), pic(cv(DN_) + dot(32, 8), AV + ' &lt; 0')), FORM + ARR + '( ' + hi1(HV) + ', ' + hi2(KV) + ' )'], [AV + ' = ' + num(a) + (a > 0 ? ' &gt; 0' : ' &lt; 0') + rsn(a > 0 ? '∪ min' : '∩ max'), VTX + pt(num(h), num(k)), '∴ ' + lbl + ' = ' + num(k)], { wide: true });
     }
     if (kind === 'yintTrap') {
       const a2 = pick([1, 1, -1, 2]), h2 = a2 === 2 ? NZ(-2, 2) : NZ(-3, 3), k2 = NZ(-6, 6);
@@ -512,11 +501,10 @@ sub{font-size:.62em}
       const eq2 = vertexStr(a2, h2, k2, false);
       const co = a2 === 1 ? '' : a2 === -1 ? MINUS : num(a2), tail = k2 >= 0 ? ' + ' + num(k2) : ' ' + MINUS + ' ' + num(-k2), in0 = v => YV + ' = ' + co + '(' + num(v) + ')<sup>2</sup>' + tail;
       return mq(big(eq2) + ask(YV + '-intercept = ?') + work, [
-        wstep('Put ' + XV + ' = 0', in0(-h2), [in0(-2 * h2), YV + ' = ' + num(k2), YV + ' = ' + co + '(0)<sup>2</sup>' + tail],
-          exl(in0(-h2)), { hint: chips([chip(YV + '-axis → ' + XV + ' = 0', true), chip('0 ' + (h2 > 0 ? MINUS + ' ' + h2 : '+ ' + -h2) + ' = ' + num(-h2), true)]) }),
-        wstep('Work it out', YV + ' = ' + num(yint), [num(k2), num(a2 * (-h2) + k2), num(-yint), num(yint + 2), num(yint - 2)].map(v => YV + ' = ' + v),
-          exl(num(a2 * h2 * h2) + tail + ' = ' + ok(num(yint))) + chips([chip(KV + ' is the vertex, NOT the ' + YV + '-intercept!', true)]),
-          { hint: chips([chip('( )<sup>2</sup> first → ' + h2 * h2), chip('then × ' + par(a2) + ', then ' + (k2 >= 0 ? '+ ' + k2 : MINUS + ' ' + -k2), true)]) })
+        wstep('Put ' + XV + ' = 0', in0(-h2), [[in0(-2 * h2), '0' + (h2 > 0 ? MN + h2 : ' + ' + -h2) + ' ≠ ' + num(-2 * h2)], [YV + ' = ' + num(k2), 'this is the vertex'], [YV + ' = ' + co + '(0)<sup>2</sup>' + tail, '0' + (h2 > 0 ? MN + h2 : ' + ' + -h2) + ' ≠ 0']],
+          [row(pic(AX(20, 34) + cv('M8,8 Q36,64 60,2') + dot(20, 25), XV + ' = 0')), YV + ' = ' + co + '(' + hi1('0') + (h2 > 0 ? MN + h2 : ' + ' + -h2) + ')<sup>2</sup>' + tail], [YV + ' = ' + co + '(0' + (h2 > 0 ? MN + h2 : ' + ' + -h2) + ')<sup>2</sup>' + tail, '= ' + in0(-h2).slice(YV.length + 3)]),
+        wstep('Work it out', YV + ' = ' + num(yint), [[k2, 'this is the vertex'], [a2 * (-h2) + k2, 'the <sup>2</sup> is lost'], [-yint, 'sign'], [yint + 2, ''], [yint - 2, '']].map(([v, s]) => [YV + ' = ' + num(v), s]),
+          [hi1('(' + num(-h2) + ')<sup>2</sup> = ' + QM), YV + ' = ' + co + (co && co !== MINUS ? '(' + hi1(QM) + ')' : hi1(QM)) + tail], '= ' + num(a2 * h2 * h2) + tail + ' = ' + num(yint))
       ]);
     }
     const a3 = pick([1, -1]), h3 = pick([-2, 2]), k3 = pick([-2, 2]);
@@ -524,9 +512,8 @@ sub{font-size:.62em}
     const ans = (h3 > 0 ? HV + ' > 0' : HV + ' < 0') + ', ' + (k3 > 0 ? KV + ' > 0' : KV + ' < 0');
     const all = [HV + ' > 0, ' + KV + ' > 0', HV + ' > 0, ' + KV + ' < 0', HV + ' < 0, ' + KV + ' > 0', HV + ' < 0, ' + KV + ' < 0'].filter(x => x !== ans);
     return oneStep(g + ask(YV + ' = ' + AV + '(' + XV + ' ' + MINUS + ' ' + HV + ')<sup>2</sup> + ' + KV), 'Look at which quadrant the vertex is in',
-      ans, all,
-      exl('Vertex (' + HV + ', ' + KV + ') is ' + (h3 > 0 ? 'right of ' + YV + '-axis (' + HV + ' > 0)' : 'left of ' + YV + '-axis (' + HV + ' < 0)') + ' and ' + (k3 > 0 ? 'above ' + XV + '-axis (' + KV + ' > 0)' : 'below ' + XV + '-axis (' + KV + ' < 0)')),
-      chips([chip('Right → ' + HV + ' > 0 · Above → ' + KV + ' > 0', true)]), { wide: true });
+      ans, all.map(x => [x, signSlip(ans, x)]),
+      [row(picS(1, 0, HV + ' &gt; 0'), picS(-1, 0, HV + ' &lt; 0'), picS(0, 1, KV + ' &gt; 0'), picS(0, -1, KV + ' &lt; 0'))], [HV + (h3 > 0 ? ' &gt; 0' : ' &lt; 0') + rsn(h3 > 0 ? 'right of O' : 'left of O'), KV + (k3 > 0 ? ' &gt; 0' : ' &lt; 0') + rsn(k3 > 0 ? 'above O' : 'below O')], { wide: true });
   }
   function round4() {
     return [genVForm('vertex'), genVForm('vertex'), genVForm('axis'), genVForm('ext'), genVForm('ext'), genVForm('signGraph'), genVForm('yintTrap'), genVForm('yintTrap')];
@@ -543,33 +530,31 @@ sub{font-size:.62em}
     else { a = pick([1, 2]); b = pick([-5, -3, -1, 1, 3, 5]); c = NZ(-8, 8); }
     const eq = quadStr(a, b, c, ord);
     const hStr = rat(-b, 2 * a);
-    const wrongH = [rat(b, 2 * a), rat(-b, a), rat(b, a), rat(-b + 2 * a, 2 * a), rat(-b - 2 * a, 2 * a)];
+    const wrongH = [[rat(b, 2 * a), 'sign'], [rat(-b, a), 'bottom: 2' + AV + ', not ' + AV], [rat(b, a), 'bottom: 2' + AV + ', not ' + AV], [rat(-b + 2 * a, 2 * a), ''], [rat(-b - 2 * a, 2 * a), '']].map(([v, s]) => [XV + ' = ' + v, s]);
+    const Aa = hi1(AV), Bb = hi2(BV), GEN_ = YV + ' = ' + Aa + X2 + ' + ' + Bb + XV + ' + ' + CV, H_F = MINUS + frac(Bb, '2' + Aa), H_N = MINUS + frac(num(b), '2(' + num(a) + ')');
+
 
     if (kind === 'int1' || kind === 'unordered') {
       const abRight = cA('a = ' + num(a)) + ', ' + cB('b = ' + num(b));
       const abWrongs = [
-        cA('a = ' + num(c)) + ', ' + cB('b = ' + num(b)),
-        cA('a = ' + num(a)) + ', ' + cB('b = ' + num(-b)),
-        cA('a = ' + num(b)) + ', ' + cB('b = ' + num(a)),
-        cA('a = ' + num(a)) + ', ' + cB('b = ' + num(c)),
-        cA('a = ' + num(-a)) + ', ' + cB('b = ' + num(b)),
+        [cA('a = ' + num(c)) + ', ' + cB('b = ' + num(b)), num(c) + ' has no ' + XV],
+        [cA('a = ' + num(a)) + ', ' + cB('b = ' + num(-b)), 'sign of b'],
+        [cA('a = ' + num(b)) + ', ' + cB('b = ' + num(a)), 'a and b swapped'],
+        [cA('a = ' + num(a)) + ', ' + cB('b = ' + num(c)), num(c) + ' has no ' + XV],
+        [cA('a = ' + num(-a)) + ', ' + cB('b = ' + num(b)), 'sign of a'],
         cA('a = ' + num(a + 1)) + ', ' + cB('b = ' + num(b))
       ];
       return mq(big(eq) + ask('Find axis of symmetry (' + HV + ' = ' + MINUS + frac(BV, '2' + AV) + ')') + work, [
         wstep('Step 1: Find ' + cA(AV) + ' and ' + cB(BV), abRight, abWrongs,
-          exl(cA(AV) + ' is before ' + X2 + ', ' + cB(BV) + ' is before ' + XV + ' → ' + ok(abRight)),
-          { hint: chips([chip(cA('a') + ' before ' + X2, true), chip(cB('b') + ' before ' + XV, true)]) }),
-        wstep('Step 2: ' + HV + ' = ' + MINUS + frac(BV, '2' + AV), XV + ' = ' + hStr, wrongH.map(w => XV + ' = ' + w),
-          exl(HV + ' = ' + MINUS + frac(num(b), '2(' + num(a) + ')') + ' = ' + ok(hStr) + ' → Axis: ' + ok(XV + ' = ' + hStr)),
-          { hint: chips([chip(HV + ' = ' + MINUS + frac(BV, '2' + AV), true), chip('Watch the minus sign!')]) })
+          [GEN_, YV + ' = 11' + hi1(MN + '8') + X2 + hi2(' + 9') + XV + ARR + hi1('a = ' + MINUS + '8') + ', ' + hi2('b = 9')]),
+        wstep('Step 2: ' + HV + ' = ' + MINUS + frac(BV, '2' + AV), XV + ' = ' + hStr, wrongH, [XV + ' = ' + H_F, XV + ' = ' + MINUS + frac('( ' + hi2(QM) + ' )', '2( ' + hi1(QM) + ' )')], [XV + ' = ' + H_N, '= ' + hStr])
       ]);
     }
     const fH = (bb, aa, m) => HV + ' = ' + (m === '' ? '' : MINUS) + frac(num(bb), '2(' + num(aa) + ')');
     return mq(big(eq) + ask('Axis of symmetry?') + work, [
-      wstep('Put in ' + cA(AV) + ' and ' + cB(BV), fH(b, a), [fH(a, b), fH(b, a, ''), fH(-b, a), fH(c, a)],
-        exl(cA('a = ' + num(a)) + ', ' + cB('b = ' + num(b))) + exl(fH(b, a)), { hint: chips([chip(HV + ' = ' + MINUS + frac(BV, '2' + AV), true), chip(cA('a') + ' before ' + X2 + ', ' + cB('b') + ' before ' + XV, true)]) }),
-      wstep('Work it out', XV + ' = ' + hStr, wrongH.map(w => XV + ' = ' + w),
-        exl(HV + ' = ' + MINUS + frac(num(b), num(2 * a)) + ' = ' + ok(hStr)), { hint: chips([chip('bottom: 2 × ' + par(a) + ' = ' + num(2 * a), true), chip('watch the signs')]) })
+      wstep('Put in ' + cA(AV) + ' and ' + cB(BV), fH(b, a), [[fH(a, b), 'a and b swapped'], [fH(b, a, ''), 'the ' + MINUS + ' is lost'], [fH(-b, a), 'sign of b'], [fH(c, a), num(c) + ' has no ' + XV]],
+        [GEN_, HV + ' = ' + H_F]),
+      wstep('Work it out', XV + ' = ' + hStr, wrongH, ['2(' + num(a) + ') = ' + hi1(QM), HV + ' = ' + MINUS + frac(num(b), hi1(QM))], ['= ' + (b * a < 0 ? frac(num(Math.abs(b)), num(Math.abs(2 * a))) : MINUS + frac(num(Math.abs(b)), num(Math.abs(2 * a)))), '∴ ' + XV + ' = ' + hStr])
     ]);
   }
   function round5() {
@@ -577,6 +562,8 @@ sub{font-size:.62em}
   }
 
   
+  const hStep = (a, b, h) => wstep('Step 1: ' + HV + ' = ' + MINUS + frac(BV, '2' + AV), HV + ' = ' + num(h), [[-h, 'sign'], [2 * h, 'bottom: 2' + AV + ', not ' + AV], [b, 'this is ' + BV], [h + 1, ''], [h - 1, '']].map(([v, s]) => [HV + ' = ' + num(v), s]),
+    [YV + ' = ' + hi1(AV) + X2 + ' + ' + hi2(BV) + XV + ' + ' + CV, HV + ' = ' + MINUS + frac('( ' + hi2(QM) + ' )', '2( ' + hi1(QM) + ' )')], [HV + ' = ' + MINUS + frac(num(b), '2(' + num(a) + ')'), '= ' + num(h)]);
   function genFindK(kind) {
     kind = kind || pick(['steps', 'stepsNeg', 'vertexHK', 'findC']);
     if (kind === 'findC') {
@@ -587,12 +574,11 @@ sub{font-size:.62em}
       const eq = YV + ' = ' + (a === 1 ? '' : a === -1 ? MINUS : num(a)) + X2 + (b > 0 ? ' + ' + num(b) : ' ' + MINUS + ' ' + num(-b)) + XV + ' + ' + CV;
       const inC = subQ(a, b, 0, CV), put = (v, y) => num(y) + inC(v).slice(YV.length), n0 = a * h * h + b * h;
       return mq(big(eq) + say('The ' + word + ' value is <b>' + num(k) + '</b>.') + ask('Find ' + CV) + work, [
-        wstep('Step 1: ' + HV + ' = ' + MINUS + frac(BV, '2' + AV), HV + ' = ' + num(h), [-h, 2 * h, b, h + 1, h - 1].map(v => HV + ' = ' + num(v)),
-          exl(HV + ' = ' + MINUS + frac(num(b), '2(' + num(a) + ')') + ' = ' + ok(num(h))), { hint: chips([chip(HV + ' = ' + MINUS + frac(BV, '2' + AV), true)]) }),
-        wstep('Step 2: Put in the vertex (' + num(h) + ', ' + num(k) + ')', put(h, k), [put(k, h), put(h, 0), put(-h, k)],
-          exl(XV + ' = ' + num(h) + ', ' + YV + ' = ' + num(k)) + exl(put(h, k)), { hint: chips([chip('the ' + word + ' value is ' + YV, true), chip('the vertex is on the graph')]) }),
-        wstep('Step 3: So ' + CV + ' = ?', CV + ' = ' + num(c), [-c, k + n0, k, c + 2, c - 2].map(v => CV + ' = ' + num(v)),
-          exl(num(k) + ' = ' + num(n0) + ' + ' + CV) + exl(CV + ' = ' + ok(num(c))), { hint: chips([chip('work out the numbers first'), chip(num(k) + ' = ' + num(n0) + ' + ' + CV, true)]) })
+        hStep(a, b, h),
+        wstep('Step 2: Put in the vertex (' + num(h) + ', ' + num(k) + ')', put(h, k), [[put(k, h), XV + ' and ' + YV + ' swapped'], [put(h, 0), YV + ' is not 0 here'], [put(-h, k), 'sign of ' + XV]],
+          ['( ' + hi1(num(h)) + ', ' + hi2(num(k)) + ' ) = ( ' + hi1(XV) + ', ' + hi2(YV) + ' )', hi2(YV) + eqH(a, b, 0).slice(YV.length) + ' + ' + CV]),
+        wstep('Step 3: So ' + CV + ' = ?', CV + ' = ' + num(c), [-c, k + n0, k, c + 2, c - 2].map(v => [CV + ' = ' + num(v), num(n0) + (v < 0 ? MN + -v : ' + ' + v) + ' = ' + num(n0 + v) + ', not ' + num(k)]),
+          [num(k) + ' = ' + hi1(num(n0)) + ' + ' + CV, num(k) + ' = ' + hi1(num(n0)) + ' + ' + QM], [num(k) + ' = ' + num(n0) + ' + ' + CV, CV + ' = ' + num(c)])
       ]);
     }
     let a, h, k, c;                                              // small numbers only: b² ≤ 36 and 4ac ≤ 32
@@ -607,25 +593,22 @@ sub{font-size:.62em}
       const vRight = pt(num(h), num(k));
       const inH = subQ(a, b, c);
       return mq(big(eq) + ask('Vertex = ?') + work, [
-        wstep('Step 1: ' + HV + ' = ' + MINUS + frac(BV, '2' + AV), HV + ' = ' + num(h), [-h, 2 * h, b, h + 1, h - 1].map(v => HV + ' = ' + num(v)),
-          exl(HV + ' = ' + MINUS + frac(num(b), '2(' + num(a) + ')') + ' = ' + ok(num(h))), { hint: chips([chip(HV + ' = ' + MINUS + frac(BV, '2' + AV), true)]) }),
-        wstep('Step 2: Put ' + XV + ' = ' + num(h) + ' in', inH(h), [inH(-h), inH(0), inH(b)], exl(inH(h)), { hint: chips([chip('every ' + XV + ' becomes (' + num(h) + ')', true)]) }),
-        wstep('Step 3: Vertex?', vRight, [pt(num(-h), num(k)), pt(num(h), num(-k)), pt(num(k), num(h)), pt(num(h), num(c))],
-          exl(valQ(a, b, c, h) + ' = ' + num(k)) + exl(ok(vRight)), { hint: chips([chip(valQ(a, b, c, h) + ' = ?', true)]) })
+        hStep(a, b, h),
+        putStep(a, b, c, h, [[inH(-h), 'sign'], [inH(0), 'this is ' + XV + ' = 0'], [inH(b), num(b) + ' is ' + BV]]),
+        vtxStep(a, b, c, h, k, vRight, [[pt(num(h), num(c)), YV + ' = ' + num(c) + ' is at ' + XV + ' = 0']], '')
       ]);
     }
     const dRight = 'Δ = ' + num(delta);
-    const dWrongs = ['Δ = ' + num(b * b + 4 * a * c), 'Δ = ' + num(-delta), 'Δ = ' + num(b * b - 2 * a * c), 'Δ = ' + num(delta + 4), 'Δ = ' + num(delta - 4), 'Δ = ' + num(delta + 8)];
+    const dWrongs = [[b * b + 4 * a * c, b * b + ' + ' + par(4 * a * c)], [-delta, 'sign'], [b * b - 2 * a * c, '4' + AV + CV + ', not 2' + AV + CV], [delta + 4, ''], [delta - 4, ''], [delta + 8, '']].map(([v, s]) => ['Δ = ' + num(v), s]);
     const kRight = lbl + ' = ' + num(k);
-    const kWrongs = [oth + ' = ' + num(k), lbl + ' = ' + num(-k), lbl + ' = ' + num(h), lbl + ' = ' + num(c), lbl + ' = ' + num(k + 2), lbl + ' = ' + num(k - 2)];
+    const kWrongs = [[oth + ' = ' + num(k), AV + ' = ' + num(a)], [lbl + ' = ' + num(-k), 'sign'], [lbl + ' = ' + num(h), 'this is ' + HV + ' (' + XV + ')'], [lbl + ' = ' + num(c), 'this is ' + CV], lbl + ' = ' + num(k + 2), lbl + ' = ' + num(k - 2)];
     const dS = (bb, aa, cc, op) => 'Δ = (' + num(bb) + ')<sup>2</sup> ' + (op || MINUS) + ' 4(' + num(aa) + ')(' + num(cc) + ')', ac4 = 4 * a * c;
     return mq(big(eq) + ask('Find the Max / Min value') + work, [
-      wstep('Step 1: Put into Δ = ' + sq(BV) + ' ' + MINUS + ' 4' + AV + CV, dS(b, a, c), [dS(b, a, -c), dS(b, a, c, '+'), dS(c, a, b)],
-        exl(dS(b, a, c)), { hint: chips([chip('Δ = ' + sq(BV) + ' ' + MINUS + ' 4' + AV + CV, true), chip('a = ' + num(a) + ', b = ' + num(b) + ', c = ' + num(c))]) }),
-      wstep('Step 2: Δ = ?', dRight, dWrongs, exl('Δ = ' + b * b + (ac4 < 0 ? ' + ' + -ac4 : ' ' + MINUS + ' ' + ac4) + ' = ' + ok(num(delta))), { hint: chips([chip('( )<sup>2</sup> first'), chip('then 4 × ' + AV + ' × ' + CV, true)]) }),
+      wstep('Step 1: Put into Δ = ' + sq(BV) + ' ' + MINUS + ' 4' + AV + CV, dS(b, a, c), [[dS(b, a, -c), 'sign of ' + CV], [dS(b, a, c, '+'), MINUS + ' 4' + AV + CV + ', not +'], [dS(c, a, b), BV + ' and ' + CV + ' swapped']],
+        ['Δ = ' + sq(hi2(BV)) + MN + '4' + hi1(AV) + CV, hi1('a = ' + num(a)) + ', ' + hi2('b = ' + num(b)) + ', c = ' + num(c), 'Δ = ( ' + hi2(QM) + ' )<sup>2</sup>' + MN + '4( ' + hi1(QM) + ' )( ' + QM + ' )']),
+      wstep('Step 2: Δ = ?', dRight, dWrongs, [hi2('(' + num(b) + ')<sup>2</sup> = ' + QM) + GP + '4(' + num(a) + ')(' + num(c) + ') = ' + QM, 'Δ = ' + hi2(QM) + MN + '( ' + QM + ' )'], '= ' + b * b + (ac4 < 0 ? ' + ' + -ac4 : MN + ac4) + ' = ' + num(delta)),
       wstep('Step 3: ' + KV + ' = ' + MINUS + frac('Δ', '4' + AV), kRight, kWrongs,
-        exl(KV + ' = ' + MINUS + frac(num(delta), '4(' + num(a) + ')') + ' = ' + ok(num(k)) + ' (' + (a > 0 ? AV + ' > 0 → Min' : AV + ' < 0 → Max') + ')'),
-        { hint: chips([chip(KV + ' = ' + MINUS + frac('Δ', '4' + AV), true), chip(AV + ' > 0 → Min, ' + AV + ' < 0 → Max', true)]) })
+        [hi1(AV + ' &gt; 0: ∪ min') + GP + hi2(AV + ' &lt; 0: ∩ max'), KV + ' = ' + MINUS + frac('Δ', '4' + AV) + ' = ' + MINUS + frac(num(delta), '4(' + num(a) + ')') + ' = ' + QM], [KV + ' = ' + MINUS + frac(num(delta), '4(' + num(a) + ')') + ' = ' + num(k), '∴ ' + kRight + rsn(a > 0 ? '∪' : '∩')])
     ]);
   }
   function round6() {

@@ -14,6 +14,7 @@
 .cgrid .jfans,.cgrid .jfhint{opacity:0;transition:opacity .35s}
 .cgrid .jfans.on,.cgrid .jfhint.on{opacity:1}
 .cgrid text{paint-order:stroke;stroke:#fff;stroke-width:3.5px;stroke-linejoin:round}
+.jft .work{min-height:1.9rem}
 .jft .eqlab{font-family:var(--serif);font-weight:700;font-size:clamp(1.2rem,5vw,1.5rem)}
 .jfr{font-size:1.15em;font-weight:900}
 .explain .exl.sml{color:#EEF3F8}   /* the shell sets --ink to navy, so the working was dark on dark */
@@ -172,19 +173,21 @@
   const showG = cls => { $$('#bwrap .cgrid .' + cls).forEach(g => g.classList.add('on')); };
   const fillSlot = html => { const s = $('#slot'); if (s) { s.innerHTML = '<span>' + html + '</span>'; s.classList.add('ok'); } };
   const qBoard = (svg, text, nm, plain) => '<div class="jfq' + (plain ? ' plain' : '') + '">' + svg + '<div class="jft">' + say(text + (plain ? ' Find the coordinates of ' + PRM(nm) + '.' : '')) +
-    '<div class="expr sm eqlab">' + PRM(nm) + ' = <span class="slot wide" id="slot">?</span></div></div></div>';
+    WK + '</div></div>';
+  const WK = '<div class="work" id="work"></div>', MN = ' ' + MINUS + ' ', ARR = ' <span class="ar">→</span> ';
+  const eqP = (nm, a, b, ix, iy) => { const f = '(' + a + ', ' + b + ')', r = pt(ix, iy); return [PRM(nm) + ' = ' + f].concat(f === r ? [] : '= ' + r); };       // P′ = (3 + 2, 5)  then  = (5, 5)
   /* one-step question: the image point is drawn on the grid when the answer is right */
   let PLAIN = false;   // true while a generator makes a text-only question (no grid)
   function ptQ(o) {
     const right = pt(o.ix, o.iy), extra = [[o.iy, o.ix], [-o.ix, o.iy], [o.ix, -o.iy], [o.x, o.y], [o.ix + 1, o.iy], [o.ix, o.iy - 1], [o.ix - 1, o.iy], [o.ix, o.iy + 1]];   // spare wrong answers when a planned one is off the grid
-    const wrong = o.wrong.concat(extra).filter(w => inR(w[0], w[1]) && !(w[0] === o.ix && w[1] === o.iy)).map(w => pt(w[0], w[1]));
+    const wrong = o.wrong.concat(extra).filter(w => inR(w[0], w[1]) && !(w[0] === o.ix && w[1] === o.iy)).map(w => [pt(w[0], w[1]), w[2] || (w[0] === o.x && w[1] === o.y ? 'this is ' + o.nm : '')]);
     const ans = (o.ans || '') + gDot(o.ix, o.iy, C_I, PRM(o.nm));
     const st = {
-      tip: 'Where is ' + PRM(o.nm) + '?', layout: 'four', opts: lineOpts(right, wrong), ans: 'R', fill: right,
-      explain: o.explain, hint: o.hint,
-      right: () => { fillSlot(right); showG('jfans'); }
+      tip: 'Where is ' + PRM(o.nm) + '?', layout: 'four', target: '#work', opts: slipOpts(right, wrong), ans: 'R', fill: right, append: PRM(o.nm) + ' = ' + right,
+      explain: '', hint: o.hint, why: o.why,
+      right: () => showG('jfans')
     };
-    if (PLAIN) st.right = () => fillSlot(right);
+    if (PLAIN) delete st.right;
     return mq(qBoard(PLAIN ? '' : gridSVG({ pts: [[o.x, o.y, C_P, ptS(o.nm, o.x, o.y)]], line: o.line, under: o.under, hint: o.hintSvg, ans }), o.text, o.nm, PLAIN), [st],
       { hint: () => { showG('jfhint'); return o.hint; }, meta: Object.assign({ plain: PLAIN }, o.meta) });
   }
@@ -192,8 +195,8 @@
   /* ---------- Island 1: Translate ---------- */
   const DIRS = { L: ['left', -1, 0], R: ['right', 1, 0], U: ['up', 0, 1], D: ['down', 0, -1] };
   const dirTxt = (d, k) => '<b>' + k + ' unit' + (k > 1 ? 's' : '') + ' ' + (d === 'U' || d === 'D' ? DIRS[d][0] : 'to the ' + DIRS[d][0]) + '</b>';
-  const ruleChip = (d, k) => { const [, dx, dy] = DIRS[d]; return dx ? XV + (dx > 0 ? ' + ' : ' ' + MINUS + ' ') + k : YV + (dy > 0 ? ' + ' : ' ' + MINUS + ' ') + k; };
-  const H_MOVE = (d, k) => chips([chip(DIRS[d][0] + ' ' + k + ' → ' + ruleChip(d, k), true), chip((DIRS[d][1] ? YV : XV) + ' stays the same', true)]);
+  const opD = (d, k) => (DIRS[d][1] || DIRS[d][2]) > 0 ? ' + ' + k : MN + k;          // + 3 or − 3
+  const ruleT = (d, k) => (DIRS[d][1] ? XV : YV) + hi1(opD(d, k));
   function genMove(kind, easy, plain) {
     PLAIN = !!plain;
     kind = kind || pick(['x', 'y', 'two', 'back']);
@@ -206,11 +209,11 @@
         const sa = DIRS[dh][1] * a, sb = DIRS[dv][2] * b;
         return ptQ({
           nm, x, y, ix, iy, text: 'Translate ' + ptH(nm, x, y) + ' ' + dirTxt(dh, a) + ' and ' + dirTxt(dv, b) + '.',
-          wrong: [[x - sa, y + sb], [x + sa, y - sb], [x - sa, y - sb], [x + sb, y + sa]],
-          hint: chips([chip(DIRS[dh][0] + ' ' + a + ' → ' + ruleChip(dh, a), true), chip(DIRS[dv][0] + ' ' + b + ' → ' + ruleChip(dv, b), true)]),
+          wrong: [[x - sa, y + sb, DIRS[dh][0] + ': ' + XV + opD(dh, a)], [x + sa, y - sb, DIRS[dv][0] + ': ' + YV + opD(dv, b)], [x - sa, y - sb, 'signs'], [x + sb, y + sa, a + ' is for ' + XV + ', ' + b + ' is for ' + YV]],
+          hint: ph([pw_(DIRS[dh][0] + ' ' + a) + ARR + ruleT(dh, a) + GP + pw_(DIRS[dv][0] + ' ' + b) + ARR + YV + hi2(opD(dv, b)), '( ' + num(x) + hi1(opD(dh, a)) + ', ' + num(y) + hi2(opD(dv, b)) + ' ) = ( ' + QM + ', ' + QM + ' )']),
           hintSvg: gArrow(x, y, x + DIRS[dh][1], y, C_H) + gArrow(x, y, x, y + DIRS[dv][2], C_H),
           ans: gArrow(x, y, ix, y, C_I) + gArrow(ix, y, ix, iy, C_I),
-          explain: exl(XV + ': ' + num(x) + (sa > 0 ? ' + ' : ' ' + MINUS + ' ') + a + ' = ' + num(ix)) + exl(YV + ': ' + num(y) + (sb > 0 ? ' + ' : ' ' + MINUS + ' ') + b + ' = ' + num(iy)) + exl(PRM(nm) + ' = ' + ok(pt(ix, iy))),
+          why: eqP(nm, num(x) + opD(dh, a), num(y) + opD(dv, b), ix, iy),
           meta: { kind: 'move', type: 'two', x, y, dh, dv, a, b }
         });
       }
@@ -224,13 +227,14 @@
         const opp = { L: 'R', R: 'L', U: 'D', D: 'U' }, side = d === 'L' || d === 'R' ? pick(['U', 'D']) : pick(['L', 'R']);
         const right = word(d, k);
         const st = {
-          tip: 'How did ' + nm + ' move?', layout: 'four', wide: true, opts: lineOpts(right, [word(opp[d], k), word(side, k), word(d, k + 1)]), ans: 'R', fill: right,
-          explain: exl((DIRS[d][1] ? XV + ': ' + num(x) + ' → ' + num(ix) : YV + ': ' + num(y) + ' → ' + num(iy))) + exl(ok(right)),
+          tip: 'How did ' + nm + ' move?', layout: 'four', wide: true, target: '#work', append: right, opts: slipOpts(right, [[word(opp[d], k), (DIRS[d][1] ? XV : YV) + ' gets ' + (d === 'R' || d === 'U' ? 'bigger' : 'smaller')], [word(side, k), (DIRS[d][1] ? YV : XV) + ' does not change'], [word(d, k + 1), 'count again']]), ans: 'R', fill: right,
+          explain: '', why: [(DIRS[d][1] ? XV + ' : ' + num(x) + ARR + num(ix) + rsn(opD(d, k).trim()) : YV + ' : ' + num(y) + ARR + num(iy) + rsn(opD(d, k).trim())), '∴ ' + right],
           right: () => showG('jfans')
         };
-        const hint = chips([chip(DIRS[d][1] ? 'only ' + XV + ' changes' : 'only ' + YV + ' changes', true), chip(DIRS[d][1] ? 'bigger ' + XV + ' → right' : 'bigger ' + YV + ' → up', true)]);
+        const hint = ph([DIRS[d][1] ? '( ' + hi1(num(x)) + ', ' + num(y) + ' )' + ARR + '( ' + hi1(num(ix)) + ', ' + num(iy) + ' )' : '( ' + num(x) + ', ' + hi1(num(y)) + ' )' + ARR + '( ' + num(ix) + ', ' + hi1(num(iy)) + ' )',
+          DIRS[d][1] ? XV + pw_(' bigger') + ARR + pw_('right') + GP + XV + pw_(' smaller') + ARR + pw_('left') : YV + pw_(' bigger') + ARR + pw_('up') + GP + YV + pw_(' smaller') + ARR + pw_('down')]);
         return mq('<div class="jfq' + (plain ? ' plain' : '') + '">' + (plain ? '' : gridSVG({ pts: [[x, y, C_P, ptS(nm, x, y)], [ix, iy, C_I, ptS(PRM(nm), ix, iy)]], ans: gArrow(x, y, ix, iy, C_I) })) +
-          '<div class="jft">' + say(ptH(nm, x, y) + ' is translated to ' + ptH(PRM(nm), ix, iy) + '.') + '</div></div>', [Object.assign(st, { hint })],
+          '<div class="jft">' + say(ptH(nm, x, y) + ' is translated to ' + ptH(PRM(nm), ix, iy) + '.') + WK + '</div></div>', [Object.assign(st, { hint })],
           { hint: () => hint, meta: { kind: 'move', type: 'back', plain: !!plain, x, y, d, k } });
       }
     }
@@ -240,9 +244,9 @@
       if (!inR(ix, iy) || (dx && !ix) || (dy && !iy)) continue;
       return ptQ({
         nm, x, y, ix, iy, text: 'Translate ' + ptH(nm, x, y) + ' ' + dirTxt(d, k) + '.',
-        wrong: dx ? [[x - dx * k, y], [x, y + k], [x, y - k], [x + dx * k, y + dx * k]] : [[x, y - dy * k], [x + k, y], [x - k, y], [x + dy * k, y + dy * k]],
-        hint: H_MOVE(d, k), hintSvg: gArrow(x, y, x + dx, y + dy, C_H), ans: gArrow(x, y, ix, iy, C_I),
-        explain: exl((dx ? XV + ': ' + num(x) + (dx > 0 ? ' + ' : ' ' + MINUS + ' ') + k + ' = ' + num(ix) : YV + ': ' + num(y) + (dy > 0 ? ' + ' : ' ' + MINUS + ' ') + k + ' = ' + num(iy))) + exl(PRM(nm) + ' = ' + ok(pt(ix, iy))),
+        wrong: dx ? [[x - dx * k, y, DIRS[d][0] + ': ' + XV + opD(d, k)], [x, y + k, DIRS[d][0] + ' changes ' + XV], [x, y - k, DIRS[d][0] + ' changes ' + XV], [x + dx * k, y + dx * k, YV + ' stays']] : [[x, y - dy * k, DIRS[d][0] + ': ' + YV + opD(d, k)], [x + k, y, DIRS[d][0] + ' changes ' + YV], [x - k, y, DIRS[d][0] + ' changes ' + YV], [x + dy * k, y + dy * k, XV + ' stays']],
+        hint: ph([pw_(DIRS[d][0] + ' ' + k) + ARR + ruleT(d, k), dx ? '( ' + num(x) + hi1(opD(d, k)) + ', ' + num(y) + ' ) = ( ' + QM + ', ' + num(y) + ' )' : '( ' + num(x) + ', ' + num(y) + hi1(opD(d, k)) + ' ) = ( ' + num(x) + ', ' + QM + ' )']), hintSvg: gArrow(x, y, x + dx, y + dy, C_H), ans: gArrow(x, y, ix, iy, C_I),
+        why: eqP(nm, num(x) + (dx ? opD(d, k) : ''), num(y) + (dy ? opD(d, k) : ''), ix, iy),
         meta: { kind: 'move', type: kind, x, y, d, k }
       });
     }
@@ -251,6 +255,7 @@
   function round1() { return [genMove('x', true), genMove('y', true), genMove('x'), genMove('y'), genMove('back'), genMove('two'), genMove(pick(['x', 'y']), false, true), genMove(pick(['two', 'back']), false, true)]; }
 
   /* ---------- Island 2: Reflect (x-axis, y-axis, x = a, y = b) ---------- */
+  const y_ = v => (v < 0 ? MINUS + '(' + num(v) + ')' : MINUS + v);                 // the other sign: −(−2)
   function genRef(kind, easy, plain) {
     PLAIN = !!plain;
     kind = kind || pick(['xaxis', 'yaxis', 'xline', 'yline']);
@@ -260,11 +265,11 @@
       return ptQ({
         nm, x, y, ix, iy, line: isX ? ['y', 0, 'x-axis'] : ['x', 0, 'y-axis'],
         text: 'Reflect ' + ptH(nm, x, y) + ' in the <b>' + (isX ? 'x' : 'y') + '-axis</b>.',
-        under: '', wrong: isX ? [[-x, y], [-x, -y], [y, x]] : [[x, -y], [-x, -y], [-y, -x]],
-        hint: chips([chip(isX ? 'x-axis: ' + XV + ' stays, ' + YV + ' changes sign' : 'y-axis: ' + YV + ' stays, ' + XV + ' changes sign', true)]),
+        under: '', wrong: isX ? [[-x, y, 'this is the y-axis'], [-x, -y, 'only one sign changes'], [y, x, XV + ' and ' + YV + ' swapped']] : [[x, -y, 'this is the x-axis'], [-x, -y, 'only one sign changes'], [-y, -x, XV + ' and ' + YV + ' swapped']],
+        hint: ph([pw_(isX ? 'x-axis:' : 'y-axis:') + ' ( ' + XV + ', ' + YV + ' )' + ARR + (isX ? '( ' + XV + ', ' + hi1(MINUS + YV) + ' )' : '( ' + hi1(MINUS + XV) + ', ' + YV + ' )'), pt(x, y) + ARR + (isX ? '( ' + num(x) + ', ' + QM + ' )' : '( ' + QM + ', ' + num(y) + ' )')]),
         hintSvg: isX ? gSeg(x, y, x, 0, C_H, true, 3) : gSeg(x, y, 0, y, C_H, true, 3),
         ans: isX ? gSeg(x, 0, x, iy, C_I, true, 3) : gSeg(0, y, ix, y, C_I, true, 3),
-        explain: exl(pt(x, y) + ' → ' + (isX ? pt(x, -y) : pt(-x, y))) + exl(PRM(nm) + ' = ' + ok(pt(ix, iy))),
+        why: eqP(nm, isX ? num(x) : y_(x), isX ? y_(y) : num(y), ix, iy),
         meta: { kind: 'ref', type: kind, x, y }
       });
     }
@@ -276,19 +281,18 @@
       const ix = isV ? a - d : x, iy = isV ? y : a - d;
       if (!inR(ix, iy) || !ix || !iy || (isV ? ix === -x : iy === -y)) continue;
       const D = Math.abs(d), lab = (isV ? 'x' : 'y') + ' = ' + num(a);
-      const wrong = isV ? [[-x, y], [x, 2 * a - y], [a + d + d, y], [2 * a + x, y], [a - d + (d > 0 ? -1 : 1), y]]
-        : [[x, -y], [2 * a - x, y], [x, a + d + d], [x, 2 * a + y], [x, a - d + (d > 0 ? -1 : 1)]];
+      const nD = 'not ' + D + ' from the line', wrong = isV ? [[-x, y, 'this is the y-axis'], [x, 2 * a - y, XV + ' changes, not ' + YV], [a + d + d, y, 'go to the other side'], [2 * a + x, y, nD], [a - d + (d > 0 ? -1 : 1), y, nD]]
+        : [[x, -y, 'this is the x-axis'], [2 * a - x, y, YV + ' changes, not ' + XV], [x, a + d + d, 'go to the other side'], [x, 2 * a + y, nD], [x, a - d + (d > 0 ? -1 : 1), nD]];
+      const o1 = num(a) + (d > 0 ? MN : ' + ') + D, st_ = '<span style="font-size:.8em"> —' + hi1(' ' + D + ' ') + '— </span>';
       return ptQ({
         nm, x, y, ix, iy, line: [isV ? 'x' : 'y', a],
         text: 'Reflect ' + ptH(nm, x, y) + ' in the line <b class="nw">' + lab.replace(/^(x|y)/, '<i>$1</i>') + '</b>.',
         wrong,
-        hint: chips([chip(nm + ' is <b>' + D + '</b> unit' + (D > 1 ? 's' : '') + ' from the line'), chip('same distance on the other side')]),
+        hint: ph([hi2(nm) + st_ + pw_('line') + st_ + hi2(PRM(nm)), (isV ? XV : YV) + ' : ' + num(isV ? x : y) + st_ + num(a) + st_ + QM]),
         hintSvg: (isV ? gSeg(x, y, a, y, C_H, false, 4) : gSeg(x, y, x, a, C_H, false, 4)) +
           '<text x="' + (isV ? (GX(x) + GX(a)) / 2 : GX(x) + 12) + '" y="' + (isV ? GY(y) - 9 : (GY(y) + GY(a)) / 2 + 5) + '" text-anchor="middle" ' + SANS + ' font-size="14" fill="' + C_H + '">' + D + '</text>',
         ans: isV ? gSeg(a, y, ix, y, C_I, false, 4) : gSeg(x, a, x, iy, C_I, false, 4),
-        explain: exl(nm + ' is ' + D + ' unit' + (D > 1 ? 's' : '') + ' ' + (isV ? (d > 0 ? 'right' : 'left') : (d > 0 ? 'above' : 'below')) + ' of the line') +
-          exl((isV ? XV + ' = ' + num(a) + (d > 0 ? ' ' + MINUS + ' ' : ' + ') + D + ' = ' + num(ix) : YV + ' = ' + num(a) + (d > 0 ? ' ' + MINUS + ' ' : ' + ') + D + ' = ' + num(iy))) +
-          exl(PRM(nm) + ' = ' + ok(pt(ix, iy))),
+        why: eqP(nm, isV ? o1 : num(x), isV ? num(y) : o1, ix, iy),
         meta: { kind: 'ref', type: kind, x, y, a }
       });
     }
@@ -304,21 +308,20 @@
     const deg = Math.atan2(y, x) * 180 / Math.PI;
     const R = kind === 'r180' ? [-x, -y] : kind === 'acw' ? [-y, x] : [y, -x];
     const how = kind === 'r180' ? '<b>180°</b>' : kind === 'acw' ? '<b>90° anticlockwise</b> ' + ACW : '<b>90° clockwise</b> ' + CW;
-    const rule = kind === 'r180' ? '(' + XV + ', ' + YV + ') → (' + MINUS + XV + ', ' + MINUS + YV + ')' : kind === 'acw' ? '(' + XV + ', ' + YV + ') → (' + MINUS + YV + ', ' + XV + ')' : '(' + XV + ', ' + YV + ') → (' + YV + ', ' + MINUS + XV + ')';
-    const wrong = kind === 'r180' ? [[-x, y], [x, -y], [-y, -x], [y, x]] : kind === 'acw' ? [[y, -x], [-x, y], [y, x], [-y, -x]] : [[-y, x], [x, -y], [y, x], [-y, -x]];
+    const sw = XV + ' and ' + YV + ' swap', wrong = kind === 'r180' ? [[-x, y, 'both signs change'], [x, -y, 'both signs change'], [-y, -x, XV + ' and ' + YV + ' do not swap'], [y, x, XV + ' and ' + YV + ' do not swap']] : kind === 'acw' ? [[y, -x, 'this is ↻'], [-x, y, sw], [y, x, 'one sign changes'], [-y, -x, 'only one sign changes']] : [[-y, x, 'this is ↺'], [x, -y, sw], [y, x, 'one sign changes'], [-y, -x, 'only one sign changes']];
     const r = Math.hypot(x, y), turn = kind === 'r180' ? 180 : kind === 'acw' ? 90 : -90;
     const arc = gArc(Math.min(r, 2.2), deg, deg + turn, C_H);
     const dist = kind === 'r180' ? gSeg(x, y, 0, 0, C_H, true, 3) : gSeg(x, y, 0, 0, C_H, true, 3);
-    const work = kind === 'r180' ? exl(pt(x, y) + ' → (' + MINUS + par(x) + ', ' + MINUS + par(y) + ')') : kind === 'acw' ? exl(pt(x, y) + ' → (' + MINUS + par(y) + ', ' + num(x) + ')') : exl(pt(x, y) + ' → (' + num(y) + ', ' + MINUS + par(x) + ')');
+    const r_ = kind === 'r180' ? [hi1(MINUS + XV), hi1(MINUS + YV)] : kind === 'acw' ? [hi1(MINUS + YV), XV] : [YV, hi1(MINUS + XV)];
     return ptQ({
       nm, x, y, ix: R[0], iy: R[1],
       text: 'Rotate ' + ptH(nm, x, y) + ' about <i>O</i> through ' + how + '.',
       under: '<circle cx="' + GX(0) + '" cy="' + GY(0) + '" r="4.5" fill="#F4B63F" stroke="#0A1726" stroke-width="2"/>',
       wrong,
-      hint: chips([chip(rule, true)]) + (kind === 'r180' ? '' : chips([chip(kind === 'acw' ? '↺ anticlockwise = turn to the left' : '↻ clockwise = the way a clock turns')])),
+      hint: ph([(kind === 'r180' ? '180°' : kind === 'acw' ? ACW : CW) + ' ( ' + XV + ', ' + YV + ' )' + ARR + '( ' + r_[0] + ', ' + r_[1] + ' )', hi2(XV + ' = ' + num(x)) + ', ' + hi2(YV + ' = ' + num(y)) + ARR + '( ' + QM + ', ' + QM + ' )']),
       hintSvg: dist + arc,
       ans: gSeg(0, 0, R[0], R[1], C_I, true, 3),
-      explain: exl(rule) + work + exl(PRM(nm) + ' = ' + ok(pt(R[0], R[1]))),
+      why: kind === 'r180' ? eqP(nm, y_(x), y_(y), R[0], R[1]) : kind === 'acw' ? eqP(nm, y_(y), num(x), R[0], R[1]) : eqP(nm, num(y), y_(x), R[0], R[1]),
       meta: { kind: 'rot', type: kind, x, y }
     });
   }

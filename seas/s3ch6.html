@@ -1,5 +1,14 @@
 <!-- Mathlantis sea S3-CH6: only this sea's own parts. app/app.js puts each part into seas/core.html (the engine all seas share). -->
 <!--@css-->
+.bx{display:inline-block;min-width:1.25em;padding:0 .2em;border:2.5px solid #F4B63F;border-radius:8px;text-align:center;line-height:1.3}
+.work .bx{background:#FFE9B0;border-color:#B97C0A}
+.wmk{font-size:.86em;white-space:nowrap}
+.dts{color:#B97C0A;font-size:.6em;letter-spacing:.05em;vertical-align:.2em}
+.explain .ph .posrow{margin:0}
+.explain .ph .ft{margin:0;font-size:.9rem}.explain .ph .ft .hi,.explain .ph .ft .hi td{color:#0A1726}
+.qpb{display:inline-flex;align-items:center;gap:4px;font-weight:900;font-size:1rem}.qpb i{font-style:normal;background:#8EC5FF;color:#0A1726;border-radius:6px;padding:3px 7px;font-family:var(--round)}.qpb b{color:var(--gold);font-family:var(--serif)}
+.wln{display:inline-flex;align-items:center;gap:6px;width:220px;font-weight:900}.wln i{font-style:normal}.wln u{flex:4;height:3px;background:#8EC5FF}.wln b{color:var(--gold)}.wln b::after{content:'';display:inline-block;width:32px;height:3px;background:#8EC5FF;margin-left:6px;vertical-align:.25em}
+
 /* ===== S3-CH6: this sea's own styles ===== */
 /* ===== S3-CH6 Measures of Central Tendency: cards, tables, stem-and-leaf, matching rows ===== */
 .tok.dim{opacity:.4}
@@ -277,6 +286,8 @@ html:not(.mx-phone) #bwrap .ft,html:not(.mx-phone) #bwrap .stl,html:not(.mx-phon
 
   /* ===================== S3-CH6 Measures of Central Tendency: drawings and questions ===================== */
   const ASK = '<div class="bigq ask" id="ask"></div>';
+  const WK = '<div class="work" id="work"></div>', MN = ' ' + MINUS + ' ', ARR = ' <span class="ar">→</span> ', W_ = t => '<span class="word">' + t + '</span>', GA = '<div class="garea" id="garea"></div>';
+  const row = (...a) => ({ raw: a.join('') }), bx = n => '<b class="bx">' + n + '</b>', box2 = (a, on) => a.map((n, i) => (on.indexOf(i) >= 0 ? bx(num(n)) : num(n))).join(', ');       // the middle number(s) in a box
   const sum = a => a.reduce((x, y) => x + y, 0);
   const sortN = a => a.slice().sort((x, y) => x - y);
   const ord = k => k + (k % 100 >= 11 && k % 100 <= 13 ? 'th' : k % 10 === 1 ? 'st' : k % 10 === 2 ? 'nd' : k % 10 === 3 ? 'rd' : 'th');
@@ -392,10 +403,10 @@ html:not(.mx-phone) #bwrap .ft,html:not(.mx-phone) #bwrap .stl,html:not(.mx-phon
       const last = n * m - sum(a);
       if (last >= 1 && last <= 15 && new Set(a.concat(last)).size > 1) { a.push(last); break; }
     }
-    return mq(ASK + cardsHTML(a), [
-      { tip: 'Find the <b>mean</b>.', layout: 'four', opts: lineOpts(num(m), [num(m + 1), num(n * m), num(m - 1), num(Math.max.apply(null, a))]), ans: 'R',
-        hint: chips([chip('mean = sum ÷ how many'), chip('there are ' + n + ' numbers')]),
-        explain: levelSVG(a, m, true) + exl(a.join(' + ') + ' = ' + n * m) + exl(n * m + ' ÷ ' + n + ' = <span class="okc">' + m + '</span>') }
+    return mq(ASK + cardsHTML(a) + WK, [
+      { tip: 'Find the <b>mean</b>.', layout: 'four', opts: slipOpts(num(m), [[num(m + 1), 'add again'], [num(n * m), 'this is the sum'], [num(m - 1), 'add again'], [num(Math.max.apply(null, a)), 'this is the biggest one']]), ans: 'R',
+        hint: ph([W_('mean') + ' = ' + frac(hi1(pw_('add all')), hi2(pw_('how many'))), a.join(' + ') + ' = ' + hi1(QM) + GP + hi2(QM) + pw_(' numbers')]),
+        explain: '', why: [W_('The mean') + ' = ' + frac(a.join(' + '), n), '= ' + frac(n * m, n), '= ' + m] }
     ], { meta: { kind: 'mean', n } });
   }
   const GROUPS = [['Boys', 'Girls'], ['Class A', 'Class B'], ['Team A', 'Team B'], ['3C', '3D']];
@@ -404,20 +415,20 @@ html:not(.mx-phone) #bwrap .ft,html:not(.mx-phone) #bwrap .stl,html:not(.mx-phon
     let n1, n2, m1, m2;
     do { n1 = pick([10, 15, 20, 25, 30]); n2 = pick([10, 15, 20, 25, 30]); m1 = 5 * ri(8, 17); m2 = 5 * ri(8, 17); } while (n1 === n2 || m1 === m2);
     const top = n1 + ' × ' + m1 + ' + ' + n2 + ' × ' + m2, bot = n1 + ' + ' + n2;
-    return mq(vtab(['', 'Students', 'Mean'], [[g[0], n1, m1], [g[1], n2, m2]]) + ASK, [
+    return mq(vtab(['', 'Students', 'Mean'], [[g[0], n1, m1], [g[1], n2, m2]]) + ASK + WK, [
       { tip: 'Mean of all ' + (n1 + n2) + ' students?', layout: 'four', ans: 'R',
-        opts: lineOpts(frac(top, bot), [frac(m1 + ' + ' + m2, 2), frac(top, 2), frac(m1 + ' + ' + m2, bot)]),
-        hint: chips([chip('mean = total ÷ number of students'), chip('total of one group = students × mean')]),
-        explain: exl(frac(top, bot)) + chips([chip('total marks ÷ all ' + (n1 + n2) + ' students')]) }
+        opts: slipOpts(frac(top, bot), [[frac(m1 + ' + ' + m2, 2), n1 + ' students ≠ ' + n2 + ' students'], [frac(top, 2), 'divide by all the students'], [frac(m1 + ' + ' + m2, bot), 'total = students × mean']]),
+        hint: ph([W_('mean') + ' = ' + frac(hi1(pw_('total marks')), hi2(pw_('all students'))), pw_('5 students, mean 9: total ') + ' = ' + hi1('5 × 9'), pw_(g[0] + ': total ') + ' = ' + QM + ' × ' + QM]),
+        explain: '', why: W_('The mean') + ' = ' + frac(top, bot) }
     ], { meta: { kind: 'two' } });
   }
   function genMissMean() {
     let m, a, b, x;
     do { m = ri(3, 10); a = ri(1, 15); b = ri(1, 15); x = 3 * m - a - b; } while (x < 1 || x > 15 || x === m || a === b || x === a || x === b);
-    return mq(sentT('The mean of<br><b>' + a + ', ' + b + ', ' + X + '</b> is <b>' + m + '</b>.') + ASK + cardsHTML([a, b, X]), [
-      { tip: 'Find ' + X + '.', layout: 'four', ans: 'R', opts: lineOpts(num(x), [num(m), num(3 * m), num(x + 1), num(x - 1), num(a + b)]),
-        hint: chips([chip('sum = mean × 3'), chip(a + ' + ' + b + ' + ' + X + ' = ' + m + ' × 3')]),
-        explain: exl(a + ' + ' + b + ' + ' + X + ' = ' + 3 * m) + exl(X + ' = ' + 3 * m + ' − ' + (a + b) + ' = <span class="okc">' + x + '</span>') }
+    return mq(sentT('The mean of<br><b>' + a + ', ' + b + ', ' + X + '</b> is <b>' + m + '</b>.') + ASK + WK, [
+      { tip: 'Find ' + X + '.', layout: 'four', ans: 'R', opts: slipOpts(num(x), [[num(m), 'this is the mean'], [num(3 * m), 'this is the sum'], [num(x + 1), 'add again'], [num(x - 1), 'add again'], [num(a + b), 'this is ' + a + ' + ' + b]]),
+        hint: ph([frac(hi1(pw_('add all')), hi2(3)) + ' = ' + m, hi1(a + ' + ' + b + ' + ' + X) + ' = ' + m + ' × ' + hi2(3) + ' = ' + QM]),
+        explain: '', why: [frac(a + ' + ' + b + ' + ' + X, 3) + ' = ' + m, a + b + ' + ' + X + ' = ' + 3 * m, X + ' = ' + 3 * m + MN + (a + b), '= ' + x] }
     ], { meta: { kind: 'miss', x } });
   }
   function round1() {
@@ -432,13 +443,13 @@ html:not(.mx-phone) #bwrap .ft,html:not(.mx-phone) #bwrap .stl,html:not(.mx-phon
       if (Math.random() < 0.2) v[ri(0, 4)] = -ri(1, 3);
       s = sortN(v);
     } while (hasDup(v) || v[2] === s[2] || v.join() === s.join());
-    const med = s[2], ex = cardsHTML(s, { hi: [2] }) + chips([chip('5 numbers → the 3rd one')]);
-    const hint = chips([chip('1. sort: small → big'), chip('2. take the middle one')]);
-    if (tap) return mq(ASK + cardsHTML(v, { tap: true }), [
-      { tip: 'Tap the <b>median</b>.', tap: { sel: '.tok', ans: [String(v.indexOf(med))], single: true }, hint, explain: ex }
+    const med = s[2], why = [W_('In order: ') + box2(s, [2]), W_('The median') + ' = ' + num(med)];
+    const hint = ph(['60, 30, 40', hi1('30, ' + bx(40) + ', 60') + ARR + W_('median') + ' = 40'], 'Small to big first. Then the middle.');
+    if (tap) return mq(ASK + cardsHTML(v, { tap: true }) + WK, [
+      { tip: 'Tap the <b>median</b>.', tap: { sel: '.tok', ans: [String(v.indexOf(med))], single: true }, hint, explain: '', why }
     ], { meta: { kind: 'odd-tap' } });
-    return mq(ASK + cardsHTML(v), [
-      { tip: 'Find the <b>median</b>.', layout: 'four', ans: 'R', opts: lineOpts(num(med), [num(v[2]), num(s[1]), num(s[3]), num(s[0])]), hint, explain: ex }
+    return mq(ASK + cardsHTML(v) + WK, [
+      { tip: 'Find the <b>median</b>.', layout: 'four', ans: 'R', opts: slipOpts(num(med), [[num(v[2]), 'put them in order first'], [num(s[1]), 'not in the middle'], [num(s[3]), 'not in the middle'], [num(s[0]), 'this is the smallest']]), hint, explain: '', why }
     ], { meta: { kind: 'odd' } });
   }
   function genMedEven() {
@@ -451,28 +462,30 @@ html:not(.mx-phone) #bwrap .ft,html:not(.mx-phone) #bwrap .stl,html:not(.mx-phon
       if (!hasDup(s) && v.join() !== s.join() && (v[k - 1] + v[k]) / 2 !== (a + b) / 2) break;
     }
     const k = n / 2, med = (a + b) / 2;
-    return mq(ASK + cardsHTML(v), [
-      { tip: 'Find the <b>median</b>.', layout: 'four', ans: 'R', opts: lineOpts(num(med), [num(a), num(b), num((v[k - 1] + v[k]) / 2), num(a + b)]),
-        hint: chips([chip('1. sort: small → big'), chip('2. ' + n + ' numbers: average of the middle 2')]),
-        explain: cardsHTML(s, { hi: [k - 1, k] }) + exl(frac(a + ' + ' + b, 2) + ' = <span class="okc">' + num(med) + '</span>') }
+    return mq(ASK + cardsHTML(v) + WK, [
+      { tip: 'Find the <b>median</b>.', layout: 'four', ans: 'R', opts: slipOpts(num(med), [[num(a), '2 numbers in the middle'], [num(b), '2 numbers in the middle'], [num((v[k - 1] + v[k]) / 2), 'put them in order first'], [num(a + b), 'then ÷ 2']]),
+        hint: ph(['60, 30, 40, 50', '30, ' + hi1(bx(40) + ', ' + bx(50)) + ', 60', W_('median') + ' = ' + frac(hi1('40 + 50'), 2)], 'Small to big first.'),
+        explain: '', why: [W_('In order: ') + box2(s, [k - 1, k]), W_('The median') + ' = ' + frac(a + ' + ' + b, 2), '= ' + num(med)] }
     ], { meta: { kind: 'even' } });
   }
   function genMedPos() {
     const n = pick([5, 7, 9, 11, 13, 6, 8, 10, 12]), odd = n % 2 === 1, p = (n + 1) / 2, h = n / 2;
     const right = odd ? ord(p) : ord(h) + ' &amp; ' + ord(h + 1);
+    const lr = (i, k) => 'left ' + (i - 1) + ', right ' + (n - k);
     const wrong = odd ? [ord(p - 1), ord(p + 1), ord(p - 1) + ' &amp; ' + ord(p)] : [ord(h), ord(h + 1), ord(h + 1) + ' &amp; ' + ord(h + 2)];
-    return mq(sentT(n + ' numbers, sorted:') + posRow(n) + ASK, [
-      { tip: 'The <b>median</b> is the …', layout: 'four', ans: 'R', opts: lineOpts(right, wrong),
-        hint: chips([chip('odd: 1 middle number'), chip('even: 2 middle numbers')]),
-        explain: posRow(n, odd ? [p] : [h, h + 1]) + chips([chip(odd ? 'same number of boxes on each side' : (h - 1) + ' boxes on each side')]) }
+    return mq(sentT(n + ' numbers, sorted:') + '<div class="garea" id="garea">' + posRow(n) + '</div>' + ASK + WK, [
+      { tip: 'The <b>median</b> is the …', layout: 'four', ans: 'R', opts: slipOpts(right, (odd ? [lr(p - 1, p - 1), lr(p + 1, p + 1), lr(p - 1, p)] : [lr(h, h), lr(h + 1, h + 1), lr(h + 1, h + 2)]).map((s, i) => [wrong[i], s])),
+        right: () => setG(posRow(n, odd ? [p] : [h, h + 1])),
+        hint: ph([row(pw_('3 '), posRow(3, [2])), row(pw_('4 '), posRow(4, [2, 3]))], 'Left = right'),
+        explain: '', why: odd ? [frac(n + ' + 1', 2) + ' = ' + p, W_('∴ the ' + right)] : [frac(n, 2) + ' = ' + h, W_('∴ the ' + right)] }
     ], { meta: { kind: 'pos', n } });
   }
   function genMedMiss() {
     const b = ri(2, 10), x = b + 2 * ri(1, 3), a = ri(1, b - 1), d = x + ri(1, 5), m = (b + x) / 2;
-    return mq(sentT('Sorted. The median is <b>' + m + '</b>.') + cardsHTML([a, b, X, d]) + ASK, [
-      { tip: 'Find ' + X + '.', layout: 'four', ans: 'R', opts: lineOpts(num(x), [num(m), num(2 * m), num(x + 1), num(x - 1)]),
-        hint: chips([chip('4 numbers: median = average of the middle 2'), chip('the middle 2: ' + b + ' and ' + X)]),
-        explain: exl(frac(b + ' + ' + X, 2) + ' = ' + m) + exl(b + ' + ' + X + ' = ' + 2 * m + ', &nbsp;' + X + ' = <span class="okc">' + x + '</span>') }
+    return mq(sentT('Sorted. The median is <b>' + m + '</b>.') + cardsHTML([a, b, X, d]) + ASK + WK, [
+      { tip: 'Find ' + X + '.', layout: 'four', ans: 'R', opts: slipOpts(num(x), [[num(m), 'this is the median'], [num(2 * m), 'this is ' + b + ' + ' + X], [num(x + 1), frac(b + ' + ' + (x + 1), 2) + ' ≠ ' + m], [num(x - 1), frac(b + ' + ' + (x - 1), 2) + ' ≠ ' + m]]),
+        hint: ph([a + ', ' + hi1(bx(b) + ', ' + bx(X)) + ', ' + d, frac(hi1(b + ' + ' + X), 2) + ' = ' + m, hi1(b + ' + ' + X) + ' = ' + m + ' × 2 = ' + QM]),
+        explain: '', why: [frac(b + ' + ' + X, 2) + ' = ' + m, b + ' + ' + X + ' = ' + 2 * m, X + ' = ' + x] }
     ], { meta: { kind: 'miss' } });
   }
   function round2() {
@@ -501,11 +514,12 @@ html:not(.mx-phone) #bwrap .ft,html:not(.mx-phone) #bwrap .stl,html:not(.mx-phon
     }
     list = shuffle(list);
     const cnt = {}; list.forEach(x => { cnt[x] = (cnt[x] || 0) + 1; });
-    const ex = chips(Object.keys(cnt).map(Number).sort((x, y) => x - y).map(k => chip(k + ' <small>×' + cnt[k] + '</small>')));
-    return mq(ASK + cardsHTML(list), [
-      { tip: 'Find the <b>mode</b>.', layout: 'four', ans: 'R', opts: lineOpts(right, wrong),
-        hint: chips([chip('mode = appears MOST often'), chip('there can be 2 modes, or no mode')]),
-        explain: ex + chips([chip(kind === 'one' ? 'only one number appears most' : kind === 'two' ? 'two numbers tie for most' : 'all appear the same number of times → no mode')]) }
+    const top = Math.max.apply(null, Object.values(cnt)), tally = Object.keys(cnt).map(Number).sort((x, y) => x - y).map(k => k + ' <small class="dts">' + '●'.repeat(cnt[k]) + '</small>').join(GP);
+    const slipM = w => (w === 'No mode' ? 'one appears more than the others' : w === 'All of them' ? 'all the same: no mode' : kind === 'two' ? 'one more number has ' + top + ' too' : cnt[w] ? w + ' appears ' + cnt[w] + (cnt[w] > 1 ? ' times' : ' time') : 'this is how many times');
+    return mq(ASK + cardsHTML(list) + WK, [
+      { tip: 'Find the <b>mode</b>.', layout: 'four', ans: 'R', opts: slipOpts(right, wrong.map(w => [w, slipM(w)])),
+        hint: ph(['40, 40, 70' + ARR + hi1('40'), '40, 40, 70, 70' + ARR + hi1('40 and 70'), '40, 70, 90' + ARR + hi1('no mode')], 'How many times is each one here?'),
+        explain: '', why: [tally, kind === 'none' ? W_('No mode') : W_('The mode') + ' = ' + right] }
     ], { meta: { kind: 'mode-' + kind } });
   }
   function stemData(n, rep) {
@@ -520,28 +534,28 @@ html:not(.mx-phone) #bwrap .ft,html:not(.mx-phone) #bwrap .stl,html:not(.mx-phon
   }
   function genStemRead() {
     const s = stemData(pick([7, 9])), i = ri(0, s.length - 1), v = s[i], st = Math.floor(v / 10), lf = v % 10;
-    return mq(stemLeaf(s, { hi: [i] }) + ASK, [
-      { tip: 'The <b class="ylw">yellow</b> leaf is …', layout: 'four', ans: 'R', opts: lineOpts(num(v), [num(lf), num(st + lf / 10), num(st + lf), num(lf * 10 + st), num(v + 10), num(st)]),
-        hint: chips([chip('stem = tens'), chip('leaf = units')]),
-        explain: chips([chip('stem ' + st + ', leaf ' + lf + ' → ' + v)]) }
+    return mq(stemLeaf(s, { hi: [i] }) + ASK + WK, [
+      { tip: 'The <b class="ylw">yellow</b> leaf is …', layout: 'four', ans: 'R', opts: slipOpts(num(v), [[num(lf), 'write the stem too'], [num(st + lf / 10), 'the stem is tens'], [num(st + lf), 'do not add'], [num(lf * 10 + st), 'the stem goes first'], [num(v + 10), 'read the stem again'], [num(st), 'write the leaf too']]),
+        hint: ph([hi1('6') + ' | ' + hi2('8') + ARR + hi1('6') + hi2('8'), hi1(st) + ' | ' + hi2(lf) + ARR + QM]),
+        explain: '', why: [W_('stem ') + st + W_(', leaf ') + lf, '= ' + v] }
     ], { meta: { kind: 'read' } });
   }
   function genStemMode() {
     const s = stemData(pick([7, 9]), true);
     let mv; s.forEach((v, i) => { if (i && s[i - 1] === v) mv = v; });
     const idx = s.map((v, i) => (v === mv ? i : -1)).filter(i => i >= 0), other = s.find(v => v !== mv && v % 10 === mv % 10) || s.find(v => v !== mv);
-    return mq(stemLeaf(s) + ASK, [
-      { tip: 'Find the <b>mode</b>.', layout: 'four', ans: 'R', opts: lineOpts(num(mv), [num(mv % 10), num(other), num(2), num(Math.floor(mv / 10))]),
-        hint: chips([chip('mode = appears MOST often'), chip('write the stem too')]),
-        explain: stemLeaf(s, { ok: idx }) + chips([chip(mv + ' appears twice')]) }
+    return mq('<div class="garea" id="garea">' + stemLeaf(s) + '</div>' + ASK + WK, [
+      { tip: 'Find the <b>mode</b>.', layout: 'four', ans: 'R', opts: slipOpts(num(mv), [[num(mv % 10), 'write the stem too'], [num(other), 'appears 1 time only'], [num(2), 'this is how many times'], [num(Math.floor(mv / 10)), 'this is the stem']]), right: () => setG(stemLeaf(s, { ok: idx })),
+        hint: ph(['6 | 1 ' + hi1('8 8'), W_('mode') + ' = 6' + hi1('8')], 'Same leaf two times in one row?'),
+        explain: '', why: W_('The mode') + ' = ' + mv + rsn('2 times') }
     ], { meta: { kind: 'stem-mode' } });
   }
   function genStemMed() {
     const n = pick([7, 9]), s = stemData(n), p = (n - 1) / 2, med = s[p];
-    return mq(stemLeaf(s) + ASK, [
-      { tip: 'Find the <b>median</b>.', layout: 'four', ans: 'R', opts: lineOpts(num(med), [num(s[p - 1]), num(s[p + 1]), num(med % 10), num(s[p - 2])]),
-        hint: chips([chip('the leaves are already sorted'), chip(n + ' leaves: count to the middle one')]),
-        explain: stemLeaf(s, { ok: [p] }) + chips([chip(n + ' leaves → the ' + ord(p + 1) + ' one')]) }
+    return mq('<div class="garea" id="garea">' + stemLeaf(s) + '</div>' + ASK + WK, [
+      { tip: 'Find the <b>median</b>.', layout: 'four', ans: 'R', opts: slipOpts(num(med), [[num(s[p - 1]), 'this is the ' + ord(p)], [num(s[p + 1]), 'this is the ' + ord(p + 2)], [num(med % 10), 'write the stem too'], [num(s[p - 2]), 'this is the ' + ord(p - 1)]]), right: () => setG(stemLeaf(s, { ok: [p] })),
+        hint: ph([W_(n + ' leaves: ') + frac(n + ' + 1', 2) + ' = ' + QM, W_('Count from the top row: ') + '1st, 2nd, 3rd, …']),
+        explain: '', why: [frac(n + ' + 1', 2) + ' = ' + (p + 1), W_('The median') + ' = ' + med + rsn('the ' + ord(p + 1))] }
     ], { meta: { kind: 'stem-med' } });
   }
   function round3() {
@@ -554,18 +568,21 @@ html:not(.mx-phone) #bwrap .ft,html:not(.mx-phone) #bwrap .stl,html:not(.mx-phon
     Median: ['The middle value<br>after sorting', 'Must sort the data first'],
     Mode: ['Appears most often', 'Can have 2 modes<br>or no mode', 'Works for data<br>like colours', 'Must be one<br>of the data']
   };
+  const MS_ = { Mean: 'add all ÷ how many', Median: 'the middle, in order', Mode: 'the most often' }, mmmS = sl => mmmOpts().map(o => Object.assign(o, sl[o.o] ? { slip: sl[o.o] } : {}));
+  const EG3 = () => [W_('mean of 2, 2, 8') + ' = ' + frac(hi1('2 + 2 + 8'), 3), W_('median: ') + '2, ' + hi1(bx(2)) + ', 8', W_('mode: ') + hi1('2, 2') + ', 8'];
   function genMatch() {
     const rows = shuffle(MMM.map(k => ({ t: pick(PROPS[k]), a: k })));
     return mq(ASK + mrowsHTML(rows), [0, 1, 2].map(i => ({
-      tip: (i ? 'Next' : 'Yellow') + ' row: which one?', layout: 'three', opts: mmmOpts(), ans: rows[i].a,
+      tip: (i ? 'Next' : 'Yellow') + ' row: which one?', layout: 'three', opts: mmmS(MS_), ans: rows[i].a,
       right: () => mfill(i, rows[i].a, i === 2, rows),
-      hint: chips([chip('mean: sum ÷ count'), chip('median: the middle'), chip('mode: the most often')]),
-      explain: mrowsDone(rows)
+      hint: ph(EG3()),
+      explain: ''
     })), { meta: { kind: 'match' } });
   }
   const REASONS = ['Extreme value affects the mean', 'No extreme data', 'Want the most common one'];
   /* "Why not …?" answers: the same list for every why-question */
   const WHYS = ['Pulled by the extreme value', 'It is the highest datum', 'It is the lowest datum', 'No extreme data'];
+  const PICKH = () => [hi1('40, 50, 60') + ARR + W_('mean'), hi1('40, 50, 60, ') + '<span style="color:#FF8C91">900</span>' + ARR + W_('median'), hi1(pw_('order one size')) + ARR + W_('mode')];
   function genDot(kind) {
     if (kind === 'median') return genDotMedian();
     let vals, o, ctx, best, rs;
@@ -579,14 +596,12 @@ html:not(.mx-phone) #bwrap .ft,html:not(.mx-phone) #bwrap .stl,html:not(.mx-phon
     }
     vals = sortN(vals);
     o.label = kind === 'mode' ? 'shoe size' : 'number of books';
-    const board = sentT(ctx) + '<div class="garea" id="garea">' + dotPlot(vals, o) + '</div>' + ASK;
+    const board = sentT(ctx) + '<div class="garea" id="garea">' + dotPlot(vals, o) + '</div>' + ASK + WK;
     return mq(board, [
-      { tip: 'Which measure is best?', layout: 'three', opts: mmmOpts(), ans: best,
-        hint: chips([chip('extreme value? mean is pulled'), chip('no extreme value? mean uses all data'), chip('most common? mode')]),
-        explain: chips([chip(best + ': ' + REASONS[rs].toLowerCase())]) },
-      { tip: 'Why?', layout: 'four', opts: listOpts(REASONS), ans: 'O' + rs,
-        hint: chips([chip(kind === 'mean' ? 'are any dots far away?' : 'what does the shop want?')]),
-        explain: chips([chip(best + ': ' + REASONS[rs].toLowerCase())]) }
+      { tip: 'Which measure is best?', layout: 'three', opts: mmmS(kind === 'mean' ? { Median: 'no value is far away', Mode: 'use all the data' } : { Mean: 'they order ONE size', Median: 'they order ONE size' }), ans: best, why: W_('Best measure') + ' : ' + W_(best),
+        hint: ph(PICKH()), explain: '' },
+      { tip: 'Why?', layout: 'four', opts: listOpts(REASONS).map((o, i) => Object.assign(o, i === rs ? {} : { slip: kind === 'mean' ? (i ? 'they do not want one value' : 'no dot is far away here') : (i ? 'look at the question: ONE size' : 'no dot is far away here') })), ans: 'O' + rs, why: W_('∴ ' + best + ': ' + REASONS[rs].toLowerCase()),
+        hint: ph(PICKH().slice(kind === 'mean' ? 0 : 2, kind === 'mean' ? 2 : 3), kind === 'mean' ? 'Is any dot far away?' : 'What does the shop want?'), explain: '' }
     ], { meta: { kind: 'dot-' + kind } });
   }
   /* an extreme value at one end, and the mode at the other end of the data (the highest or lowest datum) */
@@ -604,14 +619,14 @@ html:not(.mx-phone) #bwrap .ft,html:not(.mx-phone) #bwrap .stl,html:not(.mx-phon
     const ext = lowSide ? ri(0, 2) : ri(19, 20), vals = sortN(c.concat(ext)), mode = lowSide ? Math.max.apply(null, c) : Math.min.apply(null, c);
     const mean = sum(vals) / vals.length, o = { lo: 0, hi: 20, step: 2, red: [ext], label: 'number of books' };
     const modeW = lowSide ? 1 : 2;   // 'It is the highest datum' / 'It is the lowest datum'
-    const ex = chips([chip('mean ≈ ' + num(+mean.toFixed(1)) + ': pulled by ' + ext), chip('mode = ' + mode + ': the ' + (lowSide ? 'highest' : 'lowest') + ' datum'), chip('median = ' + vals[4] + ': the middle')]);
-    return mq(sentT('Books read by 9 students') + '<div class="garea" id="garea">' + dotPlot(vals, o) + '</div>' + ASK, [
-      { tip: 'Which measure is best?', layout: 'three', opts: mmmOpts(), ans: 'Median',
-        hint: chips([chip('extreme value? mean is pulled'), chip('mode at one end? not typical')]), explain: ex },
-      { tip: 'Why <b>NOT</b> the mean?', layout: 'four', opts: listOpts(WHYS), ans: 'O0',
-        hint: chips([chip('look at the red dot')]), explain: ex },
-      { tip: 'Why <b>NOT</b> the mode?', layout: 'four', opts: listOpts(WHYS), ans: 'O' + modeW,
-        hint: chips([chip('find the mode: the tallest stack'), chip('where is it in the data?')]), explain: ex }
+    const why1 = i => listOpts(WHYS).map((o, n) => Object.assign(o, n === i ? {} : { slip: n === 3 ? 'the red dot is far away' : i ? (n ? 'look at the other end' : 'only the mean moves') : 'this is not about the mean' }));
+    return mq(sentT('Books read by 9 students') + '<div class="garea" id="garea">' + dotPlot(vals, o) + '</div>' + ASK + WK, [
+      { tip: 'Which measure is best?', layout: 'three', opts: mmmS({ Mean: 'the red dot is far away', Mode: 'this is at one end' }), ans: 'Median', why: W_('Best measure') + ' : ' + W_('Median'),
+        hint: ph(PICKH().slice(0, 2), 'Is any dot far away?'), explain: '' },
+      { tip: 'Why <b>NOT</b> the mean?', layout: 'four', opts: why1(0), ans: 'O0', why: W_('The mean') + ' ≈ ' + num(+mean.toFixed(1)) + rsn('pulled by ' + ext),
+        hint: ph(['40, 50, 60' + ARR + W_('mean') + ' = 50', '40, 50, 60, ' + '<span style="color:#FF8C91">850</span>' + ARR + W_('mean') + ' = 250'], 'Look at the red dot.'), explain: '' },
+      { tip: 'Why <b>NOT</b> the mode?', layout: 'four', opts: why1(modeW), ans: 'O' + modeW, why: W_('The mode') + ' = ' + mode + rsn('the ' + (lowSide ? 'highest' : 'lowest') + ' datum'),
+        hint: ph([W_('mode = the tallest stack'), hi1('●●●') + ' ● ● ● ●' + GP + pw_('or') + GP + '● ● ● ● ' + hi1('●●●')], 'Which end is it at?'), explain: '' }
     ], { meta: { kind: 'dot-median' } });
   }
   function genTeams() {
@@ -627,11 +642,11 @@ html:not(.mx-phone) #bwrap .ft,html:not(.mx-phone) #bwrap .stl,html:not(.mx-phon
     }
     const win = T.A[1] > T.B[1] ? 'A' : 'B';
     const tab = (hi) => vtab(['', 'Team A', 'Team B'], [['Mean', T.A[0], T.B[0]], ['Median', T.A[1], T.B[1]], ['Mode', T.A[2], T.B[2]]], { hi });
-    return mq(sentT('Team ' + bad + ' has one very <b>' + (high ? 'high' : 'low') + '</b> score.') + '<div class="garea" id="garea">' + tab([]) + '</div>' + ASK, [
-      { tip: 'Fair measure to compare?', layout: 'three', opts: mmmOpts(), ans: 'Median', right: () => setG(tab([1])),
-        hint: chips([chip('an extreme value pulls the mean')]), explain: tab([1]) },
-      { tip: 'Using the median, the better team is …', layout: 'four', opts: listOpts(['Team A', 'Team B']), ans: win === 'A' ? 'O0' : 'O1',
-        hint: chips([chip('compare the two medians')]), explain: tab([1]) + chips([chip('median: ' + T[win][1] + ' &gt; ' + T[win === 'A' ? 'B' : 'A'][1])]) }
+    return mq(sentT('Team ' + bad + ' has one very <b>' + (high ? 'high' : 'low') + '</b> score.') + '<div class="garea" id="garea">' + tab([]) + '</div>' + ASK + WK, [
+      { tip: 'Fair measure to compare?', layout: 'three', opts: mmmS({ Mean: 'pulled by the very ' + (high ? 'high' : 'low') + ' score', Mode: 'only the most common score' }), ans: 'Median', right: () => setG(tab([1])), why: W_('Use the median'),
+        hint: ph(['40, 50, 60' + ARR + W_('mean 50, median 50'), '40, 50, 60, <span style="color:#FF8C91">850</span>' + ARR + W_('mean 250, median 55')], 'Which one does not move much?'), explain: '' },
+      { tip: 'Using the median, the better team is …', layout: 'four', opts: listOpts(['Team A', 'Team B']).map((o, i) => Object.assign(o, { slip: (i ? T.B[1] : T.A[1]) + ' &lt; ' + (i ? T.A[1] : T.B[1]) })), why: [W_('The median') + ' : ' + T[win][1] + ' &gt; ' + T[win === 'A' ? 'B' : 'A'][1], W_('∴ Team ' + win)], ans: win === 'A' ? 'O0' : 'O1',
+        hint: ph([W_('Median row only: ') + T.A[1] + ' ' + QM + ' ' + T.B[1]], 'Higher median = better team'), explain: '' }
     ], { meta: { kind: 'teams' } });
   }
   function round4() {
@@ -649,13 +664,13 @@ html:not(.mx-phone) #bwrap .ft,html:not(.mx-phone) #bwrap .stl,html:not(.mx-phon
     const f = ftData(cols, f => uniqMax(f) && Math.max.apply(null, f) >= 5);
     const j = f.indexOf(Math.max.apply(null, f)), f2 = f.slice().sort((a, b) => b - a)[1], j2 = f.indexOf(f2);
     const head = [c[0], 'Frequency'], tabH = o => ftab(head, [vals, f], o);
-    const hint = chips([chip('mode = the value with the highest frequency')]);
-    const ex = ftab(head, [vals, f], { hi: [j] }) + chips([chip('highest frequency ' + f[j] + ' → mode = ' + vals[j])]);
-    if (tap) return mq('<div class="garea" id="garea">' + tabH({ tap: true }) + '</div>' + ASK, [
-      { tip: 'Tap the <b>mode</b> (top row).', tap: { sel: '.tc', ans: [String(j)], single: true }, hint, explain: ex }
+    const hint = ph([ftab([W_('value'), W_('frequency')], [[50, 60, 70], [2, 9, 4]], { hi: [1] }), W_('mode') + ' = 60, ' + pw_('not 9')].map((x, i) => (i ? x : row(x)))), why = [W_('The highest frequency') + ' = ' + f[j], W_('The mode') + ' = ' + vals[j]];
+    const sl = (x, i) => (i === 0 || i === 3 ? 'this is a frequency' : i === 5 ? 'this is how many columns' : 'its frequency is ' + f[x] + ' only');
+    if (tap) return mq('<div class="garea" id="garea">' + tabH({ tap: true }) + '</div>' + ASK + WK, [
+      { tip: 'Tap the <b>mode</b> (top row).', tap: { sel: '.tc', ans: [String(j)], single: true }, hint, explain: '', why }
     ], { meta: { kind: 'mode-tap' } });
-    return mq(tabH() + ASK, [
-      { tip: 'Find the <b>mode</b>.', layout: 'four', ans: 'R', opts: lineOpts(num(vals[j]), [num(f[j]), num(vals[j2]), num(vals[cols - 1]), num(f[j] + 1), num(vals[0]), num(cols)]), hint, explain: ex }
+    return mq('<div class="garea" id="garea">' + tabH() + '</div>' + ASK + WK, [
+      { tip: 'Find the <b>mode</b>.', layout: 'four', ans: 'R', opts: slipOpts(num(vals[j]), [f[j], vals[j2], vals[cols - 1], f[j] + 1, vals[0], cols].map((x, i) => [num(x), sl(x, i)])), right: () => setG(tabH({ hi: [j] })), hint, explain: '', why }
     ], { meta: { kind: 'mode' } });
   }
   function genFtMed() {
@@ -670,24 +685,23 @@ html:not(.mx-phone) #bwrap .ft,html:not(.mx-phone) #bwrap .stl,html:not(.mx-phon
       if (at(h) === at(h + 1)) { med = at(h); posTxt = ord(h) + ' &amp; ' + ord(h + 1); wrongPos = [ord(h), ord(h + 1), ord(n)]; break; }
     }
     const head = [c[0], 'Frequency'];
-    const dots = '<div class="dotx">' + vals.map((v, i) => '<span><b>' + v + '</b>' + '●'.repeat(f[i]) + '</span>').join('') + '</div>';
-    return mq(ftab(head, [vals, f]) + ASK, [
-      { tip: 'Total = ' + n + '. The median is the …', layout: 'four', ans: 'R', opts: lineOpts(posTxt, wrongPos),
-        hint: chips([chip(n % 2 ? 'odd total: 1 middle number' : 'even total: 2 middle numbers')]),
-        explain: posRow(n, n % 2 ? [(n + 1) / 2] : [n / 2, n / 2 + 1]) },
-      { tip: 'Median = ?', layout: 'four', ans: 'R', opts: lineOpts(num(med), vals.filter(v => v !== med).map(num).concat([num(n)]).slice(0, 4)),
-        hint: chips([chip('count from the left: ' + f[0] + ', ' + f[0] + ' + ' + f[1] + ' = ' + (f[0] + f[1]) + ', …')]),
-        explain: dots + chips([chip('the ' + posTxt + ' data are all ' + med)]) }
+    const from = i => sum(f.slice(0, i)) + 1, to = i => sum(f.slice(0, i + 1)), rng = i => (f[i] > 1 ? ord(from(i)) + ' to ' + ord(to(i)) : ord(from(i)));
+    return mq(ftab(head, [vals, f]) + ASK + WK, [
+      { tip: 'Total = ' + n + '. The median is the …', layout: 'four', ans: 'R', opts: slipOpts(posTxt, wrongPos.map(w => { const q = w.match(/\d+/g).map(Number); return [w, q[0] === n ? 'this is the last one' : 'left ' + (q[0] - 1) + ', right ' + (n - q[q.length - 1])]; })), why: n % 2 ? frac(n + ' + 1', 2) + ' = ' + (n + 1) / 2 + rsn('the ' + posTxt) : frac(n, 2) + ' = ' + n / 2 + rsn('the ' + posTxt),
+        hint: ph([row(pw_('3 '), posRow(3, [2])), row(pw_('4 '), posRow(4, [2, 3]))], 'Left = right'), explain: '' },
+      { tip: 'Median = ?', layout: 'four', ans: 'R', opts: slipOpts(num(med), vals.filter(v => v !== med).map(v => [num(v), 'this is the ' + rng(v)]).concat([[num(n), 'this is the total']]).slice(0, 4)),
+        hint: ph([hi1(vals[0]) + W_(' : ' + rng(0)), hi1(vals[1]) + W_(' : ' + ord(from(1)) + ' to ') + QM, W_('and so on')], 'Where is the ' + posTxt + '?'),
+        explain: '', why: [W_(rng(med)) + ' : ' + med, W_('∴ The median') + ' = ' + num(med)] }
     ], { meta: { kind: 'median' } });
   }
   function genFtMean() {
     const c = pick(FT_CTX), base = pick([0, 1, 1, 2]), vals = [base, base + 1, base + 2];
     const f = distinctInts(3, 1, 6), top = vals.map((v, i) => v + ' × ' + f[i]).join(' + ');
-    return mq(ftab([c[0], 'Frequency'], [vals, f]) + ASK, [
+    return mq(ftab([c[0], 'Frequency'], [vals, f]) + ASK + WK, [
       { tip: 'Find the <b>mean</b>.', layout: 'four', ans: 'R',
-        opts: lineOpts(frac(top, f.join(' + ')), [frac(top, 3), frac(vals.join(' + '), 3), frac(top, vals.join(' + '))]),
-        hint: chips([chip('value ' + vals[1] + ' appears ' + f[1] + ' times'), chip('divide by how many data')]),
-        explain: exl(frac(top, f.join(' + '))) + chips([chip('sum of (value × frequency) ÷ total frequency')]) }
+        opts: slipOpts(frac(top, f.join(' + ')), [[frac(top, 3), 'divide by the total frequency'], [frac(vals.join(' + '), 3), 'use the frequency too'], [frac(top, vals.join(' + ')), 'the bottom is the frequencies']]),
+        hint: ph(['7 + 7 + 7 = ' + hi1('7 × 3') + GP + pw_('(3 = frequency)'), W_('mean') + ' = ' + frac(hi1(pw_('value × frequency')) + ' + …', hi2(pw_('total frequency')))]),
+        explain: '', why: W_('The mean') + ' = ' + frac(top, f.join(' + ')) }
     ], { meta: { kind: 'mean' } });
   }
   function round5() {
@@ -703,34 +717,33 @@ html:not(.mx-phone) #bwrap .ft,html:not(.mx-phone) #bwrap .stl,html:not(.mx-phon
   const mark = c => (c[0] + c[1]) / 2;
   function genMark() {
     const cs = classes(3), rows = cs.map(c => ({ t: '<b class="cls">' + cl(c) + '</b>', a: num(mark(c)) }));
-    const wr = c => { const m = mark(c); return [num(c[0]), num(c[1]), num(c[0] + c[1]), num(m % 1 ? m - 0.5 : m + 0.5)]; };
+    const wr = c => { const m = mark(c); return [[num(c[0]), 'this is the lower one'], [num(c[1]), 'this is the upper one'], [num(c[0] + c[1]), 'then ÷ 2'], [num(m % 1 ? m - 0.5 : m + 0.5), c[0] + ' + ' + c[1] + ' = ' + QM]]; }, wm = c => '<span class=wmk>(' + c[0] + ' + ' + c[1] + ') ÷ 2 = ' + num(mark(c)) + '</span>';
     return mq(sentT('Class mark of each class?') + ASK + mrowsHTML(rows), [0, 1, 2].map(i => ({
-      tip: (i ? 'Next' : 'Yellow') + ' row: class mark = ?', layout: 'four', ans: 'R', opts: lineOpts(num(mark(cs[i])), wr(cs[i])),
-      right: () => mfill(i, num(mark(cs[i])), i === 2, rows),
-      hint: chips([chip('class mark = ' + frac('lower + upper', 2))]),
-      explain: mrowsDone(rows)
+      tip: (i ? 'Next' : 'Yellow') + ' row: class mark = ?', layout: 'four', ans: 'R', opts: slipOpts(num(mark(cs[i])), wr(cs[i])),
+      right: () => mfill(i, wm(cs[i]), i === 2, rows),
+      hint: ph([W_('60–68: class mark') + ' = ' + frac('60 + 68', 2), frac(cs[i][0] + ' + ' + cs[i][1], 2) + ' = ' + QM]),
+      explain: ''
     })), { meta: { kind: 'mark' } });
   }
   function genModal(tap) {
     const cs = classes(4), f = ftData(4, uniqMax), j = f.indexOf(Math.max.apply(null, f)), j2 = (j + 1 + ri(0, 2)) % 4;
     const head = ['Marks', 'Frequency'], rows = cs.map((c, i) => [cl(c), f[i]]);
-    const hint = chips([chip('modal class = the class with the highest frequency')]);
-    const ex = vtab(head, rows, { hi: [j] }) + chips([chip('highest frequency: ' + f[j])]);
-    if (tap) return mq('<div class="garea" id="garea">' + vtab(head, rows, { tap: true }) + '</div>' + ASK, [
-      { tip: 'Tap the <b>modal class</b>.', tap: { sel: '.tc', ans: [String(j)], single: true }, hint, explain: ex }
+    const hint = ph([row(vtab([W_('Marks'), W_('Frequency')], [['60–64', 3], ['65–69', 9], ['70–74', 5]], { hi: [1] })), W_('modal class') + ' = 65–69'], 'Which frequency is the highest?'), why = [W_('The highest frequency') + ' = ' + f[j], W_('The modal class') + ' = ' + cl(cs[j])];
+    if (tap) return mq('<div class="garea" id="garea">' + vtab(head, rows, { tap: true }) + '</div>' + ASK + WK, [
+      { tip: 'Tap the <b>modal class</b>.', tap: { sel: '.tc', ans: [String(j)], single: true }, hint, explain: '', why }
     ], { meta: { kind: 'modal-tap' } });
-    return mq(vtab(head, rows) + ASK, [
-      { tip: 'The <b>modal class</b> is …', layout: 'four', ans: 'R', opts: lineOpts(cl(cs[j]), [num(f[j]), num(mark(cs[j])), cl(cs[j2])]), hint, explain: ex }
+    return mq('<div class="garea" id="garea">' + vtab(head, rows) + '</div>' + ASK + WK, [
+      { tip: 'The <b>modal class</b> is …', layout: 'four', ans: 'R', opts: slipOpts(cl(cs[j]), [[num(f[j]), 'this is the frequency'], [num(mark(cs[j])), 'this is the class mark'], [cl(cs[j2]), 'its frequency is ' + f[j2] + ' only']]), right: () => setG(vtab(head, rows, { hi: [j] })), hint, explain: '', why }
     ], { meta: { kind: 'modal' } });
   }
   function genGMean() {
     const cs = classes(3), f = distinctInts(3, 1, 8);
     const ex = (g) => cs.map((c, i) => num(g(c)) + ' × ' + f[i]).join(' + '), bot = f.join(' + ');
-    return mq(vtab(['Marks', 'Frequency'], cs.map((c, i) => [cl(c), f[i]])) + ASK, [
+    return mq(vtab(['Marks', 'Frequency'], cs.map((c, i) => [cl(c), f[i]])) + ASK + WK, [
       { tip: 'Find the <b>mean</b>.', layout: 'four', ans: 'R',
-        opts: lineOpts(frac(ex(mark), bot), [frac(ex(c => c[0]), bot), frac(ex(mark), 3), frac(ex(c => c[1]), bot)]),
-        hint: chips([chip('use one number for each class'), chip('divide by the total frequency')]),
-        explain: exl(frac(ex(mark), bot)) + chips([chip('class marks: ' + cs.map(c => num(mark(c))).join(', '))]) }
+        opts: slipOpts(frac(ex(mark), bot), [[frac(ex(c => c[0]), bot), 'use the class mark (middle)'], [frac(ex(mark), 3), 'divide by the total frequency'], [frac(ex(c => c[1]), bot), 'use the class mark (middle)']]),
+        hint: ph([W_('60–68: class mark') + ' = ' + frac('60 + 68', 2), W_('mean') + ' = ' + frac(hi1(pw_('class mark × frequency')) + ' + …', hi2(pw_('total frequency')))]),
+        explain: '', why: W_('The mean') + ' = ' + frac(ex(mark), bot) }
     ], { meta: { kind: 'mean' } });
   }
   function round6() {
@@ -746,10 +759,10 @@ html:not(.mx-phone) #bwrap .ft,html:not(.mx-phone) #bwrap .stl,html:not(.mx-phon
     const extra = [25, 50, 75, px].filter(p => !rows.some(r => r.p === p));
     return mq(sentT('What % of the data<br>are <b>below</b> it?') + ASK + mrowsHTML(rows), [0, 1, 2].map(i => ({
       tip: (i ? 'Next' : 'Yellow') + ' row: ?% below', layout: 'four', ans: 'R',
-      opts: lineOpts(rows[i].a, rows.filter((r, k) => k !== i).map(r => r.a).concat(extra.map(p => p + '%'), [(100 - rows[i].p) + '%'])),
+      opts: slipOpts(rows[i].a, rows.filter((r, k) => k !== i).map(r => r.a).concat(extra.map(p => p + '%'), [(100 - rows[i].p) + '%']).map(t => { const p = parseFloat(t); return [t, p === 25 ? 'this is ' + sub('Q', 1) : p === 50 ? 'this is ' + sub('Q', 2) : p === 75 ? 'this is ' + sub('Q', 3) : p === px ? 'this is ' + sub('P', px) : 'this is above it']; })),
       right: () => mfill(i, rows[i].a, i === 2, rows),
-      hint: chips([chip('Q₁, Q₂, Q₃ cut the data into 4 equal parts'), chip(sub('P', '<i>x</i>') + ': <i>x</i>% below')]),
-      explain: mrowsDone(rows)
+      hint: ph([row('<span class="qpb"><i>25%</i><b>' + sub('Q', 1) + '</b><i>25%</i><b>' + sub('Q', 2) + '</b><i>25%</i><b>' + sub('Q', 3) + '</b><i>25%</i></span>'), sub('P', hi1(35)) + ' : ' + hi1('35%') + pw_(' below')], 'Add from the left.'),
+      explain: ''
     })), { meta: { kind: 'term' } });
   }
   /* cumulative frequency polygon: xs (7 values, step 10) and cumulative frequencies cf (0 … n) */
@@ -781,17 +794,15 @@ html:not(.mx-phone) #bwrap .ft,html:not(.mx-phone) #bwrap .stl,html:not(.mx-phon
     const xl = pick(['marks', 'time (min)', 'weight (kg)']);
     const others = [n / 4, n / 2, 3 * n / 4].filter(c => c !== target);
     const g = o => '<div class="garea" id="garea">' + cfSVG(xs, cf, n, Object.assign({ xl }, o || {})) + '</div>';
-    return mq(sentT('Total: ' + n + ' students') + g() + ASK, [
+    return mq(sentT('Total: ' + n + ' students') + g() + ASK + WK, [
       { tip: label + ': go across from which cumulative frequency?', layout: 'four', ans: 'R', target: '#garea',
-        opts: lineOpts(num(target), others.map(num).concat([num(q.p), num(n)])),
+        opts: slipOpts(num(target), others.map(c => [num(c), 'this is ' + c / n * 100 + '% of ' + n]).concat([[num(q.p), 'find ' + q.p + '% of ' + n], [num(n), 'this is 100%']])), why: [n + ' × ' + q.p + '% = ' + target],
         right: () => setG(cfSVG(xs, cf, n, { xl, gy: target })),
-        hint: chips([chip(label + ' → ' + q.p + '% of the total')]),
-        explain: chips([chip(q.p + '% of ' + n + ' = ' + target)]) },
+        hint: ph([label + ARR + hi1(q.p + '%') + pw_(' of the total'), n + ' × ' + hi1(q.p + '%') + ' = ' + QM].concat(q.p === 50 ? [] : [pw_('50% = half, 25% = half of a half')])), explain: '' },
       { tip: label + ' = ?', layout: 'four', ans: 'R', target: '#garea',
-        opts: lineOpts(num(xAns), [num(xAns - 10), num(xAns + 10), num(target), num(xAns + 20), num(xAns - 20)]),
+        opts: slipOpts(num(xAns), [[num(xAns - 10), 'go straight down'], [num(xAns + 10), 'go straight down'], [num(target), 'this is the frequency'], [num(xAns + 20), 'go straight down'], [num(xAns - 20), 'go straight down']]), why: label.replace('the median', W_('The median')) + ' = ' + num(xAns),
         right: () => setG(cfSVG(xs, cf, n, { xl, gy: target, gx: xAns })),
-        hint: chips([chip('across from ' + target + ' to the line, then down')]),
-        explain: cfSVG(xs, cf, n, { xl, gy: target, gx: xAns, dark: true }) }
+        hint: ph([hi1(target) + ' <span class="ar">→</span> ' + pw_('go across to the line'), '<span class="ar">↓</span> ' + pw_('then go down: read ') + QM]), explain: '' }
     ], { meta: { kind: 'cf-' + q.w } });
   }
   function genTop() {
@@ -800,10 +811,10 @@ html:not(.mx-phone) #bwrap .ft,html:not(.mx-phone) #bwrap .stl,html:not(.mx-phon
     const lo = top ? 100 - x : x, hi = 100 - lo;   // the bar: bottom part | top part, the wanted group in gold
     const bar = '<div class="pbar100"><div class="pb"><i class="' + (top ? '' : 'on') + '" style="width:' + lo + '%"></i><i class="' + (top ? 'on' : '') + '" style="width:' + hi + '%"></i></div>' +
       '<div class="pl"><span style="width:' + lo + '%">' + (top ? lo + '% below' : 'bottom ' + lo + '%') + '</span><span style="width:' + hi + '%">' + (top ? 'top ' + hi + '%' : hi + '% above') + '</span></div></div>';
-    return mq(sentT(t) + bar + ASK, [
-      { tip: 'The cut-off mark is …', layout: 'four', ans: 'R', opts: lineOpts(sub('P', ans), [100 - ans, ans + 10, ans - 10, ans + 20].filter(p => p > 0 && p < 100).map(p => sub('P', p))),
-        hint: chips([chip(sub('P', '<i>x</i>') + ': <i>x</i>% of the data are BELOW it')]),
-        explain: chips([chip(top ? 'top ' + x + '% above → ' + (100 - x) + '% below' : x + '% below'), chip('→ ' + sub('P', ans))]) }
+    return mq(sentT(t) + bar + ASK + WK, [
+      { tip: 'The cut-off mark is …', layout: 'four', ans: 'R', opts: slipOpts(sub('P', ans), [100 - ans, ans + 10, ans - 10, ans + 20].filter(p => p > 0 && p < 100).map(p => [sub('P', p), p + '% below, ' + (100 - p) + '% above'])),
+        hint: ph([sub('P', hi1(35)) + ' : ' + hi1('35%') + pw_(' below') + ', 65%' + pw_(' above'), pw_(top ? 'top ' + x + '%: how many % below?' : 'bottom ' + x + '%: how many % below?')]),
+        explain: '', why: [W_('Below it') + ' : ' + (top ? '100%' + MN + x + '% = ' + ans + '%' : ans + '%'), W_('∴ Cut-off') + ' = ' + sub('P', ans)] }
     ], { meta: { kind: 'top' } });
   }
   function round7() {
@@ -829,30 +840,30 @@ html:not(.mx-phone) #bwrap .ft,html:not(.mx-phone) #bwrap .stl,html:not(.mx-phon
     return mq(givens(names.map((nm, i) => nm + ' = ' + v[i])) + '<div class="opchip">Each datum <b>' + op.t + '</b></div>' + ASK + mrowsHTML(rows), [0, 1, 2].map(k => {
       const i = rows[k].i, r = +op.f(v[i]).toFixed(2);
       return {
-        tip: (k ? 'Next' : 'Yellow') + ' row = ?', layout: 'four', ans: 'R', opts: lineOpts(num(r), op.w(v[i]).map(x => num(+x.toFixed(2)))),
-        right: () => mfill(k, num(r), k === 2, rows),
-        hint: chips([chip('every datum ' + op.t + ' → mean, median and mode all ' + op.t)]),
-        explain: mrowsDone(rows)
+        tip: (k ? 'Next' : 'Yellow') + ' row = ?', layout: 'four', ans: 'R', opts: slipOpts(num(r), op.w(v[i]).map((x, n) => [num(+x.toFixed(2)), n ? v[i] + ' ' + op.t + ' = ' + QM : 'this is the old one'])),
+        right: () => mfill(k, '<span class=wmk>' + v[i] + ' ' + op.t + ' = ' + num(r) + '</span>', k === 2, rows),
+        hint: ph([W_('20, 40, 60: mean') + ' = 40', W_([20, 40, 60].map(x => num(+op.f(x).toFixed(2))).join(', ') + ': mean') + ' = ' + num(+op.f(40).toFixed(2)), '40 ' + hi1(op.t) + ' = ' + num(+op.f(40).toFixed(2))], 'Same for mean, median and mode.'),
+        explain: ''
       };
     }), { meta: { kind: 'shift' } });
   }
   function genCombo() {
     const nm = pick(['mean', 'median', 'mode']), v = ri(2, 12), k = pick([2, 3]), c = ri(1, 9), plus = Math.random() < 0.7;
     const r = plus ? v * k + c : v * k - c, ct = plus ? '+ ' + c : '− ' + c;
-    return mq(sentT('The ' + nm + ' is <b>' + v + '</b>.') + '<div class="opchip">Each datum <b>× ' + k + '</b>, then <b>' + ct + '</b></div>' + ASK, [
-      { tip: 'The new ' + nm + ' = ?', layout: 'four', ans: 'R', opts: lineOpts(num(r), [num(plus ? k * (v + c) : k * (v - c)), num(v), num(plus ? v + c : v - c), num(v * k)]),
-        hint: chips([chip('do the same to the ' + nm), chip('first × ' + k + ', then ' + ct)]),
-        explain: exl(v + ' × ' + k + ' ' + ct + ' = <span class="okc">' + r + '</span>') }
+    return mq(sentT('The ' + nm + ' is <b>' + v + '</b>.') + '<div class="opchip">Each datum <b>× ' + k + '</b>, then <b>' + ct + '</b></div>' + ASK + WK, [
+      { tip: 'The new ' + nm + ' = ?', layout: 'four', ans: 'R', opts: slipOpts(num(r), [[num(plus ? k * (v + c) : k * (v - c)), '× ' + k + ' first'], [num(v), 'this is the old one'], [num(plus ? v + c : v - c), '× ' + k + ' too'], [num(v * k), 'then ' + ct]]),
+        hint: ph([W_('old ' + nm) + ARR + hi1('× ' + k) + ARR + hi2(ct) + ARR + W_('new ' + nm), v + ' ' + hi1('× ' + k) + ' = ' + QM + GP + QM + ' ' + hi2(ct) + ' = ' + QM]),
+        explain: '', why: [W_('New ' + nm) + ' = ' + v + ' × ' + k + ' ' + ct, '= ' + r] }
     ], { meta: { kind: 'combo' } });
   }
   function genSym() {
     const nm = pick(['mean', 'median', 'mode']), k = pick([2, 3, 4, 5]), c = ri(1, 6), mulFirst = Math.random() < 0.6;
     const how = mulFirst ? '<b>× ' + k + '</b>, then <b>+ ' + c + '</b>' : '<b>+ ' + c + '</b>, then <b>× ' + k + '</b>';
     const A = k + X + ' + ' + c, B = k + '(' + X + ' + ' + c + ')';
-    return mq(sentT('The ' + nm + ' is ' + X + '.') + '<div class="opchip">Each datum ' + how + '</div>' + ASK, [
-      { tip: 'The new ' + nm + ' = ?', layout: 'four', ans: 'R', opts: lineOpts(mulFirst ? A : B, [mulFirst ? B : A, X, X + ' + ' + (k + c)]),
-        hint: chips([chip('do the same steps to ' + X), chip('keep the order')]),
-        explain: exl(mulFirst ? X + ' → ' + k + X + ' → <span class="okc">' + A + '</span>' : X + ' → ' + X + ' + ' + c + ' → <span class="okc">' + B + '</span>') }
+    return mq(sentT('The ' + nm + ' is ' + X + '.') + '<div class="opchip">Each datum ' + how + '</div>' + ASK + WK, [
+      { tip: 'The new ' + nm + ' = ?', layout: 'four', ans: 'R', opts: slipOpts(mulFirst ? A : B, [[mulFirst ? B : A, mulFirst ? 'here + ' + c + ' is first' : 'here × ' + k + ' is first'], [X, 'this is the old one'], [X + ' + ' + (k + c), '× ' + k + ', not + ' + k]]),
+        hint: ph([mulFirst ? '50' + ARR + hi1('8 × 50') + ARR + hi1('8 × 50') + hi2(' + 9') : '50' + ARR + hi2('50 + 9') + ARR + hi1('8 × (') + hi2('50 + 9') + hi1(')'), X + ARR + QM + ARR + QM], 'Do the same to ' + X + '.'),
+        explain: '', why: mulFirst ? [W_('× ' + k) + ' : ' + k + X, W_('+ ' + c) + ' : ' + A] : [W_('+ ' + c) + ' : ' + X + ' + ' + c, W_('× ' + k) + ' : ' + B] }
     ], { meta: { kind: 'sym' } });
   }
   function round8() {
@@ -866,21 +877,21 @@ html:not(.mx-phone) #bwrap .ft,html:not(.mx-phone) #bwrap .stl,html:not(.mx-phon
     if (kind === 'more') {
       const p = pick(WPAIR), w1 = ri(3, 6), w2 = ri(1, 2), first = Math.random() < 0.5;
       const items = first ? [[p[0], w1], [p[1], w2]] : [[p[1], w2], [p[0], w1]];
-      return mq(vtab(['', 'Weight'], items) + ASK, [
+      return mq(vtab(['', 'Weight'], items) + ASK + WK, [
         { tip: 'Which affects the final mark <b>more</b>?', layout: 'three', ans: 'O' + (first ? 0 : 1),
-          opts: listOpts([items[0][0], items[1][0], 'The same']),
-          hint: chips([chip('look at the weights')]), explain: chips([chip('bigger weight → counts more')]) }
+          opts: listOpts([items[0][0], items[1][0], 'The same']).map((o, i) => Object.assign(o, { slip: i === 2 ? w1 + ' ≠ ' + w2 : 'its weight is ' + w2 + ' only' })),
+          hint: ph([W_('weight 7: ') + hi1('●●●●●●●'), W_('weight 2: ') + hi2('●●')], 'Bigger weight = counts more'), explain: '', why: [w1 + ' &gt; ' + w2, W_('∴ ' + p[0])] }
       ], { meta: { kind: 'w-more' } });
     }
-    if (kind === 'equal') return mq(sentT('All the weights<br>are <b>equal</b>.') + ASK, [
-      { tip: 'Weighted mean = ?', layout: 'four', ans: 'O0', opts: shuffle(listOpts(['the ordinary mean', 'the median', 'the mode', 'the sum'])).map((o, i) => Object.assign(o, { key: LETTERS[i] })),
-        hint: chips([chip('same weight → every datum counts the same')]), explain: chips([chip('equal weights → just the ordinary mean')]) }
+    if (kind === 'equal') return mq(sentT('All the weights<br>are <b>equal</b>.') + ASK + WK, [
+      { tip: 'Weighted mean = ?', layout: 'four', ans: 'O0', opts: shuffle(listOpts(['the ordinary mean', 'the median', 'the mode', 'the sum'])).map((o, i) => Object.assign(o, { key: LETTERS[i], slip: { 'the median': 'this is the middle one', 'the mode': 'this is the most often one', 'the sum': 'then ÷ how many' }[o.html] })),
+        hint: ph([frac('60 × ' + hi1(1) + ' + 80 × ' + hi1(1), hi1('1 + 1')) + ' = ' + frac('60 + 80', 2)], 'What do we call this?'), explain: '', why: ['= ' + frac(W_('add all'), W_('how many')), '= ' + W_('the ordinary mean')] }
     ], { meta: { kind: 'w-equal' } });
     let a, b; do { a = 10 * ri(4, 7); b = 10 * ri(6, 10); } while (b - a < 20);
     const heavyB = Math.random() < 0.5, wa = heavyB ? 1 : 3, wb = heavyB ? 3 : 1;
-    return mq(vtab(['Score', 'Weight'], [[a, wa], [b, wb]]) + ASK, [
-      { tip: 'The weighted mean is closer to …', layout: 'three', ans: heavyB ? 'O1' : 'O0', opts: listOpts([num(a), num(b), 'exactly ' + (a + b) / 2]),
-        hint: chips([chip('the bigger weight pulls the mean')]), explain: chips([chip((heavyB ? b : a) + ' has weight 3 → closer to ' + (heavyB ? b : a))]) }
+    return mq(vtab(['Score', 'Weight'], [[a, wa], [b, wb]]) + ASK + WK, [
+      { tip: 'The weighted mean is closer to …', layout: 'three', ans: heavyB ? 'O1' : 'O0', opts: listOpts([num(a), num(b), 'exactly ' + (a + b) / 2]).map((o, i) => Object.assign(o, { slip: i === 2 ? 'only when the weights are equal' : 'its weight is 1 only' })),
+        hint: ph([row('<span class="wln"><i>0</i><u></u><b>●</b><i>100</i></span>'), '0 ' + W_('(weight 1)') + ', 100 ' + W_('(weight 4)') + ARR + hi1('80')], 'The bigger weight pulls it.'), explain: '', why: [W_('Weighted mean') + ' = ' + frac(a + ' × ' + wa + ' + ' + b + ' × ' + wb, wa + ' + ' + wb), '= ' + num((a * wa + b * wb) / 4)] }
     ], { meta: { kind: 'w-closer' } });
   }
   const WITEMS = ['Test', 'Exam', 'Quiz', 'Project', 'Homework'];
@@ -890,11 +901,11 @@ html:not(.mx-phone) #bwrap .ft,html:not(.mx-phone) #bwrap .stl,html:not(.mx-phon
     const w = pct ? pick([[20, 30, 50], [10, 40, 50], [30, 30, 40], [25, 25, 50]]) : distinctInts(3, 1, 4);
     const ws = w.map(x => pct ? x + '%' : String(x));
     const top = sc.map((s, i) => s + ' × ' + ws[i]).join(' + '), bot = ws.join(' + ');
-    return mq(vtab(['', 'Score', 'Weight'], names.map((nm, i) => [nm, sc[i], ws[i]])) + ASK, [
+    return mq(vtab(['', 'Score', 'Weight'], names.map((nm, i) => [nm, sc[i], ws[i]])) + ASK + WK, [
       { tip: 'Find the <b>weighted mean</b>.', layout: 'four', ans: 'R',
-        opts: lineOpts(frac(top, bot), [frac(top, 3), frac(sc.join(' + '), 3), frac(sc.join(' + '), bot)]),
-        hint: chips([chip('each score × its weight'), chip('divide by the sum of the weights')]),
-        explain: exl(frac(top, bot)) }
+        opts: slipOpts(frac(top, bot), [[frac(top, 3), 'divide by all the weights'], [frac(sc.join(' + '), 3), 'use the weights too'], [frac(sc.join(' + '), bot), 'score × weight on the top']]),
+        hint: ph([W_('weighted mean') + ' = ' + frac(hi1(pw_('score × weight')) + ' + …', hi2(pw_('add all the weights'))), W_(names[0] + ': ') + hi1(QM + ' × ' + QM)]),
+        explain: '', why: W_('The mean') + ' = ' + frac(top, bot) }
     ], { meta: { kind: 'w-form' } });
   }
   const WSETS = [
@@ -906,10 +917,10 @@ html:not(.mx-phone) #bwrap .ft,html:not(.mx-phone) #bwrap .stl,html:not(.mx-phon
     const r = sum(set.map((x, i) => x[0] * wv[i])) / sum(wv);
     const ds = Array.from(new Set(set.map(x => x[0]))), plain = sum(ds) / ds.length;
     const sw = set.length === 2 ? (set[0][0] * wv[1] + set[1][0] * wv[0]) / sum(wv) : r + 5;
-    return mq(vtab(['Score', 'Weight'], set.map(x => [x[0], x[1]])) + ASK, [
-      { tip: 'Weighted mean = ?', layout: 'four', ans: 'R', opts: lineOpts(num(r), [plain, sw, r + 10, r - 10].filter(x => x % 1 === 0).map(num)),
-        hint: chips([chip('bigger weight → closer to that score'), chip('weighted mean = ' + frac('sum of (score × weight)', 'sum of weights'))]),
-        explain: exl(frac(set.map((x, i) => x[0] + ' × ' + x[1]).join(' + '), set.map(x => x[1]).join(' + ')) + ' = <span class="okc">' + num(r) + '</span>') }
+    return mq(vtab(['Score', 'Weight'], set.map(x => [x[0], x[1]])) + ASK + WK, [
+      { tip: 'Weighted mean = ?', layout: 'four', ans: 'R', opts: slipOpts(num(r), [[plain, 'use the weights too'], [sw, set.length === 2 ? 'look at the weights again' : 'work it out again'], [r + 10, 'work it out again'], [r - 10, 'work it out again']].filter(x => x[0] % 1 === 0).map(x => [num(x[0]), x[1]])),
+        hint: ph([W_('weighted mean') + ' = ' + frac(hi1(pw_('score × weight')) + ' + …', hi2(pw_('add all the weights'))), set.map((x, i) => x[0] + ' × ' + hi1(x[1])).join(' + ') + ' = ' + QM]),
+        explain: '', why: [W_('The mean') + ' = ' + frac(set.map((x, i) => x[0] + ' × ' + x[1]).join(' + '), set.map(x => x[1]).join(' + ')), '= ' + num(r)] }
     ], { meta: { kind: 'w-mental' } });
   }
   function round9() {

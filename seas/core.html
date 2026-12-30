@@ -163,6 +163,47 @@ select.field{appearance:auto}
 .explain svg{width:100%;max-width:380px;height:auto;display:block;margin:0 auto}
 .exl{font-family:var(--serif);font-size:1.9rem;font-weight:700;margin-top:4px}
 .exl .okc{color:var(--good)}
+/* working like an HKDSE marking scheme: one step per line, '=' under '=' (or > under >), nothing fades */
+.work.ms{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto minmax(0,1fr);grid-gap:5px 0;gap:5px 0;align-items:stretch;justify-content:center;max-width:100%;margin:0 auto}
+.work.ms .wl,.work.ms .wl.old{display:contents;font-size:clamp(1.15rem,4.6vw,1.45rem);opacity:1;background:none;border:0;color:inherit}
+.work.ms .wl>span{display:flex;align-items:center;padding:2px 0;border:solid transparent;border-width:2px 0}
+.work.ms .wl.new>span{animation:rise .3s ease}
+.work.ms .wl.flipped>span{animation:flipS .5s ease}
+.work.ms .wl>.lh{grid-column:2;justify-content:flex-end;text-align:right;white-space:nowrap;padding-left:8px;border-left-width:2px;border-radius:10px 0 0 10px}
+.work.ms .wl>.eq{grid-column:3;padding:2px calc(.38em + 1px);margin:0 -1px}
+.work.ms .wl>.rh{grid-column:4;padding-right:10px;border-right-width:2px;border-radius:0 10px 10px 0;text-align:left}
+.work.ms .wl.nw>.rh{grid-column:1/-1;justify-self:center;max-width:100%;justify-content:center;text-align:center;padding:2px 10px;border-width:2px;border-radius:10px}
+.work.ms .wl.ok>span{background:#CFF5E3;border-color:#1E9E6A;color:#0E6B45}
+.work.ms .rsn{font-family:var(--round);font-size:.68em;font-weight:800;color:#2A6FB8;margin-left:12px;white-space:nowrap}
+.work b.n{font-family:var(--round);font-size:.6em;color:#2A6FB8;margin-left:8px;font-style:normal}
+/* picture hint: letters as tiles (a × a × a), groups in two colours, a crossed-out tile = cancelled, a dashed box = fill this in */
+.ph{display:flex;flex-direction:column;align-items:center;gap:9px;margin-top:4px}
+.ph .pr{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:5px 9px;font-family:var(--serif);font-weight:700;font-size:1.45rem;line-height:1.2;color:#EEF3F8}
+.ph i{font-family:var(--serif);font-style:italic}
+.ph .tg{display:inline-flex;gap:3px;padding:3px;border-radius:9px;background:rgba(127,182,232,.28)}
+.ph .tg.b{background:rgba(244,182,63,.34)}
+.ph .tl{position:relative;display:inline-flex;align-items:center;justify-content:center;min-width:25px;height:27px;padding:0 3px;box-sizing:border-box;border-radius:6px;background:#FBF3DF;color:#0A1726;font-size:1.2rem;line-height:1}
+.ph .tl.x{background:#8794A3}
+.ph .tl.x::after{content:"";position:absolute;left:1px;right:1px;top:50%;height:3px;margin-top:-1.5px;background:#E0567A;transform:rotate(-42deg)}
+.ph .tf{display:inline-flex;flex-direction:column;align-items:center;gap:4px}
+.ph .tf>span:first-child{padding-bottom:5px;border-bottom:3px solid #EEF3F8}
+.ph .qm{display:inline-flex;align-items:center;justify-content:center;min-width:1.2em;padding:0 .15em;border:2px dashed var(--gold);border-radius:7px;color:var(--gold);font-family:var(--round);font-size:.8em;line-height:1.25}
+.ph .pq{color:var(--gold);font-family:var(--round);font-weight:900;font-size:1.2rem}
+.ph .lad{display:inline-flex;flex-direction:column;align-items:center;gap:2px;min-width:44px}
+.ph .hi{color:var(--gold)}
+.ph .pt{font-family:var(--round);font-size:.72em}
+.ph sup{font-size:.72em}
+.ph sup .qm{font-size:1.05em;line-height:1.1;min-width:1em}
+.ph .hj{color:#8FD0FF}
+.ph .bx{border-collapse:collapse;font-size:1.25rem}.ph .bx th,.ph .bx td{min-width:44px;padding:4px 8px;border:2px solid rgba(238,243,248,.45);text-align:center;font-weight:700}.ph .bx th{color:var(--gold)}
+.ph .pctb{display:flex;width:min(280px,70vw);height:34px;font-family:var(--round);font-weight:900;font-size:1rem;line-height:1}
+.ph .pctb>span{display:flex;align-items:center;justify-content:center;border:2px solid #0A1726;background:#7FB6E8;color:#0A1726;overflow:hidden;white-space:nowrap}
+.ph .pctb .up{background:var(--gold)}.ph .pctb .dn{background:repeating-linear-gradient(135deg,#E0567A 0 6px,#8f3350 6px 12px);color:#fff}
+.explain .ph svg.mini,html #gameScreen #explain.explain .ph svg.mini{width:176px;max-width:60vw;max-height:none;height:auto;background:#FBF3DF;border-radius:10px;margin:0}
+.explain .ph svg.mini.sm,html #gameScreen #explain.explain .ph svg.mini.sm{width:78px}.ph .mw{display:inline-flex;flex-direction:column;align-items:center;gap:3px}.ph .mc{font-family:var(--round);font-size:1rem;color:var(--gold)}
+.ph .gp{display:inline-block;width:18px}
+.ph .pr .fr{font-size:.86em}
+.ph .pw,.ph .word{font-family:var(--round);font-size:.8em;font-style:normal}
 .slip{color:#FFB3C4;font-weight:800;font-size:1.15rem;margin-top:2px}.slip b{color:#FF7E9B}.slip i{font-family:var(--serif);font-style:italic}
 .exl.sml{font-size:1.3rem;color:var(--ink)}
 .chiprow{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:6px}
@@ -1136,7 +1177,7 @@ html.calm .kmts .kmt.sink .kmb{animation:none;transform:translateY(130px)}
   <section id="gameScreen" hidden>
     <div class="hud">
       <button class="ibtn ghost" id="gameBack" aria-label="Leave this round"></button>
-      <div class="pbar" id="pips"></div>
+      <div class="pctb" id="pips"></div>
       <span class="hcoin" id="hCoin" aria-label="Coins this round"><svg viewBox="0 0 128 128"><image href="app/pics/icon/i-coin.webp" width="128" height="128"/></svg><b>+0</b></span>
       <button class="ibtn ghost" id="helpBtn" aria-label="How to play"></button>
     </div>
@@ -1852,14 +1893,21 @@ html.calm .kmts .kmt.sink .kmb{animation:none;transform:translateY(130px)}
   // phone: if the question is taller than its panel, shrink it a little (not below 75%) instead of making it scroll
   function fitStage() {
     const st = $('#stage'), r = st && st.querySelector('.raft'); if (!r) return;
-    r.style.zoom = '';
+    r.style.zoom = ''; $('#explain').style.zoom = '';
     let z = 1;                                              // a zoom also changes how lines wrap: measure again until it fits
     for (let t = 0; t < 5; t++) {
       // add up the parts themselves: scrollHeight also counts the hint while it slides in
       const h = r.getBoundingClientRect().height / (window.MX_ZOOM || 1), ex = $('#explain'), cs = getComputedStyle(st); if (h < 40) return;
       const over = h + (ex.hidden ? 0 : ex.offsetHeight + 12) + parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom) - st.clientHeight; if (over <= 2) return;
       z = Math.max(0.66, Math.min(z - .02, z * (h - over - 2) / h)); r.style.zoom = z.toFixed(3);
-      if (z <= .66) return;
+      if (z <= .66) break;
+    }
+    // still too tall (a small phone with a picture on the card): the hint gets smaller too, so no line of it is cut off
+    const ex = $('#explain'); if (ex.hidden) return;
+    for (let t = 0, k = 1; t < 4; t++) {
+      const cs = getComputedStyle(st), M = window.MX_ZOOM || 1, eh = ex.getBoundingClientRect().height / M;
+      const over = r.getBoundingClientRect().height / M + eh + 12 + parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom) - st.clientHeight; if (over <= 2 || k <= .62) return;
+      k = Math.max(0.62, Math.min(k - .03, k * (eh - over) / eh)); ex.style.zoom = k.toFixed(3);
     }
   }
   addEventListener('resize', () => requestAnimationFrame(fitStage));
@@ -2072,6 +2120,60 @@ html.calm .kmts .kmt.sink .kmb{animation:none;transform:translateY(130px)}
     
     
     return Object.assign({ board, steps, flip: false, explain: si => steps[si].explain || '', hint: si => (steps[si].hint !== undefined ? steps[si].hint : steps[si].explain) || '', check: { ans: 'R' } }, extra || {});
+  }
+
+  /* ---------- working and hints, shared by every sea ----------
+     After a right answer: the working, written like an HKDSE marking scheme. It goes on from the question in the same card,
+     one step per line, '=' under '=', the answer is the last line. No loose sums (2 + 3 = 5); words only where a DSE answer has them.
+     After a wrong answer: what that wrong answer did (slip), then the rule and the next line of the working with a ? to fill in. Never the answer. */
+  const QM = '<span class="qm">?</span>', GP = '<span class="gp"></span>';
+  const hi1 = h => '<span class="hi">' + h + '</span>', hi2 = h => '<span class="hj">' + h + '</span>';
+  const pw_ = t => '<span class="pw">' + t + '</span>';                         // a few plain words inside a hint
+  const rsn = t => '<span class="rsn">(' + t + ')</span>';                       // a geometry reason at the end of a line
+  /* rows: html = one line of maths; { raw } = tiles and other parts laid out side by side */
+  const ph = (rows, q) => '<div class="ph">' + [].concat(rows || []).filter(Boolean).map(r => '<div class="pr">' + (r.raw || '<span>' + r + '</span>') + '</div>').join('') + (q ? '<div class="pq">' + q + '</div>' : '') + '</div>';
+  /* a percentage bar: old = 100%, then the part added or taken away */
+  const pbar = (r, up, name) => { const w = Math.max(26, r * .9); return { raw: '<span class="pctb">' + (up ? '<span style="width:' + (100 - w * .8) + '%">' + (name || 'old') + ' = 100%</span><span class="up" style="width:' + w * .8 + '%">+' + r + '%</span>' : '<span style="width:' + (100 - w) + '%">?</span><span class="dn" style="width:' + w + '%">' + MINUS + r + '%</span>') + '</span>' }; };
+  /* cut a line at its first = < > ≤ ≥ (outside tags) into left, sign, right */
+  function msCut(h) {
+    let d = 0, at = -1, len = 0, cmp = 0;
+    for (let i = 0; i < h.length; i++) {
+      if (h[i] === '<' && /[a-z/]/i.test(h[i + 1] || '')) {
+        const e = h.indexOf('>', i), t = h.slice(i, e + 1);
+        if (t[1] === '/') d--; else if (!/^<(br|img|hr)/i.test(t) && t.slice(-2) !== '/>') d++;
+        i = e; continue;
+      }
+      if (d) continue;
+      const m = /^(&lt;|&gt;|[=<>≤≥≠≈])/.exec(h.slice(i, i + 4)); if (!m) continue;
+      if (!/[=≠≈]/.test(m[0])) cmp++;
+      if (at < 0) { at = i; len = m[0].length; }
+      i += m[0].length - 1;
+    }
+    return at < 0 || cmp > 1 ? ['', '', h] : [h.slice(0, at).trim(), h.slice(at, at + len), h.slice(at + len).trim()];
+  }
+  function appendWork(html, cls) {
+    const w = $('#work'); if (!w) return;
+    const [l, e, r] = msCut(html);
+    w.classList.add('ms');
+    $$('.wl', w).forEach(x => x.classList.add('old'));
+    w.insertAdjacentHTML('beforeend', '<div class="wl new' + (cls ? ' ' + cls : '') + (e ? '"><span class="lh"><span>' + l + '</span></span><span class="eq">' + e + '</span><span class="rh"><span>' : ' nw"><span class="rh"><span>') + r + '</span></span></div>');
+  }
+  /* four options; a wrong one may be [html, what the student did] */
+  function slipOpts(right, wrong) {
+    const W = wrong.map(w => (Array.isArray(w) ? w : [w])), slip = {};
+    W.forEach(([h, s]) => { if (s && !slip[h]) slip[h] = s; });
+    const opts = lineOpts(right, W.map(w => w[0]));
+    opts.forEach(o => { if (o.o !== 'R' && slip[o.html]) o.slip = slip[o.html]; });
+    return opts;
+  }
+  /* one step. right: html. wrong: html, or [html, what the student did] (shown after that wrong answer).
+     hint: rows of maths for ph(); extra.ask: the short question under them. why: the lines of working (default: the right answer; [] = none yet).
+     append: the line that "Which line is wrong?" shows. */
+  function msStep(tip, right, wrong, hint, why, extra) {
+    const x = extra || {}, opts = slipOpts(right, wrong);
+    const s = Object.assign({ tip, layout: 'four', wide: true, target: '#work', opts, ans: 'R', append: right, why: [].concat(why === undefined ? right : why), hint: ph(hint, x.ask), explain: '' }, x);
+    delete s.ask;
+    return s;
   }
   const setG = html => { const g = $('#garea'); if (g) g.innerHTML = html; };
   const exl = html => '<div class="exl sml">' + html + '</div>';
@@ -2389,9 +2491,10 @@ html.calm .kmts .kmt.sink .kmb{animation:none;transform:translateY(130px)}
       const y0 = raftY();
       if (st.tap) { G.tapOn = false; $$(st.tap.sel + '.sel', $('#bwrap')).forEach(x => { x.classList.remove('sel'); x.classList.add('on'); }); if (st.right) st.right(o); }
       else if (st.right) st.right(o);
-      else if (st.why) [].concat(st.why).forEach(h => appendWork(h));      // the working, one step per line
+      else if (st.why && $('#work')) [].concat(st.why).forEach(h => appendWork(h));      // the working, one step per line
       else if (st.append !== undefined) appendWork(st.append);
       else if ($('#slot') && !st.stamp) { const s = $('#slot'); s.innerHTML = '<span>' + (st.fill || HS(o)) + '</span>'; s.classList.add('ok'); }   // one <span>: the spaces stay (a wide slot is a flex box)
+      if (st.why && (st.tap || st.right)) [].concat(st.why).forEach(h => appendWork(h));
       
       $('#explain').hidden = true; glide(y0);
       if (st.flip) { const wl = $('#work .wl:last-child'); if (wl) wl.classList.add('flipped'); setTimeout(() => floatAt('FLIP!', fx, fy + 30, 'flip'), 100); }
@@ -2431,7 +2534,7 @@ html.calm .kmts .kmt.sink .kmb{animation:none;transform:translateY(130px)}
     tEl.classList.remove('shake'); void tEl.offsetWidth; tEl.classList.add('shake');
     setGator('shut no');
     
-    const y0 = raftY(), ex = $('#explain'); ex.innerHTML = (opt.slip ? '<div class="slip"><b>✗</b> ' + opt.html + ' <span class="ar">←</span> ' + opt.slip + '</div>' : '') + (G.q.hint || G.q.explain)(G.si, o); ex.hidden = false; G.wrongSi = G.si; glide(y0); slideIn(ex);
+    const y0 = raftY(), ex = $('#explain'); ex.innerHTML = (opt.slip ? '<div class="slip"><b>✗</b> ' + opt.html + (opt.slip[0] === '=' ? ' ' : ' <span class="ar">←</span> ') + opt.slip + '</div>' : '') + (G.q.hint || G.q.explain)(G.si, o); ex.hidden = false; G.wrongSi = G.si; glide(y0); slideIn(ex);
     $$('#bwrap .kp').forEach(k => k.classList.add('glow'));
     $('#tip').textContent = shown ? 'Tap the green answer.' : 'Look, then try again!';
     G.locked = false;
@@ -2848,11 +2951,14 @@ html.calm .kmts .kmt.sink .kmb{animation:none;transform:translateY(130px)}
   const stormRight = s => { const o = (s.opts || []).find(x => x.o === s.ans); return o && o.html; };
   const stormOkHtml = h => typeof h === 'string' && h && h.length < 160 && !/<svg|<img|<canvas/i.test(h);
   const stormVal = s => typeof s.append === 'string' && s.append ? null : typeof s.fill === 'string' && s.fill ? s.fill : stormRight(s);
+  /* a line is a whole line of working only if it has a sign (=, <, …); a bare value gets its question in front */
+  const stormTag = (s, h) => (/&lt;|&gt;|[=≤≥≠]|[<>](?![a-z/])/i.test(h.replace(/<[/a-z][^>]*>/gi, '')) ? h : '<span class="spt">' + s.tip.replace(/[\s.?…=]+$/, '') + ':</span> ' + h);
+  const stormBad = (s, h) => { const a = s.append, r = stormRight(s); return stormTag(s, typeof a === 'string' && a ? (r && a !== r && a.indexOf(r) >= 0 ? a.split(r).join(h) : h) : h); };
   const stormLineOf = s => {
     if (s.layout === 'tf' || !s.tip) return '';
-    if (typeof s.append === 'string' && s.append) return stormOkHtml(s.append) ? s.append : '';
+    if (typeof s.append === 'string' && s.append) return stormOkHtml(s.append) ? stormTag(s, s.append) : '';
     const v = stormVal(s);
-    return stormOkHtml(v) ? '<span class="spt">' + s.tip.replace(/[?…]+$/, '') + ':</span> ' + v : '';
+    return stormOkHtml(v) ? '<span class="spt">' + s.tip.replace(/[\s.?…=]+$/, '') + ':</span> ' + v : '';
   };
   /* "Which line is wrong?": the right working of a question, with one line swapped for a wrong answer someone could pick */
   function stormSpot(q) {
@@ -2862,7 +2968,7 @@ html.calm .kmts .kmt.sink .kmb{animation:none;transform:translateY(130px)}
     const cand = q.steps.map((s, i) => ({ i, w: (s.opts || []).filter(o => o.o !== s.ans && stormOkHtml(o.html) && o.html !== (s.append || stormVal(s))) })).filter(c => c.w.length);
     if (!cand.length) return null;
     const c = pick(cand), w = pick(c.w), s = q.steps[c.i];
-    const bad = typeof s.append === 'string' && s.append ? w.html : '<span class="spt">' + s.tip.replace(/[?…]+$/, '') + ':</span> ' + w.html;
+    const bad = stormBad(s, w.html);
     const shown = lines.map((l, i) => i === c.i ? bad : l);
     const work = '<div class="spotw">' + shown.map((l, i) => '<div class="spl"><b>' + (i + 1) + '</b><span>' + l + '</span></div>').join('') + '</div>';
     const fix = '<div class="exl sml"><b>Line ' + (c.i + 1) + '</b> <span class="ar">→</span> ' + lines[c.i] + '</div>';

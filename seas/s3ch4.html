@@ -1,5 +1,8 @@
 <!-- Mathlantis sea S3-CH4: only this sea's own parts. app/app.js puts each part into seas/core.html (the engine all seas share). -->
 <!--@css-->
+.explain .ph svg.mini.nl,html #gameScreen #explain.explain .ph svg.mini.nl{background:none;width:260px}
+.slip .cicon{display:inline-block;width:1.3em;height:1.3em;vertical-align:-.25em;background:#F6EBD0;border-radius:50%}
+
 /* ===== S3-CH4: this sea's own styles ===== */
 .top{display:flex;align-items:center;gap:8px;margin-bottom:6px}
 .brand{flex:1;min-width:0}
@@ -183,14 +186,11 @@
   };
 <!--@content-->
   const fmt = t => (t < 0 ? MINUS : '') + Math.floor(Math.abs(t) / 10) + (Math.abs(t) % 10 ? '.' + (Math.abs(t) % 10) : '');
-  function appendWork(html) {
-    const w = $('#work'); if (!w) return;
-    $$('.wl', w).forEach(l => l.classList.add('old'));
-    w.insertAdjacentHTML('beforeend', '<div class="wl new">' + html + '</div>');
-  }
-
-  
-  function numberLine(vals) {
+  const WK = '<div class="work" id="work"></div>', MN = ' ' + MINUS + ' ', ARR = ' <span class="ar">→</span> ', W_ = t => '<span class="word">' + t + '</span>', GA = '<div class="garea" id="garea"></div>';
+  const YES = '<span style="color:#56D9A4">✓</span>', NOO = '<span style="color:#FF8C91">✗</span>', yn = b => (b ? YES : NOO);
+  const fillS = h => { const s = $('#slot'); if (s) { s.innerHTML = '<span>' + h + '</span>'; s.classList.add('ok'); } };
+  const R_LAW = [hi1('+ &nbsp;− &nbsp;× (+) &nbsp;÷ (+)') + ARR + pw_('same sign'), hi2('× (−) &nbsp;÷ (−)') + ARR + pw_('change the sign')];
+  function numberLine(vals, light) {
     const nums = vals.map(v => v.t / 10);
     let lo = Math.floor(Math.min(...nums)) - 1, hi = Math.ceil(Math.max(...nums)) + 1;
     while (hi - lo < 6) { lo--; hi++; }
@@ -214,7 +214,8 @@
     });
     s += '<text x="' + (Wd - pad + 16) + '" y="' + (y + 40) + '" text-anchor="end" fill="#F4B63F" font-weight="900" font-size="14" font-family="Trebuchet MS,sans-serif">bigger →</text>';
     s += '<text x="' + (pad - 10) + '" y="' + (y + 40) + '" fill="rgba(238,243,248,.6)" font-weight="900" font-size="14" font-family="Trebuchet MS,sans-serif">← smaller</text>';
-    return s + '</svg>';
+    s = s.replace('<svg ', '<svg class="mini nl" ');
+    return (light ? s.replace(/rgba\(238,243,248,\.75\)|rgba\(238,243,248,\.6\)/g, '#0A1726').replace(/#8EC5FF/g, '#2A6FB8').replace(/#F4B63F/g, '#B97C0A').replace('mini nl', 'nl') : s) + '</svg>';
   }
 
    
@@ -227,11 +228,6 @@
   const tfOpts = () => [{ o: 'T', html: '<span class="ic t">✓</span>True', fly: '✓' }, { o: 'F', html: '<span class="ic f">✗</span>False', fly: '✗' }];
   
   
-  const H_SIGN = () => chips([chip('RIGHT on the number line = BIGGER'), chip('−7 &lt; −3 (−7 is further LEFT)')]);
-  const H_WORDS = () => chips([chip('more than · greater than · exceeds · above → &gt;'), chip('at least · not less than · … or more / or above → ≥'),
-    chip('less than · smaller than · below → &lt;'), chip('at most · not more than · not greater than · cannot exceed · … or less / or below → ≤')]);
-  const H_RULES = () => chips([chip('+ or − → sign stays'), chip('× or ÷ a positive → sign stays'), chip('× or ÷ a NEGATIVE → FLIP!')]);
-  const H_DIV = () => chip('÷ a positive → sign stays · ÷ a NEGATIVE → FLIP!');
   
   const niceK = () => (Math.random() < 0.7 ? ri(-9, 12) * 10 : (Math.random() < 0.5 ? -1 : 1) * ri(1, 60));
 
@@ -292,6 +288,7 @@
   const circleIcon = solid => '<svg class="cicon" viewBox="0 0 40 40"><circle cx="20" cy="20" r="13" fill="' + (solid ? '#0A1726' : '#fff') + '" stroke="#0A1726" stroke-width="4"/></svg>';
 
    
+  const row = (...a) => ({ raw: a.join('') });
   function genCompare(kind) {
     let a, b;
     if (kind === 'int') {
@@ -309,11 +306,11 @@
     }
     const ans = a < b ? '<' : '>';
     return {
-      board: '<div class="expr"><span class="n b">' + fmt(a) + '</span><span class="slot" id="slot"></span><span class="n g">' + fmt(b) + '</span></div>',
+      board: '<div class="expr"><span class="n b">' + fmt(a) + '</span><span class="slot" id="slot"></span><span class="n g">' + fmt(b) + '</span></div>' + GA,
       face: a > b ? 'left' : '',
-      steps: [{ tip: 'Which sign?', layout: 'two', opts: ['<', '>'].map(s => ({ o: s, html: HS(s), fly: s })), ans }],
-      hint: () => H_SIGN(),
-      explain: () => numberLine([{ t: a, c: 'b' }, { t: b, c: 'g' }]) + chips([chip('Right side = BIGGER')]),
+      steps: [{ tip: 'Which sign?', layout: 'two', opts: ['<', '>'].map(s => ({ o: s, html: HS(s), fly: s })), ans, right: () => { fillS(HS(ans)); setG(numberLine([{ t: a, c: 'b' }, { t: b, c: 'g' }], true)); } }],
+      hint: () => ph([row(numberLine([{ t: -50, c: 'b' }, { t: -20, c: 'g' }])), hi1('−2') + ' &gt; ' + hi2('−5') + GP + '−2.1 &gt; −2.8'], 'Which is on the right?'),
+      explain: () => '',
       check: { ans, ok: REL[ans](a, b) }
     };
   }
@@ -321,13 +318,13 @@
     const sign = pick(['≥', '≥', '≤', '≤', '≠', '>', '<']);
     const a = ri(-9, 12) * 10, b = Math.random() < 0.42 ? a : a + pick([-3, -2, -1, 1, 2, 3]) * 10;
     const ans = REL[sign](a, b) ? 'T' : 'F';
-    const mean = { '≥': '≥ means &gt; or =', '≤': '≤ means &lt; or =', '≠': '≠ means not equal', '>': '&gt; means greater than', '<': '&lt; means less than' }[sign];
+    const mean = { '≥': '&gt; or =', '≤': '&lt; or =', '≠': 'not =', '>': '&gt; only', '<': '&lt; only' }[sign];
     return {
-      board: '<div class="expr"><span class="n b">' + fmt(a) + '</span><span class="sg">' + HS(sign) + '</span><span class="n g">' + fmt(b) + '</span></div>',
+      board: '<div class="expr"><span class="n b">' + fmt(a) + '</span><span class="sg">' + HS(sign) + '</span><span class="n g">' + fmt(b) + '</span></div>' + WK,
       tf: true,
-      steps: [{ tip: 'True or false?', layout: 'tf', opts: tfOpts(), ans }],
-      hint: () => chips([chip(mean, true), chip('RIGHT on the number line = BIGGER')]),
-      explain: () => numberLine([{ t: a, c: 'b' }, { t: b, c: 'g' }]) + '<div class="exl">' + fmt(a) + ' <span class="okc">' + HS(realRel(a, b)) + '</span> ' + fmt(b) + '</div>' + chips([chip(mean, true)]),
+      steps: [{ tip: 'True or false?', layout: 'tf', opts: tfOpts(), ans, why: [fmt(a) + ' ' + HS(realRel(a, b)) + ' ' + fmt(b), HS(sign) + ' : ' + mean + ' ' + (ans === 'T' ? '✓' : '✗')] }],
+      hint: () => ph([hi1(HS(sign)) + ' : ' + mean, [19, 20, 21].map(v => v + ' ' + HS(sign) + ' 20 ' + yn(REL[sign](v, 20))).join(GP)]),
+      explain: () => '',
       check: { ans }
     };
   }
@@ -348,16 +345,16 @@
   ];
   const MEANS = { '>': 'more than k', '≥': 'k or more', '<': 'less than k', '≤': 'k or less' };
   function genPhrase(want) {
-    const cand = PHRASES.filter(p => !want || p[1] === want), [ph, s] = pick(cand), v = pick(['x', 'x', 'x', 'y', 'n', 'm']), k = niceK();
-    const has = ph.indexOf('{k}') >= 0, kp = ph.replace('{k}', fmt(k));
+    const cand = PHRASES.filter(p => !want || p[1] === want), [phr, s] = pick(cand), v = pick(['x', 'x', 'x', 'y', 'n', 'm']), k = niceK();
+    const has = phr.indexOf('{k}') >= 0, kp = phr.replace('{k}', fmt(k));
     const sent = V(v) + ' <span class="kp">' + kp + '</span>' + (has ? '' : ' ' + fmt(k)) + '.';
     const ans = V(v) + ' ' + HS(s) + ' ' + fmt(k);
     return {
-      board: '<div class="sent">' + sent + '</div><div class="expr sm"><span class="slot wide" id="slot"></span></div>',
-      steps: [{ tip: 'Which one?', layout: 'four', opts: fourOpts(['>', '≥', '<', '≤'].map(x => [V(v) + ' ' + HS(x) + ' ' + fmt(k), x === s ? 'R' : x]), 'R'), ans: 'R', fill: ans }],
-      hint: () => H_WORDS(),
-      explain: () => '<div class="ruleline"><span class="kp2">' + kp.replace(fmt(k), 'k') + '</span> → <b class="math">' + HS(s) + '</b></div>' +
-        chips([chip(MEANS[s].replace('k', fmt(k)))]) + lineG(k, { circle: true, solid: incl(s), dir: isBig(s) ? 'R' : 'L', dark: true }),
+      board: '<div class="sent">' + sent + '</div><div class="expr sm"><span class="slot wide" id="slot"></span></div>' + GA,
+      steps: [{ tip: 'Which one?', layout: 'four', opts: slipOpts(ans, ['>', '≥', '<', '≤'].filter(x => x !== s).map(x => [V(v) + ' ' + HS(x) + ' ' + fmt(k), MEANS[x].replace('k', fmt(k))])), ans: 'R', fill: ans,
+        right: () => { fillS(ans); setG(lineG(k, { circle: true, solid: incl(s), dir: isBig(s) ? 'R' : 'L' })); } }],
+      hint: () => ph(['<span class="kp">' + phr.replace('{k}', '20') + (has ? '' : ' 20') + '</span>', [19, 20, 21].map(n => n + ' ' + yn(REL[s](n, 20))).join(GP), '20 ' + YES + ARR + '≥ ≤' + GP + '20 ' + NOO + ARR + '&gt; &lt;']),
+      explain: () => '',
       check: { ans: 'R' }
     };
   }
@@ -370,16 +367,14 @@
     return {
       board: '<div class="expr sm">' + V(v) + ' ' + HS(s) + ' ' + fmt(k) + '</div><div class="garea" id="garea">' + lineG(k, {}) + '</div>',
       steps: [
-        { tip: 'Hollow or solid?', layout: 'two', target: '#garea', opts: [{ o: 'h', html: circleIcon(false), fly: '○' }, { o: 's', html: circleIcon(true), fly: '●' }], ans: solid ? 's' : 'h',
+        { tip: 'Hollow or solid?', layout: 'two', target: '#garea', opts: [{ o: 'h', html: circleIcon(false), fly: '○', slip: fmt(k) + ' ' + HS(s) + ' ' + fmt(k) + ' ✓' }, { o: 's', html: circleIcon(true), fly: '●', slip: fmt(k) + ' ' + HS(s) + ' ' + fmt(k) + ' ✗' }], ans: solid ? 's' : 'h',
           right: () => { $('#garea').innerHTML = lineG(k, { circle: true, solid }); } },
-        { tip: 'Which way?', layout: 'two', target: '#garea', opts: [{ o: 'L', html: '←', fly: '←' }, { o: 'R', html: '→', fly: '→' }], ans: dir,
+        { tip: 'Which way?', layout: 'two', target: '#garea', opts: [{ o: 'L', html: '<span class="ar">←</span>', fly: '←' }, { o: 'R', html: '<span class="ar">→</span>', fly: '→' }], ans: dir,
           right: () => { $('#garea').innerHTML = lineG(k, { circle: true, solid, dir }); } }
       ],
-      hint: si => si === 0 ? chips([chip('≥ or ≤ (line under) → ● solid'), chip('&gt; or &lt; → ○ hollow')])
-        : chips([chip('&gt; or ≥ → bigger → RIGHT'), chip('&lt; or ≤ → smaller → LEFT')]),
-      explain: si => si === 0
-        ? chips([chip(solid ? HS(s) + ' has a line under → ● (' + fmt(k) + ' is included)' : HS(s) + ' has no line → ○ (' + fmt(k) + ' is NOT included)', true)])
-        : chips([chip(isBig(s) ? HS(s) + ' → bigger → right →' : HS(s) + ' → smaller → ← left', true)]),
+      hint: si => si === 0 ? ph([hi1(V('x') + ' ≥ 20') + ' : 20 ' + YES + ARR + '●', hi2(V('x') + ' &gt; 20') + ' : 20 ' + NOO + ARR + '○'], 'Is ' + fmt(k) + ' OK?')
+        : ph([hi1(V('x') + ' &gt; 20') + ' : 21, 22, 23, … ' + ARR.trim(), hi2(V('x') + ' &lt; 20') + ' : 19, 18, 17, … <span class="ar">←</span>']),
+      explain: () => '',
       check: { ans: solid ? 's' : 'h' }
     };
   }
@@ -387,9 +382,9 @@
     const s = pick(['>', '≥', '<', '≤']), k = niceK(), v = 'x';
     return {
       board: '<div class="garea">' + lineG(k, { circle: true, solid: incl(s), dir: isBig(s) ? 'R' : 'L' }) + '</div><div class="expr sm"><span class="slot wide" id="slot"></span></div>',
-      steps: [{ tip: 'Which inequality?', layout: 'four', opts: fourOpts(['>', '≥', '<', '≤'].map(x => [V(v) + ' ' + HS(x) + ' ' + fmt(k), x === s ? 'R' : x]), 'R'), ans: 'R', fill: V(v) + ' ' + HS(s) + ' ' + fmt(k) }],
-      hint: () => chips([chip('● → ≥ or ≤ · ○ → &gt; or &lt;'), chip('arrow RIGHT → &gt; or ≥ · arrow LEFT → &lt; or ≤')]),
-      explain: () => chips([chip(incl(s) ? '● → ≥ or ≤' : '○ → &gt; or &lt;', true), chip(isBig(s) ? '→ right → &gt; or ≥' : '← left → &lt; or ≤', true)]) + '<div class="exl">' + V(v) + ' <span class="okc">' + HS(s) + '</span> ' + fmt(k) + '</div>',
+      steps: [{ tip: 'Which inequality?', layout: 'four', opts: slipOpts(V(v) + ' ' + HS(s) + ' ' + fmt(k), ['>', '≥', '<', '≤'].filter(x => x !== s).map(x => [V(v) + ' ' + HS(x) + ' ' + fmt(k), incl(x) !== incl(s) ? (incl(x) ? 'needs ●' : 'needs ○') : 'look at the arrow'])), ans: 'R', fill: V(v) + ' ' + HS(s) + ' ' + fmt(k) }],
+      hint: () => ph([hi1('●') + ARR + '≥ or ≤' + GP + hi1('○') + ARR + '&gt; or &lt;', hi2('<span class="ar">→</span>') + pw_(' bigger') + ARR + '&gt; or ≥', hi2('<span class="ar">←</span>') + pw_(' smaller') + ARR + '&lt; or ≤']),
+      explain: () => '',
       check: { ans: 'R' }
     };
   }
@@ -398,13 +393,11 @@
     const t = Math.random() < 0.4 ? k : k + pick([-1, 1]) * (Math.random() < 0.5 ? ri(1, 9) : ri(1, 4) * 10);
     const ok = REL[s](t, k), ans = ok ? 'T' : 'F';
     return {
-      board: '<div class="expr sm">' + V(v) + ' ' + HS(s) + ' ' + fmt(k) + '</div><div class="sent sml">Is <b class="vio">' + fmt(t) + '</b> a solution?</div>',
+      board: '<div class="expr sm">' + V(v) + ' ' + HS(s) + ' ' + fmt(k) + '</div><div class="sent sml">Is <b class="vio">' + fmt(t) + '</b> a solution?</div>' + WK,
       tf: true,
-      steps: [{ tip: 'True or false?', layout: 'tf', opts: tfOpts(), ans }],
-      hint: () => lineG(k, { circle: true, solid: incl(s), dir: isBig(s) ? 'R' : 'L', dark: true }) + chips([chip('Is ' + fmt(t) + ' on the arrow?'), chip('● the end IS OK · ○ the end is NOT OK')]),
-      explain: () => lineG(k, { circle: true, solid: incl(s), dir: isBig(s) ? 'R' : 'L', test: t, dark: true }) +
-        (t === k ? chips([chip(incl(s) ? '● : ' + fmt(k) + ' IS a solution' : '○ : ' + fmt(k) + ' is NOT a solution', true)])
-          : '<div class="exl">' + fmt(t) + ' <span class="okc">' + HS(realRel(t, k)) + '</span> ' + fmt(k) + '</div>'),
+      steps: [{ tip: 'True or false?', layout: 'tf', opts: tfOpts(), ans, why: fmt(t) + ' ' + HS(s) + ' ' + fmt(k) + ' ' + (ok ? '✓' : '✗') }],
+      hint: () => ph([row(lineG(k, { circle: true, solid: incl(s), dir: isBig(s) ? 'R' : 'L' }).replace('class="lineg"', 'class="lineg mini"')), V(v) + ' = ' + hi1(fmt(t)) + ' : &nbsp;' + hi1(fmt(t)) + ' ' + HS(s) + ' ' + fmt(k) + ' ' + QM].concat(t === k ? [HS(s) + ' : ' + (incl(s) ? HS(s === '≥' ? '>' : '<') + ' or =' : 'not =')] : [])),
+      explain: () => '',
       check: { ans }
     };
   }
@@ -414,41 +407,49 @@
   const T_ADD = () => ({ k: 'lin', c: 1, d: pick([-1, 1]) * ri(2, 9) });
   const T_POS = () => (Math.random() < 0.6 ? { k: 'lin', c: pick([2, 3, 4, 5, 10]), d: 0 } : { k: 'div', q: pick([2, 3, 4]) });
   const T_NEG = () => (Math.random() < 0.65 ? { k: 'lin', c: pick([-1, -2, -3, -4, -5]), d: 0 } : { k: 'div', q: pick([-2, -3, -4]) });
+  /* put a number into a term: −2(3) + 5, 3 + 5 */
+  const tSub = (t, x) => tHTML(t, 'v').replace('<i>v</i>', t.k === 'lin' && t.c === 1 ? num(x) : t.k === 'div' ? num(x) : t.k === 'rsub' && x >= 0 ? num(x) : '(' + num(x) + ')');
+  const doOp = (t, l) => { const o = opHTML(t); return t.k === 'div' ? frac(l, num(t.q)) : l + ' ' + o; };
+  /* two easy numbers in the same order as the question, then the same operation on both sides */
+  const tryH = (t, R, a, b) => { const [A, B] = sample(R, t); return [hi1(A) + ' ' + HS(R === '≥' ? '>' : R === '≤' ? '<' : R) + ' ' + hi2(B), tSub(t, A) + '&nbsp; ' + QM + ' &nbsp;' + tSub(t, B), hi1(num(tVal(t, A))) + ' ' + QM + ' ' + hi2(num(tVal(t, B)))]; };
+  /* the working: × or ÷ first, then + or − */
+  function derive(t, R, a, b) {
+    const out = tSign(t) > 0 ? R : FLIP[R], L = [], why = m => rsn((m < 0 ? 'change' : 'same') + ' sign');
+    if (t.k === 'rsub') L.push(MINUS + V(a) + ' ' + HS(out) + ' ' + MINUS + V(b) + why(-1));
+    if (t.k === 'lin' && t.d && t.c !== 1) L.push(tHTML({ k: 'lin', c: t.c, d: 0 }, a) + ' ' + HS(out) + ' ' + tHTML({ k: 'lin', c: t.c, d: 0 }, b) + why(t.c));
+    L.push(tHTML(t, a) + ' ' + HS(out) + ' ' + tHTML(t, b) + (L.length ? '' : why(tSign(t))));
+    return L;
+  }
   function genMachine(T, numeric) {
     const t = T(), R = pick(['>', '<', '≥', '≤']), out = tSign(t) > 0 ? R : FLIP[R], flip = tSign(t) < 0;
-    let input, lhs, rhs, explainTry;
+    let input, lhs, rhs, wl;
     if (numeric) {
       let k = ri(-6, 9); if (t.k === 'div') k = t.q * ri(-3, 4);
-      input = V('x') + ' ' + HS(R) + ' ' + num(k); lhs = tHTML(t, 'x'); rhs = num(tVal(t, k));
-      const x = isBig(R) ? k + (t.k === 'div' ? Math.abs(t.q) : 2) : k - (t.k === 'div' ? Math.abs(t.q) : 2), L = tVal(t, x), Rv = tVal(t, k);
-      explainTry = 'Try ' + V('x') + ' = ' + num(x) + ': ' + num(L) + ' <span class="okc">' + HS(realRel(L, Rv)) + '</span> ' + num(Rv);
+      wl = doOp(t, V('x')) + ' ' + HS(out) + ' ' + doOp(t, num(k)); input = V('x') + ' ' + HS(R) + ' ' + num(k); lhs = tHTML(t, 'x'); rhs = num(tVal(t, k));
     } else {
-      input = V('a') + ' ' + HS(R) + ' ' + V('b'); lhs = tHTML(t, 'a'); rhs = tHTML(t, 'b');
-      const [A, B] = sample(R, t), L = tVal(t, A), Rv = tVal(t, B);
-      explainTry = 'Try ' + V('a') + ' = ' + A + ', ' + V('b') + ' = ' + B + ': ' + num(L) + ' <span class="okc">' + HS(realRel(L, Rv)) + '</span> ' + num(Rv);
+      wl = doOp(t, V('a')) + ' ' + HS(out) + ' ' + doOp(t, V('b')); input = V('a') + ' ' + HS(R) + ' ' + V('b'); lhs = tHTML(t, 'a'); rhs = tHTML(t, 'b');
     }
     const fam = incl(R) ? ['≥', '≤'] : ['>', '<'];
     return {
-      board: '<div class="mach"><div class="min">' + input + '</div><div class="mop' + (flip ? ' neg' : '') + '"><span class="mgear"></span>' + opHTML(t) + ' <small>both sides</small></div>' +
+      board: '<div class="mach"><div class="min">' + input + '</div><div class="mop' + (flip ? ' neg' : '') + '"><span class="mgear"></span>' + opHTML(t) + ' <small>both sides</small></div>' + WK +
         '<div class="expr sm mout">' + lhs + '<span class="slot" id="slot"></span>' + rhs + '</div></div>',
       flip,
-      steps: [{ tip: 'Which sign?', layout: 'two', opts: fam.map(x => ({ o: x, html: HS(x), fly: x })), ans: out }],
-      hint: () => H_RULES(),
-      explain: () => chips([chip(flip ? '× or ÷ a NEGATIVE → FLIP the sign!' : (t.k === 'lin' && t.c === 1 ? '+ or − → sign stays' : '× or ÷ a positive → sign stays'))]) +
-        '<div class="exl sml">' + explainTry + '</div>',
+      steps: [{ tip: 'Which sign?', layout: 'two', target: '#slot', opts: fam.map(x => ({ o: x, html: HS(x), fly: x, slip: x === out ? '' : opHTML(t) + ' : ' + (flip ? 'change the sign' : 'same sign') })), ans: out, right: () => fillS(HS(out)), why: wl }],
+      hint: () => ph(tryH(t, R)),
+      explain: () => '',
       check: { ans: out }
     };
   }
   function genChain() {
     const R = pick(['>', '<', '≥', '≤']), [A, B] = shuffle(['x', 'y', 'm', 'n', 'p', 'q']).slice(0, 2), C = num(ri(-5, 9));
-    const g1 = V(A) + ' ' + HS(R) + ' ' + V(B), g2 = Math.random() < 0.5 ? V(B) + ' ' + HS(R) + ' ' + C : C + ' ' + HS(FLIP[R]) + ' ' + V(B);
+    const same = Math.random() < 0.5, g1 = V(A) + ' ' + HS(R) + ' ' + V(B), g2 = same ? V(B) + ' ' + HS(R) + ' ' + C : C + ' ' + HS(FLIP[R]) + ' ' + V(B);
     const fam = incl(R) ? ['≥', '≤'] : ['>', '<'];
     return {
-      board: '<div class="mach"><div class="min">' + g1 + ' &nbsp;and&nbsp; ' + g2 + '</div><div class="mop chain"><span class="mgear"></span>so…</div>' +
+      board: '<div class="mach"><div class="min">' + g1 + ' &nbsp;and&nbsp; ' + g2 + '</div><div class="mop chain"><span class="mgear"></span>so…</div>' + WK +
         '<div class="expr sm mout">' + V(A) + '<span class="slot" id="slot"></span>' + C + '</div></div>',
-      steps: [{ tip: 'Which sign?', layout: 'two', opts: fam.map(x => ({ o: x, html: HS(x), fly: x })), ans: R }],
-      hint: () => chips([chip('Read each one: which side is bigger?'), chip('e.g. 5 &gt; 3 and 3 &gt; 1 → 5 &gt; 1')]),
-      explain: () => '<div class="exl sml">' + V(A) + ' ' + HS(R) + ' ' + V(B) + ' ' + HS(R) + ' ' + C + '</div>' + chips([chip('so ' + V(A) + ' ' + HS(R) + ' ' + C, true)]),
+      steps: [{ tip: 'Which sign?', layout: 'two', target: '#slot', opts: fam.map(x => ({ o: x, html: HS(x), fly: x })), ans: R, right: () => fillS(HS(R)), why: V(A) + ' ' + HS(R) + ' ' + V(B) + ' ' + HS(R) + ' ' + C }],
+      hint: () => { const n = isBig(R) ? [30, 20, 10] : [10, 20, 30]; return ph([hi1(n[0]) + ' ' + HS(R) + ' 20' + pw_(' and ') + (same ? '20 ' + HS(R) + ' ' + hi2(n[2]) : hi2(n[2]) + ' ' + HS(FLIP[R]) + ' 20')].concat(same ? [] : [hi2(n[2]) + ' ' + HS(FLIP[R]) + ' 20 ' + ARR + ' 20 ' + HS(R) + ' ' + hi2(n[2])]).concat(hi1(n[0]) + ' ' + QM + ' ' + hi2(n[2]))); },
+      explain: () => '',
       check: { ans: R }
     };
   }
@@ -468,14 +469,13 @@
   const caseTag = (n, given) => '<div class="case"><span>CASE ' + n + '</span><b>Given: ' + given + '</b></div>';
   function genTransformTF(n) {
     const R = pick(['>', '<', '≥', '≤']), t = T_ANY(), real = tSign(t) > 0 ? R : FLIP[R], shown = Math.random() < 0.5 ? real : FLIP[real];
-    const ans = shown === real ? 'T' : 'F', [A, B] = sample(R, t), L = tVal(t, A), Rv = tVal(t, B);
+    const ans = shown === real ? 'T' : 'F', [A, B] = sample(R, t);
     return {
-      board: caseTag(n, V('a') + ' ' + HS(R) + ' ' + V('b')) + '<div class="expr sm">' + tHTML(t, 'a') + ' ' + HS(shown) + ' ' + tHTML(t, 'b') + '</div>',
+      board: caseTag(n, V('a') + ' ' + HS(R) + ' ' + V('b')) + '<div class="expr sm">' + tHTML(t, 'a') + ' ' + HS(shown) + ' ' + tHTML(t, 'b') + '</div>' + WK,
       tf: true,
-      steps: [{ tip: 'True or false?', layout: 'tf', opts: tfOpts(), ans }],
-      hint: () => H_RULES() + chips([chip('Not sure? Try ' + V('a') + ' = ' + A + ', ' + V('b') + ' = ' + B)]),
-      explain: () => '<div class="exl sml">Try ' + V('a') + ' = ' + A + ', ' + V('b') + ' = ' + B + ': ' + num(L) + ' <span class="okc">' + HS(realRel(L, Rv)) + '</span> ' + num(Rv) + '</div>' +
-        chips([chip(tSign(t) < 0 ? '× or ÷ a negative → FLIP' : 'sign stays')]),
+      steps: [{ tip: 'True or false?', layout: 'tf', opts: tfOpts(), ans, why: derive(t, R, 'a', 'b') }],
+      hint: () => ph([pw_('Try ') + V('a') + ' = ' + hi1(A) + ', ' + V('b') + ' = ' + hi2(B)].concat(tryH(t, R).slice(1)), 'Same sign as the question?'),
+      explain: () => '',
       check: { ans }
     };
   }
@@ -490,12 +490,11 @@
     else { p = ri(1, 12); do { q = ri(1, 12); } while (q === p); lhs = p + ' ' + MINUS + ' ' + V(v); rhs = q + ' ' + MINUS + ' ' + V(v); L = p - tv; Rv = q - tv; }
     const ans = REL[shown](L, Rv) ? 'T' : 'F';
     return {
-      board: caseTag(n, given) + '<div class="expr sm">' + lhs + ' ' + HS(shown) + ' ' + rhs + '</div>',
+      board: caseTag(n, given) + '<div class="expr sm">' + lhs + ' ' + HS(shown) + ' ' + rhs + '</div>' + WK,
       tf: true,
-      steps: [{ tip: 'True or false?', layout: 'tf', opts: tfOpts(), ans }],
-      hint: () => chips([chip('Not sure? Try ' + V(v) + ' = ' + num(tv) + ' on BOTH sides'), chip('× a NEGATIVE → FLIP!')]),
-      explain: () => '<div class="exl sml">Try ' + V(v) + ' = ' + num(tv) + ': ' + num(L) + ' <span class="okc">' + HS(realRel(L, Rv)) + '</span> ' + num(Rv) + '</div>' +
-        chips([chip(form === 1 ? (pos ? V(v) + ' is positive → sign stays' : V(v) + ' is negative → FLIP') : 'same ' + V(v) + ' on both sides → compare the numbers')]),
+      steps: [{ tip: 'True or false?', layout: 'tf', opts: tfOpts(), ans, why: [num(p) + ' ' + HS(realRel(p, q)) + ' ' + num(q), lhs + ' ' + HS(realRel(L, Rv)) + ' ' + rhs + rsn(form === 1 ? '× ' + V(v) + (pos ? ' (+): same sign' : ' (−): change sign') : 'same ' + V(v))] }],
+      hint: () => { const at = h => h.replace(V(v), form === 1 ? '(' + num(tv) + ')' : num(tv)); return ph([pw_('Try ') + V(v) + ' = ' + hi1(num(tv)), at(form === 2 && tv < 0 ? lhs.replace(V(v), '(' + num(tv) + ')') : lhs) + '&nbsp; ' + QM + ' &nbsp;' + at(form === 2 && tv < 0 ? rhs.replace(V(v), '(' + num(tv) + ')') : rhs), hi1(num(L)) + ' ' + QM + ' ' + hi2(num(Rv))], 'Same sign as the question?'); },
+      explain: () => '',
       check: { ans }
     };
   }
@@ -509,14 +508,13 @@
       const real = tSign(t) > 0 ? R : FLIP[R];
       return [tHTML(t, 'x') + ' ' + HS(i === 0 ? real : FLIP[real]) + ' ' + tHTML(t, 'y'), i === 0 ? 'R' : 'W' + i];
     });
-    const good = pool[0], [A, B] = sample(R, pool[0]);
+    const good = pool[0], [A, B] = sample(R, { k: 'div', q: 1 });
     return {
-      board: caseTag(n, V('x') + ' ' + HS(R) + ' ' + V('y')) + '<div class="sent sml">Which one is <b>TRUE</b>?</div>',
+      board: caseTag(n, V('x') + ' ' + HS(R) + ' ' + V('y')) + '<div class="sent sml">Which one is <b>TRUE</b>?</div>' + WK,
       tf: true,
-      steps: [{ tip: 'Find the true one!', layout: 'four', opts: fourOpts(opts, 'R'), ans: 'R', stamp: true }],
-      hint: () => H_RULES() + chips([chip('Not sure? Try ' + V('x') + ' = ' + A + ', ' + V('y') + ' = ' + B)]),
-      explain: () => '<div class="exl sml">' + opts[0][0] + '</div><div class="exl sml">Try ' + V('x') + ' = ' + A + ', ' + V('y') + ' = ' + B + ': ' + num(tVal(good, A)) + ' <span class="okc">' + HS(realRel(tVal(good, A), tVal(good, B))) + '</span> ' + num(tVal(good, B)) + '</div>' +
-        chips([chip(tSign(good) < 0 ? 'negative × or ÷ → FLIP' : 'sign stays')]),
+      steps: [{ tip: 'Find the true one!', layout: 'four', opts: slipOpts(opts[0][0], pool.slice(1).map((t, i) => [opts[i + 1][0], (tSign(t) < 0 ? (t.k === 'rsub' ? '− ' + V('x') : t.k === 'div' ? '÷ (−)' : '× (−)') + ': change the sign' : (t.k === 'lin' && t.c === 1 ? (t.d > 0 ? '+' : MINUS) + ' : ' : t.k === 'div' ? '÷ (+): ' : '× (+): ') + 'same sign')])), ans: 'R', stamp: true, why: derive(good, R, 'x', 'y') }],
+      hint: () => ph(R_LAW.concat(pw_('Try ') + V('x') + ' = ' + A + ', ' + V('y') + ' = ' + B)),
+      explain: () => '',
       check: { ans: 'R' }
     };
   }
@@ -541,27 +539,30 @@
   const par = n => (n < 0 ? '(' + num(n) + ')' : num(n));
   const SG4 = ['>', '<', '≥', '≤'];
   
-  function finalOpts(R2, k, extra) {
-    const w = [iq(XV, FLIP[R2], num(k))];
-    if (k !== 0) w.push(iq(XV, R2, num(-k)));
-    (extra || []).forEach(v => { if (Math.abs(v - k) > 1e-9) w.push(iq(XV, R2, num(v))); });
-    return lineOpts(iq(XV, R2, num(k)), w);
+  const sgnW = (n, m) => (n < 0 ? '(−)' : '(+)') + ' ÷ ' + (m < 0 ? '(−)' : '(+)') + ' = ' + (n * m < 0 ? '(−)' : '(+)');
+  function finalOpts(R2, k, extra, m, rhs) {
+    const w = [[iq(XV, FLIP[R2], num(k)), m < 0 ? '÷ (−): change the sign' : '÷ (+): same sign']];
+    if (k !== 0) w.push([iq(XV, R2, num(-k)), sgnW(rhs, m)]);
+    (extra || []).forEach((v, i) => { if (Math.abs(v - k) > 1e-9) w.push([iq(XV, R2, num(v)), i ? '÷, not ×' : '÷, not −']); });
+    return slipOpts(iq(XV, R2, num(k)), w);
   }
-  const divChip = m => chip(m < 0 ? '÷ ' + par(m) + ' is NEGATIVE → FLIP!' : '÷ ' + num(m) + ' is positive → sign stays');
-  
-  const wstep = (tip, right, wrong, explain, extra) => Object.assign({ tip, layout: 'four', wide: true, target: '#work', opts: lineOpts(right, wrong), ans: 'R', append: right, explain }, extra || {});
-  const finalStep = (tip, R2, k, extraWrong, m, explain, rhs) => ({ tip, layout: 'four', wide: true, target: '#work', opts: finalOpts(R2, k, extraWrong), ans: 'R', append: iq(XV, R2, num(k)), flip: m < 0, explain,
-    hint: chips([H_DIV()].concat(rhs === undefined ? [] : [chip(num(rhs) + ' ÷ ' + par(m) + ' = ?', true)])) });
+  const wstep = msStep;                                          // tip, right, wrong [html, slip], hint rows, working: see core
+  const finalStep = (tip, R2, k, extraWrong, m, rhs, extra) => Object.assign({ tip, layout: 'four', wide: true, target: '#work', opts: finalOpts(R2, k, extraWrong, m, rhs), ans: 'R', append: iq(XV, R2, num(k)), flip: m < 0, explain: '',
+    why: iq(XV, R2, num(k)) + (m < 0 ? rsn('÷ (−): change sign') : ''),
+    hint: ph([hi1('2' + XV + ' &gt; 80') + ARR + XV + ' &gt; 40', hi2(MINUS + '2' + XV + ' &gt; 80') + ARR + XV + ' <b>&lt;</b> ' + MINUS + '40', num(rhs) + ' ÷ ' + par(m) + ' = ' + QM]) }, extra || {});
+  const MOVE_H = two => [two ? '3' + XV + ' ' + hi1('+ 50') + ' &gt; ' + hi2(XV) + ' + 90' : '3' + XV + ' ' + hi1('+ 50') + ' &gt; 90', two ? '3' + XV + ' ' + hi2(MINUS + ' ' + XV) + ' &gt; 90 ' + hi1(MINUS + ' 50') : '3' + XV + ' &gt; 90 ' + hi1(MINUS + ' 50'), pw_('change side: ') + '+' + ARR + '−' + GP + '−' + ARR + '+'];
+  const sideT = (k, v) => (k > 0 ? '+ ' : MINUS + ' ') + (Math.abs(k) === 1 && v ? '' : Math.abs(k)) + (v || ''), chS = (k, v) => sideT(k, v) + ARR + sideT(-k, v);
+  const EXP_H = rows => [hi1('4') + '(' + XV + ' + 20) = ' + hi1('4') + XV + ' + ' + hi1('4') + ' × 20'].concat(rows);
   const workBoard = top => '<div class="expr sm qtop">' + top + '</div><div class="work" id="work"></div>';
   
-  function solveTail(R, M, RHS, k, moveTip, moveExplain) {
+  /* L: x terms and numbers after the move, not simplified yet */
+  function solveTail(R, M, RHS, k, moveTip, o) {
     const R2 = M < 0 ? FLIP[R] : R, steps = [
       wstep(moveTip || 'Move and simplify', iq(ex([[M, 'x']]), R, num(RHS)),
-        [iq(ex([[M, 'x']]), R, num(-RHS)), iq(ex([[M, 'x']]), FLIP[R], num(RHS))].concat(moveExplain.wrong || []),
-        moveExplain.html, { hint: chips([chip('x terms LEFT · numbers RIGHT'), chip('Change side → change sign')]) })
+        [[iq(ex([[M, 'x']]), R, num(-RHS)), o.R + ' = ' + QM], [iq(ex([[M, 'x']]), FLIP[R], num(RHS)), 'only × (−), ÷ (−) change it']].concat(o.wrong || []),
+        [pw_('left: ') + XV + GP + pw_('right: numbers'), hi1(o.L) + ' = ' + QM, hi2(o.R) + ' = ' + QM], [iq(o.L, R, o.R), iq(ex([[M, 'x']]), R, num(RHS))])
     ];
-    if (M !== 1) steps.push(finalStep('Divide both sides by ' + num(M), R2, k, [RHS - M, RHS * M], M,
-      chips([divChip(M)]) + '<div class="exl sml">' + num(RHS) + ' ÷ ' + par(M) + ' = ' + num(k) + '</div>', RHS));
+    if (M !== 1) steps.push(finalStep('Divide both sides by ' + num(M), R2, k, [RHS - M, RHS * M], M, RHS));
     return steps;
   }
 
@@ -582,15 +583,12 @@
     const L1 = ex([[a, 'x'], [-c, 'x']]), R1 = ex([[d, ''], [-b, '']]);
     const steps = [];
     if (two || b) steps.push(wstep('Move the terms', iq(L1, R, R1),
-      [iq(ex([[a, 'x'], [c, 'x']]), R, R1), iq(L1, R, ex([[d, ''], [b, '']])), iq(ex([[a, 'x'], [c, 'x']]), R, ex([[d, ''], [b, '']])), iq(L1, FLIP[R], R1), iq(L1, R, ex([[b, ''], [-d, '']]))],
-      chips([chip('Change side → change sign'), chip((b ? (b > 0 ? '+' : MINUS) + Math.abs(b) + ' → ' + (b > 0 ? MINUS : '+') + Math.abs(b) : '') + (two ? '  ' + (c > 0 ? '+' : MINUS) + Math.abs(c) + 'x → ' + (c > 0 ? MINUS : '+') + Math.abs(c) + 'x' : ''), true)]),
-      { hint: chips([chip('Change side → change sign'), chip('x terms LEFT · numbers RIGHT')]) }));
+      [[iq(ex([[a, 'x'], [c, 'x']]), R, R1), chS(c || 1, XV)], [iq(L1, R, ex([[d, ''], [b, '']])), chS(b)], [iq(ex([[a, 'x'], [c, 'x']]), R, ex([[d, ''], [b, '']])), chS(b) + ', ' + chS(c || 1, XV)], [iq(L1, FLIP[R], R1), 'moving: same sign'], [iq(L1, R, ex([[b, ''], [-d, '']])), num(d) + ' stays, ' + num(b) + ' moves']],
+      MOVE_H(two)));
     if (two) steps.push(wstep('Simplify', iq(ex([[m, 'x']]), R, num(d - b)),
-      [iq(ex([[a + c, 'x']]), R, num(d - b)), iq(ex([[m, 'x']]), R, num(d + b)), iq(ex([[m, 'x']]), R, num(b - d))],
-      chips([chip(L1 + ' = ' + ex([[m, 'x']]), true), chip(R1 + ' = ' + num(d - b), true)]),
-      { hint: chips([chip('add the x terms together'), chip('add the numbers together')]) }));
-    steps.push(finalStep('Divide both sides by ' + num(m), R2, k, [d - b - m, (d - b) * m], m,
-      chips([divChip(m)]) + '<div class="exl sml">' + num(d - b) + ' ÷ ' + par(m) + ' = ' + num(k) + '</div>', d - b));
+      [[iq(ex([[a + c, 'x']]), R, num(d - b)), L1 + ' ≠ ' + ex([[a + c, 'x']])], [iq(ex([[m, 'x']]), R, num(d + b)), R1 + ' ≠ ' + num(d + b)], [iq(ex([[m, 'x']]), R, num(b - d)), R1 + ' ≠ ' + num(b - d)]],
+      [hi1(L1) + ' = ' + QM + ' ' + XV, hi2(R1) + ' = ' + QM]));
+    steps.push(finalStep('Divide both sides by ' + num(m), R2, k, [d - b - m, (d - b) * m], m, d - b));
     return mq(workBoard(top), steps);
   }
   function genBrackets() {
@@ -605,18 +603,16 @@
     const top = iq(brk(a, ex([[1, 'x'], [b, '']])), R, brk(c, ex([[1, 'x'], [d, '']])));
     return mq(workBoard(top), [
       wstep('Expand the brackets', iq(ex([[a, 'x'], [a * b, '']]), R, ex([[c, 'x'], [c * d, '']])),
-        [iq(ex([[a, 'x'], [b, '']]), R, ex([[c, 'x'], [d, '']])), iq(ex([[a, 'x'], [-a * b, '']]), R, ex([[c, 'x'], [c * d, '']])), iq(ex([[a, 'x'], [a * b, '']]), R, ex([[c, 'x'], [d, '']]))],
-        chips([chip('Multiply EVERY term inside'), chip(num(a) + ' × ' + par(b) + ' = ' + num(a * b), true)]),
-        { hint: chips([chip('Multiply EVERY term inside'), chip(num(a) + ' × ' + par(b) + ' = ?', true)]) })
+        [[iq(ex([[a, 'x'], [b, '']]), R, ex([[c, 'x'], [d, '']])), a + ' × ' + par(b) + ' too'], [iq(ex([[a, 'x'], [-a * b, '']]), R, ex([[c, 'x'], [c * d, '']])), a + ' × ' + par(b) + ' ≠ ' + num(-a * b)], [iq(ex([[a, 'x'], [a * b, '']]), R, ex([[c, 'x'], [d, '']])), c + ' × ' + par(d) + ' too']],
+        EXP_H([a + ' × ' + par(b) + ' = ' + QM + GP + c + ' × ' + par(d) + ' = ' + QM]))
     ].concat(solveTail(R, M, RHS, k, 'Move and simplify', {
-      wrong: [iq(ex([[a + c, 'x']]), R, num(RHS)), iq(ex([[M, 'x']]), R, num(c * d + a * b))],
-      html: chips([chip('x terms left, numbers right'), chip(ex([[a, 'x'], [-c, 'x']]) + ' = ' + ex([[M, 'x']]), true)])
+      wrong: [[iq(ex([[a + c, 'x']]), R, num(RHS)), chS(c, XV)], [iq(ex([[M, 'x']]), R, num(c * d + a * b)), chS(a * b)]],
+      L: ex([[a, 'x'], [-c, 'x']]), R: ex([[c * d, ''], [-a * b, '']])
     })));
   }
   function round6() { return [genSolve(false), genSolve(false), genSolve(true), genSolve(true), genBrackets(), genBrackets()]; }
 
    
-  const crossChip = n => chip(num(n) + ' moves across → × ' + par(n));
   function genFracOne() {
     let n, p, q, k, r;
     for (let t = 0; t < 800; t++) {
@@ -630,15 +626,13 @@
     const top = iq(frac(inner, num(n)), R, num(r));
     const steps = [
       wstep('Move ' + num(n) + ' to the other side', iq(inner, Rn, num(n * r)),
-        [iq(inner, FLIP[Rn], num(n * r)), iq(inner, Rn, num(r)), iq(inner, Rn, num(n + r))],
-        chips([crossChip(n), chip(num(r) + ' × ' + par(n) + ' = ' + num(n * r), true)].concat(n < 0 ? [chip('× a NEGATIVE → FLIP!')] : [])),
-        { flip: n < 0, hint: chips([crossChip(n), chip('× a positive → sign stays')]) }),
+        [[iq(inner, FLIP[Rn], num(n * r)), '× (+): same sign'], [iq(inner, Rn, num(r)), num(r) + ' × ' + n + ' too'], [iq(inner, Rn, num(n + r)), '×, not +']],
+        [frac(XV, hi1('4')) + ' &gt; 20' + ARR + XV + ' &gt; 20 × ' + hi1('4'), num(r) + ' × ' + hi1(n) + ' = ' + QM], [iq(inner, Rn, num(r) + ' × ' + n), iq(inner, Rn, num(n * r))], { flip: n < 0 }),
       wstep('Move the terms', iq(ex([[p, 'x']]), Rn, num(n * r - q)),
-        [iq(ex([[p, 'x']]), Rn, num(n * r + q)), iq(ex([[p, 'x']]), FLIP[Rn], num(n * r - q)), iq(ex([[p, 'x']]), Rn, num(q - n * r))],
-        chips([chip('Change side → change sign')]) + '<div class="exl sml">' + iq(ex([[p, 'x']]), Rn, num(n * r - q)) + '</div>',
-        { hint: chips([chip('Change side → change sign'), chip('x terms LEFT · numbers RIGHT')]) })
+        [[iq(ex([[p, 'x']]), Rn, num(n * r + q)), chS(q)], [iq(ex([[p, 'x']]), FLIP[Rn], num(n * r - q)), 'moving: same sign'], [iq(ex([[p, 'x']]), Rn, num(q - n * r)), ex([[n * r, ''], [-q, '']]) + ' = ' + QM]],
+        MOVE_H(false).slice(0, 2).concat(ex([[n * r, ''], [-q, '']]) + ' = ' + QM), [iq(ex([[p, 'x']]), Rn, ex([[n * r, ''], [-q, '']])), iq(ex([[p, 'x']]), Rn, num(n * r - q))])
     ];
-    if (p !== 1) steps.push(finalStep('Divide both sides by ' + p, Rn, k, [n * r - q - p, (n * r - q) * p], p, chips([divChip(p)]), n * r - q));
+    if (p !== 1) steps.push(finalStep('Divide both sides by ' + p, Rn, k, [n * r - q - p, (n * r - q) * p], p, n * r - q));
     return mq(workBoard(top), steps);
   }
   function genFracLin() {   
@@ -654,16 +648,14 @@
     const top = iq(frac(i1, num(n)), R, i2);
     return mq(workBoard(top), [
       wstep('Move ' + num(n) + ' to the other side', iq(i1, Rn, brk(n, i2)),
-        [iq(i1, FLIP[Rn], brk(n, i2)), iq(i1, Rn, i2), iq(brk(n, i1), Rn, i2)],
-        chips([crossChip(n), chip(brk(n, i2), true)].concat(n < 0 ? [chip('× a NEGATIVE → FLIP!')] : [])),
-        { flip: n < 0, hint: chips([crossChip(n), chip('× a positive → sign stays')]) }),
+        [[iq(i1, FLIP[Rn], brk(n, i2)), '× (+): same sign'], [iq(i1, Rn, i2), n + ' × the right side'], [iq(brk(n, i1), Rn, i2), n + ' goes to the right']],
+        [frac(XV, hi1('4')) + ' &gt; ' + XV + ' + 20', XV + ' &gt; ' + hi1('4') + '(' + XV + ' + 20)']),
       wstep('Expand the brackets', iq(i1, Rn, ex([[n * s, 'x'], [n * t, '']])),
-        [iq(i1, Rn, ex([[n * s, 'x'], [t, '']])), iq(i1, Rn, ex([[n * s, 'x'], [-n * t, '']])), iq(i1, Rn, ex([[s, 'x'], [n * t, '']]))],
-        chips([chip('Multiply EVERY term inside'), chip(par(n) + ' × ' + par(t) + ' = ' + num(n * t), true)]),
-        { hint: chips([chip('Multiply EVERY term inside the brackets')]) })
+        [[iq(i1, Rn, ex([[n * s, 'x'], [t, '']])), n + ' × ' + par(t) + ' too'], [iq(i1, Rn, ex([[n * s, 'x'], [-n * t, '']])), n + ' × ' + par(t) + ' ≠ ' + num(-n * t)], [iq(i1, Rn, ex([[s, 'x'], [n * t, '']])), n + ' × ' + (s < 0 ? '(' + ex([[s, 'x']]) + ')' : ex([[s, 'x']])) + ' too']],
+        EXP_H([n + ' × ' + (s < 0 ? '(' + ex([[s, 'x']]) + ')' : ex([[s, 'x']])) + ' = ' + QM + GP + n + ' × ' + par(t) + ' = ' + QM]))
     ].concat(solveTail(Rn, M, RHS, k, 'Move and simplify', {
-      wrong: [iq(ex([[p + n * s, 'x']]), Rn, num(RHS)), iq(ex([[M, 'x']]), Rn, num(n * t + q))],
-      html: chips([chip('x terms left, numbers right'), chip(ex([[p, 'x'], [-n * s, 'x']]) + ' = ' + ex([[M, 'x']]), true)])
+      wrong: [[iq(ex([[p + n * s, 'x']]), Rn, num(RHS)), chS(n * s, XV)], [iq(ex([[M, 'x']]), Rn, num(n * t + q)), chS(q)]],
+      L: ex([[p, 'x'], [-n * s, 'x']]), R: ex([[n * t, ''], [-q, '']])
     })));
   }
   function genFracTwo() {   
@@ -679,16 +671,14 @@
     const top = iq(frac(i1, '<b class="dn1">' + m + '</b>'), R, frac(i2, '<b class="dn2">' + n + '</b>'));
     return mq(workBoard(top), [
       wstep('Cross over the denominators', iq(brk(n, i1), R, brk(m, i2)),
-        [iq(brk(m, i1), R, brk(n, i2)), iq(i1, R, brk(m, i2)), iq(brk(n, i1), FLIP[R], brk(m, i2))],
-        chips([chip(m + ' moves across → × ' + m + ' on the right'), chip(n + ' moves across → × ' + n + ' on the left')]),
-        { hint: chips([chip('each denominator crosses over to the OTHER side'), chip('it multiplies the WHOLE other side')]) }),
+        [[iq(brk(m, i1), R, brk(n, i2)), 'each one goes to the OTHER side'], [iq(i1, R, brk(m, i2)), n + ' × the left side too'], [iq(brk(n, i1), FLIP[R], brk(m, i2)), '× (+): same sign']],
+        [frac(XV, hi1('7')) + ' &gt; ' + frac(XV + ' + 20', hi2('9')), hi2('9') + XV + ' &gt; ' + hi1('7') + '(' + XV + ' + 20)']),
       wstep('Expand the brackets', iq(ex([[A, 'x'], [B, '']]), R, ex([[C, 'x'], [Dd, '']])),
-        [iq(ex([[A, 'x'], [q, '']]), R, ex([[C, 'x'], [t, '']])), iq(ex([[A, 'x'], [-B, '']]), R, ex([[C, 'x'], [Dd, '']])), iq(ex([[A, 'x'], [B, '']]), R, ex([[C, 'x'], [t, '']]))],
-        chips([chip('Multiply EVERY term inside'), chip(n + ' × ' + par(q) + ' = ' + num(B) + ',  ' + m + ' × ' + par(t) + ' = ' + num(Dd), true)]),
-        { hint: chips([chip('Multiply EVERY term inside the brackets')]) })
+        [[iq(ex([[A, 'x'], [q, '']]), R, ex([[C, 'x'], [t, '']])), n + ' × ' + par(q) + ' too'], [iq(ex([[A, 'x'], [-B, '']]), R, ex([[C, 'x'], [Dd, '']])), n + ' × ' + par(q) + ' ≠ ' + num(-B)], [iq(ex([[A, 'x'], [B, '']]), R, ex([[C, 'x'], [t, '']])), m + ' × ' + par(t) + ' too']],
+        EXP_H([n + ' × ' + par(q) + ' = ' + QM + GP + m + ' × ' + par(t) + ' = ' + QM]))
     ].concat(solveTail(R, M, Dd - B, k, 'Move and simplify', {
-      wrong: [iq(ex([[A + C, 'x']]), R, num(Dd - B)), iq(ex([[M, 'x']]), R, num(Dd + B))],
-      html: chips([chip('x terms left, numbers right'), chip(ex([[A, 'x'], [-C, 'x']]) + ' = ' + ex([[M, 'x']]), true)])
+      wrong: [[iq(ex([[A + C, 'x']]), R, num(Dd - B)), chS(C, XV)], [iq(ex([[M, 'x']]), R, num(Dd + B)), chS(B)]],
+      L: ex([[A, 'x'], [-C, 'x']]), R: ex([[Dd, ''], [-B, '']])
     })));
   }
   function round7() { return [genFracOne(), genFracOne(), genFracLin(), genFracLin(), genFracTwo(), genFracTwo()]; }
@@ -700,6 +690,11 @@
     if (R === '≥') return Math.ceil(k - e);
     if (R === '<') return Math.ceil(k - e) - 1;
     return Math.floor(k + e);
+  }
+  /* the same question with other numbers: test the integers one by one */
+  function intH(R, k, word) {
+    const whole = nice1(k) && Number.isInteger(Math.round(k * 1e6) / 1e6), e = whole ? 20 : 20.6, L = isBig(R) ? [20, 21, 22] : [21, 20, 19];
+    return ph([iq(XV, R, e) + ' :', L.map(v => v + ' ' + yn(REL[R](v, e))).join(GP), word ? pw_(word + ' = ') + pw_('the first ') + YES : pw_('positive integers: ') + hi1('1, 2, 3, …')]);
   }
   function digBase(kRange) {
     let a, k, b;
@@ -716,11 +711,10 @@
     const ints = [ans - 1, ans, ans + 1, big ? ans + 2 : ans - 2].sort((x, y) => x - y);
     const g = extra => lineG(Math.round(k * 10), Object.assign({ circle: true, solid: incl(R), dir: big ? 'R' : 'L', ints: true }, extra || {}));
     return mq('<div class="expr sm qtop">' + iq(ex([[a, 'x']]), R0, num(b)) + '</div><div class="work" id="work"></div><div class="garea" id="garea"></div>', [
-      Object.assign(finalStep('Solve it', R, k, [b - a, b * a], a, chips([divChip(a)]), b), { right: () => { appendWork(iq(XV, R, num(k))); $('#garea').innerHTML = g(); } }),
-      { tip: 'The ' + word.toUpperCase() + ' integer?', layout: 'four', target: '#garea', opts: ints.map((v, i) => ({ o: v === ans ? 'R' : 'W' + i, html: num(v), fly: num(v), key: LETTERS[i] })), ans: 'R',
+      finalStep('Solve it', R, k, [b - a, b * a], a, b, { right: () => { $('#garea').innerHTML = g(); } }),
+      { tip: 'The ' + word.toUpperCase() + ' integer?', layout: 'four', target: '#garea', opts: ints.map((v, i) => ({ o: v === ans ? 'R' : 'W' + i, html: num(v), fly: num(v), key: LETTERS[i], slip: v === ans ? '' : REL[R](v, k) ? (big ? 'a smaller one is OK too' : 'a bigger one is OK too') : iq(num(v), R, num(k)) + ' ✗' })), ans: 'R', why: W_('∴ ' + word + ' integer') + ' = ' + num(ans),
         right: () => { $('#garea').innerHTML = g({ dig: ans }); },
-        hint: chips([chip(incl(R) ? '● ' + num(k) + ' is included' : '○ ' + num(k) + ' is NOT included'), chip(word + ' = the first integer ' + (big ? 'on the RIGHT' : 'on the LEFT'))]),
-        explain: g({ dark: true, dig: ans }) + chips([chip(incl(R) ? '● ' + num(k) + ' is included' : '○ ' + num(k) + ' is NOT included'), chip(word + ' = the first integer ' + (big ? 'on the right' : 'on the left'))]) }
+        explain: '', hint: intH(R, k, word) }
     ]);
   }
   function genPositive() {
@@ -736,11 +730,10 @@
     const right = set(rng(1, n)), wrong = [set(rng(0, n)), set(rng(1, n + 1)), n > 1 ? set(rng(1, n - 1)) : set(rng(0, n + 1))];
     const g = extra => lineG(Math.round(k * 10), Object.assign({ circle: true, solid: incl(R), dir: 'L', ints: true }, extra || {}));
     return mq('<div class="expr sm qtop">' + iq(ex([[a, 'x']]), R0, num(b)) + '</div><div class="work" id="work"></div><div class="garea" id="garea"></div>', [
-      Object.assign(finalStep('Solve it', R, k, [b - a, b * a], a, chips([divChip(a)]), b), { right: () => { appendWork(iq(XV, R, num(k))); $('#garea').innerHTML = g(); } }),
-      { tip: 'ALL positive integers?', layout: 'four', target: '#garea', opts: lineOpts(right, wrong), ans: 'R',
+      finalStep('Solve it', R, k, [b - a, b * a], a, b, { right: () => { $('#garea').innerHTML = g(); } }),
+      { tip: 'ALL positive integers?', layout: 'four', target: '#garea', opts: slipOpts(right, [[wrong[0], '0 is not positive'], [wrong[1], iq(num(n + 1), R, num(k)) + ' ✗'], [wrong[2], n > 1 ? n + ' is OK too' : '0 is not positive']]), ans: 'R', why: XV + ' = ' + right,
         right: () => { $('#garea').innerHTML = g({ dig: rng(1, n) }); },
-        hint: chips([chip('positive integers: 1, 2, 3, … (NOT 0)'), chip(incl(R) ? '● ' + num(k) + ' is included' : '○ ' + num(k) + ' is NOT included')]),
-        explain: g({ dark: true, dig: rng(1, n) }) + chips([chip('positive integers: 1, 2, 3, … (NOT 0)'), chip(incl(R) ? '● ' + num(k) + ' is included' : '○ ' + num(k) + ' is NOT included')]) }
+        explain: '', hint: intH(R, k) }
     ]);
   }
   function round8() { return [genDig(), genDig(), genPositive(), genDig(), genPositive(), genDig()]; }
